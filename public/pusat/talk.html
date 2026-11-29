@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pusat konuşma</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 18px/1.45 system-ui, sans-serif; background: #161616; color: #f4f1ea; }
+    main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
+    p { margin: 0.4rem 0; }
+    .muted { color: #b7b1a6; }
+    button { font: inherit; border: 0; border-radius: 999px; padding: 0.9rem 1.4rem; cursor: pointer; }
+    #talk { background: #d7b15e; color: #1b1406; min-width: 16rem; }
+    #talk[aria-pressed="true"] { background: #c4493a; color: white; }
+    #stop { background: transparent; color: #f4f1ea; border: 1px solid #8a847a; margin-left: 0.6rem; }
+    #stop:disabled { opacity: 0.4; }
+    #status { font-weight: 650; min-height: 1.6rem; }
+    section { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid #2e2e2e; }
+    label { display: block; color: #b7b1a6; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pusat</h1>
+    <p class="muted">Basılı tut, konuş, bırak. Kayıt yalnız o anda tutulur. Ses Antalia'dır.</p>
+    <p id="status" role="status">Hazır</p>
+    <p>
+      <button id="talk" type="button" aria-pressed="false">Bas ve konuş</button>
+      <button id="stop" type="button" disabled>Cevabı durdur</button>
+    </p>
+    <p id="error" role="alert"></p>
+    <section>
+      <label for="heard">Duyulan</label>
+      <p id="heard"></p>
+    </section>
+    <section>
+      <label for="answer">Pusat</label>
+      <p id="answer"></p>
+    </section>
+  </main>
+  <script>
+    const talk = document.querySelector("#talk");
+    const stop = document.querySelector("#stop");
+    const status = document.querySelector("#status");
+    const error = document.querySelector("#error");
+    const heard = document.querySelector("#heard");
+    const answer = document.querySelector("#answer");
+    const labels = {
+      idle: "Hazır",
+      listening: "Dinleniyor",
+      transcribing: "Konuşma çözümleniyor",
+      thinking: "Pusat düşünüyor",
+      speaking: "Pusat konuşuyor",
+    };
+    let player = null;
+    let capture = null;
+    let session = 0;
+
+    function setState(name) {
+      status.textContent = labels[name] || name;
+      talk.setAttribute("aria-pressed", name === "listening" ? "true" : "false");
+      talk.textContent = name === "listening" ? "Bırak" : "Bas ve konuş";
+    }
+
+    function showError(message) {
+      error.textContent = message || "";
+      if (message) setState("idle");
+    }
+
+    function encodeWav(samples, rate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      const write = (offset, text) => { for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i)); };
+      write(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      write(8, "WAVE");
+      write(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, rate, true);
+      view.setUint32(28, rate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      write(36, "data");
+      view.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (const sample of samples) {
+        const clamped = Math.max(-1, Math.min(1, sample));
+        view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+        offset += 2;
+      }
+      return buffer;
+    }
+
+    function downsample(input, fromRate, toRate) {
+      if (fromRate === toRate) return input;
+      const ratio = fromRate / toRate;
+      const length = Math.floor(input.length / ratio);
+      const out = new Float32Array(length);
+      for (let i = 0; i < length; i += 1) out[i] = input[Math.floor(i * ratio)];
+      return out;
+    }
+
+    function merge(chunks) {
+      const length = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const out = new Float32Array(length);
+      let offset = 0;
+      for (const chunk of chunks) {
+        out.set(chunk, offset);
+        offset += chunk.length;
+      }
+      return out;
+    }
+
+    async function begin() {
+      if (capture) return;
+      const mine = ++session;
+      showError("");
+      if (player) { player.pause(); player = null; stop.disabled = true; }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }, video: false });
+      } catch (err) {
+        showError(err && err.name === "NotAllowedError" ? "Mikrofon izni verilmedi." : "Mikrofon açılamadı.");
+        return;
+      }
+      if (mine !== session) {
+        for (const track of stream.getTracks()) track.stop();
+        return;
+      }
+      const context = new AudioContext();
+      const source = context.createMediaStreamSource(stream);
+      const processor = context.createScriptProcessor(4096, 1, 1);
+      const mute = context.createGain();
+      mute.gain.value = 0;
+      const chunks = [];
+      const started = performance.now();
+      processor.onaudioprocess = (event) => {
+        if (!capture) return;
+        chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+        if (performance.now() - started > 20000) finish();
+      };
+      source.connect(processor);
+      processor.connect(mute);
+      mute.connect(context.destination);
+      capture = { stream, context, processor, source, chunks, started };
+      setState("listening");
+    }
+
+    async function finish() {
+      session += 1;
+      const current = capture;
+      if (!current) return;
+      capture = null;
+      current.processor.onaudioprocess = null;
+      current.source.disconnect();
+      current.processor.disconnect();
+      for (const track of current.stream.getTracks()) track.stop();
+      const samples = merge(current.chunks);
+      const rate = current.context.sampleRate;
+      current.context.close();
+      if (samples.length < rate * 0.3) {
+        showError("Kayıt çok kısa. Düğmeyi basılı tutarak konuş.");
+        return;
+      }
+      const wav = encodeWav(downsample(samples, rate, 16000), 16000);
+      setState("transcribing");
+      let response;
+      try {
+        response = await fetch("/api/pusat/talk", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav });
+      } catch {
+        showError("Pusat'a ulaşılamadı.");
+        return;
+      }
+      setState("thinking");
+      const body = await response.json().catch(() => null);
+      if (!response.ok || !body || body.ok !== true) {
+        heard.textContent = body && body.transcript ? body.transcript : "";
+        showError(body && body.code === "STT_FAILED" ? "Konuşma metne dönüşmedi." : "Pusat cevap veremedi.");
+        return;
+      }
+      heard.textContent = body.transcript || "";
+      answer.textContent = body.answer || "";
+      if (!body.audioBase64) {
+        showError("Sesli cevap oluşmadı.");
+        return;
+      }
+      const binary = atob(body.audioBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+      player = new Audio(url);
+      stop.disabled = false;
+      setState("speaking");
+      player.onended = () => { setState("idle"); stop.disabled = true; URL.revokeObjectURL(url); player = null; };
+      try {
+        await player.play();
+      } catch {
+        showError("Tarayıcı sesi oynatamadı.");
+      }
+    }
+
+    talk.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      try { talk.setPointerCapture(event.pointerId); } catch { /* capture is optional */ }
+      begin();
+    });
+    talk.addEventListener("pointerup", finish);
+    talk.addEventListener("pointercancel", finish);
+    stop.addEventListener("click", () => {
+      if (!player) return;
+      player.pause();
+      player = null;
+      stop.disabled = true;
+      setState("idle");
+    });
+  </script>
+</body>
+</html>

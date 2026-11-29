@@ -45,6 +45,7 @@ const CLASSIFIERS = Object.freeze([
   { re: /sat[ıi][şs] analiz|sales report/i, domain: "sales", priority: "P2" },
   { re: /telefon|ça[ğg]r[ıi]|phone/i, domain: "phone", priority: "P1" },
   { re: /kod|mimar|software|yaz[ıi]l[ıi]m/i, domain: "software", priority: "P1" },
+  { re: /durum|merhaba|\bstatus\b|mevcut|buzzard/i, domain: "coordination", priority: "P2" },
 ]);
 
 function withPhase(payload, phase) {

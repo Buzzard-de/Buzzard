@@ -198,6 +198,25 @@ function sendFile(res, filePath) {
 
 
 const MAX_BODY_BYTES = 256 * 1024;
+const TALK_AUDIO_BYTES = 1500 * 1024;
+
+function readRawBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let totalBytes = 0;
+    req.on("data", (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > limit) {
+        reject(new Error("Payload too large"));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
+  });
+}
 
 function parseBody(req) {
   return new Promise((resolve, reject) => {
@@ -394,7 +413,10 @@ async function serveRequest(req, res) {
     req.params = route.params;
     req.routePath = route.routePath;
     req.query = Object.fromEntries(requestUrl.searchParams.entries());
-    if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE') {
+    if (pathname === "/api/pusat/talk" && req.method === "POST") {
+      req.talkAudio = await readRawBody(req, TALK_AUDIO_BYTES);
+      req.body = {};
+    } else if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE') {
       req.body = await parseBody(req);
     }
     await route.handler(req, res);
@@ -405,6 +427,18 @@ async function serveRequest(req, res) {
   if (!filePath) {
     sendJson(res, 404, { message: 'Seite nicht gefunden.' });
     return;
+  }
+
+  if (pathname === "/public/pusat/talk.html") {
+    if (require("./lib/runtimeEnv").isProduction()) {
+      sendJson(res, 404, { message: "Seite nicht gefunden." });
+      return;
+    }
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    );
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), payment=(), usb=()");
   }
 
   sendFile(res, filePath);

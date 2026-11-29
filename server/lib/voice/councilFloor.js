@@ -5,7 +5,7 @@
  */
 const path = require("path");
 const { ids, getAgent } = require("../buzzardNative/core/identityRegistry");
-const { acceptHeardCommand, heardGate } = require("./commandCatalog");
+const { acceptHeardCommand, heardGate, foldCommand } = require("./commandCatalog");
 const { canUse } = require("../buzzardNative/core/capabilityRegistry");
 const { isSalesEnabled } = require("../salesMode");
 
@@ -100,7 +100,7 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
     return poses;
   }
 
-  return {
+  const floor = {
     ok: true,
     join(userId) {
       if (room.closed) return { ok: false, code: "MEETING_CLOSED" };
@@ -294,6 +294,60 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
           utterance = command;
         }
         if (!utterance.trim()) return { ok: false, code: "UTTERANCE_REQUIRED", heard, ...blocked, meetingUntouched: untouched() };
+        if (foldCommand(utterance) === "toplantıyı başlat") {
+          room.mic = null;
+          const started = floor.run();
+          return {
+            ok: started.ok === true,
+            code: started.ok ? "MEETING_STARTED" : started.code,
+            turns: started.turns || 0,
+            heard,
+            utterance,
+            audio: started.ok === true,
+            purchased: false,
+            salesEnabled: isSalesEnabled(),
+            channel: "meeting",
+            meetingUntouched: untouched(),
+            carrier: false,
+            internet: false,
+            phoneLine: "BLOCKED_EXTERNAL",
+            digitalHuman: false,
+            photoreal: false,
+            realCharacter: false,
+          };
+        }
+        if (foldCommand(utterance) === "rapor sun") {
+          if (!room.ran) return { ok: false, code: "MEETING_REQUIRED", heard, utterance, ...blocked, meetingUntouched: untouched() };
+          const sentence = `Pusat ${room.transcript.length} kayitli raporu okur.`;
+          const spoken = speakNatural({ text: sentence, lang: "tr", agentId: "pusat", turkish: true });
+          if (!spoken.ok || !(spoken.bytes > 44)) {
+            return { ok: false, code: spoken.code || "TTS_FAILED", heard, utterance, ...blocked, meetingUntouched: untouched() };
+          }
+          const face = faceOf("pusat", spoken.wav, "speaking");
+          return {
+            ok: face.peakJaw > 0,
+            code: face.peakJaw > 0 ? "REPORT_READ" : "SILENT_AUDIO",
+            audio: face.peakJaw > 0,
+            agentId: "pusat",
+            sentence,
+            bytes: spoken.bytes,
+            ownVoice: spoken.ownVoice === true,
+            sharedVoice: spoken.sharedVoice === true,
+            reports: room.transcript.length,
+            heard,
+            utterance,
+            purchased: false,
+            salesEnabled: isSalesEnabled(),
+            channel: "private",
+            meetingUntouched: untouched(),
+            carrier: false,
+            internet: false,
+            phoneLine: "BLOCKED_EXTERNAL",
+            digitalHuman: false,
+            photoreal: false,
+            realCharacter: false,
+          };
+        }
         const orch = createOrchestrator({ dbPath });
         let decision;
         try {
@@ -410,6 +464,7 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
     },
     snapshot,
   };
+  return floor;
 }
 
 module.exports = { openCouncilFloor, acceptHeardCommand, heardGate };

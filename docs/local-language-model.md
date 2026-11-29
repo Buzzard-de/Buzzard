@@ -50,4 +50,6 @@ Yerel WebRTC oturumunda `dtls` yalnızca iki tarafın bağlantı durumu `connect
 
 27 Kasım 2026 yedinci devam: komut, duyulan metin aynı komutsa kabul edilir. Canora emre ile okunan katalog cümlelerinin bir kısmı Whisper small tarafından doğru yazıldı. Antalia kısa komutları doğru yazılmadı. Üye dosyası yalnızca doğrulamadan sonra ayrı bir köke yazılır. Yüklenen iskelet ve ağız morph'u fotogerçek insan sayılmaz.
 
+29 Kasım 2026: yazılan "toplantıyı başlat" mevcut katı çalıştırır. "rapor sun" toplantı yoksa okunmaz. Toplantı varsa Pusat kayıt sayısını okur ve tutanağa yeni satır eklemez.
+
 Avatar önizlemesi ses genliğine bağlı authored mesh’tir ve gerçek karakter değildir. Üye `.gltf` veya `.glb` dosyası `data/models/avatars/` altında yoksa durum `BLOCKED_ASSET`. Yüklenen dosya da fotogerçekçi yüz veya taranmış beden sayılmaz. İnternet WebRTC görüşmesi iki ayrı uç gerektirir. coturn paketi kurulu değilse durum `BLOCKED_EXTERNAL` kalır. SIP laboratuvarı operatör hattı değildir.

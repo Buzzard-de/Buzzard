@@ -20,7 +20,9 @@ const VISUAL = Object.freeze([
 const PROFILES = Object.freeze({
   pusat: Object.freeze({
     agentId: "pusat",
-    avatar: "/council/pusat.png",
+    avatar: "/council/pusat-body.png",
+    portrait: "/council/pusat.png",
+    body: "data/models/avatars/pusat.gltf",
     voiceId: "pusat_voice_unassigned",
     personality: "coordinator_neutral",
     behavior: "routes_only",
@@ -131,13 +133,15 @@ function openSession({ actorId, profileKey, lang = "tr" } = {}) {
     profileKey,
     agentId: who.agentId,
     avatar: who.avatar,
+    portrait: who.portrait || null,
+    body: who.body || null,
     voiceId: who.voiceId,
     lang,
     state: "open",
     engine: "digital_body",
   };
   sessions.set(id, row);
-  return { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, lang, audio: false, rendered: false };
+  return { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, portrait: who.portrait || null, body: who.body || null, lang, audio: false, rendered: false };
 }
 
 function session(id) {

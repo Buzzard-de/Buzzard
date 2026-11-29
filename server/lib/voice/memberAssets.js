@@ -29,6 +29,10 @@ function portraitPath(agentId) {
   return path.join(process.cwd(), "public", "council", `${String(agentId || "").replaceAll("_", "-")}.png`);
 }
 
+function figurePath(agentId) {
+  return path.join(process.cwd(), "public", "council", `${String(agentId || "").replaceAll("_", "-")}-body.png`);
+}
+
 function fileFacts(file) {
   if (!file || !fs.existsSync(file)) return { present: false, bytes: 0, file: null };
   const stat = fs.statSync(file);
@@ -44,6 +48,8 @@ function memberAssetRegistry() {
     const voiceOwned = voice.present && path.basename(voice.file) === `${agentId}.onnx` && voice.bytes > 1024;
     const avatarOwned = loaded.ok === true && path.basename(avatar.file).startsWith(`${agentId}.`);
     const portrait = fileFacts(portraitPath(agentId));
+    const figure = fileFacts(figurePath(agentId));
+    const photograph = avatarOwned && loaded.kind === "photograph";
     return {
       agentId,
       personalVoice: voiceOwned ? "PARTIAL" : "BLOCKED_ASSET",
@@ -59,6 +65,8 @@ function memberAssetRegistry() {
       avatarFormat: avatarOwned ? loaded.format : null,
       previewMesh: avatarOwned !== true,
       portrait: portrait.present ? `/${portrait.file.replace(/^public\//, "")}` : null,
+      figure: figure.present ? `/${figure.file.replace(/^public\//, "")}` : null,
+      photograph,
       realCharacter: false,
       photoreal: false,
       digitalHuman: false,

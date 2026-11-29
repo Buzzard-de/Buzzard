@@ -64,7 +64,9 @@ describe("council live speech and media", () => {
     expect(sinanVoice.languageMatch).toBe(false);
     const assets = councilAssets();
     expect(assets).toHaveLength(17);
-    expect(assets.every((row) => row.personalVoice === "BLOCKED_ASSET" && row.avatarAsset === "BLOCKED_ASSET")).toBe(true);
+    expect(assets.every((row) => row.personalVoice === "BLOCKED_ASSET")).toBe(true);
+    expect(assets.filter((row) => row.agentId !== "pusat").every((row) => row.avatarAsset === "BLOCKED_ASSET")).toBe(true);
+    expect(assets.find((row) => row.agentId === "pusat").avatarAsset).toBe("PARTIAL");
     expect(assets.every((row) => row.productIsPersonal === false && row.turkishPersonal === false && row.cloneAuthorized === false)).toBe(true);
     expect(assets.find((row) => row.agentId === "sinan_bey").officialReference).toBe("public/council/sinan-bey-official-voice-v1.m4a");
     expect(assets.filter((row) => row.speech)).toHaveLength(12);

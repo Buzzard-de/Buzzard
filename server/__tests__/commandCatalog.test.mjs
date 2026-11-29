@@ -25,7 +25,9 @@ describe("command catalog and member files", () => {
   it("stores only a validated member file and keeps a rig from being a photoreal person", () => {
     const registry = memberAssetRegistry();
     expect(registry).toHaveLength(17);
-    expect(registry.every((row) => row.personalVoice === "BLOCKED_ASSET" && row.avatarAsset === "BLOCKED_ASSET" && row.ownVoice === false)).toBe(true);
+    expect(registry.every((row) => row.personalVoice === "BLOCKED_ASSET" && row.ownVoice === false)).toBe(true);
+    expect(registry.filter((row) => row.agentId !== "pusat").every((row) => row.avatarAsset === "BLOCKED_ASSET")).toBe(true);
+    expect(registry.find((row) => row.agentId === "pusat")).toMatchObject({ avatarAsset: "PARTIAL", photograph: true, photoreal: false, digitalHuman: false });
     const root = mkdtempSync(path.join(os.tmpdir(), "buzzard-asset-"));
     const empty = stageMemberAsset({ agentId: "esat_bey", kind: "voice", bytes: Buffer.alloc(64), root, license: "UNSTATED" });
     expect(empty).toMatchObject({ ok: false, stored: false, ownVoice: false });

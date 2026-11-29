@@ -21,6 +21,7 @@ function characterRig(data, file, format) {
   if (!data.asset?.version || meshes.length < 1) return { ok: false };
   const names = meshes.flatMap((mesh) => morphNames(mesh));
   const skins = Array.isArray(data.skins) ? data.skins.length : 0;
+  const extras = data.extras && typeof data.extras === "object" ? data.extras : {};
   return {
     ok: true,
     version: data.asset.version,
@@ -29,6 +30,9 @@ function characterRig(data, file, format) {
     morphTargets: names,
     file: path.basename(file),
     format,
+    kind: extras.kind || null,
+    views: Array.isArray(data.images) ? data.images.map((image) => image.uri).filter(Boolean) : [],
+    sources: Array.isArray(extras.sources) ? extras.sources.map((item) => String(item)) : [],
   };
 }
 
@@ -171,6 +175,9 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
   const avatarError = requestedMissing || (assetFile && !loaded.ok) ? "AVATAR_LOAD_FAILED" : (loaded.ok ? null : "AVATAR_FILE_MISSING");
   const portraitDisk = path.join(process.cwd(), "public", "council", `${String(agentId).replaceAll("_", "-")}.png`);
   const portrait = fs.existsSync(portraitDisk) ? `/council/${path.basename(portraitDisk)}` : null;
+  const figureDisk = path.join(process.cwd(), "public", "council", `${String(agentId).replaceAll("_", "-")}-body.png`);
+  const figure = fs.existsSync(figureDisk) ? `/council/${path.basename(figureDisk)}` : null;
+  const photograph = loaded.kind === "photograph";
   const ended = frames.length > 0 && frames[frames.length - 1].jaw === 0;
   const speakingNow = false;
   return {
@@ -208,11 +215,15 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
     headPitch: shown.pitch || 0,
     previewMotion: true,
     is3d: loaded.ok === true,
-    authored: true,
+    authored: photograph !== true,
     scannedBody: false,
     css: false,
     digitalHuman: false,
     photoreal: false,
+    photograph,
+    figure,
+    views: photograph ? loaded.views : [],
+    sources: photograph ? loaded.sources : [],
     portrait,
     lipSync: pose === "speaking" && moved,
     speaking: speakingNow,

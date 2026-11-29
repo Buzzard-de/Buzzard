@@ -28,6 +28,8 @@ function faceOf(agentId, wav, state) {
     assetStatus: face.assetStatus,
     avatarError: face.avatarError || null,
     portrait: face.portrait || null,
+    photograph: face.photograph === true,
+    figure: face.figure || null,
   };
 }
 
@@ -163,6 +165,8 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
           digitalHuman: poses[agentId].digitalHuman === true,
           photoreal: false,
           css: false,
+          photograph: poses[agentId].photograph === true,
+          figure: poses[agentId].figure || null,
           assetStatus: poses[agentId].assetStatus,
           onlySpeaker: speaking.length === 1 && speaking[0] === agentId,
           listenerJaw: Math.max(0, ...Object.entries(poses).filter(([id]) => id !== agentId).map(([, face]) => face.peakJaw || 0)),
@@ -232,6 +236,8 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
         lipSync: face.lipSync === true,
         peakJaw: face.peakJaw,
         previewMesh: face.previewMesh === true,
+        photograph: face.photograph === true,
+        figure: face.figure || null,
         assetStatus: face.assetStatus,
         heard: heard ? { ok: heard.ok === true, code: heard.code, transcript: heard.transcript, replaced: heard.replaced === true, paid: heard.paid === true } : null,
       };

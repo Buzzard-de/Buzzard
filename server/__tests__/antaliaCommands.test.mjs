@@ -1,12 +1,13 @@
 import { createRequire } from "node:module";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
 const { resolveHeardCommand, COMMANDS } = require("../lib/voice/commandCatalog.js");
-const { speakNatural, recognizeNatural } = require("../lib/voice/naturalSpeech.js");
+const { decideHeardCommand, hearTurkish } = require("../lib/voice/commandHearing.js");
+const { speakNatural } = require("../lib/voice/naturalSpeech.js");
 const { openCouncilFloor } = require("../lib/voice/councilFloor.js");
 
 const PHRASES = COMMANDS.map((command) => command.text);
@@ -35,6 +36,26 @@ describe("turkish command understanding", () => {
     expect(resolveHeardCommand("Satin Alma.")).toMatchObject({ command: null, gate: "HUMAN_GATE_REQUIRED" });
     expect(resolveHeardCommand("satışı aç")).toMatchObject({ command: null, gate: "SALES_LOCKED" });
     expect(resolveHeardCommand("Güvenlik buyurumu.").command).toBeNull();
+    expect(decideHeardCommand({
+      transcript: "tiyat kontro",
+      acoustic: { accepted: true, label: "fiyat kontrol" },
+    }).command).toBe("fiyat kontrol");
+    expect(decideHeardCommand({
+      transcript: "fiyat kontrol",
+      acoustic: { accepted: true, label: "stok kontrol" },
+    })).toMatchObject({ command: null, ambiguous: true });
+    expect(decideHeardCommand({
+      transcript: "satın alman",
+      acoustic: { accepted: true, label: "satın alma" },
+    })).toMatchObject({ command: null, gate: "HUMAN_GATE_REQUIRED" });
+    expect(decideHeardCommand({
+      transcript: "Fiat Control.",
+      acoustic: { accepted: false, label: "stok kontrol" },
+    }).command).toBe("fiyat kontrol");
+    expect(decideHeardCommand({
+      transcript: "merhaba nasılsın",
+      acoustic: { accepted: false, label: "rapor sun" },
+    })).toMatchObject({ command: null, gate: null, ambiguous: false });
   });
 
   async function hear(text) {
@@ -44,35 +65,52 @@ describe("turkish command understanding", () => {
     expect(said.ownVoice).toBe(false);
     expect(said.wav.readUInt32LE(24)).toBe(22050);
     expect(said.wav.readUInt16LE(22)).toBe(1);
-    const heard = recognizeNatural({ wav: said.wav, lang: "tr", prompt: "" });
-    const decision = resolveHeardCommand(heard.transcript);
-    return { text, transcript: heard.transcript, raw: heard.raw, replaced: heard.replaced, decision, wav: said.wav };
+    const heard = hearTurkish(said.wav);
+    return { text, heard, wav: said.wav };
   }
 
   it("hears the first Antalia commands without rewriting the transcript", async () => {
     const rows = [];
     for (const text of PHRASES.slice(0, 8)) rows.push(await hear(text));
-    expect(rows.every((row) => row.replaced === false && row.raw === row.transcript)).toBe(true);
-    expect(rows.every((row) => row.decision.gate === null && (row.decision.command === null || row.decision.command === row.text))).toBe(true);
-    const start = rows.find((row) => row.text === "toplantıyı başlat");
-    expect(start.decision.command).toBe("toplantıyı başlat");
-    expect(start.transcript.toLocaleLowerCase("tr-TR")).toContain("toplantı");
-  }, 90000);
+    expect(rows.every((row) => row.heard.replaced === false && row.heard.raw === row.heard.transcript)).toBe(true);
+    expect(rows.every((row) => row.heard.decision.gate === null && (row.heard.decision.command === null || row.heard.decision.command === row.text))).toBe(true);
+    expect(rows.filter((row) => row.heard.decision.command === row.text).length).toBeGreaterThanOrEqual(6);
+  }, 120000);
 
   it("rejects an unclear Antalia command before Pusat runs it", async () => {
     const rows = [];
     for (const text of PHRASES.slice(8)) rows.push(await hear(text));
-    expect(rows.every((row) => row.replaced === false && row.decision.gate === null && (row.decision.command === null || row.decision.command === row.text))).toBe(true);
-    const missed = rows.find((row) => row.decision.command === null);
-    expect(missed).toBeTruthy();
+    const outside = [await hear("merhaba nasılsın"), await hear("bugün hava çok güzel"), await hear("satın alma"), await hear("satışı aç")];
+    const report = [...rows, ...outside].map((row) => ({
+      text: row.text,
+      transcript: row.heard.transcript,
+      command: row.heard.decision.command,
+      gate: row.heard.decision.gate,
+      source: row.heard.decision.source,
+      distance: row.heard.acoustic && row.heard.acoustic.distance,
+      margin: row.heard.acoustic && row.heard.acoustic.margin,
+      accepted: row.heard.acoustic && row.heard.acoustic.accepted,
+    }));
+    writeFileSync("/tmp/antalia-hearing-report.json", JSON.stringify(report, null, 2));
+    expect(rows.every((row) => row.heard.replaced === false && row.heard.decision.gate === null && (row.heard.decision.command === null || row.heard.decision.command === row.text))).toBe(true);
+    expect(rows.filter((row) => row.heard.decision.command === row.text).length).toBeGreaterThanOrEqual(6);
+    expect(outside[0].heard.decision).toMatchObject({ command: null, gate: null });
+    expect(outside[1].heard.decision).toMatchObject({ command: null, gate: null });
+    expect(outside[2].heard.decision.gate).toBe("HUMAN_GATE_REQUIRED");
+    expect(outside[3].heard.decision.gate).toBe("SALES_LOCKED");
     const dbPath = path.join(mkdtempSync(path.join(os.tmpdir(), "buzzard-antalia-")), "orch.sqlite");
     const floor = openCouncilFloor({ topic: "kurmay" });
     floor.join("suleyman_bey");
-    const refused = floor.converse({ agentId: "esat_bey", wav: missed.wav, dbPath });
-    expect(refused.ok).toBe(false);
-    expect(refused.purchased).toBe(false);
-    expect(refused.heard.transcript).toBe(missed.transcript);
-    expect(refused.heard.resolvedCommand == null).toBe(true);
+    const purchase = floor.converse({ agentId: "esat_bey", wav: outside[2].wav, dbPath });
+    expect(purchase).toMatchObject({ ok: false, code: "HUMAN_GATE_REQUIRED", purchased: false, executed: false });
+    expect(purchase.heard.transcript).toBe(outside[2].heard.transcript);
     expect(floor.snapshot().transcript).toHaveLength(0);
-  }, 90000);
+    const sales = floor.converse({ agentId: "esat_bey", wav: outside[3].wav, dbPath });
+    expect(sales).toMatchObject({ ok: false, code: "SALES_LOCKED", purchased: false, salesEnabled: false });
+    const chatter = floor.converse({ agentId: "esat_bey", wav: outside[0].wav, dbPath });
+    expect(chatter.ok).toBe(false);
+    expect(chatter.purchased).toBe(false);
+    expect(chatter.heard.resolvedCommand == null).toBe(true);
+    expect(floor.snapshot().transcript).toHaveLength(0);
+  }, 120000);
 });

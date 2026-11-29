@@ -263,7 +263,8 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
       const seat = seats.get(agentId);
       room.mic = "private";
       try {
-        const { speakNatural, recognizeNatural } = require("./naturalSpeech");
+        const { speakNatural } = require("./naturalSpeech");
+        const { hearTurkish } = require("./commandHearing");
         const { createOrchestrator } = require("../pusat/orchestrator");
         let heard = null;
         let utterance = text == null ? "" : String(text);
@@ -271,24 +272,26 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
           if (!Buffer.isBuffer(wav) || wav.length < 1000) {
             return { ok: false, code: "AUDIO_EMPTY", ...blocked, meetingUntouched: untouched() };
           }
-          heard = recognizeNatural({ wav, lang: "tr", prompt: "", scores: true });
+          const turkish = hearTurkish(wav);
+          const resolved = turkish.decision || resolveHeardCommand(turkish.transcript);
           heard = {
-            ok: heard.ok === true,
-            code: heard.code,
-            transcript: heard.transcript,
-            replaced: heard.replaced === true,
+            ok: turkish.ok === true,
+            code: turkish.code,
+            transcript: turkish.transcript,
+            raw: turkish.raw,
+            replaced: false,
             paid: false,
-            minTokenProbability: heard.minTokenProbability,
-            model: heard.model,
+            model: turkish.model,
+            acoustic: turkish.acoustic,
+            resolvedCommand: resolved.command,
+            source: resolved.source,
             executed: false,
           };
-          const resolved = resolveHeardCommand(heard.transcript);
-          heard.resolvedCommand = resolved.command;
           if (resolved.gate || resolved.ambiguous) {
             return { ok: false, code: resolved.gate || "AMBIGUOUS", heard, executed: false, purchased: false, ...blocked, meetingUntouched: untouched() };
           }
           if (!resolved.command) {
-            const code = heard.ok && heard.transcript ? "HEARD_NOT_COMMAND" : (heard.code || "STT_FAILED");
+            const code = turkish.transcript ? "HEARD_NOT_COMMAND" : (turkish.code || "STT_FAILED");
             return { ok: false, code, heard, executed: false, ...blocked, meetingUntouched: untouched() };
           }
           utterance = resolved.command;

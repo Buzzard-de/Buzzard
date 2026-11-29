@@ -19,6 +19,11 @@ OFFICE = ROOT / "public" / "council" / "pusat-office"
 # Stature is not written in the photographs. The suit's span in the standing
 # frame is used only as a ratio. 1.78 m is an assumed scale, not a measurement.
 STATURE = 1.78
+MORPHS = ["jawOpen", "mouthSmile", "eyeBlinkLeft", "eyeBlinkRight", "browUp", "mouthFunnel", "viseme_aa"]
+# Upper six then lower six, screen left to screen right. These are adult
+# anterior ratios, scaled to the measured lip line. They are not a cast.
+UPPER_TEETH = ((7.6, 10.0), (6.6, 9.0), (8.6, 10.5), (8.6, 10.5), (6.6, 9.0), (7.6, 10.0))
+LOWER_TEETH = ((7.0, 9.5), (6.0, 8.5), (5.4, 8.0), (5.4, 8.0), (6.0, 8.5), (7.0, 9.5))
 
 
 def sample_color(path, pred):
@@ -307,8 +312,7 @@ def build_human(builder):
     count = len(positions)
     joints = np.zeros((count, 4), dtype=np.uint8)
     weights = np.zeros((count, 4), dtype=np.float32)
-    names = ["jawOpen", "mouthSmile", "eyeBlinkLeft", "eyeBlinkRight", "browUp", "mouthFunnel", "viseme_aa"]
-    deltas = {name: np.zeros((count, 3), dtype=np.float32) for name in names}
+    deltas = {name: np.zeros((count, 3), dtype=np.float32) for name in MORPHS}
     for index, (x, y, z) in enumerate(local):
         jaw_blend = 1 if y < -0.03 and z > 0 else 0
         joints[index, 0] = jaw if jaw_blend else head
@@ -329,10 +333,10 @@ def build_human(builder):
         if -0.036 < y < -0.008 and abs(x) < 0.03 and z > 0.05:
             deltas["mouthFunnel"][index] = (-0.35 * x, 0, 0.008)
             deltas["viseme_aa"][index] = (0, -0.02, 0.006)
-    for name in names:
+    for name in MORPHS:
         if float(np.abs(deltas[name]).max()) < 0.005:
             raise SystemExit(f"empty morph {name}")
-    builder.mesh("head", positions, indices, joints, weights, head_m, [(name, deltas[name]) for name in names], uvs)
+    builder.mesh("head", positions, indices, joints, weights, head_m, [(name, deltas[name]) for name in MORPHS], uvs)
 
     def ball(name, center, radius, material, bone, slices=8):
         verts = []
@@ -808,8 +812,273 @@ def standing_cutout():
     return cut
 
 
+def measure_mouth(cut):
+    """Lip line from the standing photograph. The mouth is closed, so no tooth is sampled."""
+    rgb = cut[:, :, :3]
+    alpha = cut[:, :, 3] > 128
+    height, width = alpha.shape
+    lum = rgb.mean(axis=2)
+    red = rgb[:, :, 0].astype(np.int16)
+    green = rgb[:, :, 1].astype(np.int16)
+    skin = alpha & (red > 90) & (red < 230) & (red > green + 8)
+    band = int(height * 0.30)
+    rows, cols = np.where(skin[:band])
+    if len(cols) < 80:
+        raise SystemExit("mouth: face skin was not found")
+    face_y0, face_y1 = int(rows.min()), int(rows.max())
+    face_x0, face_x1 = int(cols.min()), int(cols.max())
+    cx = int(np.median(cols))
+    half = max(12, int((face_x1 - face_x0) * 0.22))
+    mid = (face_y0 + face_y1) // 2
+    best = None
+    x_lo, x_hi = max(0, cx - half), min(width, cx + half)
+    for y in range(max(4, mid), min(height - 5, face_y1 - 6)):
+        valley = (lum[y - 4, x_lo:x_hi] + lum[y + 4, x_lo:x_hi]) * 0.5 - lum[y, x_lo:x_hi]
+        score = float(valley.mean())
+        if best is None or score > best[0]:
+            best = (score, y)
+    if best is None or best[0] < 8:
+        raise SystemExit("mouth: lip line was not found")
+    slit_y = int(best[1])
+    strong = []
+    for x in range(max(0, cx - half * 2), min(width, cx + half * 2)):
+        if not alpha[min(height - 1, slit_y), x]:
+            continue
+        local = None
+        for y in range(slit_y - 8, slit_y + 9):
+            if y - 3 < 0 or y + 3 >= height:
+                continue
+            score = float((lum[y - 3, x] + lum[y + 3, x]) * 0.5 - lum[y, x])
+            if local is None or score > local[0]:
+                local = (score, y)
+        if local and local[0] > 18 and abs(local[1] - slit_y) <= 6:
+            strong.append(x)
+    if len(strong) < 8:
+        raise SystemExit("mouth: lip line is too short")
+    x0, x1 = int(strong[0]), int(strong[-1])
+    face_w = face_x1 - face_x0
+    if not (0.25 * face_w < (x1 - x0) < 0.75 * face_w):
+        raise SystemExit(f"mouth: lip width {x1 - x0}px does not fit the face")
+    lip = rgb[slit_y + 5:slit_y + 14, x0:x1].mean(axis=(0, 1)) / 255.0
+    slit = rgb[max(0, slit_y - 1):slit_y + 2, x0:x1].mean(axis=(0, 1)) / 255.0
+    return {
+        "x0": x0,
+        "x1": x1,
+        "y": slit_y,
+        "faceWidth": face_w,
+        "lip": [float(v) for v in lip],
+        "slit": [float(v) for v in slit],
+    }
+
+
+def _world_point(px, py, center_x, height, z=0.0):
+    pixel = STATURE / float(height)
+    return (
+        (float(px) - center_x) * pixel,
+        STATURE * (1.0 - float(py) / float(height - 1)),
+        float(z),
+    )
+
+
+def _rigid_skin(count, bone):
+    joints = np.zeros((count, 4), dtype=np.uint8)
+    weights = np.zeros((count, 4), dtype=np.float32)
+    joints[:, 0] = bone
+    weights[:, 0] = 1
+    return joints, weights
+
+
+def _morph_stack(count, jaw_delta=None):
+    deltas = {name: np.zeros((count, 3), dtype=np.float32) for name in MORPHS}
+    if jaw_delta is not None:
+        deltas["jawOpen"][:] = jaw_delta
+        deltas["viseme_aa"][:] = np.asarray(jaw_delta, dtype=np.float32) * 0.15
+    return [(name, deltas[name]) for name in MORPHS]
+
+
+def _box_faces(origin, size):
+    """Outward faces. The +z face uses the same winding as the photograph."""
+    x0, y0, z0 = origin
+    x1 = x0 + size[0]
+    y1 = y0 + size[1]
+    z1 = z0 + size[2]
+    # Each quad is top-left, top-right, bottom-left, bottom-right as seen from outside.
+    quads = (
+        ((x0, y1, z1), (x1, y1, z1), (x0, y0, z1), (x1, y0, z1)),
+        ((x1, y1, z0), (x0, y1, z0), (x1, y0, z0), (x0, y0, z0)),
+        ((x0, y1, z0), (x0, y1, z1), (x0, y0, z0), (x0, y0, z1)),
+        ((x1, y1, z1), (x1, y1, z0), (x1, y0, z1), (x1, y0, z0)),
+        ((x0, y1, z0), (x1, y1, z0), (x0, y1, z1), (x1, y1, z1)),
+        ((x0, y0, z1), (x1, y0, z1), (x0, y0, z0), (x1, y0, z0)),
+    )
+    positions = []
+    indices = []
+    for quad in quads:
+        start = len(positions)
+        positions.extend(quad)
+        indices.extend((start, start + 2, start + 1, start + 1, start + 2, start + 3))
+    return positions, indices
+
+
+def add_oral_cavity(builder, mouth, center_x, height, head_bone):
+    """Twelve front teeth and a cavity sized to the measured closed lip line."""
+    pixel = STATURE / float(height)
+    width_px = mouth["x1"] - mouth["x0"]
+    span_px = width_px * 0.86
+    unit = span_px / sum(ratio for ratio, _height in UPPER_TEETH)
+    central_h = 10.5 * unit
+    open_px = central_h * 0.95
+    lift_px = central_h * 0.50
+    overbite_px = central_h * 0.16
+    open_m = open_px * pixel
+    lip = np.array(mouth["lip"], dtype=np.float64)
+    enamel = (0.82 * np.array([0.87, 0.81, 0.72]) + 0.18 * lip).tolist()
+    gum = np.clip(lip * np.array([1.04, 0.90, 0.88]), 0, 1).tolist()
+    cavity = np.clip(np.array(mouth["slit"]) * 0.22, 0, 1).tolist()
+    tongue_color = [0.55, 0.28, 0.30]
+    enamel_m = builder.material("enamel", enamel)
+    gum_m = builder.material("gum", gum)
+    cavity_m = builder.material("cavity", cavity)
+    tongue_m = builder.material("tongue", tongue_color)
+    thickness = max(0.003, 8.6 * unit * pixel * 0.45)
+
+    def place_arch(spec, incisal_at, downward, z_bias):
+        positions = []
+        indices = []
+        ratio_sum = sum(ratio for ratio, _crown in spec)
+        arch_px = span_px if spec is UPPER_TEETH else span_px * ratio_sum / sum(ratio for ratio, _crown in UPPER_TEETH)
+        slot_unit = arch_px / ratio_sum
+        cursor = (mouth["x0"] + mouth["x1"]) * 0.5 - arch_px * 0.5
+        mid = (mouth["x0"] + mouth["x1"]) * 0.5
+        half = span_px * 0.5
+        for ratio, crown_h in spec:
+            slot = ratio * slot_unit
+            tooth_w = slot * 0.97
+            h_px = crown_h * unit
+            cx = cursor + slot * 0.5
+            along = (cx - mid) / half
+            z_front = -0.004 - 0.003 * along * along + z_bias
+            left = cx - tooth_w * 0.5
+            # Centrals hang slightly lower than laterals. Canines sit between them.
+            if ratio > 8:
+                hang = 2.4
+            elif ratio >= 7:
+                hang = 1.1
+            else:
+                hang = 0.0
+            if downward:
+                py_top = incisal_at(cx) - overbite_px
+                py_bottom = py_top + h_px
+            else:
+                py_bottom = incisal_at(cx) + hang
+                py_top = py_bottom - h_px
+            y_top = _world_point(0, py_top, center_x, height)[1]
+            y_bottom = _world_point(0, py_bottom, center_x, height)[1]
+            origin = (
+                _world_point(left, 0, center_x, height)[0],
+                min(y_top, y_bottom),
+                z_front - thickness,
+            )
+            size = (tooth_w * pixel, abs(y_top - y_bottom), thickness)
+            block, faces = _box_faces(origin, size)
+            shift = len(positions)
+            positions.extend(block)
+            # A small incisal taper. A deep taper becomes a fang once the lip covers the gum half.
+            pinch = 0.10 if ratio >= 7 else 0.05
+            edge_y = min(item[1] for item in positions[shift:]) if not downward else max(item[1] for item in positions[shift:])
+            tooth_xs = [item[0] for item in positions[shift:]]
+            mid_tooth = (min(tooth_xs) + max(tooth_xs)) * 0.5
+            for index in range(shift, len(positions)):
+                px, py, pz = positions[index]
+                if abs(py - edge_y) < 1e-6:
+                    positions[index] = (mid_tooth + (px - mid_tooth) * (1.0 - pinch), py, pz)
+            indices.extend(index + shift for index in faces)
+            cursor += slot
+        return positions, indices
+
+    def lip_y(_px):
+        return float(mouth["y"]) + 1.0
+
+    upper_pos, upper_idx = place_arch(UPPER_TEETH, lip_y, False, 0.0)
+    lower_pos, lower_idx = place_arch(LOWER_TEETH, lip_y, True, -0.002)
+    # The lip slides farther than the jaw, so the lower crowns come into view.
+    drop = (0, -open_m * 0.58, 0.001)
+    builder.mesh("teeth_upper", upper_pos, upper_idx, *_rigid_skin(len(upper_pos), head_bone), enamel_m, _morph_stack(len(upper_pos)))
+    builder.mesh("teeth_lower", lower_pos, lower_idx, *_rigid_skin(len(lower_pos), head_bone), enamel_m, _morph_stack(len(lower_pos), drop))
+
+    def band(name, py_a, py_b, z_front, morph):
+        x_left = mouth["x0"] + width_px * 0.12
+        x_right = mouth["x1"] - width_px * 0.12
+        y0 = _world_point(0, py_a, center_x, height)[1]
+        y1 = _world_point(0, py_b, center_x, height)[1]
+        origin = (_world_point(x_left, 0, center_x, height)[0], min(y0, y1), z_front - 0.001)
+        size = ((x_right - x_left) * pixel, abs(y0 - y1), 0.0015)
+        positions, indices = _box_faces(origin, size)
+        builder.mesh(name, positions, indices, *_rigid_skin(len(positions), head_bone), gum_m, _morph_stack(len(positions), morph))
+
+    band("gums_upper", lip_y(0) - central_h * 1.05, lip_y(0) - central_h * 0.72, -0.0035, None)
+    band("gums_lower", lip_y(0) + overbite_px + central_h * 0.72, lip_y(0) + overbite_px + central_h * 1.05, -0.0055, drop)
+
+    wall_top = lip_y(0) - central_h - lift_px
+    wall_bottom = lip_y(0) + open_px + central_h * 0.4
+    y0 = _world_point(0, wall_top, center_x, height)[1]
+    y1 = _world_point(0, wall_bottom, center_x, height)[1]
+    x_left = mouth["x0"] + 2
+    x_right = mouth["x1"] - 2
+    origin = (_world_point(x_left, 0, center_x, height)[0], min(y0, y1), -0.020)
+    size = ((x_right - x_left) * pixel, abs(y0 - y1), 0.001)
+    positions, indices = _box_faces(origin, size)
+    palate_y = _world_point(0, lip_y(0) - central_h, center_x, height)[1]
+    palate = [
+        (_world_point(x_left, 0, center_x, height)[0], palate_y, -0.004),
+        (_world_point(x_right, 0, center_x, height)[0], palate_y, -0.004),
+        (_world_point(x_left, 0, center_x, height)[0], palate_y, -0.020),
+        (_world_point(x_right, 0, center_x, height)[0], palate_y, -0.020),
+    ]
+    shift = len(positions)
+    positions.extend(palate)
+    indices.extend((shift, shift + 2, shift + 1, shift + 1, shift + 2, shift + 3))
+    builder.mesh("mouth_cavity", positions, indices, *_rigid_skin(len(positions), head_bone), cavity_m, _morph_stack(len(positions)))
+
+    tongue_center = np.array(_world_point((mouth["x0"] + mouth["x1"]) * 0.5, mouth["y"] + 3, center_x, height, -0.011))
+    radii = (span_px * pixel * 0.28, open_m * 0.22, 0.010)
+    positions = []
+    slices = 8
+    for ring in range(slices + 1):
+        phi = ring / slices * math.pi
+        for step_i in range(slices):
+            theta = step_i / slices * math.tau
+            positions.append(tongue_center + np.array([
+                math.sin(phi) * math.cos(theta) * radii[0],
+                math.cos(phi) * radii[1],
+                math.sin(phi) * math.sin(theta) * radii[2],
+            ]))
+    indices = []
+    for ring in range(slices):
+        for step_i in range(slices):
+            a = ring * slices + step_i
+            b = ring * slices + (step_i + 1) % slices
+            c = a + slices
+            d = b + slices
+            indices.extend((a, c, b, b, c, d))
+    builder.mesh("tongue", positions, indices, *_rigid_skin(len(positions), head_bone), tongue_m, _morph_stack(len(positions), drop))
+    return {
+        "widthPx": int(width_px),
+        "widthMetres": round(width_px * pixel, 4),
+        "openMetres": round(open_m, 4),
+        "liftPx": round(lift_px, 2),
+        "teeth": 12,
+        "enamel": [round(v, 3) for v in enamel],
+        "gum": [round(float(v), 3) for v in gum],
+        "cavity": [round(float(v), 3) for v in cavity],
+        "tongue": tongue_color,
+        "scannedTeeth": False,
+    }
+
+
 def add_photo_figure(builder):
     cut = standing_cutout()
+    mouth = measure_mouth(cut)
     height, width, _ = cut.shape
     alpha = cut[:, :, 3] > 128
     step = 4
@@ -818,26 +1087,45 @@ def add_photo_figure(builder):
     index_of = {}
     positions = []
     uvs = []
+    kinds = []
     front = []
     back = []
     opaque_rows, opaque_cols = np.where(alpha)
     center_x = float(opaque_cols.mean())
     pixel = STATURE / float(height)
     chin = int(height * 0.18)
+    slit_y = float(mouth["y"])
+    span_px = (mouth["x1"] - mouth["x0"]) * 0.86
+    unit = span_px / sum(ratio for ratio, _height in UPPER_TEETH)
+    open_px = 10.5 * unit * 0.95
+    lift_px = 10.5 * unit * 0.50
+    mid_x = (mouth["x0"] + mouth["x1"]) * 0.5
+    half_w = (mouth["x1"] - mouth["x0"]) * 0.5
 
-    def vertex(py, px):
-        key = (py, px)
+    def opening_scale(px):
+        taper = abs(float(px) - mid_x) / half_w
+        return max(0.22, 1.0 - 0.78 * taper * taper)
+
+    def lateral(px):
+        if mouth["x0"] <= px <= mouth["x1"]:
+            return 1.0
+        gap = min(abs(px - mouth["x0"]), abs(px - mouth["x1"]))
+        return max(0.0, 1.0 - gap / 16.0)
+
+    def vertex(py, px, kind="grid", z=None):
+        key = (py, px, kind) if kind != "grid" else (py, px)
         if key in index_of:
             return index_of[key]
         x = (px - center_x) * pixel
         y = STATURE * (1.0 - py / float(height - 1))
-        depth = 0.0
-        if py > chin:
+        depth = 0.0 if z is None else z
+        if z is None and py > chin:
             half = max(8.0, float(alpha[min(py, height - 1)].sum()) * 0.5)
             depth = 0.025 * max(0.0, 1.0 - ((px - center_x) / half) ** 2)
         index_of[key] = len(positions)
         positions.append((x, y, depth))
         uvs.append((px / float(width - 1), 1.0 - py / float(height - 1)))
+        kinds.append((float(px), float(py), kind))
         return index_of[key]
 
     for py in ys:
@@ -845,23 +1133,92 @@ def add_photo_figure(builder):
             block = alpha[py:py + step, px:px + step]
             if block.mean() < 0.55:
                 continue
+            crosses = px < mouth["x1"] and px + step > mouth["x0"] and py < slit_y < py + step
             a = vertex(py, px)
             b = vertex(py, px + step)
             c = vertex(py + step, px)
             d = vertex(py + step, px + step)
+            if crosses:
+                continue
             front.extend((a, c, b, b, c, d))
             back.extend((a, b, c, b, d, c))
+    cover = []
+    px = mouth["x0"]
+    top_row = int(slit_y // step) * step
+    while px <= mouth["x1"]:
+        uv_top = max(0, int(slit_y) - 1)
+        uv_bottom = min(height - 1, int(slit_y) + 3)
+        upper = vertex(top_row - 1, px, "cover", 0.003)
+        # Rest pose keeps a lip-coloured cover on the opened grid cell.
+        # Both edges carry the same jaw delta, so the cover slides off as one piece.
+        lower = vertex(top_row + step + 1, px, "cover", 0.003)
+        positions[upper] = _world_point(px, top_row - 1, center_x, height, 0.003)
+        positions[lower] = _world_point(px, top_row + step + 1, center_x, height, 0.003)
+        uvs[upper] = (px / float(width - 1), 1.0 - uv_top / float(height - 1))
+        uvs[lower] = (px / float(width - 1), 1.0 - uv_bottom / float(height - 1))
+        cover.append((upper, lower))
+        px += 2
+    for (upper, lower), (upper_r, lower_r) in zip(cover, cover[1:]):
+        front.extend((upper, lower, upper_r, upper_r, lower, lower_r))
     if len(positions) > 65000:
         raise SystemExit("figure mesh exceeds one index buffer")
     count = len(positions)
     joints, weights, motion = skin_figure(builder, positions)
+    reach = open_px + 10.5 * unit
+    deltas = {name: np.zeros((count, 3), dtype=np.float32) for name in MORPHS}
+    for index, (px, py, kind) in enumerate(kinds):
+        side = lateral(px)
+        if side <= 0:
+            continue
+        scale = opening_scale(px) * side
+        drop = open_px * scale * pixel
+        if kind == "cover":
+            deltas["jawOpen"][index] = (0, -drop, 0)
+        elif py > slit_y:
+            dist = py - slit_y
+            if dist <= 8:
+                influence = 1.0
+            elif dist < reach:
+                influence = max(0.0, 1.0 - (dist - 8) / (reach - 8))
+            else:
+                influence = 0.0
+            if influence > 0:
+                deltas["jawOpen"][index] = (0, -drop * influence, 0)
+        elif slit_y - py < lift_px + 6:
+            dist = slit_y - py
+            influence = 1.0 if dist <= 4 else max(0.0, 1.0 - (dist - 4) / lift_px)
+            if influence > 0:
+                deltas["jawOpen"][index] = (0, lift_px * scale * pixel * influence, 0)
+        if abs(py - slit_y) < 12 and scale < 0.85:
+            sign = -1.0 if px < mid_x else 1.0
+            deltas["mouthSmile"][index] = (sign * 0.004 * side, 0.005 * side, 0)
+            deltas["mouthFunnel"][index] = (-sign * 0.004 * side, 0, 0.001 * side)
+    if float(np.abs(deltas["jawOpen"]).max()) < 0.008:
+        raise SystemExit("figure jaw morph did not open the measured mouth")
+    for name in MORPHS:
+        if name == "jawOpen":
+            continue
+        if name in ("mouthSmile", "mouthFunnel") and float(np.abs(deltas[name]).max()) < 0.001:
+            raise SystemExit(f"figure morph {name} is empty")
+        if name == "viseme_aa":
+            deltas[name] = deltas["jawOpen"] * 0.15
+    targets = [(name, deltas[name]) for name in MORPHS]
     texture = len(builder.images)
     builder.images.append("pusat-figure.png")
     front_m = builder.material("figure_front", [1, 1, 1], texture=texture, alpha_mode="MASK")
     back_m = builder.material("figure_back", [0.07, 0.07, 0.08])
-    builder.mesh("figure", positions, front, joints, weights, front_m, uvs=uvs)
-    builder.mesh("figure_back", positions, back, joints, weights, back_m, uvs=uvs)
-    return {"pixels": int(alpha.sum()), "vertices": count, "width": width, "height": height, "motion": motion}
+    builder.mesh("figure", positions, front, joints, weights, front_m, targets, uvs=uvs)
+    builder.mesh("figure_back", positions, back, joints, weights, back_m, targets, uvs=uvs)
+    head_bone = next(index for index, joint in enumerate(builder.joints) if joint["name"] == "head")
+    oral = add_oral_cavity(builder, mouth, center_x, height, head_bone)
+    return {
+        "pixels": int(alpha.sum()),
+        "vertices": count,
+        "width": width,
+        "height": height,
+        "motion": motion,
+        "mouth": oral,
+    }
 
 
 def skin_figure(builder, positions):
@@ -1000,6 +1357,70 @@ def prove_skinning(builder):
     }
 
 
+def wire_mouth_clips(builder):
+    """The talk clip opens the photograph and the lower teeth together."""
+    nodes = ("figure", "figure_back", "teeth_lower", "gums_lower", "tongue")
+    for clip in builder.animations:
+        weights = clip.get("weights") or {}
+        if "head" not in weights:
+            continue
+        for name in nodes:
+            weights[name] = weights["head"]
+        clip["weights"] = weights
+
+
+def prove_mouth(builder):
+    by_name = {mesh["name"]: mesh for mesh in builder.meshes}
+    for name in ("teeth_upper", "teeth_lower", "gums_upper", "gums_lower", "mouth_cavity", "tongue", "figure"):
+        if name not in by_name:
+            raise SystemExit(f"missing {name}")
+    upper = by_name["teeth_upper"]
+    lower = by_name["teeth_lower"]
+    if len(upper["positions"]) != 144 or len(lower["positions"]) != 144:
+        raise SystemExit("expected twelve box teeth")
+    up = upper["positions"]
+    lo = lower["positions"]
+    if float(up[:, 2].max()) >= 0 or float(lo[:, 2].max()) >= -0.001:
+        raise SystemExit("teeth are not behind the photograph")
+    if float(lo[:, 0].max() - lo[:, 0].min()) > float(up[:, 0].max() - up[:, 0].min()) + 0.002:
+        raise SystemExit("lower arch is wider than the upper arch")
+    if float(up[:, 1].mean()) <= float(lo[:, 1].mean()):
+        raise SystemExit("upper teeth are not above the lower teeth")
+    upper_edge = float(up[:, 1].min())
+    lower_edge = float(lo[:, 1].max())
+    if lower_edge < upper_edge:
+        raise SystemExit("closed bite has no overbite")
+    jaw = dict(lower["targets"])["jawOpen"]
+    if float(jaw[:, 1].max()) > -0.008:
+        raise SystemExit("lower teeth do not drop with the jaw")
+    if float(np.abs(dict(upper["targets"])["jawOpen"]).max()) > 1e-8:
+        raise SystemExit("upper teeth moved with the jaw")
+    figure = by_name["figure"]
+    figure_jaw = dict(figure["targets"])["jawOpen"]
+    if float(figure_jaw[:, 1].max()) < 0.004 or float(figure_jaw[:, 1].min()) > -0.008:
+        raise SystemExit("lips did not part")
+    tri = up[np.asarray(upper["indices"][:3], dtype=int)]
+    normal = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+    if float(normal[2]) <= 0:
+        raise SystemExit("tooth front face points away from the camera")
+    talk = next(clip for clip in builder.animations if clip["name"] == "talk")
+    for name in ("figure", "teeth_lower", "gums_lower", "tongue"):
+        if name not in talk.get("weights", {}):
+            raise SystemExit(f"talk does not open {name}")
+    cover_hit = np.where((np.abs(figure["positions"][:, 2] - 0.003) < 1e-4) & (figure["positions"][:, 1] > 1.52))[0]
+    if len(cover_hit) < 8:
+        raise SystemExit("lip cover is missing")
+    cover = figure["positions"][cover_hit]
+    if abs(upper_edge - float(np.median(cover[:, 1]))) > 0.02:
+        raise SystemExit("upper teeth sit away from the lip line")
+    head = next(index for index, joint in enumerate(builder.joints) if joint["name"] == "head")
+    if not np.all(figure["joints"][cover_hit, 0] == head) or float(figure["weights"][cover_hit, 0].min()) < 0.99:
+        raise SystemExit("lip cover is not bound to the head")
+    if int(upper["joints"][0, 0]) != head:
+        raise SystemExit("teeth are not bound to the head")
+    return {"openMetres": round(float(-jaw[0, 1]), 4), "overbiteMetres": round(lower_edge - upper_edge, 4)}
+
+
 def main():
     human = Builder()
     colours = build_human(human)
@@ -1007,6 +1428,8 @@ def main():
     for mesh in human.meshes:
         mesh["shown"] = False
     figure = add_photo_figure(human)
+    wire_mouth_clips(human)
+    mouth_proof = prove_mouth(human)
     pack_glb(human, AVATAR / "pusat.glb", {
         "kind": "skinned_human",
         "scannedBody": False,
@@ -1025,7 +1448,9 @@ def main():
             "the photograph is skinned to the same skeleton, so idle, breathe, head turn, gesture, walk and sit move it",
             "a large bend shears the flat photograph; the side profile is still not measured",
             "turning the figure shows the edge, not a measured profile",
-            "teeth, ears and the fingers in the pockets are only what that one photograph shows",
+            "ears and the fingers in the pockets are only what that one photograph shows",
+            "the twelve front teeth and the mouth cavity are sized to the measured closed lip line",
+            "enamel, gums and the tongue are not in the photographs; the mouth is closed in every view",
         ],
     }, skinned=True)
     old = AVATAR / "pusat.gltf"
@@ -1047,7 +1472,7 @@ def main():
             "the meeting table sits in the photographed rear-right zone; exact gaps are estimated",
         ],
     }, skinned=False)
-    print(json.dumps({"human": proof, "figure": figure, "colours": colours, "officeMeshes": [mesh["name"] for mesh in office.meshes]}, indent=2))
+    print(json.dumps({"human": proof, "figure": figure, "mouth": mouth_proof, "colours": colours, "officeMeshes": [mesh["name"] for mesh in office.meshes]}, indent=2))
 
 
 if __name__ == "__main__":

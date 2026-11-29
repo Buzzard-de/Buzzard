@@ -56,6 +56,15 @@ describe("Pusat skinned human", () => {
     ]);
     expect(human.clips).toEqual(CLIPS);
     expect(CLIPS.every((clip) => human.played[clip] === true)).toBe(true);
+    expect(human.meshes).toEqual(expect.arrayContaining([
+      "teeth_upper",
+      "teeth_lower",
+      "gums_upper",
+      "gums_lower",
+      "mouth_cavity",
+      "tongue",
+    ]));
+    expect(human.limits.some((line) => line.includes("not in the photographs"))).toBe(true);
     expect(human.scannedBody).toBe(false);
     expect(human.photoreal).toBe(false);
     expect(human.digitalHuman).toBe(false);

@@ -50,6 +50,7 @@ function memberAssetRegistry() {
     const portrait = fileFacts(portraitPath(agentId));
     const figure = fileFacts(figurePath(agentId));
     const photograph = avatarOwned && loaded.kind === "photograph";
+    const skinned = avatarOwned && loaded.kind === "skinned_human";
     return {
       agentId,
       personalVoice: voiceOwned ? "PARTIAL" : "BLOCKED_ASSET",
@@ -67,6 +68,7 @@ function memberAssetRegistry() {
       portrait: portrait.present ? `/${portrait.file.replace(/^public\//, "")}` : null,
       figure: figure.present ? `/${figure.file.replace(/^public\//, "")}` : null,
       photograph,
+      skinned,
       realCharacter: false,
       photoreal: false,
       digitalHuman: false,

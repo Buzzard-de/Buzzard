@@ -1,0 +1,735 @@
+#!/usr/bin/env python3
+"""Build Pusat's skinned body and constructed office.
+
+The photographs supply proportions, colours, and the front of the face.
+They are not a scan. Unseen surfaces stay marked as estimated.
+"""
+import json
+import math
+import struct
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+AVATAR = ROOT / "data" / "models" / "avatars"
+OFFICE = ROOT / "public" / "council" / "pusat-office"
+
+# Stature is not written in the photographs. The suit's span in the standing
+# frame is used only as a ratio. 1.78 m is an assumed scale, not a measurement.
+STATURE = 1.78
+
+
+def sample_color(path, pred):
+    image = np.asarray(Image.open(path).convert("RGB"))
+    hit = pred(image)
+    if not np.any(hit):
+        raise SystemExit(f"no sample in {path}")
+    return [float(v) / 255.0 for v in image[hit].mean(axis=0)]
+
+
+def quat(axis, angle):
+    half = angle * 0.5
+    s = math.sin(half)
+    return (axis[0] * s, axis[1] * s, axis[2] * s, math.cos(half))
+
+
+def qmul(a, b):
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return (
+        aw * bx + ax * bw + ay * bz - az * by,
+        aw * by - ax * bz + ay * bw + az * bx,
+        aw * bz + ax * by - ay * bx + az * bw,
+        aw * bw - ax * bx - ay * by - az * bz,
+    )
+
+
+def mat_from_trs(translation, rotation=(0, 0, 0, 1)):
+    x, y, z, w = rotation
+    matrix = np.array([
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), translation[0]],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), translation[1]],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y), translation[2]],
+        [0, 0, 0, 1],
+    ], dtype=np.float32)
+    return matrix
+
+
+def invert_rigid(matrix):
+    rotation = matrix[:3, :3]
+    translation = matrix[:3, 3]
+    out = np.eye(4, dtype=np.float32)
+    out[:3, :3] = rotation.T
+    out[:3, 3] = -rotation.T @ translation
+    return out
+
+
+class Builder:
+    def __init__(self):
+        self.joints = []
+        self.meshes = []
+        self.animations = []
+        self.materials = []
+        self.images = []
+
+    def joint(self, name, parent, translation, rotation=(0, 0, 0, 1)):
+        index = len(self.joints)
+        self.joints.append({
+            "name": name,
+            "parent": parent,
+            "translation": tuple(float(v) for v in translation),
+            "rotation": tuple(float(v) for v in rotation),
+        })
+        return index
+
+    def material(self, name, color, texture=None):
+        index = len(self.materials)
+        self.materials.append({"name": name, "color": [float(c) for c in color] + [1], "texture": texture})
+        return index
+
+    def mesh(self, name, positions, indices, joints, weights, material, targets=None, uvs=None):
+        self.meshes.append({
+            "name": name,
+            "positions": np.asarray(positions, dtype=np.float32),
+            "indices": np.asarray(indices, dtype=np.uint32),
+            "joints": np.asarray(joints, dtype=np.uint8),
+            "weights": np.asarray(weights, dtype=np.float32),
+            "material": material,
+            "targets": targets or [],
+            "uvs": None if uvs is None else np.asarray(uvs, dtype=np.float32),
+        })
+
+    def globals_at(self, rotations=None, translations=None):
+        rotations = rotations or {}
+        translations = translations or {}
+        out = [None] * len(self.joints)
+        for index, joint in enumerate(self.joints):
+            local = mat_from_trs(
+                translations.get(joint["name"], joint["translation"]),
+                rotations.get(joint["name"], joint["rotation"]),
+            )
+            out[index] = local if joint["parent"] is None else out[joint["parent"]] @ local
+        return out
+
+    def bind_globals(self):
+        return self.globals_at()
+
+
+def weights_for(count, pairs):
+    joints = np.zeros((count, 4), dtype=np.uint8)
+    weights = np.zeros((count, 4), dtype=np.float32)
+    for index, (pair, blend) in enumerate(pairs):
+        joints[index, 0] = pair[0]
+        weights[index, 0] = blend
+        if len(pair) > 1:
+            joints[index, 1] = pair[1]
+            weights[index, 1] = 1 - blend
+        else:
+            weights[index, 0] = 1
+    return joints, weights
+
+
+def add_capsule(builder, name, start, end, radius, material, bone, parent_bone=None, child_bone=None, sides=10):
+    axis = end - start
+    length = float(np.linalg.norm(axis))
+    if length < 1e-5:
+        raise SystemExit(f"empty bone {name}")
+    direction = axis / length
+    helper = np.array([1, 0, 0], dtype=np.float64) if abs(direction[0]) < 0.9 else np.array([0, 1, 0], dtype=np.float64)
+    side = np.cross(direction, helper)
+    side /= np.linalg.norm(side)
+    up = np.cross(side, direction)
+    rings = 6
+    positions = []
+    pairs = []
+    for ring in range(rings + 1):
+        u = ring / rings
+        center = start + axis * u
+        for step in range(sides):
+            theta = step / sides * math.tau
+            offset = (math.cos(theta) * side + math.sin(theta) * up) * radius
+            positions.append(center + offset)
+            if u < 0.18 and parent_bone is not None:
+                pairs.append(((bone, parent_bone), 0.35 + u))
+            elif u > 0.82 and child_bone is not None:
+                pairs.append(((bone, child_bone), 0.85))
+            elif 0.35 < u < 0.65:
+                pairs.append(((bone,), 1))
+            else:
+                pairs.append(((bone,), 1))
+    indices = []
+    for ring in range(rings):
+        for step in range(sides):
+            a = ring * sides + step
+            b = ring * sides + (step + 1) % sides
+            c = a + sides
+            d = b + sides
+            indices.extend((a, c, b, b, c, d))
+    joints, weights = weights_for(len(positions), pairs)
+    builder.mesh(name, positions, indices, joints, weights, material)
+
+
+def build_human(builder):
+    suit = sample_color(ROOT / "public/council/pusat-body.png", lambda image: (
+        (image.mean(axis=2) < 28)
+        & (np.arange(image.shape[0])[:, None] > 480)
+        & (np.arange(image.shape[0])[:, None] < 760)
+        & (np.arange(image.shape[1])[None, :] > 160)
+        & (np.arange(image.shape[1])[None, :] < 420)
+    ))
+    skin = sample_color(AVATAR / "pusat-face.png", lambda image: (
+        (image[:, :, 0] > 130) & (image[:, :, 0] < 210)
+        & (image[:, :, 0] > image[:, :, 1] + 15)
+        & (image[:, :, 1] > image[:, :, 2])
+        & (np.arange(image.shape[0])[:, None] > 180)
+        & (np.arange(image.shape[0])[:, None] < 520)
+        & (np.arange(image.shape[1])[None, :] > 180)
+        & (np.arange(image.shape[1])[None, :] < 460)
+    ))
+    hair = sample_color(AVATAR / "pusat-side.png", lambda image: (
+        (image.mean(axis=2) < 40)
+        & (np.arange(image.shape[0])[:, None] > 20)
+        & (np.arange(image.shape[0])[:, None] < 120)
+    ))
+    skin_m = builder.material("skin", skin, texture=0)
+    suit_m = builder.material("suit", suit)
+    hair_m = builder.material("hair", hair)
+    eye_m = builder.material("eye", [0.93, 0.93, 0.9])
+    builder.images.append("pusat-face.png")
+
+    hips = builder.joint("hips", None, (0, 0.96, 0))
+    spine = builder.joint("spine", hips, (0, 0.12, 0))
+    chest = builder.joint("chest", spine, (0, 0.18, 0))
+    neck = builder.joint("neck", chest, (0, 0.20, 0))
+    head = builder.joint("head", neck, (0, 0.12, 0))
+    jaw = builder.joint("jaw", head, (0, -0.045, 0.02))
+    eye_l = builder.joint("eye_l", head, (-0.032, 0.025, 0.062))
+    eye_r = builder.joint("eye_r", head, (0.032, 0.025, 0.062))
+    clav_l = builder.joint("clavicle_l", chest, (-0.06, 0.14, 0))
+    arm_l = builder.joint("upper_arm_l", clav_l, (-0.14, -0.02, 0))
+    fore_l = builder.joint("forearm_l", arm_l, (0, -0.28, 0))
+    hand_l = builder.joint("hand_l", fore_l, (0, -0.25, 0))
+    clav_r = builder.joint("clavicle_r", chest, (0.06, 0.14, 0))
+    arm_r = builder.joint("upper_arm_r", clav_r, (0.14, -0.02, 0))
+    fore_r = builder.joint("forearm_r", arm_r, (0, -0.28, 0))
+    hand_r = builder.joint("hand_r", fore_r, (0, -0.25, 0))
+    fingers = {}
+    for side, hand in (("l", hand_l), ("r", hand_r)):
+        sign = -1 if side == "l" else 1
+        for order, finger in enumerate(("thumb", "index", "middle", "ring", "pinky")):
+            spread = (order - 2) * 0.018 * sign
+            proximal = builder.joint(f"{finger}_{side}", hand, (spread, -0.03, 0.01 + order * 0.001))
+            distal = builder.joint(f"{finger}_{side}_distal", proximal, (0, -0.035, 0))
+            fingers[f"{finger}_{side}"] = (proximal, distal)
+    thigh_l = builder.joint("thigh_l", hips, (-0.10, -0.04, 0))
+    shin_l = builder.joint("shin_l", thigh_l, (0, -0.44, 0))
+    foot_l = builder.joint("foot_l", shin_l, (0, -0.42, 0.02))
+    thigh_r = builder.joint("thigh_r", hips, (0.10, -0.04, 0))
+    shin_r = builder.joint("shin_r", thigh_r, (0, -0.44, 0))
+    foot_r = builder.joint("foot_r", shin_r, (0, -0.42, 0.02))
+
+    world = builder.bind_globals()
+
+    def at(index):
+        return world[index][:3, 3].astype(np.float64)
+
+    add_capsule(builder, "neck", at(neck), at(head), 0.055, skin_m, neck, chest, head)
+    add_capsule(builder, "torso", at(hips) + np.array([0, 0.02, 0]), at(chest) + np.array([0, 0.12, 0]), 0.16, suit_m, chest, spine, neck)
+    add_capsule(builder, "upper_arm_l", at(arm_l), at(fore_l), 0.045, suit_m, arm_l, clav_l, fore_l)
+    add_capsule(builder, "forearm_l", at(fore_l), at(hand_l), 0.038, suit_m, fore_l, arm_l, hand_l)
+    add_capsule(builder, "hand_l", at(hand_l), at(hand_l) + np.array([0, -0.08, 0.01]), 0.028, skin_m, hand_l, fore_l, None)
+    add_capsule(builder, "upper_arm_r", at(arm_r), at(fore_r), 0.045, suit_m, arm_r, clav_r, fore_r)
+    add_capsule(builder, "forearm_r", at(fore_r), at(hand_r), 0.038, suit_m, fore_r, arm_r, hand_r)
+    add_capsule(builder, "hand_r", at(hand_r), at(hand_r) + np.array([0, -0.08, 0.01]), 0.028, skin_m, hand_r, fore_r, None)
+    add_capsule(builder, "thigh_l", at(thigh_l), at(shin_l), 0.07, suit_m, thigh_l, hips, shin_l)
+    add_capsule(builder, "shin_l", at(shin_l), at(foot_l), 0.05, suit_m, shin_l, thigh_l, foot_l)
+    add_capsule(builder, "foot_l", at(foot_l), at(foot_l) + np.array([0, -0.04, 0.16]), 0.035, suit_m, foot_l, shin_l, None)
+    add_capsule(builder, "thigh_r", at(thigh_r), at(shin_r), 0.07, suit_m, thigh_r, hips, shin_r)
+    add_capsule(builder, "shin_r", at(shin_r), at(foot_r), 0.05, suit_m, shin_r, thigh_r, foot_r)
+    add_capsule(builder, "foot_r", at(foot_r), at(foot_r) + np.array([0, -0.04, 0.16]), 0.035, suit_m, foot_r, shin_r, None)
+    for name, (proximal, distal) in fingers.items():
+        add_capsule(builder, name, at(proximal), at(distal) + (world[distal][:3, :3] @ np.array([0, -0.028, 0])), 0.009, skin_m, proximal, hand_l if name.endswith("_l") else hand_r, distal)
+
+    head_center = at(head)
+    rings, segs = 16, 24
+    positions = []
+    uvs = []
+    local = []
+    for ring in range(rings + 1):
+        phi = ring / rings * math.pi
+        for step in range(segs):
+            theta = step / segs * math.tau
+            x = math.sin(phi) * math.cos(theta) * 0.085
+            y = math.cos(phi) * 0.115
+            z = math.sin(phi) * math.sin(theta) * 0.098
+            if z > 0.045 and abs(x) < 0.022 and -0.02 < y < 0.035:
+                z += 0.014
+            positions.append(head_center + np.array([x, y, z]))
+            local.append((x, y, z))
+            uvs.append((
+                0.50 + (x / 0.17) * 0.28,
+                0.18 + (0.115 - y) / 0.23 * 0.34,
+            ))
+    indices = []
+    for ring in range(rings):
+        for step in range(segs):
+            a = ring * segs + step
+            b = ring * segs + (step + 1) % segs
+            c = a + segs
+            d = b + segs
+            indices.extend((a, c, b, b, c, d))
+    count = len(positions)
+    joints = np.zeros((count, 4), dtype=np.uint8)
+    weights = np.zeros((count, 4), dtype=np.float32)
+    names = ["jawOpen", "mouthSmile", "eyeBlinkLeft", "eyeBlinkRight", "browUp", "mouthFunnel", "viseme_aa"]
+    deltas = {name: np.zeros((count, 3), dtype=np.float32) for name in names}
+    for index, (x, y, z) in enumerate(local):
+        jaw_blend = 1 if y < -0.03 and z > 0 else 0
+        joints[index, 0] = jaw if jaw_blend else head
+        weights[index, 0] = 0.72 if jaw_blend else 1
+        if jaw_blend:
+            joints[index, 1] = head
+            weights[index, 1] = 0.28
+        if y < -0.02 and z > 0.02:
+            deltas["jawOpen"][index] = (0, -0.016, 0.004)
+        if -0.04 < y < -0.008 and z > 0.045 and 0.02 < abs(x) < 0.05:
+            deltas["mouthSmile"][index] = (math.copysign(0.006, x), 0.01, 0)
+        if 0.02 < y < 0.048 and z > 0.05 and x < -0.008:
+            deltas["eyeBlinkLeft"][index] = (0, -0.012, -0.004)
+        if 0.02 < y < 0.048 and z > 0.05 and x > 0.008:
+            deltas["eyeBlinkRight"][index] = (0, -0.012, -0.004)
+        if 0.05 < y < 0.078 and z > 0.035:
+            deltas["browUp"][index] = (0, 0.008, 0.002)
+        if -0.036 < y < -0.008 and abs(x) < 0.03 and z > 0.05:
+            deltas["mouthFunnel"][index] = (-0.35 * x, 0, 0.008)
+            deltas["viseme_aa"][index] = (0, -0.02, 0.006)
+    for name in names:
+        if float(np.abs(deltas[name]).max()) < 0.005:
+            raise SystemExit(f"empty morph {name}")
+    builder.mesh("head", positions, indices, joints, weights, skin_m, [(name, deltas[name]) for name in names], uvs)
+
+    def ball(name, center, radius, material, bone, slices=8):
+        verts = []
+        for ring in range(slices + 1):
+            phi = ring / slices * math.pi
+            for step in range(slices):
+                theta = step / slices * math.tau
+                verts.append(center + np.array([
+                    math.sin(phi) * math.cos(theta),
+                    math.cos(phi),
+                    math.sin(phi) * math.sin(theta),
+                ]) * radius)
+        idx = []
+        for ring in range(slices):
+            for step in range(slices):
+                a = ring * slices + step
+                b = ring * slices + (step + 1) % slices
+                c = a + slices
+                d = b + slices
+                idx.extend((a, c, b, b, c, d))
+        pairs = [((bone,), 1) for _ in verts]
+        joints_b, weights_b = weights_for(len(verts), pairs)
+        builder.mesh(name, verts, idx, joints_b, weights_b, material)
+
+    ball("eye_l", at(eye_l), 0.012, eye_m, eye_l)
+    ball("eye_r", at(eye_r), 0.012, eye_m, eye_r)
+    ball("bun", head_center + np.array([0, 0.03, -0.09]), 0.045, hair_m, head)
+
+    def rot_keys(times, angles, axis=(1, 0, 0)):
+        return times, [quat(axis, angle) for angle in angles]
+
+    builder.animations.append({
+        "name": "idle",
+        "rotations": {"spine": rot_keys([0, 2, 4], [0, 0.03, 0])},
+    })
+    builder.animations.append({
+        "name": "breathe",
+        "rotations": {"chest": rot_keys([0, 1.6, 3.2], [0, 0.045, 0])},
+    })
+    builder.animations.append({
+        "name": "head_turn",
+        "rotations": {"head": rot_keys([0, 0.8, 1.6], [0, 0.5, -0.5], (0, 1, 0))},
+    })
+    builder.animations.append({
+        "name": "blink",
+        "weights": {"head": ([0, 0.12, 0.24], [[0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]])},
+    })
+    builder.animations.append({
+        "name": "look",
+        "rotations": {
+            "eye_l": rot_keys([0, 0.6, 1.2], [0, 0.35, -0.35], (0, 1, 0)),
+            "eye_r": rot_keys([0, 0.6, 1.2], [0, 0.35, -0.35], (0, 1, 0)),
+        },
+    })
+    builder.animations.append({
+        "name": "gesture",
+        "rotations": {
+            "upper_arm_l": rot_keys([0, 0.8], [0, -0.7]),
+            "forearm_l": rot_keys([0, 0.8], [0, -0.5]),
+        },
+    })
+    builder.animations.append({
+        "name": "fingers",
+        "rotations": {f"index_{side}": rot_keys([0, 0.5], [0, 0.9]) for side in ("l", "r")},
+    })
+    builder.animations.append({
+        "name": "expression",
+        "weights": {"head": ([0, 0.4], [[0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0.4, 0, 0]])},
+    })
+    builder.animations.append({
+        "name": "talk",
+        "weights": {"head": ([0, 0.16, 0.32], [[0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0.2, 0.7], [0, 0, 0, 0, 0, 0, 0]])},
+    })
+    walk_times = [0, 0.25, 0.5, 0.75, 1]
+    builder.animations.append({
+        "name": "walk",
+        "translations": {"hips": (walk_times, [(0, 0.96, step * 0.35) for step in range(5)])},
+        "rotations": {
+            "thigh_l": rot_keys(walk_times, [0.4, -0.4, 0.4, -0.4, 0.4]),
+            "thigh_r": rot_keys(walk_times, [-0.4, 0.4, -0.4, 0.4, -0.4]),
+            "shin_l": rot_keys(walk_times, [0.2, 0.7, 0.2, 0.0, 0.2]),
+            "shin_r": rot_keys(walk_times, [0.2, 0.0, 0.2, 0.7, 0.2]),
+        },
+    })
+    builder.animations.append({
+        "name": "sit",
+        "translations": {"hips": ([0, 1.2], [(0, 0.96, 0), (0, 0.52, 0)])},
+        "rotations": {
+            "thigh_l": rot_keys([0, 1.2], [0, -1.35]),
+            "thigh_r": rot_keys([0, 1.2], [0, -1.35]),
+            "shin_l": rot_keys([0, 1.2], [0, 1.45]),
+            "shin_r": rot_keys([0, 1.2], [0, 1.45]),
+        },
+    })
+    return {"suit": suit, "skin": skin, "hair": hair}
+
+
+def build_office(builder):
+    image = np.asarray(Image.open(OFFICE / "desk.png").convert("RGB"))
+    gold = [float(v) / 255 for v in image[700:760, 760:900].mean(axis=(0, 1))]
+    floor_m = builder.material("floor", [0.08, 0.07, 0.06])
+    wall_m = builder.material("wall", [0.05, 0.05, 0.06])
+    glass_m = builder.material("glass", [0.45, 0.62, 0.78])
+    desk_m = builder.material("desk", gold)
+    cloth_m = builder.material("cloth", [0.10, 0.07, 0.05])
+    wood_m = builder.material("wood", [0.18, 0.11, 0.05])
+
+    def box(name, center, size, material):
+        cx, cy, cz = center
+        sx, sy, sz = (value / 2 for value in size)
+        corners = []
+        for z in (-sz, sz):
+            for y in (-sy, sy):
+                for x in (-sx, sx):
+                    corners.append((cx + x, cy + y, cz + z))
+        # 8 corners, 12 triangles via the standard cube faces
+        faces = [
+            (0, 2, 3, 1),
+            (4, 5, 7, 6),
+            (0, 1, 5, 4),
+            (2, 6, 7, 3),
+            (0, 4, 6, 2),
+            (1, 3, 7, 5),
+        ]
+        positions = []
+        indices = []
+        for face in faces:
+            start = len(positions)
+            for corner in face:
+                positions.append(corners[corner])
+            indices.extend((start, start + 1, start + 2, start, start + 2, start + 3))
+        count = len(positions)
+        builder.mesh(name, positions, indices, np.zeros((count, 4), np.uint8), np.zeros((count, 4), np.float32), material)
+
+    radius = 4.2
+    floor_pts = []
+    for step in range(8):
+        angle = step / 8 * math.tau + math.pi / 8
+        floor_pts.append((math.cos(angle) * radius, 0, math.sin(angle) * radius))
+    positions = [(0, 0, 0)] + floor_pts
+    indices = []
+    for step in range(8):
+        indices.extend((0, 1 + step, 1 + (step + 1) % 8))
+    count = len(positions)
+    builder.mesh("floor", positions, indices, np.zeros((count, 4), np.uint8), np.zeros((count, 4), np.float32), floor_m)
+    wall_pos = []
+    wall_idx = []
+    window_pos = []
+    window_idx = []
+    for step in range(8):
+        a = floor_pts[step]
+        b = floor_pts[(step + 1) % 8]
+        base = len(wall_pos)
+        wall_pos.extend((a, b, (b[0], 3.1, b[2]), (a[0], 3.1, a[2])))
+        wall_idx.extend((base, base + 1, base + 2, base, base + 2, base + 3))
+        if step % 2 == 0:
+            inset_a = (a[0] * 0.98, 0.8, a[2] * 0.98)
+            inset_b = (b[0] * 0.98, 0.8, b[2] * 0.98)
+            start = len(window_pos)
+            window_pos.extend((inset_a, inset_b, (inset_b[0], 2.6, inset_b[2]), (inset_a[0], 2.6, inset_a[2])))
+            window_idx.extend((start, start + 1, start + 2, start, start + 2, start + 3))
+    count = len(wall_pos)
+    builder.mesh("wall", wall_pos, wall_idx, np.zeros((count, 4), np.uint8), np.zeros((count, 4), np.float32), wall_m)
+    count = len(window_pos)
+    builder.mesh("window", window_pos, window_idx, np.zeros((count, 4), np.uint8), np.zeros((count, 4), np.float32), glass_m)
+    box("desk", (0, 0.74, 0.35), (2.3, 0.08, 1.05), desk_m)
+    box("chair", (0, 0.55, -0.85), (0.62, 0.9, 0.62), cloth_m)
+    box("sofa", (0, 0.4, 2.6), (2.1, 0.55, 0.8), cloth_m)
+    box("bookshelf", (-3.3, 1.1, 0.2), (0.45, 2.2, 2.4), wood_m)
+    box("meeting_table", (2.4, 0.74, -1.6), (1.8, 0.08, 0.9), desk_m)
+    box("meeting_chair", (2.4, 0.45, -0.9), (0.5, 0.8, 0.5), cloth_m)
+    builder.animations.append({
+        "name": "camera_tour",
+        "translations": {"camera": ([0, 2, 4, 6], [(0, 1.6, 6.2), (5.6, 1.6, 0), (-5.6, 1.6, 0), (0, 7.6, 0.2)])},
+    })
+    builder.animations.append({
+        "name": "walk_to_desk",
+        "translations": {"pusat_anchor": ([0, 3], [(0, 0, 3.4), (0, 0, 1.15)])},
+    })
+    builder.animations.append({
+        "name": "sit",
+        "translations": {"pusat_anchor": ([0, 1.5], [(0, 0, 1.15), (0, 0, -0.85)])},
+    })
+
+
+def pack_glb(builder, path, extras, skinned):
+    blobs = []
+    views = []
+    accessors = []
+
+    def push(array, component, kind, target=None):
+        array = np.asarray(array)
+        if kind == "SCALAR":
+            array = array.reshape(-1)
+        raw = np.ascontiguousarray(array).tobytes()
+        offset = sum(len(blob) for blob in blobs)
+        pad = (4 - (len(raw) % 4)) % 4
+        blobs.append(raw + b"\x00" * pad)
+        view = {"buffer": 0, "byteOffset": offset, "byteLength": len(raw)}
+        if target:
+            view["target"] = target
+        views.append(view)
+        acc = {
+            "bufferView": len(views) - 1,
+            "componentType": component,
+            "count": int(array.shape[0]),
+            "type": kind,
+        }
+        if kind == "VEC3" and array.shape[1] == 3 and component == 5126:
+            acc["min"] = array.min(axis=0).astype(float).tolist()
+            acc["max"] = array.max(axis=0).astype(float).tolist()
+        accessors.append(acc)
+        return len(accessors) - 1
+
+    nodes = []
+    for joint in builder.joints:
+        node = {"name": joint["name"], "translation": list(joint["translation"])}
+        if joint["rotation"] != (0, 0, 0, 1):
+            node["rotation"] = list(joint["rotation"])
+        nodes.append(node)
+    for index, joint in enumerate(builder.joints):
+        if joint["parent"] is None:
+            continue
+        nodes[joint["parent"]].setdefault("children", []).append(index)
+
+    mesh_defs = []
+    mesh_nodes = []
+    for mesh in builder.meshes:
+        attributes = {"POSITION": push(mesh["positions"], 5126, "VEC3", 34962)}
+        if mesh["uvs"] is not None:
+            attributes["TEXCOORD_0"] = push(mesh["uvs"], 5126, "VEC2", 34962)
+        if skinned and float(mesh["weights"].sum()) > 0:
+            attributes["JOINTS_0"] = push(mesh["joints"], 5121, "VEC4", 34962)
+            attributes["WEIGHTS_0"] = push(mesh["weights"], 5126, "VEC4", 34962)
+        primitive = {
+            "attributes": attributes,
+            "indices": push(mesh["indices"].astype(np.uint16), 5123, "SCALAR", 34963),
+            "material": mesh["material"],
+        }
+        if mesh["targets"]:
+            primitive["targets"] = [{"POSITION": push(delta, 5126, "VEC3", 34962)} for _name, delta in mesh["targets"]]
+            mesh_def = {
+                "name": mesh["name"],
+                "primitives": [primitive],
+                "extras": {"targetNames": [name for name, _delta in mesh["targets"]]},
+            }
+        else:
+            mesh_def = {"name": mesh["name"], "primitives": [primitive]}
+        mesh_defs.append(mesh_def)
+        node = {"name": mesh["name"], "mesh": len(mesh_defs) - 1}
+        if skinned and float(mesh["weights"].sum()) > 0:
+            node["skin"] = 0
+        mesh_nodes.append(node)
+
+    extra_nodes = []
+    if not skinned:
+        extra_nodes.append({"name": "camera", "translation": [0, 1.6, 6.2]})
+        extra_nodes.append({"name": "pusat_anchor", "translation": [0, 0, 3.4]})
+
+    ibms = None
+    if skinned:
+        worlds = builder.bind_globals()
+        ibms = np.stack([invert_rigid(world).T.reshape(-1) for world in worlds]).astype(np.float32)
+
+    images = [{"uri": uri, "mimeType": "image/png"} for uri in builder.images]
+    textures = [{"source": index} for index in range(len(images))]
+    materials = []
+    for material in builder.materials:
+        pbr = {"baseColorFactor": material["color"], "metallicFactor": 0.05, "roughnessFactor": 0.7}
+        if material["texture"] is not None:
+            pbr["baseColorTexture"] = {"index": material["texture"]}
+        materials.append({"name": material["name"], "pbrMetallicRoughness": pbr})
+
+    all_nodes = nodes + mesh_nodes + extra_nodes
+    joint_index = {joint["name"]: index for index, joint in enumerate(builder.joints)}
+    mesh_index = {node["name"]: len(builder.joints) + index for index, node in enumerate(mesh_nodes)}
+    extra_index = {node["name"]: len(builder.joints) + len(mesh_nodes) + index for index, node in enumerate(extra_nodes)}
+
+    def node_for(name, path_name):
+        if path_name == "weights":
+            return mesh_index[name]
+        if name in joint_index:
+            return joint_index[name]
+        return extra_index[name]
+
+    animations = []
+    for clip in builder.animations:
+        channels = []
+        samplers = []
+        for path_name, tracks in (("rotation", clip.get("rotations", {})), ("translation", clip.get("translations", {})), ("weights", clip.get("weights", {}))):
+            for node_name, (times, values) in tracks.items():
+                samplers.append({
+                    "input": push(np.asarray(times, dtype=np.float32), 5126, "SCALAR"),
+                    "output": push(np.asarray(values, dtype=np.float32), 5126, "VEC4" if path_name == "rotation" else ("VEC3" if path_name == "translation" else "SCALAR")),
+                    "interpolation": "LINEAR",
+                })
+                channels.append({"sampler": len(samplers) - 1, "target": {"node": node_for(node_name, path_name), "path": path_name}})
+        animations.append({"name": clip["name"], "samplers": samplers, "channels": channels})
+
+    skin_accessor = None
+    if skinned:
+        skin_accessor = push(ibms.reshape(-1, 16), 5126, "MAT4")
+    blob = b"".join(blobs)
+    gltf = {
+        "asset": {"version": "2.0", "generator": "buzzard-pusat-stage1"},
+        "extras": extras,
+        "scene": 0,
+        "scenes": [{"nodes": [0] + list(range(len(builder.joints), len(all_nodes)))}],
+        "nodes": all_nodes,
+        "meshes": mesh_defs,
+        "materials": materials,
+        "animations": animations,
+        "buffers": [{"byteLength": len(blob)}],
+        "bufferViews": views,
+        "accessors": accessors,
+    }
+    if images:
+        gltf["images"] = images
+        gltf["textures"] = textures
+    if skinned:
+        gltf["skins"] = [{
+            "name": "pusat",
+            "joints": list(range(len(builder.joints))),
+            "inverseBindMatrices": skin_accessor,
+        }]
+    text = json.dumps(gltf, separators=(",", ":")).encode("utf8")
+    text += b" " * ((4 - len(text) % 4) % 4)
+    binary = blob + b"\x00" * ((4 - len(blob) % 4) % 4)
+    total = 12 + 8 + len(text) + 8 + len(binary)
+    header = struct.pack("<4sII", b"glTF", 2, total)
+    path.write_bytes(header + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(binary), b"BIN\x00") + binary)
+
+
+def prove_skinning(builder):
+    worlds = builder.bind_globals()
+    ibms = [invert_rigid(world) for world in worlds]
+    forearm = next(mesh for mesh in builder.meshes if mesh["name"] == "forearm_l")
+    chosen = None
+    for index, (joint, weight) in enumerate(zip(forearm["joints"], forearm["weights"])):
+        if int(joint[0]) == builder.joints.index(next(item for item in builder.joints if item["name"] == "forearm_l")) and weight[0] > 0.99:
+            chosen = index
+            break
+    if chosen is None:
+        raise SystemExit("no isolated forearm vertex")
+    bone = int(forearm["joints"][chosen, 0])
+    position = np.array([*forearm["positions"][chosen], 1], dtype=np.float32)
+    rest = worlds[bone] @ ibms[bone] @ position
+    if np.linalg.norm(rest[:3] - position[:3]) > 1e-3:
+        raise SystemExit(f"bind skinning failed {np.linalg.norm(rest[:3] - position[:3])}")
+    bent = builder.globals_at(rotations={"forearm_l": quat((1, 0, 0), -0.8)})
+    moved = bent[bone] @ ibms[bone] @ position
+    if np.linalg.norm(moved[:3] - rest[:3]) < 0.02:
+        raise SystemExit("forearm rotation did not move the limb")
+    upper = next(mesh for mesh in builder.meshes if mesh["name"] == "upper_arm_l")
+    upper_bone = next(index for index, joint in enumerate(builder.joints) if joint["name"] == "upper_arm_l")
+    stable = None
+    for index, (joint, weight) in enumerate(zip(upper["joints"], upper["weights"])):
+        if int(joint[0]) == upper_bone and weight[0] > 0.99:
+            stable = index
+            break
+    up_pos = np.array([*upper["positions"][stable], 1], dtype=np.float32)
+    before = worlds[upper_bone] @ ibms[upper_bone] @ up_pos
+    after = bent[upper_bone] @ ibms[upper_bone] @ up_pos
+    if np.linalg.norm(before[:3] - after[:3]) > 1e-3:
+        raise SystemExit("forearm rotation leaked into the upper arm")
+    head = next(mesh for mesh in builder.meshes if mesh["name"] == "head")
+    jaw = head["targets"][0][1]
+    brow = head["targets"][4][1]
+    jaw_index = int(np.abs(jaw).max(axis=1).argmax())
+    if np.abs(jaw[jaw_index]).max() < 0.01 or np.abs(brow[jaw_index]).max() > 0:
+        raise SystemExit("jaw morph is not local to the mouth")
+    return {
+        "vertices": int(sum(len(mesh["positions"]) for mesh in builder.meshes)),
+        "triangles": int(sum(len(mesh["indices"]) // 3 for mesh in builder.meshes)),
+        "joints": len(builder.joints),
+        "forearmMotion": float(np.linalg.norm(moved[:3] - rest[:3])),
+    }
+
+
+def main():
+    human = Builder()
+    colours = build_human(human)
+    proof = prove_skinning(human)
+    pack_glb(human, AVATAR / "pusat.glb", {
+        "kind": "skinned_human",
+        "scannedBody": False,
+        "photoreal": False,
+        "digitalHuman": False,
+        "sources": [
+            "public/council/pusat-body.png",
+            "public/council/pusat.png",
+            "public/council/pusat-reference.png",
+        ],
+        "limits": [
+            "stature scale is assumed; the photographs have no measured height",
+            "nose bridge, ears, teeth and pocketed fingers are not resolved",
+            "the face texture is a front projection of the portrait, not a scan wrap",
+            "the bun is present in the side and back photographs; its volume is estimated",
+        ],
+    }, skinned=True)
+    old = AVATAR / "pusat.gltf"
+    if old.exists():
+        old.unlink()
+    office = Builder()
+    build_office(office)
+    pack_glb(office, OFFICE / "room.glb", {
+        "kind": "constructed_room",
+        "scannedRoom": False,
+        "photoreal": False,
+        "sources": [
+            "public/council/pusat-office/sheet.png",
+            "public/council/pusat-office/desk.png",
+        ],
+        "estimated": [
+            "metres are scaled from the desk, not from a measured drawing",
+            "ceiling services and the backs of the shelves are outside the photographs",
+            "the meeting table sits in the photographed rear-right zone; exact gaps are estimated",
+        ],
+    }, skinned=False)
+    print(json.dumps({"human": proof, "colours": colours, "officeMeshes": [mesh["name"] for mesh in office.meshes]}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

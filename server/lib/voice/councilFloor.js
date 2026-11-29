@@ -29,6 +29,7 @@ function faceOf(agentId, wav, state) {
     avatarError: face.avatarError || null,
     portrait: face.portrait || null,
     photograph: face.photograph === true,
+    skinned: face.skinned === true,
     figure: face.figure || null,
   };
 }
@@ -166,6 +167,7 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
           photoreal: false,
           css: false,
           photograph: poses[agentId].photograph === true,
+          skinned: poses[agentId].skinned === true,
           figure: poses[agentId].figure || null,
           assetStatus: poses[agentId].assetStatus,
           onlySpeaker: speaking.length === 1 && speaking[0] === agentId,
@@ -237,6 +239,7 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
         peakJaw: face.peakJaw,
         previewMesh: face.previewMesh === true,
         photograph: face.photograph === true,
+        skinned: face.skinned === true,
         figure: face.figure || null,
         assetStatus: face.assetStatus,
         heard: heard ? { ok: heard.ok === true, code: heard.code, transcript: heard.transcript, replaced: heard.replaced === true, paid: heard.paid === true } : null,

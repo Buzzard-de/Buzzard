@@ -22,9 +22,10 @@ const PROFILES = Object.freeze({
     agentId: "pusat",
     avatar: "/council/pusat-body.png",
     portrait: "/council/pusat.png",
-    body: "data/models/avatars/pusat.gltf",
+    body: "data/models/avatars/pusat.glb",
     office: "/council/pusat-office/desk.png",
     officeSheet: "/council/pusat-office/sheet.png",
+    room: "public/council/pusat-office/room.glb",
     voiceId: "pusat_voice_unassigned",
     personality: "coordinator_neutral",
     behavior: "routes_only",
@@ -139,13 +140,29 @@ function openSession({ actorId, profileKey, lang = "tr" } = {}) {
     body: who.body || null,
     office: who.office || null,
     officeSheet: who.officeSheet || null,
+    room: who.room || null,
     voiceId: who.voiceId,
     lang,
     state: "open",
     engine: "digital_body",
   };
   sessions.set(id, row);
-  return { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, portrait: who.portrait || null, body: who.body || null, office: who.office || null, officeSheet: who.officeSheet || null, lang, audio: false, rendered: false };
+  let rig = null;
+  let room = null;
+  if (who.body && who.room) {
+    try {
+      const { inspectSkinned, inspectRoom } = require("../../voice/skinnedAvatar");
+      rig = inspectSkinned(who.body);
+      room = inspectRoom(who.room);
+    } catch {
+      rig = { ok: false, code: "AVATAR_LOAD_FAILED" };
+      room = { ok: false, code: "ROOM_LOAD_FAILED" };
+    }
+  }
+  const result = { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, portrait: who.portrait || null, body: who.body || null, office: who.office || null, officeSheet: who.officeSheet || null, room: who.room || null, lang, audio: false, rendered: false };
+  if (rig) result.rig = rig;
+  if (room) result.roomScene = room;
+  return result;
 }
 
 function session(id) {

@@ -178,6 +178,7 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
   const figureDisk = path.join(process.cwd(), "public", "council", `${String(agentId).replaceAll("_", "-")}-body.png`);
   const figure = fs.existsSync(figureDisk) ? `/council/${path.basename(figureDisk)}` : null;
   const photograph = loaded.kind === "photograph";
+  const skinned = loaded.kind === "skinned_human";
   const ended = frames.length > 0 && frames[frames.length - 1].jaw === 0;
   const speakingNow = false;
   return {
@@ -221,9 +222,10 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
     digitalHuman: false,
     photoreal: false,
     photograph,
+    skinned,
     figure,
-    views: photograph ? loaded.views : [],
-    sources: photograph ? loaded.sources : [],
+    views: loaded.views || [],
+    sources: loaded.sources || [],
     portrait,
     lipSync: pose === "speaking" && moved,
     speaking: speakingNow,

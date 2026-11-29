@@ -17,24 +17,27 @@ describe("Pusat portrait", () => {
     expect(statSync("public/council/pusat-body.png").size).toBeGreaterThan(1000);
     const agent = getAgent("pusat");
     expect(agent.avatar_profile).toMatchObject({
-      status: "PHOTOGRAPH",
+      status: "SKINNED",
       file: "public/council/pusat.png",
       reference: "public/council/pusat-reference.png",
-      body: "data/models/avatars/pusat.gltf",
+      body: "data/models/avatars/pusat.glb",
       figure: "public/council/pusat-body.png",
       source: "owner_photograph",
-      kind: "photograph",
+      kind: "skinned_human",
       is3d: true,
       scannedBody: false,
       photoreal: false,
     });
     expect(roster().find((member) => member.id === "pusat").avatar).toBe("/council/pusat-body.png");
+    expect(roster().find((member) => member.id === "pusat").model).toBe("data/models/avatars/pusat.glb");
+    expect(roster().find((member) => member.id === "sinan_bey").avatar).toBe("/council/sinan-bey.png");
     const row = memberAssetRegistry().find((item) => item.agentId === "pusat");
     expect(row).toMatchObject({
       avatarAsset: "PARTIAL",
       portrait: "/council/pusat.png",
       figure: "/council/pusat-body.png",
-      photograph: true,
+      photograph: false,
+      skinned: true,
       previewMesh: false,
       photoreal: false,
       digitalHuman: false,
@@ -47,14 +50,22 @@ describe("Pusat portrait", () => {
     expect(face).toMatchObject({
       portrait: "/council/pusat.png",
       figure: "/council/pusat-body.png",
-      photograph: true,
+      photograph: false,
+      skinned: true,
       photoreal: false,
       digitalHuman: false,
       scannedBody: false,
       previewMesh: false,
       is3d: true,
-      views: ["pusat-front.png", "pusat-back.png", "pusat-side.png", "pusat-face.png"],
-      sources: ["public/council/pusat-reference.png", "public/council/pusat.png"],
+      display: "glb",
+      lipSyncTarget: "AVATAR_MORPH",
+      rigReady: true,
+      views: ["pusat-face.png"],
+      sources: [
+        "public/council/pusat-body.png",
+        "public/council/pusat.png",
+        "public/council/pusat-reference.png",
+      ],
     });
     const session = body.openSession({ actorId: "pusat", profileKey: "pusat", lang: "tr" });
     expect(session).toMatchObject({
@@ -62,10 +73,13 @@ describe("Pusat portrait", () => {
       agentId: "pusat",
       avatar: "/council/pusat-body.png",
       portrait: "/council/pusat.png",
-      body: "data/models/avatars/pusat.gltf",
+      body: "data/models/avatars/pusat.glb",
+      room: "public/council/pusat-office/room.glb",
       audio: false,
       rendered: false,
     });
+    expect(session.rig.ok).toBe(true);
+    expect(session.roomScene.ok).toBe(true);
     body.clearSessions();
   });
 });

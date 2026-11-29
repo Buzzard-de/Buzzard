@@ -20,9 +20,9 @@ describe("Pusat office", () => {
     const office = pusatOffice();
     expect(office).toMatchObject({
       agentId: "pusat",
-      kind: "photograph",
+      kind: "constructed_room",
       scannedRoom: false,
-      walkable: false,
+      walkable: true,
       photoreal: false,
       primary: "/council/pusat-office/desk.png",
       sheet: "/council/pusat-office/sheet.png",
@@ -55,13 +55,22 @@ describe("Pusat office", () => {
     expect(office.views.filter((view) => view.source === "sheet")).toHaveLength(8);
     expect(office.views.filter((view) => view.source === "desk")).toHaveLength(1);
 
+    expect(office.geometry).toMatchObject({
+      file: "public/council/pusat-office/room.glb",
+      url: "/council/pusat-office/room.glb",
+      present: true,
+      scannedRoom: false,
+    });
+    expect(statSync(office.geometry.file).size).toBeGreaterThan(1000);
     expect(getAgent("pusat").office_profile).toMatchObject({
-      status: "PHOTOGRAPH",
+      status: "CONSTRUCTED",
       sheet: "public/council/pusat-office/sheet.png",
       desk: "public/council/pusat-office/desk.png",
+      room: "public/council/pusat-office/room.glb",
       source: "owner_photograph",
+      kind: "constructed_room",
       scannedRoom: false,
-      walkable: false,
+      walkable: true,
     });
     expect(roster().find((member) => member.id === "pusat").office).toBe("/council/pusat-office/desk.png");
     expect(roster().filter((member) => member.id !== "pusat").every((member) => member.office === null)).toBe(true);
@@ -71,9 +80,12 @@ describe("Pusat office", () => {
       ok: true,
       office: "/council/pusat-office/desk.png",
       officeSheet: "/council/pusat-office/sheet.png",
+      room: "public/council/pusat-office/room.glb",
       audio: false,
       rendered: false,
     });
+    expect(session.roomScene.ok).toBe(true);
+    expect(session.roomScene.scannedRoom).toBe(false);
     body.clearSessions();
   });
 });

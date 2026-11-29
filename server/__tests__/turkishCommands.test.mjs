@@ -22,7 +22,7 @@ describe("turkish command hearing", () => {
     expect(new Set(registry.map((row) => row.agentId)).size).toBe(17);
     expect(registry.every((row) => row.personalVoice === "BLOCKED_ASSET" && row.ownVoice === false && row.sharedVoice === "tr_TR-antalia-medium.onnx" && row.sharedIsPersonal === false)).toBe(true);
     expect(registry.filter((row) => row.agentId !== "pusat").every((row) => row.avatarAsset === "BLOCKED_ASSET" && row.previewMesh === true && row.photograph === false)).toBe(true);
-    expect(registry.find((row) => row.agentId === "pusat")).toMatchObject({ avatarAsset: "PARTIAL", photograph: true, previewMesh: false, photoreal: false, digitalHuman: false, realCharacter: false });
+    expect(registry.find((row) => row.agentId === "pusat")).toMatchObject({ avatarAsset: "PARTIAL", photograph: false, skinned: true, previewMesh: false, photoreal: false, digitalHuman: false, realCharacter: false });
     expect(registry.every((row) => row.realCharacter === false && row.digitalHuman === false)).toBe(true);
     expect(validateMemberFile({ agentId: "esat_bey", kind: "voice", filePath: voicePath("pusat") }).code).toBe("AGENT_MISMATCH");
     expect(validateMemberFile({ agentId: "esat_bey", kind: "voice", filePath: voicePath("esat_bey") }).code).toBe("BLOCKED_ASSET");
@@ -37,7 +37,9 @@ describe("turkish command hearing", () => {
     expect(speaking.photoreal).toBe(false);
     expect(listening.peakJaw).toBe(0);
     expect(listening.lipSync).toBe(false);
-    expect(listening.photograph).toBe(true);
+    expect(listening.photograph).toBe(false);
+    expect(listening.skinned).toBe(true);
+    expect(listening.rigReady).toBe(true);
     expect(listening.scannedBody).toBe(false);
     expect(listening.figure).toBe("/council/pusat-body.png");
     expect(listening.eyeOpen).toBe(0);

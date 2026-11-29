@@ -24,7 +24,7 @@ describe("council floor", () => {
     expect(audio.every((turn) => turn.ownVoice === false && turn.sharedVoice === true && turn.personalVoice === "BLOCKED_ASSET" && turn.modelFile === "tr_TR-antalia-medium.onnx")).toBe(true);
     expect(audio.every((turn) => turn.onlySpeaker === true && turn.lipSync === true && turn.peakJaw > 0 && turn.listenerJaw === 0 && turn.realCharacter === false && turn.digitalHuman === false)).toBe(true);
     expect(audio.filter((turn) => turn.agentId !== "pusat").every((turn) => turn.previewMesh === true && turn.assetStatus === "BLOCKED_ASSET" && turn.photograph !== true)).toBe(true);
-    expect(audio.find((turn) => turn.agentId === "pusat")).toMatchObject({ previewMesh: false, assetStatus: "PARTIAL", photograph: true, figure: "/council/pusat-body.png", photoreal: false });
+    expect(audio.find((turn) => turn.agentId === "pusat")).toMatchObject({ previewMesh: false, assetStatus: "PARTIAL", photograph: false, skinned: true, figure: "/council/pusat-body.png", photoreal: false });
     expect(new Set(audio.map((turn) => turn.agentId)).size).toBe(11);
     expect(new Set(audio.map((turn) => turn.sha256)).size).toBe(11);
     expect(view.turns.find((turn) => turn.agentId === "esat_bey")).toMatchObject({ audio: false, error: "MEMBER_FAILED" });
@@ -53,7 +53,8 @@ describe("council floor", () => {
       digitalHuman: false,
       realCharacter: false,
       previewMesh: false,
-      photograph: true,
+      photograph: false,
+      skinned: true,
       figure: "/council/pusat-body.png",
       participants: ["suleyman_bey", "pusat"],
     });

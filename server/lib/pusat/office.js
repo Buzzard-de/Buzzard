@@ -1,7 +1,6 @@
 /**
- * Pusat's office is the two photographs the owner supplied.
- * One sheet holds the labeled views. The other is the command desk.
- * These are still pictures, not a scanned or walkable room.
+ * Pusat's office keeps the two photographs and adds a constructed 3D room.
+ * The stills are not a scan. Movement uses the room clips, not the pictures.
  */
 const fs = require("fs");
 const path = require("path");
@@ -41,16 +40,23 @@ function pusatOffice() {
       present: present(file),
     };
   });
+  const geometry = `${DIR}/room.glb`;
   return {
     agentId: "pusat",
-    kind: "photograph",
+    kind: "constructed_room",
     scannedRoom: false,
-    walkable: false,
+    walkable: present(geometry),
     photoreal: false,
     primary: "/council/pusat-office/desk.png",
     sheet: "/council/pusat-office/sheet.png",
     sources,
     views,
+    geometry: {
+      file: geometry,
+      url: "/council/pusat-office/room.glb",
+      present: present(geometry),
+      scannedRoom: false,
+    },
   };
 }
 

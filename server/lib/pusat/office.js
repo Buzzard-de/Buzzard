@@ -56,6 +56,7 @@ function pusatOffice() {
       url: "/council/pusat-office/room.glb",
       present: present(geometry),
       scannedRoom: false,
+      facingYaw: Math.PI,
     },
   };
 }

@@ -5,7 +5,7 @@
  */
 const path = require("path");
 const { ids, getAgent } = require("../buzzardNative/core/identityRegistry");
-const { acceptHeardCommand, heardGate, foldCommand } = require("./commandCatalog");
+const { acceptHeardCommand, heardGate, foldCommand, resolveHeardCommand } = require("./commandCatalog");
 const { canUse } = require("../buzzardNative/core/capabilityRegistry");
 const { isSalesEnabled } = require("../salesMode");
 
@@ -282,16 +282,16 @@ function openCouncilFloor({ topic = "kurmay" } = {}) {
             model: heard.model,
             executed: false,
           };
-          const gate = heardGate(heard.transcript);
-          if (gate) {
-            return { ok: false, code: gate, heard, executed: false, purchased: false, ...blocked, meetingUntouched: untouched() };
+          const resolved = resolveHeardCommand(heard.transcript);
+          heard.resolvedCommand = resolved.command;
+          if (resolved.gate || resolved.ambiguous) {
+            return { ok: false, code: resolved.gate || "AMBIGUOUS", heard, executed: false, purchased: false, ...blocked, meetingUntouched: untouched() };
           }
-          const command = acceptHeardCommand(heard.transcript);
-          if (!command) {
+          if (!resolved.command) {
             const code = heard.ok && heard.transcript ? "HEARD_NOT_COMMAND" : (heard.code || "STT_FAILED");
             return { ok: false, code, heard, executed: false, ...blocked, meetingUntouched: untouched() };
           }
-          utterance = command;
+          utterance = resolved.command;
         }
         if (!utterance.trim()) return { ok: false, code: "UTTERANCE_REQUIRED", heard, ...blocked, meetingUntouched: untouched() };
         if (foldCommand(utterance) === "toplantıyı başlat") {

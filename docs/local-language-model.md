@@ -52,4 +52,6 @@ Yerel WebRTC oturumunda `dtls` yalnızca iki tarafın bağlantı durumu `connect
 
 29 Kasım 2026: yazılan "toplantıyı başlat" mevcut katı çalıştırır. "rapor sun" toplantı yoksa okunmaz. Toplantı varsa Pusat kayıt sayısını okur ve tutanağa yeni satır eklemez.
 
+29 Kasım 2026 devam: Antalia kaydı kesilmiyor, 22050 Hz ve tek kanal. Whisper'ın yazdığı metin değiştirilmez. Komut, tüm cümle tek bir katalog cümlesine kesin oturursa kabul edilir. "güvenlik bu mu", "fakat kontrol", "gümmülük kontrol" ve "market aslar" kabul edilmez.
+
 Avatar önizlemesi ses genliğine bağlı authored mesh’tir ve gerçek karakter değildir. Üye `.gltf` veya `.glb` dosyası `data/models/avatars/` altında yoksa durum `BLOCKED_ASSET`. Yüklenen dosya da fotogerçekçi yüz veya taranmış beden sayılmaz. İnternet WebRTC görüşmesi iki ayrı uç gerektirir. coturn paketi kurulu değilse durum `BLOCKED_EXTERNAL` kalır. SIP laboratuvarı operatör hattı değildir.

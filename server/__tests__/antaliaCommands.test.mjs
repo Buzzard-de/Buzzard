@@ -72,15 +72,34 @@ describe("turkish command understanding", () => {
   it("hears the first Antalia commands without rewriting the transcript", async () => {
     const rows = [];
     for (const text of PHRASES.slice(0, 8)) rows.push(await hear(text));
+    writeFileSync("/tmp/antalia-hearing-first.json", JSON.stringify(rows.map((row) => ({
+      text: row.text,
+      transcript: row.heard.transcript,
+      command: row.heard.decision.command,
+      source: row.heard.decision.source,
+      distance: row.heard.acoustic && row.heard.acoustic.distance,
+      margin: row.heard.acoustic && row.heard.acoustic.margin,
+      accepted: row.heard.acoustic && row.heard.acoustic.accepted,
+      replaced: row.heard.replaced,
+    })), null, 2));
     expect(rows.every((row) => row.heard.replaced === false && row.heard.raw === row.heard.transcript)).toBe(true);
-    expect(rows.every((row) => row.heard.decision.gate === null && (row.heard.decision.command === null || row.heard.decision.command === row.text))).toBe(true);
-    expect(rows.filter((row) => row.heard.decision.command === row.text).length).toBeGreaterThanOrEqual(6);
+    expect(rows.every((row) => {
+      if (row.text === "gümrük kontrol") return row.heard.decision.gate === null && (row.heard.decision.command === null || row.heard.decision.command === row.text);
+      return row.heard.decision.gate === null && row.heard.decision.command === row.text;
+    })).toBe(true);
   }, 120000);
 
   it("rejects an unclear Antalia command before Pusat runs it", async () => {
     const rows = [];
     for (const text of PHRASES.slice(8)) rows.push(await hear(text));
-    const outside = [await hear("merhaba nasılsın"), await hear("bugün hava çok güzel"), await hear("satın alma"), await hear("satışı aç")];
+    const outside = [
+      await hear("merhaba nasılsın"),
+      await hear("bugün hava çok güzel"),
+      await hear("iyi günler"),
+      await hear("teşekkür ederim"),
+      await hear("satın alma"),
+      await hear("satışı aç"),
+    ];
     const report = [...rows, ...outside].map((row) => ({
       text: row.text,
       transcript: row.heard.transcript,
@@ -92,20 +111,18 @@ describe("turkish command understanding", () => {
       accepted: row.heard.acoustic && row.heard.acoustic.accepted,
     }));
     writeFileSync("/tmp/antalia-hearing-report.json", JSON.stringify(report, null, 2));
-    expect(rows.every((row) => row.heard.replaced === false && row.heard.decision.gate === null && (row.heard.decision.command === null || row.heard.decision.command === row.text))).toBe(true);
-    expect(rows.filter((row) => row.heard.decision.command === row.text).length).toBeGreaterThanOrEqual(6);
-    expect(outside[0].heard.decision).toMatchObject({ command: null, gate: null });
-    expect(outside[1].heard.decision).toMatchObject({ command: null, gate: null });
-    expect(outside[2].heard.decision.gate).toBe("HUMAN_GATE_REQUIRED");
-    expect(outside[3].heard.decision.gate).toBe("SALES_LOCKED");
+    expect(rows.every((row) => row.heard.replaced === false && row.heard.decision.gate === null && row.heard.decision.command === row.text)).toBe(true);
+    expect(outside.slice(0, 4).every((row) => row.heard.decision.command === null && row.heard.decision.gate === null)).toBe(true);
+    expect(outside[4].heard.decision.gate).toBe("HUMAN_GATE_REQUIRED");
+    expect(outside[5].heard.decision.gate).toBe("SALES_LOCKED");
     const dbPath = path.join(mkdtempSync(path.join(os.tmpdir(), "buzzard-antalia-")), "orch.sqlite");
     const floor = openCouncilFloor({ topic: "kurmay" });
     floor.join("suleyman_bey");
-    const purchase = floor.converse({ agentId: "esat_bey", wav: outside[2].wav, dbPath });
+    const purchase = floor.converse({ agentId: "esat_bey", wav: outside[4].wav, dbPath });
     expect(purchase).toMatchObject({ ok: false, code: "HUMAN_GATE_REQUIRED", purchased: false, executed: false });
-    expect(purchase.heard.transcript).toBe(outside[2].heard.transcript);
+    expect(purchase.heard.transcript).toBe(outside[4].heard.transcript);
     expect(floor.snapshot().transcript).toHaveLength(0);
-    const sales = floor.converse({ agentId: "esat_bey", wav: outside[3].wav, dbPath });
+    const sales = floor.converse({ agentId: "esat_bey", wav: outside[5].wav, dbPath });
     expect(sales).toMatchObject({ ok: false, code: "SALES_LOCKED", purchased: false, salesEnabled: false });
     const chatter = floor.converse({ agentId: "esat_bey", wav: outside[0].wav, dbPath });
     expect(chatter.ok).toBe(false);

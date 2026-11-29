@@ -15,6 +15,12 @@ import numpy as np
 
 MAX_DISTANCE = 0.11
 MIN_MARGIN = 0.04
+# gümrük kontrol stays farther from its own Antalia renders than the other
+# phrases. Four held-out noisy renders landed between 0.125 and 0.158, all
+# nearest to this phrase, with margin at least 0.042. The nearest other clip
+# that pointed at it was ordinary speech at 0.210 with a margin of 0.005.
+GUMRUK_DISTANCE = 0.17
+GUMRUK_LABEL = "gümrük kontrol"
 
 
 def pcm16(path):
@@ -95,7 +101,8 @@ def acoustic_match(samples, grouped):
     scores.sort(key=lambda item: item[0])
     best, second = scores[0], scores[1]
     margin = second[0] - best[0]
-    accepted = best[0] <= MAX_DISTANCE and margin >= MIN_MARGIN
+    limit = GUMRUK_DISTANCE if best[1] == GUMRUK_LABEL else MAX_DISTANCE
+    accepted = best[0] <= limit and margin >= MIN_MARGIN
     return {
         "label": best[1],
         "distance": round(best[0], 4),

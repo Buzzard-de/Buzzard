@@ -23,7 +23,7 @@ function modelDir() {
 }
 
 function earFile() {
-  return path.join(speechDir(), "antalia-command-ear", "ear.npz");
+  return path.join(speechDir(), "antalia-command-ear", "ear-v2.npz");
 }
 
 function scriptFile() {
@@ -72,8 +72,8 @@ function ensureEar() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "buzzard-ear-"));
   const manifest = [];
   for (const text of PHRASES) {
-    for (let copy = 0; copy < 2; copy += 1) {
-      const said = speakNatural({ text, lang: "tr", agentId: "esat_bey", turkish: true });
+    for (const noiseScale of [0, 0.2]) {
+      const said = speakNatural({ text, lang: "tr", agentId: "esat_bey", turkish: true, noiseScale });
       if (!said.ok || !said.wav) return { ok: false, code: said.code || "TTS_FAILED" };
       const file = path.join(dir, `${manifest.length}.wav`);
       fs.writeFileSync(file, said.wav);

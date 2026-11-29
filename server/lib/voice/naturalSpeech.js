@@ -217,7 +217,7 @@ function voiceFor(agentId, lang = "tr") {
   };
 }
 
-function speakNatural({ text, lang = "tr", agentId = "pusat", languageVoice = false, modelFile = null, turkish = false } = {}) {
+function speakNatural({ text, lang = "tr", agentId = "pusat", languageVoice = false, modelFile = null, turkish = false, noiseScale = null } = {}) {
   const language = VOICES[lang] || VOICES.tr;
   const languageCard = modelCard(language.file);
   const languageKnown = voiceRecord(language.file);
@@ -302,6 +302,7 @@ function speakNatural({ text, lang = "tr", agentId = "pusat", languageVoice = fa
     };
   }
   const prepared = lang === "tr" ? prepareTurkish(text) : { text: String(text || ""), original: String(text || ""), normalized: false };
+  const noise = noiseScale == null ? spoken.noiseScale : noiseScale;
   const out = path.join(os.tmpdir(), `buzzard-${crypto.randomBytes(4).toString("hex")}.wav`);
   const ran = withHeavyProcess(() => (python
     ? spawnSync("python3", [
@@ -309,7 +310,7 @@ function speakNatural({ text, lang = "tr", agentId = "pusat", languageVoice = fa
       "-m", model,
       "-f", out,
       "--length-scale", String(spoken.lengthScale),
-      "--noise-scale", String(spoken.noiseScale),
+      "--noise-scale", String(noise),
       "--",
       prepared.text,
     ], {
@@ -321,7 +322,7 @@ function speakNatural({ text, lang = "tr", agentId = "pusat", languageVoice = fa
       "--model", model,
       "--output_file", out,
       "--length_scale", String(spoken.lengthScale),
-      "--noise_scale", String(spoken.noiseScale),
+      "--noise_scale", String(noise),
     ], {
       input: `${prepared.text}\n`,
       encoding: "utf8",

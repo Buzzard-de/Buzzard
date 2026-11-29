@@ -779,6 +779,26 @@ def standing_cutout():
     person = _flood(mask, 720, 330)
     if not person[150, 332]:
         person |= _flood(mask, 150, 332)
+    leaf = ((green_c > 90) & (blue < 110) & (green_c + 20 > red) & (green_c > blue + 15) & (mean > 40)) | ((blue + 18 < red) & (blue + 12 < green_c) & (np.abs(red - green_c) < 35) & (mean < 130))
+    for _ in range(24):
+        ring = person.copy()
+        ring[:-1] |= person[1:]
+        ring[1:] |= person[:-1]
+        ring[:, :-1] |= person[:, 1:]
+        ring[:, 1:] |= person[:, :-1]
+        outside = ring & ~person
+        boundary = outside.copy()
+        boundary[:-1] |= outside[1:]
+        boundary[1:] |= outside[:-1]
+        boundary[:, :-1] |= outside[:, 1:]
+        boundary[:, 1:] |= outside[:, :-1]
+        drop = person & boundary & leaf
+        if int(drop.sum()) < 8:
+            break
+        person &= ~drop
+    person = _flood(person, 720, 330)
+    if not person[150, 332]:
+        person |= _flood(person, 150, 332)
     rows, cols = np.where(person)
     y0, y1, x0, x1 = int(rows.min()), int(rows.max()), int(cols.min()), int(cols.max())
     crop = image[y0:y1 + 1, x0:x1 + 1]
@@ -834,18 +854,104 @@ def add_photo_figure(builder):
     if len(positions) > 65000:
         raise SystemExit("figure mesh exceeds one index buffer")
     count = len(positions)
-    hips = 0
-    joints = np.zeros((count, 4), dtype=np.uint8)
-    weights = np.zeros((count, 4), dtype=np.float32)
-    joints[:, 0] = hips
-    weights[:, 0] = 1
+    joints, weights, motion = skin_figure(builder, positions)
     texture = len(builder.images)
     builder.images.append("pusat-figure.png")
     front_m = builder.material("figure_front", [1, 1, 1], texture=texture, alpha_mode="MASK")
     back_m = builder.material("figure_back", [0.07, 0.07, 0.08])
     builder.mesh("figure", positions, front, joints, weights, front_m, uvs=uvs)
     builder.mesh("figure_back", positions, back, joints, weights, back_m, uvs=uvs)
-    return {"pixels": int(alpha.sum()), "vertices": count, "width": width, "height": height}
+    return {"pixels": int(alpha.sum()), "vertices": count, "width": width, "height": height, "motion": motion}
+
+
+def skin_figure(builder, positions):
+    """Bind the photograph to the existing skeleton without moving the rest pose."""
+    names = {joint["name"]: index for index, joint in enumerate(builder.joints)}
+    worlds = builder.bind_globals()
+
+    def place(name):
+        return worlds[names[name]][:3, 3]
+
+    head_y = float(place("head")[1])
+    neck_y = float(place("neck")[1])
+    chest_y = float(place("chest")[1])
+    spine_y = float(place("spine")[1])
+    hip_y = float(place("hips")[1])
+    elbow_y = float(place("forearm_l")[1])
+    hand_y = float(place("hand_l")[1])
+    knee_y = float(place("shin_l")[1])
+    foot_y = float(place("foot_l")[1])
+    count = len(positions)
+    joints = np.zeros((count, 4), dtype=np.uint8)
+    weights = np.zeros((count, 4), dtype=np.float32)
+
+    def paint(index, pairs):
+        ordered = sorted(pairs, key=lambda item: -item[1])[:4]
+        total = sum(weight for _bone, weight in ordered) or 1.0
+        for slot, (bone, weight) in enumerate(ordered):
+            joints[index, slot] = names[bone]
+            weights[index, slot] = weight / total
+
+    for index, (x, y, _z) in enumerate(positions):
+        x = float(x)
+        y = float(y)
+        if y > head_y - 0.02:
+            paint(index, [("head", 1)])
+        elif y > neck_y:
+            blend = (y - neck_y) / max(0.02, head_y - 0.02 - neck_y)
+            paint(index, [("head", blend), ("neck", 1 - blend)])
+        elif abs(x) > 0.15 and hand_y < y < head_y:
+            side = "l" if x < 0 else "r"
+            if y > elbow_y + 0.08:
+                paint(index, [(f"upper_arm_{side}", 0.75), ("chest", 0.25)])
+            elif y > hand_y + 0.08:
+                paint(index, [(f"forearm_{side}", 0.8), (f"upper_arm_{side}", 0.2)])
+            else:
+                paint(index, [(f"hand_{side}", 0.7), (f"forearm_{side}", 0.3)])
+        elif y > hip_y:
+            if y > chest_y:
+                paint(index, [("chest", 0.7), ("neck", 0.3)])
+            elif y > spine_y:
+                paint(index, [("spine", 0.55), ("chest", 0.45)])
+            else:
+                paint(index, [("hips", 0.6), ("spine", 0.4)])
+        else:
+            side = "l" if x < 0 else "r"
+            if y > knee_y:
+                blend = (y - knee_y) / max(0.05, hip_y - knee_y)
+                paint(index, [(f"thigh_{side}", 0.65 + 0.2 * blend), ("hips", 0.35 * (1 - blend) + 0.1)])
+            elif y > foot_y + 0.04:
+                paint(index, [(f"shin_{side}", 0.75), (f"thigh_{side}", 0.25)])
+            else:
+                paint(index, [(f"foot_{side}", 0.8), (f"shin_{side}", 0.2)])
+    if abs(float(weights.sum(axis=1).min()) - 1) > 1e-3:
+        raise SystemExit("figure weights do not sum to 1")
+    ibms = [invert_rigid(world) for world in worlds]
+    sample = next(index for index, (x, y, _z) in enumerate(positions) if y > head_y and abs(x) > 0.04)
+    turned = builder.globals_at(rotations={"head": quat((0, 1, 0), 0.5)})
+    rest = _skin_vertex(positions[sample], joints[sample], weights[sample], worlds, ibms)
+    moved = _skin_vertex(positions[sample], joints[sample], weights[sample], turned, ibms)
+    head_motion = float(np.linalg.norm(moved - rest))
+    if head_motion < 0.02:
+        raise SystemExit("head turn did not move the photograph")
+    leg = next(index for index, (x, y, _z) in enumerate(positions) if y < knee_y and x < -0.04)
+    stepped = builder.globals_at(rotations={"thigh_l": quat((1, 0, 0), 0.4), "shin_l": quat((1, 0, 0), 0.5)})
+    rest_leg = _skin_vertex(positions[leg], joints[leg], weights[leg], worlds, ibms)
+    moved_leg = _skin_vertex(positions[leg], joints[leg], weights[leg], stepped, ibms)
+    leg_motion = float(np.linalg.norm(moved_leg - rest_leg))
+    if leg_motion < 0.02:
+        raise SystemExit("walk bend did not move the photograph")
+    return joints, weights, {"headTurnMetres": round(head_motion, 4), "legBendMetres": round(leg_motion, 4)}
+
+
+def _skin_vertex(position, joint_ids, weight_row, worlds, ibms):
+    point = np.array([*position, 1], dtype=np.float64)
+    total = np.zeros(3, dtype=np.float64)
+    for bone, weight in zip(joint_ids, weight_row):
+        if weight <= 0:
+            continue
+        total += weight * (worlds[int(bone)] @ ibms[int(bone)] @ point)[:3]
+    return total
 
 
 def prove_skinning(builder):
@@ -916,6 +1022,8 @@ def main():
             "the face is not projected onto a sphere and is not stretched",
             "stature scale is assumed; the photographs have no measured height",
             "the side and back photographs are not wrapped around the figure",
+            "the photograph is skinned to the same skeleton, so idle, breathe, head turn, gesture, walk and sit move it",
+            "a large bend shears the flat photograph; the side profile is still not measured",
             "turning the figure shows the edge, not a measured profile",
             "teeth, ears and the fingers in the pockets are only what that one photograph shows",
         ],

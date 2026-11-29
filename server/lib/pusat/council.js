@@ -17,6 +17,7 @@ const MEMBERS = Object.freeze([
     id: "pusat",
     name: "Pusat Orchestrator",
     role: "central_coordination",
+    avatar: "/council/pusat.png",
     canRoute: true,
     permissions: ["ai.route", "ai.read", "meeting.chair", "shared.read", "shared.write"],
     share: [CLASSIFICATION.PUBLIC, CLASSIFICATION.SHARED],

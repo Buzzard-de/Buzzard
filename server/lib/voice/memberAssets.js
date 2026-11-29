@@ -25,6 +25,10 @@ function avatarCandidates(agentId) {
   return [path.join(avatarRoot(), `${agentId}.glb`), path.join(avatarRoot(), `${agentId}.gltf`)];
 }
 
+function portraitPath(agentId) {
+  return path.join(process.cwd(), "public", "council", `${String(agentId || "").replaceAll("_", "-")}.png`);
+}
+
 function fileFacts(file) {
   if (!file || !fs.existsSync(file)) return { present: false, bytes: 0, file: null };
   const stat = fs.statSync(file);
@@ -39,6 +43,7 @@ function memberAssetRegistry() {
     const loaded = avatar.present ? readCharacter(avatarFile) : { ok: false };
     const voiceOwned = voice.present && path.basename(voice.file) === `${agentId}.onnx` && voice.bytes > 1024;
     const avatarOwned = loaded.ok === true && path.basename(avatar.file).startsWith(`${agentId}.`);
+    const portrait = fileFacts(portraitPath(agentId));
     return {
       agentId,
       personalVoice: voiceOwned ? "PARTIAL" : "BLOCKED_ASSET",
@@ -53,6 +58,7 @@ function memberAssetRegistry() {
       avatarFile: avatarOwned ? avatar.file : null,
       avatarFormat: avatarOwned ? loaded.format : null,
       previewMesh: avatarOwned !== true,
+      portrait: portrait.present ? `/${portrait.file.replace(/^public\//, "")}` : null,
       realCharacter: false,
       photoreal: false,
       digitalHuman: false,

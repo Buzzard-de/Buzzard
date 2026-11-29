@@ -169,6 +169,8 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
   const requestedMissing = Boolean(gltfPath) && !fs.existsSync(gltfPath);
   const loaded = !requestedMissing && assetFile && fs.existsSync(assetFile) ? readCharacter(assetFile) : { ok: false };
   const avatarError = requestedMissing || (assetFile && !loaded.ok) ? "AVATAR_LOAD_FAILED" : (loaded.ok ? null : "AVATAR_FILE_MISSING");
+  const portraitDisk = path.join(process.cwd(), "public", "council", `${String(agentId).replaceAll("_", "-")}.png`);
+  const portrait = fs.existsSync(portraitDisk) ? `/council/${path.basename(portraitDisk)}` : null;
   const ended = frames.length > 0 && frames[frames.length - 1].jaw === 0;
   const speakingNow = false;
   return {
@@ -211,6 +213,7 @@ function presentSpeaker({ agentId, wav, state = "speaking", gltfPath = null } = 
     css: false,
     digitalHuman: false,
     photoreal: false,
+    portrait,
     lipSync: pose === "speaking" && moved,
     speaking: speakingNow,
     stopped: ended,

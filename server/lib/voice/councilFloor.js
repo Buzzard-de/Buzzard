@@ -27,6 +27,7 @@ function faceOf(agentId, wav, state) {
     is3d: face.is3d === true,
     assetStatus: face.assetStatus,
     avatarError: face.avatarError || null,
+    portrait: face.portrait || null,
   };
 }
 

@@ -62,7 +62,12 @@ const AGENTS = [
     expertise: ["task_routing", "coordination", "permission_management"],
     expertise_profile: "orchestration",
     voice_profile: voice("pusat", { status: "NOT_CONFIGURED" }),
-    avatar_profile: avatar("pusat", { status: "NOT_CONFIGURED" }),
+    avatar_profile: avatar("pusat", {
+      status: "PORTRAIT",
+      file: "public/council/pusat.png",
+      reference: "public/council/pusat-reference.png",
+      source: "owner_photograph",
+    }),
     memory_namespace: "memory/pusat/",
     permission_profile: "pusat",
     capability_profile: "pusat",

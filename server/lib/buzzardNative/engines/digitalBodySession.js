@@ -18,6 +18,14 @@ const VISUAL = Object.freeze([
 ]);
 
 const PROFILES = Object.freeze({
+  pusat: Object.freeze({
+    agentId: "pusat",
+    avatar: "/council/pusat.png",
+    voiceId: "pusat_voice_unassigned",
+    personality: "coordinator_neutral",
+    behavior: "routes_only",
+    duty: "orchestrator",
+  }),
   sinan: Object.freeze({
     agentId: "sinan_bey",
     avatar: "/council/sinan-bey.png",

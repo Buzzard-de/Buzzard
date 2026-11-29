@@ -23,6 +23,8 @@ const PROFILES = Object.freeze({
     avatar: "/council/pusat-body.png",
     portrait: "/council/pusat.png",
     body: "data/models/avatars/pusat.gltf",
+    office: "/council/pusat-office/desk.png",
+    officeSheet: "/council/pusat-office/sheet.png",
     voiceId: "pusat_voice_unassigned",
     personality: "coordinator_neutral",
     behavior: "routes_only",
@@ -135,13 +137,15 @@ function openSession({ actorId, profileKey, lang = "tr" } = {}) {
     avatar: who.avatar,
     portrait: who.portrait || null,
     body: who.body || null,
+    office: who.office || null,
+    officeSheet: who.officeSheet || null,
     voiceId: who.voiceId,
     lang,
     state: "open",
     engine: "digital_body",
   };
   sessions.set(id, row);
-  return { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, portrait: who.portrait || null, body: who.body || null, lang, audio: false, rendered: false };
+  return { ok: true, sessionId: id, engine: "digital_body", agentId: who.agentId, voiceId: who.voiceId, avatar: who.avatar, portrait: who.portrait || null, body: who.body || null, office: who.office || null, officeSheet: who.officeSheet || null, lang, audio: false, rendered: false };
 }
 
 function session(id) {

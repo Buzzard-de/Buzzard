@@ -280,7 +280,7 @@ function createOrchestrator({ dbPath } = {}) {
     };
   }
 
-  function handleRequest({ text = "", requester = "suleyman_bey", idempotencyKey = null, voice = false, artifact = null, maxAttempts = 3, modelFile = null, llamaBin = null } = {}) {
+  function handleRequest({ text = "", requester = "suleyman_bey", idempotencyKey = null, voice = false, voiceProvider = "antalia", artifact = null, maxAttempts = 3, modelFile = null, llamaBin = null } = {}) {
     if (!["suleyman_bey", "pusat"].includes(requester)) {
       return { ok: false, code: "PERMISSION_DENIED", salesEnabled: isSalesEnabled(), live: false };
     }
@@ -429,14 +429,14 @@ function createOrchestrator({ dbPath } = {}) {
     }
     const spoken = [];
     if (voice) {
-      const { speakNatural } = require("../voice/naturalSpeech");
+      const { speakForAgent } = require("../voice/personalVoice");
       for (const row of specialists) {
         if (!row.taskId) continue;
         if (!canUse(row.agentId, "speech")) {
-          spoken.push({ taskId: row.taskId, agentId: row.agentId, audio: false, written: true, speechGranted: false });
+          spoken.push({ taskId: row.taskId, agentId: row.agentId, audio: false, written: true, speechGranted: false, provider: "antalia", personalActive: false, modelCreated: false, realPersonalAudio: false });
           continue;
         }
-        const clip = speakNatural({ agentId: row.agentId, text: row.verifiedSentence, lang: "tr", turkish: true });
+        const clip = speakForAgent({ agentId: row.agentId, text: row.verifiedSentence, lang: "tr", provider: voiceProvider });
         spoken.push({
           taskId: row.taskId,
           agentId: row.agentId,
@@ -447,6 +447,13 @@ function createOrchestrator({ dbPath } = {}) {
           officialVoiceUsed: clip.officialVoiceUsed === true,
           network: false,
           placedOnCarrier: false,
+          provider: clip.provider || "antalia",
+          requestedProvider: clip.requestedProvider || "antalia",
+          personalActive: clip.personalActive === true,
+          modelCreated: clip.modelCreated === true,
+          realPersonalAudio: clip.realPersonalAudio === true,
+          fallback: clip.fallback === true,
+          voiceModel: clip.modelFile || null,
         });
       }
     }

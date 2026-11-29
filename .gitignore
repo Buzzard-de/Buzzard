@@ -255,6 +255,10 @@ test-results/
 data/models/*.gguf
 data/models/language/
 data/models/speech/
+
+# Pusat's personal voice reference is a private recording. The public repo does not store it.
+assets/voice-reference/*
+!assets/voice-reference/.gitkeep
 tools/llama/
 tools/piper/
 tools/whisper/

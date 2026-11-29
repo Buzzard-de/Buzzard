@@ -64,7 +64,8 @@ describe("Pusat skinned human", () => {
       "mouth_cavity",
       "tongue",
     ]));
-    expect(human.limits.some((line) => line.includes("not in the photographs"))).toBe(true);
+    expect(human.limits.some((line) => line.includes("not scanned"))).toBe(true);
+    expect(human.limits.some((line) => line.includes("tongue is still not clearly shown"))).toBe(true);
     expect(human.scannedBody).toBe(false);
     expect(human.photoreal).toBe(false);
     expect(human.digitalHuman).toBe(false);
@@ -73,6 +74,9 @@ describe("Pusat skinned human", () => {
       "public/council/pusat-body.png",
       "public/council/pusat.png",
       "public/council/pusat-reference.png",
+      "public/council/pusat-teeth-smile.jpg",
+      "public/council/pusat-teeth-open.jpg",
+      "public/council/pusat-teeth-grass.jpg",
     ]);
 
     const room = inspectRoom("public/council/pusat-office/room.glb");

@@ -65,6 +65,9 @@ describe("Pusat portrait", () => {
         "public/council/pusat-body.png",
         "public/council/pusat.png",
         "public/council/pusat-reference.png",
+        "public/council/pusat-teeth-smile.jpg",
+        "public/council/pusat-teeth-open.jpg",
+        "public/council/pusat-teeth-grass.jpg",
       ],
     });
     const session = body.openSession({ actorId: "pusat", profileKey: "pusat", lang: "tr" });

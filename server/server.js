@@ -182,7 +182,8 @@ function sendFile(res, filePath) {
     '.jpeg': 'image/jpeg',
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
-    '.webmanifest': 'application/manifest+json'
+    '.webmanifest': 'application/manifest+json',
+    '.glb': 'model/gltf-binary',
   };
   const contentType = mimeTypes[ext] || 'application/octet-stream';
 
@@ -429,14 +430,19 @@ async function serveRequest(req, res) {
     return;
   }
 
-  if (pathname === "/public/pusat/talk.html") {
+  if (pathname === "/public/pusat/talk.html" || pathname === "/public/pusat/live.html" || pathname === "/public/pusat/figure.js" || pathname === "/public/pusat/figure.glb" || pathname === "/public/pusat/figure.png") {
     if (require("./lib/runtimeEnv").isProduction()) {
       sendJson(res, 404, { message: "Seite nicht gefunden." });
       return;
     }
+    if (pathname === "/public/pusat/figure.glb" || pathname === "/public/pusat/figure.png") {
+      const file = path.join(rootDir, "data/models/avatars", pathname.endsWith(".glb") ? "pusat.glb" : "pusat-figure.png");
+      sendFile(res, file);
+      return;
+    }
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
     );
     res.setHeader("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), payment=(), usb=()");
   }

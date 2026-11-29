@@ -8,6 +8,7 @@
     :root { color-scheme: dark; }
     body { margin: 0; font: 18px/1.45 system-ui, sans-serif; background: #161616; color: #f4f1ea; }
     main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    canvas { display: block; width: min(100%, 28rem); height: auto; margin: 0.8rem auto 1rem; background: #101010; border-radius: 12px; }
     h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
     p { margin: 0.4rem 0; }
     .muted { color: #b7b1a6; }
@@ -24,7 +25,8 @@
 <body>
   <main>
     <h1>Pusat</h1>
-    <p class="muted">Basılı tut, konuş, bırak. Kayıt yalnız o anda tutulur. Ses Antalia'dır.</p>
+    <canvas id="figure" width="640" height="800"></canvas>
+    <p class="muted">Ayakta durur. Nefes alır, başını hafif çevirir, gözlerini kırpar. Konuşunca ağzı açılır. Ses Antalia'dır.</p>
     <p id="status" role="status">Hazır</p>
     <p>
       <button id="talk" type="button" aria-pressed="false">Bas ve konuş</button>
@@ -40,6 +42,7 @@
       <p id="answer"></p>
     </section>
   </main>
+  <script src="/public/pusat/figure.js"></script>
   <script>
     const talk = document.querySelector("#talk");
     const stop = document.querySelector("#stop");
@@ -57,6 +60,37 @@
     let player = null;
     let capture = null;
     let session = 0;
+    let figure = null;
+    let mouthTimer = 0;
+    PusatFigure.mount(document.querySelector("#figure"), { frame: "bust" }).then((view) => { figure = view; }).catch(() => {});
+
+    function followMouth(audio) {
+      if (!figure || mouthTimer) return;
+      const context = new AudioContext();
+      const source = context.createMediaElementSource(audio);
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      source.connect(analyser);
+      analyser.connect(context.destination);
+      const data = new Uint8Array(analyser.fftSize);
+      const tick = () => {
+        if (!player) {
+          figure.setMouth(0);
+          mouthTimer = 0;
+          context.close();
+          return;
+        }
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (const value of data) {
+          const sample = (value - 128) / 128;
+          sum += sample * sample;
+        }
+        figure.setMouth(Math.min(1, Math.sqrt(sum / data.length) * 9));
+        mouthTimer = requestAnimationFrame(tick);
+      };
+      mouthTimer = requestAnimationFrame(tick);
+    }
 
     function setState(name) {
       status.textContent = labels[name] || name;
@@ -195,9 +229,10 @@
       player = new Audio(url);
       stop.disabled = false;
       setState("speaking");
-      player.onended = () => { setState("idle"); stop.disabled = true; URL.revokeObjectURL(url); player = null; };
+      player.onended = () => { setState("idle"); stop.disabled = true; URL.revokeObjectURL(url); player = null; if (figure) figure.setMouth(0); };
       try {
         await player.play();
+        followMouth(player);
       } catch {
         showError("Tarayıcı sesi oynatamadı.");
       }

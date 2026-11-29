@@ -29,7 +29,10 @@ const PARTS = [
   "eye_r",
 ];
 
-const CLIPS = ["idle", "breathe", "head_turn", "blink", "look", "gesture", "fingers", "expression", "talk", "walk", "sit"];
+const { bindCheck } = require("../../public/pusat/figure.js");
+const { readFileSync } = require("node:fs");
+
+const CLIPS = ["idle", "breathe", "head_turn", "blink", "look", "gesture", "fingers", "expression", "talk", "walk", "sit", "live"];
 
 describe("Pusat skinned human", () => {
   it("loads a skinned body and a constructed room without calling either a scan", () => {
@@ -70,6 +73,16 @@ describe("Pusat skinned human", () => {
     expect(human.photoreal).toBe(false);
     expect(human.digitalHuman).toBe(false);
     expect(human.limits.length).toBeGreaterThan(0);
+    const file = readFileSync("data/models/avatars/pusat.glb");
+    const moving = bindCheck(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    expect(moving.restError).toBeLessThan(1e-3);
+    expect(moving.headMotion).toBeGreaterThan(0.004);
+    expect(moving.blinkShift).toBeGreaterThan(0.008);
+    expect(moving.clips).toContain("live");
+    expect(moving.photoreal).toBe(false);
+    expect(moving.scannedBody).toBe(false);
+    expect(moving.digitalHuman).toBe(false);
+
     expect(human.sources).toEqual([
       "public/council/pusat-body.png",
       "public/council/pusat.png",

@@ -475,6 +475,28 @@ def build_human(builder):
             "shin_r": rot_keys([0, 1.2], [0, 1.45]),
         },
     })
+    # One standing loop the photograph can survive: breath, a small sway,
+    # a nod and a short yaw, plus two blinks. A full turn still shows the edge.
+    live_t = [0, 1.2, 2.4, 3.6, 4.8]
+    shut = [0, 0, 0, 0, 0, 0, 0]
+    blink = [0, 0, 1, 1, 0, 0, 0]
+    builder.animations.append({
+        "name": "live",
+        "rotations": {
+            "chest": rot_keys(live_t, [0, 0.12, 0.04, 0.12, 0]),
+            "spine": rot_keys(live_t, [0, 0.045, -0.02, -0.045, 0], (0, 0, 1)),
+            "head": (
+                live_t,
+                [qmul(quat((0, 1, 0), yaw), quat((1, 0, 0), nod)) for nod, yaw in (
+                    (0, 0), (0.08, 0.14), (0.02, -0.06), (-0.05, 0.10), (0, 0),
+                )],
+            ),
+        },
+        "weights": {"head": (
+            [0, 1.15, 1.28, 1.42, 3.55, 3.68, 3.82, 4.8],
+            [shut, shut, blink, shut, shut, blink, shut, shut],
+        )},
+    })
     return {"suit": suit, "skin": skin, "hair": hair}
 
 
@@ -1243,12 +1265,30 @@ def add_photo_figure(builder):
             deltas["mouthSmile"][index] = (sign * 0.002 * side, -open_px * 0.35 * smile_scale * pixel, 0)
         if abs(py - slit_y) < 12 and scale < 0.9:
             deltas["mouthFunnel"][index] = (-sign * 0.004 * side, 0, 0.001 * side)
+    # Irises measured on the standing cutout: image-left centre near (200, 88),
+    # image-right near (256, 86). A blink compresses each eye toward its upper lid
+    # so neighbouring vertices keep their order and the eye closes to a slit.
+    for index, (px, py, kind) in enumerate(kinds):
+        if kind != "grid":
+            continue
+        for x0, x1, lid_y, morph in ((176.0, 224.0, 76.0, "eyeBlinkLeft"), (232.0, 288.0, 76.0, "eyeBlinkRight")):
+            if not (x0 <= px <= x1):
+                continue
+            if lid_y <= py <= lid_y + 28.0:
+                target = lid_y + (py - lid_y) * 0.15
+                deltas[morph][index] = (0.0, (py - target) * pixel, 0.001)
+            elif lid_y - 8.0 <= py < lid_y:
+                deltas[morph][index] = (0.0, -3.0 * pixel, 0.002)
+        if 62.0 <= py <= 74.0 and 176.0 <= px <= 292.0 and abs(px - 228.0) > 14.0:
+            deltas["browUp"][index] = (0.0, 3.5 * pixel, 0.001)
     if float(np.abs(deltas["jawOpen"]).max()) < 0.008:
         raise SystemExit("figure jaw morph did not open the measured mouth")
     for name in MORPHS:
         if name == "jawOpen":
             continue
         if name in ("mouthSmile", "mouthFunnel") and float(np.abs(deltas[name]).max()) < 0.001:
+            raise SystemExit(f"figure morph {name} is empty")
+        if name in ("eyeBlinkLeft", "eyeBlinkRight") and float(np.abs(deltas[name]).max()) < 0.008:
             raise SystemExit(f"figure morph {name} is empty")
         if name == "viseme_aa":
             deltas[name] = deltas["jawOpen"] * 0.15
@@ -1474,6 +1514,13 @@ def prove_mouth(builder):
     smile = dict(lower["targets"])["mouthSmile"]
     if float(smile[:, 1].max()) > -0.002:
         raise SystemExit("a smile does not show the lower teeth")
+    blink = dict(figure["targets"])["eyeBlinkLeft"]
+    other = dict(figure["targets"])["eyeBlinkRight"]
+    if float(np.abs(blink[:, 1]).max()) < 0.008 or float(np.abs(other[:, 1]).max()) < 0.008:
+        raise SystemExit("the photograph does not blink")
+    live = next(clip for clip in builder.animations if clip["name"] == "live")
+    if "figure" not in live.get("weights", {}) or "head" not in live.get("rotations", {}):
+        raise SystemExit("live does not move the standing photograph")
     return {"openMetres": round(float(-jaw[0, 1]), 4), "overbiteMetres": round(lower_edge - upper_edge, 4)}
 
 
@@ -1504,7 +1551,8 @@ def main():
             "the face is not projected onto a sphere and is not stretched",
             "stature scale is assumed; the photographs have no measured height",
             "the side and back photographs are not wrapped around the figure",
-            "the photograph is skinned to the same skeleton, so idle, breathe, head turn, gesture, walk and sit move it",
+            "the photograph is skinned to the same skeleton, so idle, breathe, head turn, gesture, walk, sit and the live loop move it",
+            "the live loop breathes, sways, nods, turns the head a little and blinks both eyes",
             "a large bend shears the flat photograph; the side profile is still not measured",
             "turning the figure shows the edge, not a measured profile",
             "ears and the fingers in the pockets are only what that one photograph shows",

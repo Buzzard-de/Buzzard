@@ -60,7 +60,7 @@ describe("Pusat portrait", () => {
       display: "glb",
       lipSyncTarget: "AVATAR_MORPH",
       rigReady: true,
-      views: ["pusat-face.png"],
+      views: ["pusat-face.png", "pusat-figure.png"],
       sources: [
         "public/council/pusat-body.png",
         "public/council/pusat.png",

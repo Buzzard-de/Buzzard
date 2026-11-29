@@ -84,12 +84,17 @@ class Builder:
         })
         return index
 
-    def material(self, name, color, texture=None):
+    def material(self, name, color, texture=None, alpha_mode=None):
         index = len(self.materials)
-        self.materials.append({"name": name, "color": [float(c) for c in color] + [1], "texture": texture})
+        self.materials.append({
+            "name": name,
+            "color": [float(c) for c in color] + [1],
+            "texture": texture,
+            "alphaMode": alpha_mode,
+        })
         return index
 
-    def mesh(self, name, positions, indices, joints, weights, material, targets=None, uvs=None):
+    def mesh(self, name, positions, indices, joints, weights, material, targets=None, uvs=None, shown=True):
         self.meshes.append({
             "name": name,
             "positions": np.asarray(positions, dtype=np.float32),
@@ -99,6 +104,7 @@ class Builder:
             "material": material,
             "targets": targets or [],
             "uvs": None if uvs is None else np.asarray(uvs, dtype=np.float32),
+            "shown": shown,
         })
 
     def globals_at(self, rotations=None, translations=None):
@@ -639,8 +645,17 @@ def pack_glb(builder, path, extras, skinned):
         pbr = {"baseColorFactor": material["color"], "metallicFactor": 0.05, "roughnessFactor": 0.7}
         if material["texture"] is not None:
             pbr["baseColorTexture"] = {"index": material["texture"]}
-        materials.append({"name": material["name"], "pbrMetallicRoughness": pbr})
+        entry = {"name": material["name"], "pbrMetallicRoughness": pbr}
+        if material.get("alphaMode"):
+            entry["alphaMode"] = material["alphaMode"]
+            entry["alphaCutoff"] = 0.45
+        materials.append(entry)
 
+    shown_mesh_nodes = [
+        len(builder.joints) + index
+        for index, mesh in enumerate(builder.meshes)
+        if mesh.get("shown", True)
+    ]
     all_nodes = nodes + mesh_nodes + extra_nodes
     joint_index = {joint["name"]: index for index, joint in enumerate(builder.joints)}
     mesh_index = {node["name"]: len(builder.joints) + index for index, node in enumerate(mesh_nodes)}
@@ -675,7 +690,7 @@ def pack_glb(builder, path, extras, skinned):
         "asset": {"version": "2.0", "generator": "buzzard-pusat-stage1"},
         "extras": extras,
         "scene": 0,
-        "scenes": [{"nodes": [0] + list(range(len(builder.joints), len(all_nodes)))}],
+        "scenes": [{"nodes": [0] + shown_mesh_nodes + list(range(len(nodes) + len(mesh_nodes), len(all_nodes)))}],
         "nodes": all_nodes,
         "meshes": mesh_defs,
         "materials": materials,
@@ -699,6 +714,138 @@ def pack_glb(builder, path, extras, skinned):
     total = 12 + 8 + len(text) + 8 + len(binary)
     header = struct.pack("<4sII", b"glTF", 2, total)
     path.write_bytes(header + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(binary), b"BIN\x00") + binary)
+
+
+def _flood(allowed, seed_y, seed_x):
+    height, width = allowed.shape
+    seen = np.zeros((height, width), np.uint8)
+    if not allowed[seed_y, seed_x]:
+        return seen.astype(bool)
+    stack = [(int(seed_y), int(seed_x))]
+    seen[seed_y, seed_x] = 1
+    while stack:
+        y, x = stack.pop()
+        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= ny < height and 0 <= nx < width and not seen[ny, nx] and allowed[ny, nx]:
+                seen[ny, nx] = 1
+                stack.append((ny, nx))
+    return seen.astype(bool)
+
+
+def standing_cutout():
+    """Keep the standing photograph's own pixels. The face is not warped."""
+    image = np.asarray(Image.open(ROOT / "public/council/pusat-body.png").convert("RGB"))
+    height, width, _ = image.shape
+    red, green_c, blue = [image[:, :, channel].astype(np.int16) for channel in range(3)]
+    mean = image.mean(axis=2)
+    foliage = ((green_c > red + 6) & (green_c > 45)) | ((red > 80) & (green_c > 70) & (blue < 80) & (red < 190) & (green_c + 25 > red))
+    suit = (mean < 64) & ~foliage & (np.arange(width)[None, :] > 50) & (np.arange(width)[None, :] < width - 25)
+    body = _flood(suit, 720, 330)
+    mask = body.copy()
+    for y in range(280, 1020):
+        xs = np.where(body[y])[0]
+        if len(xs) < 2:
+            continue
+        previous = int(xs[0])
+        for x in map(int, xs[1:]):
+            gap = x - previous
+            if 1 < gap < 180:
+                span = mean[y, previous + 1:x]
+                if span.size and float(span.mean()) < 180 and float(span.std()) < 26 and not foliage[y, previous + 1:x].any():
+                    mask[y, previous + 1:x] = True
+            previous = x
+    center_x = 332
+    head = np.zeros((height, width), bool)
+    previous_span = None
+    for y in range(30, 320):
+        if foliage[y, center_x] or mean[y, center_x] > 230:
+            previous_span = None
+            continue
+        left = center_x
+        while left > 200 and mean[y, left] < 218 and not foliage[y, left]:
+            left -= 1
+        right = center_x
+        while right < 460 and mean[y, right] < 218 and not foliage[y, right]:
+            right += 1
+        if right - left < 12 or right - left > 210:
+            if previous_span is None:
+                continue
+            left, right = previous_span
+        head[y, left + 1:right] = (mean[y, left + 1:right] < 230) & ~foliage[y, left + 1:right]
+        previous_span = (left, right)
+    mask |= head
+    outside = _flood(~mask, 0, 0)
+    mask |= ~mask & ~outside
+    person = _flood(mask, 720, 330)
+    if not person[150, 332]:
+        person |= _flood(mask, 150, 332)
+    rows, cols = np.where(person)
+    y0, y1, x0, x1 = int(rows.min()), int(rows.max()), int(cols.min()), int(cols.max())
+    crop = image[y0:y1 + 1, x0:x1 + 1]
+    alpha = person[y0:y1 + 1, x0:x1 + 1].astype(np.uint8) * 255
+    cut = np.dstack([crop, alpha])
+    Image.fromarray(cut).save(AVATAR / "pusat-figure.png")
+    return cut
+
+
+def add_photo_figure(builder):
+    cut = standing_cutout()
+    height, width, _ = cut.shape
+    alpha = cut[:, :, 3] > 128
+    step = 4
+    ys = list(range(0, height - step, step))
+    xs = list(range(0, width - step, step))
+    index_of = {}
+    positions = []
+    uvs = []
+    front = []
+    back = []
+    opaque_rows, opaque_cols = np.where(alpha)
+    center_x = float(opaque_cols.mean())
+    pixel = STATURE / float(height)
+    chin = int(height * 0.18)
+
+    def vertex(py, px):
+        key = (py, px)
+        if key in index_of:
+            return index_of[key]
+        x = (px - center_x) * pixel
+        y = STATURE * (1.0 - py / float(height - 1))
+        depth = 0.0
+        if py > chin:
+            half = max(8.0, float(alpha[min(py, height - 1)].sum()) * 0.5)
+            depth = 0.025 * max(0.0, 1.0 - ((px - center_x) / half) ** 2)
+        index_of[key] = len(positions)
+        positions.append((x, y, depth))
+        uvs.append((px / float(width - 1), 1.0 - py / float(height - 1)))
+        return index_of[key]
+
+    for py in ys:
+        for px in xs:
+            block = alpha[py:py + step, px:px + step]
+            if block.mean() < 0.55:
+                continue
+            a = vertex(py, px)
+            b = vertex(py, px + step)
+            c = vertex(py + step, px)
+            d = vertex(py + step, px + step)
+            front.extend((a, c, b, b, c, d))
+            back.extend((a, b, c, b, d, c))
+    if len(positions) > 65000:
+        raise SystemExit("figure mesh exceeds one index buffer")
+    count = len(positions)
+    hips = 0
+    joints = np.zeros((count, 4), dtype=np.uint8)
+    weights = np.zeros((count, 4), dtype=np.float32)
+    joints[:, 0] = hips
+    weights[:, 0] = 1
+    texture = len(builder.images)
+    builder.images.append("pusat-figure.png")
+    front_m = builder.material("figure_front", [1, 1, 1], texture=texture, alpha_mode="MASK")
+    back_m = builder.material("figure_back", [0.07, 0.07, 0.08])
+    builder.mesh("figure", positions, front, joints, weights, front_m, uvs=uvs)
+    builder.mesh("figure_back", positions, back, joints, weights, back_m, uvs=uvs)
+    return {"pixels": int(alpha.sum()), "vertices": count, "width": width, "height": height}
 
 
 def prove_skinning(builder):
@@ -751,6 +898,9 @@ def main():
     human = Builder()
     colours = build_human(human)
     proof = prove_skinning(human)
+    for mesh in human.meshes:
+        mesh["shown"] = False
+    figure = add_photo_figure(human)
     pack_glb(human, AVATAR / "pusat.glb", {
         "kind": "skinned_human",
         "scannedBody": False,
@@ -762,11 +912,12 @@ def main():
             "public/council/pusat-reference.png",
         ],
         "limits": [
+            "the visible figure is the standing photograph, cut away from the garden and mapped one pixel to one point",
+            "the face is not projected onto a sphere and is not stretched",
             "stature scale is assumed; the photographs have no measured height",
-            "nose, ears and eyelids are sculpted from the portrait and the side view; they are not measured",
-            "the face texture is a front projection on that sculpt, not a wrap of the unseen side",
-            "teeth are not in the photographs",
-            "the bun is present in the side and back photographs; its volume is estimated",
+            "the side and back photographs are not wrapped around the figure",
+            "turning the figure shows the edge, not a measured profile",
+            "teeth, ears and the fingers in the pockets are only what that one photograph shows",
         ],
     }, skinned=True)
     old = AVATAR / "pusat.gltf"
@@ -788,7 +939,7 @@ def main():
             "the meeting table sits in the photographed rear-right zone; exact gaps are estimated",
         ],
     }, skinned=False)
-    print(json.dumps({"human": proof, "colours": colours, "officeMeshes": [mesh["name"] for mesh in office.meshes]}, indent=2))
+    print(json.dumps({"human": proof, "figure": figure, "colours": colours, "officeMeshes": [mesh["name"] for mesh in office.meshes]}, indent=2))
 
 
 if __name__ == "__main__":

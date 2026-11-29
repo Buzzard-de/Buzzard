@@ -206,23 +206,24 @@ def build_human(builder):
     neck = builder.joint("neck", chest, (0, 0.20, 0))
     head = builder.joint("head", neck, (0, 0.12, 0))
     jaw = builder.joint("jaw", head, (0, -0.045, 0.02))
-    eye_l = builder.joint("eye_l", head, (-0.026, 0.016, 0.106))
-    eye_r = builder.joint("eye_r", head, (0.026, 0.016, 0.106))
+    eye_l = builder.joint("eye_l", head, (-0.028, 0.018, 0.086))
+    eye_r = builder.joint("eye_r", head, (0.028, 0.018, 0.086))
     clav_l = builder.joint("clavicle_l", chest, (-0.06, 0.14, 0))
     arm_l = builder.joint("upper_arm_l", clav_l, (-0.14, -0.02, 0))
     fore_l = builder.joint("forearm_l", arm_l, (0, -0.28, 0))
-    hand_l = builder.joint("hand_l", fore_l, (0, -0.25, 0))
+    hand_l = builder.joint("hand_l", fore_l, (-0.015, -0.24, 0.05))
     clav_r = builder.joint("clavicle_r", chest, (0.06, 0.14, 0))
     arm_r = builder.joint("upper_arm_r", clav_r, (0.14, -0.02, 0))
     fore_r = builder.joint("forearm_r", arm_r, (0, -0.28, 0))
-    hand_r = builder.joint("hand_r", fore_r, (0, -0.25, 0))
+    hand_r = builder.joint("hand_r", fore_r, (0.015, -0.24, 0.05))
     fingers = {}
     for side, hand in (("l", hand_l), ("r", hand_r)):
         sign = -1 if side == "l" else 1
         for order, finger in enumerate(("thumb", "index", "middle", "ring", "pinky")):
-            spread = (order - 2) * 0.018 * sign
-            proximal = builder.joint(f"{finger}_{side}", hand, (spread, -0.03, 0.01 + order * 0.001))
-            distal = builder.joint(f"{finger}_{side}_distal", proximal, (0, -0.035, 0))
+            spread = (order - 2) * 0.013 * sign
+            forward = 0.028 if finger == "thumb" else 0.016
+            proximal = builder.joint(f"{finger}_{side}", hand, (spread, -0.018, forward), quat((1, 0, 0), 0.22))
+            distal = builder.joint(f"{finger}_{side}_distal", proximal, (0, -0.028, 0), quat((1, 0, 0), 0.35))
             fingers[f"{finger}_{side}"] = (proximal, distal)
     thigh_l = builder.joint("thigh_l", hips, (-0.10, -0.04, 0))
     shin_l = builder.joint("shin_l", thigh_l, (0, -0.44, 0))
@@ -240,21 +241,21 @@ def build_human(builder):
     add_capsule(builder, "torso", at(hips) + np.array([0, -0.10, 0]), at(chest) + np.array([0, 0.16, 0]), 0.16, suit_m, chest, spine, neck)
     add_capsule(builder, "upper_arm_l", at(arm_l), at(fore_l), 0.045, suit_m, arm_l, clav_l, fore_l)
     add_capsule(builder, "forearm_l", at(fore_l), at(hand_l), 0.038, suit_m, fore_l, arm_l, hand_l)
-    add_capsule(builder, "hand_l", at(hand_l), at(hand_l) + np.array([0, -0.08, 0.01]), 0.028, skin_m, hand_l, fore_l, None)
+    add_capsule(builder, "hand_l", at(hand_l), at(hand_l) + np.array([0, -0.045, 0.02]), 0.02, skin_m, hand_l, fore_l, None)
     add_capsule(builder, "upper_arm_r", at(arm_r), at(fore_r), 0.045, suit_m, arm_r, clav_r, fore_r)
     add_capsule(builder, "forearm_r", at(fore_r), at(hand_r), 0.038, suit_m, fore_r, arm_r, hand_r)
-    add_capsule(builder, "hand_r", at(hand_r), at(hand_r) + np.array([0, -0.08, 0.01]), 0.028, skin_m, hand_r, fore_r, None)
+    add_capsule(builder, "hand_r", at(hand_r), at(hand_r) + np.array([0, -0.045, 0.02]), 0.02, skin_m, hand_r, fore_r, None)
     add_capsule(builder, "thigh_l", at(thigh_l), at(shin_l), 0.07, suit_m, thigh_l, hips, shin_l)
     add_capsule(builder, "shin_l", at(shin_l), at(foot_l), 0.05, suit_m, shin_l, thigh_l, foot_l)
-    add_capsule(builder, "foot_l", at(foot_l), at(foot_l) + np.array([0, -0.02, 0.16]), 0.032, suit_m, foot_l, shin_l, None)
+    add_capsule(builder, "foot_l", at(foot_l), at(foot_l) + np.array([0, -0.028, 0.16]), 0.032, suit_m, foot_l, shin_l, None)
     add_capsule(builder, "thigh_r", at(thigh_r), at(shin_r), 0.07, suit_m, thigh_r, hips, shin_r)
     add_capsule(builder, "shin_r", at(shin_r), at(foot_r), 0.05, suit_m, shin_r, thigh_r, foot_r)
-    add_capsule(builder, "foot_r", at(foot_r), at(foot_r) + np.array([0, -0.02, 0.16]), 0.032, suit_m, foot_r, shin_r, None)
+    add_capsule(builder, "foot_r", at(foot_r), at(foot_r) + np.array([0, -0.028, 0.16]), 0.032, suit_m, foot_r, shin_r, None)
     for name, (proximal, distal) in fingers.items():
-        add_capsule(builder, name, at(proximal), at(distal) + (world[distal][:3, :3] @ np.array([0, -0.028, 0])), 0.009, skin_m, proximal, hand_l if name.endswith("_l") else hand_r, distal)
+        add_capsule(builder, name, at(proximal), at(distal) + (world[distal][:3, :3] @ np.array([0, -0.026, 0])), 0.007, skin_m, proximal, hand_l if name.endswith("_l") else hand_r, distal)
 
     head_center = at(head)
-    rings, segs = 16, 24
+    rings, segs = 24, 32
     positions = []
     uvs = []
     local = []
@@ -262,21 +263,33 @@ def build_human(builder):
         phi = ring / rings * math.pi
         for step in range(segs):
             theta = step / segs * math.tau
-            x = math.sin(phi) * math.cos(theta) * 0.085
-            y = math.cos(phi) * 0.115
-            z = math.sin(phi) * math.sin(theta) * 0.098
-            if z > 0.045 and abs(x) < 0.022 and -0.02 < y < 0.035:
-                z += 0.014
-            positions.append(head_center + np.array([x, y, z]))
-            local.append((x, y, z))
-            # Portrait is 632x1320. The face sits in the upper center.
-            # glTF V grows downward from the top of the image.
-            if y > 0.07 or z <= 0.02 or y < -0.05:
+            x = math.sin(phi) * math.cos(theta) * 0.082
+            y = math.cos(phi) * 0.118
+            z = math.sin(phi) * math.sin(theta) * 0.096
+            sx, sy, sz = x, y, z
+            # Smooth falloff only. A hard shelf turns the portrait into stripes.
+            # The side photograph does not measure the far side of the nose or the ear folds.
+            if z > 0.015:
+                def bump(px, py, sig):
+                    return math.exp(-((sx - px) ** 2 + (sy - py) ** 2) / (2 * sig * sig))
+                sx *= 1 - 0.08 * max(0.0, z) / 0.096
+                sz += 0.012 * bump(0, -0.002, 0.018) * math.exp(-(sx * sx) / (2 * 0.011 * 0.011))
+                sz -= 0.007 * (bump(-0.028, 0.018, 0.013) + bump(0.028, 0.018, 0.013))
+                sz += 0.004 * bump(0, 0.055, 0.022)
+                sz += 0.003 * bump(0, -0.032, 0.016)
+                if sy < -0.015:
+                    taper = min(1.0, (-0.015 - sy) / 0.07)
+                    sx *= 1 - 0.18 * taper
+                    sz += 0.006 * taper * math.exp(-(sx * sx) / (2 * 0.016 * 0.016))
+            positions.append(head_center + np.array([sx, sy, sz]))
+            local.append((sx, sy, sz))
+            # Portrait is 632x1320. Pupils sit near v=0.142. Chin skin ends near v=0.29.
+            if y > 0.085 or z <= 0.015 or y < -0.09:
                 uvs.append((0.50, 0.03))
             else:
-                u = 0.522 - (x / 0.075) * 0.16
-                v = 0.055 + (0.08 - y) / 0.13 * 0.20
-                uvs.append((min(0.72, max(0.28, u)), min(0.28, max(0.04, v))))
+                u = 0.5665 - (x / 0.028) * 0.0695
+                v = 0.062 + (0.07 - y) / 0.14 * 0.210
+                uvs.append((min(0.74, max(0.36, u)), min(0.285, max(0.048, v))))
     indices = []
     for ring in range(rings):
         for step in range(segs):
@@ -297,14 +310,14 @@ def build_human(builder):
         if jaw_blend:
             joints[index, 1] = head
             weights[index, 1] = 0.28
-        if y < -0.02 and z > 0.02:
-            deltas["jawOpen"][index] = (0, -0.028, 0.012)
+        if y < -0.03 and z > 0.04:
+            deltas["jawOpen"][index] = (0, -0.02, 0.01)
         if -0.04 < y < -0.008 and z > 0.045 and 0.02 < abs(x) < 0.05:
             deltas["mouthSmile"][index] = (math.copysign(0.006, x), 0.01, 0)
-        if 0.02 < y < 0.048 and z > 0.05 and x < -0.008:
-            deltas["eyeBlinkLeft"][index] = (0, -0.012, -0.004)
-        if 0.02 < y < 0.048 and z > 0.05 and x > 0.008:
-            deltas["eyeBlinkRight"][index] = (0, -0.012, -0.004)
+        if 0.02 < y < 0.042 and z > 0.04 and x < -0.006:
+            deltas["eyeBlinkLeft"][index] = (0, -0.01, -0.004)
+        if 0.02 < y < 0.042 and z > 0.04 and x > 0.006:
+            deltas["eyeBlinkRight"][index] = (0, -0.01, -0.004)
         if 0.05 < y < 0.078 and z > 0.035:
             deltas["browUp"][index] = (0, 0.008, 0.002)
         if -0.036 < y < -0.008 and abs(x) < 0.03 and z > 0.05:
@@ -338,9 +351,17 @@ def build_human(builder):
         joints_b, weights_b = weights_for(len(verts), pairs)
         builder.mesh(name, verts, idx, joints_b, weights_b, material)
 
-    ball("eye_l", at(eye_l), 0.005, eye_m, eye_l)
-    ball("eye_r", at(eye_r), 0.005, eye_m, eye_r)
-    ball("bun", head_center + np.array([0, 0.03, -0.09]), 0.045, hair_m, head)
+    ball("eye_l", at(eye_l), 0.0045, eye_m, eye_l)
+    ball("eye_r", at(eye_r), 0.0045, eye_m, eye_r)
+    ball("bun", head_center + np.array([0, 0.04, -0.09]), 0.042, hair_m, head)
+    for side, sign in (("l", -1), ("r", 1)):
+        ball(f"ear_{side}", head_center + np.array([sign * 0.078, -0.012, 0.0]), 0.02, skin_m, head, slices=8)
+        ear = builder.meshes[-1]
+        center = head_center + np.array([sign * 0.078, -0.012, 0.0])
+        ear["positions"] = np.asarray(center + (ear["positions"] - center) * np.array([0.55, 1.35, 0.38]), dtype=np.float32)
+        ball(f"deltoid_{side}", at(arm_l if side == "l" else arm_r), 0.055, suit_m, arm_l if side == "l" else arm_r, slices=6)
+        ball(f"elbow_{side}", at(fore_l if side == "l" else fore_r), 0.042, suit_m, fore_l if side == "l" else fore_r, slices=6)
+        ball(f"knee_{side}", at(shin_l if side == "l" else shin_r), 0.055, suit_m, shin_l if side == "l" else shin_r, slices=6)
 
     def rot_keys(times, angles, axis=(1, 0, 0)):
         return times, [quat(axis, angle) for angle in angles]
@@ -351,7 +372,7 @@ def build_human(builder):
     })
     builder.animations.append({
         "name": "breathe",
-        "rotations": {"chest": rot_keys([0, 1.6, 3.2], [0, 0.045, 0])},
+        "rotations": {"chest": rot_keys([0, 1.6, 3.2], [0, 0.07, 0])},
     })
     builder.animations.append({
         "name": "head_turn",
@@ -377,7 +398,11 @@ def build_human(builder):
     })
     builder.animations.append({
         "name": "fingers",
-        "rotations": {f"index_{side}": rot_keys([0, 0.5], [0, 0.9]) for side in ("l", "r")},
+        "rotations": {
+            f"{finger}_{side}": rot_keys([0, 0.5], [0, 0.7 if finger != "thumb" else 0.4])
+            for side in ("l", "r")
+            for finger in ("thumb", "index", "middle", "ring", "pinky")
+        },
     })
     builder.animations.append({
         "name": "expression",
@@ -392,15 +417,15 @@ def build_human(builder):
         "name": "walk",
         "translations": {"hips": (walk_times, [(0, 0.96, step * 0.35) for step in range(5)])},
         "rotations": {
-            "thigh_l": rot_keys(walk_times, [0.4, -0.4, 0.4, -0.4, 0.4]),
-            "thigh_r": rot_keys(walk_times, [-0.4, 0.4, -0.4, 0.4, -0.4]),
-            "shin_l": rot_keys(walk_times, [0.2, 0.7, 0.2, 0.0, 0.2]),
-            "shin_r": rot_keys(walk_times, [0.2, 0.0, 0.2, 0.7, 0.2]),
+            "thigh_l": rot_keys(walk_times, [0.4, -0.4, 0.4, -0.4, 0]),
+            "thigh_r": rot_keys(walk_times, [-0.4, 0.4, -0.4, 0.4, 0]),
+            "shin_l": rot_keys(walk_times, [0.2, 0.7, 0.2, 0.0, 0]),
+            "shin_r": rot_keys(walk_times, [0.2, 0.0, 0.2, 0.7, 0]),
         },
     })
     builder.animations.append({
         "name": "sit",
-        "translations": {"hips": ([0, 1.2], [(0, 0.96, 0), (0, 0.64, 0)])},
+        "translations": {"hips": ([0, 1.2], [(0, 0.96, 0), (0, 0.63, 0)])},
         "rotations": {
             "thigh_l": rot_keys([0, 1.2], [0, -1.35]),
             "thigh_r": rot_keys([0, 1.2], [0, -1.35]),
@@ -492,9 +517,26 @@ def build_office(builder):
     seat["joints"] = np.vstack([seat["joints"], back["joints"]])
     seat["weights"] = np.vstack([seat["weights"], back["weights"]])
     box("sofa", (0, 0.4, 2.6), (2.1, 0.55, 0.8), cloth_m)
-    box("bookshelf", (-3.3, 1.1, 0.2), (0.45, 2.2, 2.4), wood_m)
+    box("bookshelf", (-3.35, 1.15, 0.2), (0.08, 2.2, 2.2), wood_m)
+    for shelf_y in (0.35, 0.85, 1.35, 1.85):
+        box("shelf", (-3.22, shelf_y, 0.2), (0.28, 0.04, 2.05), wood_m)
+        shelf = builder.meshes.pop()
+        host = next(mesh for mesh in builder.meshes if mesh["name"] == "bookshelf")
+        base = len(host["positions"])
+        host["positions"] = np.vstack([host["positions"], shelf["positions"]])
+        host["indices"] = np.concatenate([host["indices"], shelf["indices"] + base])
+        host["joints"] = np.vstack([host["joints"], shelf["joints"]])
+        host["weights"] = np.vstack([host["weights"], shelf["weights"]])
     box("meeting_table", (2.4, 0.74, -1.6), (1.8, 0.08, 0.9), desk_m)
-    box("meeting_chair", (2.4, 0.45, -0.9), (0.5, 0.8, 0.5), cloth_m)
+    box("meeting_chair", (2.4, 0.46, -0.9), (0.48, 0.08, 0.48), cloth_m)
+    box("meeting_back", (2.4, 0.78, -1.1), (0.48, 0.5, 0.06), cloth_m)
+    back = builder.meshes.pop()
+    host = next(mesh for mesh in builder.meshes if mesh["name"] == "meeting_chair")
+    base = len(host["positions"])
+    host["positions"] = np.vstack([host["positions"], back["positions"]])
+    host["indices"] = np.concatenate([host["indices"], back["indices"] + base])
+    host["joints"] = np.vstack([host["joints"], back["joints"]])
+    host["weights"] = np.vstack([host["weights"], back["weights"]])
     builder.animations.append({
         "name": "camera_tour",
         "translations": {"camera": ([0, 2, 4, 6], [(0, 1.55, 3.15), (2.4, 1.55, 1.1), (-2.4, 1.55, 1.1), (0, 2.7, 2.2)])},
@@ -516,6 +558,8 @@ def pack_glb(builder, path, extras, skinned):
 
     def push(array, component, kind, target=None):
         array = np.asarray(array)
+        if component == 5126:
+            array = array.astype(np.float32, copy=False)
         if kind == "SCALAR":
             array = array.reshape(-1)
         raw = np.ascontiguousarray(array).tobytes()
@@ -719,8 +763,9 @@ def main():
         ],
         "limits": [
             "stature scale is assumed; the photographs have no measured height",
-            "nose bridge, ears, teeth and pocketed fingers are not resolved",
-            "the face texture is a front projection of the portrait, not a scan wrap",
+            "nose, ears and eyelids are sculpted from the portrait and the side view; they are not measured",
+            "the face texture is a front projection on that sculpt, not a wrap of the unseen side",
+            "teeth are not in the photographs",
             "the bun is present in the side and back photographs; its volume is estimated",
         ],
     }, skinned=True)

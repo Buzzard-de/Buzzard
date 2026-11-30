@@ -1,0 +1,86 @@
+# Buzzard multi-supplier integration roadmap
+
+Researched 30 November 2026 (Europe/Berlin). This document does not connect a supplier, place an order, open sales, or change a schema.
+
+## What already exists
+
+Reuse these. Do not add a second engine with the same job.
+
+| Proposed role | Existing code | Current behaviour |
+| --- | --- | --- |
+| Supplier registry | `server/lib/supplier/supplierRegistry.js` | Dry adapters plus `REAL-WHOLESALER-001`. `listSuppliers` forces `canGoLive: false` and `ordersEnabled: false`. |
+| Provider contract | `server/lib/supplier/baseAdapter.js` | `authenticate`, `fetchProducts`, `fetchPrices`, `fetchStock`, `fetchAvailability`, `fetchCategories`. `ordersEnabled` is false. |
+| Normalized product | `server/lib/supplier/normalizedModels.js` | `sku`, `ean`, `gtin`, `name`, `brand`, `categoryId`, `description`, `images`, `price`, `currency`, `stock`, `availability`, `supplierId`, `raw`. |
+| Selection | `server/lib/supplier/supplierSelectionEngine.js` | Ranks in-stock offers by reliability, cost, stock and lead time. Refuses the call when pre-buy stock is allowed. Returns `live: false` and `supplierOrdersEnabled: false`. |
+| Pricing quote | `server/lib/commerce/pricingIntegration.js` | `quotePrice` adds shipping, marketplace fee, payment fee, VAT, return reserve and operational cost. Calls `calculateSalePrice` with `minimumMarginPercent: 12`. `minimumProfit` defaults to 0 and can be passed in. A failed price check emits `exceptionBus`. |
+| Sales lock | `server/lib/salesMode.js` | Checkout stays closed unless `BUZZARD_SALES_ENABLED` is `1` and the sales gate allows it. |
+| Human approval | `server/lib/pusat/humanApproval.js` | Human Approval Center. Price sync notes say critical changes require human approval. |
+| Exceptions | `server/lib/exceptionBus.js` | Used by the pricing quote. |
+| Tax snapshot | `server/lib/commerce/ab27Tax.js` | EU-27 standard VAT only. Filing is not live. Greece is `EL`. |
+| Automotive stubs | `server/lib/adapters/interCarsAdapter.js`, `server/lib/externalIntegrations.js` | Inter Cars and TecDoc are sandbox flags. Catalog calls are empty. Live orders are refused. |
+| Capability and safety | `supplierCapabilityMatrix.js`, `supplierSafetyGate.js`, `supplierOrderOrchestrator.js`, `supplierHealth.js`, `supplierAudit.js` | Already present. They were not switched to a live supplier. |
+
+Market configuration used for this research is `data/buzzard_europe_countries.json` plus the AB27 tax list. There is no separate `server/lib/markets` directory on this branch.
+
+## Proposed contracts
+
+New suppliers implement `BaseSupplierAdapter`. Business rules for one wholesaler stay in the adapter, not in pricing or checkout.
+
+Fields to add later, as an extension of `emptyProduct`, with a migration note before any production write:
+
+- Buzzard product id
+- master category code (`bz.NN`) and slug
+- supplier id and supplier product id
+- MPN
+- manufacturer
+- attributes, variants, size, colour, material, weight, dimensions
+- compliance documents and country of origin
+- stock timestamp, warehouse id, warehouse country
+- shipping profile and return policy
+- data source and last synchronization time
+
+`emptyProduct` already holds SKU, EAN, GTIN, title, brand, category id, description, images, price, currency, stock and supplier id. Do not replace that object in this phase.
+
+## Routing
+
+When a paid customer order exists, the existing selector already:
+
+1. Blocks the path if pre-buy stock is enabled.
+2. Drops offers with no stock.
+3. Ranks remaining offers.
+4. Returns a primary and one fallback.
+5. Sets `liveOrder` false.
+
+It does not yet compare shipping cost, return risk, marketplace fees and net profit in the same function. `quotePrice` already accepts those cost inputs and the 12 percent minimum margin. A later change can pass the selected offer through `quotePrice` before any order adapter is called. That change is not part of this research.
+
+Payment capture, the sales lock and supplier purchase stay as they are. No stock is bought before a customer order. No order was submitted.
+
+## Phases
+
+1. Keep PR #515 open. Keep sales closed. Do not deploy.
+2. Continue official discovery until each of the 50 main categories has at least three independent operators, then ten where the market supports it. Record the same evidence fields used here.
+3. Read-only sandbox, still without orders: Icecat Open XML and the Farnell product-search API are the first documented read paths. Both still need the access the vendor describes. Do not put keys in the repository.
+4. Inter Cars and TecDoc stay at `SUPPLIER_AUTHENTICATION_REQUIRED` until the business holds a customer agreement. The current Inter Cars file is a stub and must not be described as a live connector.
+5. After a read-only feed is reviewed by a person, map categories through `supplierMappingService.js` onto master codes. Do not write the production database as part of that design.
+6. Only a later, separate approval can move any adapter from sandbox to a supplier test order. `LIVE_CONNECTION_VERIFIED` requires that authorized test. `PRODUCTION_APPROVED` is a further step. Neither status is claimed now.
+
+## First candidates by category
+
+Automotive `bz.01` / `automotive-kfz`:
+
+- Primary research candidates: Inter Cars, TecDoc.
+- Backup: LKQ Europe, with weaker evidence.
+- Catalogue: TecDoc.
+- Dropshipping: none verified.
+
+Computer and IT `bz.13` / `computer-it`:
+
+- Primary research candidates: ALSO, TD SYNNEX EU, Ingram Micro.
+- Catalogue content to evaluate after a brand-list download: Icecat. Overlap is not verified yet.
+
+Electronics components inside `bz.12` / `elektronik-unterhaltungselektronik` and `bz.38` / `industrie-gewerbebedarf`:
+
+- Primary: Farnell / element14.
+- Marketplace seller channel, not a purchasing feed: Conrad Mirakl.
+
+All other main categories: no verified goods supplier yet. BigBuy and Qogita stay cross-cutting until their category lists are downloaded. GS1 GDSN and ETIM stay standards, not wholesalers.

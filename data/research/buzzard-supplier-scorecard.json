@@ -1,0 +1,790 @@
+{
+  "schema": "buzzard.supplier-scorecard.research.v1",
+  "researchedAt": "2026-11-30",
+  "model": {
+    "dimensions": [
+      "productRange",
+      "countryCoverage",
+      "reliability",
+      "productDataQuality",
+      "apiFeed",
+      "stockAccuracy",
+      "orderAutomation",
+      "dropshippingSuitability",
+      "shippingAndReturns",
+      "commercialSuitability",
+      "complianceDocumentation",
+      "integrationEffort"
+    ],
+    "rule": "A numeric score is written only with evidence, confidence, date and limitations. Missing evidence stays null."
+  },
+  "suppliers": [
+    {
+      "id": "tecalliance-tecdoc",
+      "priority": "A",
+      "priorityReason": "Official vehicle and parts catalogue documentation exists. This is a data source, not a parts warehouse.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation for the China OneDB catalogue, plus a TecDoc Web Service function list.",
+          "limitations": "The European base URL, server country, stock and price were not on these pages. Score covers documentation of a catalogue API, not a proven EU connection.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "inter-cars",
+      "priority": "A",
+      "priorityReason": "Official customer API and CSV documentation for an automotive distributor. Access requires an Inter Cars customer activation.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official Inter Cars pages document API activation, CSV product, price and stock files, and GET/catalog/products.",
+          "limitations": "No live call was made. Country coverage and the order path remain unread.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "lkq-europe",
+      "priority": "C",
+      "priorityReason": "Independent automotive distributor identity is supported by a UK trade catalogue and an integrator case study. Official API documentation was not verified.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official API evidence was not found. A portal URL and a third-party case study exist.",
+          "limitations": "Score is low because the portal content seen was not usable documentation.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "icecat",
+      "priority": "A",
+      "priorityReason": "Official Open Icecat XML and JSON product-content APIs are documented. Icecat does not sell or ship the goods.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official XML and JSON manuals publish endpoints, identifiers and authentication.",
+          "limitations": "No category overlap was verified. No goods, stock or price.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "td-synnex-eu",
+      "priority": "A",
+      "priorityReason": "Official European reseller catalogue API documents product search, stock and price flags.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "MEDIUM",
+          "evidence": "Official EU developer portal documents catalogue search, stock and price flags.",
+          "limitations": "Endpoint path, warehouses and order API were not opened. Category mapping is the IT reseller catalogue, not a full class list.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "ingram-micro",
+      "priority": "A",
+      "priorityReason": "Official reseller API overview documents a product catalogue with price, availability and a sandbox.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official overview documents catalogue, price, stock, warehouse fields and a sandbox.",
+          "limitations": "No endpoint URL was opened, so the score stays below the fully pathed APIs.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "also",
+      "priority": "A",
+      "priorityReason": "Official ICT product-data terms document an FTP file of product and price data for resellers.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "Official terms name the ICT FTP product and price file and the update window.",
+          "limitations": "FTP host, stock and order API were not in the document. Two legal names are not a Europe warehouse map.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "farnell-element14",
+      "priority": "A",
+      "priorityReason": "Official REST product-search API for electronic components, with a documented per-country storeInfo.id list.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation includes the endpoint, search fields, storefront ids and an inventory example.",
+          "limitations": "storeInfo.id is a catalogue region, not a verified warehouse. Sample warehouse labels are documentation examples.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "conrad-seller-mirakl",
+      "priority": "B",
+      "priorityReason": "Official seller API exists for merchants uploading offers to Conrad. It is not a buyer purchasing API.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 6,
+          "confidence": "MEDIUM",
+          "evidence": "Official seller documentation names the Mirakl host, CSV import and catalogue endpoints.",
+          "limitations": "This does not let Buzzard buy Conrad stock. Direction of integration is seller-to-marketplace.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "bigbuy",
+      "priority": "B",
+      "priorityReason": "Official REST documentation covers catalogue, stock, shipping and orders. The taxonomy was not downloaded, so Buzzard category overlap is unknown.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official guide publishes the base URL, catalogue paths, stock guidance and order flow.",
+          "limitations": "Category overlap and warehouses are unverified. No account was opened and no order was sent.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "qogita",
+      "priority": "B",
+      "priorityReason": "Official buyer API documents multi-supplier offer exports, carts, orders, shipments and invoices. The category code list was not retrieved.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official API reference documents authentication, CSV offer exports, orders, tracking and invoices.",
+          "limitations": "No Buzzard category was matched because the category list was not retrieved.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "etim",
+      "priority": "B",
+      "priorityReason": "Official classification API. ETIM does not sell products.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OpenAPI and OAuth2 documentation for the classification model.",
+          "limitations": "Not a product, price or stock source.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "gs1-gdsn",
+      "priority": "B",
+      "priorityReason": "Public GS1 standard for GTIN and product master-data exchange. Not a wholesaler.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "The GDSN trade-item standard is a public GS1 document and defines GTIN plus target market.",
+          "limitations": "A standard is not a supplier feed Buzzard can call without a data pool.",
+          "dateResearched": "2026-11-30"
+        }
+      }
+    }
+  ]
+}

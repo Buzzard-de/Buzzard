@@ -1,0 +1,1953 @@
+# Buzzard category inventory
+
+Researched 30 November 2026 (Europe/Berlin). Read from the repository. No category was renamed, merged or deleted.
+
+## Authority
+
+The master file `data/taxonomy/buzzard_master_50_main_categories.json` declares schema `buzzard.master-taxonomy.main-categories.de.v1`, locale `de`, and **50** main categories. The array length is 50. Codes match `bz.NN`. Retired codes are `bz.20`, `bz.25` and `bz.26`. The file note says positions 49 and 50 are Fahrrad and Erneuerbare, and that food, jewelry and drinks are retired. Hubs are not in that list.
+
+Older 43, 47 and 48 taxonomy files remain in the repository. They are not this authority. Tests that expect `master.categories.length === 50` follow this file.
+
+| # | Code | Slug | Name |
+| ---: | --- | --- | --- |
+| 1 | `bz.01` | `automotive-kfz` | Automotive & Kfz |
+| 2 | `bz.02` | `garten-gartenbau` | Garten & Gartenbau |
+| 3 | `bz.03` | `werkzeuge-werkstatt` | Werkzeuge & Werkstatt |
+| 4 | `bz.04` | `heimwerken-bau-konstruktion` | Heimwerken, Bau & Konstruktion |
+| 5 | `bz.05` | `haus-haushalt` | Haus & Haushalt |
+| 6 | `bz.06` | `moebel-wohnen` | Möbel & Wohnen |
+| 7 | `bz.07` | `wohndekoration` | Wohndekoration |
+| 8 | `bz.08` | `heimtextilien` | Heimtextilien |
+| 9 | `bz.09` | `kueche-kochen` | Küche & Kochen |
+| 10 | `bz.10` | `bad-sanitaer` | Bad & Sanitär |
+| 11 | `bz.11` | `reinigung-hauspflege` | Reinigung & Hauspflege |
+| 12 | `bz.12` | `elektronik-unterhaltungselektronik` | Elektronik & Unterhaltungselektronik |
+| 13 | `bz.13` | `computer-it` | Computer & IT |
+| 14 | `bz.14` | `mobil-telekommunikation` | Mobil & Telekommunikation |
+| 15 | `bz.15` | `smart-home-sicherheit` | Smart Home & Sicherheit |
+| 16 | `bz.16` | `haushaltsgeraete` | Haushaltsgeräte |
+| 17 | `bz.17` | `mode-bekleidung` | Mode & Bekleidung |
+| 18 | `bz.18` | `schuhe` | Schuhe |
+| 19 | `bz.19` | `taschen-koffer-accessoires` | Taschen, Koffer & Accessoires |
+| 20 | `bz.21` | `beauty-kosmetik` | Beauty & Kosmetik |
+| 21 | `bz.22` | `koerperpflege` | Körperpflege |
+| 22 | `bz.23` | `gesundheit-wellness` | Gesundheit & Wellness |
+| 23 | `bz.24` | `apotheke-medizinprodukte` | Apotheke & Medizinprodukte |
+| 24 | `bz.27` | `baby-kinderzimmer` | Baby & Kinderzimmer |
+| 25 | `bz.28` | `kinder-schule` | Kinder & Schule |
+| 26 | `bz.29` | `spielzeug-spiele` | Spielzeug & Spiele |
+| 27 | `bz.30` | `sport-fitness` | Sport & Fitness |
+| 28 | `bz.31` | `outdoor-camping-abenteuer` | Outdoor, Camping & Abenteuer |
+| 29 | `bz.32` | `hobby-freizeit` | Hobby & Freizeit |
+| 30 | `bz.33` | `musik-musikinstrumente` | Musik & Musikinstrumente |
+| 31 | `bz.34` | `buecher-medien-unterhaltung` | Bücher, Medien & Unterhaltung |
+| 32 | `bz.35` | `buero-schule-schreibwaren` | Büro, Schule & Schreibwaren |
+| 33 | `bz.36` | `haustier-tierpflege` | Haustier & Tierpflege |
+| 34 | `bz.37` | `landwirtschaft-agrar` | Landwirtschaft & Agrar |
+| 35 | `bz.38` | `industrie-gewerbebedarf` | Industrie & Gewerbebedarf |
+| 36 | `bz.39` | `arbeitskleidung-arbeitsschutz` | Arbeitskleidung & Arbeitsschutz |
+| 37 | `bz.40` | `reisen-mobilitaet` | Reisen & Mobilität |
+| 38 | `bz.41` | `geschenke-blumen-anlaesse` | Geschenke, Blumen & Anlässe |
+| 39 | `bz.42` | `kunsthandwerk-naehen-diy` | Kunsthandwerk, Nähen & DIY |
+| 40 | `bz.43` | `beleuchtung-lampen` | Beleuchtung & Lampen |
+| 41 | `bz.44` | `heizung-klima-energie` | Heizung, Klima & Energie |
+| 42 | `bz.45` | `pool-spa-wellness-ausstattung` | Pool, Spa & Wellness-Ausstattung |
+| 43 | `bz.46` | `saisonale-festtagsartikel` | Saisonale & Festtagsartikel |
+| 44 | `bz.47` | `luxus-sammlerstuecke-wertvolles` | Luxus, Sammlerstücke & Wertvolles |
+| 45 | `bz.48` | `allgemeine-produkte-marktplatz` | Allgemeine Produkte & Marktplatz |
+| 46 | `bz.51` | `tierfutter` | Tierfutter |
+| 47 | `bz.52` | `fahrzeug-mobilitaet` | Fahrzeug & Mobilität |
+| 48 | `bz.53` | `verpackung-versand` | Verpackung & Versand |
+| 49 | `bz.49` | `fahrrad-e-bike` | Fahrrad & E-Bike |
+| 50 | `bz.50` | `erneuerbare-energie` | Erneuerbare Energie |
+
+## Shop navigation tree
+
+`data/buzzard_categories.json` is the storefront tree. Its header says 53 main categories and also mentions an older master count of 48. Counted nodes: 53 level 1, 345 level 2, 1469 level 3, 1867 total.
+
+Every shop node is in `data/research/buzzard-category-inventory.json` with id, slug, name, level, url and parent. The list below is the same tree.
+
+- `cat-01` `textil` — Textil
+  - `cat-01-01` `damen-bekleidung` — Damenbekleidung
+    - `cat-01-01-01` `kleid` — Elbise
+    - `cat-01-01-02` `bluse` — Bluz
+    - `cat-01-01-03` `hemd` — Gömlek
+    - `cat-01-01-04` `t-shirt` — T Shirt
+    - `cat-01-01-05` `pullover-und-strick` — Kazak & Triko
+    - `cat-01-01-06` `h-rka` — Strickjacke
+    - `cat-01-01-07` `sweatshirt` — Sweatshirt
+    - `cat-01-01-08` `hose` — Pantolon
+    - `cat-01-01-09` `jeans` — Jean
+    - `cat-01-01-10` `rock` — Etek
+    - `cat-01-01-11` `shorts` — Shorts
+    - `cat-01-01-12` `jacke` — Ceket
+    - `cat-01-01-13` `mantel-und-parka` — Mont & Kaban
+    - `cat-01-01-14` `anzug-und-set` — Set & Kombin
+  - `cat-01-02` `herren-bekleidung` — Herrenbekleidung
+    - `cat-01-02-01` `t-shirt` — T Shirt
+    - `cat-01-02-02` `polo` — Polo
+    - `cat-01-02-03` `hemd` — Gömlek
+    - `cat-01-02-04` `pullover-und-strick` — Kazak & Triko
+    - `cat-01-02-05` `h-rka` — Strickjacke
+    - `cat-01-02-06` `sweatshirt` — Sweatshirt
+    - `cat-01-02-07` `hose` — Pantolon
+    - `cat-01-02-08` `jeans` — Jean
+    - `cat-01-02-09` `keten-hose` — Keten Pantolon
+    - `cat-01-02-10` `shorts` — Shorts
+    - `cat-01-02-11` `anzug` — Set Elbise
+    - `cat-01-02-12` `jacke` — Ceket
+    - `cat-01-02-13` `mantel-und-parka` — Mont & Kaban
+    - `cat-01-02-14` `jogginganzug` — Jogginganzug
+    - `cat-01-02-15` `sportbekleidung` — Sport Bekleidung
+  - `cat-01-03` `kinder-bekleidung` — Kinderbekleidung
+    - `cat-01-03-01` `t-shirt` — T Shirt
+    - `cat-01-03-02` `pullover` — Kazak
+    - `cat-01-03-03` `sweatshirt` — Sweatshirt
+    - `cat-01-03-04` `hose` — Pantolon
+    - `cat-01-03-05` `jeans` — Jean
+    - `cat-01-03-06` `shorts` — Shorts
+    - `cat-01-03-07` `kleid-und-rock` — Elbise & Etek
+    - `cat-01-03-08` `mantel-und-parka` — Mont & Kaban
+    - `cat-01-03-09` `pyjama` — Pijama
+    - `cat-01-03-10` `schulbekleidung` — Schule Bekleidung
+  - `cat-01-04` `baby-bekleidung` — Babybekleidung
+    - `cat-01-04-01` `body` — Body
+    - `cat-01-04-02` `strampler` — Tulum
+    - `cat-01-04-03` `wickelbody` — Wickelbody
+    - `cat-01-04-04` `pyjama` — Pijama
+    - `cat-01-04-05` `babyhose` — Baby Pantolonu
+    - `cat-01-04-06` `babypullover` — Baby Kazak
+    - `cat-01-04-07` `baby-elbisesi` — Baby Elbisesi
+    - `cat-01-04-08` `baby-mont` — Baby Mont
+  - `cat-01-05` `unterwaesche` — Unterwäsche
+    - `cat-01-05-01` `suetyen` — BH
+    - `cat-01-05-02` `kuelot` — Slip
+    - `cat-01-05-03` `boxer` — Boxer
+    - `cat-01-05-04` `atlet` — Atlet
+    - `cat-01-05-05` `termal-iclik` — Thermo-Unterwäsche
+    - `cat-01-05-06` `kinder-innen-bekleidung` — Kinder Innen Bekleidung
+  - `cat-01-06` `haushaltstextilien` — Haushaltstextilien
+    - `cat-01-06-01` `standard` — Standart
+    - `cat-01-06-02` `premium` — Premium
+    - `cat-01-06-03` `sets` — Setler
+    - `cat-01-06-04` `zubehoer` — Zubehör
+  - `cat-01-07` `socken` — Socken
+    - `cat-01-07-01` `standard` — Standart
+    - `cat-01-07-02` `premium` — Premium
+    - `cat-01-07-03` `sets` — Setler
+    - `cat-01-07-04` `zubehoer` — Zubehör
+  - `cat-01-08` `taschen-und-accessoires` — Taschen & Accessoires
+    - `cat-01-08-01` `standard` — Standart
+    - `cat-01-08-02` `premium` — Premium
+    - `cat-01-08-03` `sets` — Setler
+    - `cat-01-08-04` `zubehoer` — Zubehör
+  - `cat-01-09` `arbeits-und-outdoor-textilien` — Arbeits- & Outdoor-Textilien
+    - `cat-01-09-01` `standard` — Standart
+    - `cat-01-09-02` `premium` — Premium
+    - `cat-01-09-03` `sets` — Setler
+    - `cat-01-09-04` `zubehoer` — Zubehör
+- `cat-02` `kosmetik-und-koerperpflege` — Kosmetik & Körperpflege
+  - `cat-02-01` `hautpflege` — Hautpflege
+    - `cat-02-01-01` `standard` — Standart
+    - `cat-02-01-02` `premium` — Premium
+    - `cat-02-01-03` `sets` — Setler
+    - `cat-02-01-04` `zubehoer` — Zubehör
+  - `cat-02-02` `haarpflege` — Haarpflege
+    - `cat-02-02-01` `shampoo` — Shampoo
+    - `cat-02-02-02` `haar-kremi` — Haar Kremi
+    - `cat-02-02-03` `haar-maskesi` — Haar Maskesi
+    - `cat-02-02-04` `haar-serumu` — Haar Serumu
+    - `cat-02-02-05` `haar-yag` — Haar Öl
+    - `cat-02-02-06` `sekillendirici` — Sekillendirici
+  - `cat-02-03` `make-up` — Make-up
+    - `cat-02-03-01` `fondoeten` — Foundation
+    - `cat-02-03-02` `kapat-c` — Concealer
+    - `cat-02-03-03` `pudra` — Pudra
+    - `cat-02-03-04` `all-k` — Rouge
+    - `cat-02-03-05` `maskara` — Maskara
+    - `cat-02-03-06` `eyeliner` — Eyeliner
+    - `cat-02-03-07` `far` — Far
+    - `cat-02-03-08` `ruj` — Ruj
+  - `cat-02-04` `parfuem` — Parfüm
+    - `cat-02-04-01` `damen-parfuem` — Damenduft
+    - `cat-02-04-02` `herren-parfuem` — Herrenduft
+    - `cat-02-04-03` `unisex-parfuem` — Unisex-Duft
+    - `cat-02-04-04` `edp` — EDP
+    - `cat-02-04-05` `edt` — EDT
+    - `cat-02-04-06` `vuecut-spreyi` — Körperspray
+  - `cat-02-05` `mund-und-zahnpflege` — Mund- & Zahnpflege
+    - `cat-02-05-01` `dis-macunu` — Zahnpasta
+    - `cat-02-05-02` `dis-f-rcas` — Zahnbürste
+    - `cat-02-05-03` `ag-z-gargaras` — Mundspülung
+    - `cat-02-05-04` `dis-ipi` — Zahnseide
+    - `cat-02-05-05` `dis-beyazlatma` — Zahnaufhellung
+  - `cat-02-06` `koerperpflege` — Körperpflege
+    - `cat-02-06-01` `standard` — Standart
+    - `cat-02-06-02` `premium` — Premium
+    - `cat-02-06-03` `sets` — Setler
+    - `cat-02-06-04` `zubehoer` — Zubehör
+  - `cat-02-07` `rasur-und-herrenpflege` — Rasur & Herrenpflege
+    - `cat-02-07-01` `standard` — Standart
+    - `cat-02-07-02` `premium` — Premium
+    - `cat-02-07-03` `sets` — Setler
+    - `cat-02-07-04` `zubehoer` — Zubehör
+  - `cat-02-08` `persoenliche-hygiene` — Persönliche Hygiene
+    - `cat-02-08-01` `standard` — Standart
+    - `cat-02-08-02` `premium` — Premium
+    - `cat-02-08-03` `sets` — Setler
+    - `cat-02-08-04` `zubehoer` — Zubehör
+- `cat-03` `reinigungsprodukte` — Reinigung & Hauspflege
+  - `cat-03-01` `camas-r-temizligi` — Wäsche Reinigung
+    - `cat-03-01-01` `standard` — Standart
+    - `cat-03-01-02` `premium` — Premium
+    - `cat-03-01-03` `sets` — Setler
+    - `cat-03-01-04` `zubehoer` — Zubehör
+  - `cat-03-02` `bulas-k-temizligi` — Geschirr Reinigung
+    - `cat-03-02-01` `standard` — Standart
+    - `cat-03-02-02` `premium` — Premium
+    - `cat-03-02-03` `sets` — Setler
+    - `cat-03-02-04` `zubehoer` — Zubehör
+  - `cat-03-03` `haus-temizligi` — Haushalt Reinigung
+    - `cat-03-03-01` `standard` — Standart
+    - `cat-03-03-02` `premium` — Premium
+    - `cat-03-03-03` `sets` — Setler
+    - `cat-03-03-04` `zubehoer` — Zubehör
+  - `cat-03-04` `kueche-temizligi` — Küche Reinigung
+    - `cat-03-04-01` `standard` — Standart
+    - `cat-03-04-02` `premium` — Premium
+    - `cat-03-04-03` `sets` — Setler
+    - `cat-03-04-04` `zubehoer` — Zubehör
+  - `cat-03-05` `banyo-und-wc` — Bad & WC
+    - `cat-03-05-01` `standard` — Standart
+    - `cat-03-05-02` `premium` — Premium
+    - `cat-03-05-03` `sets` — Setler
+    - `cat-03-05-04` `zubehoer` — Zubehör
+  - `cat-03-06` `professionell-reinigung` — Professionell Reinigung
+    - `cat-03-06-01` `standard` — Standart
+    - `cat-03-06-02` `premium` — Premium
+    - `cat-03-06-03` `sets` — Setler
+    - `cat-03-06-04` `zubehoer` — Zubehör
+  - `cat-03-07` `kag-t-ueruenleri` — Papier Produkte
+    - `cat-03-07-01` `standard` — Standart
+    - `cat-03-07-02` `premium` — Premium
+    - `cat-03-07-03` `sets` — Setler
+    - `cat-03-07-04` `zubehoer` — Zubehör
+  - `cat-03-08` `reinigung-ekipmanlar` — Reinigung Ausrüstung
+    - `cat-03-08-01` `standard` — Standart
+    - `cat-03-08-02` `premium` — Premium
+    - `cat-03-08-03` `sets` — Setler
+    - `cat-03-08-04` `zubehoer` — Zubehör
+- `cat-04` `schule-und-buerobedarf` — Büro, Schule & Schreibwaren
+  - `cat-04-01` `schule-malzemeleri` — Schule Materialien
+    - `cat-04-01-01` `standard` — Standart
+    - `cat-04-01-02` `premium` — Premium
+    - `cat-04-01-03` `sets` — Setler
+    - `cat-04-01-04` `zubehoer` — Zubehör
+  - `cat-04-02` `k-rtasiye` — Schreibwaren
+    - `cat-04-02-01` `standard` — Standart
+    - `cat-04-02-02` `premium` — Premium
+    - `cat-04-02-03` `sets` — Setler
+    - `cat-04-02-04` `zubehoer` — Zubehör
+  - `cat-04-03` `ofis-malzemeleri` — Büro Materialien
+    - `cat-04-03-01` `standard` — Standart
+    - `cat-04-03-02` `premium` — Premium
+    - `cat-04-03-03` `sets` — Setler
+    - `cat-04-03-04` `zubehoer` — Zubehör
+  - `cat-04-04` `sanat-und-hobby-malzemeleri` — Kunst & Hobby Materialien
+    - `cat-04-04-01` `standard` — Standart
+    - `cat-04-04-02` `premium` — Premium
+    - `cat-04-04-03` `sets` — Setler
+    - `cat-04-04-04` `zubehoer` — Zubehör
+  - `cat-04-05` `tasche-und-kalem-kutular` — Tasche & Stift Boxen
+    - `cat-04-05-01` `standard` — Standart
+    - `cat-04-05-02` `premium` — Premium
+    - `cat-04-05-03` `sets` — Setler
+    - `cat-04-05-04` `zubehoer` — Zubehör
+  - `cat-04-06` `schultuete-und-schule-baslang-c` — Schultüte & Schule Anfang
+    - `cat-04-06-01` `standard` — Standart
+    - `cat-04-06-02` `premium` — Premium
+    - `cat-04-06-03` `sets` — Setler
+    - `cat-04-06-04` `zubehoer` — Zubehör
+- `cat-05` `automotive` — Automotive & Kfz
+  - `cat-05-01` `motoroele-und-fluessigkeiten` — Motoröle & Flüssigkeiten
+    - `cat-05-01-01` `motor-yag` — Motoröl
+    - `cat-05-01-02` `sanz-man-yag` — Sanz Man Yag
+    - `cat-05-01-03` `bremse-hidroligi` — Bremse Hidroligi
+    - `cat-05-01-04` `antifriz` — Antifriz
+    - `cat-05-01-05` `cam-suyu` — Scheibenwasser
+    - `cat-05-01-06` `adblue` — AdBlue
+  - `cat-05-02` `filter` — Filter
+    - `cat-05-02-01` `yag-filtresi` — Yag Filtresi
+    - `cat-05-02-02` `hava-filtresi` — Hava Filtresi
+    - `cat-05-02-03` `yak-t-filtresi` — Yak T Filtresi
+    - `cat-05-02-04` `polen-filtresi` — Polen Filtresi
+    - `cat-05-02-05` `sanz-man-filtresi` — Sanz Man Filtresi
+  - `cat-05-03` `bremssystem` — Bremssystem
+    - `cat-05-03-01` `bremse-balatas` — Bremsbelag
+    - `cat-05-03-02` `bremse-diski` — Bremse Diski
+    - `cat-05-03-03` `bremse-tamburu` — Bremse Tamburu
+    - `cat-05-03-04` `bremse-kaliperi` — Bremse Kaliperi
+    - `cat-05-03-05` `bremse-hortumu` — Bremse Hortumu
+    - `cat-05-03-06` `bremse-sensoerue` — Bremse Sensörü
+  - `cat-05-04` `batterie-und-elektrik` — Batterie & Elektrik
+    - `cat-05-04-01` `batterie` — Batterie
+    - `cat-05-04-02` `batterie-sarj-cihaz` — Batterie Sarj Cihaz
+    - `cat-05-04-03` `mars-motoru` — Mars Motoru
+    - `cat-05-04-04` `alternatoer` — Alternatör
+    - `cat-05-04-05` `sigorta` — Sicherung
+    - `cat-05-04-06` `roele` — Röle
+  - `cat-05-05` `reifen-und-felgen` — Reifen & Felgen
+    - `cat-05-05-01` `yaz-lastigi` — Yaz Lastigi
+    - `cat-05-05-02` `k-s-lastigi` — K S Lastigi
+    - `cat-05-05-03` `doert-mevsim-reifen` — Dört Saison Reifen
+    - `cat-05-05-04` `celik-jant` — Celik Jant
+    - `cat-05-05-05` `alueminyum-jant` — Alüminyum Felge
+    - `cat-05-05-06` `reifen-aksesuarlar` — Reifen Zubehör
+  - `cat-05-06` `beleuchtung` — Beleuchtung
+    - `cat-05-06-01` `far` — Far
+    - `cat-05-06-02` `stop-lambas` — Stop Lambas
+    - `cat-05-06-03` `sinyal` — Sinyal
+    - `cat-05-06-04` `sis-far` — Sis Far
+    - `cat-05-06-05` `led-ampul` — LED Ampul
+    - `cat-05-06-06` `xenon` — Xenon
+  - `cat-05-07` `scheibenwischer-und-glasprodukte` — Scheibenwischer & Glasprodukte
+    - `cat-05-07-01` `standard` — Standart
+    - `cat-05-07-02` `premium` — Premium
+    - `cat-05-07-03` `sets` — Setler
+    - `cat-05-07-04` `zubehoer` — Zubehör
+  - `cat-05-08` `fahrzeugpflege-und-reinigung` — Fahrzeugpflege & Reinigung
+    - `cat-05-08-01` `standard` — Standart
+    - `cat-05-08-02` `premium` — Premium
+    - `cat-05-08-03` `sets` — Setler
+    - `cat-05-08-04` `zubehoer` — Zubehör
+  - `cat-05-09` `innenraum-zubehoer` — Innenraum-Zubehör
+    - `cat-05-09-01` `standard` — Standart
+    - `cat-05-09-02` `premium` — Premium
+    - `cat-05-09-03` `sets` — Setler
+    - `cat-05-09-04` `zubehoer` — Zubehör
+  - `cat-05-10` `aussenzubehoer` — Außenzubehör
+    - `cat-05-10-01` `standard` — Standart
+    - `cat-05-10-02` `premium` — Premium
+    - `cat-05-10-03` `sets` — Setler
+    - `cat-05-10-04` `zubehoer` — Zubehör
+  - `cat-05-11` `ersatzteile` — Ersatzteile
+    - `cat-05-11-01` `standard` — Standart
+    - `cat-05-11-02` `premium` — Premium
+    - `cat-05-11-03` `sets` — Setler
+    - `cat-05-11-04` `zubehoer` — Zubehör
+  - `cat-05-12` `garagen-und-serviceausruestung` — Garagen- & Serviceausrüstung
+    - `cat-05-12-01` `standard` — Standart
+    - `cat-05-12-02` `premium` — Premium
+    - `cat-05-12-03` `sets` — Setler
+    - `cat-05-12-04` `zubehoer` — Zubehör
+- `cat-06` `haustierbedarf` — Haustier & Tierpflege
+  - `cat-06-01` `katze` — Katze
+    - `cat-06-01-01` `trockenfutter` — Trocken Futter
+    - `cat-06-01-02` `nassfutter` — Nassfutter
+    - `cat-06-01-03` `spielzeug` — Spielzeug
+    - `cat-06-01-04` `pflege` — Pflege
+    - `cat-06-01-05` `zubehoer` — Zubehör
+  - `cat-06-02` `hund` — Hund
+    - `cat-06-02-01` `trockenfutter` — Trocken Futter
+    - `cat-06-02-02` `nassfutter` — Nassfutter
+    - `cat-06-02-03` `spielzeug` — Spielzeug
+    - `cat-06-02-04` `pflege` — Pflege
+    - `cat-06-02-05` `zubehoer` — Zubehör
+  - `cat-06-03` `kus` — Vogel
+    - `cat-06-03-01` `trockenfutter` — Trocken Futter
+    - `cat-06-03-02` `nassfutter` — Nassfutter
+    - `cat-06-03-03` `spielzeug` — Spielzeug
+    - `cat-06-03-04` `pflege` — Pflege
+    - `cat-06-03-05` `zubehoer` — Zubehör
+  - `cat-06-04` `bal-k-und-akvaryum` — Fisch & Aquarium
+    - `cat-06-04-01` `trockenfutter` — Trocken Futter
+    - `cat-06-04-02` `nassfutter` — Nassfutter
+    - `cat-06-04-03` `spielzeug` — Spielzeug
+    - `cat-06-04-04` `pflege` — Pflege
+    - `cat-06-04-05` `zubehoer` — Zubehör
+  - `cat-06-05` `kemirgenler` — Nagetiere
+    - `cat-06-05-01` `trockenfutter` — Trocken Futter
+    - `cat-06-05-02` `nassfutter` — Nassfutter
+    - `cat-06-05-03` `spielzeug` — Spielzeug
+    - `cat-06-05-04` `pflege` — Pflege
+    - `cat-06-05-05` `zubehoer` — Zubehör
+  - `cat-06-06` `haustier-mama` — Haustier Futter
+    - `cat-06-06-01` `trockenfutter` — Trocken Futter
+    - `cat-06-06-02` `nassfutter` — Nassfutter
+    - `cat-06-06-03` `spielzeug` — Spielzeug
+    - `cat-06-06-04` `pflege` — Pflege
+    - `cat-06-06-05` `zubehoer` — Zubehör
+  - `cat-06-07` `oeduel-und-at-st-rmal-k` — Leckerlis & Snacks
+    - `cat-06-07-01` `trockenfutter` — Trocken Futter
+    - `cat-06-07-02` `nassfutter` — Nassfutter
+    - `cat-06-07-03` `spielzeug` — Spielzeug
+    - `cat-06-07-04` `pflege` — Pflege
+    - `cat-06-07-05` `zubehoer` — Zubehör
+  - `cat-06-08` `spielzeug` — Spielzeug
+    - `cat-06-08-01` `trockenfutter` — Trocken Futter
+    - `cat-06-08-02` `nassfutter` — Nassfutter
+    - `cat-06-08-03` `spielzeug` — Spielzeug
+    - `cat-06-08-04` `pflege` — Pflege
+    - `cat-06-08-05` `zubehoer` — Zubehör
+  - `cat-06-09` `yatak-und-tas-ma` — Betten & Transport
+    - `cat-06-09-01` `trockenfutter` — Trocken Futter
+    - `cat-06-09-02` `nassfutter` — Nassfutter
+    - `cat-06-09-03` `spielzeug` — Spielzeug
+    - `cat-06-09-04` `pflege` — Pflege
+    - `cat-06-09-05` `zubehoer` — Zubehör
+  - `cat-06-10` `pflege-und-hijyen` — Pflege & Hygiene
+    - `cat-06-10-01` `trockenfutter` — Trocken Futter
+    - `cat-06-10-02` `nassfutter` — Nassfutter
+    - `cat-06-10-03` `spielzeug` — Spielzeug
+    - `cat-06-10-04` `pflege` — Pflege
+    - `cat-06-10-05` `zubehoer` — Zubehör
+- `cat-07` `garten` — Garten & Gartenbau
+  - `cat-07-01` `garten-aletleri` — Garten Werkzeuge
+    - `cat-07-01-01` `budama-makas` — Budama Makas
+    - `cat-07-01-02` `capa` — Capa
+    - `cat-07-01-03` `kuerek` — Kürek
+    - `cat-07-01-04` `t-rm-k` — T Rm K
+    - `cat-07-01-05` `garten-testeresi` — Garten Testeresi
+    - `cat-07-01-06` `el-alet-seti` — Hand Alet Seti
+  - `cat-07-02` `sulama-und-wasser-depolama` — Bewässerung & Wasser Lagerung
+    - `cat-07-02-01` `garten-hortumu` — Garten Hortumu
+    - `cat-07-02-02` `sulama-tabancas` — Sulama Tabancas
+    - `cat-07-02-03` `damla-sulama` — Damla Bewässerung
+    - `cat-07-02-04` `sprinkler` — Sprinkler
+    - `cat-07-02-05` `wasser-tank` — Wasser Tank
+    - `cat-07-02-06` `pompa` — Pumpe
+  - `cat-07-03` `ibc-tanklar-und-aksesuarlar` — IBC Tanks & Zubehör
+    - `cat-07-03-01` `ibc-1000l` — IBC 1000L
+    - `cat-07-03-02` `ibc-musluk` — IBC Hahn
+    - `cat-07-03-03` `ibc-vana` — IBC Ventil
+    - `cat-07-03-04` `ibc-adapter` — IBC Adapter
+    - `cat-07-03-05` `ibc-filtre` — IBC Filtre
+    - `cat-07-03-06` `ibc-kapak` — IBC Kapak
+    - `cat-07-03-07` `ibc-kafes` — IBC Käfig
+    - `cat-07-03-08` `ibc-palet` — IBC Palette
+  - `cat-07-04` `yagmur-suyu-toplama` — Regen Wasser Sammlung
+    - `cat-07-04-01` `yagmur-varili` — Regen Varili
+    - `cat-07-04-02` `yagmur-suyu-tank` — Yagmur Suyu Tank
+    - `cat-07-04-03` `oluk-seti` — Rinne Seti
+    - `cat-07-04-04` `yagmur-filtresi` — Regen Filtresi
+    - `cat-07-04-05` `toplama-kiti` — Sammlung Kiti
+  - `cat-07-05` `seralar` — Gewächshäuser
+    - `cat-07-05-01` `standard` — Standart
+    - `cat-07-05-02` `professionell` — Professionell
+    - `cat-07-05-03` `set` — Set
+    - `cat-07-05-04` `zubehoer` — Zubehör
+  - `cat-07-06` `tohum-und-yetistirme` — Samen & Anbau
+    - `cat-07-06-01` `standard` — Standart
+    - `cat-07-06-02` `professionell` — Professionell
+    - `cat-07-06-03` `set` — Set
+    - `cat-07-06-04` `zubehoer` — Zubehör
+  - `cat-07-07` `saks-und-dikim` — Topf & Nähen
+    - `cat-07-07-01` `standard` — Standart
+    - `cat-07-07-02` `professionell` — Professionell
+    - `cat-07-07-03` `set` — Set
+    - `cat-07-07-04` `zubehoer` — Zubehör
+  - `cat-07-08` `garten-mobilyalar` — Garten Möbel
+    - `cat-07-08-01` `standard` — Standart
+    - `cat-07-08-02` `professionell` — Professionell
+    - `cat-07-08-03` `set` — Set
+    - `cat-07-08-04` `zubehoer` — Zubehör
+  - `cat-07-09` `barbekue-und-mangal` — Grill & Grill
+    - `cat-07-09-01` `standard` — Standart
+    - `cat-07-09-02` `professionell` — Professionell
+    - `cat-07-09-03` `set` — Set
+    - `cat-07-09-04` `zubehoer` — Zubehör
+  - `cat-07-10` `bitki-bak-m` — Pflanze Pflege
+    - `cat-07-10-01` `standard` — Standart
+    - `cat-07-10-02` `professionell` — Professionell
+    - `cat-07-10-03` `set` — Set
+    - `cat-07-10-04` `zubehoer` — Zubehör
+- `cat-08` `arbeitsschutz-und-berufskleidung` — Arbeitskleidung & Arbeitsschutz
+  - `cat-08-01` `is-ayakkab-lar` — Arbeit Schuhe
+    - `cat-08-01-01` `s1` — S1
+    - `cat-08-01-02` `s1p` — S1P
+    - `cat-08-01-03` `s2` — S2
+    - `cat-08-01-04` `s3` — S3
+    - `cat-08-01-05` `src` — SRC
+    - `cat-08-01-06` `celik-burun` — Celik Burun
+  - `cat-08-02` `is-elbiseleri` — Arbeit Kleider
+    - `cat-08-02-01` `standard` — Standart
+    - `cat-08-02-02` `premium` — Premium
+    - `cat-08-02-03` `sets` — Setler
+    - `cat-08-02-04` `zubehoer` — Zubehör
+  - `cat-08-03` `reflektif-k-yafetler` — Reflektierend Kleidung
+    - `cat-08-03-01` `standard` — Standart
+    - `cat-08-03-02` `premium` — Premium
+    - `cat-08-03-03` `sets` — Setler
+    - `cat-08-03-04` `zubehoer` — Zubehör
+  - `cat-08-04` `eldiven` — Handschuhe
+    - `cat-08-04-01` `standard` — Standart
+    - `cat-08-04-02` `premium` — Premium
+    - `cat-08-04-03` `sets` — Setler
+    - `cat-08-04-04` `zubehoer` — Zubehör
+  - `cat-08-05` `baret-und-bas-koruma` — Schutzhelm & Kopf Schutz
+    - `cat-08-05-01` `standard` — Standart
+    - `cat-08-05-02` `premium` — Premium
+    - `cat-08-05-03` `sets` — Setler
+    - `cat-08-05-04` `zubehoer` — Zubehör
+  - `cat-08-06` `goez-koruma` — Auge Schutz
+    - `cat-08-06-01` `standard` — Standart
+    - `cat-08-06-02` `premium` — Premium
+    - `cat-08-06-03` `sets` — Setler
+    - `cat-08-06-04` `zubehoer` — Zubehör
+  - `cat-08-07` `kulak-koruma` — Ohr Schutz
+    - `cat-08-07-01` `standard` — Standart
+    - `cat-08-07-02` `premium` — Premium
+    - `cat-08-07-03` `sets` — Setler
+    - `cat-08-07-04` `zubehoer` — Zubehör
+  - `cat-08-08` `solunum-koruma` — Atmung Schutz
+    - `cat-08-08-01` `standard` — Standart
+    - `cat-08-08-02` `premium` — Premium
+    - `cat-08-08-03` `sets` — Setler
+    - `cat-08-08-04` `zubehoer` — Zubehör
+  - `cat-08-09` `diz-koruma` — Knie Schutz
+    - `cat-08-09-01` `standard` — Standart
+    - `cat-08-09-02` `premium` — Premium
+    - `cat-08-09-03` `sets` — Setler
+    - `cat-08-09-04` `zubehoer` — Zubehör
+  - `cat-08-10` `is-guevenligi-aksesuarlar` — Arbeit Sicherheit Zubehör
+    - `cat-08-10-01` `standard` — Standart
+    - `cat-08-10-02` `premium` — Premium
+    - `cat-08-10-03` `sets` — Setler
+    - `cat-08-10-04` `zubehoer` — Zubehör
+- `cat-09` `werkzeuge-und-eisenwaren` — Werkzeuge & Werkstatt
+  - `cat-09-01` `el-aletleri` — Hand Werkzeuge
+    - `cat-09-01-01` `tornavida` — Tornavida
+    - `cat-09-01-02` `pense` — Pense
+    - `cat-09-01-03` `anahtar` — Schlüssel
+    - `cat-09-01-04` `lokma` — Lokma
+    - `cat-09-01-05` `cekic` — Cekic
+    - `cat-09-01-06` `maket-b-cag` — Maket B Cag
+  - `cat-09-02` `elektrikli-el-aletleri` — Elektrisch Hand Werkzeuge
+    - `cat-09-02-01` `matkap` — Matkap
+    - `cat-09-02-02` `darbeli-matkap` — Darbeli Matkap
+    - `cat-09-02-03` `taslama` — Taslama
+    - `cat-09-02-04` `dekupaj` — Dekupaj
+    - `cat-09-02-05` `daire-testere` — Daire Testere
+    - `cat-09-02-06` `z-mpara` — Z Mpara
+  - `cat-09-03` `akuelue-werkzeuge` — Akku- Werkzeuge
+    - `cat-09-03-01` `akuelue-matkap` — Akku- Matkap
+    - `cat-09-03-02` `akuelue-vidalama` — Akku- Vidalama
+    - `cat-09-03-03` `akuelue-taslama` — Akülü Taslama
+    - `cat-09-03-04` `akuelue-testere` — Akku- Testere
+    - `cat-09-03-05` `batterie-und-sarj` — Batterie & Laden
+  - `cat-09-04` `oelcuem-aletleri` — Messung Werkzeuge
+    - `cat-09-04-01` `metre` — Metre
+    - `cat-09-04-02` `lazer-metre` — Lazer Metre
+    - `cat-09-04-03` `wasser-terazisi` — Wasser Terazisi
+    - `cat-09-04-04` `kumpas` — Kumpas
+    - `cat-09-04-05` `multimetre` — Multimetre
+  - `cat-09-05` `kesme-und-delme` — Schneiden & Bohren
+    - `cat-09-05-01` `standard` — Standart
+    - `cat-09-05-02` `premium` — Premium
+    - `cat-09-05-03` `sets` — Setler
+    - `cat-09-05-04` `zubehoer` — Zubehör
+  - `cat-09-06` `baglant-elemanlar` — Anschluss Komponenten
+    - `cat-09-06-01` `vida` — Vida
+    - `cat-09-06-02` `somun` — Somun
+    - `cat-09-06-03` `c-vata` — C Vata
+    - `cat-09-06-04` `duebel` — Dübel
+    - `cat-09-06-05` `pul` — Pul
+    - `cat-09-06-06` `rondela` — Rondela
+  - `cat-09-07` `h-rdavat` — Eisenwaren
+    - `cat-09-07-01` `standard` — Standart
+    - `cat-09-07-02` `premium` — Premium
+    - `cat-09-07-03` `sets` — Setler
+    - `cat-09-07-04` `zubehoer` — Zubehör
+  - `cat-09-08` `atoelye-ekipmanlar` — Werkstatt Ausrüstung
+    - `cat-09-08-01` `standard` — Standart
+    - `cat-09-08-02` `premium` — Premium
+    - `cat-09-08-03` `sets` — Setler
+    - `cat-09-08-04` `zubehoer` — Zubehör
+- `cat-10` `haus-und-wohnen` — Haus & Haushalt
+  - `cat-10-01` `kueche` — Küche
+    - `cat-10-01-01` `guenluek` — Alltag
+    - `cat-10-01-02` `premium` — Premium
+    - `cat-10-01-03` `set` — Set
+    - `cat-10-01-04` `zubehoer` — Zubehör
+    - `cat-10-01-05` `organizer` — Organizer
+  - `cat-10-02` `banyo` — Bad
+    - `cat-10-02-01` `guenluek` — Alltag
+    - `cat-10-02-02` `premium` — Premium
+    - `cat-10-02-03` `set` — Set
+    - `cat-10-02-04` `zubehoer` — Zubehör
+    - `cat-10-02-05` `organizer` — Organizer
+  - `cat-10-03` `yatak-odas` — Bett Zimmer
+    - `cat-10-03-01` `guenluek` — Alltag
+    - `cat-10-03-02` `premium` — Premium
+    - `cat-10-03-03` `set` — Set
+    - `cat-10-03-04` `zubehoer` — Zubehör
+    - `cat-10-03-05` `organizer` — Organizer
+  - `cat-10-04` `salon` — Wohnzimmer
+    - `cat-10-04-01` `guenluek` — Alltag
+    - `cat-10-04-02` `premium` — Premium
+    - `cat-10-04-03` `set` — Set
+    - `cat-10-04-04` `zubehoer` — Zubehör
+    - `cat-10-04-05` `organizer` — Organizer
+  - `cat-10-05` `depolama` — Lagerung
+    - `cat-10-05-01` `guenluek` — Alltag
+    - `cat-10-05-02` `premium` — Premium
+    - `cat-10-05-03` `set` — Set
+    - `cat-10-05-04` `zubehoer` — Zubehör
+    - `cat-10-05-05` `organizer` — Organizer
+  - `cat-10-06` `haus-organizasyonu` — Haushalt Organisation
+    - `cat-10-06-01` `guenluek` — Alltag
+    - `cat-10-06-02` `premium` — Premium
+    - `cat-10-06-03` `set` — Set
+    - `cat-10-06-04` `zubehoer` — Zubehör
+    - `cat-10-06-05` `organizer` — Organizer
+  - `cat-10-07` `haus-aksesuarlar` — Haushalt Zubehör
+    - `cat-10-07-01` `guenluek` — Alltag
+    - `cat-10-07-02` `premium` — Premium
+    - `cat-10-07-03` `set` — Set
+    - `cat-10-07-04` `zubehoer` — Zubehör
+    - `cat-10-07-05` `organizer` — Organizer
+  - `cat-10-08` `haus-guevenligi` — Haushalt Sicherheit
+    - `cat-10-08-01` `guenluek` — Alltag
+    - `cat-10-08-02` `premium` — Premium
+    - `cat-10-08-03` `set` — Set
+    - `cat-10-08-04` `zubehoer` — Zubehör
+    - `cat-10-08-05` `organizer` — Organizer
+- `cat-11` `moebel` — Möbel & Wohnen
+  - `cat-11-01` `salon-mobilyalar` — Wohnzimmer Möbel
+    - `cat-11-01-01` `standard` — Standart
+    - `cat-11-01-02` `premium` — Premium
+    - `cat-11-01-03` `sets` — Setler
+    - `cat-11-01-04` `zubehoer` — Zubehör
+  - `cat-11-02` `yatak-odas-mobilyalar` — Bett Zimmer Möbel
+    - `cat-11-02-01` `standard` — Standart
+    - `cat-11-02-02` `premium` — Premium
+    - `cat-11-02-03` `sets` — Setler
+    - `cat-11-02-04` `zubehoer` — Zubehör
+  - `cat-11-03` `ofis-mobilyalar` — Büro Möbel
+    - `cat-11-03-01` `standard` — Standart
+    - `cat-11-03-02` `premium` — Premium
+    - `cat-11-03-03` `sets` — Setler
+    - `cat-11-03-04` `zubehoer` — Zubehör
+  - `cat-11-04` `garten-mobilyalar` — Garten Möbel
+    - `cat-11-04-01` `standard` — Standart
+    - `cat-11-04-02` `premium` — Premium
+    - `cat-11-04-03` `sets` — Setler
+    - `cat-11-04-04` `zubehoer` — Zubehör
+  - `cat-11-05` `kinder-mobilyalar` — Kinder Möbel
+    - `cat-11-05-01` `standard` — Standart
+    - `cat-11-05-02` `premium` — Premium
+    - `cat-11-05-03` `sets` — Setler
+    - `cat-11-05-04` `zubehoer` — Zubehör
+  - `cat-11-06` `raf-und-dolap` — Regal & Schrank
+    - `cat-11-06-01` `standard` — Standart
+    - `cat-11-06-02` `premium` — Premium
+    - `cat-11-06-03` `sets` — Setler
+    - `cat-11-06-04` `zubehoer` — Zubehör
+  - `cat-11-07` `masa-und-sandalye` — Tisch & Stuhl
+    - `cat-11-07-01` `standard` — Standart
+    - `cat-11-07-02` `premium` — Premium
+    - `cat-11-07-03` `sets` — Setler
+    - `cat-11-07-04` `zubehoer` — Zubehör
+- `cat-12` `elektronik` — Elektronik & Unterhaltungselektronik
+  - `cat-12-01` `telefon-aksesuarlar` — Telefon Zubehör
+    - `cat-12-01-01` `telefon-k-l-f` — Telefon K L F
+    - `cat-12-01-02` `ekran-koruyucu` — Ekran Koruyucu
+    - `cat-12-01-03` `telefon-tutucu` — Telefon Tutucu
+    - `cat-12-01-04` `kablo` — Kabel
+    - `cat-12-01-05` `sarj-adaptoerue` — Laden Adaptörü
+  - `cat-12-02` `computer-aksesuarlar` — Computer Zubehör
+    - `cat-12-02-01` `standard` — Standart
+    - `cat-12-02-02` `pro` — Pro
+    - `cat-12-02-03` `set` — Set
+    - `cat-12-02-04` `zubehoer` — Zubehör
+  - `cat-12-03` `kablo-und-adapter` — Kabel & Adapter
+    - `cat-12-03-01` `usb-c` — USB-C
+    - `cat-12-03-02` `hdmi` — HDMI
+    - `cat-12-03-03` `displayport` — DisplayPort
+    - `cat-12-03-04` `ethernet` — Ethernet
+    - `cat-12-03-05` `sarj-adaptoerue` — Laden Adaptörü
+  - `cat-12-04` `sarj-ueruenleri` — Laden Produkte
+    - `cat-12-04-01` `duvar-sarj` — Duvar Sarj
+    - `cat-12-04-02` `fahrzeug-sarj` — Fahrzeug Sarj
+    - `cat-12-04-03` `kablosuz-sarj` — Kablosuz Laden
+    - `cat-12-04-04` `powerbank` — Powerbank
+  - `cat-12-05` `ses-sistemleri` — Ton Systeme
+    - `cat-12-05-01` `standard` — Standart
+    - `cat-12-05-02` `pro` — Pro
+    - `cat-12-05-03` `set` — Set
+    - `cat-12-05-04` `zubehoer` — Zubehör
+  - `cat-12-06` `ak-ll-haus` — Smart Home
+    - `cat-12-06-01` `ak-ll-priz` — Smart Steckdose
+    - `cat-12-06-02` `ak-ll-ampul` — Smart Ampul
+    - `cat-12-06-03` `sensoer` — Sensör
+    - `cat-12-06-04` `ak-ll-hub` — Smart Hub
+  - `cat-12-07` `sicherheit-kameralar` — Sicherheit Kameras
+    - `cat-12-07-01` `innen-mekan-kamera` — Innen Raum Kamera
+    - `cat-12-07-02` `aussen-mekan-kamera` — Außen Raum Kamera
+    - `cat-12-07-03` `wi-fi-kamera` — Wi-Fi Kamera
+    - `cat-12-07-04` `nvr` — NVR
+    - `cat-12-07-05` `kamera-aksesuarlar` — Kamera Zubehör
+  - `cat-12-08` `elektronik-zubehoer` — Elektronik Zubehör
+    - `cat-12-08-01` `standard` — Standart
+    - `cat-12-08-02` `pro` — Pro
+    - `cat-12-08-03` `set` — Set
+    - `cat-12-08-04` `zubehoer` — Zubehör
+- `cat-13` `haushaltsgeraete` — Haushaltsgeräte
+  - `cat-13-01` `kueche-aletleri` — Küche Werkzeuge
+    - `cat-13-01-01` `guenluek` — Alltag
+    - `cat-13-01-02` `premium` — Premium
+    - `cat-13-01-03` `set` — Set
+    - `cat-13-01-04` `zubehoer` — Zubehör
+    - `cat-13-01-05` `organizer` — Organizer
+  - `cat-13-02` `kahve-und-icecek` — Kaffee & Getränk
+    - `cat-13-02-01` `guenluek` — Alltag
+    - `cat-13-02-02` `premium` — Premium
+    - `cat-13-02-03` `set` — Set
+    - `cat-13-02-04` `zubehoer` — Zubehör
+    - `cat-13-02-05` `organizer` — Organizer
+  - `cat-13-03` `reinigung-aletleri` — Reinigung Werkzeuge
+    - `cat-13-03-01` `guenluek` — Alltag
+    - `cat-13-03-02` `premium` — Premium
+    - `cat-13-03-03` `set` — Set
+    - `cat-13-03-04` `zubehoer` — Zubehör
+    - `cat-13-03-05` `organizer` — Organizer
+  - `cat-13-04` `kisisel-pflege-aletleri` — Persönliche Pflege Werkzeuge
+    - `cat-13-04-01` `guenluek` — Alltag
+    - `cat-13-04-02` `premium` — Premium
+    - `cat-13-04-03` `set` — Set
+    - `cat-13-04-04` `zubehoer` — Zubehör
+    - `cat-13-04-05` `organizer` — Organizer
+  - `cat-13-05` `is-tma-und-sogutma` — Heizung & Kühlung
+    - `cat-13-05-01` `guenluek` — Alltag
+    - `cat-13-05-02` `premium` — Premium
+    - `cat-13-05-03` `set` — Set
+    - `cat-13-05-04` `zubehoer` — Zubehör
+    - `cat-13-05-05` `organizer` — Organizer
+  - `cat-13-06` `kuecuek-haus-aletleri` — Klein Haushalt Werkzeuge
+    - `cat-13-06-01` `guenluek` — Alltag
+    - `cat-13-06-02` `premium` — Premium
+    - `cat-13-06-03` `set` — Set
+    - `cat-13-06-04` `zubehoer` — Zubehör
+    - `cat-13-06-05` `organizer` — Organizer
+- `cat-14` `sport-und-outdoor` — Sport & Outdoor
+  - `cat-14-01` `fitness` — Fitness
+    - `cat-14-01-01` `damb-l` — Damb L
+    - `cat-14-01-02` `kettlebell` — Kettlebell
+    - `cat-14-01-03` `direnc-band` — Direnc Band
+    - `cat-14-01-04` `yoga-mat` — Yoga Mat
+    - `cat-14-01-05` `fitness-aleti` — Fitness Aleti
+  - `cat-14-02` `kosu` — Laufen
+    - `cat-14-02-01` `kosu-ayakkab-s` — Laufen Schuhe
+    - `cat-14-02-02` `kosu-tisoertue` — Kosu Tisörtü
+    - `cat-14-02-03` `kosu-sortu` — Kosu Sortu
+    - `cat-14-02-04` `kosu-tayt` — Kosu Tayt
+    - `cat-14-02-05` `kosu-corab` — Kosu Corab
+    - `cat-14-02-06` `hidrasyon` — Hydration
+  - `cat-14-03` `bisiklet` — Fahrrad
+    - `cat-14-03-01` `baslang-c` — Baslang C
+    - `cat-14-03-02` `performans` — Performans
+    - `cat-14-03-03` `professionell` — Professionell
+    - `cat-14-03-04` `set` — Set
+    - `cat-14-03-05` `zubehoer` — Zubehör
+  - `cat-14-04` `bisiklet-bekleidung-und-ekipman` — Fahrrad Bekleidung & Ausrüstung
+    - `cat-14-04-01` `bisiklet-formas` — Bisiklet Formas
+    - `cat-14-04-02` `bisiklet-sortu` — Bisiklet Sortu
+    - `cat-14-04-03` `bisiklet-ayakkab-s` — Fahrrad Schuhe
+    - `cat-14-04-04` `kask` — Kask
+    - `cat-14-04-05` `eldiven` — Handschuhe
+    - `cat-14-04-06` `hidrasyon` — Hydration
+  - `cat-14-05` `camping` — Camping
+    - `cat-14-05-01` `cad-r` — Cad R
+    - `cat-14-05-02` `uyku-tulumu` — Schlaf Tulumu
+    - `cat-14-05-03` `camping-sandalyesi` — Camping Sandalyesi
+    - `cat-14-05-04` `camping-masas` — Camping Masas
+    - `cat-14-05-05` `camping-ocag` — Camping Ocag
+    - `cat-14-05-06` `mat` — Mat
+  - `cat-14-06` `yuerueyues` — Wandern
+    - `cat-14-06-01` `trekking-ayakkab-s` — Trekking Schuhe
+    - `cat-14-06-02` `trekking-pantolonu` — Trekking Pantolonu
+    - `cat-14-06-03` `outdoor-mont` — Outdoor Mont
+    - `cat-14-06-04` `s-rt-cantas` — S Rt Cantas
+    - `cat-14-06-05` `baton` — Baton
+  - `cat-14-07` `outdoor-bekleidung` — Outdoor Bekleidung
+    - `cat-14-07-01` `baslang-c` — Baslang C
+    - `cat-14-07-02` `performans` — Performans
+    - `cat-14-07-03` `professionell` — Professionell
+    - `cat-14-07-04` `set` — Set
+    - `cat-14-07-05` `zubehoer` — Zubehör
+  - `cat-14-08` `sport-cantalar` — Sport Taschen
+    - `cat-14-08-01` `baslang-c` — Baslang C
+    - `cat-14-08-02` `performans` — Performans
+    - `cat-14-08-03` `professionell` — Professionell
+    - `cat-14-08-04` `set` — Set
+    - `cat-14-08-05` `zubehoer` — Zubehör
+  - `cat-14-09` `hidrasyon` — Hydration
+    - `cat-14-09-01` `matara` — Matara
+    - `cat-14-09-02` `hidrasyon-cantas` — Hidrasyon Cantas
+    - `cat-14-09-03` `termos` — Termos
+    - `cat-14-09-04` `wasser-filtresi` — Wasser Filtresi
+  - `cat-14-10` `set-sporlar` — Set Sportarten
+    - `cat-14-10-01` `baslang-c` — Baslang C
+    - `cat-14-10-02` `performans` — Performans
+    - `cat-14-10-03` `professionell` — Professionell
+    - `cat-14-10-04` `set` — Set
+    - `cat-14-10-05` `zubehoer` — Zubehör
+- `cat-15` `schuhe` — Schuhe
+  - `cat-15-01` `damen-schuhe` — Damen Schuhe
+    - `cat-15-01-01` `standard` — Standart
+    - `cat-15-01-02` `premium` — Premium
+    - `cat-15-01-03` `sets` — Setler
+    - `cat-15-01-04` `zubehoer` — Zubehör
+  - `cat-15-02` `herren-schuhe` — Herren Schuhe
+    - `cat-15-02-01` `standard` — Standart
+    - `cat-15-02-02` `premium` — Premium
+    - `cat-15-02-03` `sets` — Setler
+    - `cat-15-02-04` `zubehoer` — Zubehör
+  - `cat-15-03` `kinder-schuhe` — Kinder Schuhe
+    - `cat-15-03-01` `standard` — Standart
+    - `cat-15-03-02` `premium` — Premium
+    - `cat-15-03-03` `sets` — Setler
+    - `cat-15-03-04` `zubehoer` — Zubehör
+  - `cat-15-04` `sport-schuhe` — Sport Schuhe
+    - `cat-15-04-01` `fitness` — Fitness
+    - `cat-15-04-02` `kosu` — Laufen
+    - `cat-15-04-03` `futbol` — Futbol
+    - `cat-15-04-04` `basketbol` — Basketbol
+    - `cat-15-04-05` `tenis` — Tenis
+  - `cat-15-05` `kosu-ayakkab-s` — Laufen Schuhe
+    - `cat-15-05-01` `guenluek-kosu` — Alltag Laufen
+    - `cat-15-05-02` `yol-kosusu` — Yol Kosusu
+    - `cat-15-05-03` `trail` — Trail
+    - `cat-15-05-04` `yar-s` — Yar S
+    - `cat-15-05-05` `stabilite` — Stabilite
+  - `cat-15-06` `is-ayakkab-s` — Arbeit Schuhe
+    - `cat-15-06-01` `standard` — Standart
+    - `cat-15-06-02` `premium` — Premium
+    - `cat-15-06-03` `sets` — Setler
+    - `cat-15-06-04` `zubehoer` — Zubehör
+  - `cat-15-07` `outdoor-schuhe` — Outdoor Schuhe
+    - `cat-15-07-01` `standard` — Standart
+    - `cat-15-07-02` `premium` — Premium
+    - `cat-15-07-03` `sets` — Setler
+    - `cat-15-07-04` `zubehoer` — Zubehör
+  - `cat-15-08` `terlik-und-sandalet` — Hausschuhe & Sandale
+    - `cat-15-08-01` `standard` — Standart
+    - `cat-15-08-02` `premium` — Premium
+    - `cat-15-08-03` `sets` — Setler
+    - `cat-15-08-04` `zubehoer` — Zubehör
+- `cat-16` `taschen-und-accessoires` — Taschen, Koffer & Accessoires
+  - `cat-16-01` `guenluek-cantalar` — Alltag Taschen
+    - `cat-16-01-01` `standard` — Standart
+    - `cat-16-01-02` `premium` — Premium
+    - `cat-16-01-03` `sets` — Setler
+    - `cat-16-01-04` `zubehoer` — Zubehör
+  - `cat-16-02` `s-rt-cantalar` — Rücken Taschen
+    - `cat-16-02-01` `standard` — Standart
+    - `cat-16-02-02` `premium` — Premium
+    - `cat-16-02-03` `sets` — Setler
+    - `cat-16-02-04` `zubehoer` — Zubehör
+  - `cat-16-03` `seyahat-cantalar` — Reise Taschen
+    - `cat-16-03-01` `duffle` — Duffle
+    - `cat-16-03-02` `s-rt-cantas` — S Rt Cantas
+    - `cat-16-03-03` `organizer` — Organizer
+    - `cat-16-03-04` `laptop-cantas` — Laptop Cantas
+  - `cat-16-04` `cuezdan` — Geldbörse
+    - `cat-16-04-01` `standard` — Standart
+    - `cat-16-04-02` `premium` — Premium
+    - `cat-16-04-03` `sets` — Setler
+    - `cat-16-04-04` `zubehoer` — Zubehör
+  - `cat-16-05` `koffer` — Koffer
+    - `cat-16-05-01` `kabin` — Kabin
+    - `cat-16-05-02` `orta-boy` — Orta Boy
+    - `cat-16-05-03` `bueyuek-boy` — Büyük Boy
+    - `cat-16-05-04` `set` — Set
+  - `cat-16-06` `kemer` — Gürtel
+    - `cat-16-06-01` `standard` — Standart
+    - `cat-16-06-02` `premium` — Premium
+    - `cat-16-06-03` `sets` — Setler
+    - `cat-16-06-04` `zubehoer` — Zubehör
+  - `cat-16-07` `sapka-und-bere` — Hut & Mütze
+    - `cat-16-07-01` `standard` — Standart
+    - `cat-16-07-02` `premium` — Premium
+    - `cat-16-07-03` `sets` — Setler
+    - `cat-16-07-04` `zubehoer` — Zubehör
+  - `cat-16-08` `semsiye` — Regenschirm
+    - `cat-16-08-01` `standard` — Standart
+    - `cat-16-08-02` `premium` — Premium
+    - `cat-16-08-03` `sets` — Setler
+    - `cat-16-08-04` `zubehoer` — Zubehör
+- `cat-17` `mutter-und-baby` — Baby & Kinderzimmer
+  - `cat-17-01` `baby-bekleidung` — Babybekleidung
+    - `cat-17-01-01` `body` — Body
+    - `cat-17-01-02` `strampler` — Tulum
+    - `cat-17-01-03` `wickelbody` — Wickelbody
+    - `cat-17-01-04` `pyjama` — Pijama
+    - `cat-17-01-05` `babyhose` — Baby Pantolonu
+    - `cat-17-01-06` `babypullover` — Baby Kazak
+    - `cat-17-01-07` `baby-elbisesi` — Baby Elbisesi
+    - `cat-17-01-08` `baby-mont` — Baby Mont
+  - `cat-17-02` `baby-bak-m` — Baby Pflege
+    - `cat-17-02-01` `standard` — Standart
+    - `cat-17-02-02` `premium` — Premium
+    - `cat-17-02-03` `sets` — Setler
+    - `cat-17-02-04` `zubehoer` — Zubehör
+  - `cat-17-03` `beslenme` — Ernährung
+    - `cat-17-03-01` `standard` — Standart
+    - `cat-17-03-02` `premium` — Premium
+    - `cat-17-03-03` `sets` — Setler
+    - `cat-17-03-04` `zubehoer` — Zubehör
+  - `cat-17-04` `baby-odas` — Baby Zimmer
+    - `cat-17-04-01` `standard` — Standart
+    - `cat-17-04-02` `premium` — Premium
+    - `cat-17-04-03` `sets` — Setler
+    - `cat-17-04-04` `zubehoer` — Zubehör
+  - `cat-17-05` `spielzeug` — Spielzeug
+    - `cat-17-05-01` `standard` — Standart
+    - `cat-17-05-02` `premium` — Premium
+    - `cat-17-05-03` `sets` — Setler
+    - `cat-17-05-04` `zubehoer` — Zubehör
+  - `cat-17-06` `baby-arabas-und-tas-ma` — Baby Wagen & Transport
+    - `cat-17-06-01` `standard` — Standart
+    - `cat-17-06-02` `premium` — Premium
+    - `cat-17-06-03` `sets` — Setler
+    - `cat-17-06-04` `zubehoer` — Zubehör
+  - `cat-17-07` `sicherheit` — Sicherheit
+    - `cat-17-07-01` `standard` — Standart
+    - `cat-17-07-02` `premium` — Premium
+    - `cat-17-07-03` `sets` — Setler
+    - `cat-17-07-04` `zubehoer` — Zubehör
+  - `cat-17-08` `mutter-ueruenleri` — Mutter Produkte
+    - `cat-17-08-01` `standard` — Standart
+    - `cat-17-08-02` `premium` — Premium
+    - `cat-17-08-03` `sets` — Setler
+    - `cat-17-08-04` `zubehoer` — Zubehör
+- `cat-18` `spielzeug-und-kinder` — Spielzeug & Spiele
+  - `cat-18-01` `egitici-oyuncaklar` — Lern Spielzeug
+    - `cat-18-01-01` `standard` — Standart
+    - `cat-18-01-02` `premium` — Premium
+    - `cat-18-01-03` `sets` — Setler
+    - `cat-18-01-04` `zubehoer` — Zubehör
+  - `cat-18-02` `baby-oyuncaklar` — Baby Spielzeug
+    - `cat-18-02-01` `standard` — Standart
+    - `cat-18-02-02` `premium` — Premium
+    - `cat-18-02-03` `sets` — Setler
+    - `cat-18-02-04` `zubehoer` — Zubehör
+  - `cat-18-03` `fahrzeug-und-kumandal-oyuncaklar` — Fahrzeug & Fernsteuer Spielzeug
+    - `cat-18-03-01` `standard` — Standart
+    - `cat-18-03-02` `premium` — Premium
+    - `cat-18-03-03` `sets` — Setler
+    - `cat-18-03-04` `zubehoer` — Zubehör
+  - `cat-18-04` `yapboz` — Puzzle
+    - `cat-18-04-01` `standard` — Standart
+    - `cat-18-04-02` `premium` — Premium
+    - `cat-18-04-03` `sets` — Setler
+    - `cat-18-04-04` `zubehoer` — Zubehör
+  - `cat-18-05` `kutu-oyunlar` — Box Spiele
+    - `cat-18-05-01` `standard` — Standart
+    - `cat-18-05-02` `premium` — Premium
+    - `cat-18-05-03` `sets` — Setler
+    - `cat-18-05-04` `zubehoer` — Zubehör
+  - `cat-18-06` `aussen-mekan-oyuncaklar` — Außen Raum Spielzeug
+    - `cat-18-06-01` `standard` — Standart
+    - `cat-18-06-02` `premium` — Premium
+    - `cat-18-06-03` `sets` — Setler
+    - `cat-18-06-04` `zubehoer` — Zubehör
+  - `cat-18-07` `parti-und-kutlama` — Party & Feier
+    - `cat-18-07-01` `standard` — Standart
+    - `cat-18-07-02` `premium` — Premium
+    - `cat-18-07-03` `sets` — Setler
+    - `cat-18-07-04` `zubehoer` — Zubehör
+- `cat-19` `hobby-und-freizeit` — Hobby & Freizeit
+  - `cat-19-01` `el-sanatlar` — Hand Künste
+    - `cat-19-01-01` `standard` — Standart
+    - `cat-19-01-02` `premium` — Premium
+    - `cat-19-01-03` `sets` — Setler
+    - `cat-19-01-04` `zubehoer` — Zubehör
+  - `cat-19-02` `modelcilik` — Modellbau
+    - `cat-19-02-01` `standard` — Standart
+    - `cat-19-02-02` `premium` — Premium
+    - `cat-19-02-03` `sets` — Setler
+    - `cat-19-02-04` `zubehoer` — Zubehör
+  - `cat-19-03` `koleksiyon` — Kollektion
+    - `cat-19-03-01` `standard` — Standart
+    - `cat-19-03-02` `premium` — Premium
+    - `cat-19-03-03` `sets` — Setler
+    - `cat-19-03-04` `zubehoer` — Zubehör
+  - `cat-19-04` `muezik-aksesuarlar` — Musik Zubehör
+    - `cat-19-04-01` `standard` — Standart
+    - `cat-19-04-02` `premium` — Premium
+    - `cat-19-04-03` `sets` — Setler
+    - `cat-19-04-04` `zubehoer` — Zubehör
+  - `cat-19-05` `puzzle` — Puzzle
+    - `cat-19-05-01` `standard` — Standart
+    - `cat-19-05-02` `premium` — Premium
+    - `cat-19-05-03` `sets` — Setler
+    - `cat-19-05-04` `zubehoer` — Zubehör
+  - `cat-19-06` `masa-oyunlar` — Tisch Spiele
+    - `cat-19-06-01` `standard` — Standart
+    - `cat-19-06-02` `premium` — Premium
+    - `cat-19-06-03` `sets` — Setler
+    - `cat-19-06-04` `zubehoer` — Zubehör
+  - `cat-19-07` `kendin-yap` — Kendin Bau
+    - `cat-19-07-01` `standard` — Standart
+    - `cat-19-07-02` `premium` — Premium
+    - `cat-19-07-03` `sets` — Setler
+    - `cat-19-07-04` `zubehoer` — Zubehör
+- `cat-20` `tier-und-landwirtschaftsausruestung` — Landwirtschaft & Agrar
+  - `cat-20-01` `ah-r-ekipmanlar` — Stall Ausrüstung
+    - `cat-20-01-01` `guenluek` — Alltag
+    - `cat-20-01-02` `premium` — Premium
+    - `cat-20-01-03` `set` — Set
+    - `cat-20-01-04` `zubehoer` — Zubehör
+    - `cat-20-01-05` `organizer` — Organizer
+  - `cat-20-02` `ciftlik-ekipmanlar` — Farm Ausrüstung
+    - `cat-20-02-01` `guenluek` — Alltag
+    - `cat-20-02-02` `premium` — Premium
+    - `cat-20-02-03` `set` — Set
+    - `cat-20-02-04` `zubehoer` — Zubehör
+    - `cat-20-02-05` `organizer` — Organizer
+  - `cat-20-03` `hayvan-suluklar` — Tier Tränken
+    - `cat-20-03-01` `guenluek` — Alltag
+    - `cat-20-03-02` `premium` — Premium
+    - `cat-20-03-03` `set` — Set
+    - `cat-20-03-04` `zubehoer` — Zubehör
+    - `cat-20-03-05` `organizer` — Organizer
+  - `cat-20-04` `yemlikler` — Futterstellen
+    - `cat-20-04-01` `guenluek` — Alltag
+    - `cat-20-04-02` `premium` — Premium
+    - `cat-20-04-03` `set` — Set
+    - `cat-20-04-04` `zubehoer` — Zubehör
+    - `cat-20-04-05` `organizer` — Organizer
+  - `cat-20-05` `cit-und-kafes` — Zaun & Käfig
+    - `cat-20-05-01` `guenluek` — Alltag
+    - `cat-20-05-02` `premium` — Premium
+    - `cat-20-05-03` `set` — Set
+    - `cat-20-05-04` `zubehoer` — Zubehör
+    - `cat-20-05-05` `organizer` — Organizer
+  - `cat-20-06` `hayvan-pflege-ekipmanlar` — Tier Pflege Ausrüstung
+    - `cat-20-06-01` `guenluek` — Alltag
+    - `cat-20-06-02` `premium` — Premium
+    - `cat-20-06-03` `set` — Set
+    - `cat-20-06-04` `zubehoer` — Zubehör
+    - `cat-20-06-05` `organizer` — Organizer
+- `cat-21` `bau-und-konstruktion` — Heimwerken, Bau & Konstruktion
+  - `cat-21-01` `yap-malzemeleri` — Bau Materialien
+    - `cat-21-01-01` `standard` — Standart
+    - `cat-21-01-02` `premium` — Premium
+    - `cat-21-01-03` `sets` — Setler
+    - `cat-21-01-04` `zubehoer` — Zubehör
+  - `cat-21-02` `izolasyon` — Isolierung
+    - `cat-21-02-01` `standard` — Standart
+    - `cat-21-02-02` `premium` — Premium
+    - `cat-21-02-03` `sets` — Setler
+    - `cat-21-02-04` `zubehoer` — Zubehör
+  - `cat-21-03` `boya-und-s-va` — Farbe & Putz
+    - `cat-21-03-01` `standard` — Standart
+    - `cat-21-03-02` `premium` — Premium
+    - `cat-21-03-03` `sets` — Setler
+    - `cat-21-03-04` `zubehoer` — Zubehör
+  - `cat-21-04` `yap-st-r-c-lar` — Klebstoffe
+    - `cat-21-04-01` `standard` — Standart
+    - `cat-21-04-02` `premium` — Premium
+    - `cat-21-04-03` `sets` — Setler
+    - `cat-21-04-04` `zubehoer` — Zubehör
+  - `cat-21-05` `cat-und-oluk` — Dach & Rinne
+    - `cat-21-05-01` `standard` — Standart
+    - `cat-21-05-02` `premium` — Premium
+    - `cat-21-05-03` `sets` — Setler
+    - `cat-21-05-04` `zubehoer` — Zubehör
+  - `cat-21-06` `kap-und-pencere-aksesuarlar` — Tür & Fenster Zubehör
+    - `cat-21-06-01` `standard` — Standart
+    - `cat-21-06-02` `premium` — Premium
+    - `cat-21-06-03` `sets` — Setler
+    - `cat-21-06-04` `zubehoer` — Zubehör
+  - `cat-21-07` `montaj-ueruenleri` — Montage Produkte
+    - `cat-21-07-01` `standard` — Standart
+    - `cat-21-07-02` `premium` — Premium
+    - `cat-21-07-03` `sets` — Setler
+    - `cat-21-07-04` `zubehoer` — Zubehör
+- `cat-22` `elektro-und-beleuchtung` — Beleuchtung & Lampen
+  - `cat-22-01` `led-ayd-nlatma` — LED Beleuchtung
+    - `cat-22-01-01` `led-ampul` — LED Ampul
+    - `cat-22-01-02` `led-panel` — LED Panel
+    - `cat-22-01-03` `led-serit` — Led Serit
+    - `cat-22-01-04` `spot` — Spot
+    - `cat-22-01-05` `projektoer` — Projektör
+  - `cat-22-02` `ampuller` — Glühbirnen
+    - `cat-22-02-01` `led` — LED
+    - `cat-22-02-02` `halojen` — Halojen
+    - `cat-22-02-03` `e27` — E27
+    - `cat-22-02-04` `e14` — E14
+    - `cat-22-02-05` `gu10` — GU10
+    - `cat-22-02-06` `ak-ll-ampul` — Smart Ampul
+  - `cat-22-03` `priz-und-anahtar` — Steckdose & Schlüssel
+    - `cat-22-03-01` `standard` — Standart
+    - `cat-22-03-02` `premium` — Premium
+    - `cat-22-03-03` `sets` — Setler
+    - `cat-22-03-04` `zubehoer` — Zubehör
+  - `cat-22-04` `kablo` — Kabel
+    - `cat-22-04-01` `elektro-kablosu` — Elektrik Kablosu
+    - `cat-22-04-02` `kablo-makaras` — Kablo Makaras
+    - `cat-22-04-03` `data-kablosu` — Data Kablosu
+    - `cat-22-04-04` `hoparloer-kablosu` — Hoparlör Kablosu
+  - `cat-22-05` `uzatma-kablolar` — Verlängerung Kabel
+    - `cat-22-05-01` `3-lue` — 3'lü
+    - `cat-22-05-02` `5-li` — 5'li
+    - `cat-22-05-03` `10-lu` — 10'lu
+    - `cat-22-05-04` `makara` — Makara
+    - `cat-22-05-05` `garten` — Garten
+  - `cat-22-06` `sigorta-und-koruma` — Sicherung & Schutz
+    - `cat-22-06-01` `standard` — Standart
+    - `cat-22-06-02` `premium` — Premium
+    - `cat-22-06-03` `sets` — Setler
+    - `cat-22-06-04` `zubehoer` — Zubehör
+  - `cat-22-07` `aussen-mekan-ayd-nlatma` — Außen Raum Beleuchtung
+    - `cat-22-07-01` `standard` — Standart
+    - `cat-22-07-02` `premium` — Premium
+    - `cat-22-07-03` `sets` — Setler
+    - `cat-22-07-04` `zubehoer` — Zubehör
+- `cat-23` `wasser-heizung-und-sanitaer` — Wasser, Heizung & Sanitär
+  - `cat-23-01` `wasser-depolar` — Wasser Tanks
+    - `cat-23-01-01` `standard` — Standart
+    - `cat-23-01-02` `premium` — Premium
+    - `cat-23-01-03` `sets` — Setler
+    - `cat-23-01-04` `zubehoer` — Zubehör
+  - `cat-23-02` `pompa` — Pumpe
+    - `cat-23-02-01` `standard` — Standart
+    - `cat-23-02-02` `premium` — Premium
+    - `cat-23-02-03` `sets` — Setler
+    - `cat-23-02-04` `zubehoer` — Zubehör
+  - `cat-23-03` `musluk-und-vana` — Hahn & Ventil
+    - `cat-23-03-01` `standard` — Standart
+    - `cat-23-03-02` `premium` — Premium
+    - `cat-23-03-03` `sets` — Setler
+    - `cat-23-03-04` `zubehoer` — Zubehör
+  - `cat-23-04` `boru-und-baglant` — Rohr & Anschluss
+    - `cat-23-04-01` `standard` — Standart
+    - `cat-23-04-02` `premium` — Premium
+    - `cat-23-04-03` `sets` — Setler
+    - `cat-23-04-04` `zubehoer` — Zubehör
+  - `cat-23-05` `filter` — Filter
+    - `cat-23-05-01` `yag-filtresi` — Yag Filtresi
+    - `cat-23-05-02` `hava-filtresi` — Hava Filtresi
+    - `cat-23-05-03` `yak-t-filtresi` — Yak T Filtresi
+    - `cat-23-05-04` `polen-filtresi` — Polen Filtresi
+    - `cat-23-05-05` `sanz-man-filtresi` — Sanz Man Filtresi
+  - `cat-23-06` `garten-sulama` — Garten Bewässerung
+    - `cat-23-06-01` `standard` — Standart
+    - `cat-23-06-02` `premium` — Premium
+    - `cat-23-06-03` `sets` — Setler
+    - `cat-23-06-04` `zubehoer` — Zubehör
+  - `cat-23-07` `is-tma-ekipmanlar` — Heizung Ausrüstung
+    - `cat-23-07-01` `standard` — Standart
+    - `cat-23-07-02` `premium` — Premium
+    - `cat-23-07-03` `sets` — Setler
+    - `cat-23-07-04` `zubehoer` — Zubehör
+- `cat-24` `kueche-und-essen` — Küche & Kochen
+  - `cat-24-01` `tencere-und-tavalar` — Topf & Pfannen
+    - `cat-24-01-01` `tencere` — Topf
+    - `cat-24-01-02` `tava` — Tava
+    - `cat-24-01-03` `sahan` — Sahan
+    - `cat-24-01-04` `duedueklue` — Düdüklü
+    - `cat-24-01-05` `wok` — Wok
+  - `cat-24-02` `pisirme-gerecleri` — Kochen Utensilien
+    - `cat-24-02-01` `standard` — Standart
+    - `cat-24-02-02` `premium` — Premium
+    - `cat-24-02-03` `sets` — Setler
+    - `cat-24-02-04` `zubehoer` — Zubehör
+  - `cat-24-03` `saklama-kaplar` — Aufbewahrung Behälter
+    - `cat-24-03-01` `standard` — Standart
+    - `cat-24-03-02` `premium` — Premium
+    - `cat-24-03-03` `sets` — Setler
+    - `cat-24-03-04` `zubehoer` — Zubehör
+  - `cat-24-04` `kueche-gerecleri` — Küche Utensilien
+    - `cat-24-04-01` `rende` — Rende
+    - `cat-24-04-02` `soyacak` — Soyacak
+    - `cat-24-04-03` `dogray-c` — Dogray C
+    - `cat-24-04-04` `oelcue-kab` — Ölcü Kab
+    - `cat-24-04-05` `suezgec` — Süzgeç
+  - `cat-24-05` `b-caklar` — Messer
+    - `cat-24-05-01` `sef-b-cag` — Sef B Cag
+    - `cat-24-05-02` `ekmek-b-cag` — Ekmek B Cag
+    - `cat-24-05-03` `sebze-b-cag` — Sebze B Cag
+    - `cat-24-05-04` `b-cak-seti` — B Cak Seti
+  - `cat-24-06` `masa-servisi` — Tisch Service
+    - `cat-24-06-01` `standard` — Standart
+    - `cat-24-06-02` `premium` — Premium
+    - `cat-24-06-03` `sets` — Setler
+    - `cat-24-06-04` `zubehoer` — Zubehör
+  - `cat-24-07` `kahve-und-cay-aksesuarlar` — Kaffee & Tee Zubehör
+    - `cat-24-07-01` `standard` — Standart
+    - `cat-24-07-02` `premium` — Premium
+    - `cat-24-07-03` `sets` — Setler
+    - `cat-24-07-04` `zubehoer` — Zubehör
+- `cat-25` `lebensmittel-und-getraenke` — Lebensmittel & Supermarkt
+  - `cat-25-01` `temel-g-da` — Basis Lebensmittel
+    - `cat-25-01-01` `standard` — Standart
+    - `cat-25-01-02` `premium` — Premium
+    - `cat-25-01-03` `sets` — Setler
+    - `cat-25-01-04` `zubehoer` — Zubehör
+  - `cat-25-02` `at-st-rmal-k` — Snacks
+    - `cat-25-02-01` `standard` — Standart
+    - `cat-25-02-02` `premium` — Premium
+    - `cat-25-02-03` `sets` — Setler
+    - `cat-25-02-04` `zubehoer` — Zubehör
+  - `cat-25-03` `icecek` — Getränk
+    - `cat-25-03-01` `standard` — Standart
+    - `cat-25-03-02` `premium` — Premium
+    - `cat-25-03-03` `sets` — Setler
+    - `cat-25-03-04` `zubehoer` — Zubehör
+  - `cat-25-04` `kahve-und-cay` — Kaffee & Tee
+    - `cat-25-04-01` `standard` — Standart
+    - `cat-25-04-02` `premium` — Premium
+    - `cat-25-04-03` `sets` — Setler
+    - `cat-25-04-04` `zubehoer` — Zubehör
+  - `cat-25-05` `kuru-g-da` — Trocken Lebensmittel
+    - `cat-25-05-01` `standard` — Standart
+    - `cat-25-05-02` `premium` — Premium
+    - `cat-25-05-03` `sets` — Setler
+    - `cat-25-05-04` `zubehoer` — Zubehör
+  - `cat-25-06` `konserve` — Konserve
+    - `cat-25-06-01` `standard` — Standart
+    - `cat-25-06-02` `premium` — Premium
+    - `cat-25-06-03` `sets` — Setler
+    - `cat-25-06-04` `zubehoer` — Zubehör
+  - `cat-25-07` `paketli-g-da` — Pack Lebensmittel
+    - `cat-25-07-01` `standard` — Standart
+    - `cat-25-07-02` `premium` — Premium
+    - `cat-25-07-03` `sets` — Setler
+    - `cat-25-07-04` `zubehoer` — Zubehör
+- `cat-26` `tierfutter` — Tierfutter
+  - `cat-26-01` `katze-mamas` — Katze Futter
+    - `cat-26-01-01` `guenluek` — Alltag
+    - `cat-26-01-02` `premium` — Premium
+    - `cat-26-01-03` `set` — Set
+    - `cat-26-01-04` `zubehoer` — Zubehör
+    - `cat-26-01-05` `organizer` — Organizer
+  - `cat-26-02` `hund-mamas` — Hund Futter
+    - `cat-26-02-01` `guenluek` — Alltag
+    - `cat-26-02-02` `premium` — Premium
+    - `cat-26-02-03` `set` — Set
+    - `cat-26-02-04` `zubehoer` — Zubehör
+    - `cat-26-02-05` `organizer` — Organizer
+  - `cat-26-03` `kus-yemi` — Vogel Futter
+    - `cat-26-03-01` `guenluek` — Alltag
+    - `cat-26-03-02` `premium` — Premium
+    - `cat-26-03-03` `set` — Set
+    - `cat-26-03-04` `zubehoer` — Zubehör
+    - `cat-26-03-05` `organizer` — Organizer
+  - `cat-26-04` `bal-k-yemi` — Fisch Futter
+    - `cat-26-04-01` `guenluek` — Alltag
+    - `cat-26-04-02` `premium` — Premium
+    - `cat-26-04-03` `set` — Set
+    - `cat-26-04-04` `zubehoer` — Zubehör
+    - `cat-26-04-05` `organizer` — Organizer
+  - `cat-26-05` `kemirgen-yemi` — Nagetier Futter
+    - `cat-26-05-01` `guenluek` — Alltag
+    - `cat-26-05-02` `premium` — Premium
+    - `cat-26-05-03` `set` — Set
+    - `cat-26-05-04` `zubehoer` — Zubehör
+    - `cat-26-05-05` `organizer` — Organizer
+  - `cat-26-06` `oezel-beslenme` — Sonder Ernährung
+    - `cat-26-06-01` `guenluek` — Alltag
+    - `cat-26-06-02` `premium` — Premium
+    - `cat-26-06-03` `set` — Set
+    - `cat-26-06-04` `zubehoer` — Zubehör
+    - `cat-26-06-05` `organizer` — Organizer
+- `cat-27` `gesundheit-und-wellness` — Gesundheit & Wellness
+  - `cat-27-01` `fitness-und-wellness` — Fitness & Wellness
+    - `cat-27-01-01` `standard` — Standart
+    - `cat-27-01-02` `premium` — Premium
+    - `cat-27-01-03` `sets` — Setler
+    - `cat-27-01-04` `zubehoer` — Zubehör
+  - `cat-27-02` `masaj-ueruenleri` — Massage Produkte
+    - `cat-27-02-01` `standard` — Standart
+    - `cat-27-02-02` `premium` — Premium
+    - `cat-27-02-03` `sets` — Setler
+    - `cat-27-02-04` `zubehoer` — Zubehör
+  - `cat-27-03` `uyku-und-rahatlama` — Schlaf & Entspannung
+    - `cat-27-03-01` `standard` — Standart
+    - `cat-27-03-02` `premium` — Premium
+    - `cat-27-03-03` `sets` — Setler
+    - `cat-27-03-04` `zubehoer` — Zubehör
+  - `cat-27-04` `kisisel-pflege-aksesuarlar` — Persönliche Pflege Zubehör
+    - `cat-27-04-01` `standard` — Standart
+    - `cat-27-04-02` `premium` — Premium
+    - `cat-27-04-03` `sets` — Setler
+    - `cat-27-04-04` `zubehoer` — Zubehör
+  - `cat-27-05` `evde-pflege-ueruenleri` — Zuhause Pflege Produkte
+    - `cat-27-05-01` `standard` — Standart
+    - `cat-27-05-02` `premium` — Premium
+    - `cat-27-05-03` `sets` — Setler
+    - `cat-27-05-04` `zubehoer` — Zubehör
+- `cat-28` `buero-und-gewerbe` — Industrie & Gewerbebedarf
+  - `cat-28-01` `ofis-mobilyalar` — Büro Möbel
+    - `cat-28-01-01` `standard` — Standart
+    - `cat-28-01-02` `professionell` — Professionell
+    - `cat-28-01-03` `set` — Set
+    - `cat-28-01-04` `zubehoer` — Zubehör
+  - `cat-28-02` `ofis-k-rtasiye` — Büro Schreibwaren
+    - `cat-28-02-01` `standard` — Standart
+    - `cat-28-02-02` `professionell` — Professionell
+    - `cat-28-02-03` `set` — Set
+    - `cat-28-02-04` `zubehoer` — Zubehör
+  - `cat-28-03` `yaz-c-sarf` — Drucker Verbrauch
+    - `cat-28-03-01` `standard` — Standart
+    - `cat-28-03-02` `professionell` — Professionell
+    - `cat-28-03-03` `set` — Set
+    - `cat-28-03-04` `zubehoer` — Zubehör
+  - `cat-28-04` `paketleme` — Verpackung
+    - `cat-28-04-01` `standard` — Standart
+    - `cat-28-04-02` `professionell` — Professionell
+    - `cat-28-04-03` `set` — Set
+    - `cat-28-04-04` `zubehoer` — Zubehör
+  - `cat-28-05` `etiketleme` — Etikettierung
+    - `cat-28-05-01` `standard` — Standart
+    - `cat-28-05-02` `professionell` — Professionell
+    - `cat-28-05-03` `set` — Set
+    - `cat-28-05-04` `zubehoer` — Zubehör
+  - `cat-28-06` `depo-organizasyonu` — Lager Organisation
+    - `cat-28-06-01` `standard` — Standart
+    - `cat-28-06-02` `professionell` — Professionell
+    - `cat-28-06-03` `set` — Set
+    - `cat-28-06-04` `zubehoer` — Zubehör
+  - `cat-28-07` `pos-und-magaza-ekipman` — POS & Shop Ausrüstung
+    - `cat-28-07-01` `standard` — Standart
+    - `cat-28-07-02` `professionell` — Professionell
+    - `cat-28-07-03` `set` — Set
+    - `cat-28-07-04` `zubehoer` — Zubehör
+- `cat-29` `verpackung-und-versand` — Verpackung & Versand
+  - `cat-29-01` `karton-kutular` — Karton Boxen
+    - `cat-29-01-01` `standard` — Standart
+    - `cat-29-01-02` `premium` — Premium
+    - `cat-29-01-03` `sets` — Setler
+    - `cat-29-01-04` `zubehoer` — Zubehör
+  - `cat-29-02` `kargo-posetleri` — Versand Beutel
+    - `cat-29-02-01` `standard` — Standart
+    - `cat-29-02-02` `premium` — Premium
+    - `cat-29-02-03` `sets` — Setler
+    - `cat-29-02-04` `zubehoer` — Zubehör
+  - `cat-29-03` `balonlu-ambalaj` — Luftpolster Verpackung
+    - `cat-29-03-01` `standard` — Standart
+    - `cat-29-03-02` `premium` — Premium
+    - `cat-29-03-03` `sets` — Setler
+    - `cat-29-03-04` `zubehoer` — Zubehör
+  - `cat-29-04` `bant` — Band
+    - `cat-29-04-01` `standard` — Standart
+    - `cat-29-04-02` `premium` — Premium
+    - `cat-29-04-03` `sets` — Setler
+    - `cat-29-04-04` `zubehoer` — Zubehör
+  - `cat-29-05` `etiketler` — Etiketten
+    - `cat-29-05-01` `standard` — Standart
+    - `cat-29-05-02` `premium` — Premium
+    - `cat-29-05-03` `sets` — Setler
+    - `cat-29-05-04` `zubehoer` — Zubehör
+  - `cat-29-06` `dolgu-malzemeleri` — Füllung Materialien
+    - `cat-29-06-01` `standard` — Standart
+    - `cat-29-06-02` `premium` — Premium
+    - `cat-29-06-03` `sets` — Setler
+    - `cat-29-06-04` `zubehoer` — Zubehör
+  - `cat-29-07` `palet-und-strec` — Palette & Stretch
+    - `cat-29-07-01` `standard` — Standart
+    - `cat-29-07-02` `premium` — Premium
+    - `cat-29-07-03` `sets` — Setler
+    - `cat-29-07-04` `zubehoer` — Zubehör
+- `cat-30` `industrie-und-gewerbeausruestung` — Industrie & Gewerbebedarf
+  - `cat-30-01` `depo-ekipmanlar` — Lager Ausrüstung
+    - `cat-30-01-01` `standard` — Standart
+    - `cat-30-01-02` `premium` — Premium
+    - `cat-30-01-03` `sets` — Setler
+    - `cat-30-01-04` `zubehoer` — Zubehör
+  - `cat-30-02` `tas-ma-ekipmanlar` — Transport Ausrüstung
+    - `cat-30-02-01` `standard` — Standart
+    - `cat-30-02-02` `premium` — Premium
+    - `cat-30-02-03` `sets` — Setler
+    - `cat-30-02-04` `zubehoer` — Zubehör
+  - `cat-30-03` `atoelye-ekipmanlar` — Werkstatt Ausrüstung
+    - `cat-30-03-01` `standard` — Standart
+    - `cat-30-03-02` `premium` — Premium
+    - `cat-30-03-03` `sets` — Setler
+    - `cat-30-03-04` `zubehoer` — Zubehör
+  - `cat-30-04` `kompresoerler` — Kompressoren
+    - `cat-30-04-01` `standard` — Standart
+    - `cat-30-04-02` `premium` — Premium
+    - `cat-30-04-03` `sets` — Setler
+    - `cat-30-04-04` `zubehoer` — Zubehör
+  - `cat-30-05` `jeneratoerler` — Generatoren
+    - `cat-30-05-01` `standard` — Standart
+    - `cat-30-05-02` `premium` — Premium
+    - `cat-30-05-03` `sets` — Setler
+    - `cat-30-05-04` `zubehoer` — Zubehör
+  - `cat-30-06` `makine-aksesuarlar` — Maschine Zubehör
+    - `cat-30-06-01` `standard` — Standart
+    - `cat-30-06-02` `premium` — Premium
+    - `cat-30-06-03` `sets` — Setler
+    - `cat-30-06-04` `zubehoer` — Zubehör
+- `cat-31` `sicherheit-und-ueberwachung` — Smart Home & Sicherheit
+  - `cat-31-01` `sicherheit-kameralar` — Sicherheit Kameras
+    - `cat-31-01-01` `innen-mekan-kamera` — Innen Raum Kamera
+    - `cat-31-01-02` `aussen-mekan-kamera` — Außen Raum Kamera
+    - `cat-31-01-03` `wi-fi-kamera` — Wi-Fi Kamera
+    - `cat-31-01-04` `nvr` — NVR
+    - `cat-31-01-05` `kamera-aksesuarlar` — Kamera Zubehör
+  - `cat-31-02` `alarm-sistemleri` — Alarm Systeme
+    - `cat-31-02-01` `standard` — Standart
+    - `cat-31-02-02` `premium` — Premium
+    - `cat-31-02-03` `sets` — Setler
+    - `cat-31-02-04` `zubehoer` — Zubehör
+  - `cat-31-03` `sensoerler` — Sensoren
+    - `cat-31-03-01` `standard` — Standart
+    - `cat-31-03-02` `premium` — Premium
+    - `cat-31-03-03` `sets` — Setler
+    - `cat-31-03-04` `zubehoer` — Zubehör
+  - `cat-31-04` `kap-guevenligi` — Tür Sicherheit
+    - `cat-31-04-01` `standard` — Standart
+    - `cat-31-04-02` `premium` — Premium
+    - `cat-31-04-03` `sets` — Setler
+    - `cat-31-04-04` `zubehoer` — Zubehör
+  - `cat-31-05` `kasa-und-kilit` — Kasse & Schloss
+    - `cat-31-05-01` `standard` — Standart
+    - `cat-31-05-02` `premium` — Premium
+    - `cat-31-05-03` `sets` — Setler
+    - `cat-31-05-04` `zubehoer` — Zubehör
+  - `cat-31-06` `sicherheit-aksesuarlar` — Sicherheit Zubehör
+    - `cat-31-06-01` `standard` — Standart
+    - `cat-31-06-02` `premium` — Premium
+    - `cat-31-06-03` `sets` — Setler
+    - `cat-31-06-04` `zubehoer` — Zubehör
+- `cat-32` `reise-und-koffer` — Reisen & Mobilität
+  - `cat-32-01` `valizler` — Koffer
+    - `cat-32-01-01` `standard` — Standart
+    - `cat-32-01-02` `premium` — Premium
+    - `cat-32-01-03` `sets` — Setler
+    - `cat-32-01-04` `zubehoer` — Zubehör
+  - `cat-32-02` `seyahat-cantalar` — Reise Taschen
+    - `cat-32-02-01` `duffle` — Duffle
+    - `cat-32-02-02` `s-rt-cantas` — S Rt Cantas
+    - `cat-32-02-03` `organizer` — Organizer
+    - `cat-32-02-04` `laptop-cantas` — Laptop Cantas
+  - `cat-32-03` `seyahat-aksesuarlar` — Reise Zubehör
+    - `cat-32-03-01` `standard` — Standart
+    - `cat-32-03-02` `premium` — Premium
+    - `cat-32-03-03` `sets` — Setler
+    - `cat-32-03-04` `zubehoer` — Zubehör
+  - `cat-32-04` `boyun-yast-klar` — Nacken Kissen
+    - `cat-32-04-01` `standard` — Standart
+    - `cat-32-04-02` `premium` — Premium
+    - `cat-32-04-03` `sets` — Setler
+    - `cat-32-04-04` `zubehoer` — Zubehör
+  - `cat-32-05` `pasaport-und-evrak-aksesuarlar` — Reisepass & Dokumente Zubehör
+    - `cat-32-05-01` `standard` — Standart
+    - `cat-32-05-02` `premium` — Premium
+    - `cat-32-05-03` `sets` — Setler
+    - `cat-32-05-04` `zubehoer` — Zubehör
+  - `cat-32-06` `fahrzeug-ici-seyahat` — Fahrzeug Innen Reise
+    - `cat-32-06-01` `standard` — Standart
+    - `cat-32-06-02` `premium` — Premium
+    - `cat-32-06-03` `sets` — Setler
+    - `cat-32-06-04` `zubehoer` — Zubehör
+- `cat-33` `gartenhobby-und-camping` — Outdoor, Camping & Abenteuer
+  - `cat-33-01` `camping-ekipmanlar` — Camping Ausrüstung
+    - `cat-33-01-01` `standard` — Standart
+    - `cat-33-01-02` `professionell` — Professionell
+    - `cat-33-01-03` `set` — Set
+    - `cat-33-01-04` `zubehoer` — Zubehör
+  - `cat-33-02` `karavan-aksesuarlar` — Wohnmobil Zubehör
+    - `cat-33-02-01` `standard` — Standart
+    - `cat-33-02-02` `professionell` — Professionell
+    - `cat-33-02-03` `set` — Set
+    - `cat-33-02-04` `zubehoer` — Zubehör
+  - `cat-33-03` `piknik` — Picknick
+    - `cat-33-03-01` `standard` — Standart
+    - `cat-33-03-02` `professionell` — Professionell
+    - `cat-33-03-03` `set` — Set
+    - `cat-33-03-04` `zubehoer` — Zubehör
+  - `cat-33-04` `bal-kc-l-k` — Angeln
+    - `cat-33-04-01` `standard` — Standart
+    - `cat-33-04-02` `professionell` — Professionell
+    - `cat-33-04-03` `set` — Set
+    - `cat-33-04-04` `zubehoer` — Zubehör
+  - `cat-33-05` `outdoor-pisirme` — Outdoor Kochen
+    - `cat-33-05-01` `standard` — Standart
+    - `cat-33-05-02` `professionell` — Professionell
+    - `cat-33-05-03` `set` — Set
+    - `cat-33-05-04` `zubehoer` — Zubehör
+  - `cat-33-06` `fener-und-is-k` — Laterne & Licht
+    - `cat-33-06-01` `standard` — Standart
+    - `cat-33-06-02` `professionell` — Professionell
+    - `cat-33-06-03` `set` — Set
+    - `cat-33-06-04` `zubehoer` — Zubehör
+- `cat-34` `saisonales-und-feiern` — Saisonale & Festtagsartikel
+  - `cat-34-01` `noel-und-y-lbas` — Weihnachten & Neujahr
+    - `cat-34-01-01` `standard` — Standart
+    - `cat-34-01-02` `premium` — Premium
+    - `cat-34-01-03` `sets` — Setler
+    - `cat-34-01-04` `zubehoer` — Zubehör
+  - `cat-34-02` `dogum-guenue` — Geburt Tag
+    - `cat-34-02-01` `standard` — Standart
+    - `cat-34-02-02` `premium` — Premium
+    - `cat-34-02-03` `sets` — Setler
+    - `cat-34-02-04` `zubehoer` — Zubehör
+  - `cat-34-03` `dueguen-und-nisan` — Hochzeit & Verlobung
+    - `cat-34-03-01` `standard` — Standart
+    - `cat-34-03-02` `premium` — Premium
+    - `cat-34-03-03` `sets` — Setler
+    - `cat-34-03-04` `zubehoer` — Zubehör
+  - `cat-34-04` `parti-malzemeleri` — Party Materialien
+    - `cat-34-04-01` `standard` — Standart
+    - `cat-34-04-02` `premium` — Premium
+    - `cat-34-04-03` `sets` — Setler
+    - `cat-34-04-04` `zubehoer` — Zubehör
+  - `cat-34-05` `dekoration` — Dekoration
+    - `cat-34-05-01` `standard` — Standart
+    - `cat-34-05-02` `premium` — Premium
+    - `cat-34-05-03` `sets` — Setler
+    - `cat-34-05-04` `zubehoer` — Zubehör
+  - `cat-34-06` `balkon-und-garten-sezonu` — Balkon & Garten Saison
+    - `cat-34-06-01` `standard` — Standart
+    - `cat-34-06-02` `premium` — Premium
+    - `cat-34-06-03` `sets` — Setler
+    - `cat-34-06-04` `zubehoer` — Zubehör
+- `cat-35` `dekoration` — Wohndekoration
+  - `cat-35-01` `duvar-dekoru` — Wand Dekor
+    - `cat-35-01-01` `standard` — Standart
+    - `cat-35-01-02` `premium` — Premium
+    - `cat-35-01-03` `sets` — Setler
+    - `cat-35-01-04` `zubehoer` — Zubehör
+  - `cat-35-02` `mum-und-koku` — Kerze & Duft
+    - `cat-35-02-01` `standard` — Standart
+    - `cat-35-02-02` `premium` — Premium
+    - `cat-35-02-03` `sets` — Setler
+    - `cat-35-02-04` `zubehoer` — Zubehör
+  - `cat-35-03` `ayna` — Spiegel
+    - `cat-35-03-01` `standard` — Standart
+    - `cat-35-03-02` `premium` — Premium
+    - `cat-35-03-03` `sets` — Setler
+    - `cat-35-03-04` `zubehoer` — Zubehör
+  - `cat-35-04` `cerceve` — Rahmen
+    - `cat-35-04-01` `standard` — Standart
+    - `cat-35-04-02` `premium` — Premium
+    - `cat-35-04-03` `sets` — Setler
+    - `cat-35-04-04` `zubehoer` — Zubehör
+  - `cat-35-05` `dekoratif-zubehoer` — Dekorativ Zubehör
+    - `cat-35-05-01` `standard` — Standart
+    - `cat-35-05-02` `premium` — Premium
+    - `cat-35-05-03` `sets` — Setler
+    - `cat-35-05-04` `zubehoer` — Zubehör
+  - `cat-35-06` `mevsim-dekoru` — Saison Dekor
+    - `cat-35-06-01` `standard` — Standart
+    - `cat-35-06-02` `premium` — Premium
+    - `cat-35-06-03` `sets` — Setler
+    - `cat-35-06-04` `zubehoer` — Zubehör
+- `cat-36` `persoenliche-elektronik-und-mobil` — Mobil & Telekommunikation
+  - `cat-36-01` `ak-ll-saat` — Smart Uhr
+    - `cat-36-01-01` `standard` — Standart
+    - `cat-36-01-02` `pro` — Pro
+    - `cat-36-01-03` `set` — Set
+    - `cat-36-01-04` `zubehoer` — Zubehör
+  - `cat-36-02` `kulakl-k` — Kopfhörer
+    - `cat-36-02-01` `standard` — Standart
+    - `cat-36-02-02` `pro` — Pro
+    - `cat-36-02-03` `set` — Set
+    - `cat-36-02-04` `zubehoer` — Zubehör
+  - `cat-36-03` `powerbank` — Powerbank
+    - `cat-36-03-01` `standard` — Standart
+    - `cat-36-03-02` `pro` — Pro
+    - `cat-36-03-03` `set` — Set
+    - `cat-36-03-04` `zubehoer` — Zubehör
+  - `cat-36-04` `telefon-k-l-flar` — Telefon Hüllen
+    - `cat-36-04-01` `standard` — Standart
+    - `cat-36-04-02` `pro` — Pro
+    - `cat-36-04-03` `set` — Set
+    - `cat-36-04-04` `zubehoer` — Zubehör
+  - `cat-36-05` `tablet-aksesuarlar` — Tablet Zubehör
+    - `cat-36-05-01` `standard` — Standart
+    - `cat-36-05-02` `pro` — Pro
+    - `cat-36-05-03` `set` — Set
+    - `cat-36-05-04` `zubehoer` — Zubehör
+  - `cat-36-06` `mobil-sarj` — Mobil Laden
+    - `cat-36-06-01` `standard` — Standart
+    - `cat-36-06-02` `pro` — Pro
+    - `cat-36-06-03` `set` — Set
+    - `cat-36-06-04` `zubehoer` — Zubehör
+- `cat-37` `foto-und-video` — Foto & Video
+  - `cat-37-01` `kamera-aksesuarlar` — Kamera Zubehör
+    - `cat-37-01-01` `standard` — Standart
+    - `cat-37-01-02` `premium` — Premium
+    - `cat-37-01-03` `sets` — Setler
+    - `cat-37-01-04` `zubehoer` — Zubehör
+  - `cat-37-02` `tripod` — Stativ
+    - `cat-37-02-01` `standard` — Standart
+    - `cat-37-02-02` `premium` — Premium
+    - `cat-37-02-03` `sets` — Setler
+    - `cat-37-02-04` `zubehoer` — Zubehör
+  - `cat-37-03` `is-k` — Licht
+    - `cat-37-03-01` `standard` — Standart
+    - `cat-37-03-02` `premium` — Premium
+    - `cat-37-03-03` `sets` — Setler
+    - `cat-37-03-04` `zubehoer` — Zubehör
+  - `cat-37-04` `mikrofon` — Mikrofon
+    - `cat-37-04-01` `standard` — Standart
+    - `cat-37-04-02` `premium` — Premium
+    - `cat-37-04-03` `sets` — Setler
+    - `cat-37-04-04` `zubehoer` — Zubehör
+  - `cat-37-05` `depolama-kartlar` — Lagerung Karten
+    - `cat-37-05-01` `standard` — Standart
+    - `cat-37-05-02` `premium` — Premium
+    - `cat-37-05-03` `sets` — Setler
+    - `cat-37-05-04` `zubehoer` — Zubehör
+  - `cat-37-06` `stuedyo-aksesuarlar` — Studio Zubehör
+    - `cat-37-06-01` `standard` — Standart
+    - `cat-37-06-02` `premium` — Premium
+    - `cat-37-06-03` `sets` — Setler
+    - `cat-37-06-04` `zubehoer` — Zubehör
+- `cat-38` `computer-und-gaming` — Computer & IT
+  - `cat-38-01` `laptop-aksesuarlar` — Laptop Zubehör
+    - `cat-38-01-01` `standard` — Standart
+    - `cat-38-01-02` `premium` — Premium
+    - `cat-38-01-03` `sets` — Setler
+    - `cat-38-01-04` `zubehoer` — Zubehör
+  - `cat-38-02` `klavye-und-mouse` — Tastatur & Maus
+    - `cat-38-02-01` `standard` — Standart
+    - `cat-38-02-02` `premium` — Premium
+    - `cat-38-02-03` `sets` — Setler
+    - `cat-38-02-04` `zubehoer` — Zubehör
+  - `cat-38-03` `monitoer-aksesuarlar` — Monitor Zubehör
+    - `cat-38-03-01` `standard` — Standart
+    - `cat-38-03-02` `premium` — Premium
+    - `cat-38-03-03` `sets` — Setler
+    - `cat-38-03-04` `zubehoer` — Zubehör
+  - `cat-38-04` `gaming-aksesuarlar` — Gaming Zubehör
+    - `cat-38-04-01` `standard` — Standart
+    - `cat-38-04-02` `premium` — Premium
+    - `cat-38-04-03` `sets` — Setler
+    - `cat-38-04-04` `zubehoer` — Zubehör
+  - `cat-38-05` `webcam` — Webcam
+    - `cat-38-05-01` `standard` — Standart
+    - `cat-38-05-02` `premium` — Premium
+    - `cat-38-05-03` `sets` — Setler
+    - `cat-38-05-04` `zubehoer` — Zubehör
+  - `cat-38-06` `usb-aksesuarlar` — USB Zubehör
+    - `cat-38-06-01` `standard` — Standart
+    - `cat-38-06-02` `premium` — Premium
+    - `cat-38-06-03` `sets` — Setler
+    - `cat-38-06-04` `zubehoer` — Zubehör
+- `cat-39` `fahrzeug-und-mobilitaet` — Fahrzeug & Mobilität
+  - `cat-39-01` `bisiklet-aksesuarlar` — Fahrrad Zubehör
+    - `cat-39-01-01` `standard` — Standart
+    - `cat-39-01-02` `premium` — Premium
+    - `cat-39-01-03` `sets` — Setler
+    - `cat-39-01-04` `zubehoer` — Zubehör
+  - `cat-39-02` `e-scooter-aksesuarlar` — E-Scooter Zubehör
+    - `cat-39-02-01` `standard` — Standart
+    - `cat-39-02-02` `premium` — Premium
+    - `cat-39-02-03` `sets` — Setler
+    - `cat-39-02-04` `zubehoer` — Zubehör
+  - `cat-39-03` `motosiklet-aksesuarlar` — Motorrad Zubehör
+    - `cat-39-03-01` `standard` — Standart
+    - `cat-39-03-02` `premium` — Premium
+    - `cat-39-03-03` `sets` — Setler
+    - `cat-39-03-04` `zubehoer` — Zubehör
+  - `cat-39-04` `tas-ma-sistemleri` — Transport Systeme
+    - `cat-39-04-01` `standard` — Standart
+    - `cat-39-04-02` `premium` — Premium
+    - `cat-39-04-03` `sets` — Setler
+    - `cat-39-04-04` `zubehoer` — Zubehör
+  - `cat-39-05` `fahrzeug-ici-elektronik` — Fahrzeug Innen Elektronik
+    - `cat-39-05-01` `standard` — Standart
+    - `cat-39-05-02` `premium` — Premium
+    - `cat-39-05-03` `sets` — Setler
+    - `cat-39-05-04` `zubehoer` — Zubehör
+- `cat-40` `energie-und-solar` — Heizung, Klima & Energie
+  - `cat-40-01` `solar-paneller` — Solar Panels
+    - `cat-40-01-01` `monokristal` — Monokristal
+    - `cat-40-01-02` `polikristal` — Polikristal
+    - `cat-40-01-03` `katlanabilir` — Katlanabilir
+    - `cat-40-01-04` `balkon-solar` — Balkon Solar
+  - `cat-40-02` `solar-sarj` — Solar Laden
+    - `cat-40-02-01` `standard` — Standart
+    - `cat-40-02-02` `premium` — Premium
+    - `cat-40-02-03` `sets` — Setler
+    - `cat-40-02-04` `zubehoer` — Zubehör
+  - `cat-40-03` `power-station` — Power Station
+    - `cat-40-03-01` `camping` — Camping
+    - `cat-40-03-02` `haus-ersatz` — Haushalt Ersatz
+    - `cat-40-03-03` `mini` — Mini
+    - `cat-40-03-04` `bueyuek-kapasiteli` — Büyük Kapasiteli
+  - `cat-40-04` `akueler` — Batterien
+    - `cat-40-04-01` `standard` — Standart
+    - `cat-40-04-02` `premium` — Premium
+    - `cat-40-04-03` `sets` — Setler
+    - `cat-40-04-04` `zubehoer` — Zubehör
+  - `cat-40-05` `invertoerler` — Wechselrichter
+    - `cat-40-05-01` `off-grid` — Off-Grid
+    - `cat-40-05-02` `on-grid` — On-Grid
+    - `cat-40-05-03` `hybrid` — Hybrid
+    - `cat-40-05-04` `solar-inverter` — Solar Inverter
+  - `cat-40-06` `camping-enerjisi` — Camping-Energie
+    - `cat-40-06-01` `standard` — Standart
+    - `cat-40-06-02` `premium` — Premium
+    - `cat-40-06-03` `sets` — Setler
+    - `cat-40-06-04` `zubehoer` — Zubehör
+  - `cat-40-07` `enerji-aksesuarlar` — Energie-Zubehör
+    - `cat-40-07-01` `standard` — Standart
+    - `cat-40-07-02` `premium` — Premium
+    - `cat-40-07-03` `sets` — Setler
+    - `cat-40-07-04` `zubehoer` — Zubehör
+- `cat-41` `angebote-und-sonderkollektionen` — Allgemeine Produkte & Marktplatz
+  - `cat-41-01` `neu-gelenler` — Neuheiten
+    - `cat-41-01-01` `standard` — Standart
+    - `cat-41-01-02` `premium` — Premium
+    - `cat-41-01-03` `sets` — Setler
+    - `cat-41-01-04` `zubehoer` — Zubehör
+  - `cat-41-02` `cok-satanlar` — Bestseller
+    - `cat-41-02-01` `standard` — Standart
+    - `cat-41-02-02` `premium` — Premium
+    - `cat-41-02-03` `sets` — Setler
+    - `cat-41-02-04` `zubehoer` — Zubehör
+  - `cat-41-03` `f-rsat-ueruenleri` — Angebotsprodukte
+    - `cat-41-03-01` `standard` — Standart
+    - `cat-41-03-02` `premium` — Premium
+    - `cat-41-03-03` `sets` — Setler
+    - `cat-41-03-04` `zubehoer` — Zubehör
+  - `cat-41-04` `sezon-ueruenleri` — Saisonprodukte
+    - `cat-41-04-01` `standard` — Standart
+    - `cat-41-04-02` `premium` — Premium
+    - `cat-41-04-03` `sets` — Setler
+    - `cat-41-04-04` `zubehoer` — Zubehör
+  - `cat-41-05` `outlet` — Outlet
+    - `cat-41-05-01` `standard` — Standart
+    - `cat-41-05-02` `premium` — Premium
+    - `cat-41-05-03` `sets` — Setler
+    - `cat-41-05-04` `zubehoer` — Zubehör
+  - `cat-41-06` `markal-koleksiyonlar` — Markenkollektionen
+    - `cat-41-06-01` `standard` — Standart
+    - `cat-41-06-02` `premium` — Premium
+    - `cat-41-06-03` `sets` — Setler
+    - `cat-41-06-04` `zubehoer` — Zubehör
+  - `cat-41-07` `kurumsal-oezel-ueruenler` — Geschäftskunden-Sonderprodukte
+    - `cat-41-07-01` `standard` — Standart
+    - `cat-41-07-02` `premium` — Premium
+    - `cat-41-07-03` `sets` — Setler
+    - `cat-41-07-04` `zubehoer` — Zubehör
+- `cat-42` `heimtextilien` — Heimtextilien
+  - `cat-42-01` `bettwaesche` — Bettwäsche
+    - `cat-42-01-01` `standard` — Standard
+    - `cat-42-01-02` `premium` — Premium
+    - `cat-42-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-42-02` `handtuecher-badtextilien` — Handtücher & Badtextilien
+    - `cat-42-02-01` `standard` — Standard
+    - `cat-42-02-02` `premium` — Premium
+    - `cat-42-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-42-03` `gardinen-vorhaenge` — Gardinen & Vorhänge
+    - `cat-42-03-01` `standard` — Standard
+    - `cat-42-03-02` `premium` — Premium
+    - `cat-42-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-42-04` `teppiche-laeufer` — Teppiche & Läufer
+    - `cat-42-04-01` `standard` — Standard
+    - `cat-42-04-02` `premium` — Premium
+    - `cat-42-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-43` `schmuck-uhren` — Schmuck & Uhren
+  - `cat-43-01` `uhren` — Uhren
+    - `cat-43-01-01` `standard` — Standard
+    - `cat-43-01-02` `premium` — Premium
+    - `cat-43-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-43-02` `ringe` — Ringe
+    - `cat-43-02-01` `standard` — Standard
+    - `cat-43-02-02` `premium` — Premium
+    - `cat-43-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-43-03` `ketten-anhaenger` — Ketten & Anhänger
+    - `cat-43-03-01` `standard` — Standard
+    - `cat-43-03-02` `premium` — Premium
+    - `cat-43-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-43-04` `ohrschmuck` — Ohrschmuck
+    - `cat-43-04-01` `standard` — Standard
+    - `cat-43-04-02` `premium` — Premium
+    - `cat-43-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-44` `koerperpflege` — Körperpflege
+  - `cat-44-01` `haarpflege` — Haarpflege
+    - `cat-44-01-01` `standard` — Standard
+    - `cat-44-01-02` `premium` — Premium
+    - `cat-44-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-44-02` `zahnpflege` — Zahnpflege
+    - `cat-44-02-01` `standard` — Standard
+    - `cat-44-02-02` `premium` — Premium
+    - `cat-44-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-44-03` `rasur-enthaarung` — Rasur & Enthaarung
+    - `cat-44-03-01` `standard` — Standard
+    - `cat-44-03-02` `premium` — Premium
+    - `cat-44-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-44-04` `deodorants-koerperhygiene` — Deodorants & Körperhygiene
+    - `cat-44-04-01` `standard` — Standard
+    - `cat-44-04-02` `premium` — Premium
+    - `cat-44-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-45` `apotheke-medizinprodukte` — Apotheke & Medizinprodukte
+  - `cat-45-01` `medizinprodukte` — Medizinprodukte
+    - `cat-45-01-01` `standard` — Standard
+    - `cat-45-01-02` `premium` — Premium
+    - `cat-45-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-45-02` `erste-hilfe` — Erste Hilfe
+    - `cat-45-02-01` `standard` — Standard
+    - `cat-45-02-02` `premium` — Premium
+    - `cat-45-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-45-03` `nahrungsergaenzung` — Nahrungsergänzung
+    - `cat-45-03-01` `standard` — Standard
+    - `cat-45-03-02` `premium` — Premium
+    - `cat-45-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-45-04` `pflegehilfsmittel` — Pflegehilfsmittel
+    - `cat-45-04-01` `standard` — Standard
+    - `cat-45-04-02` `premium` — Premium
+    - `cat-45-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-46` `getraenke` — Getränke
+  - `cat-46-01` `wasser` — Wasser
+    - `cat-46-01-01` `standard` — Standard
+    - `cat-46-01-02` `premium` — Premium
+    - `cat-46-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-46-02` `saefte-softdrinks` — Säfte & Softdrinks
+    - `cat-46-02-01` `standard` — Standard
+    - `cat-46-02-02` `premium` — Premium
+    - `cat-46-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-46-03` `kaffee-tee` — Kaffee & Tee
+    - `cat-46-03-01` `standard` — Standard
+    - `cat-46-03-02` `premium` — Premium
+    - `cat-46-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-46-04` `wein-spirituosen` — Wein & Spirituosen
+    - `cat-46-04-01` `standard` — Standard
+    - `cat-46-04-02` `premium` — Premium
+    - `cat-46-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-47` `kinder-schule` — Kinder & Schule
+  - `cat-47-01` `schulbedarf` — Schulbedarf
+    - `cat-47-01-01` `standard` — Standard
+    - `cat-47-01-02` `premium` — Premium
+    - `cat-47-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-47-02` `lernspiele` — Lernspiele
+    - `cat-47-02-01` `standard` — Standard
+    - `cat-47-02-02` `premium` — Premium
+    - `cat-47-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-47-03` `schulrucksaecke` — Schulrucksäcke
+    - `cat-47-03-01` `standard` — Standard
+    - `cat-47-03-02` `premium` — Premium
+    - `cat-47-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-47-04` `kinderaccessoires` — Kinderaccessoires
+    - `cat-47-04-01` `standard` — Standard
+    - `cat-47-04-02` `premium` — Premium
+    - `cat-47-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-48` `musik-musikinstrumente` — Musik & Musikinstrumente
+  - `cat-48-01` `gitarren-baesse` — Gitarren & Bässe
+    - `cat-48-01-01` `standard` — Standard
+    - `cat-48-01-02` `premium` — Premium
+    - `cat-48-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-48-02` `tasteninstrumente` — Tasteninstrumente
+    - `cat-48-02-01` `standard` — Standard
+    - `cat-48-02-02` `premium` — Premium
+    - `cat-48-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-48-03` `schlagzeug-percussion` — Schlagzeug & Percussion
+    - `cat-48-03-01` `standard` — Standard
+    - `cat-48-03-02` `premium` — Premium
+    - `cat-48-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-48-04` `musikzubehoer` — Musikzubehör
+    - `cat-48-04-01` `standard` — Standard
+    - `cat-48-04-02` `premium` — Premium
+    - `cat-48-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-49` `buecher-medien-unterhaltung` — Bücher, Medien & Unterhaltung
+  - `cat-49-01` `buecher` — Bücher
+    - `cat-49-01-01` `standard` — Standard
+    - `cat-49-01-02` `premium` — Premium
+    - `cat-49-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-49-02` `filme-serien` — Filme & Serien
+    - `cat-49-02-01` `standard` — Standard
+    - `cat-49-02-02` `premium` — Premium
+    - `cat-49-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-49-03` `musik-games` — Musik & Games
+    - `cat-49-03-01` `standard` — Standard
+    - `cat-49-03-02` `premium` — Premium
+    - `cat-49-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-49-04` `zeitschriften-medien` — Zeitschriften & Medien
+    - `cat-49-04-01` `standard` — Standard
+    - `cat-49-04-02` `premium` — Premium
+    - `cat-49-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-50` `geschenke-blumen-anlaesse` — Geschenke, Blumen & Anlässe
+  - `cat-50-01` `geschenke` — Geschenke
+    - `cat-50-01-01` `standard` — Standard
+    - `cat-50-01-02` `premium` — Premium
+    - `cat-50-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-50-02` `blumen-pflanzen` — Blumen & Pflanzen
+    - `cat-50-02-01` `standard` — Standard
+    - `cat-50-02-02` `premium` — Premium
+    - `cat-50-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-50-03` `anlaesse-feiern` — Anlässe & Feiern
+    - `cat-50-03-01` `standard` — Standard
+    - `cat-50-03-02` `premium` — Premium
+    - `cat-50-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-50-04` `gutscheine-sets` — Gutscheine & Sets
+    - `cat-50-04-01` `standard` — Standard
+    - `cat-50-04-02` `premium` — Premium
+    - `cat-50-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-51` `kunsthandwerk-naehen-diy` — Kunsthandwerk, Nähen & DIY
+  - `cat-51-01` `naehen-stricken` — Nähen & Stricken
+    - `cat-51-01-01` `standard` — Standard
+    - `cat-51-01-02` `premium` — Premium
+    - `cat-51-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-51-02` `basteln-hobby` — Basteln & Hobby
+    - `cat-51-02-01` `standard` — Standard
+    - `cat-51-02-02` `premium` — Premium
+    - `cat-51-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-51-03` `diy-werkzeug` — DIY-Werkzeug
+    - `cat-51-03-01` `standard` — Standard
+    - `cat-51-03-02` `premium` — Premium
+    - `cat-51-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-51-04` `kreativ-sets` — Kreativ-Sets
+    - `cat-51-04-01` `standard` — Standard
+    - `cat-51-04-02` `premium` — Premium
+    - `cat-51-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-52` `pool-spa-wellness-ausstattung` — Pool, Spa & Wellness-Ausstattung
+  - `cat-52-01` `pool-schwimmbad` — Pool & Schwimmbad
+    - `cat-52-01-01` `standard` — Standard
+    - `cat-52-01-02` `premium` — Premium
+    - `cat-52-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-52-02` `spa-sauna` — Spa & Sauna
+    - `cat-52-02-01` `standard` — Standard
+    - `cat-52-02-02` `premium` — Premium
+    - `cat-52-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-52-03` `wellness-geraete` — Wellness-Geräte
+    - `cat-52-03-01` `standard` — Standard
+    - `cat-52-03-02` `premium` — Premium
+    - `cat-52-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-52-04` `poolpflege` — Poolpflege
+    - `cat-52-04-01` `standard` — Standard
+    - `cat-52-04-02` `premium` — Premium
+    - `cat-52-04-03` `sets-sparpakete` — Sets & Sparpakete
+- `cat-53` `luxus-sammlerstuecke-wertvolles` — Luxus, Sammlerstücke & Wertvolles
+  - `cat-53-01` `luxusmode` — Luxusmode
+    - `cat-53-01-01` `standard` — Standard
+    - `cat-53-01-02` `premium` — Premium
+    - `cat-53-01-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-53-02` `sammlerstuecke` — Sammlerstücke
+    - `cat-53-02-01` `standard` — Standard
+    - `cat-53-02-02` `premium` — Premium
+    - `cat-53-02-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-53-03` `sondereditionen` — Sondereditionen
+    - `cat-53-03-01` `standard` — Standard
+    - `cat-53-03-02` `premium` — Premium
+    - `cat-53-03-03` `sets-sparpakete` — Sets & Sparpakete
+  - `cat-53-04` `antikes-wertvolles` — Antikes & Wertvolles
+    - `cat-53-04-01` `standard` — Standard
+    - `cat-53-04-02` `premium` — Premium
+    - `cat-53-04-03` `sets-sparpakete` — Sets & Sparpakete
+
+## Mapping drift
+
+`data/taxonomy/master_shop_l1_mapping.json` has 56 rows. It was not edited.
+
+Master codes with no mapping row: `bz.51`, `bz.52`, `bz.53`, `bz.49`, `bz.50`.
+
+Mapping rows whose shop id is not in the shop JSON: `cat-54`, `cat-55`, `cat-56`.
+
+Mapping rows that still point at retired master codes:
+
+- `cat-25` → `bz.25` (None)
+- `cat-43` → `bz.20` (Auto-expanded from master taxonomy 48)
+- `cat-46` → `bz.26` (Auto-expanded from master taxonomy 48)
+
+Supplier records in this package cite the master code and the master slug. They do not follow a retired code.
+

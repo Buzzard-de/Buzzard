@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v8",
+  "schema": "buzzard.supplier-country-coverage.research.v9",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -35271,5 +35271,7 @@
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
   "globalSourcingIsSeparate": "China, India, Türkiye, Taiwan, Vietnam, Australia, New Zealand, Indonesia and Canada are sourcing countries. Only a published EU street creates an EU cell.",
   "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
-  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin"
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase9Note": "No new street and no new EU cell. Coverage counts are unchanged."
 }

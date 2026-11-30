@@ -1,23 +1,23 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v8",
-  "accessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "schema": "buzzard.supplier-research-gaps.v9",
+  "accessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "count": 10,
   "gaps": [
     {
       "id": "G01",
-      "text": "The LocknLock 2022 container PDF was parsed for eight Classic rows. No GTIN is in that file. A reseller EAN was rejected."
+      "text": "LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed in the container file. A reseller EAN was rejected and was not stored."
     },
     {
       "id": "G02",
-      "text": "The 2026 LocknLock downloads were not retrieved. The page is a viewer without a direct file in the search result."
+      "text": "The 2026 container, cookware and beverageware PDFs were opened from the public index. Beverageware was not normalized. Some container pages mix columns, so only cross-checked rows were stored."
     },
     {
       "id": "G03",
-      "text": "Victorinox 2017 and 2020 catalogues were retrieved. Two rows have a GTIN. The current product pages do not repeat those GTINs. Prices in the 2020 extract were not copied."
+      "text": "Victorinox 2017, 2020 and the 2026 corporate-gifts catalogues were opened. Three rows have a catalogue GTIN. Current product pages and the 2026 gifts file do not repeat those GTINs. Prices were not copied."
     },
     {
       "id": "G04",
-      "text": "No product was mapped to a shop category. Master code bz.09 or bz.03 on a row is a research link, not a completed mapping."
+      "text": "Food containers are mapped to master bz.09 and shop L2 cat-24-03. Suit SAGE cookware is mapped to shop L2 cat-24-01. Third level stays unmapped. Pocket knives stay shop-unmapped because no pocket-knife leaf exists."
     },
     {
       "id": "G05",
@@ -59,5 +59,6 @@
       "id": "G10",
       "text": "No live connection, account or order was made."
     }
-  ]
+  ],
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin"
 }

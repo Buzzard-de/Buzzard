@@ -1,11 +1,11 @@
 # Buzzard supplier research gaps
 
-Phase 8, 30 November 2026, 20:19 Europe/Berlin.
+Phase 9, 30 November 2026, 20:31 Europe/Berlin.
 
-- **G01.** The LocknLock 2022 container PDF was parsed for eight Classic rows. No GTIN is in that file. A reseller EAN was rejected.
-- **G02.** The 2026 LocknLock downloads were not retrieved. The page is a viewer without a direct file in the search result.
-- **G03.** Victorinox 2017 and 2020 catalogues were retrieved. Two rows have a GTIN. The current product pages do not repeat those GTINs. Prices in the 2020 extract were not copied.
-- **G04.** No product was mapped to a shop category. Master code bz.09 or bz.03 on a row is a research link, not a completed mapping.
+- **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
+- **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
+- **G03.** Victorinox 2017, 2020 and the 2026 corporate-gifts catalogues were opened. Three rows have a catalogue GTIN. Current pages do not repeat them. Prices were not copied.
+- **G04.** Food containers map to shop L2 cat-24-03. Suit SAGE maps to shop L2 cat-24-01. Third level stays unmapped. Pocket knives stay shop-unmapped.
 - **G05.** Haier, Danby and Breville still have model numbers only. Nilkamal, Arçelik, Giant, Minh Long, Fisher & Paykel, Maspion, JAKO, Delsey, Calligaris, Joseph Joseph, Zojirushi, Weber and Swarovski still have no new GTIN from an official file opened in this phase.
 - **G06.** S.K. Polymer is a Thailand record. Its brochure is not a trade catalogue.
 - **G07.** BigBuy, Qogita and Icecat still have no credential. No call was made.

@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 8, 30 November 2026, 20:19 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made.
+Phase 9, 30 November 2026, 20:31 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |

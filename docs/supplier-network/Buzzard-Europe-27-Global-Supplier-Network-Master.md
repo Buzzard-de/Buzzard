@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 8, 30 November 2026, 20:19 Europe/Berlin. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 9, 30 November 2026, 20:31 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -11,8 +11,8 @@ Phase 7 ended at 89 records, one retrieved catalogue and no GTIN. This phase par
 - Supplier records: **90**
 - New operator: S.K. Polymer, Thailand. Its file is a brochure.
 - Categories with at least three: **36**. At least two: **50**. Exactly two: **14**. Ten: **0**.
-- Product rows parsed: **10**. Rows with a GTIN: **2**.
-- Shop mappings completed: **0**.
+- Product rows parsed in Phase 8: **10**. Rows with a GTIN in Phase 8: **2**.
+- Shop mappings completed in Phase 8: **0**. Phase 9 changes these three figures. See the Phase 9 section.
 - EU cells unchanged: NOT_VERIFIED 1282, PARTIALLY_VERIFIED 13, VERIFIED 55.
 
 ## Parsed rows
@@ -30,11 +30,9 @@ Phase 7 ended at 89 records, one retrieved catalogue and no GTIN. This phase par
 | HPL816 | Rectangular airtight container | MANUFACTURER_ITEM_CODE | NOT_FOUND | TRADE_CATALOG |
 | HPL810 and HPL811 | Classic rectangular containers printed on one shared line | SHARED_CATALOG_LINE | NOT_FOUND | TRADE_CATALOG |
 
-HPL806 is printed as 135×102×52 mm on its own block and 136×102×52 mm in the set lines. Both figures are kept. HPL810 and HPL811 share one size line, so that size was not split.
+Phase 8 left HPL806 as both 135×102×52 mm and 136×102×52 mm, and left HPL810 with HPL811 on one line. Phase 9 resolves those points below.
 
 The 2017 Victorinox catalogue prints 7611160040169 under item 0.6221.26. The 2020 supplement prints 7611160063199 in the row for 0.6223.942. Both check digits are valid. The current product pages confirm the item numbers and do not repeat the GTINs. Prices in the 2020 extract were not copied.
-
-The 2026 LocknLock files were not downloaded.
 
 ## Count by main category
 
@@ -93,3 +91,21 @@ The 2026 LocknLock files were not downloaded.
 
 Exactly two operators: `bz.08`, `bz.10`, `bz.14`, `bz.22`, `bz.28`, `bz.32`, `bz.33`, `bz.34`, `bz.36`, `bz.37`, `bz.41`, `bz.46`, `bz.52`, `bz.50`.
 
+
+
+## Phase 9 addition — 30 November 2026, 20:31 Europe/Berlin
+
+The public catalogue index links three 2026 PDFs. All three files were opened.
+
+- Container, `2026_CT.pdf`, 266 pages. Cookware, `2026_CW.pdf`, 27 pages. Beverageware, `2026_BW.pdf`, 87 pages. Beverageware was not turned into rows.
+- The 2021 container PDF, 86 pages, was also opened.
+- Supplier records stay **90**. No new operator. EU cells stay NOT_VERIFIED 1282, PARTIALLY_VERIFIED 13, VERIFIED 55.
+- Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
+
+HPL806 standalone size is 135×102×52 mm in the 2021 item block, the 2022 item block and a consecutive 2026 block. The 136×102×52 mm figure remains only on set lines and is not the product size.
+
+HPL810 and HPL811 are separate products. HPL810 is 360 ml, 151×108×45 mm. HPL811 is 600 ml, 151×108×69 mm. The old shared line is retired. A 1.3 L token that the 2026 extractor placed beside HPL810 was rejected.
+
+Victorinox item 0.6203, Classic, 7 functions, has catalogue GTIN 7611160000453 on the same 2017 line. The check digit is valid. The current page confirms the item number and does not print the GTIN. The 2026 corporate-gifts file repeats 0.6221.26 and does not repeat either stored GTIN. A 100-piece line in that file is a scale-personalisation cell, not a general wholesale minimum.
+
+Food containers map to master bz.09 and shop `cat-24-03` Aufbewahrung Behälter. Suit SAGE cookware maps to shop `cat-24-01` Topf & Pfannen. Third-level shop nodes stay unmapped. Pocket knives stay shop-unmapped. JAKO's FCA term was not changed. No supplier was approved.

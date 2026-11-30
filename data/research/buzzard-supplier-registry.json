@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v8",
+  "schema": "buzzard.supplier-registry.research.v9",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -868,7 +868,8 @@
         "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded.",
         "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded.",
         "phase7": "Still no credential. No Open Icecat file was downloaded.",
-        "phase8": "Still no credential. No call. No file retrieved."
+        "phase8": "Still no credential. No call. No file retrieved.",
+        "phase9": "Still no credential. No call. No file retrieved."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2129,7 +2130,8 @@
         "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made.",
         "phase6": "Still no credential. Public documentation only. No call. Example products were not imported.",
         "phase7": "Still no credential. No call. No catalogue retrieved.",
-        "phase8": "Still no credential. No call. No file retrieved."
+        "phase8": "Still no credential. No call. No file retrieved.",
+        "phase9": "Still no credential. No call. No file retrieved."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2390,7 +2392,8 @@
         "phase5": "Credential still absent. catalog:read was not used. No account was created.",
         "phase6": "Still no credential. catalog:read was not used. No account was created.",
         "phase7": "Still no credential. catalog:read was not used.",
-        "phase8": "Still no credential. No call. No file retrieved."
+        "phase8": "Still no credential. No call. No file retrieved.",
+        "phase9": "Still no credential. No call. No file retrieved."
       }
     },
     {
@@ -10188,7 +10191,17 @@
           "supplierId": "victorinox",
           "country": "CH",
           "masterCode": "bz.03",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.03",
+            "masterName": "Werkzeuge & Werkstatt",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a pocket knife, so master bz.03 is the tools category. The shop tree under cat-09 has hand-tool leaves for screwdrivers and pliers. The kitchen tree has chef, bread and vegetable knives. Neither leaf is a pocket knife, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic SD Alox",
           "productFamily": "Swiss Army Knife",
           "manufacturerItemCode": "0.6221.26",
@@ -10203,13 +10216,24 @@
           "verification": "ITEM_NUMBER_ON_THE_CURRENT_PAGE_AND_BARCODE_IN_THE_2017_CATALOG",
           "date": "2026-11-30",
           "commercialTerms": "NOT_COPIED",
-          "note": "The 2017 catalogue prints 7 611160 040169 directly under item 0.6221.26, then the name Classic Alox, 5 functions."
+          "note": "The 2017 catalogue prints 7 611160 040169 directly under item 0.6221.26, then the name Classic Alox, 5 functions. The current product page confirms the item number and does not repeat the GTIN. The 2026 corporate-gifts catalogue repeats Classic SD Alox, 58 mm, 5 functions, for this item number and does not print the GTIN. That row contains the words scale, minimum order quantity 100 pieces, in the personalisation cell. It was not stored as a general wholesale minimum.",
+          "alsoIn": "https://media.victorinox.com/m/42873678ca0481a9/original/Victorinox_Corporate-Gifts-_Catalog_2026_PL.pdf"
         },
         {
           "supplierId": "victorinox",
           "country": "CH",
           "masterCode": "bz.03",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.03",
+            "masterName": "Werkzeuge & Werkstatt",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a pocket knife, so master bz.03 is the tools category. The shop tree under cat-09 has hand-tool leaves for screwdrivers and pliers. The kitchen tree has chef, bread and vegetable knives. Neither leaf is a pocket knife, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic SD Printed, navy camouflage",
           "productFamily": "Swiss Army Knife",
           "manufacturerItemCode": "0.6223.942",
@@ -10224,7 +10248,39 @@
           "verification": "ITEM_NUMBER_ON_THE_CURRENT_PAGE_AND_BARCODE_IN_THE_2020_ROW",
           "date": "2026-11-30",
           "commercialTerms": "NOT_COPIED",
-          "note": "The 2020 row also contains prices. The extracted columns are mixed with colour names, so no price was copied."
+          "note": "The 2020 row also contains prices. The extracted columns are mixed with colour names, so no price was copied. The current page confirms the item number and does not repeat the GTIN. This item number is not in the 2026 corporate-gifts extract that was inspected."
+        },
+        {
+          "supplierId": "victorinox",
+          "country": "CH",
+          "masterCode": "bz.03",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.03",
+            "masterName": "Werkzeuge & Werkstatt",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a pocket knife, so master bz.03 is the tools category. The shop tree under cat-09 has hand-tool leaves for screwdrivers and pliers. The kitchen tree has chef, bread and vegetable knives. Neither leaf is a pocket knife, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Classic, 7 functions",
+          "productFamily": "Swiss Army Knife",
+          "manufacturerItemCode": "0.6203",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "supplierSku": "NOT_FOUND",
+          "gtin": "7611160000453",
+          "gtinStatus": "PRINTED_ON_THE_SAME_2017_LINE",
+          "gtinCheckDigit": "VALID",
+          "sourceUrl": "https://assets.victorinox.com/medias/SAK-catalogue-2017-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MjAxMjg0ODd8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDc3L2gyYy85NDc4MTkxOTM5NjE0LnBkZnwwMzY5YWNiZmFhYWU3OWFkMGIwZDAxNWY1MzgxZWY5M2EwMTkxN2U0MjY5NmE3NDQ0YjQ0NjFkZDZlYzMzODUw",
+          "currentPage": "https://www.victorinox.com/en-PE/Products/Swiss-Army-Knife%E2%84%A2-and-Tools/Trades-and-Crafts/Classic/p/0.6203",
+          "currentPageConfirms": "Item number 0.6203, seven functions, red, Switzerland, 58 mm. The page does not repeat the GTIN.",
+          "documentClass": "TRADE_CATALOG",
+          "verification": "SAME_LINE_IN_THE_2017_CATALOG_AND_ITEM_ON_THE_CURRENT_PAGE",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The 2017 catalogue prints 0.6203 7 611160 000453 on one line, and the specification table names it Classic, 7 functions. The check digit is valid. The current page does not print the GTIN."
         }
       ],
       "catalogDocuments": [
@@ -10233,7 +10289,7 @@
           "class": "TRADE_CATALOG",
           "year": 2017,
           "status": "DOWNLOADED_AND_PARSED",
-          "scope": "One item row. The rest of the book was not normalized."
+          "scope": "Two item rows: 0.6221.26 and 0.6203. Other barcodes in the book were not normalized."
         },
         {
           "url": "https://assets.victorinox.com/medias/VX-SAK-catalogue-2020-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MTMwNDMzOTB8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDk1L2g5Yi8xMTEyNjM3NDA3MjM1MC5wZGZ8ZTFlYzZiYzY5Yzg0NDcwNTAyM2QyN2FkZDg3NDNiMTYxZTA2Yjc1OWRhMjViODAyNGI4MmEzODkyZDkwZWUxNg",
@@ -10241,9 +10297,19 @@
           "year": 2020,
           "status": "DOWNLOADED_AND_PARSED",
           "scope": "One supplementary row. Prices were not copied."
+        },
+        {
+          "url": "https://media.victorinox.com/m/42873678ca0481a9/original/Victorinox_Corporate-Gifts-_Catalog_2026_PL.pdf",
+          "class": "TRADE_CATALOG",
+          "year": 2026,
+          "status": "OPENED_AND_INSPECTED",
+          "scope": "Polish corporate-gifts catalogue. Item 0.6221.26 is repeated without a GTIN. Item 0.6223.942 is not in the inspected text. No price was copied."
         }
       ],
-      "gtinStatus": "TWO_CATALOG_ROWS_ONLY"
+      "gtinStatus": "THREE_CATALOG_ROWS",
+      "catalogueLevels": {
+        "phase9": "A third 2017 row was added. The 2026 corporate-gifts file was opened and does not repeat the stored GTINs."
+      }
     },
     {
       "priority": "B",
@@ -10728,7 +10794,7 @@
       "website": "https://locknlock.com/eng/util/global-network/",
       "headquarters": "20F, Grand Central A, Sejong-daero 14, Jung-gu, Seoul 04527, Republic of Korea.",
       "supplierType": "manufacturer",
-      "priorityReason": "Korean container and cookware maker. Catalogue PDFs are linked and were not downloaded.",
+      "priorityReason": "Korean container and cookware maker. The 2021, 2022 and 2026 catalogue PDFs were opened.",
       "categories": [
         {
           "masterCode": "bz.09",
@@ -10844,15 +10910,42 @@
         "retrieved": [
           {
             "url": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
-            "title": "LocknLock container catalogue, mobile PDF dated in the filename as 2204",
+            "title": "LocknLock container catalogue, mobile PDF, filename 2204",
             "status": "TEXT_RETRIEVED",
-            "contains": "Classic item codes such as HPL808H, HPL805, HPL809, HPL806, HPL807, HPL810 and HPL811. HPL810 and HPL811 are printed as 151×108×69 mm, carton 24 pieces."
+            "year": 2022
+          },
+          {
+            "url": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "title": "LocknLock container catalogue, mobile PDF, filename 210618",
+            "status": "TEXT_RETRIEVED",
+            "pages": 86,
+            "year": 2021
+          },
+          {
+            "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf",
+            "title": "LocknLock Container 2026",
+            "status": "OPENED_AND_INSPECTED",
+            "pages": 266,
+            "year": 2026
+          },
+          {
+            "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+            "title": "LocknLock Cookware 2026",
+            "status": "OPENED_AND_INSPECTED",
+            "pages": 27,
+            "year": 2026
+          },
+          {
+            "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_BW.pdf",
+            "title": "LocknLock Beverageware 2026",
+            "status": "OPENED_FIRST_PAGE_AND_FILE_CONFIRMED",
+            "pages": 87,
+            "year": 2026,
+            "rowsExtracted": 0
           }
         ],
-        "notRetrieved": [
-          "https://www.locknlock.com/eng/product/catalog"
-        ],
-        "blocker": "The 2026 cookware, container and beverageware downloads were not opened."
+        "notRetrieved": [],
+        "blocker": "No GTIN, EAN or UPC word and no 13-digit identifier was found in the 2026 container text. Beverageware was not normalized."
       },
       "identifierType": "MANUFACTURER_ITEM_CODE",
       "commercialNote": "A carton quantity in the PDF is a pack size. It is not a minimum order.",
@@ -10861,7 +10954,19 @@
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic rectangular container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL808H",
@@ -10879,13 +10984,29 @@
           "alsoOnProductPage": null,
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "Volume line follows this item in the PDF."
+          "note": "Volume line follows this item in the 2022 PDF, and the 2021 grid pairs the same 1.2 L with 135×102×166 mm. A text search of the 2026 container PDF did not find HPL808H. The older rows were kept. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic rectangular container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL805",
@@ -10903,13 +11024,30 @@
           "alsoOnProductPage": null,
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "Volume line follows this item in the PDF."
+          "note": "The 2022 item block, the 2021 grid and the 2026 size line agree: 180 ml, 108×88×48 mm. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Rectangular airtight container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL809",
@@ -10927,13 +11065,31 @@
           "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "The Korean product page also names HPL809 as 1.3 L. No GTIN there."
+          "note": "The Korean product page, the 2022 item block and the 2021 grid all say 1.3 L and 135×102×185 mm. The 2026 text extract places 1.2 L beside this code on a multi-column page. That token was not used, because the same page also mis-orders neighbouring volumes. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic rectangular container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL806",
@@ -10943,21 +11099,39 @@
           "gtin": null,
           "gtinStatus": "NOT_FOUND",
           "volume": "350 ml",
-          "sizeMm": "135×102×52 on the item block; 136×102×52 in the set lines",
+          "sizeMm": "135×102×52",
           "carton": "24 pcs / 0.022 CBM",
           "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
           "documentClass": "TRADE_CATALOG",
           "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
           "alsoOnProductPage": null,
-          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "verification": "STANDALONE_SIZE_CONFIRMED_IN_THREE_OFFICIAL_PDFS",
           "date": "2026-11-30",
-          "note": "Both sizes are printed. They were not averaged. A reseller EAN was seen and not copied."
+          "note": "The 2022 item block, the 2021 item block and a consecutive 2026 block all print 350 ml and 135×102×52 mm. Set lines in the 2021 and 2022 catalogues print 136×102×52 mm for this code inside a set. That set figure is kept and was not used as the product size. No official GTIN was found. A reseller barcode was not copied.",
+          "setLineSizeMm": "136×102×52",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Rectangular airtight container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL807",
@@ -10975,13 +11149,31 @@
           "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "The set line and the Korean page both say 470 ml. An adjacent PDF line that glues 850 ml onto this code was not used."
+          "note": "The set line, the Korean page, the 2021 grid and the 2026 size line agree: 470 ml, 135×102×68 mm. An adjacent 2022 line that glues 850 ml onto this code was not used. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Classic rectangular container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL808",
@@ -10999,13 +11191,30 @@
           "alsoOnProductPage": null,
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "Size from the item block. Volume from the explicit set line."
+          "note": "The 2022 set line, the 2021 grid and a consecutive 2026 block all print 850 ml and 135×102×118 mm. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productName": "Rectangular airtight container",
           "productFamily": "Classic",
           "manufacturerItemCode": "HPL816",
@@ -11023,54 +11232,964 @@
           "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
           "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "Explicit set line. The Korean page also names HPL816 as 800 ml."
+          "note": "The 2022 set line, the 2021 grid and the Korean page agree: 800 ml, 205×134×52 mm. No GTIN.",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ]
         },
         {
           "supplierId": "locknlock",
           "country": "KR",
           "masterCode": "bz.09",
-          "shopMapping": "NOT_MAPPED",
-          "productName": "Classic rectangular containers printed on one shared line",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
           "productFamily": "Classic",
-          "manufacturerItemCode": "HPL810 and HPL811",
-          "identifierType": "SHARED_CATALOG_LINE",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
           "model": null,
           "supplierSku": "NOT_FOUND",
           "gtin": null,
           "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL810",
+          "volume": "360 ml",
+          "sizeMm": "151×108×45",
+          "carton": "24 pcs / 0.025 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": null,
+          "verification": "SPLIT_FROM_THE_2022_SHARED_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ],
+          "note": "The 2021 catalogue prints HPL810 on its own code line as 360 ml. The paired size block is 151×108×45 mm, carton 24 / 0.025 CBM. The 2026 container page prints that same size and carton on the HPL810 size line. The extractor also placed 1.3 L between the code and the size. That token was rejected because 1.3 L is the HPL809 volume in the 2021 and 2022 catalogues. The 2022 PDF had printed HPL810 and HPL811 on one line. That shared line is retired and was not split by guesswork."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL811",
           "volume": "600 ml",
           "sizeMm": "151×108×69",
           "carton": "24 pcs / 0.034 CBM",
-          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": null,
+          "verification": "SPLIT_FROM_THE_2022_SHARED_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ],
+          "note": "The 2021 code line says 600 ml, and the paired size is 151×108×69 mm, carton 24 / 0.034 CBM. The 2026 size line attached to HPL811 repeats that size and carton. This is the size the 2022 shared line had printed for both codes. It is now assigned only to HPL811."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
           "documentClass": "TRADE_CATALOG",
-          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
-          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
           "date": "2026-11-30",
-          "note": "The PDF prints both codes on one size line. The size was not split between them."
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL813",
+          "volume": "1.8 L",
+          "sizeMm": "151×108×185",
+          "carton": "8 pcs / 0.028 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2026_SIZE_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf"
+          ],
+          "note": "The 2021 grid pairs 1.8 L with this size. The 2026 extract prints the same size and carton immediately after HPL813."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL815",
+          "volume": "550 ml",
+          "sizeMm": "181×128×52",
+          "carton": "18 pcs / 0.028 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2022_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
+          ],
+          "note": "The 2021 grid and the 2022 set line both print 550 ml and 181×128×52 mm. HPL815L is a different code and was not merged into this row."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL815M",
+          "volume": "850 ml",
+          "sizeMm": "181×128×68",
+          "carton": "24 pcs / 0.046 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2022_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
+          ],
+          "note": "The 2021 grid and the 2022 set line both print 850 ml and 181×128×68 mm."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL815D",
+          "volume": "1.1 L",
+          "sizeMm": "181×128×88",
+          "carton": "12 pcs / 0.031 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2022_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
+          ],
+          "note": "The 2021 grid and the 2022 set line both print 1.1 L and 181×128×88 mm."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic rectangular container",
+          "manufacturerItemCode": "HPL817",
+          "volume": "1.0 L",
+          "sizeMm": "205×134×69",
+          "carton": "12 pcs / 0.028 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2021_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf"
+          ],
+          "note": "The 2021 item grid and a 2021 set line both print 1.0 L and 205×134×69 mm."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic container, shape label conflicts",
+          "manufacturerItemCode": "HPL818",
+          "volume": "1.9 L",
+          "sizeMm": "205×134×118",
+          "carton": "8 pcs / 0.032 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "SIZE_FROM_2021_SHAPE_LABEL_CONFLICTS",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The 2021 grid labels the size block RECTANGULAR, 205×134×118 mm, and a 2021 set line repeats 1.9 L and that size. The current English series title calls HPL818 a square airtight container. The shape words were not reconciled. No GTIN."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic container, shape label conflicts",
+          "manufacturerItemCode": "HPL823",
+          "volume": "870 ml",
+          "sizeMm": "155×155×60",
+          "carton": "18 pcs / 0.032 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "SIZE_FROM_2021_SHAPE_LABEL_CONFLICTS",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The 2021 grid labels this size block SQUARE, 155×155×60 mm, 870 ml. The current English series title calls HPL823 a rectangular airtight container. The shape words were not reconciled. No GTIN."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic round container",
+          "manufacturerItemCode": "HPL931",
+          "volume": "100 ml",
+          "sizeMm": "ø89×43",
+          "carton": "24 pcs / 0.009 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2022_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
+          ],
+          "note": "The 2021 round grid and the 2022 set line both print 100 ml and ø89×43 mm."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Classic round container",
+          "manufacturerItemCode": "HPL934",
+          "volume": "140 ml",
+          "sizeMm": "ø101×44",
+          "carton": "24 pcs / 0.011 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "verification": "2021_GRID_AND_2022_SET_LINE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
+          ],
+          "note": "The 2021 round grid and the 2022 set line both print 140 ml and ø101×44 mm."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Loaf storage container",
+          "manufacturerItemCode": "HPO849RN",
+          "volume": "5 L",
+          "sizeMm": null,
+          "carton": null,
+          "sourceUrl": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "NAME_AND_VOLUME_ONLY",
+          "sources": [
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The current English Classic page names this loaf container as 5 L. No dimension and no GTIN were on that page. It was not in the 2021 text search."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Rice storage container",
+          "manufacturerItemCode": "HPL510",
+          "volume": "12 L / 10 kg",
+          "sizeMm": null,
+          "carton": null,
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "CAPACITY_ONLY_SIZE_NOT_PAIRED",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The 2021 code line prints HPL510 as 12 L / 10 kg. The English page says rice storage 10 kg. The size blocks on that catalogue page mix rice cases with a flip-top cereal dispenser, so no size was paired."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Egg storage container",
+          "manufacturerItemCode": "HPL955",
+          "volume": "18 pieces in the 2021 catalogue; the English page also says 18 holes and 4 L",
+          "sizeMm": "320×175×78",
+          "carton": "12 pcs / 0.063 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "FIRST_OF_THREE_EGG_SIZES",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The 2021 page prints three egg-dispenser sizes and then HPL955 18 pieces, HPL954 12 pieces and HPL953 10 pieces. The first size was paired with HPL955. The English page also says 4 L. That litre figure is not on the size line and was not substituted for the piece count."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Dried food storage container",
+          "manufacturerItemCode": "HPL713SC",
+          "volume": "3.4 L",
+          "sizeMm": null,
+          "carton": null,
+          "sourceUrl": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "NAME_AND_VOLUME_ONLY",
+          "sources": [
+            "https://www.locknlock.com/eng/product/container/food-storage/classic",
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf"
+          ],
+          "note": "The English page and the 2021 code line both say 3.4 L. That catalogue page has two dry-food size blocks, so no size was assigned. HPL713, without the SC suffix, was not merged into this row."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-03",
+            "shopL2Name": "Aufbewahrung Behälter",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a food-storage container. Shop node cat-24 carries master code bz.09. Second level cat-24-03 is named Aufbewahrung Behälter. Its third-level children are Standart, Premium, Setler and Zubehör, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productFamily": "Classic",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "documentClass": "TRADE_CATALOG",
+          "date": "2026-11-30",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "productName": "Pizza storage container",
+          "manufacturerItemCode": "HLE200",
+          "volume": "420 ml",
+          "sizeMm": "235×190×35",
+          "carton": "12 pcs / 0.018 CBM",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/eng/product/container/food-storage/classic",
+          "verification": "PIZZA_LABEL_AND_ENGLISH_PAGE",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+            "https://www.locknlock.com/eng/product/container/food-storage/classic"
+          ],
+          "note": "The 2021 page labels one size block PIZZA and the matching code line is HLE200, 420 ml, 235×190×35 mm. The English page also names a pizza storage container, 420 ml, HLE200."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAL2474IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "24 cm",
+          "sizeMm": "348×240×115",
+          "carton": "4 pcs / 0.041 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "24 cm is printed immediately before the code, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAC2074IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "20 cm",
+          "sizeMm": "308×200×129",
+          "carton": "6 pcs / 0.053 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "The code is followed by 20 cm, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAC2274IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "22 cm",
+          "sizeMm": "328×220×135",
+          "carton": "4 pcs / 0.043 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "22 cm is printed immediately before the code, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAS1874IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "18 cm",
+          "sizeMm": "338×180×125",
+          "carton": "6 pcs / 0.054 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "The code is followed by 18 cm, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAF2474IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "24 cm",
+          "sizeMm": "411×240×63",
+          "carton": "8 pcs / 0.043 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "The code is followed by 24 cm, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAF2674IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": "26 cm",
+          "sizeMm": "431×260×65",
+          "carton": "8 pcs / 0.048 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "26 cm is printed immediately before the code, then SIZE and the carton. Pot versus pan was not assigned."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.09",
+            "masterName": "Küche & Kochen",
+            "shopL1Id": "cat-24",
+            "shopL1Name": "Küche & Kochen",
+            "shopL2Id": "cat-24-01",
+            "shopL2Name": "Topf & Pfannen",
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2026 cookware catalogue page is the Suit SAGE pot and pan range. Shop node cat-24-01 is Topf & Pfannen. The extracted lines do not say which code is a pot and which is a pan, so the third level (Topf, Tava, Sahan, Düdüklü, Wok) stays unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Suit SAGE cookware",
+          "productFamily": "Suit SAGE",
+          "manufacturerItemCode": "CAW2274IH",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "diameter": null,
+          "sizeMm": "376×220×82",
+          "carton": "8 pcs / 0.046 CBM",
+          "material": "Suit SAGE family statement in the 2026 cookware PDF: body aluminium with a ceramic coating. The lid line on that page says heat-resistant glass, silicone rubber, stainless steel and polyamide. These are catalogue claims, not a laboratory test. No GTIN is printed.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "verification": "CONSECUTIVE_2026_COOKWARE_BLOCK",
+          "date": "2026-11-30",
+          "sources": [
+            "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf"
+          ],
+          "note": "SIZE follows the code. The next diameter sits after the carton and was not assigned to this code. Pot versus pan was not assigned."
         }
       ],
       "catalogDocuments": [
         {
           "url": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
           "class": "TRADE_CATALOG",
+          "year": 2022,
           "status": "DOWNLOADED_AND_PARSED",
-          "scope": "Eight Classic rows. The rest of the PDF was not turned into records."
+          "scope": "Classic rows carried forward. The shared HPL810/HPL811 line was retired in Phase 9."
+        },
+        {
+          "url": "https://www.locknlock.com/kor/image/common/file/catalog/210618_e_catalog_container_mobile.pdf",
+          "class": "TRADE_CATALOG",
+          "year": 2021,
+          "status": "DOWNLOADED_AND_PARSED",
+          "scope": "86 pages. Rows were added only where a second official line agreed, or where a product-type label matched the code."
+        },
+        {
+          "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CT.pdf",
+          "class": "TRADE_CATALOG",
+          "year": 2026,
+          "status": "OPENED_AND_INSPECTED",
+          "scope": "266 pages. Used to confirm HPL806, HPL808, HPL810, HPL811 and HPL813. Mixed columns were not treated as new sizes. No GTIN."
+        },
+        {
+          "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_CW.pdf",
+          "class": "TRADE_CATALOG",
+          "year": 2026,
+          "status": "OPENED_AND_INSPECTED",
+          "scope": "27 pages. Seven Suit SAGE rows whose size follows the item code."
+        },
+        {
+          "url": "https://www.locknlock.com/kor/image/common/file/catalog/2026_BW.pdf",
+          "class": "TRADE_CATALOG",
+          "year": 2026,
+          "status": "FILE_OPENED_ROWS_NOT_EXTRACTED",
+          "scope": "87 pages. The file opens as the 2026 beverageware catalogue. No product row was normalized from it."
         },
         {
           "url": "https://www.locknlock.com/eng/product/catalog",
           "class": "CATALOG_INDEX",
-          "status": "LINK_SEEN_FILE_NOT_DOWNLOADED",
-          "scope": "2026 cookware, container and beverageware. The viewer did not yield a direct file."
+          "status": "READ",
+          "scope": "The public index links the three 2026 PDFs directly."
         },
         {
-          "url": "https://www.locknlock.com/kor/product/container/food-storage/classic",
+          "url": "https://www.locknlock.com/eng/product/container/food-storage/classic",
           "class": "OFFICIAL_PRODUCT_PAGE",
           "status": "READ",
-          "scope": "Names and volumes for HPL807, HPL809 and HPL816. No GTIN."
+          "scope": "Names and volumes. No GTIN. Shape words for HPL818 and HPL823 conflict with the 2021 catalogue."
         }
       ],
       "gtinStatus": "NOT_FOUND",
-      "rejectedEvidence": "A UK reseller page prints an EAN beside HPL806. It is not a LocknLock page, so the number was not stored."
+      "rejectedEvidence": "A UK reseller page prints an EAN beside HPL806. It is not a LocknLock page, so the number was not stored.",
+      "catalogueLevels": {
+        "phase9": "2021, 2022 and 2026 container PDFs and the 2026 cookware PDF were opened. No manufacturer GTIN was printed. Beverageware was opened and not parsed into rows."
+      }
     },
     {
       "priority": "B",
@@ -12604,5 +13723,6 @@
   "businessPrinciple": "A company name is not a catalogue. A model number is not a GTIN. A consumer price is not a wholesale price. Size is not a filter.",
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
   "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
-  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin"
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin"
 }

@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 8, 30 November 2026, 20:19 Europe/Berlin. No new EU street. No API server was verified.
+Phase 9, 30 November 2026, 20:31 Europe/Berlin. No new EU street. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |

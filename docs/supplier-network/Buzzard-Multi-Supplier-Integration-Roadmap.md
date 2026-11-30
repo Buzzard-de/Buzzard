@@ -84,3 +84,11 @@ Electronics components inside `bz.12` / `elektronik-unterhaltungselektronik` and
 - Marketplace seller channel, not a purchasing feed: Conrad Mirakl.
 
 All other main categories: no verified goods supplier yet. BigBuy and Qogita stay cross-cutting until their category lists are downloaded. GS1 GDSN and ETIM stay standards, not wholesalers.
+
+## Phase 2 addition — 30 November 2026, 19:25 Europe/Berlin
+
+The registry now holds 36 sourced records. Selection still refuses pre-buy stock and does not submit a live order. No adapter was generated for the new names. A future adapter implements `BaseSupplierAdapter` and leaves Würth, Hilti, Hoffmann, Bunzl and the others behind that contract.
+
+`emptyProduct` was inspected again. Present: sku, ean, gtin, name, brand, categoryId, description, images, price, currency, stock, availability, supplierId, raw. Not present as their own fields: manufacturer SKU, attributes, variants, dimensions, weight, documents, warehouse id, shipping cost, VAT, delivery estimate, data-source label, last synchronization time. Do not add those fields until a migration note exists. `raw` can carry them in a sandbox without a schema change.
+
+Scores in the scorecard are split into RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE. Only technical documentation has numbers, and only where a page was opened. None of those numbers approves a supplier.

@@ -1,9 +1,11 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v1",
+  "schema": "buzzard.category-supplier-matrix.research.v2",
   "researchedAt": "2026-11-30",
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "categoriesWithTwoOrMoreIndependentCandidates": 3,
-  "categoriesMeetingTheFloorOfThree": 2,
+  "supplierRecords": 36,
+  "categoriesWithTwoOrMoreIndependentCandidates": 13,
+  "categoriesMeetingTheFloorOfThree": 7,
   "categoriesReachingTen": 0,
   "rows": [
     {
@@ -12,9 +14,9 @@
       "slug": "automotive-kfz",
       "name": "Automotive & Kfz",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [
         {
           "supplierId": "tecalliance-tecdoc",
@@ -22,7 +24,8 @@
           "supplierType": "catalogue-data-provider",
           "confidence": "HIGH",
           "role": "catalogue",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
         },
         {
           "supplierId": "inter-cars",
@@ -30,7 +33,8 @@
           "supplierType": "distributor",
           "confidence": "HIGH",
           "role": "distributor",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
         },
         {
           "supplierId": "lkq-europe",
@@ -38,25 +42,28 @@
           "supplierType": "distributor",
           "confidence": "MEDIUM",
           "role": "distributor",
-          "integrationStatus": "RESEARCH_ONLY"
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "workshop-chemicals-and-fasteners",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
         "tecalliance-tecdoc",
         "inter-cars"
       ],
-      "backups": [
+      "secondary": [
+        "berner-group"
+      ],
+      "backup": [
         "lkq-europe"
-      ],
-      "catalogueProviders": [
-        "tecalliance-tecdoc"
-      ],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
       ]
     },
     {
@@ -64,52 +71,93 @@
       "num": 2,
       "slug": "garten-gartenbau",
       "name": "Garten & Gartenbau",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.03",
       "num": 3,
       "slug": "werkzeuge-werkstatt",
       "name": "Werkzeuge & Werkstatt",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "wuerth",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hoffmann-group",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hilti",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "wuerth",
+        "hoffmann-group",
+        "hilti"
+      ],
+      "secondary": [
+        "berner-group"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.04",
       "num": 4,
       "slug": "heimwerken-bau-konstruktion",
       "name": "Heimwerken, Bau & Konstruktion",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [
         {
           "supplierId": "etim",
@@ -117,21 +165,45 @@
           "supplierType": "classification-standard",
           "confidence": "MEDIUM",
           "role": "classification",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": false
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hilti",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "wholesale-to-markets",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [
-        "etim"
+      "primary": [
+        "hilti",
+        "agravis"
       ],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "berner-group"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.05",
@@ -140,40 +212,38 @@
       "name": "Haus & Haushalt",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.06",
       "num": 6,
       "slug": "moebel-wohnen",
       "name": "Möbel & Wohnen",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "nobilia"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.07",
@@ -182,19 +252,12 @@
       "name": "Wohndekoration",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.08",
@@ -203,82 +266,111 @@
       "name": "Heimtextilien",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.09",
       "num": 9,
       "slug": "kueche-kochen",
       "name": "Küche & Kochen",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "nobilia"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.10",
       "num": 10,
       "slug": "bad-sanitaer",
       "name": "Bad & Sanitär",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "bathroom-planning",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "nobilia"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.11",
       "num": 11,
       "slug": "reinigung-hauspflege",
       "name": "Reinigung & Hauspflege",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "professional-chemicals",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "werner-mertz",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe"
+      ],
+      "secondary": [
+        "berner-group",
+        "werner-mertz"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.12",
@@ -287,8 +379,8 @@
       "name": "Elektronik & Unterhaltungselektronik",
       "researchStatus": "BELOW_MINIMUM",
       "independentCandidateCount": 2,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [
         {
           "supplierId": "farnell-element14",
@@ -296,7 +388,8 @@
           "supplierType": "distributor",
           "confidence": "MEDIUM",
           "role": "electronic-components",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
         },
         {
           "supplierId": "conrad-seller-mirakl",
@@ -304,23 +397,17 @@
           "supplierType": "b2b-marketplace",
           "confidence": "MEDIUM",
           "role": "marketplace-seller-api",
-          "integrationStatus": "DOCUMENTED"
+          "integrationStatus": "DOCUMENTED",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
         "farnell-element14"
       ],
-      "backups": [
+      "secondary": [
         "conrad-seller-mirakl"
       ],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "backup": []
     },
     {
       "masterCode": "bz.13",
@@ -329,8 +416,8 @@
       "name": "Computer & IT",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
       "independentCandidateCount": 3,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [
         {
           "supplierId": "td-synnex-eu",
@@ -338,7 +425,8 @@
           "supplierType": "distributor",
           "confidence": "MEDIUM",
           "role": "distributor",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
         },
         {
           "supplierId": "ingram-micro",
@@ -346,7 +434,8 @@
           "supplierType": "distributor",
           "confidence": "MEDIUM",
           "role": "distributor",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
         },
         {
           "supplierId": "also",
@@ -354,7 +443,8 @@
           "supplierType": "distributor",
           "confidence": "HIGH",
           "role": "distributor",
-          "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED"
+          "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -362,15 +452,8 @@
         "ingram-micro",
         "also"
       ],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.14",
@@ -379,39 +462,37 @@
       "name": "Mobil & Telekommunikation",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.15",
       "num": 15,
       "slug": "smart-home-sicherheit",
       "name": "Smart Home & Sicherheit",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "thommel",
+          "priority": "C",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "regional-distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
+      "secondary": [],
+      "backup": [
+        "thommel"
       ]
     },
     {
@@ -419,20 +500,25 @@
       "num": 16,
       "slug": "haushaltsgeraete",
       "name": "Haushaltsgeräte",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "bsh-hausgeraete",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
+      "secondary": [],
+      "backup": [
+        "bsh-hausgeraete"
       ]
     },
     {
@@ -440,42 +526,52 @@
       "num": 17,
       "slug": "mode-bekleidung",
       "name": "Mode & Bekleidung",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "brandsdistribution",
+          "priority": "B",
+          "supplierType": "dropshipping",
+          "confidence": "MEDIUM",
+          "role": "dropshipping",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "brandsdistribution"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.18",
       "num": 18,
       "slug": "schuhe",
       "name": "Schuhe",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "brandsdistribution",
+          "priority": "B",
+          "supplierType": "dropshipping",
+          "confidence": "MEDIUM",
+          "role": "dropshipping",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "brandsdistribution"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.19",
@@ -484,19 +580,12 @@
       "name": "Taschen, Koffer & Accessoires",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.21",
@@ -505,19 +594,12 @@
       "name": "Beauty & Kosmetik",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.22",
@@ -526,19 +608,12 @@
       "name": "Körperpflege",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.23",
@@ -547,40 +622,48 @@
       "name": "Gesundheit & Wellness",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.24",
       "num": 23,
       "slug": "apotheke-medizinprodukte",
       "name": "Apotheke & Medizinprodukte",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "healthcare-distribution",
+          "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "noweda",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "pharmaceutical-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe",
+        "noweda"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.27",
@@ -589,103 +672,116 @@
       "name": "Baby & Kinderzimmer",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.28",
       "num": 25,
       "slug": "kinder-schule",
       "name": "Kinder & Schule",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "libri",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "school-books",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "libri"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.29",
       "num": 26,
       "slug": "spielzeug-spiele",
       "name": "Spielzeug & Spiele",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "ravensburger"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.30",
       "num": 27,
       "slug": "sport-fitness",
       "name": "Sport & Fitness",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "sport-2000",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "sport-2000"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.31",
       "num": 28,
       "slug": "outdoor-camping-abenteuer",
       "name": "Outdoor, Camping & Abenteuer",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "sport-2000",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "outdoor-format",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "sport-2000"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.32",
@@ -694,19 +790,12 @@
       "name": "Hobby & Freizeit",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.33",
@@ -715,113 +804,148 @@
       "name": "Musik & Musikinstrumente",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.34",
       "num": 31,
       "slug": "buecher-medien-unterhaltung",
       "name": "Bücher, Medien & Unterhaltung",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "libri",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "books",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "libri"
+      ],
+      "secondary": [
+        "ravensburger"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.35",
       "num": 32,
       "slug": "buero-schule-schreibwaren",
       "name": "Büro, Schule & Schreibwaren",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "lyreco"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.36",
       "num": 33,
       "slug": "haustier-tierpflege",
       "name": "Haustier & Tierpflege",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.37",
       "num": 34,
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "baywa-agrarhandel",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [
+        "baywa-agrarhandel"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.38",
       "num": 35,
       "slug": "industrie-gewerbebedarf",
       "name": "Industrie & Gewerbebedarf",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [
         {
           "supplierId": "farnell-element14",
@@ -829,42 +953,103 @@
           "supplierType": "distributor",
           "confidence": "MEDIUM",
           "role": "electronic-components",
-          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED"
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "wuerth",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hoffmann-group",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
-        "farnell-element14"
+        "farnell-element14",
+        "wuerth",
+        "hoffmann-group"
       ],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "berner-group"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.39",
       "num": 36,
       "slug": "arbeitskleidung-arbeitsschutz",
       "name": "Arbeitskleidung & Arbeitsschutz",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ppe",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ppe",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "uvex",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe"
+      ],
+      "secondary": [
+        "berner-group",
+        "lyreco",
+        "uvex"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.40",
@@ -873,40 +1058,38 @@
       "name": "Reisen & Mobilität",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.41",
       "num": 38,
       "slug": "geschenke-blumen-anlaesse",
       "name": "Geschenke, Blumen & Anlässe",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "promotional",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "ravensburger"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.42",
@@ -915,61 +1098,64 @@
       "name": "Kunsthandwerk, Nähen & DIY",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.43",
       "num": 40,
       "slug": "beleuchtung-lampen",
       "name": "Beleuchtung & Lampen",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "slv",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "slv"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.44",
       "num": 41,
       "slug": "heizung-klima-energie",
       "name": "Heizung, Klima & Energie",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "viessmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "viessmann"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.45",
@@ -978,19 +1164,12 @@
       "name": "Pool, Spa & Wellness-Ausstattung",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.46",
@@ -999,19 +1178,12 @@
       "name": "Saisonale & Festtagsartikel",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.47",
@@ -1020,19 +1192,12 @@
       "name": "Luxus, Sammlerstücke & Wertvolles",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.48",
@@ -1041,124 +1206,163 @@
       "name": "Allgemeine Produkte & Marktplatz",
       "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
       "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
       "candidates": [],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.51",
       "num": 46,
       "slug": "tierfutter",
       "name": "Tierfutter",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.52",
       "num": 47,
       "slug": "fahrzeug-mobilitaet",
       "name": "Fahrzeug & Mobilität",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "zeg",
+          "priority": "A",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "e-bike",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "krannich-solar",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ev-charging",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "zeg",
+        "krannich-solar"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.53",
       "num": 48,
       "slug": "verpackung-versand",
       "name": "Verpackung & Versand",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ratioform",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "secondary": [
+        "ratioform"
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.49",
       "num": 49,
       "slug": "fahrrad-e-bike",
       "name": "Fahrrad & E-Bike",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "zeg",
+          "priority": "A",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "zeg"
+      ],
+      "secondary": [],
+      "backup": []
     },
     {
       "masterCode": "bz.50",
       "num": 50,
       "slug": "erneuerbare-energie",
       "name": "Erneuerbare Energie",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
-      "target": "10 where the market supports it; at least 3 before calling the category adequately researched",
-      "targetMet": false,
-      "candidates": [],
-      "primary": [],
-      "backups": [],
-      "catalogueProviders": [],
-      "dropshipping": [],
-      "unassignedCrossCutting": [
-        "icecat",
-        "bigbuy",
-        "qogita",
-        "gs1-gdsn"
-      ]
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "krannich-solar",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "viessmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "partner-network",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "krannich-solar"
+      ],
+      "secondary": [
+        "viessmann"
+      ],
+      "backup": []
     }
   ]
 }

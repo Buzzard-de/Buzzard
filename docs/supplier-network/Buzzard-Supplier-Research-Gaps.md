@@ -1,31 +1,25 @@
 # Buzzard supplier research gaps
 
-Researched 30 November 2026 (Europe/Berlin). Count: 24.
+Phase 2, 30 November 2026, 19:25 Europe/Berlin. Open gaps: **20**.
 
-- **G01.** 47 of 50 main categories have fewer than three independently verified goods or catalogue operators.
-- **G02.** No main category reached ten verified candidates. The markets may support that number. This pass did not verify it, and the count was not padded.
-- **G03.** Level 2 and level 3 shop nodes have no supplier mapping.
-- **G04.** All 1,350 EU-27 category cells remain NOT_VERIFIED for local presence, warehouse, legal entity, local stock and local fulfillment.
-- **G05.** No operating warehouse street address was verified.
-- **G06.** No server or data-center country was publicly verified.
-- **G07.** The European TecDoc base URL was not on the pages opened. The China OneDB host must not be used as the EU endpoint.
-- **G08.** The LKQ AutomotiveCloud portal was not usable documentation. The indexed text was placeholder content.
-- **G09.** Genuine-parts catalogues such as PartsLink24 were not verified from the operator's own site.
-- **G10.** Autodoc was not added. Third-party scraper APIs are not Autodoc's API.
-- **G11.** BigBuy taxonomies were not downloaded, so its category overlap is unknown.
-- **G12.** Qogita's category code list was not retrieved.
-- **G13.** Icecat's sponsored brand list was not downloaded.
-- **G14.** Shop-to-master mapping drifts: retired codes are still mapped, bz.49–bz.53 have no mapping row, and cat-54–cat-56 are not in the shop JSON.
-- **G15.** GCC and Egypt are not in data/buzzard_europe_countries.json. They were not added.
-- **G16.** Reduced and special VAT rates are NOT_IN_SNAPSHOT in the tax code. Only standard rates from the 22 October 2026 snapshot are present, and that snapshot is marked unverified for filing.
-- **G17.** The in-repo Inter Cars adapter does not call the documented Inter Cars host.
-- **G18.** Dropshipping terms, MOQ, returns and private-label terms were not read from contracts.
-- **G19.** TD SYNNEX and Ingram Micro endpoint paths were not on the overview pages opened.
-- **G20.** Configured non-EU markets have no local distributor research, apart from Farnell storefront ids where those ids exist.
-- **G21.** Manufacturer and private-label networks were not researched per category.
-- **G22.** Compliance sources beyond the Farnell RoHS field, the Inter Cars EPREL column and the ETIM/GS1 classification notes were not researched.
-- **G23.** No supplier connection was tested. None is LIVE_CONNECTION_VERIFIED.
-- **G24.** Numeric scores exist only for the API/feed dimension. Every other scoring dimension is null.
-
-These gaps are the reason most categories stay `NOT_ADEQUATELY_RESEARCHED`. Filling them requires official pages per candidate, not guessed company lists.
+- **G01.** 17 main categories still have no independent operator counted.
+- **G02.** 26 main categories have one or two operators, below the floor of three.
+- **G03.** No main category has ten verified candidates.
+- **G04.** Level 2 and level 3 shop nodes still have no supplier mapping.
+- **G05.** Of 1,350 EU-27 cells, 1329 remain NOT_VERIFIED. None is marked SHIPPING_ONLY because a ship-to claim was not separately evidenced.
+- **G06.** No data-center or API origin country is publicly verified. Hostnames are not server countries. Bunzl's EDI kit says Bunzl will never be the server; that is a connection role, not a region.
+- **G07.** Warehouse street addresses are verified only for Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld and ZEG names a Cologne central warehouse without a street.
+- **G08.** Farnell LG1/Liege and GB1/UK remain sample fields in API documentation, not a warehouse census.
+- **G09.** The European TecDoc base URL is still unpublished in the opened pages. The China OneDB host is not the EU endpoint.
+- **G10.** BigBuy, Qogita and Icecat remain unassigned to Buzzard categories because their taxonomies or brand lists were not downloaded.
+- **G11.** A Thomann music-trade search returned Thommel I&H GmbH, a security wholesaler. No music wholesaler was verified. Paul Lange was not added: the search synthesis mentioned it, and the result links did not.
+- **G12.** Pool brands on the BSW association list, including Fluidra/Zodiac addresses, were not counted. Their own wholesale pages were not opened.
+- **G13.** Berner says 21 countries and twelve logistics centres, and Bunzl says 18 countries. The names were not on the pages used, so those sentences are not country coverage.
+- **G14.** AGRAVIS textiles are not mapped to fashion. The wholesale page does not say apparel versus home textiles.
+- **G15.** Shop-to-master mapping drift from phase 1 is unchanged: retired codes bz.20, bz.25 and bz.26 are still referenced by the mapping file, and bz.49, bz.50, bz.51, bz.52 and bz.53 have no mapping row.
+- **G16.** GCC and Egypt are still absent from data/buzzard_europe_countries.json and were not added. Configured markets remain 42.
+- **G17.** Commercial scores, compliance scores and final scores are null. A technical score is not an approval.
+- **G18.** No live API call, account, order or credential test was performed.
+- **G19.** Pharmaceutical supply at NOWEDA is documented for member pharmacies. Buzzard has no authority to purchase medicines, and none was requested.
+- **G20.** Phase-1 Inter Cars adapter still does not call the documented Inter Cars host.
 

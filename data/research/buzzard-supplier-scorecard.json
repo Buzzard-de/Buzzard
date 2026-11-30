@@ -1,23 +1,8 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v1",
+  "schema": "buzzard.supplier-scorecard.research.v2",
   "researchedAt": "2026-11-30",
-  "model": {
-    "dimensions": [
-      "productRange",
-      "countryCoverage",
-      "reliability",
-      "productDataQuality",
-      "apiFeed",
-      "stockAccuracy",
-      "orderAutomation",
-      "dropshippingSuitability",
-      "shippingAndReturns",
-      "commercialSuitability",
-      "complianceDocumentation",
-      "integrationEffort"
-    ],
-    "rule": "A numeric score is written only with evidence, confidence, date and limitations. Missing evidence stays null."
-  },
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED.",
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -75,7 +60,18 @@
           "evidence": "Official REST documentation for the China OneDB catalogue, plus a TecDoc Web Service function list.",
           "limitations": "The European base URL, server country, stock and price were not on these pages. Score covers documentation of a catalogue API, not a proven EU connection.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation for the China OneDB catalogue, plus a TecDoc Web Service function list.",
+          "limitations": "The European base URL, server country, stock and price were not on these pages. Score covers documentation of a catalogue API, not a proven EU connection.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -134,7 +130,18 @@
           "evidence": "Official Inter Cars pages document API activation, CSV product, price and stock files, and GET/catalog/products.",
           "limitations": "No live call was made. Country coverage and the order path remain unread.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official Inter Cars pages document API activation, CSV product, price and stock files, and GET/catalog/products.",
+          "limitations": "No live call was made. Country coverage and the order path remain unread.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -193,7 +200,18 @@
           "evidence": "Official API evidence was not found. A portal URL and a third-party case study exist.",
           "limitations": "Score is low because the portal content seen was not usable documentation.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official API evidence was not found. A portal URL and a third-party case study exist.",
+          "limitations": "Score is low because the portal content seen was not usable documentation.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -252,7 +270,18 @@
           "evidence": "Official XML and JSON manuals publish endpoints, identifiers and authentication.",
           "limitations": "No category overlap was verified. No goods, stock or price.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official XML and JSON manuals publish endpoints, identifiers and authentication.",
+          "limitations": "No category overlap was verified. No goods, stock or price.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -311,7 +340,18 @@
           "evidence": "Official EU developer portal documents catalogue search, stock and price flags.",
           "limitations": "Endpoint path, warehouses and order API were not opened. Category mapping is the IT reseller catalogue, not a full class list.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "MEDIUM",
+          "evidence": "Official EU developer portal documents catalogue search, stock and price flags.",
+          "limitations": "Endpoint path, warehouses and order API were not opened. Category mapping is the IT reseller catalogue, not a full class list.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -370,7 +410,18 @@
           "evidence": "Official overview documents catalogue, price, stock, warehouse fields and a sandbox.",
           "limitations": "No endpoint URL was opened, so the score stays below the fully pathed APIs.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official overview documents catalogue, price, stock, warehouse fields and a sandbox.",
+          "limitations": "No endpoint URL was opened, so the score stays below the fully pathed APIs.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -429,7 +480,18 @@
           "evidence": "Official terms name the ICT FTP product and price file and the update window.",
           "limitations": "FTP host, stock and order API were not in the document. Two legal names are not a Europe warehouse map.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "Official terms name the ICT FTP product and price file and the update window.",
+          "limitations": "FTP host, stock and order API were not in the document. Two legal names are not a Europe warehouse map.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -488,7 +550,18 @@
           "evidence": "Official REST documentation includes the endpoint, search fields, storefront ids and an inventory example.",
           "limitations": "storeInfo.id is a catalogue region, not a verified warehouse. Sample warehouse labels are documentation examples.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation includes the endpoint, search fields, storefront ids and an inventory example.",
+          "limitations": "storeInfo.id is a catalogue region, not a verified warehouse. Sample warehouse labels are documentation examples.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -547,7 +620,18 @@
           "evidence": "Official seller documentation names the Mirakl host, CSV import and catalogue endpoints.",
           "limitations": "This does not let Buzzard buy Conrad stock. Direction of integration is seller-to-marketplace.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 6,
+          "confidence": "MEDIUM",
+          "evidence": "Official seller documentation names the Mirakl host, CSV import and catalogue endpoints.",
+          "limitations": "This does not let Buzzard buy Conrad stock. Direction of integration is seller-to-marketplace.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -606,7 +690,18 @@
           "evidence": "Official guide publishes the base URL, catalogue paths, stock guidance and order flow.",
           "limitations": "Category overlap and warehouses are unverified. No account was opened and no order was sent.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official guide publishes the base URL, catalogue paths, stock guidance and order flow.",
+          "limitations": "Category overlap and warehouses are unverified. No account was opened and no order was sent.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -665,7 +760,18 @@
           "evidence": "Official API reference documents authentication, CSV offer exports, orders, tracking and invoices.",
           "limitations": "No Buzzard category was matched because the category list was not retrieved.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official API reference documents authentication, CSV offer exports, orders, tracking and invoices.",
+          "limitations": "No Buzzard category was matched because the category list was not retrieved.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -724,7 +830,18 @@
           "evidence": "Official OpenAPI and OAuth2 documentation for the classification model.",
           "limitations": "Not a product, price or stock source.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OpenAPI and OAuth2 documentation for the classification model.",
+          "limitations": "Not a product, price or stock source.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     },
     {
@@ -783,7 +900,478 @@
           "evidence": "The GDSN trade-item standard is a public GS1 document and defines GTIN plus target market.",
           "limitations": "A standard is not a supplier feed Buzzard can call without a data pool.",
           "dateResearched": "2026-11-30"
-        }
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "The GDSN trade-item standard is a public GS1 document and defines GTIN plus target market.",
+          "limitations": "A standard is not a supplier feed Buzzard can call without a data pool.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "wuerth",
+      "priority": "A",
+      "priorityReason": "Official German page documents OCI, IDS, EDI, EDIFACT/OpenTrans and SAP IDoc for a professional tools and C-parts range.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official pages name OCI, cXML, EDI and file protocols.",
+          "limitations": "No public REST URL and no warehouse list.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hoffmann-group",
+      "priority": "A",
+      "priorityReason": "Official e-business pages document OCI, PunchOut, IDS, EDI and electronic catalogues for more than 100,000 tools articles.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OCI, EDI and catalogue-format statements.",
+          "limitations": "No endpoint URL was published on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "berner-group",
+      "priority": "B",
+      "priorityReason": "Official company page describes a European B2B wholesaler for mobility, construction and industry, with e-procurement named but not specified.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "E-procurement is named without a protocol or endpoint.",
+          "limitations": "Do not treat the shop as an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hilti",
+      "priority": "A",
+      "priorityReason": "Official German and UK pages document cXML, OCI, EDI and a real-time product, price and availability API for construction tools.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official pages describe API, OCI, EDI, CSV and invoice messages.",
+          "limitations": "The API base URL and warehouses were not published.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "baywa-agrarhandel",
+      "priority": "B",
+      "priorityReason": "Official agricultural wholesaler for seed, inputs and feed in named German states.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "The official site describes the wholesale range and does not describe an API.",
+          "limitations": "Technical score is low because no feed was found, not because the company is unsuitable.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "agravis",
+      "priority": "A",
+      "priorityReason": "Official pages document an agricultural trading company and a wholesale supply to Raiffeisen markets covering garden, pet food and DIY goods.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale assortment is described. No technical interface is described.",
+          "limitations": "Commercial terms were not opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "brandsdistribution",
+      "priority": "B",
+      "priorityReason": "Official dropshipping terms and API documentation. Shoe packaging is explicit. A full category list was not downloaded.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official API and terms exist. The developer page is dated 2019.",
+          "limitations": "Category coverage beyond shoes and fashion branding was not downloaded. Endpoint freshness was not tested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "lyreco",
+      "priority": "B",
+      "priorityReason": "A Lyreco Group page documents punch-out catalogues for office, workplace and PPE supplies. It does not prove a German warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Punch-out is officially described.",
+          "limitations": "The page is a Thailand group article. EU presence was not verified from it.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "libri",
+      "priority": "A",
+      "priorityReason": "Official German book wholesaler with a named warehouse and overnight delivery to bookshops.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Catalogue data and order transmission are official trade services.",
+          "limitations": "The interface standard was not published on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ratioform",
+      "priority": "B",
+      "priorityReason": "Official packaging shop for cartons, void fill and packaging machines. No API was found.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official assortment pages do not describe a feed.",
+          "limitations": "Integration would start from a trade account, which was not requested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bunzl-continental-europe",
+      "priority": "A",
+      "priorityReason": "Official site and EDI kit document cleaning, hygiene, safety and healthcare distribution, with EDIFACT, UBL and AS2/sFTP.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "The April 2026 EDI kit names messages and protocols.",
+          "limitations": "Server country remains unverified. The kit says Bunzl will never be the server.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "noweda",
+      "priority": "A",
+      "priorityReason": "Official full-line pharmaceutical wholesaler for member pharmacies in Germany.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official identity and address are documented. No interface is documented.",
+          "limitations": "Pharmaceutical supply is not a general dropship feed.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "zeg",
+      "priority": "A",
+      "priorityReason": "Official bicycle buying cooperative with a named central warehouse in Cologne.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale identity without a published feed.",
+          "limitations": "Member brands are one operator.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "sport-2000",
+      "priority": "B",
+      "priorityReason": "Official sports retail buying group with a wholesale warehouse and web order. The warehouse street address is not the office address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "A partner order system and master-data cooperation are described.",
+          "limitations": "No endpoint and no warehouse address.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "slv",
+      "priority": "B",
+      "priorityReason": "Official lighting catalogues and price lists. No product API was found.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official catalogues exist. No feed endpoint was found.",
+          "limitations": "A PDF catalogue is not an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "uvex",
+      "priority": "B",
+      "priorityReason": "Official B2B shop for personal protective equipment. Prices require login.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "A B2B shop is official. No feed is documented.",
+          "limitations": "Login prices were not requested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "krannich-solar",
+      "priority": "A",
+      "priorityReason": "Official photovoltaic wholesaler for installers, with modules, inverters, storage and wallboxes.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale shop. No API document.",
+          "limitations": "A phone prefix is not a headquarters city.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "nobilia",
+      "priority": "B",
+      "priorityReason": "Official kitchen manufacturer selling only through specialist dealers, with a dealer extranet.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "A dealer extranet is official.",
+          "limitations": "It is not a public catalogue API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ravensburger",
+      "priority": "B",
+      "priorityReason": "Official dealer portal for Germany and Austria with orders, availability, images and catalogues. A Swiss portal is separate.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official dealer ordering and availability.",
+          "limitations": "No API document.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "werner-mertz",
+      "priority": "B",
+      "priorityReason": "Official professional cleaning brand covering cleaners, care products and disinfectants.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official product identity without a feed.",
+          "limitations": "Disinfectant sale rules were not researched.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "viessmann",
+      "priority": "B",
+      "priorityReason": "Official heating manufacturer. Sales and installation go through trained specialist partners, not a public wholesale feed.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official partner route. No catalogue feed.",
+          "limitations": "Not a dropshipping source.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bsh-hausgeraete",
+      "priority": "C",
+      "priorityReason": "Official supplier portal for companies that supply BSH. It is not a reseller catalogue Buzzard can buy from.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "MEDIUM",
+          "evidence": "An official partner portal exists.",
+          "limitations": "Direction is supplier-to-manufacturer, so it does not stock a Buzzard order.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "thommel",
+      "priority": "C",
+      "priorityReason": "Regional trade wholesaler for security technology. Found while searching for a music wholesaler. It is not the music retailer Thomann.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official trade shop and addresses.",
+          "limitations": "Regional security distributor, not a national feed.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
       }
     }
   ]

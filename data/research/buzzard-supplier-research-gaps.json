@@ -1,0 +1,152 @@
+{
+  "schema": "buzzard.supplier-research-gaps.v2",
+  "accessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "count": 20,
+  "gaps": [
+    {
+      "id": "G01",
+      "text": "17 main categories still have no independent operator counted.",
+      "categories": [
+        "bz.05",
+        "bz.07",
+        "bz.08",
+        "bz.14",
+        "bz.19",
+        "bz.21",
+        "bz.22",
+        "bz.23",
+        "bz.27",
+        "bz.32",
+        "bz.33",
+        "bz.40",
+        "bz.42",
+        "bz.45",
+        "bz.46",
+        "bz.47",
+        "bz.48"
+      ]
+    },
+    {
+      "id": "G02",
+      "text": "26 main categories have one or two operators, below the floor of three.",
+      "categories": [
+        "bz.02",
+        "bz.06",
+        "bz.09",
+        "bz.10",
+        "bz.12",
+        "bz.15",
+        "bz.16",
+        "bz.17",
+        "bz.18",
+        "bz.24",
+        "bz.28",
+        "bz.29",
+        "bz.30",
+        "bz.31",
+        "bz.34",
+        "bz.35",
+        "bz.36",
+        "bz.37",
+        "bz.41",
+        "bz.43",
+        "bz.44",
+        "bz.51",
+        "bz.52",
+        "bz.53",
+        "bz.49",
+        "bz.50"
+      ]
+    },
+    {
+      "id": "G03",
+      "text": "No main category has ten verified candidates.",
+      "categories": []
+    },
+    {
+      "id": "G04",
+      "text": "Level 2 and level 3 shop nodes still have no supplier mapping.",
+      "categories": []
+    },
+    {
+      "id": "G05",
+      "text": "Of 1,350 EU-27 cells, 1329 remain NOT_VERIFIED. None is marked SHIPPING_ONLY because a ship-to claim was not separately evidenced.",
+      "categories": []
+    },
+    {
+      "id": "G06",
+      "text": "No data-center or API origin country is publicly verified. Hostnames are not server countries. Bunzl's EDI kit says Bunzl will never be the server; that is a connection role, not a region.",
+      "categories": []
+    },
+    {
+      "id": "G07",
+      "text": "Warehouse street addresses are verified only for Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld and ZEG names a Cologne central warehouse without a street.",
+      "categories": []
+    },
+    {
+      "id": "G08",
+      "text": "Farnell LG1/Liege and GB1/UK remain sample fields in API documentation, not a warehouse census.",
+      "categories": []
+    },
+    {
+      "id": "G09",
+      "text": "The European TecDoc base URL is still unpublished in the opened pages. The China OneDB host is not the EU endpoint.",
+      "categories": []
+    },
+    {
+      "id": "G10",
+      "text": "BigBuy, Qogita and Icecat remain unassigned to Buzzard categories because their taxonomies or brand lists were not downloaded.",
+      "categories": []
+    },
+    {
+      "id": "G11",
+      "text": "A Thomann music-trade search returned Thommel I&H GmbH, a security wholesaler. No music wholesaler was verified. Paul Lange was not added: the search synthesis mentioned it, and the result links did not.",
+      "categories": []
+    },
+    {
+      "id": "G12",
+      "text": "Pool brands on the BSW association list, including Fluidra/Zodiac addresses, were not counted. Their own wholesale pages were not opened.",
+      "categories": []
+    },
+    {
+      "id": "G13",
+      "text": "Berner says 21 countries and twelve logistics centres, and Bunzl says 18 countries. The names were not on the pages used, so those sentences are not country coverage.",
+      "categories": []
+    },
+    {
+      "id": "G14",
+      "text": "AGRAVIS textiles are not mapped to fashion. The wholesale page does not say apparel versus home textiles.",
+      "categories": []
+    },
+    {
+      "id": "G15",
+      "text": "Shop-to-master mapping drift from phase 1 is unchanged: retired codes bz.20, bz.25 and bz.26 are still referenced by the mapping file, and bz.49, bz.50, bz.51, bz.52 and bz.53 have no mapping row.",
+      "categories": []
+    },
+    {
+      "id": "G16",
+      "text": "GCC and Egypt are still absent from data/buzzard_europe_countries.json and were not added. Configured markets remain 42.",
+      "categories": []
+    },
+    {
+      "id": "G17",
+      "text": "Commercial scores, compliance scores and final scores are null. A technical score is not an approval.",
+      "categories": []
+    },
+    {
+      "id": "G18",
+      "text": "No live API call, account, order or credential test was performed.",
+      "categories": []
+    },
+    {
+      "id": "G19",
+      "text": "Pharmaceutical supply at NOWEDA is documented for member pharmacies. Buzzard has no authority to purchase medicines, and none was requested.",
+      "categories": []
+    },
+    {
+      "id": "G20",
+      "text": "Phase-1 Inter Cars adapter still does not call the documented Inter Cars host.",
+      "categories": []
+    }
+  ]
+}

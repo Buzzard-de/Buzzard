@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v16",
+  "schema": "buzzard.supplier-research-gaps.v17",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -86,6 +86,10 @@
     {
       "id": "G17",
       "text": "Phase 16 stored one BKT Agrimax Elos size, one Mitas HC 2000 size, and one John Deere genuine part number. None has a GTIN. Trelleborg still has no size row. CLAAS Parts Doc was located and not opened. No account was created. Bepco remains independent aftermarket. EU cells and warehouse cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G18",
+      "text": "Phase 17 stored one Trelleborg TM1000 High Power size, IF 900/60R42 180D, from the 2013 official range list. No GTIN and no article number. The Spanish publisher was not registered as a separate supplier. Fendt AGCO Parts Books still needs partner access. No Fendt part number was extracted. The 12-month original-parts warranty was recorded. The central warehouse still has no street. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -95,5 +99,6 @@
   "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
   "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
-  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin"
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin"
 }

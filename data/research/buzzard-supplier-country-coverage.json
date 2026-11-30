@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v16",
+  "schema": "buzzard.supplier-country-coverage.research.v17",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -35818,5 +35818,6 @@
   "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
   "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
-  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin"
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin"
 }

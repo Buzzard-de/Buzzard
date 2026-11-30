@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 16, 30 November 2026, 21:36 Europe/Berlin.
+Phase 17, 30 November 2026, 21:41 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -26,3 +26,5 @@ Phase 16, 30 November 2026, 21:36 Europe/Berlin.
 - **G16.** Six EPREL tyre sizes were stored. None has a GTIN. BKT, Mitas and Trelleborg still have no size row. No tractor part number was extracted.
 
 - **G17.** One BKT size, one Mitas size and one John Deere part number were stored. None has a GTIN. Trelleborg still has no size row. CLAAS Parts Doc was not opened.
+
+- **G18.** One Trelleborg size was stored. It has no GTIN. Fendt Parts Books still needs partner access. No Fendt part number was extracted.

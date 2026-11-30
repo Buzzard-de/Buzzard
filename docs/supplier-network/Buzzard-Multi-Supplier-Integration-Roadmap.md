@@ -153,3 +153,7 @@ EPREL information sheets were read in public. No supplier portal was logged into
 ## Phase 16 addition — 30 November 2026, 21:36 Europe/Berlin
 
 John Deere Digital Parts and the CLAAS connect brochure were read in public. No account was created. No parts portal was logged into. No adapter was generated.
+
+## Phase 17 addition — 30 November 2026, 21:41 Europe/Berlin
+
+The Fendt German parts page was read in public. AGCO Parts Books was not opened. No account was created. No adapter was generated.

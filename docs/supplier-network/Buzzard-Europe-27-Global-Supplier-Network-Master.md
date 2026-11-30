@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 16, 30 November 2026, 21:36 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 17, 30 November 2026, 21:41 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -171,3 +171,8 @@ Six official tyre size rows were stored from EPREL information sheets: Michelin 
 ## Phase 16 addition — 30 November 2026, 21:36 Europe/Berlin
 
 Three product rows were stored. BKT Agrimax Elos 420/85 R 28 uses the printed US code 94040810 and load index 139 A8/B. Mitas HC 2000 VF 420/85 R 28 uses service description 151 D from the 2023 US databook. John Deere part BL16933 is an LED high-beam headlight for 6M and 6R tractors. No GTIN was printed. Trelleborg still has no size row. CLAAS Parts Doc is named in a public brochure and was not opened. Bepco stays independent aftermarket. Product rows 56. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.
+
+
+## Phase 17 addition — 30 November 2026, 21:41 Europe/Berlin
+
+One Trelleborg TM1000 High Power size was stored: IF 900/60R42, load index 180, speed symbol D. The 2013 official range list prints no GTIN and no article number. The magazine publisher, Trelleborg Wheel Systems España S.A. in Barcelona, was not merged with Yokohama TWS Czech Republic a.s. The German Fendt parts page confirms that AGCO Parts Books needs a sales-partner login. It states 12 months warranty on original parts and their installation. Fendt24 names a central warehouse and gives no street. No Fendt part number was extracted. Bepco stays independent aftermarket. Product rows 57. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.

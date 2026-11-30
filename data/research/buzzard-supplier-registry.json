@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v16",
+  "schema": "buzzard.supplier-registry.research.v17",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -876,7 +876,8 @@
         "phase13": "Still no credential. No account was created. No call was made.",
         "phase14": "Still no credential. No account was created. No call was made.",
         "phase15": "Still no credential. No account was created. No call was made.",
-        "phase16": "Still no credential. No account was created. No call was made."
+        "phase16": "Still no credential. No account was created. No call was made.",
+        "phase17": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2145,7 +2146,8 @@
         "phase13": "Still no credential. No account was created. No call was made.",
         "phase14": "Still no credential. No account was created. No call was made.",
         "phase15": "Still no credential. No account was created. No call was made.",
-        "phase16": "Still no credential. No account was created. No call was made."
+        "phase16": "Still no credential. No account was created. No call was made.",
+        "phase17": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2414,7 +2416,8 @@
         "phase13": "Still no credential. No account was created. No call was made.",
         "phase14": "Still no credential. No account was created. No call was made.",
         "phase15": "Still no credential. No account was created. No call was made.",
-        "phase16": "Still no credential. No account was created. No call was made."
+        "phase16": "Still no credential. No account was created. No call was made.",
+        "phase17": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -15686,6 +15689,41 @@
           "date": "2026-11-30",
           "commercialTerms": "NOT_STATED",
           "note": "Brand Mitas. The supplier on file is Yokohama TWS Czech Republic a.s. One size only."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned. This is an agricultural tyre, not a passenger-car tyre.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TM1000 High Power, IF 900/60R42 180D",
+          "productFamily": "TM1000 High Power",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_RANGE_LIST",
+          "documentClass": "OFFICIAL_BRAND_MAGAZINE",
+          "catalogueTitle": "Trelleborg Attraction, Movemos el mundo Agrícola, nº 1, September 2013",
+          "catalogueYear": "2013",
+          "catalogueStatus": "ONE_SIZE_FROM_A_PRINTED_RANGE_LIST_NOT_A_FULL_CATALOGUE",
+          "specification": "The TM1000 High Power available-range line prints IF 900/60R42 180D. The IF prefix is the construction printed in the size. Load index 180. Speed symbol D. The symbol was not converted to km/h. No article number and no GTIN are printed. The same line also prints six other sizes. They were not stored. Application named for the line: high-horsepower tractors and ploughing. That is not a machine-by-machine fitment list.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/tires-aft/datatsheet/atraction/2013/trelleborgattractionrevistabaja.pdf?rev=66aecc1dd1564dce81da0215f478737e",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The magazine names its publisher as Trelleborg Wheel Systems España S.A., Valencia 333, 2º 1º, 08009 Barcelona. That company was not merged with Yokohama TWS Czech Republic a.s. and was not given its own supplier ID. No register number is printed on the page used."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -19344,7 +19382,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v6",
+    "schema": "buzzard.brand-discovery.research.v7",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -19379,7 +19417,8 @@
         "phase14Status": "PRODUCT_ROWS_ADDED",
         "phase14BrandsUpdated": [],
         "phase15Status": "PRODUCT_ROWS_ADDED",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -19403,7 +19442,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -19426,7 +19466,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -19457,7 +19498,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -19478,7 +19520,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -19499,7 +19542,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -19522,7 +19566,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -19545,7 +19590,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -19566,7 +19612,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -19590,7 +19637,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -19621,7 +19669,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -19642,7 +19691,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -19665,7 +19715,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -19688,7 +19739,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -19709,7 +19761,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -19730,7 +19783,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -19754,7 +19808,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -19780,7 +19835,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -19801,7 +19857,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -19827,7 +19884,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -19854,7 +19912,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -19878,7 +19937,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -19899,7 +19959,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -19920,7 +19981,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -19947,7 +20009,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -19968,7 +20031,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -19992,7 +20056,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -20013,7 +20078,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -20037,7 +20103,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -20062,7 +20129,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -20085,7 +20153,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -20113,7 +20182,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -20136,7 +20206,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -20189,7 +20260,8 @@
         ],
         "phase14Status": "BRAND_OWNERS_UPDATED",
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "PRODUCT_ROWS_ADDED"
+        "phase16Status": "PRODUCT_ROWS_ADDED",
+        "phase17Status": "PRODUCT_OR_ACCESS_NOTE_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -20213,7 +20285,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -20236,7 +20309,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -20257,7 +20331,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -20280,7 +20355,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -20301,7 +20377,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -20322,7 +20399,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -20343,7 +20421,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -20364,7 +20443,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -20387,7 +20467,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -20408,7 +20489,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -20429,7 +20511,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -20450,7 +20533,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -20473,7 +20557,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -20494,7 +20579,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -20515,7 +20601,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -20538,7 +20625,8 @@
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14BrandsUpdated": [],
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase16Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase17Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -21172,7 +21260,9 @@
         ],
         "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
         "catalog": {
-          "status": "NOT_RETRIEVED"
+          "status": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.fendt.com/de/service-ersatzteile/ersatzteile",
+          "note": "The German page says AGCO Parts Books and Books To Go need personal access data from a Fendt sales partner. No account was created. No part number is printed. The page says original parts and their installation have 12 months warranty. Fendt24 says a part can be ready to ship from the central spare-parts warehouse within two hours. No street is given, so the warehouse was not verified."
         },
         "distributors": [
           {
@@ -21190,7 +21280,8 @@
         "gaps": [
           "The brand owner's own page was not opened.",
           "Suitable for is not an authorization.",
-          "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+          "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard.",
+          "Phase 17 read the German genuine-parts page. The catalogue needs partner access. No part number was extracted. Bepco remains independent aftermarket."
         ],
         "partsPortal": {
           "url": "https://www.fendt.com/int/parts-service/spareparts",
@@ -21622,12 +21713,14 @@
     "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
     "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
     "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
-    "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin"
+    "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+    "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
   "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
   "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
-  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin"
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin"
 }

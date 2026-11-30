@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 15, 30 November 2026, 21:31 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 16, 30 November 2026, 21:36 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -166,3 +166,8 @@ No new supplier ID. Case IH's German parts catalogue is published by CNH Industr
 ## Phase 15 addition — 30 November 2026, 21:31 Europe/Berlin
 
 Six official tyre size rows were stored from EPREL information sheets: Michelin Primacy 4, Bridgestone Turanza T005, Goodyear EfficientGrip, Goodyear KMAX T, Continental Regional-Traffic HTR2+, and Nokian Tyres Powerproof 2. No GTIN was printed on those sheets. Registration numbers were not stored as article numbers. The Goodyear sheets name Goodyear S.A. Innovation Center, which was not merged with Goodyear Germany GmbH. A Nokian page that names Kumho as supplier was not used. Product rows 53. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.
+
+
+## Phase 16 addition — 30 November 2026, 21:36 Europe/Berlin
+
+Three product rows were stored. BKT Agrimax Elos 420/85 R 28 uses the printed US code 94040810 and load index 139 A8/B. Mitas HC 2000 VF 420/85 R 28 uses service description 151 D from the 2023 US databook. John Deere part BL16933 is an LED high-beam headlight for 6M and 6R tractors. No GTIN was printed. Trelleborg still has no size row. CLAAS Parts Doc is named in a public brochure and was not opened. Bepco stays independent aftermarket. Product rows 56. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.

@@ -149,3 +149,7 @@ No new feed was opened. The Case IH parts catalogue imprint was read and not log
 ## Phase 15 addition — 30 November 2026, 21:31 Europe/Berlin
 
 EPREL information sheets were read in public. No supplier portal was logged into. No adapter was generated.
+
+## Phase 16 addition — 30 November 2026, 21:36 Europe/Berlin
+
+John Deere Digital Parts and the CLAAS connect brochure were read in public. No account was created. No parts portal was logged into. No adapter was generated.

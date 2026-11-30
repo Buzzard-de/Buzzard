@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 15, 30 November 2026, 21:31 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
+Phase 16, 30 November 2026, 21:36 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Phase 15, 30 November 2026, 21:31 Europe/Berlin. New streets below are legal off
 | LocknLock 2022 container PDF | Eight parsed Classic rows, no GTIN | The 2026 files |
 | Victorinox 2017 and 2020 catalogues | Two item numbers with catalogue GTINs | A current-page repeat of those GTINs |
 
-Current EU cells after Phase 15: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. Earlier snapshots remain in the master document.
+Current EU cells after Phase 16: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. Earlier snapshots remain in the master document.
 
 
 | Breukelaarweg 33, Varsseveld | Kramp Nederland B.V. and Kramp Groep B.V., two register numbers | A warehouse |

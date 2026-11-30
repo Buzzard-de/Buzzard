@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v18",
+  "schema": "buzzard.supplier-research-gaps.v19",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -94,6 +94,10 @@
     {
       "id": "G19",
       "text": "Phase 18 stored the other six TM1000 High Power sizes from the same 2013 line. None has an article number or a GTIN. The forestry and TH400 lists in that magazine were not stored because the extracted text does not keep a clean size-to-index pairing. No new tractor part number was found. Fendt Parts Books still needs partner access. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G20",
+      "text": "Phase 19 stored two public CLAAS Parts Shop articles and two more John Deere part numbers from the existing LED page. Parts Doc was not opened. Seven TH400 sizes whose service description agrees, or is not contradicted, were stored. 480/80R26 and 400/70R24 were not stored because the brochure prints conflicting service descriptions. No GTIN was added. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -105,5 +109,6 @@
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
   "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
-  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin"
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin"
 }

@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 18, 30 November 2026, 21:47 Europe/Berlin.
+Phase 19, 30 November 2026, 21:52 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -30,3 +30,5 @@ Phase 18, 30 November 2026, 21:47 Europe/Berlin.
 - **G18.** One Trelleborg size was stored. It has no GTIN. Fendt Parts Books still needs partner access. No Fendt part number was extracted.
 
 - **G19.** The six other TM1000 High Power sizes were stored. None has a GTIN. The forestry and TH400 lists in the same magazine were not stored. No new tractor part number was found.
+
+- **G20.** Two CLAAS shop articles and two John Deere part numbers were stored. Parts Doc was not opened. Seven TH400 sizes were stored. Two conflicting TH400 sizes were not stored.

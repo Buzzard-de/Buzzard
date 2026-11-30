@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v18",
+  "schema": "buzzard.supplier-registry.research.v19",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -878,7 +878,8 @@
         "phase15": "Still no credential. No account was created. No call was made.",
         "phase16": "Still no credential. No account was created. No call was made.",
         "phase17": "Still no credential. No account was created. No call was made.",
-        "phase18": "Still no credential. No account was created. No call was made."
+        "phase18": "Still no credential. No account was created. No call was made.",
+        "phase19": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2149,7 +2150,8 @@
         "phase15": "Still no credential. No account was created. No call was made.",
         "phase16": "Still no credential. No account was created. No call was made.",
         "phase17": "Still no credential. No account was created. No call was made.",
-        "phase18": "Still no credential. No account was created. No call was made."
+        "phase18": "Still no credential. No account was created. No call was made.",
+        "phase19": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2420,7 +2422,8 @@
         "phase15": "Still no credential. No account was created. No call was made.",
         "phase16": "Still no credential. No account was created. No call was made.",
         "phase17": "Still no credential. No account was created. No call was made.",
-        "phase18": "Still no credential. No account was created. No call was made."
+        "phase18": "Still no credential. No account was created. No call was made.",
+        "phase19": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -15937,6 +15940,251 @@
           "date": "2026-11-30",
           "commercialTerms": "NOT_STATED",
           "note": "The magazine names its publisher as Trelleborg Wheel Systems España S.A., Valencia 333, 2º 1º, 08009 Barcelona. That company was not merged with Yokohama TWS Czech Republic a.s. and was not given its own supplier ID. No register number is printed on the page used."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 340/80R18 TL IND 143A8 (143B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 340/80R18. Tube type TL. Marking IND. Service description 143A8 (143B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. Printed above the first table and again in the second table.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 400/70R18 TL IND 147A8 (147B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 400/70R18. Tube type TL. Marking IND. Service description 147A8 (147B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. The same service description is printed in both tables.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 400/70R20 TL IND 149A8 (149B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 400/70R20. Tube type TL. Marking IND. Service description 149A8 (149B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. The same service description is printed in both tables.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 460/70R24 TL IND 159A8 (159B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 460/70R24. Tube type TL. Marking IND. Service description 159A8 (159B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. The same service description is printed in both tables.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 500/70R24 TL IND 164A8 (164B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 500/70R24. Tube type TL. Marking IND. Service description 164A8 (164B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. The same service description is printed in both tables.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 440/80R24 TL IND 161A8 (161B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 440/80R24. Tube type TL. Marking IND. Service description 161A8 (161B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. Printed in the second table. The first table does not list this size and does not contradict it.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "country": "CZ",
+          "masterCode": "bz.37",
+          "brand": "Trelleborg",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Trelleborg TH400, 440/80R28 TL IND 156A8 (156B)",
+          "productFamily": "TH400",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_IN_THE_BROCHURE_TABLE",
+          "documentClass": "OFFICIAL_MANUFACTURER_BROCHURE",
+          "catalogueTitle": "Trelleborg visual folder, Agro Industrial tires, TH400",
+          "catalogueYear": "BROCHURE_READ_2026-11-30",
+          "catalogueStatus": "SAMPLE_OF_AGREEING_ROWS_NOT_A_FULL_CATALOGUE",
+          "specification": "Size 440/80R28. Tube type TL. Marking IND. Service description 156A8 (156B). The section calls TH400 a radial line for telescopic handlers, backhoes and compact loaders, for farming and light industrial use. That is not a machine-by-machine fitment list. Printed in the second table. The first table does not list this size and does not contradict it.",
+          "sourceUrl": "https://www.trelleborg-tires.com/-/media/wheels-us/brochure-us/trelleborg_visual_folder_us.pdf?rev=-1",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The brochure says the data are indicative and that the current technical sheet is available through a sales representative. No article number and no GTIN are printed. Speed symbols were not converted to km/h. Size 480/80R26 prints 167A8 in one table and 160A8 in the other, so it was not stored. Size 400/70R24 prints both 152A8 and 158A8, so it was not stored."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -16645,7 +16893,78 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "claas",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "CLAAS",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "CLAAS Zusatzgewicht, Artikelnr. 00 2157 209 2",
+          "productFamily": "Zusatzgewicht",
+          "manufacturerItemCode": "00 2157 209 2",
+          "identifierType": "MANUFACTURER_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_PAGE",
+          "documentClass": "OFFICIAL_GENUINE_PARTS_SHOP",
+          "catalogueTitle": "CLAAS Parts Shop",
+          "catalogueYear": "PAGE_READ_2026-11-30",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "The public product page prints the name Zusatzgewicht and Artikelnr. 00 2157 209 2. No machine or model is printed. No GTIN and no price are printed. Classification: genuine CLAAS Parts Shop article. Not an aftermarket equivalent.",
+          "sourceUrl": "https://partsshop.claas.com/etshop(bD1kZSZjPTEwMQ==)/main.do?material=000000000021572091&startflow=KAT-SHOW-MATERIAL",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The page was readable without a login. A login link is on the page. No account was created. Parts Doc was not opened."
+        },
+        {
+          "supplierId": "claas",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "CLAAS",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "CLAAS AGRISHIFT SYN FE 75W-90, Artikelnr. 00 0560 576 1",
+          "productFamily": "AGRISHIFT SYN FE 75W-90",
+          "manufacturerItemCode": "00 0560 576 1",
+          "identifierType": "MANUFACTURER_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_PAGE",
+          "documentClass": "OFFICIAL_GENUINE_PARTS_SHOP",
+          "catalogueTitle": "CLAAS Parts Shop",
+          "catalogueYear": "PAGE_READ_2026-11-30",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "The public product page prints AGRISHIFT SYN FE 75W-90 and Artikelnr. 00 0560 576 1. The name is a lubricant grade, not a fitted machine part. No machine is printed. No GTIN and no price are printed. Classification: genuine CLAAS Parts Shop article.",
+          "sourceUrl": "https://partsshop.claas.com/etshop(bD1kZSZjPTEwMQ==)/main.do?material=000000000001478870&startflow=KAT-SHOW-MATERIAL",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_STATED",
+          "note": "The page was readable without a login. A login link is on the page. No account was created. Parts Doc was not opened."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -16809,7 +17128,77 @@
           "sourceUrl": "https://digitalparts.deere.com/de/6-serie-traktor/led-beleuchtung",
           "date": "2026-11-30",
           "commercialTerms": "The same page says spare-part warranty is up to 24 months, and labour is covered only when a John Deere sales partner installs the part. Conditions apply. Prices are described as non-binding recommendations including VAT, and no numeric price was readable. Dropshipping is not stated.",
-          "note": "Genuine parts page of the brand owner. Not an authorized-distributor appointment. Bepco remains independent aftermarket. BL16934 and BL17006 are on the same page and were not stored."
+          "note": "Genuine parts page of the brand owner. Not an authorized-distributor appointment. Bepco remains independent aftermarket. BL16934 and BL17006 are stored as separate rows. The page is still not a full catalogue."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "US",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "John Deere Eckscheinwerfer, Teile-Nr. BL16934",
+          "productFamily": "LED-Eckscheinwerfer",
+          "manufacturerItemCode": "BL16934",
+          "identifierType": "MANUFACTURER_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_PAGE",
+          "documentClass": "OFFICIAL_GENUINE_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, LED-Beleuchtung, 6-series tractors",
+          "catalogueYear": "PAGE_READ_2026-11-30",
+          "catalogueStatus": "ONE_PART_NOT_A_FULL_CATALOGUE",
+          "specification": "The table prints Scheinwerfer, LED-Fahrscheinwerfer, Eckscheinwerfer for models 6M and 6R with Teile-Nr. BL16934. The following detail block prints 3000 lm, 5000 K and 32 W. The model-year lines repeat with small differences, so those years were not stored. No GTIN. Genuine John Deere parts page, not an aftermarket equivalent.",
+          "sourceUrl": "https://digitalparts.deere.com/de/6-serie-traktor/led-beleuchtung",
+          "date": "2026-11-30",
+          "commercialTerms": "The same page says spare-part warranty is up to 24 months, and labour is covered only when a John Deere sales partner installs the part. Conditions apply. No numeric price was readable. Dropshipping is not stated.",
+          "note": "Same public page as BL16933. Not an authorized-distributor appointment."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "US",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Master bz.37 is Landwirtschaft & Agrar. Shop level 1 cat-20 carries that master code. Level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are Alltag, Premium and Set, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "John Deere Beleuchtungssatz LED-Arbeitsscheinwerfer, Teile-Nr. BL17006",
+          "productFamily": "LED-Arbeitsscheinwerfer",
+          "manufacturerItemCode": "BL17006",
+          "identifierType": "MANUFACTURER_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_PAGE",
+          "documentClass": "OFFICIAL_GENUINE_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, LED-Beleuchtung, 6-series tractors",
+          "catalogueYear": "PAGE_READ_2026-11-30",
+          "catalogueStatus": "ONE_PART_NOT_A_FULL_CATALOGUE",
+          "specification": "Teile-Nr. BL17006. Model 6R. The page says it fits 6R model years 12-22. 3000 lm. 5000 K. 32 W. Software reference AL217715 was not stored as the part number. No GTIN. Genuine John Deere parts page.",
+          "sourceUrl": "https://digitalparts.deere.com/de/6-serie-traktor/led-beleuchtung",
+          "date": "2026-11-30",
+          "commercialTerms": "The same page says spare-part warranty is up to 24 months, and labour is covered only when a John Deere sales partner installs the part. Conditions apply. No numeric price was readable. Dropshipping is not stated.",
+          "note": "Same public page as BL16933. Not an authorized-distributor appointment."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -19595,7 +19984,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v8",
+    "schema": "buzzard.brand-discovery.research.v9",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -19632,7 +20021,8 @@
         "phase15Status": "PRODUCT_ROWS_ADDED",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -19658,7 +20048,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -19683,7 +20074,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -19716,7 +20108,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -19739,7 +20132,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -19762,7 +20156,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -19787,7 +20182,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -19812,7 +20208,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -19835,7 +20232,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -19861,7 +20259,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -19894,7 +20293,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -19917,7 +20317,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -19942,7 +20343,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -19967,7 +20369,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -19990,7 +20393,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -20013,7 +20417,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -20039,7 +20444,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -20067,7 +20473,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -20090,7 +20497,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -20118,7 +20526,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -20147,7 +20556,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -20173,7 +20583,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -20196,7 +20607,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -20219,7 +20631,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -20248,7 +20661,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -20271,7 +20685,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -20297,7 +20712,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -20320,7 +20736,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -20346,7 +20763,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -20373,7 +20791,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -20398,7 +20817,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -20428,7 +20848,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -20453,7 +20874,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -20508,7 +20930,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "PRODUCT_ROWS_ADDED",
         "phase17Status": "PRODUCT_OR_ACCESS_NOTE_ADDED",
-        "phase18Status": "TYRE_SIZES_ADDED"
+        "phase18Status": "TYRE_SIZES_ADDED",
+        "phase19Status": "PRODUCT_ROWS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -20534,7 +20957,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -20559,7 +20983,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -20582,7 +21007,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -20607,7 +21033,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -20630,7 +21057,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -20653,7 +21081,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -20676,7 +21105,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -20699,7 +21129,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -20724,7 +21155,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -20747,7 +21179,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -20770,7 +21203,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -20793,7 +21227,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -20818,7 +21253,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -20841,7 +21277,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -20864,7 +21301,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -20889,7 +21327,8 @@
         "phase15Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase16Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase18Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase19Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -21070,9 +21509,9 @@
         ],
         "website": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
         "catalog": {
-          "status": "LOCATED_DEALER_OR_APP_ACCESS",
-          "sourceUrl": "https://www.claas.com/caas/claas/media/stable/1132654",
-          "note": "CLAAS connect names Parts Doc and Parts Shop. The brochure says the dealer delivers the parts and the offer can differ by country. No part number is printed. No account was created."
+          "status": "PUBLIC_SHOP_SAMPLED_PARTS_DOC_STILL_LOGIN",
+          "sourceUrl": "https://partsshop.claas.com/etshop(bD1kZSZjPTEwMQ==)/main.do?material=000000000021572091&startflow=KAT-SHOW-MATERIAL",
+          "note": "Two public Parts Shop articles were read without a login: 00 2157 209 2 and 00 0560 576 1. The page shows a login link. Parts Doc, the machine-number catalogue, was not opened. No account was created."
         },
         "distributors": [],
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
@@ -21084,7 +21523,8 @@
           "No parts distributor and no parts catalogue.",
           "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor.",
           "Phase 13 did not find an authorized parts distributor. Bepco remains an independent aftermarket source.",
-          "Phase 16 located the parts channel and did not extract a part number."
+          "Phase 16 located the parts channel and did not extract a part number.",
+          "Phase 19 stored two public Parts Shop articles. Parts Doc still needs login. No machine fitment was printed on those articles."
         ]
       },
       {
@@ -21979,7 +22419,8 @@
     "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
     "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
     "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
-    "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin"
+    "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+    "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -21988,5 +22429,6 @@
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
   "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
-  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin"
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin"
 }

@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 18, 30 November 2026, 21:47 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 19, 30 November 2026, 21:52 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -181,3 +181,8 @@ One Trelleborg TM1000 High Power size was stored: IF 900/60R42, load index 180, 
 ## Phase 18 addition — 30 November 2026, 21:47 Europe/Berlin
 
 The six remaining TM1000 High Power sizes from the 2013 range line were stored: IF 600/70R30 159D, IF 650/60R34 159D, IF 650/65R34 161D, IF 710/60R34 164D, IF 710/70R42 179D and IF 710/75R42 176D. None has an article number or a GTIN. Together with IF 900/60R42 180D, that is the whole printed line. It is not a full catalogue. The forestry and TH400 lists in the same magazine were not stored. No new tractor part number was found. Fendt Parts Books still needs partner access. Product rows 63. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.
+
+
+## Phase 19 addition — 30 November 2026, 21:52 Europe/Berlin
+
+Two CLAAS Parts Shop articles were read in public: Zusatzgewicht 00 2157 209 2 and AGRISHIFT SYN FE 75W-90 00 0560 576 1. Neither page prints a machine, a GTIN or a price. Parts Doc was not opened. John Deere parts BL16934 and BL17006 were taken from the same public LED page as BL16933. Seven TH400 sizes were stored from the Trelleborg visual folder where the service description agrees or is not contradicted. Sizes 480/80R26 and 400/70R24 were left out because the brochure prints two different service descriptions. Product rows 74. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.

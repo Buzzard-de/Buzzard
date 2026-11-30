@@ -161,3 +161,7 @@ The Fendt German parts page was read in public. AGCO Parts Books was not opened.
 ## Phase 18 addition — 30 November 2026, 21:47 Europe/Berlin
 
 No parts portal was opened. Fendt AGCO Parts Books still needs a partner login. No account was created. No adapter was generated.
+
+## Phase 19 addition — 30 November 2026, 21:52 Europe/Berlin
+
+The CLAAS Parts Shop article pages were read without a login. Parts Doc was not opened. No account was created. No adapter was generated.

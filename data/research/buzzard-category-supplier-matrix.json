@@ -1,9 +1,9 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v7",
+  "schema": "buzzard.category-supplier-matrix.research.v8",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 89,
+  "supplierRecords": 90,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
   "categoriesMeetingTheFloorOfThree": 36,
   "categoriesReachingTen": 1,
@@ -507,7 +507,7 @@
       "slug": "kueche-kochen",
       "name": "Küche & Kochen",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 13,
+      "independentCandidateCount": 14,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": true,
       "candidates": [
@@ -640,6 +640,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "sk-polymer",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "reusable-silicone-straw",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -658,7 +668,9 @@
         "fisher-paykel",
         "maspion"
       ],
-      "backup": [],
+      "backup": [
+        "sk-polymer"
+      ],
       "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
@@ -2884,5 +2896,6 @@
   "sizeIsNotAPenalty": true,
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
   "priorityIsNotApproval": true,
-  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin"
 }

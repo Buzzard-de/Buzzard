@@ -116,3 +116,7 @@ Nine operators were added to the research registry only. No adapter was generate
 ## Phase 7 addition — 30 November 2026, 20:11 Europe/Berlin
 
 Nine operators were added as research records. LocknLock's 2022 container PDF is the only catalogue file retrieved. No adapter was generated. Model numbers and item codes stay distinct from GTINs, and none of the new records is approved for ordering.
+
+## Phase 8 addition — 30 November 2026, 20:19 Europe/Berlin
+
+Two Victorinox catalogue rows and eight LocknLock Classic rows were parsed into the research registry. They are not shop mappings and they were not loaded into an adapter. The S.K. Polymer brochure is not a trade catalogue.

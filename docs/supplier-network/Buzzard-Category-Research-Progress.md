@@ -1,8 +1,8 @@
 # Buzzard category research progress
 
-Phase 7, 30 November 2026, 20:11 Europe/Berlin.
+Phase 8, 30 November 2026, 20:19 Europe/Berlin.
 
-Supplier records: **89**. At least three: **36**. At least two: **50**. One: **0**. None: **0**. Ten: **0**.
+Supplier records: **90**. At least three: **36**. Exactly two: **14**. Product rows parsed: **10**. GTINs: **2**. Shop mappings: **0**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
@@ -14,7 +14,7 @@ Supplier records: **89**. At least three: **36**. At least two: **50**. One: **0
 | `bz.06` | Möbel & Wohnen | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.07` | Wohndekoration | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.08` | Heimtextilien | 2 | BELOW_MINIMUM |
-| `bz.09` | Küche & Kochen | 13 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.09` | Küche & Kochen | 14 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.10` | Bad & Sanitär | 2 | BELOW_MINIMUM |
 | `bz.11` | Reinigung & Hauspflege | 7 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.12` | Elektronik & Unterhaltungselektronik | 3 | PARTIAL_MINIMUM_OF_3_MET |
@@ -56,6 +56,3 @@ Supplier records: **89**. At least three: **36**. At least two: **50**. One: **0
 | `bz.53` | Verpackung & Versand | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.49` | Fahrrad & E-Bike | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.50` | Erneuerbare Energie | 2 | BELOW_MINIMUM |
-
-Exactly two operators: `bz.08`, `bz.10`, `bz.14`, `bz.22`, `bz.28`, `bz.32`, `bz.33`, `bz.34`, `bz.36`, `bz.37`, `bz.41`, `bz.46`, `bz.52`, `bz.50`.
-

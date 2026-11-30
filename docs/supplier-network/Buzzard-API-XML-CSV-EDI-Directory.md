@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 7, 30 November 2026, 20:11 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made. One LocknLock PDF and one Danby manual were read. Neither is a live feed.
+Phase 8, 30 November 2026, 20:19 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -179,3 +179,4 @@ Phase 7, 30 November 2026, 20:11 Europe/Berlin. A documented channel is not a li
 | `fisher-paykel` | Trade portal | ACCOUNT_REQUIRED | https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions |
 | `maspion` | Public company page | PUBLIC_DOCUMENTED | https://logamjawa.com/about-us/ |
 | `danby` | Public owner's manual | PUBLIC_DOCUMENTED | https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf |
+| `sk-polymer` | Public brochure | PUBLIC_DOCUMENTED | https://skpolymer.com/download/ |

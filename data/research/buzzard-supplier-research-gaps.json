@@ -1,30 +1,38 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v7",
-  "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
-  "count": 12,
+  "schema": "buzzard.supplier-research-gaps.v8",
+  "accessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "count": 10,
   "gaps": [
     {
       "id": "G01",
-      "text": "One public catalogue PDF was retrieved: the LocknLock 2022 container file. Its item codes are not GTINs. The 2026 LocknLock files were not opened."
+      "text": "The LocknLock 2022 container PDF was parsed for eight Classic rows. No GTIN is in that file. A reseller EAN was rejected."
     },
     {
       "id": "G02",
-      "text": "No GTIN, EAN or UPC was read. Model numbers for Haier, Breville and Danby are model numbers."
+      "text": "The 2026 LocknLock downloads were not retrieved. The page is a viewer without a direct file in the search result."
     },
     {
       "id": "G03",
-      "text": "No product was mapped onto a Buzzard shop record. No live connection was tested."
+      "text": "Victorinox 2017 and 2020 catalogues were retrieved. Two rows have a GTIN. The current product pages do not repeat those GTINs. Prices in the 2020 extract were not copied."
     },
     {
       "id": "G04",
-      "text": "BigBuy, Qogita and Icecat still have no credential. No call was made."
+      "text": "No product was mapped to a shop category. Master code bz.09 or bz.03 on a row is a research link, not a completed mapping."
     },
     {
       "id": "G05",
-      "text": "Thailand still has no sourcing record. A clean official page was not opened."
+      "text": "Haier, Danby and Breville still have model numbers only. Nilkamal, Arçelik, Giant, Minh Long, Fisher & Paykel, Maspion, JAKO, Delsey, Calligaris, Joseph Joseph, Zojirushi, Weber and Swarovski still have no new GTIN from an official file opened in this phase."
     },
     {
       "id": "G06",
+      "text": "S.K. Polymer is a Thailand record. Its brochure is not a trade catalogue."
+    },
+    {
+      "id": "G07",
+      "text": "BigBuy, Qogita and Icecat still have no credential. No call was made."
+    },
+    {
+      "id": "G08",
       "text": "Categories that still have exactly two operators.",
       "categories": [
         "bz.08",
@@ -44,28 +52,12 @@
       ]
     },
     {
-      "id": "G07",
-      "text": "Fisher & Paykel model codes are on an NSF list. That list was not treated as a retrieved manufacturer catalogue."
-    },
-    {
-      "id": "G08",
-      "text": "Minh Long prints two different address wordings. Maspion prints two factory postal codes. Neither was guessed away."
-    },
-    {
       "id": "G09",
-      "text": "Consumer prices in yuan, lira, dong and pounds were not recorded as wholesale prices. Dropshipping stays NOT_FOUND."
+      "text": "Manuals, promotion terms and conformity declarations remain outside the trade-catalogue count."
     },
     {
       "id": "G10",
-      "text": "The Netherlands gained a Giant legal-entity cell. Most EU countries still have no verified local street. Lelystad is not described as stock."
-    },
-    {
-      "id": "G11",
-      "text": "No API server country was verified. Danby's 'printed in China' line is not a factory address."
-    },
-    {
-      "id": "G12",
-      "text": "Shop levels 2 and 3 stay unmapped. Markets stay at 42. No supplier was approved."
+      "text": "No live connection, account or order was made."
     }
   ]
 }

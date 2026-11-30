@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v7",
+  "schema": "buzzard.supplier-scorecard.research.v8",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
@@ -2572,6 +2572,31 @@
         "evidence": "The about page says Canadian-owned since 1947. It does not say family-owned."
       },
       "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "sk-polymer",
+      "priority": "C",
+      "priorityReason": "Thai polymer maker. A brochure was retrieved. It is not a trade catalogue and it has no item code.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -2579,5 +2604,6 @@
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
   "sizeIsNotAPenalty": true,
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
-  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin"
 }

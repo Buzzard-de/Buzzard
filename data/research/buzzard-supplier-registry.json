@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v7",
+  "schema": "buzzard.supplier-registry.research.v8",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 89,
+  "candidateCount": 90,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -867,7 +867,8 @@
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded.",
         "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded.",
-        "phase7": "Still no credential. No Open Icecat file was downloaded."
+        "phase7": "Still no credential. No Open Icecat file was downloaded.",
+        "phase8": "Still no credential. No call. No file retrieved."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2127,7 +2128,8 @@
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made.",
         "phase6": "Still no credential. Public documentation only. No call. Example products were not imported.",
-        "phase7": "Still no credential. No call. No catalogue retrieved."
+        "phase7": "Still no credential. No call. No catalogue retrieved.",
+        "phase8": "Still no credential. No call. No file retrieved."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2387,7 +2389,8 @@
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. catalog:read was not used. No account was created.",
         "phase6": "Still no credential. catalog:read was not used. No account was created.",
-        "phase7": "Still no credential. catalog:read was not used."
+        "phase7": "Still no credential. catalog:read was not used.",
+        "phase8": "Still no credential. No call. No file retrieved."
       }
     },
     {
@@ -10042,7 +10045,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "TWO_ROWS_PARSED",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -10133,11 +10136,13 @@
         "supplierIdentified": true,
         "productCategoryConfirmed": true,
         "productRangeConfirmed": true,
-        "productIdentifiersConfirmed": false,
-        "catalogRetrieved": false,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": true,
+        "catalogParsed": true,
         "productMappingCompleted": false,
         "commercialTermsConfirmed": false,
-        "technicalIntegrationVerified": false
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": true
       },
       "sources": [
         {
@@ -10177,7 +10182,68 @@
           "confirms": "Online orders in Switzerland. Not a trade feed.",
           "unconfirmed": ""
         }
-      ]
+      ],
+      "productRecords": [
+        {
+          "supplierId": "victorinox",
+          "country": "CH",
+          "masterCode": "bz.03",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic SD Alox",
+          "productFamily": "Swiss Army Knife",
+          "manufacturerItemCode": "0.6221.26",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "7611160040169",
+          "gtinStatus": "PRINTED_IN_THE_2017_CATALOG",
+          "gtinCheckDigit": "VALID",
+          "sourceUrl": "https://assets.victorinox.com/medias/SAK-catalogue-2017-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MjAxMjg0ODd8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDc3L2gyYy85NDc4MTkxOTM5NjE0LnBkZnwwMzY5YWNiZmFhYWU3OWFkMGIwZDAxNWY1MzgxZWY5M2EwMTkxN2U0MjY5NmE3NDQ0YjQ0NjFkZDZlYzMzODUw",
+          "currentPage": "https://www.victorinox.com/en-US/Products/Swiss-Army-Knife%E2%84%A2-and-Tools/Essentials/Classic-SD-Alox/p/0.6221.26",
+          "currentPageConfirms": "Item number, five functions, Alox, Switzerland. It does not repeat the GTIN.",
+          "documentClass": "TRADE_CATALOG",
+          "verification": "ITEM_NUMBER_ON_THE_CURRENT_PAGE_AND_BARCODE_IN_THE_2017_CATALOG",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The 2017 catalogue prints 7 611160 040169 directly under item 0.6221.26, then the name Classic Alox, 5 functions."
+        },
+        {
+          "supplierId": "victorinox",
+          "country": "CH",
+          "masterCode": "bz.03",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic SD Printed, navy camouflage",
+          "productFamily": "Swiss Army Knife",
+          "manufacturerItemCode": "0.6223.942",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "7611160063199",
+          "gtinStatus": "PRINTED_IN_THE_2020_SUPPLEMENT",
+          "gtinCheckDigit": "VALID",
+          "sourceUrl": "https://assets.victorinox.com/medias/VX-SAK-catalogue-2020-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MTMwNDMzOTB8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDk1L2g5Yi8xMTEyNjM3NDA3MjM1MC5wZGZ8ZTFlYzZiYzY5Yzg0NDcwNTAyM2QyN2FkZDg3NDNiMTYxZTA2Yjc1OWRhMjViODAyNGI4MmEzODkyZDkwZWUxNg",
+          "currentPage": "https://www.victorinox.com/en-US/Products/Swiss-Army-Knife%E2%84%A2-and-Tools/Essentials/Classic-SD-Printed/p/0.6223.942",
+          "currentPageConfirms": "Item number and seven functions. It does not repeat the GTIN.",
+          "documentClass": "TRADE_CATALOG",
+          "verification": "ITEM_NUMBER_ON_THE_CURRENT_PAGE_AND_BARCODE_IN_THE_2020_ROW",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The 2020 row also contains prices. The extracted columns are mixed with colour names, so no price was copied."
+        }
+      ],
+      "catalogDocuments": [
+        {
+          "url": "https://assets.victorinox.com/medias/SAK-catalogue-2017-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MjAxMjg0ODd8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDc3L2gyYy85NDc4MTkxOTM5NjE0LnBkZnwwMzY5YWNiZmFhYWU3OWFkMGIwZDAxNWY1MzgxZWY5M2EwMTkxN2U0MjY5NmE3NDQ0YjQ0NjFkZDZlYzMzODUw",
+          "class": "TRADE_CATALOG",
+          "year": 2017,
+          "status": "DOWNLOADED_AND_PARSED",
+          "scope": "One item row. The rest of the book was not normalized."
+        },
+        {
+          "url": "https://assets.victorinox.com/medias/VX-SAK-catalogue-2020-EN.pdf?context=bWFzdGVyfGNhdGFsb2d8MTMwNDMzOTB8YXBwbGljYXRpb24vcGRmfGNhdGFsb2cvaDk1L2g5Yi8xMTEyNjM3NDA3MjM1MC5wZGZ8ZTFlYzZiYzY5Yzg0NDcwNTAyM2QyN2FkZDg3NDNiMTYxZTA2Yjc1OWRhMjViODAyNGI4MmEzODkyZDkwZWUxNg",
+          "class": "TRADE_CATALOG",
+          "year": 2020,
+          "status": "DOWNLOADED_AND_PARSED",
+          "scope": "One supplementary row. Prices were not copied."
+        }
+      ],
+      "gtinStatus": "TWO_CATALOG_ROWS_ONLY"
     },
     {
       "priority": "B",
@@ -10628,7 +10694,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "ONE_PUBLIC_PDF_RETRIEVED",
+      "catalogueMapping": "PARTIAL_PARSE_OF_ONE_PDF",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -10721,7 +10787,8 @@
         "productMappingCompleted": false,
         "commercialTermsConfirmed": false,
         "technicalIntegrationVerified": false,
-        "gtinConfirmed": false
+        "gtinConfirmed": false,
+        "catalogParsed": true
       },
       "warehouses": [
         {
@@ -10788,7 +10855,222 @@
         "blocker": "The 2026 cookware, container and beverageware downloads were not opened."
       },
       "identifierType": "MANUFACTURER_ITEM_CODE",
-      "commercialNote": "A carton quantity in the PDF is a pack size. It is not a minimum order."
+      "commercialNote": "A carton quantity in the PDF is a pack size. It is not a minimum order.",
+      "productRecords": [
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic rectangular container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL808H",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "1.2 L",
+          "sizeMm": "135×102×166",
+          "carton": "16 pcs / 0.043 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": null,
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "Volume line follows this item in the PDF."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic rectangular container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL805",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "180 ml",
+          "sizeMm": "108×88×48",
+          "carton": "24 pcs / 0.013 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": null,
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "Volume line follows this item in the PDF."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Rectangular airtight container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL809",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "1.3 L",
+          "sizeMm": "135×102×185",
+          "carton": "9 pcs / 0.027 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "The Korean product page also names HPL809 as 1.3 L. No GTIN there."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic rectangular container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL806",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "350 ml",
+          "sizeMm": "135×102×52 on the item block; 136×102×52 in the set lines",
+          "carton": "24 pcs / 0.022 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": null,
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "Both sizes are printed. They were not averaged. A reseller EAN was seen and not copied."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Rectangular airtight container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL807",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "470 ml",
+          "sizeMm": "135×102×68",
+          "carton": "24 pcs / 0.028 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "The set line and the Korean page both say 470 ml. An adjacent PDF line that glues 850 ml onto this code was not used."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic rectangular container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL808",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "850 ml",
+          "sizeMm": "135×102×118",
+          "carton": "18 pcs / 0.036 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": null,
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "Size from the item block. Volume from the explicit set line."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Rectangular airtight container",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL816",
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "800 ml",
+          "sizeMm": "205×134×52",
+          "carton": "12 pcs / 0.022 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "alsoOnProductPage": "https://www.locknlock.com/kor/product/container/food-storage/classic",
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "Explicit set line. The Korean page also names HPL816 as 800 ml."
+        },
+        {
+          "supplierId": "locknlock",
+          "country": "KR",
+          "masterCode": "bz.09",
+          "shopMapping": "NOT_MAPPED",
+          "productName": "Classic rectangular containers printed on one shared line",
+          "productFamily": "Classic",
+          "manufacturerItemCode": "HPL810 and HPL811",
+          "identifierType": "SHARED_CATALOG_LINE",
+          "model": null,
+          "supplierSku": "NOT_FOUND",
+          "gtin": null,
+          "gtinStatus": "NOT_FOUND",
+          "volume": "600 ml",
+          "sizeMm": "151×108×69",
+          "carton": "24 pcs / 0.034 CBM",
+          "material": "Catalog statement for the Classic family: lid and body polypropylene, packing silicone. The page also says freezer-safe, airtight, microwave-safe and bisphenol-A free. These are catalogue claims, not a new laboratory test.",
+          "documentClass": "TRADE_CATALOG",
+          "sourceUrl": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "verification": "PARSED_FROM_THE_RETRIEVED_PDF",
+          "date": "2026-11-30",
+          "note": "The PDF prints both codes on one size line. The size was not split between them."
+        }
+      ],
+      "catalogDocuments": [
+        {
+          "url": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+          "class": "TRADE_CATALOG",
+          "status": "DOWNLOADED_AND_PARSED",
+          "scope": "Eight Classic rows. The rest of the PDF was not turned into records."
+        },
+        {
+          "url": "https://www.locknlock.com/eng/product/catalog",
+          "class": "CATALOG_INDEX",
+          "status": "LINK_SEEN_FILE_NOT_DOWNLOADED",
+          "scope": "2026 cookware, container and beverageware. The viewer did not yield a direct file."
+        },
+        {
+          "url": "https://www.locknlock.com/kor/product/container/food-storage/classic",
+          "class": "OFFICIAL_PRODUCT_PAGE",
+          "status": "READ",
+          "scope": "Names and volumes for HPL807, HPL809 and HPL816. No GTIN."
+        }
+      ],
+      "gtinStatus": "NOT_FOUND",
+      "rejectedEvidence": "A UK reseller page prints an EAN beside HPL806. It is not a LocknLock page, so the number was not stored."
     },
     {
       "priority": "B",
@@ -12135,6 +12417,151 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "sk-polymer",
+      "legalName": "S.K. Polymer Co., Ltd.",
+      "sourcingCountry": "TH",
+      "euLocalPresence": null,
+      "website": "https://skpolymer.com/contact/",
+      "headquarters": "166 Soi Thiantalay 20, Bangkhunthian-Chaiyathalay Road, Samae Dam, Bang Khun Thian, Bangkok 10150, Thailand.",
+      "supplierType": "manufacturer",
+      "priority": "C",
+      "priorityReason": "Thai polymer maker. A brochure was retrieved. It is not a trade catalogue and it has no item code.",
+      "approvalStatus": "NOT_APPROVED",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-8",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "reusable-silicone-straw"
+        }
+      ],
+      "sizeEvidence": "Not stated.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "companySize": "Not a score and not a filter.",
+      "commercialConditions": {
+        "b2bEligibility": "SALES_EMAIL_PUBLISHED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "Reusable silicone straw",
+          "identifiers": "NOT_FOUND"
+        },
+        {
+          "name": "Rubber support for condensing units",
+          "identifiers": "NOT_FOUND"
+        }
+      ],
+      "productRecords": [],
+      "catalogDocuments": [
+        {
+          "url": "https://skpolymer.com/wp-content/uploads/2025/11/SK-Polymer-All-Brochure-2025-resize.pdf",
+          "class": "COMPANY_BROCHURE",
+          "status": "DOWNLOADED_TEXT_READ",
+          "scope": "Named product families only. Not counted as a trade catalogue."
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "gtinStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_TRADE_CATALOG",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "warehouses": [
+        {
+          "label": "Head office",
+          "address": "166 Soi Thiantalay 20, Bangkok 10150",
+          "status": "PUBLISHED_OFFICE"
+        },
+        {
+          "label": "Address printed in the brochure",
+          "address": "91 Rama 2 Road, Na Di, Mueang Samut Sakhon 74000",
+          "status": "SECOND_ADDRESS_NOT_RECONCILED"
+        },
+        {
+          "label": "Automotive plant",
+          "address": "12/3 Moo 4, Na Di, Mueang Samut Sakhon 74000",
+          "status": "NAMED_PLANT"
+        }
+      ],
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "dropshippingStatus": "NOT_FOUND",
+      "globalSourcing": true,
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "sources": [
+        {
+          "url": "https://skpolymer.com/contact/",
+          "title": "S.K. Polymer contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+          "confirms": "Bangkok headquarters and two plant streets.",
+          "unconfirmed": "An item code."
+        },
+        {
+          "url": "https://skpolymer.com/wp-content/uploads/2025/11/SK-Polymer-All-Brochure-2025-resize.pdf",
+          "title": "S.K. Polymer 2025 brochure",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+          "confirms": "A reusable silicone straw and a rubber condensing support are named.",
+          "unconfirmed": "A GTIN. The Rama 2 address was not reconciled with the contact page."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public brochure",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://skpolymer.com/download/",
+          "confirms": "A brochure download exists. It is not a trade file.",
+          "unconfirmed": ""
+        }
+      ],
+      "unresolved": [
+        "No item code and no GTIN. The brochure is not a trade catalogue."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      }
     }
   ],
   "existingDryConnectors": [
@@ -12176,5 +12603,6 @@
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
   "businessPrinciple": "A company name is not a catalogue. A model number is not a GTIN. A consumer price is not a wholesale price. Size is not a filter.",
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
-  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin"
 }

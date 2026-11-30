@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v9",
+  "schema": "buzzard.supplier-registry.research.v10",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 90,
+  "candidateCount": 101,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -869,7 +869,8 @@
         "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded.",
         "phase7": "Still no credential. No Open Icecat file was downloaded.",
         "phase8": "Still no credential. No call. No file retrieved.",
-        "phase9": "Still no credential. No call. No file retrieved."
+        "phase9": "Still no credential. No call. No file retrieved.",
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2131,7 +2132,8 @@
         "phase6": "Still no credential. Public documentation only. No call. Example products were not imported.",
         "phase7": "Still no credential. No call. No catalogue retrieved.",
         "phase8": "Still no credential. No call. No file retrieved.",
-        "phase9": "Still no credential. No call. No file retrieved."
+        "phase9": "Still no credential. No call. No file retrieved.",
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2393,7 +2395,8 @@
         "phase6": "Still no credential. catalog:read was not used. No account was created.",
         "phase7": "Still no credential. catalog:read was not used.",
         "phase8": "Still no credential. No call. No file retrieved.",
-        "phase9": "Still no credential. No call. No file retrieved."
+        "phase9": "Still no credential. No call. No file retrieved.",
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       }
     },
     {
@@ -13681,6 +13684,1731 @@
         "identity": "VERIFIED",
         "date": "2026-11-30"
       }
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "kramp",
+      "legalName": "Kramp Nederland B.V. sells on the Dutch shop. Kramp Groep B.V. operates the website. German and Austrian shops name separate Kramp GmbH entities.",
+      "sourcingCountry": "NL",
+      "euLocalPresence": "NL",
+      "website": "https://www.kramp.com/shop-nl/nl/i/aanbiederinformatie",
+      "headquarters": "Kramp Groep B.V. and Kramp Nederland B.V., Breukelaarweg 33, 7051 DW Varsseveld, Netherlands. These are two register numbers at one street, not one merged company.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Agricultural, forest, garden and construction spare-parts wholesaler. Research candidate, not an approval.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-spare-parts"
+        },
+        {
+          "masterCode": "bz.02",
+          "slug": "garten-gartenbau",
+          "confidence": "MEDIUM",
+          "role": "forest-and-garden-parts"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "construction-equipment-parts"
+        },
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "MEDIUM",
+          "role": "tools-and-workshop"
+        },
+        {
+          "masterCode": "bz.39",
+          "slug": "arbeitskleidung-arbeitsschutz",
+          "confidence": "MEDIUM",
+          "role": "work-clothes-named-in-the-range"
+        }
+      ],
+      "sizeEvidence": "The company page says it operates in 28 European countries. Headcount was not on the pages used. Size is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The story names founder Johan Kramp in 1951. Current family ownership is not stated."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The agriculture page says most spares are genuine branded originals and that a private-label range exists. No authorization letter for a named brand was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Kramp Nederland B.V.",
+          "role": "SELLER_ON_THE_DUTCH_SHOP",
+          "address": "Breukelaarweg 33, 7051 DW Varsseveld",
+          "register": "KvK 09076324",
+          "vat": "NL 0054.35.511.B.03"
+        },
+        {
+          "name": "Kramp Groep B.V.",
+          "role": "WEBSITE_AND_DATA_PROCESSING",
+          "address": "Breukelaarweg 33, 7051 DW Varsseveld",
+          "register": "KvK 09219396",
+          "vat": null
+        },
+        {
+          "name": "Kramp GmbH",
+          "role": "SELLER_ON_THE_GERMAN_SHOP",
+          "address": "Siemensstraße 1, 96129 Strullendorf, Germany",
+          "register": "HRB 6157",
+          "vat": "DE235420954"
+        },
+        {
+          "name": "Kramp GmbH",
+          "role": "SELLER_ON_THE_AUSTRIAN_SHOP",
+          "address": "Durisolstraße 11, 4600 Wels, Austria",
+          "register": "FN231251a",
+          "vat": "ATU64436738"
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "Leek branch",
+          "address": "Potklei 5, 9351 VS Leek, Netherlands",
+          "note": "The contact page calls this a vestiging. It was not described as a warehouse."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "DEALER_NETWORK",
+        "retailerRegistration": "DEALER_OR_DEALER_WEBSHOP",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "note": "Farmers are told to order through a Kramp dealer. The shop itself was not logged into."
+      },
+      "productFamilies": [
+        {
+          "name": "Spare parts for agriculture, forest and grasscare, and construction",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.kramp.com/shop-gb/en/i/farmer/the-range"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kramp.com/shop-nl/nl/i/aanbiederinformatie",
+          "title": "Kramp Dutch provider notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Kramp Nederland B.V. is responsible for sale and delivery. Kramp Groep B.V. runs the site.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://www.kramp.com/shop-de/de/i/impressum",
+          "title": "Kramp German imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf, HRB 6157, sells on the German shop.",
+          "unconfirmed": "That this address is a warehouse."
+        },
+        {
+          "url": "https://www.kramp.com/shop-at/de/i/impressum",
+          "title": "Kramp Austrian imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "A separate Kramp GmbH at Durisolstraße 11, 4600 Wels, FN231251a, sells on the Austrian shop.",
+          "unconfirmed": "That the Austrian and German GmbH are the same company."
+        },
+        {
+          "url": "https://www.kramp.com/shop-gb/en/i/farmer/about-kramp",
+          "title": "Kramp farmer page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Spare parts for agriculture, forest and garden, and construction, sold through dealers.",
+          "unconfirmed": "Stock at a named warehouse."
+        },
+        {
+          "url": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+          "title": "Kramp agriculture market page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The page offers EDI into the customer's order system and names Loctite, Farma, Casappa, Danfoss, Vogelsang, WD40 and Kawasaki.",
+          "unconfirmed": "That those brands have authorized Kramp. Authorization was not opened."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+          "confirms": "Kramp says customer systems can be linked by EDI.",
+          "unconfirmed": "A live message was not sent."
+        },
+        {
+          "capability": "Dealer webshop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kramp.com/shop-gb/en/i/farmer/ordering-and-delivery",
+          "confirms": "Orders go through a dealer online service.",
+          "unconfirmed": "No login was attempted."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kramp.com/shop-nl/nl/i/aanbiederinformatie",
+          "confirms": "No public API reference on the pages read.",
+          "unconfirmed": ""
+        }
+      ],
+      "namedBrandsNotAuthorized": [
+        "Loctite",
+        "Farma",
+        "Casappa",
+        "Danfoss",
+        "Vogelsang",
+        "WD-40",
+        "Kawasaki"
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "granit-parts",
+      "legalName": "Wilhelm Fricke SE. The Austrian shop is GRANIT Ersatzteile GmbH & Co. KG, a related sales company, not a second operator.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.granit-parts.eu/service/impressum",
+      "headquarters": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen, Germany. Amtsgericht Tostedt HRB 205740.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Trade wholesaler of replacement parts for agricultural, garden, forklift and construction machinery.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-replacement-parts"
+        },
+        {
+          "masterCode": "bz.02",
+          "slug": "garten-gartenbau",
+          "confidence": "MEDIUM",
+          "role": "garden-machinery-parts"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "construction-machinery-parts"
+        },
+        {
+          "masterCode": "bz.38",
+          "slug": "industrie-gewerbebedarf",
+          "confidence": "MEDIUM",
+          "role": "forklift-parts"
+        }
+      ],
+      "sizeEvidence": "The Austrian company page says 40,000 specialist dealers and 24 branches. Those are the company's figures. They are not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Hans-Peter Fricke is named on the board. The page does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "Sales are limited to trade customers. The page says GRANIT replacement parts are not OEM parts and that OEM numbers are for comparison only."
+      },
+      "legalEntities": [
+        {
+          "name": "Wilhelm Fricke SE",
+          "role": "LEGAL_ENTITY_ON_THE_EU_SHOP_AND_MAKER_OF_OWN_BRAND_ITEMS",
+          "address": "Zum Kreuzkamp 7, 27404 Heeslingen, Germany",
+          "register": "Amtsgericht Tostedt HRB 205740",
+          "vat": "DE 815 646 089"
+        },
+        {
+          "name": "GRANIT Ersatzteile GmbH & Co. KG",
+          "role": "AUSTRIAN_SALES_COMPANY",
+          "address": "Büropark Donau, Inkustraße 1-7/4/2, 3400 Klosterneuburg, Austria",
+          "register": "FN 285274x",
+          "vat": "ATU62989948"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "TRADE_CUSTOMERS_ONLY",
+        "retailerRegistration": "PARTNERSHOP_REGISTRATION",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "currency": "EUR excluding VAT, as printed on the shop footer"
+      },
+      "productFamilies": [
+        {
+          "name": "Replacement parts and accessories for agricultural, garden, forklift and construction machinery",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.granit-parts.eu/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.granit-parts.eu/service/impressum",
+          "title": "GRANIT legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen, HRB 205740.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://www.granit-parts.eu/",
+          "title": "GRANIT shop footer",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Sales to trade customers only. Own-brand items are made by Wilhelm Fricke SE and are not OEM parts.",
+          "unconfirmed": "A downloaded catalogue file."
+        },
+        {
+          "url": "https://www.granit-parts.at/service/impressum",
+          "title": "GRANIT Austria imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "GRANIT Ersatzteile GmbH & Co. KG, Inkustraße 1-7/4/2, 3400 Klosterneuburg.",
+          "unconfirmed": "That this office is a warehouse."
+        },
+        {
+          "url": "https://www.granit-parts.at/e/service/company",
+          "title": "GRANIT company page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The company describes itself as a wholesaler for agricultural replacement parts and accessories, with catalogues and a webshop.",
+          "unconfirmed": "The twelve-million product figure was not checked item by item."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Trade webshop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.granit-parts.eu/",
+          "confirms": "A partnershop registration is offered to dealers.",
+          "unconfirmed": "No account was created."
+        },
+        {
+          "capability": "Catalogue",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.granit-parts.at/e/service/company",
+          "confirms": "The company says catalogues exist.",
+          "unconfirmed": "No catalogue file was downloaded."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.granit-parts.eu/service/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "bosch",
+      "legalName": "Robert Bosch GmbH, Amtsgericht Stuttgart HRB 14000.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.bosch-mobility.com/de/unternehmen/impressum/",
+      "headquarters": "Robert-Bosch-Platz 1, 70839 Gerlingen-Schillerhöhe, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Brand owner of Bosch automotive aftermarket parts. Not a wholesale account.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "automotive-aftermarket-brand-owner"
+        }
+      ],
+      "sizeEvidence": "Not taken from the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The aftermarket website is published by Robert Bosch GmbH. A wholesale account and a distributor list were not opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Robert Bosch GmbH",
+          "role": "HEADQUARTERS_ON_THE_CORPORATE_IMPRINT",
+          "address": "Robert-Bosch-Platz 1, 70839 Gerlingen-Schillerhöhe",
+          "register": "Amtsgericht Stuttgart HRB 14000",
+          "vat": "DE811128135"
+        },
+        {
+          "name": "Robert Bosch GmbH",
+          "role": "ADDRESS_ON_THE_AFTERMARKET_IMPRINT",
+          "address": "Auf der Breit 4, 76227 Karlsruhe",
+          "register": "Amtsgericht Stuttgart HRB 14000",
+          "vat": "DE811128135"
+        }
+      ],
+      "addressNote": "The Gerlingen and Karlsruhe streets were not merged. Plochingen appears on a service-solutions imprint and was not used as the headquarters.",
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Automotive aftermarket, as the site name states",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.boschaftermarket.com/de/de/imprint.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bosch-mobility.com/de/unternehmen/impressum/",
+          "title": "Bosch Mobility imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Robert Bosch GmbH, Gerlingen-Schillerhöhe, HRB 14000.",
+          "unconfirmed": "A parts warehouse."
+        },
+        {
+          "url": "https://www.boschaftermarket.com/de/de/imprint.html",
+          "title": "Bosch Aftermarket imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The same company at Auf der Breit 4, Karlsruhe, is responsible for the aftermarket site.",
+          "unconfirmed": "Product rows or a GTIN."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.boschaftermarket.com/de/de/imprint.html",
+          "confirms": "No public API reference on the imprint.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "continental-reifen",
+      "legalName": "Continental Reifen Deutschland GmbH. Continental Aktiengesellschaft is the parent and is not a second supplier.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.continental-reifen.de/legal-pages/imprint/",
+      "headquarters": "Continental-Plaza 1, 30175 Hannover, Germany. Amtsgericht Hannover HRB 204239.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Tyre manufacturer. The website sends contract terms to an authorized dealer rather than opening a wholesale account.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The legal notice says product information is not an offer and that contract terms are available from the responsible authorized dealer. No dealer was registered as a supplier."
+      },
+      "legalEntities": [
+        {
+          "name": "Continental Reifen Deutschland GmbH",
+          "role": "TYRE_COMPANY",
+          "address": "Continental-Plaza 1, 30175 Hannover",
+          "register": "Amtsgericht Hannover HRB 204239",
+          "vat": "DE264920698"
+        },
+        {
+          "name": "Continental Aktiengesellschaft",
+          "role": "PARENT_NOT_A_SECOND_SUPPLIER",
+          "address": "Continental-Plaza 1, 30175 Hannover",
+          "register": "Amtsgericht Hannover HRB 3527",
+          "vat": "DE115645799"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "AUTHORIZED_DEALER_NAMED_ON_THE_LEGAL_NOTICE",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Continental tyres, from the tyre website",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.continental-reifen.de/legal-pages/imprint/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.continental-reifen.de/legal-pages/imprint/",
+          "title": "Continental tyre imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Continental Reifen Deutschland GmbH, Hannover, HRB 204239.",
+          "unconfirmed": "Agricultural or truck tyre rows."
+        },
+        {
+          "url": "https://www.continental.com/de/impressum/",
+          "title": "Continental AG imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The parent uses the same plaza and a different register number, HRB 3527.",
+          "unconfirmed": "That the two companies are the same legal entity."
+        },
+        {
+          "url": "https://www.continental-reifen.de/legal-pages/legal-notice/",
+          "title": "Continental tyre legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The page is informational and points contract terms to the responsible authorized dealer.",
+          "unconfirmed": "The name of that dealer."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.continental-reifen.de/legal-pages/imprint/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "michelin",
+      "legalName": "Manufacture Française des Pneumatiques Michelin, SAS, RCS Clermont-Ferrand 855 200 507.",
+      "sourcingCountry": "FR",
+      "euLocalPresence": "FR",
+      "website": "https://www.michelin.com/mentions-legales",
+      "headquarters": "Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9, France.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Tyre manufacturer. The professional site is reserved for resellers and industrial-tyre users.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer"
+        },
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "MEDIUM",
+          "role": "agricultural-tyres-named-on-the-professional-site"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "civil-engineering-tyres-named-on-the-professional-site"
+        },
+        {
+          "masterCode": "bz.38",
+          "slug": "industrie-gewerbebedarf",
+          "confidence": "MEDIUM",
+          "role": "materials-handling-tyres-named-on-the-professional-site"
+        }
+      ],
+      "sizeEvidence": "Share capital 504,000,004 euros is on the legal notice. Headcount was not taken from that page.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the legal notice."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "pro.michelin.fr says it is reserved for resellers and users of industrial tyres. No reseller account was created."
+      },
+      "dataInfrastructure": {
+        "websiteHostNamed": "Microsoft Ireland Operations Ltd, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, for pro.michelin.fr",
+        "serverCountry": "UNKNOWN",
+        "note": "The host named on the legal notice is not a Michelin warehouse and was not probed."
+      },
+      "addressNote": "A public company directory prints 23 Place des Carmes Déchaux, 63000. That street number was not on the legal notice and was not merged with the Cedex 9 address.",
+      "commercialConditions": {
+        "b2bEligibility": "PROFESSIONAL_SITE_RESERVED_FOR_RESELLERS_AND_INDUSTRIAL_USERS",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Tyres, including truck, agricultural, civil-engineering and materials-handling tyres named on the professional site",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://pro.michelin.fr/mentions-legales"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.michelin.com/mentions-legales",
+          "title": "Michelin legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Manufacture Française des Pneumatiques Michelin, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9, RCS 855 200 507.",
+          "unconfirmed": "A GTIN."
+        },
+        {
+          "url": "https://pro.michelin.fr/mentions-legales",
+          "title": "Michelin professional legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The site is for industrial tyres: truck, agricultural, civil engineering and materials handling, and is reserved for resellers and users.",
+          "unconfirmed": "A downloaded price list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://pro.michelin.fr/mentions-legales",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "bkt",
+      "legalName": "Balkrishna Industries Limited. CIN L99999MH1961PLC012185 on the annual-report letterhead.",
+      "sourcingCountry": "IN",
+      "euLocalPresence": null,
+      "website": "https://www.bkt-tires.com/company/about-bkt/",
+      "headquarters": "Corporate office: BKT House, C/15, Trade World, Kamala Mills Compound, Senapati Bapat Marg, Lower Parel, Mumbai 400013, India. Registered office: B-66, Waluj MIDC, Waluj, Chhatrapati Sambhaji Nagar 431136, Maharashtra.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Off-highway tyre manufacturer. Agricultural, construction and industrial tyres are the core range. Not a European warehouse.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-and-off-highway-tyres"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "construction-and-earthmoving-tyres"
+        },
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "MEDIUM",
+          "role": "commercial-vehicle-tyres-named-as-an-india-expansion"
+        }
+      ],
+      "sizeEvidence": "The sustainability report describes a multinational with several Indian plants. Size is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The sustainability report says the business began as a family enterprise and names the Poddar family in current management. The same report describes a multinational, so family ownership is recorded and is not a size penalty."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The report says distributors and commercial partners exist. None was opened, so none was registered."
+      },
+      "legalEntities": [
+        {
+          "name": "Balkrishna Industries Limited",
+          "role": "CORPORATE_OFFICE",
+          "address": "C/15, Trade World, Kamala Mills Compound, Senapati Bapat Marg, Lower Parel, Mumbai 400013",
+          "register": "CIN L99999MH1961PLC012185",
+          "vat": null
+        },
+        {
+          "name": "Balkrishna Industries Limited",
+          "role": "REGISTERED_OFFICE",
+          "address": "B-66, Waluj MIDC, Waluj, Chhatrapati Sambhaji Nagar 431136, Maharashtra",
+          "register": "CIN L99999MH1961PLC012185",
+          "vat": null
+        }
+      ],
+      "plantsNamedWithoutStreets": [
+        "Bhuj",
+        "Bhiwadi",
+        "Chopanki",
+        "Waluj"
+      ],
+      "europeOfficeWithoutStreet": "BKT Europe S.R.L. is named at Seregno, Italy, in the company profile. No street was printed, so no EU cell was marked.",
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Off-highway tyres for agriculture, construction, industrial and port use. The report says more than 3,600 SKUs. Those SKUs were not extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.bkt-tires.com/company/about-bkt/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bkt-tires.com/company/about-bkt/",
+          "title": "BKT about page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "BKT manufactures tyres. India is the manufacturing base. More than 160 countries are claimed.",
+          "unconfirmed": "A street for the Italian company."
+        },
+        {
+          "url": "https://companyprofile.bkt-tires.com/wp-content/uploads/2026/06/BKT-Company-Profile-Update.pdf",
+          "title": "BKT company profile PDF",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Corporate office in Mumbai. Plants named at Bhuj, Waluj, Bhiwadi and Chopanki. Segments include agriculture, construction and industrial tyres.",
+          "unconfirmed": "This profile is not a trade catalogue of orderable rows."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bkt-tires.com/company/about-bkt/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "catalogueNote": "The company profile PDF was opened. It is not a product-by-product trade catalogue, so no product row was stored."
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "zf-aftermarket",
+      "legalName": "ZF Friedrichshafen AG, Amtsgericht Ulm HRB 630206.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.zf.com/site/meta/de/imprint.html",
+      "headquarters": "Löwentaler Straße 20, 88046 Friedrichshafen, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Vehicle aftermarket manufacturer. The aftermarket office is in Schweinfurt and is not the Friedrichshafen headquarters.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "vehicle-aftermarket-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "ZF Aftermarket is a division of ZF Friedrichshafen AG. A portal exists. It was not registered for and no terms were copied."
+      },
+      "legalEntities": [
+        {
+          "name": "ZF Friedrichshafen AG",
+          "role": "HEADQUARTERS",
+          "address": "Löwentaler Straße 20, 88046 Friedrichshafen",
+          "register": "Amtsgericht Ulm HRB 630206",
+          "vat": "DE 145 374 190"
+        },
+        {
+          "name": "ZF Friedrichshafen AG, ZF Aftermarket",
+          "role": "AFTERMARKET_OFFICE",
+          "address": "Obere Weiden 12, 97424 Schweinfurt",
+          "register": "Amtsgericht Ulm HRB 630206",
+          "vat": "DE 145 374 190"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "PORTAL_EXISTS_TERMS_NOT_READ",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "ZF Aftermarket parts. Individual part numbers were not extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://aftermarket.zf.com/de/aftermarket-portal/kontakt/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.zf.com/site/meta/de/imprint.html",
+          "title": "ZF imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "ZF Friedrichshafen AG, Friedrichshafen, HRB 630206.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://aftermarket.zf.com/uk/aftermarket-portal/legal-information/imprint/",
+          "title": "ZF Aftermarket imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The aftermarket provider address is Obere Weiden 12, 97424 Schweinfurt.",
+          "unconfirmed": "Product rows."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Aftermarket portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://aftermarket.zf.com/de/aftermarket-portal/kontakt/",
+          "confirms": "The contact page refers to registration for the portal and online services.",
+          "unconfirmed": "The registration terms were not opened."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.zf.com/site/meta/de/imprint.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "bridgestone-europe",
+      "legalName": "Bridgestone Europe NV/SA.",
+      "sourcingCountry": "BE",
+      "euLocalPresence": "BE",
+      "website": "https://www.bridgestone.be/content/bridgestone/be/nl/home-page/contact.html",
+      "headquarters": "Da Vincilaan 1, 1930 Zaventem, Belgium.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Tyre manufacturer. EMEA headquarters is in Zaventem. The Frankfurt address is a regional office.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not on the contact page.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The recruitment notice describes tyre manufacturing, retail operations and mobility solutions. No distributor contract was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Bridgestone Europe NV/SA",
+          "role": "EMEA_HEADQUARTERS",
+          "address": "Da Vincilaan 1, 1930 Zaventem, Belgium",
+          "register": "0441.192.820, from the Belgian official gazette extract at the same address",
+          "vat": null
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "German regional office",
+          "address": "Franklinstr. 61-63, 60486 Frankfurt am Main",
+          "note": "Published as a regional office. A German register entry was not opened, so Germany was not marked as a verified legal entity."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Tyres and mobility solutions, as the site describes them",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.bridgestone.de/impressum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bridgestone.be/content/bridgestone/be/nl/home-page/contact.html",
+          "title": "Bridgestone Belgium contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "EMEA headquarters, Da Vincilaan 1, 1930 Zaventem.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://www.bridgestone.de/impressum",
+          "title": "Bridgestone Germany imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The same Zaventem headquarters, plus a Frankfurt regional office.",
+          "unconfirmed": "A German company-register number."
+        },
+        {
+          "url": "https://careers.bridgestone-emea.com/content/Recruitment-Privacy-Notice/?locale=en_GB",
+          "title": "Bridgestone recruitment notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Bridgestone Europe NV/SA at the Zaventem address processes recruitment data and describes tyre manufacturing.",
+          "unconfirmed": "A product file."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bridgestone.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "goodyear-germany",
+      "legalName": "Goodyear Germany GmbH, Amtsgericht Hanau HRB 7163.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.goodyear.eu/de_de/consumer/impressum.html",
+      "headquarters": "Dunlopstraße 2, 63450 Hanau, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Tyre company. The consumer imprint and the truck-tyre imprint use the same register number.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "passenger-and-truck-tyres"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "A consumer tyre shop and a truck-tyre contact address are published. Wholesale terms were not opened. The street name Dunlopstraße is not a separate Dunlop supplier."
+      },
+      "legalEntities": [
+        {
+          "name": "Goodyear Germany GmbH",
+          "role": "GERMAN_COMPANY",
+          "address": "Dunlopstraße 2, 63450 Hanau",
+          "register": "Amtsgericht Hanau HRB 7163",
+          "vat": "DE 813 383 493"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Consumer tyres and commercial-vehicle tyres, from the two imprints",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.goodyear.eu/de_de/truck/impressum.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.goodyear.eu/de_de/consumer/impressum.html",
+          "title": "Goodyear Germany imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Goodyear Germany GmbH, Dunlopstraße 2, 63450 Hanau, HRB 7163.",
+          "unconfirmed": "A GTIN."
+        },
+        {
+          "url": "https://www.goodyear.eu/de_de/truck/impressum.html",
+          "title": "Goodyear truck imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The truck-tyre page uses the same company and register number.",
+          "unconfirmed": "The two pages list the managing directors differently. The lists were not reconciled."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.goodyear.eu/de_de/consumer/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "mann-hummel",
+      "legalName": "MANN+HUMMEL GmbH, Amtsgericht Stuttgart HRB 200155. A second company, MANN+HUMMEL International GmbH & Co. KG, HRA 730217, uses the same street and was not merged.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.mann-filter.com/de-de/impressum.html",
+      "headquarters": "Schwieberdinger Straße 126, 71636 Ludwigsburg, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Filter manufacturer. The MANN-FILTER and automotive-aftermarket pages name this GmbH.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "vehicle-filters"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "MANN-FILTER is the brand on the site operated by MANN+HUMMEL GmbH. A wholesale account was not opened."
+      },
+      "legalEntities": [
+        {
+          "name": "MANN+HUMMEL GmbH",
+          "role": "FILTER_AND_AFTERMARKET_SITE",
+          "address": "Schwieberdinger Straße 126, 71636 Ludwigsburg",
+          "register": "Amtsgericht Stuttgart HRB 200155",
+          "vat": "DE 146129027"
+        },
+        {
+          "name": "MANN+HUMMEL International GmbH & Co. KG",
+          "role": "SEPARATE_COMPANY_AT_THE_SAME_STREET_NOT_MERGED",
+          "address": "Schwieberdinger Straße 126, 71636 Ludwigsburg",
+          "register": "Amtsgericht Stuttgart HRA 730217",
+          "vat": "DE296682199"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "MANN-FILTER filtration products",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.mann-filter.com/de-de/impressum.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mann-filter.com/de-de/impressum.html",
+          "title": "MANN-FILTER imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "MANN+HUMMEL GmbH, Ludwigsburg, HRB 200155.",
+          "unconfirmed": "A filter GTIN."
+        },
+        {
+          "url": "https://www.mann-hummel.com/de/impressum.html",
+          "title": "MANN+HUMMEL corporate imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "A different legal form, the International GmbH & Co. KG, is at the same street.",
+          "unconfirmed": "That the two forms are one company."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mann-filter.com/de-de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-10",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "yokohama-tws",
+      "legalName": "Yokohama TWS Czech Republic a.s., the company named on the Mitas agricultural-tyre page. Trelleborg and Mitas are brands of this business, not extra suppliers.",
+      "sourcingCountry": "CZ",
+      "euLocalPresence": "CZ",
+      "website": "https://www.mitas-tires.com/en/products/agricultural-tires",
+      "headquarters": "Svehlova 1900/3, Zabehlice, 106 00 Prague 10, Czech Republic, as printed on the Mitas product page.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Current operator of the Mitas and Trelleborg off-highway tyre brands. Agricultural tyres are documented on the product page.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-tyres"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "construction-tyres-named-in-the-2023-acquisition-notice"
+        },
+        {
+          "masterCode": "bz.52",
+          "slug": "fahrzeug-mobilitaet",
+          "confidence": "MEDIUM",
+          "role": "two-wheeler-tyres-named-on-the-mitas-brand-page"
+        }
+      ],
+      "sizeEvidence": "The 2023 Yokohama release said Trelleborg Wheel Systems had 6,621 employees at the end of 2022. That figure is historical and is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The product page points buyers to a dealer locator. No dealer was registered. The 2023 notice says Yokohama Rubber acquired Trelleborg Wheel Systems and kept the Trelleborg, Mitas, Maximo and Cultor brands."
+      },
+      "legalEntities": [
+        {
+          "name": "Yokohama TWS Czech Republic a.s.",
+          "role": "COMPANY_NAMED_ON_THE_PRODUCT_PAGE",
+          "address": "Svehlova 1900/3, Zabehlice, 106 00 Prague 10",
+          "register": null,
+          "vat": null
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "DEALER_LOCATOR_PUBLISHED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Mitas agricultural tyres for tractors, harvesters, sprayers, trailers and implements. Line names were seen. Individual tyre rows were not extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.mitas-tires.com/en/products/agricultural-tires"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mitas-tires.com/en/products/agricultural-tires",
+          "title": "Mitas agricultural tyres",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "The page describes tractor, harvester, sprayer, trailer and implement tyres and names Yokohama TWS Czech Republic a.s. in Prague.",
+          "unconfirmed": "A GTIN. The portfolio PDF was not downloaded."
+        },
+        {
+          "url": "https://www.mitas-tires.com/en-us/news-pr/press-releases/yokohama-tws",
+          "title": "Mitas 2023 ownership notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+          "confirms": "Trelleborg Wheel Systems was acquired by Yokohama Rubber and operates as Yokohama TWS. Brands named: Trelleborg, Mitas, Maximo, Cultor.",
+          "unconfirmed": "A current street for every plant."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mitas-tires.com/en/products/agricultural-tires",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "catalogueNote": "A 2025 portfolio PDF is linked from search results. The file was not downloaded, so no product row was stored."
     }
   ],
   "existingDryConnectors": [
@@ -13724,5 +15452,476 @@
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
   "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
   "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
-  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin"
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "brandDiscovery": {
+    "schema": "buzzard.brand-discovery.research.v1",
+    "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened.",
+    "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+    "categories": [
+      {
+        "masterCode": "bz.01",
+        "name": "Automotive & Kfz",
+        "phase10SuppliersAdded": [
+          "bosch",
+          "continental-reifen",
+          "michelin",
+          "bkt",
+          "zf-aftermarket",
+          "bridgestone-europe",
+          "goodyear-germany",
+          "mann-hummel"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.02",
+        "name": "Garten & Gartenbau",
+        "phase10SuppliersAdded": [
+          "kramp",
+          "granit-parts"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.03",
+        "name": "Werkzeuge & Werkstatt",
+        "phase10SuppliersAdded": [
+          "kramp"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.04",
+        "name": "Heimwerken, Bau & Konstruktion",
+        "phase10SuppliersAdded": [
+          "kramp",
+          "granit-parts",
+          "michelin",
+          "bkt",
+          "yokohama-tws"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.05",
+        "name": "Haus & Haushalt",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.06",
+        "name": "Möbel & Wohnen",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.07",
+        "name": "Wohndekoration",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.08",
+        "name": "Heimtextilien",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.09",
+        "name": "Küche & Kochen",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.10",
+        "name": "Bad & Sanitär",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.11",
+        "name": "Reinigung & Hauspflege",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.12",
+        "name": "Elektronik & Unterhaltungselektronik",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.13",
+        "name": "Computer & IT",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.14",
+        "name": "Mobil & Telekommunikation",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.15",
+        "name": "Smart Home & Sicherheit",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.16",
+        "name": "Haushaltsgeräte",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.17",
+        "name": "Mode & Bekleidung",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.18",
+        "name": "Schuhe",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.19",
+        "name": "Taschen, Koffer & Accessoires",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.21",
+        "name": "Beauty & Kosmetik",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.22",
+        "name": "Körperpflege",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.23",
+        "name": "Gesundheit & Wellness",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.24",
+        "name": "Apotheke & Medizinprodukte",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.27",
+        "name": "Baby & Kinderzimmer",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.28",
+        "name": "Kinder & Schule",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.29",
+        "name": "Spielzeug & Spiele",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.30",
+        "name": "Sport & Fitness",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.31",
+        "name": "Outdoor, Camping & Abenteuer",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.32",
+        "name": "Hobby & Freizeit",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.33",
+        "name": "Musik & Musikinstrumente",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.34",
+        "name": "Bücher, Medien & Unterhaltung",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.35",
+        "name": "Büro, Schule & Schreibwaren",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.36",
+        "name": "Haustier & Tierpflege",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.37",
+        "name": "Landwirtschaft & Agrar",
+        "phase10SuppliersAdded": [
+          "kramp",
+          "granit-parts",
+          "michelin",
+          "bkt",
+          "yokohama-tws"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.38",
+        "name": "Industrie & Gewerbebedarf",
+        "phase10SuppliersAdded": [
+          "granit-parts",
+          "michelin"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.39",
+        "name": "Arbeitskleidung & Arbeitsschutz",
+        "phase10SuppliersAdded": [
+          "kramp"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.40",
+        "name": "Reisen & Mobilität",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.41",
+        "name": "Geschenke, Blumen & Anlässe",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.42",
+        "name": "Kunsthandwerk, Nähen & DIY",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.43",
+        "name": "Beleuchtung & Lampen",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.44",
+        "name": "Heizung, Klima & Energie",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.45",
+        "name": "Pool, Spa & Wellness-Ausstattung",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.46",
+        "name": "Saisonale & Festtagsartikel",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.47",
+        "name": "Luxus, Sammlerstücke & Wertvolles",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.48",
+        "name": "Allgemeine Produkte & Marktplatz",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.51",
+        "name": "Tierfutter",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.52",
+        "name": "Fahrzeug & Mobilität",
+        "phase10SuppliersAdded": [
+          "yokohama-tws"
+        ],
+        "status": "SUPPLIERS_ADDED",
+        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+      },
+      {
+        "masterCode": "bz.53",
+        "name": "Verpackung & Versand",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.49",
+        "name": "Fahrrad & E-Bike",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      },
+      {
+        "masterCode": "bz.50",
+        "name": "Erneuerbare Energie",
+        "phase10SuppliersAdded": [],
+        "status": "NO_NEW_SUPPLIER_THIS_PHASE",
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+      }
+    ],
+    "brandsNamedButNotRegistered": [
+      {
+        "brand": "Loctite",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Farma",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Casappa",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Danfoss",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Vogelsang",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "WD-40",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Kawasaki",
+        "seenOn": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+        "relationship": "RELATIONSHIP_NOT_VERIFIED",
+        "supplierId": "kramp"
+      },
+      {
+        "brand": "Continental",
+        "seenOn": "https://www.continental.com/de/impressum/",
+        "relationship": "PARENT_OF_REGISTERED_SUPPLIER",
+        "supplierId": "continental-reifen"
+      },
+      {
+        "brand": "Mitas",
+        "seenOn": "https://www.mitas-tires.com/en/products/agricultural-tires",
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "yokohama-tws"
+      },
+      {
+        "brand": "Trelleborg",
+        "seenOn": "https://www.mitas-tires.com/en-us/news-pr/press-releases/yokohama-tws",
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "yokohama-tws"
+      },
+      {
+        "brand": "Maximo",
+        "seenOn": "https://www.mitas-tires.com/en-us/news-pr/press-releases/yokohama-tws",
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "yokohama-tws"
+      },
+      {
+        "brand": "Cultor",
+        "seenOn": "https://www.mitas-tires.com/en-us/news-pr/press-releases/yokohama-tws",
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "yokohama-tws"
+      },
+      {
+        "brand": "MANN-FILTER",
+        "seenOn": "https://www.mann-filter.com/de-de/impressum.html",
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "mann-hummel"
+      }
+    ]
+  }
 }

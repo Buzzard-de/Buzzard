@@ -1,15 +1,15 @@
 # Buzzard category research progress
 
-Phase 9, 30 November 2026, 20:31 Europe/Berlin.
+Phase 10, 30 November 2026, 20:43 Europe/Berlin.
 
-Supplier records: **90**. At least three: **36**. Exactly two: **14**. Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
+Supplier records: **101**. At least three: **38**. Exactly two: **12**. Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
-| `bz.01` | Automotive & Kfz | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.02` | Garten & Gartenbau | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.03` | Werkzeuge & Werkstatt | 8 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.04` | Heimwerken, Bau & Konstruktion | 4 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.01` | Automotive & Kfz | 12 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.02` | Garten & Gartenbau | 5 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.03` | Werkzeuge & Werkstatt | 9 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.04` | Heimwerken, Bau & Konstruktion | 9 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.05` | Haus & Haushalt | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.06` | Möbel & Wohnen | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.07` | Wohndekoration | 4 | PARTIAL_MINIMUM_OF_3_MET |
@@ -39,9 +39,9 @@ Supplier records: **90**. At least three: **36**. Exactly two: **14**. Product r
 | `bz.34` | Bücher, Medien & Unterhaltung | 2 | BELOW_MINIMUM |
 | `bz.35` | Büro, Schule & Schreibwaren | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.36` | Haustier & Tierpflege | 2 | BELOW_MINIMUM |
-| `bz.37` | Landwirtschaft & Agrar | 2 | BELOW_MINIMUM |
-| `bz.38` | Industrie & Gewerbebedarf | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.39` | Arbeitskleidung & Arbeitsschutz | 6 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.37` | Landwirtschaft & Agrar | 7 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.39` | Arbeitskleidung & Arbeitsschutz | 7 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.40` | Reisen & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.41` | Geschenke, Blumen & Anlässe | 2 | BELOW_MINIMUM |
 | `bz.42` | Kunsthandwerk, Nähen & DIY | 3 | PARTIAL_MINIMUM_OF_3_MET |
@@ -52,7 +52,7 @@ Supplier records: **90**. At least three: **36**. Exactly two: **14**. Product r
 | `bz.47` | Luxus, Sammlerstücke & Wertvolles | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.48` | Allgemeine Produkte & Marktplatz | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.51` | Tierfutter | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.52` | Fahrzeug & Mobilität | 2 | BELOW_MINIMUM |
+| `bz.52` | Fahrzeug & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.53` | Verpackung & Versand | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.49` | Fahrrad & E-Bike | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.50` | Erneuerbare Energie | 2 | BELOW_MINIMUM |

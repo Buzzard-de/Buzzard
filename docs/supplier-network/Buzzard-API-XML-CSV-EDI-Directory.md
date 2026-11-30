@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 9, 30 November 2026, 20:31 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
+Phase 10, 30 November 2026, 20:43 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -180,3 +180,5 @@ Phase 9, 30 November 2026, 20:31 Europe/Berlin. Retrieved files are research cop
 | `maspion` | Public company page | PUBLIC_DOCUMENTED | https://logamjawa.com/about-us/ |
 | `danby` | Public owner's manual | PUBLIC_DOCUMENTED | https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf |
 | `sk-polymer` | Public brochure | PUBLIC_DOCUMENTED | https://skpolymer.com/download/ |
+
+| `kramp` | EDI | PUBLIC_DOCUMENTED | https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture |

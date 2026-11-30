@@ -1,6 +1,6 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v9",
-  "accessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "schema": "buzzard.supplier-research-gaps.v10",
+  "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
     {
@@ -58,7 +58,12 @@
     {
       "id": "G10",
       "text": "No live connection, account or order was made."
+    },
+    {
+      "id": "G11",
+      "text": "Phase 10 added eleven operators for parts and tyres. No GTIN was extracted. Mitas portfolio PDF and GRANIT catalogues were not downloaded. Brands named on the Kramp page are not authorized distributors. BigBuy, Qogita and Icecat still have no credential. Categories without a new supplier were reviewed and left unchanged."
     }
   ],
-  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin"
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin"
 }

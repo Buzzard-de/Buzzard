@@ -125,3 +125,7 @@ Two Victorinox catalogue rows and eight LocknLock Classic rows were parsed into 
 ## Phase 9 addition — 30 November 2026, 20:31 Europe/Berlin
 
 No adapter was generated and no supplier was enabled. Thirty product rows now carry a shop second-level mapping in the research registry. That mapping is not a live catalogue load. The next safe technical step, after an approved read-only credential exists, remains a dry taxonomy read for BigBuy or Icecat Open.
+
+## Phase 10 addition — 30 November 2026, 20:43 Europe/Berlin
+
+Eleven research records were added. No adapter was generated and no supplier was enabled. Kramp's published EDI note is not a live connection. The next safe technical step, after an approved read-only credential exists, remains a dry taxonomy read for BigBuy or Icecat Open.

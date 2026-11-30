@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 9, 30 November 2026, 20:31 Europe/Berlin.
+Phase 10, 30 November 2026, 20:43 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -12,3 +12,5 @@ Phase 9, 30 November 2026, 20:31 Europe/Berlin.
 - **G08.** Categories that still have exactly two operators. `bz.08`, `bz.10`, `bz.14`, `bz.22`, `bz.28`, `bz.32`, `bz.33`, `bz.34`, `bz.36`, `bz.37`, `bz.41`, `bz.46`, `bz.52`, `bz.50`.
 - **G09.** Manuals, promotion terms and conformity declarations remain outside the trade-catalogue count.
 - **G10.** No live connection, account or order was made.
+
+- **G11.** Eleven parts and tyre operators were added. No new GTIN. Catalogues that were only linked were not downloaded. Named brands on the Kramp page are not authorized relationships. BigBuy, Qogita and Icecat still have no credential.

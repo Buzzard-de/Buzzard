@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 9, 30 November 2026, 20:31 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 10, 30 November 2026, 20:43 Europe/Berlin. Phase 9 product rows are unchanged. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -109,3 +109,17 @@ HPL810 and HPL811 are separate products. HPL810 is 360 ml, 151×108×45 mm. HPL8
 Victorinox item 0.6203, Classic, 7 functions, has catalogue GTIN 7611160000453 on the same 2017 line. The check digit is valid. The current page confirms the item number and does not print the GTIN. The 2026 corporate-gifts file repeats 0.6221.26 and does not repeat either stored GTIN. A 100-piece line in that file is a scale-personalisation cell, not a general wholesale minimum.
 
 Food containers map to master bz.09 and shop `cat-24-03` Aufbewahrung Behälter. Suit SAGE cookware maps to shop `cat-24-01` Topf & Pfannen. Third-level shop nodes stay unmapped. Pocket knives stay shop-unmapped. JAKO's FCA term was not changed. No supplier was approved.
+
+
+## Phase 10 addition — 30 November 2026, 20:43 Europe/Berlin
+
+Eleven operators were added from pages those companies publish. A brand name is not a supplier. No GTIN was added. Product rows stay at 33. Shop mappings stay at 30 second-level and 0 third-level.
+
+- Suppliers: **101**. At least three operators: **38**. Exactly two: **12**. Categories at ten or more: **2**.
+- EU presence after the legal-entity updates: {'NOT_VERIFIED': 1261, 'VERIFIED': 78, 'PARTIALLY_VERIFIED': 11}. A legal street is not a warehouse.
+- Wholesalers: Kramp and GRANIT / Wilhelm Fricke SE. Sales evidence is a dealer or trade shop, not an opened account.
+- Tyre manufacturers: Continental Reifen Deutschland GmbH, Michelin, Bridgestone Europe NV/SA, Goodyear Germany GmbH, Balkrishna Industries (BKT), and Yokohama TWS for Mitas and Trelleborg agricultural tyres.
+- Parts manufacturers: Robert Bosch GmbH, ZF Friedrichshafen AG, MANN+HUMMEL GmbH.
+- Kramp documents EDI. No call was made. BigBuy, Qogita and Icecat remain without credentials.
+
+John Deere, Fendt, Massey Ferguson, New Holland, CLAAS and the other example brands were not given records, because their own pages were not opened in this pass.

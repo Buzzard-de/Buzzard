@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v9",
+  "schema": "buzzard.supplier-country-coverage.research.v10",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -649,54 +649,94 @@
       "masterCode": "bz.02",
       "slug": "garten-gartenbau",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Durisolstraße 11, 4600 Wels. A different register from the German GmbH. Not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "GRANIT Ersatzteile GmbH & Co. KG, Inkustraße 1-7/4/2, 3400 Klosterneuburg. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
       "masterCode": "bz.03",
       "slug": "werkzeuge-werkstatt",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Durisolstraße 11, 4600 Wels. A different register from the German GmbH. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
       "masterCode": "bz.04",
       "slug": "heimwerken-bau-konstruktion",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Durisolstraße 11, 4600 Wels. A different register from the German GmbH. Not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "GRANIT Ersatzteile GmbH & Co. KG, Inkustraße 1-7/4/2, 3400 Klosterneuburg. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
@@ -1245,28 +1285,43 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Durisolstraße 11, 4600 Wels. A different register from the German GmbH. Not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "GRANIT Ersatzteile GmbH & Co. KG, Inkustraße 1-7/4/2, 3400 Klosterneuburg. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
       "masterCode": "bz.38",
       "slug": "industrie-gewerbebedarf",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -1277,30 +1332,49 @@
           "storeInfoId": "at.farnell.com",
           "coverageStatus": "NOT_VERIFIED",
           "meaning": "Official docs call storeInfo.id the region of the data store by country. That is not a warehouse, a legal entity, or a server location."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "GRANIT Ersatzteile GmbH & Co. KG, Inkustraße 1-7/4/2, 3400 Klosterneuburg. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED."
+        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
       "masterCode": "bz.39",
       "slug": "arbeitskleidung-arbeitsschutz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Durisolstraße 11, 4600 Wels. A different register from the German GmbH. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
@@ -1583,18 +1657,28 @@
       "masterCode": "bz.01",
       "slug": "automotive-kfz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "bridgestone-europe",
+          "presenceStatus": "VERIFIED",
+          "note": "Bridgestone Europe NV/SA, Da Vincilaan 1, 1930 Zaventem. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "BE",
@@ -5296,18 +5380,28 @@
       "masterCode": "bz.04",
       "slug": "heimwerken-bau-konstruktion",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "yokohama-tws",
+          "presenceStatus": "VERIFIED",
+          "note": "Yokohama TWS Czech Republic a.s., Svehlova 1900/3, Prague. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "CZ",
@@ -5853,18 +5947,28 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "yokohama-tws",
+          "presenceStatus": "VERIFIED",
+          "note": "Yokohama TWS Czech Republic a.s., Svehlova 1900/3, Prague. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "CZ",
@@ -6095,18 +6199,28 @@
       "masterCode": "bz.52",
       "slug": "fahrzeug-mobilitaet",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "yokohama-tws",
+          "presenceStatus": "VERIFIED",
+          "note": "Yokohama TWS Czech Republic a.s., Svehlova 1900/3, Prague. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "CZ",
@@ -8935,18 +9049,28 @@
       "masterCode": "bz.01",
       "slug": "automotive-kfz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "michelin",
+          "presenceStatus": "VERIFIED",
+          "note": "Manufacture Française des Pneumatiques Michelin, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FR",
@@ -8999,18 +9123,28 @@
       "masterCode": "bz.04",
       "slug": "heimwerken-bau-konstruktion",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "michelin",
+          "presenceStatus": "VERIFIED",
+          "note": "Manufacture Française des Pneumatiques Michelin, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FR",
@@ -9567,28 +9701,38 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "michelin",
+          "presenceStatus": "VERIFIED",
+          "note": "Manufacture Française des Pneumatiques Michelin, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9. Not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FR",
       "masterCode": "bz.38",
       "slug": "industrie-gewerbebedarf",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -9599,12 +9743,21 @@
           "storeInfoId": "fr.farnell.com",
           "coverageStatus": "NOT_VERIFIED",
           "meaning": "Official docs call storeInfo.id the region of the data store by country. That is not a warehouse, a legal entity, or a server location."
+        },
+        {
+          "supplierId": "michelin",
+          "presenceStatus": "VERIFIED",
+          "note": "Manufacture Française des Pneumatiques Michelin, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9. Not a warehouse."
         }
       ],
       "notes": [
-        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED."
+        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FR",
@@ -9891,18 +10044,53 @@
       "masterCode": "bz.01",
       "slug": "automotive-kfz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "bosch",
+          "presenceStatus": "VERIFIED",
+          "note": "Robert Bosch GmbH, Gerlingen-Schillerhöhe, HRB 14000. The Karlsruhe aftermarket street is a second address, not a warehouse."
+        },
+        {
+          "supplierId": "continental-reifen",
+          "presenceStatus": "VERIFIED",
+          "note": "Continental Reifen Deutschland GmbH, Continental-Plaza 1, Hannover. Not a warehouse."
+        },
+        {
+          "supplierId": "zf-aftermarket",
+          "presenceStatus": "VERIFIED",
+          "note": "ZF Friedrichshafen AG, Friedrichshafen, with an aftermarket office in Schweinfurt. Neither address was treated as a warehouse."
+        },
+        {
+          "supplierId": "goodyear-germany",
+          "presenceStatus": "VERIFIED",
+          "note": "Goodyear Germany GmbH, Dunlopstraße 2, Hanau. Not a warehouse."
+        },
+        {
+          "supplierId": "mann-hummel",
+          "presenceStatus": "VERIFIED",
+          "note": "MANN+HUMMEL GmbH, Schwieberdinger Straße 126, Ludwigsburg. Not a warehouse."
+        },
+        {
+          "supplierId": "bridgestone-europe",
+          "presenceStatus": "PARTIALLY_VERIFIED",
+          "note": "Franklinstr. 61-63, Frankfurt, is published as a regional office. A German register entry was not opened."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -9911,7 +10099,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -9926,10 +10114,21 @@
           "supplierId": "kaemingk",
           "presenceStatus": "VERIFIED",
           "note": "Kaemingk GmbH office in Schwarzenbek. Not described as stock."
+        },
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -9941,28 +10140,38 @@
       "masterCode": "bz.03",
       "slug": "werkzeuge-werkstatt",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.04",
       "slug": "heimwerken-bau-konstruktion",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -9971,12 +10180,26 @@
           "supplierId": "agravis",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Headquarters city Münster and a Germany-wide wholesale claim. Street and warehouse addresses were not on these pages."
+        },
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10861,10 +11084,10 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -10878,22 +11101,36 @@
           "supplierId": "agravis",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Headquarters city Münster and a Germany-wide wholesale claim. Street and warehouse addresses were not on these pages."
+        },
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.38",
       "slug": "industrie-gewerbebedarf",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -10904,12 +11141,21 @@
           "storeInfoId": "de.farnell.com",
           "coverageStatus": "NOT_VERIFIED",
           "meaning": "Official docs call storeInfo.id the region of the data store by country. That is not a warehouse, a legal entity, or a server location."
+        },
+        {
+          "supplierId": "granit-parts",
+          "presenceStatus": "VERIFIED",
+          "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED."
+        "Farnell storeInfo.id is documented for this country code. Local presence remains NOT_VERIFIED.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10928,10 +11174,16 @@
           "supplierId": "hartmann",
           "presenceStatus": "VERIFIED",
           "note": "PAUL HARTMANN AG, Paul-Hartmann-Straße 12, Heidenheim."
+        },
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -18656,7 +18908,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -18666,10 +18918,16 @@
           "supplierId": "kaemingk",
           "presenceStatus": "VERIFIED",
           "note": "Aalten headquarters. Dispatch is named at the same site."
+        },
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -18682,36 +18940,56 @@
       "masterCode": "bz.03",
       "slug": "werkzeuge-werkstatt",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
       "masterCode": "bz.04",
       "slug": "heimwerken-bau-konstruktion",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
@@ -19268,18 +19546,28 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
@@ -19312,18 +19600,28 @@
       "masterCode": "bz.39",
       "slug": "arbeitskleidung-arbeitsschutz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "kramp",
+          "presenceStatus": "VERIFIED",
+          "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 10 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
@@ -35273,5 +35571,7 @@
   "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
   "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
-  "phase9Note": "No new street and no new EU cell. Coverage counts are unchanged."
+  "phase9Note": "No new street and no new EU cell. Coverage counts are unchanged.",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase10Note": "New presence marks are legal entities or a published office. No warehouse was verified in this phase."
 }

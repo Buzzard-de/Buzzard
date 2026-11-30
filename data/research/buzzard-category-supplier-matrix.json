@@ -1,12 +1,12 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v9",
+  "schema": "buzzard.category-supplier-matrix.research.v10",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 90,
+  "supplierRecords": 101,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
-  "categoriesMeetingTheFloorOfThree": 36,
-  "categoriesReachingTen": 1,
+  "categoriesMeetingTheFloorOfThree": 38,
+  "categoriesReachingTen": 2,
   "rows": [
     {
       "masterCode": "bz.01",
@@ -14,9 +14,9 @@
       "slug": "automotive-kfz",
       "name": "Automotive & Kfz",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 12,
       "target": "At least 3 independent operators. Ten where the market supports it.",
-      "targetOfTenMet": false,
+      "targetOfTenMet": true,
       "candidates": [
         {
           "supplierId": "tecalliance-tecdoc",
@@ -57,6 +57,86 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "bosch",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "automotive-aftermarket-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "continental-reifen",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "commercial-vehicle-tyres-named-as-an-india-expansion",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "zf-aftermarket",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "vehicle-aftermarket-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bridgestone-europe",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "goodyear-germany",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "passenger-and-truck-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "mann-hummel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "vehicle-filters",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -64,7 +144,15 @@
         "inter-cars"
       ],
       "secondary": [
-        "berner-group"
+        "berner-group",
+        "bosch",
+        "continental-reifen",
+        "michelin",
+        "bkt",
+        "zf-aftermarket",
+        "bridgestone-europe",
+        "goodyear-germany",
+        "mann-hummel"
       ],
       "backup": [
         "lkq-europe"
@@ -77,7 +165,7 @@
       "slug": "garten-gartenbau",
       "name": "Garten & Gartenbau",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -110,6 +198,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "forest-and-garden-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "garden-machinery-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -117,7 +225,9 @@
       ],
       "secondary": [
         "kaemingk",
-        "fiskars"
+        "fiskars",
+        "kramp",
+        "granit-parts"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -128,7 +238,7 @@
       "slug": "werkzeuge-werkstatt",
       "name": "Werkzeuge & Werkstatt",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 8,
+      "independentCandidateCount": 9,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -211,6 +321,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "tools-and-workshop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -223,7 +343,8 @@
         "unite-mercateo",
         "fiskars",
         "opinel",
-        "victorinox"
+        "victorinox",
+        "kramp"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -234,7 +355,7 @@
       "slug": "heimwerken-bau-konstruktion",
       "name": "Heimwerken, Bau & Konstruktion",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 9,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -287,6 +408,56 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "construction-equipment-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "construction-machinery-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "civil-engineering-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "construction-and-earthmoving-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "construction-tyres-named-in-the-2023-acquisition-notice",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -295,7 +466,12 @@
       ],
       "secondary": [
         "berner-group",
-        "unite-mercateo"
+        "unite-mercateo",
+        "kramp",
+        "granit-parts",
+        "michelin",
+        "bkt",
+        "yokohama-tws"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1981,8 +2157,8 @@
       "num": 34,
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 7,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2005,13 +2181,68 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-spare-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "agricultural-replacement-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "agricultural-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-and-off-highway-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "agravis"
       ],
       "secondary": [
-        "baywa-agrarhandel"
+        "baywa-agrarhandel",
+        "kramp",
+        "granit-parts",
+        "michelin",
+        "bkt",
+        "yokohama-tws"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2022,7 +2253,7 @@
       "slug": "industrie-gewerbebedarf",
       "name": "Industrie & Gewerbebedarf",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 6,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2065,6 +2296,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "forklift-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "materials-handling-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2073,7 +2324,9 @@
         "hoffmann-group"
       ],
       "secondary": [
-        "berner-group"
+        "berner-group",
+        "granit-parts",
+        "michelin"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2084,7 +2337,7 @@
       "slug": "arbeitskleidung-arbeitsschutz",
       "name": "Arbeitskleidung & Arbeitsschutz",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 6,
+      "independentCandidateCount": 7,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2147,6 +2400,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "work-clothes-named-in-the-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2157,7 +2420,8 @@
         "lyreco",
         "uvex",
         "hartmann",
-        "unite-mercateo"
+        "unite-mercateo",
+        "kramp"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2649,8 +2913,8 @@
       "num": 47,
       "slug": "fahrzeug-mobilitaet",
       "name": "Fahrzeug & Mobilität",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2673,13 +2937,25 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "two-wheeler-tyres-named-on-the-mitas-brand-page",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "zeg",
         "krannich-solar"
       ],
-      "secondary": [],
+      "secondary": [
+        "yokohama-tws"
+      ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
     },
@@ -2899,5 +3175,7 @@
   "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
   "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
-  "phase9Note": "No supplier was added. Operator counts are unchanged."
+  "phase9Note": "No supplier was added. Operator counts are unchanged.",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links."
 }

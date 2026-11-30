@@ -141,3 +141,7 @@ Dealer portals at Bepco, Hunter, Musik Meyer, BOLTZE and Kolibri were named and 
 ## Phase 13 addition — 30 November 2026, 21:18 Europe/Berlin
 
 Pelikan's catalogue names EDI. No message was sent. AGCO Parts Books and the Lyreco shop were not logged into. No adapter was generated.
+
+## Phase 14 addition — 30 November 2026, 21:25 Europe/Berlin
+
+No new feed was opened. The Case IH parts catalogue imprint was read and not logged into. No adapter was generated.

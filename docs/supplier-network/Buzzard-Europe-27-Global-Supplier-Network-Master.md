@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 13, 30 November 2026, 21:18 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 14, 30 November 2026, 21:25 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -156,3 +156,8 @@ EU-27 cells stay at 1,350. Presence is 1,253 not verified, 10 partially verified
 ## Phase 13 addition — 30 November 2026, 21:18 Europe/Berlin
 
 Lyreco and Pelikan Vertriebsgesellschaft were added. bz.28 now has at least three operators. Four griffix lines carry catalogue GTINs. Two Nokian Hakkapeliitta 01 sizes were taken from the official size table and have no GTIN. Dibella bed linen maps to shop level 2 Bettwäsche. Faber-Castell pencils map to shop level 2 Schreibwaren. The winter-tyre rows map to shop level 3. AGCO Corporation is the recorded owner of Fendt, Massey Ferguson and Valtra. SDF S.p.A. is the recorded owner of Deutz-Fahr. Kubota Corporation is the recorded owner of Kubota. No tractor part number was extracted. EU presence: 1253 not verified, 10 partial, 87 verified. Warehouse-verified cells stay at zero.
+
+
+## Phase 14 addition — 30 November 2026, 21:25 Europe/Berlin
+
+No new supplier ID. Case IH's German parts catalogue is published by CNH Industrial Deutschland GmbH, HRB 100407, VAT DE145763447. Landini and McCormick are named by Argo Tractors S.p.A., Via Giacomo Matteotti 7, Fabbrico, VAT 02291970354. Bepco stays independent aftermarket. One Continental EPREL record was stored. Two Pelikan Ineo lines were read and not stored, because the item number sits after the next barcode. Product rows 47. Catalogue GTINs 8. EU cells unchanged: 1,253 not verified, 10 partial, 87 verified. Warehouse-verified cells stay at zero.

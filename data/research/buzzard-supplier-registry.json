@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v13",
+  "schema": "buzzard.supplier-registry.research.v14",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -873,7 +873,8 @@
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
-        "phase13": "Still no credential. No account was created. No call was made."
+        "phase13": "Still no credential. No account was created. No call was made.",
+        "phase14": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2139,7 +2140,8 @@
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
-        "phase13": "Still no credential. No account was created. No call was made."
+        "phase13": "Still no credential. No account was created. No call was made.",
+        "phase14": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2405,7 +2407,8 @@
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
-        "phase13": "Still no credential. No account was created. No call was made."
+        "phase13": "Still no credential. No account was created. No call was made.",
+        "phase14": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -14354,7 +14357,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "ONE_EPREL_TYRE_RECORD",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -14378,7 +14381,44 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "continental-reifen",
+          "country": "DE",
+          "masterCode": "bz.01",
+          "brand": "Continental",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-02",
+            "shopL3Name": "K S Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "EPREL names this WinterContact TS 870. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-02 is the winter-tyre leaf.",
+            "date": "2026-11-30"
+          },
+          "productName": "Continental WinterContact TS 870, 205/65 R 15 94T",
+          "productFamily": "WinterContact TS 870",
+          "manufacturerItemCode": null,
+          "identifierType": "GTIN_ONLY",
+          "gtin": "4019238050349",
+          "gtinStatus": "PRINTED_IN_EPREL",
+          "gtinCheckDigit": "VALID",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL tyre record 659067",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_2022-01-04",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Tyre class C1. Size 205/65 R 15. Load-capacity index 94. Speed category T, which the record prints as 190 km/h. Load version SL. The severe-snow flag value was not readable in the extract and was not stored. EPREL prints the line 0355632 above the general information. That line was not stored as a Continental article number.",
+          "sourceUrl": "https://eprel.ec.europa.eu/screen/product/tyres/659067",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "Supplier on the record is Continental Reifen Deutschland GmbH, Continental-Plaza 1, 30175 Hannover. That address matches the existing imprint. One size only."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -18976,7 +19016,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v4",
+    "schema": "buzzard.brand-discovery.research.v5",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -19007,7 +19047,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "PRODUCT_ROWS_ADDED",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.02",
@@ -19027,7 +19069,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.03",
@@ -19046,7 +19090,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.04",
@@ -19073,7 +19119,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.05",
@@ -19090,7 +19138,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.06",
@@ -19107,7 +19157,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.07",
@@ -19126,7 +19178,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.08",
@@ -19145,7 +19199,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.09",
@@ -19162,7 +19218,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.10",
@@ -19182,7 +19240,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.11",
@@ -19209,7 +19269,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.12",
@@ -19226,7 +19288,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.13",
@@ -19245,7 +19309,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.14",
@@ -19264,7 +19330,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.15",
@@ -19281,7 +19349,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.16",
@@ -19298,7 +19368,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.17",
@@ -19318,7 +19390,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.18",
@@ -19340,7 +19414,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.19",
@@ -19357,7 +19433,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.21",
@@ -19379,7 +19457,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.22",
@@ -19402,7 +19482,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.23",
@@ -19422,7 +19504,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.24",
@@ -19439,7 +19523,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.27",
@@ -19456,7 +19542,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.28",
@@ -19479,7 +19567,9 @@
           "brand-pelikan",
           "brand-herlitz"
         ],
-        "phase13Status": "RECORDS_ADDED"
+        "phase13Status": "RECORDS_ADDED",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.29",
@@ -19496,7 +19586,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.30",
@@ -19516,7 +19608,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.31",
@@ -19533,7 +19627,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.32",
@@ -19553,7 +19649,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.33",
@@ -19574,7 +19672,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.34",
@@ -19593,7 +19693,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.35",
@@ -19617,7 +19719,9 @@
         "phase13BrandsAdded": [
           "brand-pelikan"
         ],
-        "phase13Status": "RECORDS_ADDED"
+        "phase13Status": "RECORDS_ADDED",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.36",
@@ -19636,7 +19740,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.37",
@@ -19681,7 +19787,13 @@
           "brand-valtra",
           "brand-new-holland"
         ],
-        "phase13Status": "RECORDS_ADDED"
+        "phase13Status": "RECORDS_ADDED",
+        "phase14BrandsUpdated": [
+          "brand-case-ih",
+          "brand-landini",
+          "brand-mccormick"
+        ],
+        "phase14Status": "BRAND_OWNERS_UPDATED"
       },
       {
         "masterCode": "bz.38",
@@ -19701,7 +19813,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.39",
@@ -19720,7 +19834,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.40",
@@ -19737,7 +19853,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.41",
@@ -19756,7 +19874,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.42",
@@ -19773,7 +19893,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.43",
@@ -19790,7 +19912,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.44",
@@ -19807,7 +19931,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.45",
@@ -19824,7 +19950,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.46",
@@ -19843,7 +19971,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.47",
@@ -19860,7 +19990,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.48",
@@ -19877,7 +20009,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.51",
@@ -19894,7 +20028,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.52",
@@ -19913,7 +20049,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.53",
@@ -19930,7 +20068,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.49",
@@ -19947,7 +20087,9 @@
         "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       },
       {
         "masterCode": "bz.50",
@@ -19966,7 +20108,9 @@
         "phase12Status": "RECORDS_ADDED",
         "phase13SuppliersAdded": [],
         "phase13BrandsAdded": [],
-        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase14BrandsUpdated": []
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -20700,14 +20844,14 @@
       {
         "id": "brand-case-ih",
         "brandName": "Case IH",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "brandOwner": "NOT_SEPARATED_FROM_THE_GERMAN_PARTS_CATALOGUE_PUBLISHER",
         "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
         "originCountry": "UNKNOWN",
         "brandOwnerCountry": "UNKNOWN",
         "masterCodes": [
           "bz.37"
         ],
-        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "website": "https://net.caseih.com/caseih/catalog-de/impressum",
         "catalog": {
           "status": "NOT_RETRIEVED"
         },
@@ -20721,26 +20865,35 @@
         ],
         "relationship": "AFTERMARKET_SUITABLE_FOR",
         "supplierId": "bepco",
-        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
-        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "verification": "PARTS_CATALOGUE_PUBLISHER_NAMED",
+        "sourceUrl": "https://net.caseih.com/caseih/catalog-de/impressum",
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
           "Suitable for is not an authorization.",
-          "Phase 13 did not open an official brand-owner page for this make."
-        ]
+          "Phase 13 did not open an official brand-owner page for this make.",
+          "The German Case IH parts-catalogue imprint names CNH Industrial Deutschland GmbH, the same register entry as the New Holland German site. VAT DE145763447 is printed here. A global brand-owner page was not opened. Bepco remains independent aftermarket. A construction-equipment page that names CNH Industrial NV was not used for Case IH."
+        ],
+        "websiteOperator": {
+          "name": "CNH Industrial Deutschland GmbH",
+          "address": "Benzstr. 1, 74076 Heilbronn",
+          "register": "Amtsgericht Stuttgart HRB 100407",
+          "vat": "DE145763447",
+          "role": "PUBLISHER_OF_THE_GERMAN_CASE_IH_PARTS_CATALOGUE",
+          "sourceUrl": "https://net.caseih.com/caseih/catalog-de/impressum"
+        }
       },
       {
         "id": "brand-landini",
         "brandName": "Landini",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
-        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
-        "originCountry": "UNKNOWN",
-        "brandOwnerCountry": "UNKNOWN",
+        "brandOwner": "Argo Tractors S.p.A.",
+        "manufacturer": "Argo Tractors S.p.A. says it designs and manufactures Landini and McCormick. A factory street beyond the registered office was not opened.",
+        "originCountry": "IT",
+        "brandOwnerCountry": "IT",
         "masterCodes": [
           "bz.37"
         ],
-        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "website": "https://argotractors.com/en/who-we-are.html",
         "catalog": {
           "status": "NOT_RETRIEVED"
         },
@@ -20752,28 +20905,43 @@
             "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
           }
         ],
-        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "relationship": "BRAND_OWNER_IDENTIFIED",
         "supplierId": "bepco",
-        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
-        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "verification": "NAMED_ON_THE_MANUFACTURER_SITE",
+        "sourceUrl": "https://argotractors.com/en/who-we-are.html",
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
           "Suitable for is not an authorization.",
-          "Phase 13 did not open an official brand-owner page for this make."
-        ]
+          "Phase 13 did not open an official brand-owner page for this make.",
+          "No parts catalogue, part number or GTIN was opened. Bepco remains an independent aftermarket source. The Burgoberbach address has no register number."
+        ],
+        "legalEntities": [
+          {
+            "name": "Argo Tractors S.p.A.",
+            "address": "Via Giacomo Matteotti 7, 42042 Fabbrico (RE), Italy",
+            "vat": "02291970354",
+            "role": "REGISTERED_OFFICE_ON_THE_PRIVACY_NOTICE"
+          }
+        ],
+        "holding": "The company page says Argo Tractors S.p.A. is part of ARGO S.p.A., a holding owned by the Morra family. The holding was not registered as a supplier.",
+        "germanContact": {
+          "address": "Im Birkfeld 4, 91595 Burgoberbach",
+          "email": "info@argo-traktoren.de",
+          "note": "Published on the German brand page. No register number was printed, so this is not a verified legal entity."
+        }
       },
       {
         "id": "brand-mccormick",
         "brandName": "McCormick",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
-        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
-        "originCountry": "UNKNOWN",
-        "brandOwnerCountry": "UNKNOWN",
+        "brandOwner": "Argo Tractors S.p.A.",
+        "manufacturer": "Argo Tractors S.p.A. says it designs and manufactures Landini and McCormick. A factory street beyond the registered office was not opened.",
+        "originCountry": "IT",
+        "brandOwnerCountry": "IT",
         "masterCodes": [
           "bz.37"
         ],
-        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "website": "https://argotractors.com/en/who-we-are.html",
         "catalog": {
           "status": "NOT_RETRIEVED"
         },
@@ -20785,16 +20953,31 @@
             "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
           }
         ],
-        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "relationship": "BRAND_OWNER_IDENTIFIED",
         "supplierId": "bepco",
-        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
-        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "verification": "NAMED_ON_THE_MANUFACTURER_SITE",
+        "sourceUrl": "https://argotractors.com/en/who-we-are.html",
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
           "Suitable for is not an authorization.",
-          "Phase 13 did not open an official brand-owner page for this make."
-        ]
+          "Phase 13 did not open an official brand-owner page for this make.",
+          "No parts catalogue, part number or GTIN was opened. Bepco remains an independent aftermarket source. The Burgoberbach address has no register number."
+        ],
+        "legalEntities": [
+          {
+            "name": "Argo Tractors S.p.A.",
+            "address": "Via Giacomo Matteotti 7, 42042 Fabbrico (RE), Italy",
+            "vat": "02291970354",
+            "role": "REGISTERED_OFFICE_ON_THE_PRIVACY_NOTICE"
+          }
+        ],
+        "holding": "The company page says Argo Tractors S.p.A. is part of ARGO S.p.A., a holding owned by the Morra family. The holding was not registered as a supplier.",
+        "germanContact": {
+          "address": "Im Birkfeld 4, 91595 Burgoberbach",
+          "email": "info@argo-traktoren.de",
+          "note": "Published on the German brand page. No register number was printed, so this is not a verified legal entity."
+        }
       },
       {
         "id": "brand-valtra",
@@ -21002,9 +21185,11 @@
       }
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
-    "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
+    "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+    "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
-  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin"
 }

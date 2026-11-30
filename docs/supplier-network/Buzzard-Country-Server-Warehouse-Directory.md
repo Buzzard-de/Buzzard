@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 13, 30 November 2026, 21:18 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
+Phase 14, 30 November 2026, 21:25 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Phase 13, 30 November 2026, 21:18 Europe/Berlin. New streets below are legal off
 | LocknLock 2022 container PDF | Eight parsed Classic rows, no GTIN | The 2026 files |
 | Victorinox 2017 and 2020 catalogues | Two item numbers with catalogue GTINs | A current-page repeat of those GTINs |
 
-Current EU cells after Phase 13: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. Earlier snapshots remain in the master document.
+Current EU cells after Phase 14: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. Earlier snapshots remain in the master document.
 
 
 | Breukelaarweg 33, Varsseveld | Kramp Nederland B.V. and Kramp Groep B.V., two register numbers | A warehouse |
@@ -52,3 +52,6 @@ Current EU cells after Phase 13: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIF
 | 4205 River Green Parkway, Duluth | AGCO Corporation headquarters | A European parts warehouse |
 | Deutz-Fahr-Str. 1, Lauingen | SAME DEUTZ-FAHR Deutschland GmbH | The Treviglio offices |
 | Hoofdweg 1264, Nieuw-Vennep | Kubota Holdings Europe B.V. | A parts warehouse |
+
+| Via Giacomo Matteotti 7, Fabbrico | Argo Tractors S.p.A. registered office | A warehouse, and the Burgoberbach contact, which has no register number |
+| Benzstr. 1, Heilbronn | CNH Industrial Deutschland GmbH, publisher of the German Case IH parts catalogue | A parts warehouse |

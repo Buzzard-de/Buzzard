@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 13, 30 November 2026, 21:18 Europe/Berlin.
+Phase 14, 30 November 2026, 21:25 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -20,3 +20,5 @@ Phase 13, 30 November 2026, 21:18 Europe/Berlin.
 - **G13.** Eight commercial operators were added. Four Dibella names and three Faber-Castell item numbers were stored. No new GTIN. Bepco is not an authorized tractor distributor. bz.28 still has two operators.
 
 - **G14.** Lyreco and Pelikan Vertriebsgesellschaft cover bz.28. Four catalogue GTINs were stored. Two tyre sizes have no GTIN. No tractor part number was extracted. The Phase 12 operators gained no new commercial term.
+
+- **G15.** Case IH, Landini and McCormick now have an official publisher or manufacturer page. One Continental GTIN was stored. Ambiguous Pelikan lines were not stored. No tractor part number. No new warehouse.

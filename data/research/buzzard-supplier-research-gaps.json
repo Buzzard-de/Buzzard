@@ -1,56 +1,45 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v2",
-  "accessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "schema": "buzzard.supplier-research-gaps.v3",
+  "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "count": 20,
   "gaps": [
     {
       "id": "G01",
-      "text": "17 main categories still have no independent operator counted.",
+      "text": "Luxury and collectibles still has no sourced operator. Grey-market importers were not added.",
       "categories": [
-        "bz.05",
-        "bz.07",
-        "bz.08",
-        "bz.14",
-        "bz.19",
-        "bz.21",
-        "bz.22",
-        "bz.23",
-        "bz.27",
-        "bz.32",
-        "bz.33",
-        "bz.40",
-        "bz.42",
-        "bz.45",
-        "bz.46",
-        "bz.47",
-        "bz.48"
+        "bz.47"
       ]
     },
     {
       "id": "G02",
-      "text": "26 main categories have one or two operators, below the floor of three.",
+      "text": "31 categories remain under three independent operators.",
       "categories": [
         "bz.02",
+        "bz.05",
         "bz.06",
-        "bz.09",
+        "bz.08",
         "bz.10",
-        "bz.12",
+        "bz.14",
         "bz.15",
         "bz.16",
-        "bz.17",
         "bz.18",
-        "bz.24",
+        "bz.19",
+        "bz.22",
         "bz.28",
         "bz.29",
         "bz.30",
         "bz.31",
+        "bz.32",
+        "bz.33",
         "bz.34",
-        "bz.35",
         "bz.36",
         "bz.37",
+        "bz.40",
         "bz.41",
+        "bz.42",
         "bz.43",
         "bz.44",
+        "bz.46",
         "bz.51",
         "bz.52",
         "bz.53",
@@ -60,92 +49,92 @@
     },
     {
       "id": "G03",
-      "text": "No main category has ten verified candidates.",
+      "text": "No category has ten operators.",
       "categories": []
     },
     {
       "id": "G04",
-      "text": "Level 2 and level 3 shop nodes still have no supplier mapping.",
+      "text": "BigBuy taxonomy endpoint is documented and was not called. The sample category in the public guide is camping and was not mapped.",
       "categories": []
     },
     {
       "id": "G05",
-      "text": "Of 1,350 EU-27 cells, 1329 remain NOT_VERIFIED. None is marked SHIPPING_ONLY because a ship-to claim was not separately evidenced.",
+      "text": "Icecat CategoriesList requires authentication. The manual's Notebooks example is not a Buzzard map. An unauthenticated download is documented as 401.",
       "categories": []
     },
     {
       "id": "G06",
-      "text": "No data-center or API origin country is publicly verified. Hostnames are not server countries. Bunzl's EDI kit says Bunzl will never be the server; that is a connection role, not a region.",
+      "text": "Qogita is mapped only from the homepage statement beauty and health. The category slug list and the GTIN export were not downloaded.",
       "categories": []
     },
     {
       "id": "G07",
-      "text": "Warehouse street addresses are verified only for Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld and ZEG names a Cologne central warehouse without a street.",
+      "text": "Hauck Retail GmbH and roba Baumann GmbH were opened and not counted. The pages are a consumer shop and a legal notice.",
       "categories": []
     },
     {
       "id": "G08",
-      "text": "Farnell LG1/Liege and GB1/UK remain sample fields in API documentation, not a warehouse census.",
+      "text": "Märklin's dealer search was opened. It does not publish wholesale terms, so Märklin is not a supplier record.",
       "categories": []
     },
     {
       "id": "G09",
-      "text": "The European TecDoc base URL is still unpublished in the opened pages. The China OneDB host is not the EU endpoint.",
+      "text": "Samsonite and Picard appear on a promotional-goods association list and on retailer sites. Their own trade terms were not opened.",
       "categories": []
     },
     {
       "id": "G10",
-      "text": "BigBuy, Qogita and Icecat remain unassigned to Buzzard categories because their taxonomies or brand lists were not downloaded.",
+      "text": "Fluidra Deutschland is recorded from Speck's dealer search. fluidra.de was not opened.",
       "categories": []
     },
     {
       "id": "G11",
-      "text": "A Thomann music-trade search returned Thommel I&H GmbH, a security wholesaler. No music wholesaler was verified. Paul Lange was not added: the search synthesis mentioned it, and the result links did not.",
+      "text": "KOMSA, Rayher, Wurm, travelite, APC-NCC, KippersHobby, Hartmann and Bauerfeind still lack a legal form or a street on the pages used.",
       "categories": []
     },
     {
       "id": "G12",
-      "text": "Pool brands on the BSW association list, including Fluidra/Zodiac addresses, were not counted. Their own wholesale pages were not opened.",
+      "text": "Server and API origin countries remain unverified for every supplier, including the new ones.",
       "categories": []
     },
     {
       "id": "G13",
-      "text": "Berner says 21 countries and twelve logistics centres, and Bunzl says 18 countries. The names were not on the pages used, so those sentences are not country coverage.",
+      "text": "Medical, cosmetic, children's-product and pool-chemical compliance is not cleared per SKU.",
       "categories": []
     },
     {
       "id": "G14",
-      "text": "AGRAVIS textiles are not mapped to fashion. The wholesale page does not say apparel versus home textiles.",
+      "text": "Ankorstore, Orderchamp and Unite name departments. Their product files were not downloaded, so the maps stay at homepage level.",
       "categories": []
     },
     {
       "id": "G15",
-      "text": "Shop-to-master mapping drift from phase 1 is unchanged: retired codes bz.20, bz.25 and bz.26 are still referenced by the mapping file, and bz.49, bz.50, bz.51, bz.52 and bz.53 have no mapping row.",
+      "text": "Level 2 and level 3 shop nodes still have no supplier mapping.",
       "categories": []
     },
     {
       "id": "G16",
-      "text": "GCC and Egypt are still absent from data/buzzard_europe_countries.json and were not added. Configured markets remain 42.",
+      "text": "The 42-market file was not changed. GCC and Egypt stay absent.",
       "categories": []
     },
     {
       "id": "G17",
-      "text": "Commercial scores, compliance scores and final scores are null. A technical score is not an approval.",
+      "text": "No live call, account, order or credential test was run.",
       "categories": []
     },
     {
       "id": "G18",
-      "text": "No live API call, account, order or credential test was performed.",
+      "text": "The Inter Cars adapter remains a sandbox stub and does not call the documented host.",
       "categories": []
     },
     {
       "id": "G19",
-      "text": "Pharmaceutical supply at NOWEDA is documented for member pharmacies. Buzzard has no authority to purchase medicines, and none was requested.",
+      "text": "European TecDoc base URL remains unpublished in the opened pages.",
       "categories": []
     },
     {
       "id": "G20",
-      "text": "Phase-1 Inter Cars adapter still does not call the documented Inter Cars host.",
+      "text": "Body care has only the beauty-alliance range. A dedicated body-care factory wholesaler was not opened.",
       "categories": []
     }
   ]

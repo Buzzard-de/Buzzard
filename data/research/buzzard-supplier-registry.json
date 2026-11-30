@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v2",
+  "schema": "buzzard.supplier-registry.research.v3",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 36,
+  "candidateCount": 57,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -669,7 +669,7 @@
       "buzzardIntegrationStatus": "DOCUMENTED",
       "repositoryState": "No Icecat connector is present.",
       "categories": [],
-      "categoryNote": "The manuals describe brand-sponsored product datasheets. They do not list Buzzard category codes. Overlap with bz.12, bz.13 and bz.16 is plausible and NOT_VERIFIED until the Open Icecat brand list is downloaded.",
+      "categoryNote": "The manuals describe brand-sponsored product datasheets. They do not list Buzzard category codes. Overlap with bz.12, bz.13 and bz.16 is plausible and NOT_VERIFIED until the Open Icecat brand list is downloaded. Phase 3: CategoriesList.xml.gz is documented for Open Icecat at https://data.icecat.biz/export/freexml/refs/ and for Full Icecat under level4. The manual says an unauthenticated request returns 401. The XML example uses Notebooks under Computers. That example is not a Buzzard category map.",
       "countsTowardMinimum": false,
       "countriesServed": "Language locales are documented. Country warehouses are not applicable to a content provider.",
       "subsidiaries": "NOT_VERIFIED",
@@ -856,7 +856,8 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       },
-      "researchPhase": "phase-1"
+      "researchPhase": "phase-1",
+      "catalogueMapping": "REFERENCE_FILE_DOCUMENTED_DOWNLOAD_RETURNS_401_WITHOUT_CREDENTIALS"
     },
     {
       "id": "td-synnex-eu",
@@ -1907,7 +1908,7 @@
       "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
       "repositoryState": "No BigBuy connector is present.",
       "categories": [],
-      "categoryNote": "Products are classified in BigBuy taxonomies. Those taxonomies were not retrieved. Do not treat BigBuy as a verified supplier for every Buzzard category.",
+      "categoryNote": "Products are classified in BigBuy taxonomies. Those taxonomies were not retrieved. Do not treat BigBuy as a verified supplier for every Buzzard category. Phase 3: the public API guide documents GET /rest/catalog/taxonomies.json and an example taxonomy name 'Acampada y senderismo'. The tree was not downloaded. One sample name is not a Buzzard mapping. Authentication for the ecommerce pack is still required.",
       "countsTowardMinimum": false,
       "countriesServed": "The API guide uses a sample shipping address in France and names carriers. A sample address is not a coverage map.",
       "subsidiaries": "NOT_VERIFIED",
@@ -2101,7 +2102,8 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       },
-      "researchPhase": "phase-1"
+      "researchPhase": "phase-1",
+      "catalogueMapping": "ENDPOINT_DOCUMENTED_TREE_NOT_DOWNLOADED"
     },
     {
       "id": "qogita",
@@ -2116,9 +2118,22 @@
       "priorityReason": "Official buyer API documents multi-supplier offer exports, carts, orders, shipments and invoices. The category code list was not retrieved.",
       "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
       "repositoryState": "No Qogita connector is present.",
-      "categories": [],
-      "categoryNote": "Exports accept a categories filter. The allowed values were not listed on the pages opened, so no Buzzard category is marked as covered.",
-      "countsTowardMinimum": false,
+      "categories": [
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "MEDIUM",
+          "role": "beauty-wholesale-marketplace"
+        },
+        {
+          "masterCode": "bz.23",
+          "slug": "gesundheit-wellness",
+          "confidence": "MEDIUM",
+          "role": "health-wholesale-marketplace"
+        }
+      ],
+      "categoryNote": "The German homepage calls Qogita a wholesale marketplace for beauty and health, with more than 600 suppliers, 20,000 brands and 500,000 products. The API categories filter exists. The category slug list and the product export were not downloaded, because both need an account token. This is a platform-level map, not a product-level map.",
+      "countsTowardMinimum": true,
       "countriesServed": "Documentation samples show country NL and buying_countries NL and DE as account-settings examples. They are not a coverage statement.",
       "subsidiaries": "NOT_VERIFIED",
       "warehouses": [],
@@ -2319,7 +2334,11 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       },
-      "researchPhase": "phase-1"
+      "researchPhase": "phase-1",
+      "catalogueMapping": "PLATFORM_STATEMENT_ONLY_EXPORT_NOT_DOWNLOADED",
+      "unresolved": [
+        "Category slug enumeration and GTIN export require catalog:read. Not called."
+      ]
     },
     {
       "id": "etim",
@@ -5342,6 +5361,2240 @@
       "subsidiaries": "NOT_VERIFIED",
       "parentCompany": "NOT_VERIFIED",
       "dropshipping": "NOT_FOUND"
+    },
+    {
+      "headquarters": "Im Hülsenfeld 10, 40721 Hilden, Germany. Published on the B2B page.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [
+        {
+          "label": "Hochregallager Hückelhoven",
+          "country": "DE",
+          "status": "CITY_NAMED_ON_OFFICIAL_PAGE",
+          "streetAddress": "NOT_ON_PAGE",
+          "note": "34,000 euro-pallet places. Not a street address."
+        }
+      ],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 6,000 products in the B2B area. Headcount not published. Not used as a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Wellness, health, outdoor and DIY are named as mail-order ranges. They were not mapped because the page does not list products."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "wenko",
+      "legalName": "Wenko-Wenselaar GmbH & Co. KG",
+      "website": "https://www.wenko.com/de/b2b",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "Manufacturer with its own trade shop for bathroom, kitchen, laundry and living products. Useful for household even without a public API.",
+      "categories": [
+        {
+          "masterCode": "bz.05",
+          "slug": "haus-haushalt",
+          "confidence": "HIGH",
+          "role": "manufacturer-trade-shop"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "kitchen-accessories"
+        },
+        {
+          "masterCode": "bz.10",
+          "slug": "bad-sanitaer",
+          "confidence": "MEDIUM",
+          "role": "bathroom-accessories"
+        }
+      ],
+      "countriesServed": "The page says shipments go to 81 countries and names subsidiaries in France, Spain, Italy, China and the USA. The country list and the subsidiary addresses are not published, so those places are not marked locally present.",
+      "hostnamesDocumented": [
+        "www.wenko.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wenko.com/de/b2b",
+          "title": "WENKO B2B",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Trade shop for Bad, Küche, Wäsche and Wohnen, plus a mail-order range for Haushalt, Wellness, Gesundheit, Outdoor and DIY. High-bay warehouse in Hückelhoven. Legal entity and Hilden address in the footer.",
+          "unconfirmed": "API, the 81 destination countries, and subsidiary addresses."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "Product data is inside the trade customer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "No API reference on the page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Product data",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "The trade area is described as a place to view product data.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop describes product data inside the customer area. No public API reference.",
+          "limitations": "The shop is not an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "August-Horch-Straße 17, 51149 Köln, Germany. Published on the company pages.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 7,000 articles. Family business. Headcount not published.",
+      "dropshippingStatus": "PUBLIC_DOCUMENTED_WITH_PARTNER_VONEXIO",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Legal form and API."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "wurm",
+      "legalName": "Wurm. Legal form was not on the pages opened. Family business, trading since 1958.",
+      "website": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+      "supplierType": "wholesaler",
+      "priority": "B",
+      "priorityReason": "Specialist decoration wholesaler that explicitly accepts small retailers. Minimum order 285 euro.",
+      "categories": [
+        {
+          "masterCode": "bz.07",
+          "slug": "wohndekoration",
+          "confidence": "HIGH",
+          "role": "decoration-wholesaler"
+        },
+        {
+          "masterCode": "bz.46",
+          "slug": "saisonale-festtagsartikel",
+          "confidence": "HIGH",
+          "role": "seasonal-decoration"
+        },
+        {
+          "masterCode": "bz.41",
+          "slug": "geschenke-blumen-anlaesse",
+          "confidence": "MEDIUM",
+          "role": "gift-and-florist-supply"
+        }
+      ],
+      "countriesServed": "The page says it supplies specialist retailers across Europe. Countries are not listed.",
+      "hostnamesDocumented": [
+        "wurm.com"
+      ],
+      "sources": [
+        {
+          "url": "https://wurm.com/",
+          "title": "Wurm",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Decoration and gift wholesale. Cologne address.",
+          "unconfirmed": "Legal form."
+        },
+        {
+          "url": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "title": "Wurm wholesale",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Trade-only, VAT id required. Minimum 285 euro. Free delivery in Germany from 1,200 euro. Dropshipping with Vonexio is named. Small shops are explicitly accepted. Seasonal decoration, candles, ceramics, home and florist supplies.",
+          "unconfirmed": "The dropshipping contract and Vonexio's own terms."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Prices appear after registration.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Dropshipping",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Direct dispatch to end customers is offered with fulfillment partner Vonexio when conditions are met.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Official wholesale page offers a trade shop and names dropshipping with a fulfillment partner. No API.",
+          "limitations": "Dropshipping conditions are not the technical protocol.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Kaemingk B.V., Broekstraat 13, 7122 MN Aalten, Netherlands. Published on the contact page.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [
+        "Kaemingk GmbH, Industriestrasse 22a, 21493 Schwarzenbek, Germany. Office.",
+        "Kaemingk N.V., Grachtschelde 36, 9700 Oudenaarde, Belgium. Office and showroom."
+      ],
+      "warehouses": [
+        {
+          "label": "Aalten dispatch",
+          "country": "NL",
+          "status": "DISPATCH_NAMED_AT_HEADQUARTERS",
+          "streetAddress": "Broekstraat 13, 7122 MN Aalten",
+          "note": "The careers page lists expeditie at the Aalten headquarters. It does not describe a separate warehouse."
+        }
+      ],
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Showroom of 12,000 square metres in Aalten. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Whether the Aalten dispatch holds customer-allocatable stock."
+      ],
+      "regionalOperationalProviders": [
+        {
+          "name": "Kaemingk B.V.",
+          "country": "NL",
+          "role": "LOCAL_LEGAL_ENTITY",
+          "address": "Broekstraat 13, 7122 MN Aalten"
+        },
+        {
+          "name": "Kaemingk GmbH",
+          "country": "DE",
+          "role": "LOCAL_LEGAL_ENTITY",
+          "address": "Industriestrasse 22a, 21493 Schwarzenbek"
+        },
+        {
+          "name": "Kaemingk N.V.",
+          "country": "BE",
+          "role": "LOCAL_LEGAL_ENTITY",
+          "address": "Grachtschelde 36, 9700 Oudenaarde"
+        }
+      ],
+      "id": "kaemingk",
+      "legalName": "Kaemingk B.V., with Kaemingk GmbH and Kaemingk N.V. One group.",
+      "website": "https://www.kaemingk.com/de/purchasing/",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "Seasonal-decoration manufacturer selling to retailers with a VAT id. Three named operating companies.",
+      "categories": [
+        {
+          "masterCode": "bz.46",
+          "slug": "saisonale-festtagsartikel",
+          "confidence": "HIGH",
+          "role": "seasonal-manufacturer"
+        },
+        {
+          "masterCode": "bz.07",
+          "slug": "wohndekoration",
+          "confidence": "MEDIUM",
+          "role": "seasonal-home-decoration"
+        },
+        {
+          "masterCode": "bz.02",
+          "slug": "garten-gartenbau",
+          "confidence": "MEDIUM",
+          "role": "garden-furniture-and-planters"
+        }
+      ],
+      "countriesServed": "Named offices: Netherlands, Germany, Belgium. Other delivery countries are not listed. Minimum order varies by region.",
+      "hostnamesDocumented": [
+        "www.kaemingk.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kaemingk.com/de/purchasing/",
+          "title": "Kaemingk purchasing",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "B2B account for retailers with a VAT id. Christmas and spring decoration, garden furniture, outdoor planters, artificial plants and Christmas lighting. Your Kaemingk downloads product data and media.",
+          "unconfirmed": "API and the region-specific minimum order."
+        },
+        {
+          "url": "https://www.kaemingk.com/de/contact/",
+          "title": "Kaemingk contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Three legal entities and street addresses in Aalten, Schwarzenbek and Oudenaarde.",
+          "unconfirmed": "Which entity holds stock."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Product data download",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "Your Kaemingk offers product information and media downloads.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "B2B account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "A registered company and VAT id are required.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Your Kaemingk is documented as a place to download product data and media. No public API.",
+          "limitations": "Download is behind a B2B account.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 12,000 products. About 200 employees in the group, including subsidiaries, on the company page.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Legal entity and whether a trade price list exists."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "rayher",
+      "legalName": "Rayher. Legal form and street address were not on the pages opened.",
+      "website": "https://www.rayher.com/de/unternehmen",
+      "supplierType": "wholesaler",
+      "priority": "B",
+      "priorityReason": "Craft supplier that sells both to creative retailers and to consumers. Small catalogue niches are part of the stated range.",
+      "categories": [
+        {
+          "masterCode": "bz.42",
+          "slug": "kunsthandwerk-naehen-diy",
+          "confidence": "HIGH",
+          "role": "craft-wholesaler"
+        },
+        {
+          "masterCode": "bz.32",
+          "slug": "hobby-freizeit",
+          "confidence": "MEDIUM",
+          "role": "hobby-and-diy-materials"
+        }
+      ],
+      "countriesServed": "Not stated as a country list.",
+      "hostnamesDocumented": [
+        "www.rayher.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.rayher.com/de/unternehmen",
+          "title": "Rayher company",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Wholesale and retail of craft materials: paper, stamps, paint, modelling, jewellery, seasonal decoration. Supplies creative retailers.",
+          "unconfirmed": "Legal form, street, API."
+        },
+        {
+          "url": "https://www.rayher.com/de/kontakt",
+          "title": "Rayher contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Trade enquiries are accepted by phone and email on weekdays.",
+          "unconfirmed": "A self-service catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.rayher.com/de/kontakt",
+          "confirms": "Trade assortment questions go through the contact channel.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.rayher.com/de/unternehmen",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "The company page says it supplies creative retailers. No shop protocol is described.",
+          "limitations": "Address and legal form were not on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Industriestraße 7–13, 46395 Bocholt, Germany.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Described as a German manufacturer. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Whether baby bedding is a stocked programme or a small licence range."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "ibena",
+      "legalName": "IBENA Interior Textil GmbH",
+      "website": "https://b2b.ibena.shop/",
+      "supplierType": "manufacturer",
+      "priority": "A",
+      "priorityReason": "Home-textile manufacturer with a dealer shop and no stated minimum order on the shop homepage.",
+      "categories": [
+        {
+          "masterCode": "bz.08",
+          "slug": "heimtextilien",
+          "confidence": "HIGH",
+          "role": "home-textile-manufacturer"
+        },
+        {
+          "masterCode": "bz.27",
+          "slug": "baby-kinderzimmer",
+          "confidence": "MEDIUM",
+          "role": "baby-bedding"
+        }
+      ],
+      "countriesServed": "Delivery countries are not listed. A 2–3 working-day delivery is stated without a destination list.",
+      "hostnamesDocumented": [
+        "b2b.ibena.shop",
+        "ibena.shop"
+      ],
+      "sources": [
+        {
+          "url": "https://b2b.ibena.shop/",
+          "title": "IBENA B2B shop",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Blankets, bedding and bath textiles for specialist retail, interior decorators, furniture retail and contract customers. Baby bedding is a product world. No minimum order is stated on the homepage.",
+          "unconfirmed": "API and warehouse street."
+        },
+        {
+          "url": "https://b2b.ibena.shop/kontakt",
+          "title": "IBENA contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Legal entity and Bocholt address. Dealer access is checked against company data.",
+          "unconfirmed": "A public feed."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "Dealer login after a company check.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Invoices",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/kontakt",
+          "confirms": "Orders and documents are in the customer account.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official dealer shop for home textiles. No public API.",
+          "limitations": "Stock figures are behind the dealer login.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Gelsenkirchener Straße 11, 46325 Borken, Germany. Stammwerk, fleece production and dispatch.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [
+        {
+          "label": "Stammwerk Borken",
+          "country": "DE",
+          "status": "PRODUCTION_AND_DISPATCH_ADDRESS",
+          "streetAddress": "Gelsenkirchener Straße 11, 46325 Borken",
+          "note": "High-bay store for 12,000 pallets is described at the production site."
+        }
+      ],
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Family business since 1895. 65,000 square metres of production. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Which legal entity invoices a retailer."
+      ],
+      "regionalOperationalProviders": [
+        {
+          "name": "Czech sponge plant",
+          "country": "CZ",
+          "role": "LOCAL_MANUFACTURER",
+          "address": "Pelhřimov 80, 393 01 Pelhřimov"
+        }
+      ],
+      "id": "bierbaum",
+      "legalName": "Bierbaum group. Cousins Jan-Frederic Bierbaum and Dr. Frank Bierbaum are named as the fourth-generation managers. The operating company form was not isolated from the brand names Bierbaum Wohnen and Irisette.",
+      "website": "https://www.bierbaum-gruppe.de/",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "Family bedding and cleaning-cloth manufacturer. Independent of IBENA.",
+      "categories": [
+        {
+          "masterCode": "bz.08",
+          "slug": "heimtextilien",
+          "confidence": "HIGH",
+          "role": "bedding-manufacturer"
+        },
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "MEDIUM",
+          "role": "cleaning-cloth-manufacturer"
+        }
+      ],
+      "countriesServed": "Cleaning-cloth private-label supply is described for Europe, North Africa and the USA without a site list.",
+      "hostnamesDocumented": [
+        "www.bierbaum-gruppe.de"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bierbaum-gruppe.de/",
+          "title": "Bierbaum group",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Bedding for trade and industry, made in Borken. Cleaning cloths from the group's own fleece plant. Czech sponge production address.",
+          "unconfirmed": "A retailer price list and an API."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade supply",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "The site describes supply to trade and industry, not a public shop.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer site describes trade and industry supply. No order API.",
+          "limitations": "The Czech plant is production, not a proven sales warehouse.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 35,000 products, more than 200 technology partners, about 25,000 parcels a day. Headcount not on the pages opened.",
+      "dropshippingStatus": "DELIVERY_IN_THE_RESELLERS_NAME_DESCRIBED",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Legal form, headquarters street, and whether e-mobility means chargers or vehicles. Vehicles were not mapped."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "komsa",
+      "legalName": "KOMSA. Legal form was not on the pages opened.",
+      "website": "https://komsa.com/",
+      "supplierType": "distributor",
+      "priority": "A",
+      "priorityReason": "IT and mobile distributor whose own pages name mobile devices, wearables and smart-home products.",
+      "categories": [
+        {
+          "masterCode": "bz.14",
+          "slug": "mobil-telekommunikation",
+          "confidence": "HIGH",
+          "role": "mobile-and-connectivity-distributor"
+        },
+        {
+          "masterCode": "bz.15",
+          "slug": "smart-home-sicherheit",
+          "confidence": "MEDIUM",
+          "role": "smart-home-devices"
+        }
+      ],
+      "countriesServed": "Germany and Europe are named as markets for manufacturers. A country list of warehouses was not published.",
+      "hostnamesDocumented": [
+        "komsa.com"
+      ],
+      "sources": [
+        {
+          "url": "https://komsa.com/ueber-uns",
+          "title": "KOMSA about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Portfolio from mobile devices and wearables to collaboration, cloud, smart home, gaming and e-mobility. Logistics centres handle single units and pallets. Delivery to business customers, consumers, specialist retail and online sellers.",
+          "unconfirmed": "The street address and the e-mobility product list."
+        },
+        {
+          "url": "https://komsa.com/",
+          "title": "KOMSA home",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Interface connection is named as a service. Logistics can ship directly or in the reseller's name.",
+          "unconfirmed": "The interface protocol."
+        },
+        {
+          "url": "https://komsa.com/b2b-handel",
+          "title": "KOMSA B2B",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "B2B range of more than 35,000 products, including connectivity and network equipment.",
+          "unconfirmed": "A public catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Partner interfaces",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Schnittstellenanbindung is named without a protocol.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Reseller-name delivery",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Logistics can deliver in the partner's name.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "The company says it offers interface connections and delivery in the reseller's name. No protocol is named.",
+          "limitations": "Logistics-centre addresses are not published.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Adam-Hall-Str. 1, 61267 Neu-Anspach, Germany. Amtsgericht Bad Homburg HRB 8076.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [
+        "Own brands named in the brochure: LD Systems, Gravity, Cameo, Palmer, Defender. Not separate suppliers."
+      ],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Not a headcount on the impressum. Thomann's retailer page mentions 260 employees in 2019; that third-party figure is not used.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Whether the brochure's stock display is available to every new dealer."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "adam-hall",
+      "legalName": "Adam Hall GmbH",
+      "website": "https://www.adamhall.com/shop/de",
+      "supplierType": "manufacturer",
+      "priority": "A",
+      "priorityReason": "Music and event-equipment manufacturer with a dealer shop and real-time stock. Own brands are one group.",
+      "categories": [
+        {
+          "masterCode": "bz.33",
+          "slug": "musik-musikinstrumente",
+          "confidence": "HIGH",
+          "role": "pro-audio-manufacturer"
+        },
+        {
+          "masterCode": "bz.43",
+          "slug": "beleuchtung-lampen",
+          "confidence": "MEDIUM",
+          "role": "stage-and-installation-lighting"
+        }
+      ],
+      "countriesServed": "The brochure says customers worldwide. It does not list warehouses by country.",
+      "hostnamesDocumented": [
+        "www.adamhall.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.adamhall.com/de/impressum",
+          "title": "Adam Hall imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Adam Hall GmbH, Neu-Anspach address, register court and VAT id.",
+          "unconfirmed": "Server location."
+        },
+        {
+          "url": "https://www.adamhall.com/en/product-areas/music-equipment",
+          "title": "Adam Hall music equipment",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Dealer support and a B2B shop for music equipment engineered in Neu-Anspach.",
+          "unconfirmed": "A public API."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Dealer shop. The 2025 brochure says it shows real-time stock and personal prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Stock",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Real-time stock is a shop function in the brochure.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop shows real-time stock and personal prices. No public base URL for an API.",
+          "limitations": "Stock is an account function.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Campusallee 2, 51379 Leverkusen, Germany. Registergericht Köln HRA 38849.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Described as Germany's largest perfume-retail cooperation. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [
+        "Cosmetics sold through members still need a responsible person and product information file under EU cosmetics rules. That duty was not checked per brand."
+      ],
+      "unresolved": [
+        "Whether a new online seller can join, or only perfume stores."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "beauty-alliance",
+      "legalName": "beauty alliance Deutschland GmbH & Co KG",
+      "website": "https://beauty-alliance.de/category-management/",
+      "supplierType": "buying-group",
+      "priority": "B",
+      "priorityReason": "Perfume-retail buying cooperative. It negotiates assortment and terms for members. It is not a public warehouse.",
+      "categories": [
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "HIGH",
+          "role": "beauty-buying-group"
+        },
+        {
+          "masterCode": "bz.22",
+          "slug": "koerperpflege",
+          "confidence": "MEDIUM",
+          "role": "body-care-range"
+        }
+      ],
+      "countriesServed": "Described as a German cooperation. Other countries are not listed.",
+      "hostnamesDocumented": [
+        "beauty-alliance.de"
+      ],
+      "sources": [
+        {
+          "url": "https://beauty-alliance.de/category-management/",
+          "title": "beauty alliance category management",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Ranges: skincare and body care, makeup, fragrance, exclusive and own brands, accessories, hair.",
+          "unconfirmed": "A downloadable product file."
+        },
+        {
+          "url": "https://beauty-alliance.de/impressum/",
+          "title": "beauty alliance imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Legal entity, Leverkusen address and register numbers.",
+          "unconfirmed": "Member list and warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Partner portal",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "Conditions and bonuses are handled in a partner portal for members.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "A partner portal for conditions is documented. It is not a product feed.",
+          "limitations": "Membership is not a catalogue download.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Am Riegel 15, 96268 Mitwitz, Germany. HRB 6586, Amtsgericht Coburg.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Fourth-generation family business. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [
+        "The about page says safety standards and water-based lacquers are used. Certificates were not downloaded."
+      ],
+      "unresolved": [
+        "Dealer terms. Hauck and roba were not added: their opened pages are consumer shops or a legal notice only."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "schardt",
+      "legalName": "unidice GmbH, brand Schardt",
+      "website": "https://schardt.com/Wir-ueber-uns",
+      "supplierType": "manufacturer",
+      "priority": "C",
+      "priorityReason": "Family-owned children's furniture factory. The opened shop is a consumer store, so trade conditions remain unknown. Still a real manufacturer for the baby-room category.",
+      "categories": [
+        {
+          "masterCode": "bz.27",
+          "slug": "baby-kinderzimmer",
+          "confidence": "MEDIUM",
+          "role": "children-furniture-manufacturer"
+        }
+      ],
+      "countriesServed": "Described as internationally active. Countries are not listed.",
+      "hostnamesDocumented": [
+        "schardt.com"
+      ],
+      "sources": [
+        {
+          "url": "https://schardt.com/Impressum",
+          "title": "Schardt imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "unidice GmbH, Mitwitz address, register and VAT id.",
+          "unconfirmed": "A trade price list."
+        },
+        {
+          "url": "https://schardt.com/Wir-ueber-uns",
+          "title": "Schardt about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Children's furniture and baby textiles made at the Mitwitz site. The brand is described as a manufacturer and supplier.",
+          "unconfirmed": "Wholesale account terms."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://schardt.com/",
+          "confirms": "The shop accepts consumer orders. That is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade terms",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://schardt.com/Wir-ueber-uns",
+          "confirms": "No dealer price list on the pages opened.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer identity and factory address are on the imprint. Trade terms are not.",
+          "limitations": "The opened shop sells to consumers.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Friedrich-Bergius-Straße 19, 85662 Hohenbrunn, Germany.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Headcount not published. A specialist wholesaler, not filtered out for scale.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [
+        "Pool chemicals and electrical equipment may be restricted products. SKU-level rules were not checked."
+      ],
+      "unresolved": [
+        "Whether the Hohenbrunn site is also the warehouse."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "behncke",
+      "legalName": "BEHNCKE GmbH",
+      "website": "https://www.behncke.com/haendlerbereich",
+      "supplierType": "wholesaler",
+      "priority": "A",
+      "priorityReason": "Pool-technology wholesaler with a dealer shop, a price list and a service workshop. Speck's dealer search also labels it a wholesaler at this address.",
+      "categories": [
+        {
+          "masterCode": "bz.45",
+          "slug": "pool-spa-wellness-ausstattung",
+          "confidence": "HIGH",
+          "role": "pool-wholesaler"
+        }
+      ],
+      "countriesServed": "The dealer pages describe Germany. Other countries are not listed.",
+      "hostnamesDocumented": [
+        "www.behncke.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.behncke.com/haendlerbereich",
+          "title": "BEHNCKE dealer area",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Dealer shop for products and spare parts, price list, training, and a Maytronics service workshop at the Hohenbrunn address.",
+          "unconfirmed": "API and a public stock feed."
+        },
+        {
+          "url": "https://www.speck-pumps.com/service/haendlersuche-schwimmbadtechnik",
+          "title": "Speck dealer search",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Lists BEHNCKE GmbH as a wholesaler at the same street.",
+          "unconfirmed": "Behncke's own stock locations."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "Specialist dealers can order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Price list",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "A trade price list is published for the dealer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer shop, price list and order flow are documented for pool specialists. No public API.",
+          "limitations": "Prices sit behind the dealer area.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "91233 Neunkirchen am Sand, Germany. Street was not on the company page opened. A trade-association directory lists a street; that street was not copied.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Street address on the company's own page."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "speck-pumps",
+      "legalName": "SPECK Pumpen Verkaufsgesellschaft GmbH",
+      "website": "https://badu.de/de/badu/privat/grosshaendler",
+      "supplierType": "manufacturer",
+      "priority": "A",
+      "priorityReason": "Pool-pump manufacturer that sells through wholesalers and publishes product data for their shops.",
+      "categories": [
+        {
+          "masterCode": "bz.45",
+          "slug": "pool-spa-wellness-ausstattung",
+          "confidence": "HIGH",
+          "role": "pool-pump-manufacturer"
+        },
+        {
+          "masterCode": "bz.44",
+          "slug": "heizung-klima-energie",
+          "confidence": "MEDIUM",
+          "role": "heating-and-pressure-pumps"
+        }
+      ],
+      "countriesServed": "Manufacturing in Germany is stated. Export countries are not listed.",
+      "hostnamesDocumented": [
+        "badu.de",
+        "www.speck-pumps.com"
+      ],
+      "sources": [
+        {
+          "url": "https://badu.de/de/badu/privat/grosshaendler",
+          "title": "BADU for wholesalers",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Pool pumps, filters, counter-current units, heating and controls for private pools. Made in Germany. Company named at Neunkirchen am Sand.",
+          "unconfirmed": "Street address."
+        },
+        {
+          "url": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "title": "Speck building-services wholesalers",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Wholesalers can receive product data and media via Open Datacheck, plus catalogues in OXOMI. Range includes pressure boosting and heating.",
+          "unconfirmed": "The Open Datacheck contract and file layout."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Product data",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "Data and images through Open Datacheck in the usual formats.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Catalogue portal",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "OXOMI e-paper portal.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://badu.de/de/badu/privat/grosshaendler",
+          "confirms": "No Speck-hosted API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Product data and media are offered to wholesalers through Open Datacheck and OXOMI.",
+          "limitations": "Formats are named as the usual ones, not a Buzzard field map.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Bauhofstraße 18, 63762 Großostheim, Germany. Address published on Speck's dealer search, not on a Fluidra page opened in this pass.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Not published on the page used.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Own-site confirmation of the address and of any data feed."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "fluidra-de",
+      "legalName": "Fluidra Deutschland GmbH",
+      "website": "https://www.fluidra.de",
+      "supplierType": "wholesaler",
+      "priority": "C",
+      "priorityReason": "Pool wholesaler identified from an official manufacturer dealer search. Own site not opened, so the product range is not taken from Fluidra.",
+      "categories": [
+        {
+          "masterCode": "bz.45",
+          "slug": "pool-spa-wellness-ausstattung",
+          "confidence": "MEDIUM",
+          "role": "pool-wholesaler"
+        }
+      ],
+      "countriesServed": "Germany entity only, from the dealer listing.",
+      "hostnamesDocumented": [
+        "www.fluidra.de"
+      ],
+      "sources": [
+        {
+          "url": "https://www.speck-pumps.com/service/haendlersuche-schwimmbadtechnik",
+          "title": "Speck dealer search",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Fluidra Deutschland GmbH is listed as Großhändler at Bauhofstraße 18, 63762 Großostheim, with www.fluidra.de.",
+          "unconfirmed": "Fluidra's own assortment, API and warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Own catalogue",
+          "status": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "sourceUrl": "https://www.fluidra.de",
+          "confirms": "The domain is the one Speck publishes. The site itself was not opened.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Named as a wholesaler on the manufacturer's dealer search, with a street and a website. The company's own site was not opened.",
+          "limitations": "Do not treat the Speck listing as Fluidra's own catalogue.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Legal entity on the brand's own imprint. Samsonite and Picard were not added because only an association list and retailer pages were found."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "travelite",
+      "legalName": "travelite. Legal form was not on the B2B page. An association membership list names travelite GmbH + Co. KG; that list was not used as proof.",
+      "website": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+      "supplierType": "brand-owner",
+      "priority": "B",
+      "priorityReason": "Luggage brand with a trade contact for retailers. A single-brand supplier is still useful for bags and travel.",
+      "categories": [
+        {
+          "masterCode": "bz.19",
+          "slug": "taschen-koffer-accessoires",
+          "confidence": "HIGH",
+          "role": "luggage-brand"
+        },
+        {
+          "masterCode": "bz.40",
+          "slug": "reisen-mobilitaet",
+          "confidence": "MEDIUM",
+          "role": "travel-luggage"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "hostnamesDocumented": [
+        "www.travelite.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "title": "travelite B2B",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Trade team handles assortment and conditions for retailers that want travelite products.",
+          "unconfirmed": "Address, API and warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "B2B form for conditions and assortment.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official B2B contact for retailers. No feed.",
+          "limitations": "Legal form was not on that page.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "Trading since 1983. Headcount not published. Brands Bernardo Bossi, Louiz&Lou and Stefano are presented as its own ranges, not separate suppliers.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Street address and whether the shop went live after this research date."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "apc-ncc",
+      "legalName": "APC-NCC Lederwaren. Legal form was not on the page.",
+      "website": "https://www.apc-ncc.de/",
+      "supplierType": "wholesaler",
+      "priority": "C",
+      "priorityReason": "Small leather-goods wholesaler since 1983, aimed at specialist shops. The web shop was not fully switched on. Still a real trade source for bags.",
+      "categories": [
+        {
+          "masterCode": "bz.19",
+          "slug": "taschen-koffer-accessoires",
+          "confidence": "HIGH",
+          "role": "bag-wholesaler"
+        }
+      ],
+      "countriesServed": "Not listed. Phone prefix was not used to infer a city.",
+      "hostnamesDocumented": [
+        "www.apc-ncc.de"
+      ],
+      "sources": [
+        {
+          "url": "https://www.apc-ncc.de/",
+          "title": "APC-NCC",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Wholesale of bags, backpacks, wallets and accessories for retailers since 1983. Dealer prices after approval. The shop's mail dispatch was still being switched, so registration was not fully productive.",
+          "unconfirmed": "Street address and API."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "Dealer account after a company check. Mail signup was not fully live.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "B2B wholesaler site describes dealer prices after approval. The shop mail was not fully live on the day the page was opened.",
+          "limitations": "No API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "Punterweg 5, 8042 PB Zwolle, Netherlands.",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 20,000 articles. Headcount not published. Piece orders are accepted.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [],
+      "unresolved": [
+        "Legal form. Märklin was not added: its dealer search does not publish trade terms."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "kippershobby",
+      "legalName": "KippersHobby. Legal form was not on the page.",
+      "website": "https://www.kippershobby.nl/de/marken/prym/",
+      "supplierType": "wholesaler",
+      "priority": "B",
+      "priorityReason": "Hobby wholesaler that accepts an order from one piece. Useful for small craft ranges and for the Netherlands.",
+      "categories": [
+        {
+          "masterCode": "bz.42",
+          "slug": "kunsthandwerk-naehen-diy",
+          "confidence": "HIGH",
+          "role": "sewing-and-craft-wholesaler"
+        },
+        {
+          "masterCode": "bz.32",
+          "slug": "hobby-freizeit",
+          "confidence": "MEDIUM",
+          "role": "hobby-wholesaler"
+        }
+      ],
+      "countriesServed": "Free delivery in the Netherlands from 105 euro is stated. Other destinations are not listed.",
+      "hostnamesDocumented": [
+        "www.kippershobby.nl"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kippershobby.nl/de/marken/prym/",
+          "title": "KippersHobby Prym",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Wholesale of Prym sewing and craft supplies. Company registration, order from one piece, address in Zwolle, free NL delivery from 105 euro.",
+          "unconfirmed": "Whether Prym's own factory sells to Buzzard directly. That page was not opened."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Wholesale shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "Retailers register and order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Online wholesale registration and piece-level ordering are described. No API.",
+          "limitations": "Shipping outside the Netherlands is not stated.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [
+        "These are medical and hygiene products. Which SKUs are freely sellable, pharmacy-only, or professional-only was not determined. No purchase was attempted."
+      ],
+      "unresolved": [
+        "Legal address on this page."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "hartmann",
+      "legalName": "HARTMANN. Legal entity and street were not on the trade page opened.",
+      "website": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "Manufacturer selling disinfection, wound care, protective equipment and incontinence products to specialist trade.",
+      "categories": [
+        {
+          "masterCode": "bz.23",
+          "slug": "gesundheit-wellness",
+          "confidence": "HIGH",
+          "role": "medical-manufacturer"
+        },
+        {
+          "masterCode": "bz.24",
+          "slug": "apotheke-medizinprodukte",
+          "confidence": "MEDIUM",
+          "role": "medical-devices"
+        },
+        {
+          "masterCode": "bz.39",
+          "slug": "arbeitskleidung-arbeitsschutz",
+          "confidence": "MEDIUM",
+          "role": "protective-equipment"
+        }
+      ],
+      "countriesServed": "The page describes a Germany-wide field team. Other countries are not listed.",
+      "hostnamesDocumented": [
+        "www.hartmann.info"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "title": "HARTMANN specialist trade",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Trade partner for disinfection, wound care, protective equipment and incontinence. PUSH Order is a digital order and inventory manager. Catalogues can be downloaded.",
+          "unconfirmed": "Legal address and which products require a professional buyer."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "PUSH Order",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "Digital order and stock management for practices and care sites.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Catalogue download",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "Brochures and downloads are offered. File format not stated.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "PUSH Order is documented as digital order and stock management for professional customers. No public base URL.",
+          "limitations": "Medical-device scope is unresolved.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [
+        {
+          "label": "Warehouse goods",
+          "country": "DE",
+          "status": "WAREHOUSE_NAMED_WITHOUT_ADDRESS",
+          "streetAddress": "NOT_ON_PAGE",
+          "note": "Same-day dispatch of Lagerware is claimed. The building is not identified."
+        }
+      ],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "complianceNotes": [
+        "Orthopaedic aids may be medical devices. Resale rules were not checked."
+      ],
+      "unresolved": [
+        "Legal address and warehouse street."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "bauerfeind",
+      "legalName": "Bauerfeind. Legal form and street were not on the dealer-service page.",
+      "website": "https://www.bauerfeind.de/de/kundenservice",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "Orthopaedic manufacturer that sells to medical dealers, with electronic ordering and stated same-day dispatch of warehouse goods.",
+      "categories": [
+        {
+          "masterCode": "bz.23",
+          "slug": "gesundheit-wellness",
+          "confidence": "HIGH",
+          "role": "orthopaedic-manufacturer"
+        }
+      ],
+      "countriesServed": "More than 1,200 quality partners in Germany are stated. Other countries are not listed on the page opened.",
+      "hostnamesDocumented": [
+        "www.bauerfeind.de"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bauerfeind.de/de/kundenservice",
+          "title": "Bauerfeind dealer service",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Medical dealers order supports, orthoses and compression products. wheel-it or the online shop shows availability and order status. Warehouse goods ordered by 15:00 are dispatched the same working day. Returns are collected after a form.",
+          "unconfirmed": "Headquarters street and the wheel-it protocol."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Online shop with availability and order status.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Electronic ordering",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "wheel-it is named as an electronic order system.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Tracking",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Order status is named. Carrier tracking is not.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer ordering by shop and by the wheel-it electronic system, with availability and order status.",
+          "limitations": "The electronic system is not given a public endpoint.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "About 30,000 brands and 300,000 retailers on the about page. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "PLATFORM_CATEGORIES_NAMED. Product file not downloaded. Food is named and was not mapped because the retired food codes stay excluded.",
+      "complianceNotes": [],
+      "unresolved": [
+        "Which brands would actually supply Buzzard, and the legal entity."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "ankorstore",
+      "legalName": "Ankorstore. Legal entity and address were not on the about page.",
+      "website": "https://www.ankorstore.com/company/about-us",
+      "supplierType": "b2b-marketplace",
+      "priority": "B",
+      "priorityReason": "European wholesale marketplace for independent brands. Goods come from the brands, not from one Ankorstore warehouse.",
+      "categories": [
+        {
+          "masterCode": "bz.48",
+          "slug": "allgemeine-produkte-marktplatz",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace"
+        },
+        {
+          "masterCode": "bz.07",
+          "slug": "wohndekoration",
+          "confidence": "MEDIUM",
+          "role": "home-interior-filter"
+        },
+        {
+          "masterCode": "bz.17",
+          "slug": "mode-bekleidung",
+          "confidence": "MEDIUM",
+          "role": "fashion-filter"
+        },
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "MEDIUM",
+          "role": "cosmetics-filter"
+        }
+      ],
+      "countriesServed": "The about page says presence in more than 30 European countries. The names are not listed, so none is marked locally present from that sentence.",
+      "hostnamesDocumented": [
+        "www.ankorstore.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ankorstore.com/company/about-us",
+          "title": "Ankorstore about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Wholesale marketplace founded in 2019. Catalogue filters named: food, home interior, fashion, cosmetics. Low minimum of 100 euro per brand.",
+          "unconfirmed": "Legal address, API, and the country list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "Retailers order from brands. A public API was not on this page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "No API reference on the page opened.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Marketplace with a stated category filter. No public API on the pages opened.",
+          "limitations": "The 33 countries are not named.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "More than 7,000 brands and 1,300,000 products on the homepage. Headcount not published.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "HOMEPAGE_DEPARTMENTS_ONLY. Product file not downloaded. Food and beverages are a department and were not mapped to a retired code.",
+      "complianceNotes": [],
+      "unresolved": [
+        "Jewelry was not mapped to luxury. The ship-to list."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "orderchamp",
+      "legalName": "Orderchamp. Legal entity was not on the page opened.",
+      "website": "https://www.orderchamp.com/",
+      "supplierType": "b2b-marketplace",
+      "priority": "B",
+      "priorityReason": "Independent European wholesale marketplace. Brands ship the goods. Useful where a category still has few specialist wholesalers.",
+      "categories": [
+        {
+          "masterCode": "bz.48",
+          "slug": "allgemeine-produkte-marktplatz",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace"
+        },
+        {
+          "masterCode": "bz.07",
+          "slug": "wohndekoration",
+          "confidence": "MEDIUM",
+          "role": "home-and-living"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "kitchen-and-dining"
+        },
+        {
+          "masterCode": "bz.17",
+          "slug": "mode-bekleidung",
+          "confidence": "MEDIUM",
+          "role": "fashion"
+        },
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty"
+        },
+        {
+          "masterCode": "bz.23",
+          "slug": "gesundheit-wellness",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty"
+        },
+        {
+          "masterCode": "bz.27",
+          "slug": "baby-kinderzimmer",
+          "confidence": "MEDIUM",
+          "role": "kids-and-baby"
+        },
+        {
+          "masterCode": "bz.35",
+          "slug": "buero-schule-schreibwaren",
+          "confidence": "MEDIUM",
+          "role": "stationery"
+        }
+      ],
+      "countriesServed": "Shipping destinations were not fully readable in the fetched page, so none is marked.",
+      "hostnamesDocumented": [
+        "www.orderchamp.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.orderchamp.com/",
+          "title": "Orderchamp",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Departments: Home and Living, Kitchen and Dining, Food and Beverages, Kids and Baby, Health and Beauty, Jewelry, Stationery, Fashion. Business approval is required before wholesale prices.",
+          "unconfirmed": "API, legal address, and a complete ship-to list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "Approved businesses see prices and order from brands.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Wholesale marketplace with named departments. Prices require an approved account. No API on the page.",
+          "limitations": "The shipping-country sentence was cut off in the fetch and is not used.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "tiers": [
+        "Tier A"
+      ],
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "subsidiaries": [],
+      "warehouses": [],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnameIsNotADataCenter": true,
+      "researchPhase": "phase-3",
+      "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "HOMEPAGE_DEPARTMENTS_ONLY. The underlying supplier catalogues were not downloaded.",
+      "complianceNotes": [
+        "Medical supplies on a procurement site are not automatically sellable to consumers."
+      ],
+      "unresolved": [
+        "Legal entity and a country list."
+      ],
+      "regionalOperationalProviders": [],
+      "id": "unite-mercateo",
+      "legalName": "Unite, on the Mercateo site. Legal entity was not on the homepage.",
+      "website": "https://www.mercateo.com/",
+      "supplierType": "b2b-marketplace",
+      "priority": "B",
+      "priorityReason": "Business procurement marketplace covering several Buzzard categories at once. One operator, not one supplier per department.",
+      "categories": [
+        {
+          "masterCode": "bz.48",
+          "slug": "allgemeine-produkte-marktplatz",
+          "confidence": "HIGH",
+          "role": "procurement-marketplace"
+        },
+        {
+          "masterCode": "bz.35",
+          "slug": "buero-schule-schreibwaren",
+          "confidence": "HIGH",
+          "role": "office-supplies"
+        },
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "MEDIUM",
+          "role": "tools"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "building-services"
+        },
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "MEDIUM",
+          "role": "cleaning"
+        },
+        {
+          "masterCode": "bz.12",
+          "slug": "elektronik-unterhaltungselektronik",
+          "confidence": "MEDIUM",
+          "role": "electronics"
+        },
+        {
+          "masterCode": "bz.13",
+          "slug": "computer-it",
+          "confidence": "MEDIUM",
+          "role": "hardware-and-software"
+        },
+        {
+          "masterCode": "bz.14",
+          "slug": "mobil-telekommunikation",
+          "confidence": "MEDIUM",
+          "role": "telecommunications"
+        },
+        {
+          "masterCode": "bz.24",
+          "slug": "apotheke-medizinprodukte",
+          "confidence": "MEDIUM",
+          "role": "medical-supplies"
+        },
+        {
+          "masterCode": "bz.39",
+          "slug": "arbeitskleidung-arbeitsschutz",
+          "confidence": "MEDIUM",
+          "role": "workwear-and-safety"
+        },
+        {
+          "masterCode": "bz.53",
+          "slug": "verpackung-versand",
+          "confidence": "MEDIUM",
+          "role": "packaging"
+        }
+      ],
+      "countriesServed": "The opened homepage is the German site. Other country sites were not opened.",
+      "hostnamesDocumented": [
+        "www.mercateo.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.mercateo.com/",
+          "title": "Unite / Mercateo",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+          "confirms": "Business-only marketplace. Departments include office, IT and telecom, tools, electronics, operating equipment, work safety, medical supplies, building services, packaging and cleaning.",
+          "unconfirmed": "Legal entity, API, and which department is a Buzzard product rather than a business consumable."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Procurement shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "Offer is for companies and freelancers. Prices shown as net.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "B2B procurement marketplace with named departments. No API on the homepage.",
+          "limitations": "A supplier behind Unite is not the same as Unite itself.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
     }
   ],
   "existingDryConnectors": [
@@ -5376,5 +7629,6 @@
       "note": "Registry definition reads credentials from the environment. listSuppliers still forces canGoLive false and ordersEnabled false. No live wholesaler was connected."
     }
   ],
-  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin"
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin"
 }

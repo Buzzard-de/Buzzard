@@ -92,3 +92,11 @@ The registry now holds 36 sourced records. Selection still refuses pre-buy stock
 `emptyProduct` was inspected again. Present: sku, ean, gtin, name, brand, categoryId, description, images, price, currency, stock, availability, supplierId, raw. Not present as their own fields: manufacturer SKU, attributes, variants, dimensions, weight, documents, warehouse id, shipping cost, VAT, delivery estimate, data-source label, last synchronization time. Do not add those fields until a migration note exists. `raw` can carry them in a sandbox without a schema change.
 
 Scores in the scorecard are split into RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE. Only technical documentation has numbers, and only where a page was opened. None of those numbers approves a supplier.
+
+## Phase 3 addition — 30 November 2026, 19:40 Europe/Berlin
+
+The registry now holds 57 sourced records. Marketplaces and buying groups are data or access routes, not a single warehouse. Kaemingk's three companies are one operator with three regional doors. Selection still ranks more than one offer and still refuses a pre-buy. No adapter was generated.
+
+`emptyProduct` was inspected again and not changed. Present: sku, ean, gtin, name, brand, categoryId, description, images, price, currency, stock, availability, supplierId, raw. Absent as their own fields: manufacturer SKU, attributes, variants, dimensions, weight, documents, warehouse, shipping cost, VAT, delivery estimate, data source, last synchronization time. A compatible extension is to keep those inside `raw` until a versioned model change is approved.
+
+Company size is not a score penalty. Commercial, compliance and final scores stay null. None of the technical scores approves a supplier or opens the sales lock.

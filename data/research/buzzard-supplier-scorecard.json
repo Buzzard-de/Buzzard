@@ -1,8 +1,8 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v2",
+  "schema": "buzzard.supplier-scorecard.research.v3",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
-  "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED.",
+  "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -1373,6 +1373,427 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       }
+    },
+    {
+      "id": "wenko",
+      "priority": "B",
+      "priorityReason": "Manufacturer with its own trade shop for bathroom, kitchen, laundry and living products. Useful for household even without a public API.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop describes product data inside the customer area. No public API reference.",
+          "limitations": "The shop is not an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "wurm",
+      "priority": "B",
+      "priorityReason": "Specialist decoration wholesaler that explicitly accepts small retailers. Minimum order 285 euro.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Official wholesale page offers a trade shop and names dropshipping with a fulfillment partner. No API.",
+          "limitations": "Dropshipping conditions are not the technical protocol.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "kaemingk",
+      "priority": "B",
+      "priorityReason": "Seasonal-decoration manufacturer selling to retailers with a VAT id. Three named operating companies.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Your Kaemingk is documented as a place to download product data and media. No public API.",
+          "limitations": "Download is behind a B2B account.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "rayher",
+      "priority": "B",
+      "priorityReason": "Craft supplier that sells both to creative retailers and to consumers. Small catalogue niches are part of the stated range.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "The company page says it supplies creative retailers. No shop protocol is described.",
+          "limitations": "Address and legal form were not on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ibena",
+      "priority": "A",
+      "priorityReason": "Home-textile manufacturer with a dealer shop and no stated minimum order on the shop homepage.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official dealer shop for home textiles. No public API.",
+          "limitations": "Stock figures are behind the dealer login.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bierbaum",
+      "priority": "B",
+      "priorityReason": "Family bedding and cleaning-cloth manufacturer. Independent of IBENA.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer site describes trade and industry supply. No order API.",
+          "limitations": "The Czech plant is production, not a proven sales warehouse.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "komsa",
+      "priority": "A",
+      "priorityReason": "IT and mobile distributor whose own pages name mobile devices, wearables and smart-home products.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "The company says it offers interface connections and delivery in the reseller's name. No protocol is named.",
+          "limitations": "Logistics-centre addresses are not published.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "adam-hall",
+      "priority": "A",
+      "priorityReason": "Music and event-equipment manufacturer with a dealer shop and real-time stock. Own brands are one group.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop shows real-time stock and personal prices. No public base URL for an API.",
+          "limitations": "Stock is an account function.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "beauty-alliance",
+      "priority": "B",
+      "priorityReason": "Perfume-retail buying cooperative. It negotiates assortment and terms for members. It is not a public warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "A partner portal for conditions is documented. It is not a product feed.",
+          "limitations": "Membership is not a catalogue download.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "schardt",
+      "priority": "C",
+      "priorityReason": "Family-owned children's furniture factory. The opened shop is a consumer store, so trade conditions remain unknown. Still a real manufacturer for the baby-room category.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer identity and factory address are on the imprint. Trade terms are not.",
+          "limitations": "The opened shop sells to consumers.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "behncke",
+      "priority": "A",
+      "priorityReason": "Pool-technology wholesaler with a dealer shop, a price list and a service workshop. Speck's dealer search also labels it a wholesaler at this address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer shop, price list and order flow are documented for pool specialists. No public API.",
+          "limitations": "Prices sit behind the dealer area.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "speck-pumps",
+      "priority": "A",
+      "priorityReason": "Pool-pump manufacturer that sells through wholesalers and publishes product data for their shops.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Product data and media are offered to wholesalers through Open Datacheck and OXOMI.",
+          "limitations": "Formats are named as the usual ones, not a Buzzard field map.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "fluidra-de",
+      "priority": "C",
+      "priorityReason": "Pool wholesaler identified from an official manufacturer dealer search. Own site not opened, so the product range is not taken from Fluidra.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Named as a wholesaler on the manufacturer's dealer search, with a street and a website. The company's own site was not opened.",
+          "limitations": "Do not treat the Speck listing as Fluidra's own catalogue.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "travelite",
+      "priority": "B",
+      "priorityReason": "Luggage brand with a trade contact for retailers. A single-brand supplier is still useful for bags and travel.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official B2B contact for retailers. No feed.",
+          "limitations": "Legal form was not on that page.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "apc-ncc",
+      "priority": "C",
+      "priorityReason": "Small leather-goods wholesaler since 1983, aimed at specialist shops. The web shop was not fully switched on. Still a real trade source for bags.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "B2B wholesaler site describes dealer prices after approval. The shop mail was not fully live on the day the page was opened.",
+          "limitations": "No API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "kippershobby",
+      "priority": "B",
+      "priorityReason": "Hobby wholesaler that accepts an order from one piece. Useful for small craft ranges and for the Netherlands.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Online wholesale registration and piece-level ordering are described. No API.",
+          "limitations": "Shipping outside the Netherlands is not stated.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hartmann",
+      "priority": "B",
+      "priorityReason": "Manufacturer selling disinfection, wound care, protective equipment and incontinence products to specialist trade.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "PUSH Order is documented as digital order and stock management for professional customers. No public base URL.",
+          "limitations": "Medical-device scope is unresolved.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bauerfeind",
+      "priority": "B",
+      "priorityReason": "Orthopaedic manufacturer that sells to medical dealers, with electronic ordering and stated same-day dispatch of warehouse goods.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer ordering by shop and by the wheel-it electronic system, with availability and order status.",
+          "limitations": "The electronic system is not given a public endpoint.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ankorstore",
+      "priority": "B",
+      "priorityReason": "European wholesale marketplace for independent brands. Goods come from the brands, not from one Ankorstore warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Marketplace with a stated category filter. No public API on the pages opened.",
+          "limitations": "The 33 countries are not named.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "orderchamp",
+      "priority": "B",
+      "priorityReason": "Independent European wholesale marketplace. Brands ship the goods. Useful where a category still has few specialist wholesalers.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Wholesale marketplace with named departments. Prices require an approved account. No API on the page.",
+          "limitations": "The shipping-country sentence was cut off in the fetch and is not used.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "unite-mercateo",
+      "priority": "B",
+      "priorityReason": "Business procurement marketplace covering several Buzzard categories at once. One operator, not one supplier per department.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "B2B procurement marketplace with named departments. No API on the homepage.",
+          "limitations": "A supplier behind Unite is not the same as Unite itself.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
     }
-  ]
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin"
 }

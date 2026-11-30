@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 2 update, 30 November 2026, 19:25 Europe/Berlin. A hostname is not a data-center country. No credential is stored.
+Phase 3 update, 30 November 2026, 19:40 Europe/Berlin. A channel is listed only when a page documents it. A shop login is not an API. A hostname is not a data-center country.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -92,8 +92,10 @@ Phase 2 update, 30 November 2026, 19:25 Europe/Berlin. A hostname is not a data-
 | `brandsdistribution` | Stock | PUBLIC_DOCUMENTED | https://www.brandsdistribution.com/en/cms/developers |
 | `brandsdistribution` | Account | ACCOUNT_REQUIRED | https://www.brandsdistribution.com/en/cms/developers |
 | `lyreco` | Punch-out | TECHNICAL_CONTACT_REQUIRED | https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite |
+| `lyreco` | JSON | OFFICIAL_CONFIRMATION_REQUIRED | https://lyreco-th-ebook.cld.bz/Lyreco-Procure-to-Pay-P2P-Suite-EN/3/ |
 | `lyreco` | Account | CONTRACT_REQUIRED | https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite |
 | `libri` | Catalogue data | TECHNICAL_CONTACT_REQUIRED | https://www.libri.de/de/fuer-den-handel/ |
+| `libri` | EDI | OFFICIAL_CONFIRMATION_REQUIRED | https://www.libri.de/de/fuer-den-handel/ |
 | `libri` | Account | ACCOUNT_REQUIRED | https://www.libri.de/de/fuer-den-handel/ |
 | `bunzl-continental-europe` | EDI | PUBLIC_DOCUMENTED | https://globaledigeeks.eu/wp-content/uploads/EDI-Trading-partner-data-sheet-1.53.pdf |
 | `bunzl-continental-europe` | SFTP | CONTRACT_REQUIRED | https://globaledigeeks.eu/wp-content/uploads/EDI-Trading-partner-data-sheet-1.53.pdf |
@@ -102,6 +104,7 @@ Phase 2 update, 30 November 2026, 19:25 Europe/Berlin. A hostname is not a data-
 | `noweda` | Account | CONTRACT_REQUIRED | https://www.noweda.de/industrie |
 | `zeg` | Account | ACCOUNT_REQUIRED | https://www.zeg.de/ueber-uns |
 | `sport-2000` | Order portal | ACCOUNT_REQUIRED | https://www.sport2000.de/haendler-werden |
+| `sport-2000` | EDI | OFFICIAL_CONFIRMATION_REQUIRED | https://www.sport2000.de/haendler-werden |
 | `sport-2000` | Account | CONTRACT_REQUIRED | https://www.sport2000.de/haendler-werden |
 | `slv` | Catalogue PDF | PUBLIC_DOCUMENTED | https://www.slv.com/en-gb/service/tools-resources/lighting-catalogues |
 | `uvex` | Portal | ACCOUNT_REQUIRED | https://www.uvex-safety-shop.de/de/home |
@@ -113,6 +116,37 @@ Phase 2 update, 30 November 2026, 19:25 Europe/Berlin. A hostname is not a data-
 | `viessmann` | Partner directory | PUBLIC_DOCUMENTED | https://www.viessmann.de/de/partner-vor-ort-suche.html |
 | `bsh-hausgeraete` | Supplier portal | ACCOUNT_REQUIRED | https://www.bsh-group.com/about-bsh/cooperation-platform/ |
 | `thommel` | Trade shop | ACCOUNT_REQUIRED | https://www.thommel.de/de/unternehmen/kontakte/site/ |
+| `wenko` | B2B shop | ACCOUNT_REQUIRED | https://www.wenko.com/de/b2b |
+| `wenko` | Product data | ACCOUNT_REQUIRED | https://www.wenko.com/de/b2b |
+| `wurm` | B2B shop | ACCOUNT_REQUIRED | https://wurm.com/grosshandel-fuer-wiederverkaeufer/ |
+| `wurm` | Dropshipping | ACCOUNT_REQUIRED | https://wurm.com/grosshandel-fuer-wiederverkaeufer/ |
+| `kaemingk` | Product data download | ACCOUNT_REQUIRED | https://www.kaemingk.com/de/purchasing/ |
+| `kaemingk` | B2B account | ACCOUNT_REQUIRED | https://www.kaemingk.com/de/purchasing/ |
+| `rayher` | Trade contact | TECHNICAL_CONTACT_REQUIRED | https://www.rayher.com/de/kontakt |
+| `ibena` | B2B shop | ACCOUNT_REQUIRED | https://b2b.ibena.shop/ |
+| `ibena` | Invoices | ACCOUNT_REQUIRED | https://b2b.ibena.shop/kontakt |
+| `bierbaum` | Trade supply | TECHNICAL_CONTACT_REQUIRED | https://www.bierbaum-gruppe.de/ |
+| `komsa` | Partner interfaces | TECHNICAL_CONTACT_REQUIRED | https://komsa.com/ |
+| `komsa` | Reseller-name delivery | ACCOUNT_REQUIRED | https://komsa.com/ |
+| `adam-hall` | B2B shop | ACCOUNT_REQUIRED | https://www.adamhall.com/shop/de |
+| `adam-hall` | Stock | ACCOUNT_REQUIRED | https://www.adamhall.com/shop/de |
+| `beauty-alliance` | Partner portal | CONTRACT_REQUIRED | https://beauty-alliance.de/category-management/ |
+| `schardt` | Consumer shop | PUBLIC_DOCUMENTED | https://schardt.com/ |
+| `behncke` | Dealer shop | ACCOUNT_REQUIRED | https://www.behncke.com/haendlerbereich |
+| `behncke` | Price list | ACCOUNT_REQUIRED | https://www.behncke.com/haendlerbereich |
+| `speck-pumps` | Product data | TECHNICAL_CONTACT_REQUIRED | https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler |
+| `speck-pumps` | Catalogue portal | ACCOUNT_REQUIRED | https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler |
+| `fluidra-de` | Own catalogue | OFFICIAL_CONFIRMATION_REQUIRED | https://www.fluidra.de |
+| `travelite` | Trade contact | TECHNICAL_CONTACT_REQUIRED | https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/ |
+| `apc-ncc` | B2B shop | ACCOUNT_REQUIRED | https://www.apc-ncc.de/ |
+| `kippershobby` | Wholesale shop | ACCOUNT_REQUIRED | https://www.kippershobby.nl/de/marken/prym/ |
+| `hartmann` | PUSH Order | ACCOUNT_REQUIRED | https://www.hartmann.info/de-de/kundenloesungen/fachhandel |
+| `hartmann` | Catalogue download | PUBLIC_DOCUMENTED | https://www.hartmann.info/de-de/kundenloesungen/fachhandel |
+| `bauerfeind` | Dealer shop | ACCOUNT_REQUIRED | https://www.bauerfeind.de/de/kundenservice |
+| `bauerfeind` | Electronic ordering | ACCOUNT_REQUIRED | https://www.bauerfeind.de/de/kundenservice |
+| `ankorstore` | Marketplace order | ACCOUNT_REQUIRED | https://www.ankorstore.com/company/about-us |
+| `orderchamp` | Marketplace order | ACCOUNT_REQUIRED | https://www.orderchamp.com/ |
+| `unite-mercateo` | Procurement shop | ACCOUNT_REQUIRED | https://www.mercateo.com/ |
 
-Capabilities left at NOT_FOUND or UNKNOWN stay in `data/research/buzzard-supplier-technical-capabilities.json` and are not repeated here.
+Capabilities left at NOT_FOUND stay in `data/research/buzzard-supplier-technical-capabilities.json`.
 

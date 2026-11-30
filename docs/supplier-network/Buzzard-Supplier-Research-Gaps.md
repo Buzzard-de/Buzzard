@@ -1,25 +1,25 @@
 # Buzzard supplier research gaps
 
-Phase 2, 30 November 2026, 19:25 Europe/Berlin. Open gaps: **20**.
+Phase 3, 30 November 2026, 19:40 Europe/Berlin. Open gaps: **20**.
 
-- **G01.** 17 main categories still have no independent operator counted.
-- **G02.** 26 main categories have one or two operators, below the floor of three.
-- **G03.** No main category has ten verified candidates.
-- **G04.** Level 2 and level 3 shop nodes still have no supplier mapping.
-- **G05.** Of 1,350 EU-27 cells, 1329 remain NOT_VERIFIED. None is marked SHIPPING_ONLY because a ship-to claim was not separately evidenced.
-- **G06.** No data-center or API origin country is publicly verified. Hostnames are not server countries. Bunzl's EDI kit says Bunzl will never be the server; that is a connection role, not a region.
-- **G07.** Warehouse street addresses are verified only for Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld and ZEG names a Cologne central warehouse without a street.
-- **G08.** Farnell LG1/Liege and GB1/UK remain sample fields in API documentation, not a warehouse census.
-- **G09.** The European TecDoc base URL is still unpublished in the opened pages. The China OneDB host is not the EU endpoint.
-- **G10.** BigBuy, Qogita and Icecat remain unassigned to Buzzard categories because their taxonomies or brand lists were not downloaded.
-- **G11.** A Thomann music-trade search returned Thommel I&H GmbH, a security wholesaler. No music wholesaler was verified. Paul Lange was not added: the search synthesis mentioned it, and the result links did not.
-- **G12.** Pool brands on the BSW association list, including Fluidra/Zodiac addresses, were not counted. Their own wholesale pages were not opened.
-- **G13.** Berner says 21 countries and twelve logistics centres, and Bunzl says 18 countries. The names were not on the pages used, so those sentences are not country coverage.
-- **G14.** AGRAVIS textiles are not mapped to fashion. The wholesale page does not say apparel versus home textiles.
-- **G15.** Shop-to-master mapping drift from phase 1 is unchanged: retired codes bz.20, bz.25 and bz.26 are still referenced by the mapping file, and bz.49, bz.50, bz.51, bz.52 and bz.53 have no mapping row.
-- **G16.** GCC and Egypt are still absent from data/buzzard_europe_countries.json and were not added. Configured markets remain 42.
-- **G17.** Commercial scores, compliance scores and final scores are null. A technical score is not an approval.
-- **G18.** No live API call, account, order or credential test was performed.
-- **G19.** Pharmaceutical supply at NOWEDA is documented for member pharmacies. Buzzard has no authority to purchase medicines, and none was requested.
-- **G20.** Phase-1 Inter Cars adapter still does not call the documented Inter Cars host.
+- **G01.** Luxury and collectibles still has no sourced operator. Grey-market importers were not added.
+- **G02.** 31 categories remain under three independent operators.
+- **G03.** No category has ten operators.
+- **G04.** BigBuy taxonomy endpoint is documented and was not called. The sample category in the public guide is camping and was not mapped.
+- **G05.** Icecat CategoriesList requires authentication. The manual's Notebooks example is not a Buzzard map. An unauthenticated download is documented as 401.
+- **G06.** Qogita is mapped only from the homepage statement beauty and health. The category slug list and the GTIN export were not downloaded.
+- **G07.** Hauck Retail GmbH and roba Baumann GmbH were opened and not counted. The pages are a consumer shop and a legal notice.
+- **G08.** Märklin's dealer search was opened. It does not publish wholesale terms, so Märklin is not a supplier record.
+- **G09.** Samsonite and Picard appear on a promotional-goods association list and on retailer sites. Their own trade terms were not opened.
+- **G10.** Fluidra Deutschland is recorded from Speck's dealer search. fluidra.de was not opened.
+- **G11.** KOMSA, Rayher, Wurm, travelite, APC-NCC, KippersHobby, Hartmann and Bauerfeind still lack a legal form or a street on the pages used.
+- **G12.** Server and API origin countries remain unverified for every supplier, including the new ones.
+- **G13.** Medical, cosmetic, children's-product and pool-chemical compliance is not cleared per SKU.
+- **G14.** Ankorstore, Orderchamp and Unite name departments. Their product files were not downloaded, so the maps stay at homepage level.
+- **G15.** Level 2 and level 3 shop nodes still have no supplier mapping.
+- **G16.** The 42-market file was not changed. GCC and Egypt stay absent.
+- **G17.** No live call, account, order or credential test was run.
+- **G18.** The Inter Cars adapter remains a sandbox stub and does not call the documented host.
+- **G19.** European TecDoc base URL remains unpublished in the opened pages.
+- **G20.** Body care has only the beauty-alliance range. A dedicated body-care factory wholesaler was not opened.
 

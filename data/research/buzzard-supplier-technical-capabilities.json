@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v2",
+  "schema": "buzzard.supplier-technical-capabilities.research.v3",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -2162,6 +2162,627 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "wenko",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.wenko.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "Product data is inside the trade customer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "No API reference on the page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Product data",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "The trade area is described as a place to view product data.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "wurm",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "wurm.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Prices appear after registration.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Dropshipping",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Direct dispatch to end customers is offered with fulfillment partner Vonexio when conditions are met.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kaemingk",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.kaemingk.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Product data download",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "Your Kaemingk offers product information and media downloads.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "B2B account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "A registered company and VAT id are required.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "rayher",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.rayher.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.rayher.com/de/kontakt",
+          "confirms": "Trade assortment questions go through the contact channel.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.rayher.com/de/unternehmen",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ibena",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "b2b.ibena.shop",
+        "ibena.shop"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "Dealer login after a company check.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Invoices",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/kontakt",
+          "confirms": "Orders and documents are in the customer account.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bierbaum",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.bierbaum-gruppe.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade supply",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "The site describes supply to trade and industry, not a public shop.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "komsa",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "komsa.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Partner interfaces",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Schnittstellenanbindung is named without a protocol.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Reseller-name delivery",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Logistics can deliver in the partner's name.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "adam-hall",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.adamhall.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Dealer shop. The 2025 brochure says it shows real-time stock and personal prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Stock",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Real-time stock is a shop function in the brochure.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "beauty-alliance",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "beauty-alliance.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Partner portal",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "Conditions and bonuses are handled in a partner portal for members.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "schardt",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "schardt.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://schardt.com/",
+          "confirms": "The shop accepts consumer orders. That is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade terms",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://schardt.com/Wir-ueber-uns",
+          "confirms": "No dealer price list on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "behncke",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.behncke.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "Specialist dealers can order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Price list",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "A trade price list is published for the dealer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "speck-pumps",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "badu.de",
+        "www.speck-pumps.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Product data",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "Data and images through Open Datacheck in the usual formats.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Catalogue portal",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "OXOMI e-paper portal.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://badu.de/de/badu/privat/grosshaendler",
+          "confirms": "No Speck-hosted API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fluidra-de",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.fluidra.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Own catalogue",
+          "status": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "sourceUrl": "https://www.fluidra.de",
+          "confirms": "The domain is the one Speck publishes. The site itself was not opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "travelite",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.travelite.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "B2B form for conditions and assortment.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "apc-ncc",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.apc-ncc.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "Dealer account after a company check. Mail signup was not fully live.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kippershobby",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.kippershobby.nl"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Wholesale shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "Retailers register and order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hartmann",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.hartmann.info"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "PUSH Order",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "Digital order and stock management for practices and care sites.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Catalogue download",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "Brochures and downloads are offered. File format not stated.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bauerfeind",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.bauerfeind.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Online shop with availability and order status.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Electronic ordering",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "wheel-it is named as an electronic order system.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Tracking",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Order status is named. Carrier tracking is not.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ankorstore",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.ankorstore.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "Retailers order from brands. A public API was not on this page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "No API reference on the page opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "orderchamp",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.orderchamp.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "Approved businesses see prices and order from brands.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "unite-mercateo",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "hostnamesDocumented": [
+        "www.mercateo.com"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Procurement shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "Offer is for companies and freelancers. Prices shown as net.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ]
     }
-  ]
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin"
 }

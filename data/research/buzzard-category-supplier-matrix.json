@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v2",
+  "schema": "buzzard.category-supplier-matrix.research.v3",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 36,
-  "categoriesWithTwoOrMoreIndependentCandidates": 13,
-  "categoriesMeetingTheFloorOfThree": 7,
+  "supplierRecords": 57,
+  "categoriesWithTwoOrMoreIndependentCandidates": 35,
+  "categoriesMeetingTheFloorOfThree": 18,
   "categoriesReachingTen": 0,
   "rows": [
     {
@@ -72,7 +72,7 @@
       "slug": "garten-gartenbau",
       "name": "Garten & Gartenbau",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -84,12 +84,23 @@
           "role": "wholesaler",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "garden-furniture-and-planters",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
         "agravis"
       ],
-      "secondary": [],
+      "secondary": [
+        "kaemingk"
+      ],
       "backup": []
     },
     {
@@ -98,7 +109,7 @@
       "slug": "werkzeuge-werkstatt",
       "name": "Werkzeuge & Werkstatt",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -137,6 +148,15 @@
           "role": "manufacturer",
           "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -145,7 +165,8 @@
         "hilti"
       ],
       "secondary": [
-        "berner-group"
+        "berner-group",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -155,7 +176,7 @@
       "slug": "heimwerken-bau-konstruktion",
       "name": "Heimwerken, Bau & Konstruktion",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -194,6 +215,15 @@
           "role": "wholesale-to-markets",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "building-services",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -201,7 +231,8 @@
         "agravis"
       ],
       "secondary": [
-        "berner-group"
+        "berner-group",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -210,13 +241,25 @@
       "num": 5,
       "slug": "haus-haushalt",
       "name": "Haus & Haushalt",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer-trade-shop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "wenko"
+      ],
       "backup": []
     },
     {
@@ -250,13 +293,55 @@
       "num": 7,
       "slug": "wohndekoration",
       "name": "Wohndekoration",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "decoration-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "seasonal-home-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "home-interior-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "home-and-living",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "wurm",
+        "kaemingk",
+        "ankorstore",
+        "orderchamp"
+      ],
       "backup": []
     },
     {
@@ -264,13 +349,36 @@
       "num": 8,
       "slug": "heimtextilien",
       "name": "Heimtextilien",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
-      "primary": [],
-      "secondary": [],
+      "candidates": [
+        {
+          "supplierId": "ibena",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-textile-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "bierbaum",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bedding-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "ibena"
+      ],
+      "secondary": [
+        "bierbaum"
+      ],
       "backup": []
     },
     {
@@ -278,8 +386,8 @@
       "num": 9,
       "slug": "kueche-kochen",
       "name": "Küche & Kochen",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -291,11 +399,31 @@
           "role": "manufacturer",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "kitchen-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "kitchen-and-dining",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "nobilia"
+        "nobilia",
+        "wenko",
+        "orderchamp"
       ],
       "backup": []
     },
@@ -305,7 +433,7 @@
       "slug": "bad-sanitaer",
       "name": "Bad & Sanitär",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -317,11 +445,21 @@
           "role": "bathroom-planning",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "bathroom-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "nobilia"
+        "nobilia",
+        "wenko"
       ],
       "backup": []
     },
@@ -331,7 +469,7 @@
       "slug": "reinigung-hauspflege",
       "name": "Reinigung & Hauspflege",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -361,6 +499,24 @@
           "role": "manufacturer",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "bierbaum",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cleaning-cloth-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "cleaning",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -368,7 +524,9 @@
       ],
       "secondary": [
         "berner-group",
-        "werner-mertz"
+        "werner-mertz",
+        "bierbaum",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -377,8 +535,8 @@
       "num": 12,
       "slug": "elektronik-unterhaltungselektronik",
       "name": "Elektronik & Unterhaltungselektronik",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -399,13 +557,23 @@
           "role": "marketplace-seller-api",
           "integrationStatus": "DOCUMENTED",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "electronics",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
         "farnell-element14"
       ],
       "secondary": [
-        "conrad-seller-mirakl"
+        "conrad-seller-mirakl",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -415,7 +583,7 @@
       "slug": "computer-it",
       "name": "Computer & IT",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -445,6 +613,15 @@
           "role": "distributor",
           "integrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "hardware-and-software",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -452,7 +629,9 @@
         "ingram-micro",
         "also"
       ],
-      "secondary": [],
+      "secondary": [
+        "unite-mercateo"
+      ],
       "backup": []
     },
     {
@@ -460,13 +639,36 @@
       "num": 14,
       "slug": "mobil-telekommunikation",
       "name": "Mobil & Telekommunikation",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
-      "primary": [],
-      "secondary": [],
+      "candidates": [
+        {
+          "supplierId": "komsa",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "mobile-and-connectivity-distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "telecommunications",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "komsa"
+      ],
+      "secondary": [
+        "unite-mercateo"
+      ],
       "backup": []
     },
     {
@@ -475,7 +677,7 @@
       "slug": "smart-home-sicherheit",
       "name": "Smart Home & Sicherheit",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -487,9 +689,20 @@
           "role": "regional-distributor",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "komsa",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "smart-home-devices",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
-      "primary": [],
+      "primary": [
+        "komsa"
+      ],
       "secondary": [],
       "backup": [
         "thommel"
@@ -526,8 +739,8 @@
       "num": 17,
       "slug": "mode-bekleidung",
       "name": "Mode & Bekleidung",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -539,11 +752,31 @@
           "role": "dropshipping",
           "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "fashion-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "fashion",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "brandsdistribution"
+        "brandsdistribution",
+        "ankorstore",
+        "orderchamp"
       ],
       "backup": []
     },
@@ -578,27 +811,92 @@
       "num": 19,
       "slug": "taschen-koffer-accessoires",
       "name": "Taschen, Koffer & Accessoires",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "priority": "B",
+          "supplierType": "brand-owner",
+          "confidence": "HIGH",
+          "role": "luggage-brand",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "apc-ncc",
+          "priority": "C",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "bag-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
-      "backup": []
+      "secondary": [
+        "travelite"
+      ],
+      "backup": [
+        "apc-ncc"
+      ]
     },
     {
       "masterCode": "bz.21",
       "num": 20,
       "slug": "beauty-kosmetik",
       "name": "Beauty & Kosmetik",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "qogita",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "beauty-wholesale-marketplace",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "beauty-alliance",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "beauty-buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "cosmetics-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "qogita",
+        "beauty-alliance",
+        "ankorstore",
+        "orderchamp"
+      ],
       "backup": []
     },
     {
@@ -606,13 +904,25 @@
       "num": 21,
       "slug": "koerperpflege",
       "name": "Körperpflege",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "beauty-alliance",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "body-care-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "beauty-alliance"
+      ],
       "backup": []
     },
     {
@@ -620,13 +930,55 @@
       "num": 22,
       "slug": "gesundheit-wellness",
       "name": "Gesundheit & Wellness",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "qogita",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-wholesale-marketplace",
+          "integrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "medical-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "bauerfeind",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "orthopaedic-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "qogita",
+        "hartmann",
+        "bauerfeind",
+        "orderchamp"
+      ],
       "backup": []
     },
     {
@@ -634,8 +986,8 @@
       "num": 23,
       "slug": "apotheke-medizinprodukte",
       "name": "Apotheke & Medizinprodukte",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -656,13 +1008,34 @@
           "role": "pharmaceutical-wholesaler",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "medical-devices",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "medical-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
         "bunzl-continental-europe",
         "noweda"
       ],
-      "secondary": [],
+      "secondary": [
+        "hartmann",
+        "unite-mercateo"
+      ],
       "backup": []
     },
     {
@@ -670,14 +1043,48 @@
       "num": 24,
       "slug": "baby-kinderzimmer",
       "name": "Baby & Kinderzimmer",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
-      "primary": [],
-      "secondary": [],
-      "backup": []
+      "candidates": [
+        {
+          "supplierId": "ibena",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "baby-bedding",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "schardt",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "children-furniture-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "kids-and-baby",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "ibena"
+      ],
+      "secondary": [
+        "orderchamp"
+      ],
+      "backup": [
+        "schardt"
+      ]
     },
     {
       "masterCode": "bz.28",
@@ -788,13 +1195,35 @@
       "num": 29,
       "slug": "hobby-freizeit",
       "name": "Hobby & Freizeit",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "hobby-and-diy-materials",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "kippershobby",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "hobby-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "rayher",
+        "kippershobby"
+      ],
       "backup": []
     },
     {
@@ -802,12 +1231,24 @@
       "num": 30,
       "slug": "musik-musikinstrumente",
       "name": "Musik & Musikinstrumente",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
-      "primary": [],
+      "candidates": [
+        {
+          "supplierId": "adam-hall",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pro-audio-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "adam-hall"
+      ],
       "secondary": [],
       "backup": []
     },
@@ -853,8 +1294,8 @@
       "num": 32,
       "slug": "buero-schule-schreibwaren",
       "name": "Büro, Schule & Schreibwaren",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -866,11 +1307,31 @@
           "role": "distributor",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "office-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "lyreco"
+        "lyreco",
+        "orderchamp",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -1000,7 +1461,7 @@
       "slug": "arbeitskleidung-arbeitsschutz",
       "name": "Arbeitskleidung & Arbeitsschutz",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 6,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1039,6 +1500,24 @@
           "role": "manufacturer",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "protective-equipment",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "workwear-and-safety",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -1047,7 +1526,9 @@
       "secondary": [
         "berner-group",
         "lyreco",
-        "uvex"
+        "uvex",
+        "hartmann",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -1056,13 +1537,25 @@
       "num": 37,
       "slug": "reisen-mobilitaet",
       "name": "Reisen & Mobilität",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 1,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "priority": "B",
+          "supplierType": "brand-owner",
+          "confidence": "MEDIUM",
+          "role": "travel-luggage",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "travelite"
+      ],
       "backup": []
     },
     {
@@ -1071,7 +1564,7 @@
       "slug": "geschenke-blumen-anlaesse",
       "name": "Geschenke, Blumen & Anlässe",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1083,11 +1576,21 @@
           "role": "promotional",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "gift-and-florist-supply",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "ravensburger"
+        "ravensburger",
+        "wurm"
       ],
       "backup": []
     },
@@ -1096,13 +1599,35 @@
       "num": 39,
       "slug": "kunsthandwerk-naehen-diy",
       "name": "Kunsthandwerk, Nähen & DIY",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "craft-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "kippershobby",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "sewing-and-craft-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "rayher",
+        "kippershobby"
+      ],
       "backup": []
     },
     {
@@ -1111,7 +1636,7 @@
       "slug": "beleuchtung-lampen",
       "name": "Beleuchtung & Lampen",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1123,9 +1648,20 @@
           "role": "manufacturer",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "adam-hall",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "stage-and-installation-lighting",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
-      "primary": [],
+      "primary": [
+        "adam-hall"
+      ],
       "secondary": [
         "slv"
       ],
@@ -1137,7 +1673,7 @@
       "slug": "heizung-klima-energie",
       "name": "Heizung, Klima & Energie",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1149,9 +1685,20 @@
           "role": "manufacturer",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "speck-pumps",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "heating-and-pressure-pumps",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
-      "primary": [],
+      "primary": [
+        "speck-pumps"
+      ],
       "secondary": [
         "viessmann"
       ],
@@ -1162,27 +1709,82 @@
       "num": 42,
       "slug": "pool-spa-wellness-ausstattung",
       "name": "Pool, Spa & Wellness-Ausstattung",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
-      "primary": [],
+      "candidates": [
+        {
+          "supplierId": "behncke",
+          "priority": "A",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pool-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "speck-pumps",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pool-pump-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "fluidra-de",
+          "priority": "C",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "pool-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
+      "primary": [
+        "behncke",
+        "speck-pumps"
+      ],
       "secondary": [],
-      "backup": []
+      "backup": [
+        "fluidra-de"
+      ]
     },
     {
       "masterCode": "bz.46",
       "num": 43,
       "slug": "saisonale-festtagsartikel",
       "name": "Saisonale & Festtagsartikel",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "BELOW_MINIMUM",
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "seasonal-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "seasonal-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "wurm",
+        "kaemingk"
+      ],
       "backup": []
     },
     {
@@ -1204,13 +1806,45 @@
       "num": 45,
       "slug": "allgemeine-produkte-marktplatz",
       "name": "Allgemeine Produkte & Marktplatz",
-      "researchStatus": "NOT_ADEQUATELY_RESEARCHED",
-      "independentCandidateCount": 0,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "procurement-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
+        }
+      ],
       "primary": [],
-      "secondary": [],
+      "secondary": [
+        "ankorstore",
+        "orderchamp",
+        "unite-mercateo"
+      ],
       "backup": []
     },
     {
@@ -1281,7 +1915,7 @@
       "slug": "verpackung-versand",
       "name": "Verpackung & Versand",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1293,11 +1927,21 @@
           "role": "distributor",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "packaging",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "ratioform"
+        "ratioform",
+        "unite-mercateo"
       ],
       "backup": []
     },
@@ -1364,5 +2008,8 @@
       ],
       "backup": []
     }
-  ]
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "independentOperatorCount": 57,
+  "regionalOperationalProviderNote": "Kaemingk is one operator with three named companies. Würth, Hoffmann, BERNER, ZEG and the other phase-2 groups stay one operator each."
 }

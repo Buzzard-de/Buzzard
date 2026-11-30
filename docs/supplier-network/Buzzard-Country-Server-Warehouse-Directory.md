@@ -1,17 +1,16 @@
 # Buzzard country, server and warehouse directory
 
-Phase 2 update, 30 November 2026, 19:25 Europe/Berlin.
+Phase 3 update, 30 November 2026, 19:40 Europe/Berlin.
 
 | Fact | Result |
 | --- | --- |
-| Server or data-center country | 0 verified. Every record remains SERVER_LOCATION_NOT_PUBLICLY_VERIFIED. |
-| Operating warehouse with a street address | Thommel I&H GmbH publishes pickup counters at Bleicherstraße 32, 88212 Ravensburg and Heuriedweg 34-36, 88131 Lindau. |
-| Warehouse city without a street | Libri GmbH: Bad Hersfeld. ZEG: central warehouse in Cologne, stated as 60,000 sqm. |
-| Legal addresses that are not warehouses | NOWEDA, Heinrich-Strunk-Straße 77, 45143 Essen. SPORT 2000 GmbH, Nord-West-Ring-Straße 11, 63533 Mainhausen. IDT S.p.A., Via Quittengo 35, Turin. |
-| Sample API fields, not a site census | Farnell documentation example labels LG1/Liege and GB1/UK. |
-| Named logistics networks without country names | BERNER Group: twelve countries. Bunzl Continental Europe: 18 countries. Neither list was on the page used. |
-| API storefront parameters | Farnell storeInfo.id list from phase 1. Unchanged, and still not a warehouse. |
-| CDN | Icecat says live.icecat.biz uses a CDN from 18 November 2026. Cities are not listed. |
+| Server, API origin, cloud region, CDN region | 0 verified. Every record remains SERVER_LOCATION_NOT_PUBLICLY_VERIFIED. |
+| New legal-entity streets | WENKO, Hilden. Wurm, Cologne. Kaemingk B.V., Aalten. Kaemingk GmbH, Schwarzenbek. Kaemingk N.V., Oudenaarde. IBENA, Bocholt. Bierbaum, Borken. Adam Hall GmbH, Neu-Anspach. beauty alliance, Leverkusen. unidice GmbH / Schardt, Mitwitz. BEHNCKE, Hohenbrunn. KippersHobby, Zwolle. |
+| Warehouse or dispatch with a street | Bierbaum describes dispatch and a 12,000-pallet high-bay store at the Borken plant. Kaemingk's careers page names dispatch at the Aalten headquarters. Neither is a separate proven distribution centre. |
+| City only | WENKO high-bay warehouse in Hückelhoven. Speck, Neunkirchen am Sand, street not taken from the association directory. |
+| Address from another company's dealer list | Fluidra Deutschland GmbH, Bauhofstraße 18, 63762 Großostheim, on Speck's dealer search. fluidra.de was not opened. |
+| Not a warehouse | beauty alliance in Leverkusen is a buying-group office. Kaemingk's German and Belgian addresses are an office and a showroom. |
+| Phase 2 streets that remain | Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld. ZEG names Cologne without a street. |
 
-Bunzl's EDI kit dated 17 April 2026 says Bunzl will never be the server. That sentence separates the EDI role from an origin-server country.
+EU-27 cells: 1,350. Presence: NOT_VERIFIED 1306, PARTIALLY_VERIFIED 19, VERIFIED 25. A VERIFIED cell is a street for that country. It is not a warehouse and not a ship-to list.
 

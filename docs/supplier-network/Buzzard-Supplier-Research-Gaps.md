@@ -1,17 +1,16 @@
 # Buzzard supplier research gaps
 
-Phase 6, 30 November 2026, 20:04 Europe/Berlin.
+Phase 7, 30 November 2026, 20:11 Europe/Berlin.
 
-- **G01.** Size, fame and a missing API are not filters. The four former single-operator categories now have an alternative. None is approved.
-- **G02.** One operator remains in no category. Categories still under three are listed.
-- **G03.** No category has ten operators.
-- **G04.** No GTIN was retrieved. Weber model numbers are a conformity list. Zojirushi names are model names. LocknLock's 2026 PDFs were not downloaded.
-- **G05.** BigBuy, Qogita and Icecat still have no credential. No call was made.
-- **G06.** No API server country was verified. Delsey names Shopify in Ottawa. That is the platform company, not a probed origin.
-- **G07.** Global records were added for Switzerland, the United Kingdom, Japan, the United States and South Korea. China, India, Türkiye, Vietnam, Thailand, Indonesia, Taiwan, Australia, New Zealand and Canada still have no sourcing record from an official page opened in this phase.
-- **G08.** EU street cells were added for Italy and Austria. Most EU countries still have no verified local seat.
-- **G09.** JAKO confirms FCA delivery at its Mulfingen address. Other new minimum orders and dropshipping terms stay UNKNOWN.
-- **G10.** Victorinox publishes two UIDs. They were not merged into a false single registration.
-- **G11.** Swarovski's partner list was not turned into extra suppliers. Luxury still has no retrieved SKU.
-- **G12.** Shop levels 2 and 3 stay unmapped. Markets stay at 42.
-- **G13.** No live call, account, order or licence purchase was made.
+- **G01.** One public catalogue PDF was retrieved: the LocknLock 2022 container file. Its item codes are not GTINs. The 2026 LocknLock files were not opened.
+- **G02.** No GTIN, EAN or UPC was read. Model numbers for Haier, Breville and Danby are model numbers.
+- **G03.** No product was mapped onto a Buzzard shop record. No live connection was tested.
+- **G04.** BigBuy, Qogita and Icecat still have no credential. No call was made.
+- **G05.** Thailand still has no sourcing record. A clean official page was not opened.
+- **G06.** Categories that still have exactly two operators. `bz.08`, `bz.10`, `bz.14`, `bz.22`, `bz.28`, `bz.32`, `bz.33`, `bz.34`, `bz.36`, `bz.37`, `bz.41`, `bz.46`, `bz.52`, `bz.50`.
+- **G07.** Fisher & Paykel model codes are on an NSF list. That list was not treated as a retrieved manufacturer catalogue.
+- **G08.** Minh Long prints two different address wordings. Maspion prints two factory postal codes. Neither was guessed away.
+- **G09.** Consumer prices in yuan, lira, dong and pounds were not recorded as wholesale prices. Dropshipping stays NOT_FOUND.
+- **G10.** The Netherlands gained a Giant legal-entity cell. Most EU countries still have no verified local street. Lelystad is not described as stock.
+- **G11.** No API server country was verified. Danby's 'printed in China' line is not a factory address.
+- **G12.** Shop levels 2 and 3 stay unmapped. Markets stay at 42. No supplier was approved.

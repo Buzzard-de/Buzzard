@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v6",
+  "schema": "buzzard.supplier-country-coverage.research.v7",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -19566,18 +19566,27 @@
       "masterCode": "bz.49",
       "slug": "fahrrad-e-bike",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "giant",
+          "presenceStatus": "VERIFIED",
+          "note": "Giant Europe B.V., Pascallaan 66, 8218 NJ Lelystad. The page does not call it a warehouse."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
@@ -35260,5 +35269,6 @@
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
   "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier.",
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
-  "globalSourcingIsSeparate": "Suppliers in Switzerland, the United Kingdom, Japan, the United States and South Korea are sourcing records. They do not create an EU local-presence cell unless a separate EU street is published."
+  "globalSourcingIsSeparate": "China, India, Türkiye, Taiwan, Vietnam, Australia, New Zealand, Indonesia and Canada are sourcing countries. Only a published EU street creates an EU cell.",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
 }

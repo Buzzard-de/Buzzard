@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v6",
+  "schema": "buzzard.supplier-registry.research.v7",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 80,
+  "candidateCount": 89,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -866,7 +866,8 @@
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded.",
-        "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded."
+        "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded.",
+        "phase7": "Still no credential. No Open Icecat file was downloaded."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2125,7 +2126,8 @@
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made.",
-        "phase6": "Still no credential. Public documentation only. No call. Example products were not imported."
+        "phase6": "Still no credential. Public documentation only. No call. Example products were not imported.",
+        "phase7": "Still no credential. No call. No catalogue retrieved."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2384,7 +2386,8 @@
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
         "phase5": "Credential still absent. catalog:read was not used. No account was created.",
-        "phase6": "Still no credential. catalog:read was not used. No account was created."
+        "phase6": "Still no credential. catalog:read was not used. No account was created.",
+        "phase7": "Still no credential. catalog:read was not used."
       }
     },
     {
@@ -10625,7 +10628,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "ONE_PUBLIC_PDF_RETRIEVED",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -10641,7 +10644,8 @@
         "FINAL_SUPPLIER_SCORE": null
       },
       "unresolved": [
-        "The 2026 PDFs were not opened, so no SKU from them is recorded."
+        "The 2026 PDFs were not opened, so no SKU from them is recorded.",
+        "No GTIN in the retrieved PDF. The 2026 files were not downloaded."
       ],
       "complianceNotes": [],
       "regionalOperationalProviders": [],
@@ -10686,20 +10690,23 @@
       },
       "productFamilies": [
         {
-          "name": "Four-side locking container, Classic",
-          "identifiers": "NOT_RETRIEVED"
+          "name": "Classic",
+          "itemCodesSample": [
+            "HPL808H",
+            "HPL805",
+            "HPL809",
+            "HPL806",
+            "HPL807",
+            "HPL810",
+            "HPL811"
+          ],
+          "identifierType": "MANUFACTURER_ITEM_CODE",
+          "gtin": "NOT_FOUND",
+          "source": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf"
         },
         {
           "name": "Bisfree Modular",
-          "identifiers": "NOT_RETRIEVED"
-        },
-        {
-          "name": "Top Class glass container",
-          "identifiers": "NOT_RETRIEVED"
-        },
-        {
-          "name": "Metro mug",
-          "identifiers": "NOT_RETRIEVED"
+          "identifiers": "NOT_IN_THE_RETRIEVED_CLASSIC_SECTION"
         }
       ],
       "catalogLinksNotRetrieved": [
@@ -10709,11 +10716,12 @@
         "supplierIdentified": true,
         "productCategoryConfirmed": true,
         "productRangeConfirmed": true,
-        "productIdentifiersConfirmed": false,
-        "catalogRetrieved": false,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": true,
         "productMappingCompleted": false,
         "commercialTermsConfirmed": false,
-        "technicalIntegrationVerified": false
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
       },
       "warehouses": [
         {
@@ -10764,7 +10772,23 @@
           "confirms": "Links exist. Files were not retrieved.",
           "unconfirmed": ""
         }
-      ]
+      ],
+      "catalogRetrieval": {
+        "retrieved": [
+          {
+            "url": "https://www.locknlock.com/kor/image/common/file/catalog/2204_container_MOB.pdf",
+            "title": "LocknLock container catalogue, mobile PDF dated in the filename as 2204",
+            "status": "TEXT_RETRIEVED",
+            "contains": "Classic item codes such as HPL808H, HPL805, HPL809, HPL806, HPL807, HPL810 and HPL811. HPL810 and HPL811 are printed as 151×108×69 mm, carton 24 pieces."
+          }
+        ],
+        "notRetrieved": [
+          "https://www.locknlock.com/eng/product/catalog"
+        ],
+        "blocker": "The 2026 cookware, container and beverageware downloads were not opened."
+      },
+      "identifierType": "MANUFACTURER_ITEM_CODE",
+      "commercialNote": "A carton quantity in the PDF is a pack size. It is not a minimum order."
     },
     {
       "priority": "B",
@@ -10905,6 +10929,1212 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN. The yuan figure is a consumer reference price."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_NUMBER",
+      "id": "haier",
+      "legalName": "Haier Smart Home Co., Ltd.",
+      "sourcingCountry": "CN",
+      "euLocalPresence": null,
+      "website": "https://www.haier.com/cn/",
+      "headquarters": "Haier Information Industrial Park, No. 1 Haier Road, Qingdao, Shandong, China.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Chinese appliance maker. One model page was read. Not an approved supplier.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "home-appliances"
+        }
+      ],
+      "sizeEvidence": "Not stated on the pages read.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed company. Not recorded as a family business."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_PUBLISHED",
+        "consumerPrice": "A reference price in yuan is on the product page. It is not a wholesale price."
+      },
+      "productFamilies": [
+        {
+          "name": "547-litre French-door refrigerator",
+          "model": "BCD-547WGHTDEDSHU1",
+          "identifierType": "MODEL_NUMBER",
+          "gtin": "NOT_FOUND",
+          "specsRead": "830×1850×637 mm. Refrigeration 307 L, freezer 201 L, variable 39 L. Page update printed as 2026-09-10."
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.haier.com/cn/",
+          "title": "Haier China",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Qingdao address on Haier Road.",
+          "unconfirmed": "A plant street separate from the park."
+        },
+        {
+          "url": "https://www.haier.com/cooling/20260225_287260.shtml",
+          "title": "Haier refrigerator page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Model BCD-547WGHTDEDSHU1 and the specifications above.",
+          "unconfirmed": "A GTIN and a wholesale price."
+        },
+        {
+          "url": "https://smart-home.haier.com/en/gsgk/",
+          "title": "Haier corporate facts",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Refrigerators, washing machines, air conditioners, water heaters and kitchen appliances.",
+          "unconfirmed": "A catalogue file."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public product page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.haier.com/cooling/20260225_287260.shtml",
+          "confirms": "One model. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No furniture model number was copied from the annual report."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "Head office printed as 3rd Floor, Chromium Building, CTS 106/1-5, Powai, Mumbai 400072.",
+        "Contact page also prints Nilkamal House, Plot 77/78, Street 14, MIDC Andheri East, Mumbai 400093."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "NONE",
+      "id": "nilkamal",
+      "legalName": "Nilkamal Limited. CIN L25209DN1985PLC000162.",
+      "sourcingCountry": "IN",
+      "euLocalPresence": null,
+      "website": "https://nilkamal.com/",
+      "headquarters": "Registered office and works: Survey No. 354/2 and 354/3, Near Rakholi Bridge, Silvassa-Khanvel Road, Vasona, Silvassa 396230, India.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Indian furniture and packaging maker. Product families are named. No model list was retrieved.",
+      "categories": [
+        {
+          "masterCode": "bz.06",
+          "slug": "moebel-wohnen",
+          "confidence": "HIGH",
+          "role": "furniture-manufacturer"
+        },
+        {
+          "masterCode": "bz.53",
+          "slug": "verpackung-versand",
+          "confidence": "MEDIUM",
+          "role": "rigid-packaging-and-bubbleguard"
+        }
+      ],
+      "sizeEvidence": "Not a headcount. Share structure was not copied.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "ENQUIRY_EMAIL_PUBLISHED",
+        "retailerRegistration": "TECHNICAL_CONTACT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "furniture.enquiry@nilkamal.com is published. No price list was opened."
+      },
+      "productFamilies": [
+        {
+          "name": "Moulded furniture, ready furniture, mattresses and office seating",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "BubbleGUARD packaging board and rigid packaging",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "warehouses": [
+        {
+          "label": "Registered office and works",
+          "address": "Survey No. 354/2 and 354/3, Vasona, Silvassa 396230",
+          "status": "CALLED_WORKS_BY_THE_COMPANY"
+        },
+        {
+          "label": "Named plants without a street",
+          "status": "Barjora, Bhiwandi, Hosur, Jammu, Kharadpada, Noida, Puducherry, Sinnar, Gurugram, Malpura"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nilkamal.com/wp-content/uploads/2026/06/FY-2025-26.pdf",
+          "title": "Nilkamal annual report 2025-26",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Registered office, works, and the business lines including furniture and packaging.",
+          "unconfirmed": "A product code."
+        },
+        {
+          "url": "https://nilkamal.com/contact-us/",
+          "title": "Nilkamal contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Furniture enquiry address and the Andheri office.",
+          "unconfirmed": "Wholesale prices."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Enquiry mail",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://nilkamal.com/contact-us/",
+          "confirms": "No public trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Plant streets and wholesale terms are unknown."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_NAME_ON_A_CONSUMER_PAGE",
+      "id": "arcelik",
+      "legalName": "Arçelik A.Ş.",
+      "sourcingCountry": "TR",
+      "euLocalPresence": null,
+      "website": "https://www.arcelikglobal.com/tr/sirket/iletisim/",
+      "headquarters": "Karaağaç Caddesi 2-6, Sütlüce, Beyoğlu, 34445 Istanbul, Türkiye.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Turkish appliance maker. Plant cities are published without streets. Not an approved supplier.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "home-appliances"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "supplier.beko.com is a portal for companies selling to Arçelik. It is not a catalogue of Arçelik products for Buzzard to buy."
+      },
+      "productFamilies": [
+        {
+          "name": "Refrigerators, washing machines, dishwashers, cooking appliances and small appliances",
+          "modelsSeenOnTheConsumerShop": [
+            "OCD K 651 EB",
+            "Havamis AR APP 600 H13"
+          ],
+          "identifierType": "MODEL_NAME_ON_A_CONSUMER_PAGE",
+          "gtin": "NOT_FOUND"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "warehouses": [
+        {
+          "label": "Plants named by KAP without a street",
+          "status": "Eskişehir refrigerator, compressor and factory 6; Bolu cooking; Ankara dishwasher; Çerkezköy electronics, motors and dryers; Manisa refrigerator and washing machines; Gebze."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/tr/sirket/iletisim/",
+          "title": "Arçelik contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Istanbul headquarters street. Çayırova campus is named as Şifa Mahallesi, Tuzla, without a street number.",
+          "unconfirmed": "Stock."
+        },
+        {
+          "url": "https://www.kap.org.tr/tr/sirket-bilgileri/genel/863-arcelik-a-s",
+          "title": "KAP company card",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "The same headquarters and the plant cities.",
+          "unconfirmed": "Street numbers for the plants."
+        },
+        {
+          "url": "https://www.arcelik.com.tr/",
+          "title": "Arçelik shop",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Two model names. The lira prices are consumer prices.",
+          "unconfirmed": "A GTIN."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.arcelik.com.tr/",
+          "confirms": "Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No frame SKU or GTIN was copied."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "Factory: 19 Shun-Farn Road, Tachia, Taichung 43774, Taiwan.",
+        "Giant Europe B.V. and Giant Europe Manufacturing B.V., Pascallaan 66, 8218 NJ Lelystad, Netherlands.",
+        "UK footer address Charnwood Edge, Cossington, LE7 4UZ is a contact line, not an EU cell."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_FAMILY_NAME",
+      "id": "giant",
+      "legalName": "Giant Manufacturing Co., Ltd. European importer: Giant Europe B.V., same group, not a second operator.",
+      "sourcingCountry": "TW",
+      "euLocalPresence": "NL",
+      "website": "https://www.giantgroup-cycling.com/en-US/footprint",
+      "headquarters": "No. 999, Sec. 1, Dongda Rd., Xitun Dist., Taichung City 40763, Taiwan.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Taiwan bicycle maker with a named model family and a Dutch importer address.",
+      "categories": [
+        {
+          "masterCode": "bz.49",
+          "slug": "fahrrad-e-bike",
+          "confidence": "HIGH",
+          "role": "bicycles"
+        },
+        {
+          "masterCode": "bz.30",
+          "slug": "sport-fitness",
+          "confidence": "MEDIUM",
+          "role": "indoor-cycling-trainers"
+        }
+      ],
+      "sizeEvidence": "The headquarters block prints 268 employees. That figure is not treated as the whole group, and it is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "consumerPrice": "UK shop prices in pounds are consumer prices."
+      },
+      "productFamilies": [
+        {
+          "name": "TCR",
+          "models": [
+            "TCR Advanced SL",
+            "TCR Advanced Pro",
+            "TCR Advanced"
+          ],
+          "identifierType": "MODEL_FAMILY_NAME",
+          "gtin": "NOT_FOUND",
+          "source": "https://www.giant-bicycles.com/global/tcr"
+        },
+        {
+          "name": "Electric bicycles, components and indoor cycling trainers",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.giantgroup-cycling.com/en-US/footprint"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "warehouses": [
+        {
+          "label": "Taiwan factory street",
+          "address": "19 Shun-Farn Road, Tachia, Taichung 43774",
+          "status": "NAMED_FACTORY"
+        },
+        {
+          "label": "Lelystad",
+          "address": "Pascallaan 66, 8218 NJ Lelystad",
+          "status": "LEGAL_ENTITY_NOT_DESCRIBED_AS_A_WAREHOUSE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.giantgroup-cycling.com/en-US/footprint",
+          "title": "Giant footprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Headquarters, factory street, and the product list including indoor trainers.",
+          "unconfirmed": "A SKU."
+        },
+        {
+          "url": "https://www.giant-bicycles.com/global/tcr",
+          "title": "Giant TCR",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "TCR Advanced SL, Advanced Pro and Advanced.",
+          "unconfirmed": "A GTIN."
+        },
+        {
+          "url": "https://www.giant-bicycles.com/us/trade-information",
+          "title": "Giant trade line",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Giant Europe B.V., Pascallaan 66, Lelystad.",
+          "unconfirmed": "Stock at that address."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public model family",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.giant-bicycles.com/global/tcr",
+          "confirms": "Model names. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Address wording differs between the shop and the careers page. No item code."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "NONE",
+      "id": "minh-long",
+      "legalName": "Công ty TNHH Minh Long I.",
+      "sourcingCountry": "VN",
+      "euLocalPresence": null,
+      "website": "https://minhlong.com/pages/lien-he",
+      "headquarters": "The shop prints Số 333 đường Hưng Định 24, khu phố Hưng Lộc, phường Thuận An, Thành phố Hồ Chí Minh. The careers page prints 333 Hưng Lộc, Phường Hưng Định, Thuận An, Bình Dương. The two wordings were not reconciled.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Vietnamese porcelain maker. Collection names are published. No item code was copied.",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "porcelain-tableware"
+        },
+        {
+          "masterCode": "bz.47",
+          "slug": "luxus-sammlerstuecke-wertvolles",
+          "confidence": "MEDIUM",
+          "role": "premium-porcelain"
+        }
+      ],
+      "sizeEvidence": "The careers page says more than 3,000 artisans, technicians and staff. Not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The story begins with a small workshop led by Lý Ngọc Minh. The pages read do not say the company is currently family-owned."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "SALES_EMAIL_PUBLISHED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "consumerPrice": "Dong prices on the shop are consumer prices.",
+        "note": "sales@minhlong.com is on the contact page."
+      },
+      "productFamilies": [
+        {
+          "name": "Tea sets Sơn Hà and Văn Lang",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Dinner sets Hoàng Cung, Gastroline, Jasmine and Daisy",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "warehouses": [
+        {
+          "label": "Showroom",
+          "address": "17 Bà Huyện Thanh Quan, Hồ Chí Minh City",
+          "status": "SHOWROOM_NOT_A_WAREHOUSE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://minhlong.com/pages/lien-he",
+          "title": "Minh Long contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Company name, the Hưng Định 24 address, and sales@minhlong.com.",
+          "unconfirmed": "Which of the two address wordings is current."
+        },
+        {
+          "url": "https://minhlong.com/pages/thuong-hieu-minh-long-i",
+          "title": "Minh Long brand",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Named tea and dinner collections.",
+          "unconfirmed": "Item codes."
+        },
+        {
+          "url": "https://tuyendung.minhlong.com/about",
+          "title": "Minh Long careers",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "The Bình Dương wording and the staff figure.",
+          "unconfirmed": "A reconciliation of the address."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop and sales mail",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://minhlong.com/pages/lien-he",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN. The promotion file is not a catalogue."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_NUMBER",
+      "id": "breville",
+      "legalName": "Breville Group Limited, ABN 90 086 933 431. Promotion terms are issued by Breville Pty Limited, ABN 98 000 092 928.",
+      "sourcingCountry": "AU",
+      "euLocalPresence": null,
+      "website": "https://brevillegroup.com/",
+      "headquarters": "Ground Floor, Suite 2, 170-180 Bourke Road, Alexandria, NSW 2015, Australia.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Australian small-appliance group. Model numbers come from a promotion file, not a trade catalogue. Sage is the same product line in markets where the Breville name is not used.",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "kitchen-appliances"
+        },
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "MEDIUM",
+          "role": "small-appliances"
+        }
+      ],
+      "sizeEvidence": "Not stated in the sections read.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed group. Not a family-ownership claim."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The annual report says products are sold directly or through third parties in 81 countries. That is not local presence."
+      },
+      "productFamilies": [
+        {
+          "name": "Oracle, Barista and Combi Wave",
+          "models": [
+            "BES995 Oracle Dual Boiler",
+            "BES985 Oracle Jet",
+            "BES870 Barista Express",
+            "BMO870 Combi Wave",
+            "LEM750 Bakery Chef Hub"
+          ],
+          "identifierType": "MODEL_NUMBER",
+          "gtin": "NOT_FOUND"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sources": [
+        {
+          "url": "https://brevillegroup.com/wp-content/uploads/2026/03/Half-Year-Ended-31-December-2025-Appendix-4D.pdf",
+          "title": "Breville half-year report",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Registered office in Alexandria and the Breville, Sage, Baratza and LELIT brands.",
+          "unconfirmed": "A factory street."
+        },
+        {
+          "url": "https://www.breville.com/content/dam/breville-brands/aus/promotions/Australia_Promotion_Q2_Xmas_FY26_GWP_FP_Cooking_TCs.pdf",
+          "title": "Breville promotion terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Model numbers LEM750 and BMO870.",
+          "unconfirmed": "A catalogue."
+        },
+        {
+          "url": "https://birite.com.au/cdn/shop/files/Australia_Promotion_H1FY27_FTP_Espresso_T_Cs.pdf?v=15830961026337721094",
+          "title": "Breville espresso promotion terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "BES995, BES985 and BES870, issued by Breville Pty Limited at the Alexandria address.",
+          "unconfirmed": "Wholesale prices."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Promotion terms with model numbers",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://birite.com.au/cdn/shop/files/Australia_Promotion_H1FY27_FTP_Espresso_T_Cs.pdf?v=15830961026337721094",
+          "confirms": "A terms file, not a trade catalogue.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Certification model codes are not a retrieved catalogue. No GTIN."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_CODE_ON_A_CERTIFICATION_LIST",
+      "id": "fisher-paykel",
+      "legalName": "Fisher & Paykel Appliances Limited. Not merged with Haier despite a Haier support address on the trade portal.",
+      "sourcingCountry": "NZ",
+      "euLocalPresence": null,
+      "website": "https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions",
+      "headquarters": "78 Springs Road, East Tamaki, Auckland 2013, New Zealand.",
+      "supplierType": "manufacturer",
+      "priorityReason": "New Zealand appliance maker with an agent order path. Model codes below are on a certification list, not in a retrieved manufacturer catalogue.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "dishwashers-and-appliances"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "cooking-appliances"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "ORDER_THROUGH_AN_AGENT",
+        "retailerRegistration": "ACCOUNT_OR_AGENT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "note": "Terms effective 3 September 2025 say an order through an agent is an offer to buy from the company. Prices were not in the sections read."
+      },
+      "productFamilies": [
+        {
+          "name": "Dishwashers on an NSF listing",
+          "modelsSample": [
+            "DW24U6I1",
+            "DW60FC6W1",
+            "DW60FC6X1"
+          ],
+          "identifierType": "MODEL_CODE_ON_A_CERTIFICATION_LIST",
+          "gtin": "NOT_FOUND",
+          "source": "http://info.nsf.org/Certified/ResAppliances/Listings.asp?Company=C0335388&Standard=184"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sources": [
+        {
+          "url": "https://tradeportal.fisherpaykel.com/msdportal/disclaimer",
+          "title": "Fisher & Paykel disclaimer",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "78 Springs Road, East Tamaki.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions",
+          "title": "Fisher & Paykel trade terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Orders go through an agent. Effective 3 September 2025.",
+          "unconfirmed": "Prices and a minimum order."
+        },
+        {
+          "url": "http://info.nsf.org/Certified/ResAppliances/Listings.asp?Company=C0335388&Standard=184",
+          "title": "NSF dishwasher listing",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Model codes and a Qingdao facility with no street.",
+          "unconfirmed": "That this list is the manufacturer's catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Trade portal",
+          "status": "ACCOUNT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions",
+          "confirms": "The portal was not logged into.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No model number. Factory postal code is inconsistent on the company's own pages."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "NONE",
+      "id": "maspion",
+      "legalName": "PT Maspion, on the Maspion Logam Jawa pages.",
+      "sourcingCountry": "ID",
+      "euLocalPresence": null,
+      "website": "https://logamjawa.com/contact-us/",
+      "headquarters": "38-40 Kembang Jepun Street, Surabaya 60162, Indonesia.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Indonesian cookware maker. The factory postal code differs between two of its own pages.",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "aluminium-cookware"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "AUTHORISED_DISTRIBUTORS_NAMED_WITHOUT_TERMS",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "Aluminium cookware and houseware",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "warehouses": [
+        {
+          "label": "Factory Maspion I",
+          "address": "Desa Sawotratap, Gedangan, Sidoarjo. The about page prints 62154 and the contact page prints 61254.",
+          "status": "NAMED_FACTORY_POSTCODE_NOT_RECONCILED"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://logamjawa.com/about-us/",
+          "title": "Maspion Logam Jawa about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Cookware, the Surabaya head office, and the Sidoarjo factory. Established 1962.",
+          "unconfirmed": "A model number. The about page misspells Surabaya once."
+        },
+        {
+          "url": "https://logamjawa.com/contact-us/",
+          "title": "Maspion contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "The same office and factory, with postal code 61254.",
+          "unconfirmed": "Which postal code is current."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public company page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://logamjawa.com/about-us/",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-7",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "The manual is not a catalogue. No GTIN."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "Findlay office printed as 1800 Production Dr., Findlay, OH 45840-5445.",
+        "Calgary-area office printed as 292135 Crosspointe Dr., Rocky View, AB T4A 0V3."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "identifierType": "MODEL_NUMBER",
+      "id": "danby",
+      "legalName": "Danby Products Ltd.",
+      "sourcingCountry": "CA",
+      "euLocalPresence": null,
+      "website": "https://danby.ca/about-danby-appliances/",
+      "headquarters": "5070 Whitelaw Rd, Guelph, ON N1H 6Z9, Canada.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Canadian appliance company. Four freezer model numbers come from a retrieved owner's manual, not a trade catalogue.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "compact-appliances"
+        }
+      ],
+      "sizeEvidence": "Not stated.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says Canadian-owned since 1947. It does not say family-owned."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "Chest freezer",
+          "models": [
+            "DCF035A5WDB",
+            "DCF050A5WDB",
+            "DCF070A5WDB",
+            "DCF100A5WDB"
+          ],
+          "identifierType": "MODEL_NUMBER",
+          "gtin": "NOT_FOUND",
+          "source": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "productManualRetrieved": {
+        "url": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf",
+        "note": "An owner's manual was retrieved. It is not a trade catalogue. Printed in China is a print line, not a factory address."
+      },
+      "sources": [
+        {
+          "url": "https://danby.ca/about-danby-appliances/",
+          "title": "Danby about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Guelph home office and Canadian ownership since 1947.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf",
+          "title": "Danby chest-freezer manual",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+          "confirms": "Four model numbers and Danby Products Limited, Guelph.",
+          "unconfirmed": "A GTIN."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public owner's manual",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf",
+          "confirms": "Four models. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -10944,6 +12174,7 @@
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
   "categoryCodeNote": "The 50 active codes are the taxonomy file, not the literal span bz.01 to bz.50. Retired bz.20, bz.25 and bz.26 stay out. bz.51, bz.52 and bz.53 are active positions 46 to 48. bz.49 and bz.50 are positions 49 and 50.",
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
-  "businessPrinciple": "Supplier size, fame and API availability are not filters. EU local presence and global sourcing are separate. A homepage is not product mapping.",
-  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin"
+  "businessPrinciple": "A company name is not a catalogue. A model number is not a GTIN. A consumer price is not a wholesale price. Size is not a filter.",
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
 }

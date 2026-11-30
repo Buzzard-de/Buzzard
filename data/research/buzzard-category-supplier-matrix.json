@@ -1,12 +1,12 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v6",
+  "schema": "buzzard.category-supplier-matrix.research.v7",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 80,
+  "supplierRecords": 89,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
-  "categoriesMeetingTheFloorOfThree": 31,
-  "categoriesReachingTen": 0,
+  "categoriesMeetingTheFloorOfThree": 36,
+  "categoriesReachingTen": 1,
   "rows": [
     {
       "masterCode": "bz.01",
@@ -69,7 +69,7 @@
       "backup": [
         "lkq-europe"
       ],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.02",
@@ -120,7 +120,7 @@
         "fiskars"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.03",
@@ -226,7 +226,7 @@
         "victorinox"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.04",
@@ -298,7 +298,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.05",
@@ -348,15 +348,15 @@
         "joseph-joseph"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.06",
       "num": 6,
       "slug": "moebel-wohnen",
       "name": "Möbel & Wohnen",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -379,15 +379,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "nilkamal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "furniture-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "nobilia",
-        "calligaris"
+        "calligaris",
+        "nilkamal"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.07",
@@ -448,7 +459,7 @@
         "orderchamp"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.08",
@@ -488,7 +499,7 @@
         "bierbaum"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.09",
@@ -496,9 +507,9 @@
       "slug": "kueche-kochen",
       "name": "Küche & Kochen",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 9,
+      "independentCandidateCount": 13,
       "target": "At least 3 independent operators. Ten where the market supports it.",
-      "targetOfTenMet": false,
+      "targetOfTenMet": true,
       "candidates": [
         {
           "supplierId": "nobilia",
@@ -589,6 +600,46 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "minh-long",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "porcelain-tableware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "breville",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "kitchen-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fisher-paykel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cooking-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "maspion",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "aluminium-cookware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -601,10 +652,14 @@
         "joseph-joseph",
         "zojirushi",
         "weber",
-        "locknlock"
+        "locknlock",
+        "minh-long",
+        "breville",
+        "fisher-paykel",
+        "maspion"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.10",
@@ -643,7 +698,7 @@
         "wenko"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.11",
@@ -738,7 +793,7 @@
         "joseph-joseph"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.12",
@@ -789,7 +844,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.13",
@@ -851,7 +906,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.14",
@@ -891,7 +946,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.15",
@@ -943,7 +998,7 @@
       "backup": [
         "thommel"
       ],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.16",
@@ -951,7 +1006,7 @@
       "slug": "haushaltsgeraete",
       "name": "Haushaltsgeräte",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 9,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -994,18 +1049,73 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "haier",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "arcelik",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "breville",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "small-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fisher-paykel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "dishwashers-and-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "danby",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "compact-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "miele-de",
         "zojirushi",
-        "locknlock"
+        "locknlock",
+        "haier",
+        "arcelik",
+        "breville",
+        "fisher-paykel",
+        "danby"
       ],
       "backup": [
         "bsh-hausgeraete"
       ],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.17",
@@ -1055,7 +1165,7 @@
         "orderchamp"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.18",
@@ -1105,7 +1215,7 @@
         "wortmann"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.19",
@@ -1167,7 +1277,7 @@
       "backup": [
         "apc-ncc"
       ],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.21",
@@ -1239,7 +1349,7 @@
         "speick"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.22",
@@ -1278,7 +1388,7 @@
         "speick"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.23",
@@ -1339,7 +1449,7 @@
         "orderchamp"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.24",
@@ -1401,7 +1511,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.27",
@@ -1453,7 +1563,7 @@
       "backup": [
         "schardt"
       ],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.28",
@@ -1493,7 +1603,7 @@
         "haba"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.29",
@@ -1543,15 +1653,15 @@
         "steiff"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.30",
       "num": 27,
       "slug": "sport-fitness",
       "name": "Sport & Fitness",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1574,15 +1684,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "giant",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "indoor-cycling-trainers",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "sport-2000",
-        "jako"
+        "jako",
+        "giant"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.31",
@@ -1632,7 +1753,7 @@
         "weber"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.32",
@@ -1671,7 +1792,7 @@
         "kippershobby"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.33",
@@ -1711,7 +1832,7 @@
         "gewa"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.34",
@@ -1751,7 +1872,7 @@
         "ravensburger"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.35",
@@ -1801,7 +1922,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.36",
@@ -1841,7 +1962,7 @@
         "trixie"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.37",
@@ -1881,7 +2002,7 @@
         "baywa-agrarhandel"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.38",
@@ -1943,7 +2064,7 @@
         "berner-group"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.39",
@@ -2027,7 +2148,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.40",
@@ -2077,7 +2198,7 @@
         "victorinox"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.41",
@@ -2116,7 +2237,7 @@
         "wurm"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.42",
@@ -2166,7 +2287,7 @@
         "swarovski"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.43",
@@ -2217,7 +2338,7 @@
         "simon-electric"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.44",
@@ -2268,7 +2389,7 @@
         "simon-electric"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.45",
@@ -2319,7 +2440,7 @@
         "fluidra-de"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.46",
@@ -2358,15 +2479,15 @@
         "kaemingk"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.47",
       "num": 44,
       "slug": "luxus-sammlerstuecke-wertvolles",
       "name": "Luxus, Sammlerstücke & Wertvolles",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2389,15 +2510,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "minh-long",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "premium-porcelain",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "steiff",
-        "swarovski"
+        "swarovski",
+        "minh-long"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.48",
@@ -2447,7 +2579,7 @@
         "unite-mercateo"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.51",
@@ -2498,7 +2630,7 @@
         "josera"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.52",
@@ -2537,15 +2669,15 @@
       ],
       "secondary": [],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.53",
       "num": 48,
       "slug": "verpackung-versand",
       "name": "Verpackung & Versand",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2568,23 +2700,34 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "nilkamal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "rigid-packaging-and-bubbleguard",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "ratioform",
-        "unite-mercateo"
+        "unite-mercateo",
+        "nilkamal"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.49",
       "num": 49,
       "slug": "fahrrad-e-bike",
       "name": "Fahrrad & E-Bike",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2607,16 +2750,27 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "giant",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bicycles",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "zeg"
       ],
       "secondary": [
-        "kross"
+        "kross",
+        "giant"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     },
     {
       "masterCode": "bz.50",
@@ -2656,7 +2810,7 @@
         "viessmann"
       ],
       "backup": [],
-      "candidateNote": "Priority letters are research labels. None of these labels is an approval."
+      "candidateNote": "Priority letters are research labels. None is an approval."
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -2729,5 +2883,6 @@
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
   "sizeIsNotAPenalty": true,
   "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
-  "priorityIsNotApproval": true
+  "priorityIsNotApproval": true,
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
 }

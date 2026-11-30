@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v6",
+  "schema": "buzzard.supplier-scorecard.research.v7",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
@@ -2356,11 +2356,228 @@
         "evidence": "No current family-ownership statement on the imprint."
       },
       "sizeEvidence": "Not stated on the imprint."
+    },
+    {
+      "id": "haier",
+      "priority": "B",
+      "priorityReason": "Chinese appliance maker. One model page was read. Not an approved supplier.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed company. Not recorded as a family business."
+      },
+      "sizeEvidence": "Not stated on the pages read."
+    },
+    {
+      "id": "nilkamal",
+      "priority": "B",
+      "priorityReason": "Indian furniture and packaging maker. Product families are named. No model list was retrieved.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not a headcount. Share structure was not copied."
+    },
+    {
+      "id": "arcelik",
+      "priority": "B",
+      "priorityReason": "Turkish appliance maker. Plant cities are published without streets. Not an approved supplier.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "giant",
+      "priority": "B",
+      "priorityReason": "Taiwan bicycle maker with a named model family and a Dutch importer address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "The headquarters block prints 268 employees. That figure is not treated as the whole group, and it is not a score."
+    },
+    {
+      "id": "minh-long",
+      "priority": "B",
+      "priorityReason": "Vietnamese porcelain maker. Collection names are published. No item code was copied.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The story begins with a small workshop led by Lý Ngọc Minh. The pages read do not say the company is currently family-owned."
+      },
+      "sizeEvidence": "The careers page says more than 3,000 artisans, technicians and staff. Not a score."
+    },
+    {
+      "id": "breville",
+      "priority": "B",
+      "priorityReason": "Australian small-appliance group. Model numbers come from a promotion file, not a trade catalogue. Sage is the same product line in markets where the Breville name is not used.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed group. Not a family-ownership claim."
+      },
+      "sizeEvidence": "Not stated in the sections read."
+    },
+    {
+      "id": "fisher-paykel",
+      "priority": "B",
+      "priorityReason": "New Zealand appliance maker with an agent order path. Model codes below are on a certification list, not in a retrieved manufacturer catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "maspion",
+      "priority": "B",
+      "priorityReason": "Indonesian cookware maker. The factory postal code differs between two of its own pages.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "danby",
+      "priority": "B",
+      "priorityReason": "Canadian appliance company. Four freezer model numbers come from a retrieved owner's manual, not a trade catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says Canadian-owned since 1947. It does not say family-owned."
+      },
+      "sizeEvidence": "Not stated."
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
   "sizeIsNotAPenalty": true,
-  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin"
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
 }

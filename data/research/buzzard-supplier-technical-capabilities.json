@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v6",
+  "schema": "buzzard.supplier-technical-capabilities.research.v7",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -2996,10 +2996,137 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "haier",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public product page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.haier.com/cooling/20260225_287260.shtml",
+          "confirms": "One model. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "nilkamal",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Enquiry mail",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://nilkamal.com/contact-us/",
+          "confirms": "No public trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "arcelik",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.arcelik.com.tr/",
+          "confirms": "Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "giant",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public model family",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.giant-bicycles.com/global/tcr",
+          "confirms": "Model names. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "minh-long",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop and sales mail",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://minhlong.com/pages/lien-he",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "breville",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Promotion terms with model numbers",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://birite.com.au/cdn/shop/files/Australia_Promotion_H1FY27_FTP_Espresso_T_Cs.pdf?v=15830961026337721094",
+          "confirms": "A terms file, not a trade catalogue.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fisher-paykel",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Trade portal",
+          "status": "ACCOUNT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions",
+          "confirms": "The portal was not logged into.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "maspion",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public company page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://logamjawa.com/about-us/",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "danby",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public owner's manual",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf",
+          "confirms": "Four models. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
-  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin"
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin"
 }

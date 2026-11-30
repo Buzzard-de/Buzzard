@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 6, 30 November 2026, 20:04 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
+Phase 7, 30 November 2026, 20:11 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made. One LocknLock PDF and one Danby manual were read. Neither is a live feed.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -170,3 +170,12 @@ Phase 6, 30 November 2026, 20:04 Europe/Berlin. A documented channel is not a li
 | `weber` | Conformity declaration | PUBLIC_DOCUMENTED | https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733 |
 | `locknlock` | Catalogue PDF index | PUBLIC_DOCUMENTED | https://www.locknlock.com/eng/product/catalog |
 | `swarovski` | Professional programme | TECHNICAL_CONTACT_REQUIRED | https://www.swarovski.com/en-AT/s-professionals-ingredient-branding |
+| `haier` | Public product page | PUBLIC_DOCUMENTED | https://www.haier.com/cooling/20260225_287260.shtml |
+| `nilkamal` | Enquiry mail | TECHNICAL_CONTACT_REQUIRED | https://nilkamal.com/contact-us/ |
+| `arcelik` | Consumer shop | PUBLIC_DOCUMENTED | https://www.arcelik.com.tr/ |
+| `giant` | Public model family | PUBLIC_DOCUMENTED | https://www.giant-bicycles.com/global/tcr |
+| `minh-long` | Consumer shop and sales mail | PUBLIC_DOCUMENTED | https://minhlong.com/pages/lien-he |
+| `breville` | Promotion terms with model numbers | PUBLIC_DOCUMENTED | https://birite.com.au/cdn/shop/files/Australia_Promotion_H1FY27_FTP_Espresso_T_Cs.pdf?v=15830961026337721094 |
+| `fisher-paykel` | Trade portal | ACCOUNT_REQUIRED | https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions |
+| `maspion` | Public company page | PUBLIC_DOCUMENTED | https://logamjawa.com/about-us/ |
+| `danby` | Public owner's manual | PUBLIC_DOCUMENTED | https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf |

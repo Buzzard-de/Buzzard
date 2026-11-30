@@ -112,3 +112,7 @@ Thirteen operators were added to the research registry only. No adapter was gene
 ## Phase 6 addition — 30 November 2026, 20:04 Europe/Berlin
 
 Nine operators were added to the research registry only. No adapter was generated. Global sourcing records are not EU presence cells. The next safe technical step, after an approved read-only credential exists, remains a dry taxonomy read for BigBuy or Icecat Open. A dealer portal or a public catalogue PDF is a valid channel for a small producer, and neither is a live connection until an authorised test succeeds.
+
+## Phase 7 addition — 30 November 2026, 20:11 Europe/Berlin
+
+Nine operators were added as research records. LocknLock's 2022 container PDF is the only catalogue file retrieved. No adapter was generated. Model numbers and item codes stay distinct from GTINs, and none of the new records is approved for ordering.

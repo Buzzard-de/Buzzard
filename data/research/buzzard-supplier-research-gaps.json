@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v19",
+  "schema": "buzzard.supplier-research-gaps.v20",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -98,6 +98,10 @@
     {
       "id": "G20",
       "text": "Phase 19 stored two public CLAAS Parts Shop articles and two more John Deere part numbers from the existing LED page. Parts Doc was not opened. Seven TH400 sizes whose service description agrees, or is not contradicted, were stored. 480/80R26 and 400/70R24 were not stored because the brochure prints conflicting service descriptions. No GTIN was added. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G21",
+      "text": "Phase 20 stored four John Deere series-5 part numbers and two more CLAAS Parts Shop articles. BSJ10640 was not stored because the page gives it two different model lists. No GTIN was added. Parts Doc and Fendt Parts Books still need login. The seven TM1000 and seven TH400 rows were not duplicated. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -110,5 +114,6 @@
   "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
-  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin"
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin"
 }

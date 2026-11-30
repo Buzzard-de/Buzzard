@@ -165,3 +165,7 @@ No parts portal was opened. Fendt AGCO Parts Books still needs a partner login. 
 ## Phase 19 addition — 30 November 2026, 21:52 Europe/Berlin
 
 The CLAAS Parts Shop article pages were read without a login. Parts Doc was not opened. No account was created. No adapter was generated.
+
+## Phase 20 addition — 30 November 2026, 21:57 Europe/Berlin
+
+The John Deere series-5 page and two CLAAS article pages were read in public. Parts Doc was not opened. No account was created. No adapter was generated.

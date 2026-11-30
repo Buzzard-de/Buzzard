@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v12",
+  "schema": "buzzard.supplier-research-gaps.v13",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -70,10 +70,15 @@
     {
       "id": "G13",
       "text": "Phase 12 added eight commercial operators. Dibella's 2025 catalogue was sampled for four bed-linen names and no GTIN. Faber-Castell Grip 2001 item numbers were taken from official pages. A reseller EAN was not stored. Bepco is independent aftermarket, not an authorized John Deere or CLAAS distributor. Deutz-Fahr and Kubota were not on the current Bepco tractor page and were not added. SIMBA-DICKIE-GROUP GmbH was seen and not registered because the register purpose shown is holding participations. bz.28 still has two operators. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G14",
+      "text": "Phase 13 added Lyreco and Pelikan Vertriebsgesellschaft for bz.28. Four griffix lines have catalogue GTINs. Two Nokian winter-tyre sizes were sampled and have no GTIN. AGCO, SDF and Kubota brand owners were identified. No tractor part number was extracted. AGCO Parts Books requires a dealer login. The eight Phase 12 operators received no new commercial term. BigBuy, Qogita and Icecat still have no credential. Warehouse-verified cells stay at zero."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
-  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
 }

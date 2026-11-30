@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v12",
+  "schema": "buzzard.category-supplier-matrix.research.v13",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 121,
+  "supplierRecords": 122,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
-  "categoriesMeetingTheFloorOfThree": 49,
+  "categoriesMeetingTheFloorOfThree": 50,
   "categoriesReachingTen": 4,
   "rows": [
     {
@@ -1956,8 +1956,8 @@
       "num": 25,
       "slug": "kinder-schule",
       "name": "Kinder & Schule",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1980,13 +1980,35 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "learn-to-write-and-school-stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "school-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "libri"
       ],
       "secondary": [
-        "haba"
+        "haba",
+        "pelikan-vertrieb",
+        "lyreco"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2310,7 +2332,7 @@
       "slug": "buero-schule-schreibwaren",
       "name": "Büro, Schule & Schreibwaren",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2353,6 +2375,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "trade-stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -2360,7 +2392,8 @@
         "lyreco",
         "orderchamp",
         "unite-mercateo",
-        "faber-castell"
+        "faber-castell",
+        "pelikan-vertrieb"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3510,5 +3543,6 @@
   "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links.",
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase11Note": "Twelve operators were added from official pages. Brand names of those companies are in brandDiscovery.brands and are not extra suppliers.",
-  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
 }

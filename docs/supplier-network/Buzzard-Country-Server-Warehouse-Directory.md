@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 12, 30 November 2026, 21:00 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
+Phase 13, 30 November 2026, 21:18 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Phase 12, 30 November 2026, 21:00 Europe/Berlin. New streets below are legal off
 | LocknLock 2022 container PDF | Eight parsed Classic rows, no GTIN | The 2026 files |
 | Victorinox 2017 and 2020 catalogues | Two item numbers with catalogue GTINs | A current-page repeat of those GTINs |
 
-Current EU cells after Phase 12: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. The line that used to sit here recorded an earlier snapshot of 1282, 13 and 55.
+Current EU cells after Phase 13: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. Earlier snapshots remain in the master document.
 
 
 | Breukelaarweg 33, Varsseveld | Kramp Nederland B.V. and Kramp Groep B.V., two register numbers | A warehouse |
@@ -46,3 +46,9 @@ Current EU cells after Phase 12: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIF
 | Am Hochgericht 10, Bad Staffelstein | IBC SOLAR AG | A warehouse |
 | Industriestraße 20, Marburg | MUSIK MEYER GmbH | The 10,000 square metre warehouse, whose street was not printed |
 | Alte Landstraße 42, Braak | BOLTZE Gruppe GmbH | The Essen showroom |
+
+| Werftstraße 9, Hannover | Pelikan Vertriebsgesellschaft mbH & Co. KG | The Falkensee branch and Hamelin GmbH |
+| Lyreco-Straße 4, Barsinghausen | Lyreco Deutschland GmbH | The logistics centre, which has no separate street |
+| 4205 River Green Parkway, Duluth | AGCO Corporation headquarters | A European parts warehouse |
+| Deutz-Fahr-Str. 1, Lauingen | SAME DEUTZ-FAHR Deutschland GmbH | The Treviglio offices |
+| Hoofdweg 1264, Nieuw-Vennep | Kubota Holdings Europe B.V. | A parts warehouse |

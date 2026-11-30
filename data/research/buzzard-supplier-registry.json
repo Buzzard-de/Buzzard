@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v12",
+  "schema": "buzzard.supplier-registry.research.v13",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 121,
+  "candidateCount": 122,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -872,7 +872,8 @@
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase12": "Still no credential. No account was created. No call was made."
+        "phase12": "Still no credential. No account was created. No call was made.",
+        "phase13": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2137,7 +2138,8 @@
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase12": "Still no credential. No account was created. No call was made."
+        "phase12": "Still no credential. No account was created. No call was made.",
+        "phase13": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2402,7 +2404,8 @@
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase12": "Still no credential. No account was created. No call was made."
+        "phase12": "Still no credential. No account was created. No call was made.",
+        "phase13": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -3694,15 +3697,15 @@
     },
     {
       "id": "lyreco",
-      "legalName": "Lyreco. The page opened is a Lyreco Group Thailand article. The contracting European entity was not taken from a register extract.",
-      "website": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
-      "headquarters": "NOT_STATED_ON_THE_PAGE_OPENED",
-      "supplierType": "distributor",
+      "legalName": "Lyreco Deutschland GmbH, Amtsgericht Hannover HRB 204413. The earlier record used a Lyreco Group Thailand article and did not name this German company.",
+      "website": "https://www.lyreco.com/group/germany/de/impressum",
+      "headquarters": "Lyreco-Straße 4, 30890 Barsinghausen, Germany.",
+      "supplierType": "wholesaler",
       "tiers": [
         "Tier A"
       ],
       "priority": "B",
-      "priorityReason": "A Lyreco Group page documents punch-out catalogues for office, workplace and PPE supplies. It does not prove a German warehouse.",
+      "priorityReason": "B2B seller of workplace and school supplies. The school category shows prices excluding VAT.",
       "categories": [
         {
           "masterCode": "bz.35",
@@ -3715,6 +3718,12 @@
           "slug": "arbeitskleidung-arbeitsschutz",
           "confidence": "MEDIUM",
           "role": "ppe"
+        },
+        {
+          "masterCode": "bz.28",
+          "slug": "kinder-schule",
+          "confidence": "HIGH",
+          "role": "school-supplies"
         }
       ],
       "countsTowardMinimum": true,
@@ -3732,6 +3741,33 @@
           "accessedLabel": "30 November 2026, 19:25 Europe/Berlin",
           "confirms": "Static and punch-out catalogues. Punch-out carries price and availability into the customer's ERP. The article names office, workplace and PPE supplies.",
           "unconfirmed": "European legal entity, warehouse list, and a public API path. A quoted remark says JSON is also compatible. That is not an endpoint."
+        },
+        {
+          "url": "https://www.lyreco.com/group/germany/de/impressum",
+          "title": "Lyreco Germany imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "Lyreco Deutschland GmbH, Barsinghausen, HRB 204413, VAT DE 223073938. Managing directors Grégory Liénard and Rainer Mackowiak.",
+          "unconfirmed": "A warehouse door."
+        },
+        {
+          "url": "https://www.lyreco.com/webshop/DEDE/searchCategory/003002009001",
+          "title": "Lyreco school-supplies category",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "A school-supplies assortment with prices excluding VAT.",
+          "unconfirmed": "Item-level GTINs. An order was not placed."
+        },
+        {
+          "url": "https://www.lyreco.com/group/germany/de/ueber-lyreco/lyreco-deutschland",
+          "title": "Lyreco Germany history",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "B2B workplace supplies. A logistics centre is claimed in Barsinghausen without a separate street.",
+          "unconfirmed": "That the headquarters door is the warehouse."
         }
       ],
       "capabilities": [
@@ -3766,6 +3802,14 @@
           "sourceUrl": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
           "confirms": "Integration is arranged with Lyreco.",
           "unconfirmed": ""
+        },
+        {
+          "capability": "B2B webshop",
+          "status": "PUBLIC_CATEGORY_PAGE",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.lyreco.com/webshop/DEDE/searchCategory/003002009001",
+          "confirms": "A public school category exists. No account was created.",
+          "unconfirmed": "An API or a file feed."
         }
       ],
       "scores": {
@@ -3791,7 +3835,46 @@
       "subsidiaries": "NOT_VERIFIED",
       "parentCompany": "NOT_VERIFIED",
       "dropshipping": "NOT_FOUND",
-      "countryFacts": []
+      "countryFacts": [],
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "legalEntities": [
+        {
+          "name": "Lyreco Deutschland GmbH",
+          "role": "B2B_COMPANY",
+          "address": "Lyreco-Straße 4, 30890 Barsinghausen",
+          "register": "Amtsgericht Hannover HRB 204413",
+          "vat": "DE 223073938"
+        }
+      ],
+      "warehouseNote": "The company history says the headquarters in Barsinghausen includes a national logistics centre and that regional distribution centres exist. No separate warehouse street was printed. Not a verified warehouse.",
+      "commercialConditions": {
+        "b2bEligibility": "B2B_WEBSHOP",
+        "prices": "The school category says prices are in euro excluding VAT.",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "PUBLIC_CATEGORY_PRICES_NOT_COPIED"
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The school category lists other manufacturers' products. No authorization letter was opened."
+      },
+      "phase13Update": "German legal entity and school category added. The Thailand punch-out note was kept.",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      }
     },
     {
       "id": "libri",
@@ -16709,14 +16792,17 @@
           "country": "DE",
           "masterCode": "bz.35",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.35",
             "masterName": "Büro, Schule & Schreibwaren",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-04",
+            "shopL1Name": "Büro, Schule & Schreibwaren",
+            "shopL2Id": "cat-04-02",
+            "shopL2Name": "Schreibwaren",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The official page is a graphite pencil. Shop node cat-04 carries master code bz.35. Second level cat-04-02 is Schreibwaren. Its third-level children are merchandising tiers, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Grip 2001 graphite pencil, HB, silver",
@@ -16738,14 +16824,17 @@
           "country": "DE",
           "masterCode": "bz.35",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.35",
             "masterName": "Büro, Schule & Schreibwaren",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-04",
+            "shopL1Name": "Büro, Schule & Schreibwaren",
+            "shopL2Id": "cat-04-02",
+            "shopL2Name": "Schreibwaren",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The official page is a graphite pencil. Shop node cat-04 carries master code bz.35. Second level cat-04-02 is Schreibwaren. Its third-level children are merchandising tiers, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Grip 2001 graphite pencil, B, blue",
@@ -16767,14 +16856,17 @@
           "country": "DE",
           "masterCode": "bz.35",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.35",
             "masterName": "Büro, Schule & Schreibwaren",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-04",
+            "shopL1Name": "Büro, Schule & Schreibwaren",
+            "shopL2Id": "cat-04-02",
+            "shopL2Name": "Schreibwaren",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The official page is a graphite pencil. Shop node cat-04 carries master code bz.35. Second level cat-04-02 is Schreibwaren. Its third-level children are merchandising tiers, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Grip 2001 Bleistift, B, rot",
@@ -17041,7 +17133,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "TWO_OFFICIAL_TYRE_SIZES_SAMPLED",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -17065,7 +17157,78 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "nokian-tyres",
+          "country": "FI",
+          "masterCode": "bz.01",
+          "brand": "Nokian Tyres",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-02",
+            "shopL3Name": "K S Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The official page places this size under a studded winter tyre. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-02 is the winter-tyre leaf, whose legacy name is Kış Lastiği.",
+            "date": "2026-11-30"
+          },
+          "productName": "Nokian Tyres Hakkapeliitta 01, 205/55 R 16 94T XL",
+          "productFamily": "Hakkapeliitta 01",
+          "manufacturerItemCode": null,
+          "identifierType": "TYRE_SIZE_NO_PART_NUMBER_ON_THE_PAGE",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_OFFICIAL_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "Nokian Tyres Hakkapeliitta 01 size table",
+          "catalogueYear": "PAGE_READ_2026",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Studded winter tyre. Width 205 mm. Aspect 55. Structure R. Rim 16 in. Load index 94. Speed index T. The page prints max load 670 kg and up to 190 km/h. Application on the page: passenger cars, SUVs and electric cars.",
+          "sourceUrl": "https://www.nokiantyres.com/tires/winter-tires/nokian-tyres-hakkapeliitta-01/",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "Two sizes from one official table. The page lists more sizes that were not stored. No manufacturer part number and no GTIN were on these rows. A reseller product code was not stored."
+        },
+        {
+          "supplierId": "nokian-tyres",
+          "country": "FI",
+          "masterCode": "bz.01",
+          "brand": "Nokian Tyres",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-02",
+            "shopL3Name": "K S Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The official page places this size under a studded winter tyre. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-02 is the winter-tyre leaf, whose legacy name is Kış Lastiği.",
+            "date": "2026-11-30"
+          },
+          "productName": "Nokian Tyres Hakkapeliitta 01, 205/60 R 16 96T XL",
+          "productFamily": "Hakkapeliitta 01",
+          "manufacturerItemCode": null,
+          "identifierType": "TYRE_SIZE_NO_PART_NUMBER_ON_THE_PAGE",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_OFFICIAL_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "Nokian Tyres Hakkapeliitta 01 size table",
+          "catalogueYear": "PAGE_READ_2026",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Studded winter tyre. Width 205 mm. Aspect 60. Structure R. Rim 16 in. Load index 96. Speed index T. The page prints max load 710 kg and up to 190 km/h. Application on the page: passenger cars, SUVs and electric cars.",
+          "sourceUrl": "https://www.nokiantyres.com/tires/winter-tires/nokian-tyres-hakkapeliitta-01/",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "Two sizes from one official table. The page lists more sizes that were not stored. No manufacturer part number and no GTIN were on these rows. A reseller product code was not stored."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -17218,14 +17381,17 @@
           "country": "DE",
           "masterCode": "bz.08",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.08",
             "masterName": "Heimtextilien",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-42",
+            "shopL1Name": "Heimtextilien",
+            "shopL2Id": "cat-42-01",
+            "shopL2Name": "Bettwäsche",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The 2025 catalogue names these cloths as bed linen. Shop node cat-42 carries master code bz.08. Second level cat-42-01 is Bettwäsche. Its third-level children are Standard, Premium and Sets, and the catalogue lines do not use those words, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Venedig",
@@ -17249,14 +17415,17 @@
           "country": "DE",
           "masterCode": "bz.08",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.08",
             "masterName": "Heimtextilien",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-42",
+            "shopL1Name": "Heimtextilien",
+            "shopL2Id": "cat-42-01",
+            "shopL2Name": "Bettwäsche",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The 2025 catalogue names these cloths as bed linen. Shop node cat-42 carries master code bz.08. Second level cat-42-01 is Bettwäsche. Its third-level children are Standard, Premium and Sets, and the catalogue lines do not use those words, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Vinovo TC 300",
@@ -17280,14 +17449,17 @@
           "country": "DE",
           "masterCode": "bz.08",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.08",
             "masterName": "Heimtextilien",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-42",
+            "shopL1Name": "Heimtextilien",
+            "shopL2Id": "cat-42-01",
+            "shopL2Name": "Bettwäsche",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The 2025 catalogue names these cloths as bed linen. Shop node cat-42 carries master code bz.08. Second level cat-42-01 is Bettwäsche. Its third-level children are Standard, Premium and Sets, and the catalogue lines do not use those words, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Galifera Fair",
@@ -17311,14 +17483,17 @@
           "country": "DE",
           "masterCode": "bz.08",
           "shopMapping": {
-            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
             "masterCode": "bz.08",
             "masterName": "Heimtextilien",
-            "shopL1Id": null,
-            "shopL2Id": null,
+            "shopL1Id": "cat-42",
+            "shopL1Name": "Heimtextilien",
+            "shopL2Id": "cat-42-01",
+            "shopL2Name": "Bettwäsche",
             "shopL3Id": null,
+            "shopL3Name": null,
             "shopL3Status": "UNMAPPED",
-            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "mappingSource": "The 2025 catalogue names these cloths as bed linen. Shop node cat-42 carries master code bz.08. Second level cat-42-01 is Bettwäsche. Its third-level children are Standard, Premium and Sets, and the catalogue lines do not use those words, so no third level was assigned.",
             "date": "2026-11-30"
           },
           "productName": "Tioba Fair",
@@ -17448,7 +17623,12 @@
           "confirms": "A 2025 product catalogue is public.",
           "unconfirmed": "A full parse and an order feed."
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "No new price list, MOQ or API page was opened. The 2025 catalogue remains a four-line sample."
+      }
     },
     {
       "priority": "B",
@@ -17588,7 +17768,12 @@
           "confirms": "No public API reference.",
           "unconfirmed": ""
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "No authorization letter from a named network was opened. No API reference was found."
+      }
     },
     {
       "priority": "B",
@@ -17723,7 +17908,12 @@
           "confirms": "MyBepcoFinder is a customer catalogue. No account was created.",
           "unconfirmed": "A public product file."
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "The catalogue still requires a customer application. Suitable-for remains aftermarket, not authorization."
+      }
     },
     {
       "priority": "B",
@@ -17854,7 +18044,12 @@
           "confirms": "A bookseller portal is named at kolibri360.de. It was not logged into.",
           "unconfirmed": "A catalogue download."
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "The bookseller portal was not logged into. No title file was downloaded."
+      }
     },
     {
       "priority": "B",
@@ -17988,7 +18183,12 @@
           "confirms": "A B2B portal exists. It was not logged into.",
           "unconfirmed": "A product feed."
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "The entrepreneur-only and ex-works terms already on file were not extended. No price list was downloaded."
+      }
     },
     {
       "priority": "B",
@@ -18103,7 +18303,12 @@
           "confirms": "No public API reference.",
           "unconfirmed": ""
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "No wholesale term was found on the imprint."
+      }
     },
     {
       "priority": "B",
@@ -18237,7 +18442,12 @@
           "confirms": "Dealers can sign in for orders and availability. No login was attempted.",
           "unconfirmed": "An API."
         }
-      ]
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "The KORG imprint still names the distributor. The claimed warehouse still has no separate street."
+      }
     },
     {
       "priority": "B",
@@ -18399,6 +18609,326 @@
           "confirms": "my.BOLTZE is the dealer shop. No account was created.",
           "unconfirmed": "A product feed."
         }
+      ],
+      "phase13CommercialReview": {
+        "date": "2026-11-30",
+        "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+        "result": "The 500-euro first order and DDP statement were not extended. No price file was opened."
+      }
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-13",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [
+        {
+          "supplierId": "pelikan-vertrieb",
+          "country": "DE",
+          "masterCode": "bz.28",
+          "brand": "Pelikan",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.28",
+            "masterName": "Kinder & Schule",
+            "shopL1Id": "cat-47",
+            "shopL1Name": "Kinder & Schule",
+            "shopL2Id": "cat-47-01",
+            "shopL2Name": "Schulbedarf",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2024 catalogue calls this a learn-to-write pen, level 3 of the griffix system. Shop node cat-47 carries master code bz.28. Second level cat-47-01 is Schulbedarf. Its third-level children are Standard, Premium and Sets, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Tintenschreiber griffix T2NBR Neon Fresh Blue, Rechtshänder",
+          "productFamily": "griffix Tintenschreiber, learn-to-write level 3",
+          "manufacturerItemCode": "820448",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "4012700820440",
+          "gtinStatus": "PRINTED_IN_THE_2024_TRADE_CATALOG",
+          "gtinCheckDigit": "VALID",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Pelikan Gesamtkatalog 2024",
+          "catalogueYear": "2024",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Learn-to-write ink pen, level 3. Pincer grip. Fibre tip. Ink cartridges and a nameplate are included. The line states right-handed or left-handed.",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The item number and the 13-digit code are on the same product line. A legend elsewhere in another catalogue repeats a sample barcode and was not stored. This is a four-line sample, not the catalogue."
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "country": "DE",
+          "masterCode": "bz.28",
+          "brand": "Pelikan",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.28",
+            "masterName": "Kinder & Schule",
+            "shopL1Id": "cat-47",
+            "shopL1Name": "Kinder & Schule",
+            "shopL2Id": "cat-47-01",
+            "shopL2Name": "Schulbedarf",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2024 catalogue calls this a learn-to-write pen, level 3 of the griffix system. Shop node cat-47 carries master code bz.28. Second level cat-47-01 is Schulbedarf. Its third-level children are Standard, Premium and Sets, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Tintenschreiber griffix T2NBL Neon Fresh Blue, Linkshänder",
+          "productFamily": "griffix Tintenschreiber, learn-to-write level 3",
+          "manufacturerItemCode": "820455",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "4012700820457",
+          "gtinStatus": "PRINTED_IN_THE_2024_TRADE_CATALOG",
+          "gtinCheckDigit": "VALID",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Pelikan Gesamtkatalog 2024",
+          "catalogueYear": "2024",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Learn-to-write ink pen, level 3. Pincer grip. Fibre tip. Ink cartridges and a nameplate are included. The line states right-handed or left-handed.",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The item number and the 13-digit code are on the same product line. A legend elsewhere in another catalogue repeats a sample barcode and was not stored. This is a four-line sample, not the catalogue."
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "country": "DE",
+          "masterCode": "bz.28",
+          "brand": "Pelikan",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.28",
+            "masterName": "Kinder & Schule",
+            "shopL1Id": "cat-47",
+            "shopL1Name": "Kinder & Schule",
+            "shopL2Id": "cat-47-01",
+            "shopL2Name": "Schulbedarf",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2024 catalogue calls this a learn-to-write pen, level 3 of the griffix system. Shop node cat-47 carries master code bz.28. Second level cat-47-01 is Schulbedarf. Its third-level children are Standard, Premium and Sets, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Tintenschreiber griffix T2LPR LovelyPink, Rechtshänder",
+          "productFamily": "griffix Tintenschreiber, learn-to-write level 3",
+          "manufacturerItemCode": "820424",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "4012700820426",
+          "gtinStatus": "PRINTED_IN_THE_2024_TRADE_CATALOG",
+          "gtinCheckDigit": "VALID",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Pelikan Gesamtkatalog 2024",
+          "catalogueYear": "2024",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Learn-to-write ink pen, level 3. Pincer grip. Fibre tip. Ink cartridges and a nameplate are included. The line states right-handed or left-handed.",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The item number and the 13-digit code are on the same product line. A legend elsewhere in another catalogue repeats a sample barcode and was not stored. This is a four-line sample, not the catalogue."
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "country": "DE",
+          "masterCode": "bz.28",
+          "brand": "Pelikan",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.28",
+            "masterName": "Kinder & Schule",
+            "shopL1Id": "cat-47",
+            "shopL1Name": "Kinder & Schule",
+            "shopL2Id": "cat-47-01",
+            "shopL2Name": "Schulbedarf",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2024 catalogue calls this a learn-to-write pen, level 3 of the griffix system. Shop node cat-47 carries master code bz.28. Second level cat-47-01 is Schulbedarf. Its third-level children are Standard, Premium and Sets, which are merchandising tiers, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Tintenschreiber griffix T2LPL LovelyPink, Linkshänder",
+          "productFamily": "griffix Tintenschreiber, learn-to-write level 3",
+          "manufacturerItemCode": "820431",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": "4012700820433",
+          "gtinStatus": "PRINTED_IN_THE_2024_TRADE_CATALOG",
+          "gtinCheckDigit": "VALID",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Pelikan Gesamtkatalog 2024",
+          "catalogueYear": "2024",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Learn-to-write ink pen, level 3. Pincer grip. Fibre tip. Ink cartridges and a nameplate are included. The line states right-handed or left-handed.",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The item number and the 13-digit code are on the same product line. A legend elsewhere in another catalogue repeats a sample barcode and was not stored. This is a four-line sample, not the catalogue."
+        }
+      ],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": true,
+        "catalogParsed": false,
+        "productMappingCompleted": true,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": true
+      },
+      "id": "pelikan-vertrieb",
+      "legalName": "Pelikan Vertriebsgesellschaft mbH & Co. KG. The current German pelikan.com imprint names Hamelin GmbH and was not merged.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.pelikan.com/de-at/rechtliches-osterreich/impressum.html",
+      "headquarters": "Werftstraße 9, 30163 Hannover, Germany. Postal address Postfach 11 07 55, 30102 Hannover.",
+      "supplierType": "brand-sales-company",
+      "priorityReason": "Trade catalogue for stationery and school writing products, addressed to trade partners, with EDI named.",
+      "categories": [
+        {
+          "masterCode": "bz.28",
+          "slug": "kinder-schule",
+          "confidence": "HIGH",
+          "role": "learn-to-write-and-school-stationery"
+        },
+        {
+          "masterCode": "bz.35",
+          "slug": "buero-schule-schreibwaren",
+          "confidence": "HIGH",
+          "role": "trade-stationery"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The 2024 catalogue is addressed to Handelspartner. It says buyers who do not purchase directly should use their local distribution partner. That is not an authorization of a named third party."
+      },
+      "legalEntities": [
+        {
+          "name": "Pelikan Vertriebsgesellschaft mbH & Co. KG",
+          "role": "TRADE_SELLER_ON_THE_IMPRINT_AND_2024_CATALOG",
+          "address": "Werftstraße 9, 30163 Hannover",
+          "register": "Amtsgericht Hannover HRA 24756",
+          "vat": "DE 115692598"
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "Falkensee branch named in the 2024 catalogue",
+          "address": "Straße der Einheit 142-148, 14612 Falkensee",
+          "note": "A branch address, not recorded as a warehouse."
+        },
+        {
+          "name": "Hamelin GmbH on the current German website imprint",
+          "address": "Robert-Hamelin-Straße 1, 31028 Gronau/Leine",
+          "note": "HRB 15072 Hildesheim and VAT DE811155123. The same page still says the rights in Pelikan Online belong to Pelikan Vertriebsgesellschaft. The two companies were not merged."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "TRADE_PARTNERS",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "The 2024 herlitz catalogue, sold from the same company address, says returns need prior agreement and a return number.",
+        "warranty": "The 2024 herlitz catalogue legend says marked school bags have a 2-year warranty under normal use and marked articles have a 10-year warranty. That is not a warranty for every item."
+      },
+      "catalogueStatus": {
+        "located": true,
+        "retrieved": true,
+        "parsed": false,
+        "sampleRows": 4,
+        "title": "Pelikan Gesamtkatalog 2024",
+        "url": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.pelikan.com/de-at/rechtliches-osterreich/impressum.html",
+          "title": "Pelikan imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "Pelikan Vertriebsgesellschaft mbH & Co. KG, Werftstraße 9, Hannover, HRA 24756, VAT DE 115692598. General partner Pelikan Vertrieb Verwaltungs-GmbH, HRB 51230.",
+          "unconfirmed": "That the German site operator Hamelin GmbH is the same company."
+        },
+        {
+          "url": "https://www.pelikan.com/de/rechtliches/impressum.html",
+          "title": "Current German Pelikan imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "Hamelin GmbH, Gronau/Leine, HRB 15072. The rights line still names Pelikan Vertriebsgesellschaft.",
+          "unconfirmed": "A product range for Hamelin."
+        },
+        {
+          "url": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "title": "Pelikan 2024 trade catalogue",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "Four griffix item numbers with a 13-digit code on the same line. EDI is named: Order, Orderresp, DESADV and Invoic, direct or through PBSeasy.",
+          "unconfirmed": "A full parse. A price."
+        },
+        {
+          "url": "https://www.herlitz.de/herlitzhp/vfs-public/pdf/Catalog/herlitz_PBS_Gesamtkatalog_2024_DE_EN.pdf",
+          "title": "herlitz 2024 trade catalogue",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+          "confirms": "The seller block is the same Hannover company. Returns and the two warranty marks are printed in the legend.",
+          "unconfirmed": "Article rows. The repeated legend barcode was not treated as a product."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLIC_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "confirms": "The catalogue names Order, Orderresp, DESADV and Invoic by direct EDI or PBSeasy. No message was sent.",
+          "unconfirmed": "A live connection."
+        }
       ]
     }
   ],
@@ -18446,7 +18976,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v3",
+    "schema": "buzzard.brand-discovery.research.v4",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -18474,7 +19004,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -18491,7 +19024,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -18507,7 +19043,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -18531,7 +19070,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -18545,7 +19087,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -18559,7 +19104,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -18575,7 +19123,10 @@
           "boltze"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -18591,7 +19142,10 @@
           "dibella"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -18605,7 +19159,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -18622,7 +19179,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -18646,7 +19206,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -18660,7 +19223,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -18676,7 +19242,10 @@
           "herweck"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -18692,7 +19261,10 @@
           "herweck"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -18706,7 +19278,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -18720,7 +19295,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -18737,7 +19315,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -18756,7 +19337,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -18770,7 +19354,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -18789,7 +19376,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -18809,7 +19399,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -18826,7 +19419,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -18840,7 +19436,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -18854,7 +19453,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -18868,7 +19470,16 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [
+          "pelikan-vertrieb",
+          "lyreco"
+        ],
+        "phase13BrandsAdded": [
+          "brand-pelikan",
+          "brand-herlitz"
+        ],
+        "phase13Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.29",
@@ -18882,7 +19493,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -18899,7 +19513,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -18913,7 +19530,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -18930,7 +19550,10 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -18948,7 +19571,10 @@
         "phase12BrandsAdded": [
           "brand-korg"
         ],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -18964,7 +19590,10 @@
           "kolibri-360"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -18981,7 +19610,14 @@
         "phase11Status": "RECORDS_ADDED",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [
+          "pelikan-vertrieb"
+        ],
+        "phase13BrandsAdded": [
+          "brand-pelikan"
+        ],
+        "phase13Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.36",
@@ -18997,7 +19633,10 @@
           "hunter-international"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -19032,7 +19671,17 @@
           "brand-mccormick",
           "brand-valtra"
         ],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [
+          "brand-deutz-fahr",
+          "brand-kubota",
+          "brand-fendt",
+          "brand-massey-ferguson",
+          "brand-valtra",
+          "brand-new-holland"
+        ],
+        "phase13Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -19049,7 +19698,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -19065,7 +19717,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -19079,7 +19734,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -19095,7 +19753,10 @@
           "boltze"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -19109,7 +19770,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -19123,7 +19787,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -19137,7 +19804,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -19151,7 +19821,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -19167,7 +19840,10 @@
           "boltze"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -19181,7 +19857,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -19195,7 +19874,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -19209,7 +19891,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -19225,7 +19910,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -19239,7 +19927,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -19253,7 +19944,10 @@
         "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
         "phase12SuppliersAdded": [],
         "phase12BrandsAdded": [],
-        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -19269,7 +19963,10 @@
           "ibc-solar"
         ],
         "phase12BrandsAdded": [],
-        "phase12Status": "RECORDS_ADDED"
+        "phase12Status": "RECORDS_ADDED",
+        "phase13SuppliersAdded": [],
+        "phase13BrandsAdded": [],
+        "phase13Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -19460,7 +20157,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "No parts distributor and no parts catalogue.",
-          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor."
+          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor.",
+          "Phase 13 did not find an authorized parts distributor. Bepco remains an independent aftermarket source."
         ]
       },
       {
@@ -19486,7 +20184,8 @@
         "gaps": [
           "Independent partners are mentioned and not named.",
           "No parts file.",
-          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor."
+          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor.",
+          "Phase 13 did not find an authorized parts distributor. Bepco remains an independent aftermarket source."
         ]
       },
       {
@@ -19886,10 +20585,10 @@
       {
         "id": "brand-fendt",
         "brandName": "Fendt",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "brandOwner": "AGCO Corporation",
         "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
         "originCountry": "UNKNOWN",
-        "brandOwnerCountry": "UNKNOWN",
+        "brandOwnerCountry": "US",
         "masterCodes": [
           "bz.37"
         ],
@@ -19912,16 +20611,22 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
-        ]
+          "Suitable for is not an authorization.",
+          "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        ],
+        "partsPortal": {
+          "url": "https://www.fendt.com/int/parts-service/spareparts",
+          "status": "ACCOUNT_REQUIRED",
+          "note": "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        }
       },
       {
         "id": "brand-massey-ferguson",
         "brandName": "Massey Ferguson",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "brandOwner": "AGCO Corporation",
         "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
         "originCountry": "UNKNOWN",
-        "brandOwnerCountry": "UNKNOWN",
+        "brandOwnerCountry": "US",
         "masterCodes": [
           "bz.37"
         ],
@@ -19944,13 +20649,19 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
-        ]
+          "Suitable for is not an authorization.",
+          "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        ],
+        "partsPortal": {
+          "url": "https://parts.agcocorp.com/fr/fr",
+          "status": "ACCOUNT_REQUIRED",
+          "note": "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        }
       },
       {
         "id": "brand-new-holland",
         "brandName": "New Holland",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "brandOwner": "NOT_SEPARATED_FROM_THE_GERMAN_WEBSITE_OPERATOR",
         "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
         "originCountry": "UNKNOWN",
         "brandOwnerCountry": "UNKNOWN",
@@ -19976,8 +20687,15 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
-        ]
+          "Suitable for is not an authorization.",
+          "The German New Holland imprint names CNH Industrial Deutschland GmbH. A global manufacturer page and a parts catalogue were not opened. This is not a wholesaler record."
+        ],
+        "websiteOperator": {
+          "name": "CNH Industrial Deutschland GmbH",
+          "address": "Benzstraße 1, 74076 Heilbronn",
+          "register": "Amtsgericht Stuttgart HRB 100407",
+          "sourceUrl": "https://agriculture.newholland.com/de-de/europe/rechtliches/impressum"
+        }
       },
       {
         "id": "brand-case-ih",
@@ -20008,7 +20726,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
+          "Suitable for is not an authorization.",
+          "Phase 13 did not open an official brand-owner page for this make."
         ]
       },
       {
@@ -20040,7 +20759,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
+          "Suitable for is not an authorization.",
+          "Phase 13 did not open an official brand-owner page for this make."
         ]
       },
       {
@@ -20072,16 +20792,17 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
+          "Suitable for is not an authorization.",
+          "Phase 13 did not open an official brand-owner page for this make."
         ]
       },
       {
         "id": "brand-valtra",
         "brandName": "Valtra",
-        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "brandOwner": "AGCO Corporation",
         "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
         "originCountry": "UNKNOWN",
-        "brandOwnerCountry": "UNKNOWN",
+        "brandOwnerCountry": "US",
         "masterCodes": [
           "bz.37"
         ],
@@ -20104,12 +20825,186 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The brand owner's own page was not opened.",
-          "Suitable for is not an authorization."
+          "Suitable for is not an authorization.",
+          "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        ],
+        "partsPortal": {
+          "url": "https://parts.agcocorp.com/fr/fr",
+          "status": "ACCOUNT_REQUIRED",
+          "note": "AGCO Corporation, 4205 River Green Parkway, Duluth, GA 30096, publishes the AGCO imprint. The Fendt spare-parts page says genuine parts go through a Fendt sales partner and that AGCO Parts Books needs that partner's access data. Fendt24 names a central spare-parts warehouse and gives no street. This is not an authorization for Buzzard."
+        }
+      },
+      {
+        "id": "brand-pelikan",
+        "brandName": "Pelikan",
+        "brandOwner": "NOT_SEPARATED_FROM_THE_SALES_COMPANY",
+        "manufacturer": "NOT_IDENTIFIED",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.28",
+          "bz.35"
+        ],
+        "website": "https://www.pelikan.com/de-at/rechtliches-osterreich/impressum.html",
+        "catalog": {
+          "status": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "title": "Pelikan Gesamtkatalog 2024"
+        },
+        "distributors": [
+          {
+            "name": "Pelikan Vertriebsgesellschaft mbH & Co. KG",
+            "role": "SALES_COMPANY",
+            "country": "DE",
+            "relationship": "NAMED_ON_THE_IMPRINT_AND_CATALOG"
+          }
+        ],
+        "relationship": "BRAND_SALES_COMPANY",
+        "supplierId": "pelikan-vertrieb",
+        "verification": "SALES_COMPANY_NAMED",
+        "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The manufacturing site was not opened.",
+          "Hamelin GmbH publishes the current German website and was not treated as the brand owner."
+        ]
+      },
+      {
+        "id": "brand-herlitz",
+        "brandName": "herlitz",
+        "brandOwner": "NOT_GIVEN_A_SEPARATE_IMPRINT",
+        "manufacturer": "NOT_IDENTIFIED",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.28"
+        ],
+        "website": "https://www.herlitz.de/herlitzhp/vfs-public/pdf/Catalog/herlitz_PBS_Gesamtkatalog_2024_DE_EN.pdf",
+        "catalog": {
+          "status": "RETRIEVED_NOT_PARSED_INTO_ROWS",
+          "title": "herlitz PBS Gesamtkatalog 2024"
+        },
+        "distributors": [
+          {
+            "name": "Pelikan Vertriebsgesellschaft mbH & Co. KG",
+            "role": "NAMED_SELLER",
+            "country": "DE",
+            "relationship": "SELLER_NAMED_IN_THE_CATALOG"
+          }
+        ],
+        "relationship": "SOLD_BY_THE_NAMED_SALES_COMPANY",
+        "supplierId": "pelikan-vertrieb",
+        "verification": "SELLER_NAMED_IN_CATALOG",
+        "sourceUrl": "https://www.herlitz.de/herlitzhp/vfs-public/pdf/Catalog/herlitz_PBS_Gesamtkatalog_2024_DE_EN.pdf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Product rows were not extracted because the text extract mixed legend barcodes with table headers.",
+          "A local distribution partner is mentioned and not named."
+        ]
+      },
+      {
+        "id": "brand-deutz-fahr",
+        "brandName": "Deutz-Fahr",
+        "brandOwner": "SDF S.p.A.",
+        "manufacturer": "SAME DEUTZ-FAHR Italia S.p.A. is named as the website operator and data controller. The factory was not opened.",
+        "originCountry": "IT",
+        "brandOwnerCountry": "IT",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.deutz-fahr.com/de-de/impressum-und-datenschutz",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "SAME DEUTZ-FAHR Deutschland GmbH",
+            "role": "GERMAN_SALES_COMPANY",
+            "country": "DE",
+            "address": "Deutz-Fahr-Str. 1, 89415 Lauingen",
+            "register": "Amtsgericht Augsburg HRB 16595",
+            "relationship": "NAMED_ON_THE_GERMAN_IMPRINT"
+          }
+        ],
+        "relationship": "BRAND_OWNER_IDENTIFIED",
+        "supplierId": null,
+        "verification": "BRAND_NAMED_ON_THE_OWNER_SITE",
+        "sourceUrl": "https://www.deutz-fahr.com/de-de/impressum-und-datenschutz",
+        "sourceDate": "2026-11-30",
+        "legalEntities": [
+          {
+            "name": "SDF S.p.A.",
+            "address": "Viale Francesco Cassani 14, 24047 Treviglio",
+            "register": "Bergamo 00215890161"
+          },
+          {
+            "name": "SAME DEUTZ-FAHR Italia S.p.A.",
+            "address": "Viale Francesco Cassani 15, 24047 Treviglio",
+            "role": "DATA_CONTROLLER"
+          },
+          {
+            "name": "SAME DEUTZ-FAHR Deutschland GmbH",
+            "address": "Deutz-Fahr-Str. 1, 89415 Lauingen",
+            "register": "HRB 16595 Augsburg",
+            "vat": "DE812535422"
+          }
+        ],
+        "gaps": [
+          "No parts catalogue was opened.",
+          "No part number or GTIN was extracted.",
+          "The German page says the website is for non-commercial information. No wholesale term was found.",
+          "The three addresses were not merged."
+        ]
+      },
+      {
+        "id": "brand-kubota",
+        "brandName": "Kubota",
+        "brandOwner": "Kubota Corporation",
+        "manufacturer": "NOT_OPENED_BEYOND_THE_REGISTERED_ADDRESS",
+        "originCountry": "JP",
+        "brandOwnerCountry": "JP",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://legal.kubota-eu.com/legal-notice/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "Kubota Holdings Europe B.V.",
+            "role": "EUROPEAN_PUBLISHER",
+            "country": "NL",
+            "address": "Hoofdweg 1264, 2153 LR Nieuw-Vennep",
+            "register": "Dutch company number 69240450",
+            "relationship": "PUBLISHER_OF_THE_EUROPEAN_SITE"
+          }
+        ],
+        "relationship": "BRAND_OWNER_IDENTIFIED",
+        "supplierId": null,
+        "verification": "OWNER_NAMED_ON_THE_EUROPEAN_LEGAL_NOTICE",
+        "sourceUrl": "https://legal.kubota-eu.com/legal-notice/",
+        "sourceDate": "2026-11-30",
+        "legalEntities": [
+          {
+            "name": "Kubota Corporation",
+            "address": "2-47, Shikitsuhigashi 1-chome, Naniwa-ku, Osaka 556-8601, Japan"
+          },
+          {
+            "name": "Kubota Holdings Europe B.V.",
+            "address": "Hoofdweg 1264, 2153 LR Nieuw-Vennep",
+            "register": "69240450"
+          }
+        ],
+        "gaps": [
+          "The legal notice says Kubota Holdings Europe owns the names Kubota, Kverneland, Vicon, FEDE and ROC. No parts catalogue was opened.",
+          "Bepco's current tractor page did not name Kubota."
         ]
       }
     ],
-    "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
+    "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+    "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
-  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
 }

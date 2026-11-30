@@ -137,3 +137,7 @@ Twelve research records were added. No adapter was generated. Hansgrohe's spare-
 ## Phase 12 addition — 30 November 2026, 21:00 Europe/Berlin
 
 Dealer portals at Bepco, Hunter, Musik Meyer, BOLTZE and Kolibri were named and not opened. No adapter was generated.
+
+## Phase 13 addition — 30 November 2026, 21:18 Europe/Berlin
+
+Pelikan's catalogue names EDI. No message was sent. AGCO Parts Books and the Lyreco shop were not logged into. No adapter was generated.

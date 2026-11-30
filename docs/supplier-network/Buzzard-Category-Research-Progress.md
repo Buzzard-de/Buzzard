@@ -1,8 +1,8 @@
 # Buzzard category research progress
 
-Phase 12, 30 November 2026, 21:00 Europe/Berlin.
+Phase 13, 30 November 2026, 21:18 Europe/Berlin.
 
-Supplier records: **121**. Brand records: **27**. At least three: **49**. Exactly two: **1** (bz.28). Product rows: **40**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
+Supplier records: **122**. Brand records: **31**. At least three: **50**. Exactly two: **0** (none). Product rows: **46**. Catalogue GTINs: **7**. Shop second level mapped: **43**. Shop third level mapped: **2**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
@@ -30,14 +30,14 @@ Supplier records: **121**. Brand records: **27**. At least three: **49**. Exactl
 | `bz.23` | Gesundheit & Wellness | 5 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.24` | Apotheke & Medizinprodukte | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.27` | Baby & Kinderzimmer | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.28` | Kinder & Schule | 2 | BELOW_MINIMUM |
+| `bz.28` | Kinder & Schule | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.29` | Spielzeug & Spiele | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.30` | Sport & Fitness | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.31` | Outdoor, Camping & Abenteuer | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.32` | Hobby & Freizeit | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.33` | Musik & Musikinstrumente | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.34` | Bücher, Medien & Unterhaltung | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.35` | Büro, Schule & Schreibwaren | 4 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.35` | Büro, Schule & Schreibwaren | 5 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.36` | Haustier & Tierpflege | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.37` | Landwirtschaft & Agrar | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |

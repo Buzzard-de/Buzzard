@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 12, 30 November 2026, 21:00 Europe/Berlin.
+Phase 13, 30 November 2026, 21:18 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -18,3 +18,5 @@ Phase 12, 30 November 2026, 21:00 Europe/Berlin.
 - **G12.** Twelve operators and 19 brand records were added. No new GTIN. No catalogue was parsed. Several tractor brands were not opened. BigBuy, Qogita and Icecat still have no credential.
 
 - **G13.** Eight commercial operators were added. Four Dibella names and three Faber-Castell item numbers were stored. No new GTIN. Bepco is not an authorized tractor distributor. bz.28 still has two operators.
+
+- **G14.** Lyreco and Pelikan Vertriebsgesellschaft cover bz.28. Four catalogue GTINs were stored. Two tyre sizes have no GTIN. No tractor part number was extracted. The Phase 12 operators gained no new commercial term.

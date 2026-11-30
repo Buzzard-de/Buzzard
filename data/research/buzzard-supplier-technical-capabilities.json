@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v12",
+  "schema": "buzzard.supplier-technical-capabilities.research.v13",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -1488,6 +1488,14 @@
           "sourceUrl": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
           "confirms": "Integration is arranged with Lyreco.",
           "unconfirmed": ""
+        },
+        {
+          "capability": "B2B webshop",
+          "status": "PUBLIC_CATEGORY_PAGE",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.lyreco.com/webshop/DEDE/searchCategory/003002009001",
+          "confirms": "A public school category exists. No account was created.",
+          "unconfirmed": "An API or a file feed."
         }
       ]
     },
@@ -3610,6 +3618,20 @@
           "unconfirmed": "A product feed."
         }
       ]
+    },
+    {
+      "id": "pelikan-vertrieb",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLIC_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "confirms": "The catalogue names Order, Orderresp, DESADV and Invoic by direct EDI or PBSeasy. No message was sent.",
+          "unconfirmed": "A live connection."
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -3623,5 +3645,6 @@
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "phase10Note": "Kramp documents EDI. No API call was made. Catalogue PDFs that were not downloaded are not feeds.",
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
-  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin"
 }

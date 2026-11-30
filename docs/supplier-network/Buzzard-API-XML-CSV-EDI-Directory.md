@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 12, 30 November 2026, 21:00 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
+Phase 13, 30 November 2026, 21:18 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -188,3 +188,6 @@ Phase 12, 30 November 2026, 21:00 Europe/Berlin. Retrieved files are research co
 | `hunter-international` | B2B portal | ACCOUNT_REQUIRED | https://b2b.hunter.de/Impressum/ |
 | `boltze` | my.BOLTZE | ACCOUNT_REQUIRED | https://www.boltze.com/en/company/about-us |
 | `kolibri-360` | Bookseller portal | ACCOUNT_REQUIRED | https://www.buchkatalog.de/impressum |
+
+| `pelikan-vertrieb` | EDI Order, Orderresp, DESADV, Invoic, or PBSeasy | PUBLIC_DOCUMENTED | https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf |
+| `lyreco` | B2B webshop | PUBLIC_DOCUMENTED | https://www.lyreco.com/webshop/DEDE/searchCategory/003002009001 |

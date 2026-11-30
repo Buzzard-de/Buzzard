@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 12, 30 November 2026, 21:00 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 13, 30 November 2026, 21:18 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -151,3 +151,8 @@ Dibella's 2025 catalogue contributed four readable bed-linen names and no articl
 Bepco supplies independent replacement parts it describes as suitable for John Deere, CLAAS, Fendt, Massey Ferguson, New Holland, Case IH, Valtra, Landini and McCormick. That wording is not an authorization. Deutz-Fahr appeared only in a 2013 guide and was not recorded as a current claim. Kubota was not on the current page. No tyre size, load index, speed index or tyre GTIN was extracted.
 
 EU-27 cells stay at 1,350. Presence is 1,253 not verified, 10 partially verified and 87 verified. The previous phase was 1,257, 11 and 82. Warehouse-verified cells stay at zero. Live connections stay at zero. Sales remain closed.
+
+
+## Phase 13 addition — 30 November 2026, 21:18 Europe/Berlin
+
+Lyreco and Pelikan Vertriebsgesellschaft were added. bz.28 now has at least three operators. Four griffix lines carry catalogue GTINs. Two Nokian Hakkapeliitta 01 sizes were taken from the official size table and have no GTIN. Dibella bed linen maps to shop level 2 Bettwäsche. Faber-Castell pencils map to shop level 2 Schreibwaren. The winter-tyre rows map to shop level 3. AGCO Corporation is the recorded owner of Fendt, Massey Ferguson and Valtra. SDF S.p.A. is the recorded owner of Deutz-Fahr. Kubota Corporation is the recorded owner of Kubota. No tractor part number was extracted. EU presence: 1253 not verified, 10 partial, 87 verified. Warehouse-verified cells stay at zero.

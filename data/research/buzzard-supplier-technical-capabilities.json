@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v11",
+  "schema": "buzzard.supplier-technical-capabilities.research.v12",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -3498,6 +3498,118 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "dibella",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Trade catalogue PDF",
+          "status": "SAMPLE_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "confirms": "A 2025 product catalogue is public.",
+          "unconfirmed": "A full parse and an order feed."
+        }
+      ]
+    },
+    {
+      "id": "herweck",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://herweck.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bepco",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer catalogue",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+          "confirms": "MyBepcoFinder is a customer catalogue. No account was created.",
+          "unconfirmed": "A public product file."
+        }
+      ]
+    },
+    {
+      "id": "kolibri-360",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.buchkatalog.de/impressum",
+          "confirms": "A bookseller portal is named at kolibri360.de. It was not logged into.",
+          "unconfirmed": "A catalogue download."
+        }
+      ]
+    },
+    {
+      "id": "hunter-international",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.hunter.de/Impressum/",
+          "confirms": "A B2B portal exists. It was not logged into.",
+          "unconfirmed": "A product feed."
+        }
+      ]
+    },
+    {
+      "id": "ibc-solar",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ibc-solar.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "musik-meyer",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer platform",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.musik-meyer.de/",
+          "confirms": "Dealers can sign in for orders and availability. No login was attempted.",
+          "unconfirmed": "An API."
+        }
+      ]
+    },
+    {
+      "id": "boltze",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.boltze.com/en/company/about-us",
+          "confirms": "my.BOLTZE is the dealer shop. No account was created.",
+          "unconfirmed": "A product feed."
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -3510,5 +3622,6 @@
   "phase9Note": "No new API, XML, CSV or EDI channel was verified. Catalogue PDFs are research copies.",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "phase10Note": "Kramp documents EDI. No API call was made. Catalogue PDFs that were not downloaded are not feeds.",
-  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin"
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
 }

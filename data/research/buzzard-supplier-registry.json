@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v11",
+  "schema": "buzzard.supplier-registry.research.v12",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 113,
+  "candidateCount": 121,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -871,7 +871,8 @@
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase12": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2135,7 +2136,8 @@
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase12": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2399,7 +2401,8 @@
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
         "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
-        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase12": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -16676,7 +16679,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "THREE_OFFICIAL_PRODUCT_PAGES_SAMPLED",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -16700,8 +16703,96 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
-      "gtinStatus": "NOT_FOUND",
+      "productRecords": [
+        {
+          "supplierId": "faber-castell",
+          "country": "DE",
+          "masterCode": "bz.35",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.35",
+            "masterName": "Büro, Schule & Schreibwaren",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Grip 2001 graphite pencil, HB, silver",
+          "productFamily": "Grip 2001",
+          "manufacturerItemCode": "117000",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_OFFICIAL_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueStatus": "SAMPLE_PAGES_NOT_A_FULL_CATALOGUE",
+          "specification": "Hardness HB. Triangular barrel, silver, water-based varnish. The page does not print a GTIN.",
+          "sourceUrl": "https://www.faber-castell.com/products/Grip2001graphitepencilHBsilver/117000",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "A reseller page printed an EAN for a different Grip 2001 variant. That reseller barcode was not stored."
+        },
+        {
+          "supplierId": "faber-castell",
+          "country": "DE",
+          "masterCode": "bz.35",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.35",
+            "masterName": "Büro, Schule & Schreibwaren",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Grip 2001 graphite pencil, B, blue",
+          "productFamily": "Grip 2001",
+          "manufacturerItemCode": "517051",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_OFFICIAL_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueStatus": "SAMPLE_PAGES_NOT_A_FULL_CATALOGUE",
+          "specification": "Hardness B. Barrel colour blue. The page does not print a GTIN.",
+          "sourceUrl": "https://www.faber-castell.com/products/Grip2001graphitepencilBblue/517051",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "A reseller page printed an EAN for a different Grip 2001 variant. That reseller barcode was not stored."
+        },
+        {
+          "supplierId": "faber-castell",
+          "country": "DE",
+          "masterCode": "bz.35",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.35",
+            "masterName": "Büro, Schule & Schreibwaren",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The product is a graphite pencil. A shop leaf for pencils was not confirmed in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Grip 2001 Bleistift, B, rot",
+          "productFamily": "Grip 2001",
+          "manufacturerItemCode": "517021",
+          "identifierType": "MANUFACTURER_ITEM_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_OFFICIAL_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueStatus": "SAMPLE_PAGES_NOT_A_FULL_CATALOGUE",
+          "specification": "Hardness B. Barrel colour red. The page does not print a GTIN.",
+          "sourceUrl": "https://www.faber-castell.de/produkte/Grip2001BleistiftBrot/517021",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "A reseller page printed an EAN for a different Grip 2001 variant. That reseller barcode was not stored."
+        }
+      ],
+      "gtinStatus": "NOT_FOUND_ON_THE_PAGES_READ",
       "productSourcingLevel": {
         "supplierIdentified": true,
         "productCategoryConfirmed": true,
@@ -17084,6 +17175,1231 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [
+        {
+          "supplierId": "dibella",
+          "country": "DE",
+          "masterCode": "bz.08",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.08",
+            "masterName": "Heimtextilien",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Venedig",
+          "productFamily": "Dibella bed linen, 2025 catalogue",
+          "manufacturerItemCode": null,
+          "identifierType": "NOT_PRINTED",
+          "gtin": null,
+          "gtinStatus": "NOT_PRINTED_IN_THE_EXTRACTED_LINES",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Dibella Produktkatalog 2025",
+          "catalogueYear": "2025",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Glattsatin, weiß, Fadendichte TC 230, 140 g/m2",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "These four names and the printed cloth specifications were readable. The PDF extraction garbled other lines, so they were not stored. No article number and no GTIN was readable in this sample."
+        },
+        {
+          "supplierId": "dibella",
+          "country": "DE",
+          "masterCode": "bz.08",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.08",
+            "masterName": "Heimtextilien",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Vinovo TC 300",
+          "productFamily": "Dibella bed linen, 2025 catalogue",
+          "manufacturerItemCode": null,
+          "identifierType": "NOT_PRINTED",
+          "gtin": null,
+          "gtinStatus": "NOT_PRINTED_IN_THE_EXTRACTED_LINES",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Dibella Produktkatalog 2025",
+          "catalogueYear": "2025",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Glattsatin, weiß, Fadendichte TC 300, 115 g/m2",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "These four names and the printed cloth specifications were readable. The PDF extraction garbled other lines, so they were not stored. No article number and no GTIN was readable in this sample."
+        },
+        {
+          "supplierId": "dibella",
+          "country": "DE",
+          "masterCode": "bz.08",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.08",
+            "masterName": "Heimtextilien",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Galifera Fair",
+          "productFamily": "Dibella bed linen, 2025 catalogue",
+          "manufacturerItemCode": null,
+          "identifierType": "NOT_PRINTED",
+          "gtin": null,
+          "gtinStatus": "NOT_PRINTED_IN_THE_EXTRACTED_LINES",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Dibella Produktkatalog 2025",
+          "catalogueYear": "2025",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "6/24-mm-Streifensatin, Fadendichte TC 230",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "These four names and the printed cloth specifications were readable. The PDF extraction garbled other lines, so they were not stored. No article number and no GTIN was readable in this sample."
+        },
+        {
+          "supplierId": "dibella",
+          "country": "DE",
+          "masterCode": "bz.08",
+          "shopMapping": {
+            "status": "MASTER_MAPPED_SHOP_UNMAPPED",
+            "masterCode": "bz.08",
+            "masterName": "Heimtextilien",
+            "shopL1Id": null,
+            "shopL2Id": null,
+            "shopL3Id": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The 2025 catalogue names bed linen. The shop tree was not given a bed-linen leaf in this pass, so the shop levels stay unmapped.",
+            "date": "2026-11-30"
+          },
+          "productName": "Tioba Fair",
+          "productFamily": "Dibella bed linen, 2025 catalogue",
+          "manufacturerItemCode": null,
+          "identifierType": "NOT_PRINTED",
+          "gtin": null,
+          "gtinStatus": "NOT_PRINTED_IN_THE_EXTRACTED_LINES",
+          "documentClass": "TRADE_CATALOG",
+          "catalogueTitle": "Dibella Produktkatalog 2025",
+          "catalogueYear": "2025",
+          "catalogueStatus": "SAMPLE_EXTRACTED_NOT_FULLY_PARSED",
+          "specification": "Glattsatin, Fadendichte TC 230. The nearby line says 100 percent organic Fairtrade cotton for the duvet covers.",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "These four names and the printed cloth specifications were readable. The PDF extraction garbled other lines, so they were not stored. No article number and no GTIN was readable in this sample."
+        }
+      ],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": true,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "dibella",
+      "legalName": "Dibella GmbH, Amtsgericht Coesfeld HRB 8456. Dibella b.v. in Aalten is a separate company and was not merged.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.dibellatextiles.com/impressum/",
+      "headquarters": "Dibella GmbH, Hamalandstraße 111, 46399 Bocholt, Germany. Dibella b.v., Hamelandroute 90, 7121 JC Aalten, Netherlands.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Commercial supplier of hotel and healthcare textiles. A 2025 catalogue was sampled. It is not a consumer shop.",
+      "categories": [
+        {
+          "masterCode": "bz.08",
+          "slug": "heimtextilien",
+          "confidence": "HIGH",
+          "role": "commercial-home-and-hospitality-textiles"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The company sells bed, terry, table and kitchen linen to hotels, clinics and textile-service firms. No brand authorization was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Dibella GmbH",
+          "role": "GERMAN_COMPANY",
+          "address": "Hamalandstraße 111, 46399 Bocholt",
+          "register": "Amtsgericht Coesfeld HRB 8456",
+          "vat": "DE174733006"
+        },
+        {
+          "name": "Dibella b.v.",
+          "role": "DUTCH_COMPANY",
+          "address": "Hamelandroute 90, 7121 JC Aalten",
+          "register": "KvK 09058728",
+          "vat": "NL006460185B01"
+        }
+      ],
+      "warehouseNote": "The company says it has a large warehouse in North Rhine-Westphalia and a making-up site in Czechia. Neither street was printed. Not a verified warehouse.",
+      "commercialConditions": {
+        "b2bEligibility": "HOTELS_CLINICS_AND_TEXTILE_SERVICES",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "catalogueStatus": {
+        "located": true,
+        "retrieved": true,
+        "parsed": false,
+        "sampleRows": 4,
+        "title": "Dibella Produktkatalog 2025",
+        "url": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.dibellatextiles.com/impressum/",
+          "title": "Dibella imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Dibella b.v., Aalten, KvK 09058728.",
+          "unconfirmed": "A warehouse street."
+        },
+        {
+          "url": "https://www.kickup.eco/about/",
+          "title": "Dibella GmbH imprint on the company site",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Dibella GmbH, Bocholt, HRB 8456.",
+          "unconfirmed": "That this page is a different business from the textiles."
+        },
+        {
+          "url": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "title": "Dibella 2025 catalogue",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Bed, terry, table and kitchen linen. Four bed-linen names were readable.",
+          "unconfirmed": "Article numbers and GTINs. The file was not fully parsed."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Trade catalogue PDF",
+          "status": "SAMPLE_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "confirms": "A 2025 product catalogue is public.",
+          "unconfirmed": "A full parse and an order feed."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "herweck",
+      "legalName": "Herweck AG, Amtsgericht Saarbrücken HRB 3833.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://herweck.de/impressum/",
+      "headquarters": "Geistkircher Straße 18, 66386 St. Ingbert, Germany.",
+      "supplierType": "distributor",
+      "priorityReason": "B2B distributor of mobile hardware and network contracts. Not a consumer phone shop.",
+      "categories": [
+        {
+          "masterCode": "bz.14",
+          "slug": "mobil-telekommunikation",
+          "confidence": "HIGH",
+          "role": "mobile-and-network-distribution"
+        },
+        {
+          "masterCode": "bz.13",
+          "slug": "computer-it",
+          "confidence": "MEDIUM",
+          "role": "it-and-ucc-hardware"
+        }
+      ],
+      "sizeEvidence": "The company says about 330 employees. That figure is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Jörg Herweck is named on the board. The imprint does not say the company is owner-managed."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "Herweck says it markets Deutsche Telekom, Vodafone, Telefónica and 1&1 to specialist retailers. That is the company's own statement, not an authorization letter from those networks."
+      },
+      "legalEntities": [
+        {
+          "name": "Herweck AG",
+          "role": "B2B_DISTRIBUTOR",
+          "address": "Geistkircher Straße 18, 66386 St. Ingbert",
+          "register": "Amtsgericht Saarbrücken HRB 3833",
+          "vat": "DE138102534"
+        }
+      ],
+      "warehouseNote": "A third-party directory mentions a logistics centre at the same street. That directory was not used. The official pages do not call the street a warehouse.",
+      "commercialConditions": {
+        "b2bEligibility": "SPECIALIST_RETAILERS",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://herweck.de/impressum/",
+          "title": "Herweck imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Herweck AG, St. Ingbert, HRB 3833.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://herweck.de/",
+          "title": "Herweck home page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "B2B distribution of smartphones and network products from St. Ingbert since 1985.",
+          "unconfirmed": "Authorization by a named network."
+        },
+        {
+          "url": "https://herweck.de/netzvermarktung/",
+          "title": "Herweck network page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "The company names Telekom, Vodafone, o2 and 1&1 as networks it markets to retailers.",
+          "unconfirmed": "A contract with those networks."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://herweck.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "bepco",
+      "legalName": "BEPCO PARTS SA. A company number was not printed on the contact page.",
+      "sourcingCountry": "BE",
+      "euLocalPresence": "BE",
+      "website": "https://www.bepcoparts.com/en-xx/contact",
+      "headquarters": "Rue Chaumont 4D, 4480 Hermalle-sous-Huy, Belgium.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Independent agricultural replacement-parts wholesaler. Parts are described as suitable for named tractor makes. That is not an authorization.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "independent-tractor-replacement-parts"
+        }
+      ],
+      "sizeEvidence": "Not a score. The about page says the company is part of TVH and also calls itself a family business.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says it is a family business with no ties to manufacturers, and also a company of TVH. Size is not a penalty."
+      },
+      "supplyRelationship": {
+        "status": "INDEPENDENT_AFTERMARKET",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The tractor page lists Case IH, CLAAS, Fendt, John Deere, Landini, Massey Ferguson, McCormick, New Holland and Valtra as makes the parts are suitable for. No authorization was stated."
+      },
+      "legalEntities": [
+        {
+          "name": "BEPCO PARTS SA",
+          "role": "WHOLESALER",
+          "address": "Rue Chaumont 4D, 4480 Hermalle-sous-Huy",
+          "register": "NOT_PRINTED_ON_THE_CONTACT_PAGE",
+          "vat": null
+        }
+      ],
+      "addressNote": "A 2013 TVH leaflet prints Rue de Waremme 114, Villers-le-Bouillet. That old address was not used as the current office.",
+      "warehouseNote": "The company names warehouses in several countries and does not print their streets. None was marked verified.",
+      "commercialConditions": {
+        "b2bEligibility": "CUSTOMER_APPLICATION_FOR_MYBEPCOFINDER",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://www.bepcoparts.com/en-xx/contact",
+          "title": "Bepco contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "BEPCO PARTS SA, Rue Chaumont 4D, Hermalle-sous-Huy.",
+          "unconfirmed": "A company number and a warehouse street."
+        },
+        {
+          "url": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+          "title": "Bepco tractor parts",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Replacement parts suitable for Case IH, CLAAS, Fendt, John Deere, Landini, Massey Ferguson, McCormick, New Holland and Valtra. The online catalogue requires a customer application.",
+          "unconfirmed": "Authorization by those manufacturers. The catalogue was not opened."
+        },
+        {
+          "url": "https://www.bepcoparts.com/en-xx/about-us",
+          "title": "Bepco about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Independent of manufacturers, and a company of TVH.",
+          "unconfirmed": "That family ownership and TVH membership were reconciled beyond the page."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer catalogue",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+          "confirms": "MyBepcoFinder is a customer catalogue. No account was created.",
+          "unconfirmed": "A public product file."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "kolibri-360",
+      "legalName": "Kolibri 360 GmbH, Amtsgericht Köln HRB 129538. An older imprint still names Zeitfracht Medien GmbH in Erfurt.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.buchkatalog.de/impressum",
+      "headquarters": "Ettore-Bugatti-Straße 6-14, 51149 Köln, Germany. Postal address Industriestraße 23, 70565 Stuttgart.",
+      "supplierType": "wholesaler",
+      "priorityReason": "The current imprint separates B2B service for booksellers from consumer orders on buchkatalog.de.",
+      "categories": [
+        {
+          "masterCode": "bz.34",
+          "slug": "buecher-medien-unterhaltung",
+          "confidence": "HIGH",
+          "role": "book-wholesale"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The imprint has a B2B contact for booksellers, publishers and orders. No publisher authorization was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Kolibri 360 GmbH",
+          "role": "CURRENT_IMPRINT",
+          "address": "Ettore-Bugatti-Straße 6-14, 51149 Köln",
+          "register": "Amtsgericht Köln HRB 129538",
+          "vat": "DE185377702"
+        },
+        {
+          "name": "Zeitfracht Medien GmbH",
+          "role": "OLDER_IMPRINT_NOT_MERGED",
+          "address": "Ferdinand-Jühlke-Straße 7, 99095 Erfurt",
+          "register": "Amtsgericht Jena HRB 516947",
+          "vat": "DE 18 53 77 702"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "BOOKSELLERS_AND_PUBLISHERS",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://www.buchkatalog.de/impressum",
+          "title": "Kolibri 360 imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Kolibri 360 GmbH, Köln, HRB 129538. B2B requests are separated from consumer orders.",
+          "unconfirmed": "A title file."
+        },
+        {
+          "url": "https://international-bookseller.buchkatalog.de/impressum",
+          "title": "Older Zeitfracht imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Zeitfracht Medien GmbH, Erfurt, HRB 516947, same VAT number.",
+          "unconfirmed": "That the Erfurt office is still the registered seat."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.buchkatalog.de/impressum",
+          "confirms": "A bookseller portal is named at kolibri360.de. It was not logged into.",
+          "unconfirmed": "A catalogue download."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "hunter-international",
+      "legalName": "Hunter International GmbH. The B2B imprint prints HRB 42159. The consumer imprint prints HRB 42162. The numbers were not merged.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://b2b.hunter.de/Impressum/",
+      "headquarters": "Mittelbreede 5, 33719 Bielefeld, Germany.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Pet-product company whose terms limit sales to businesses. A separate consumer shop company shares the street and was not merged.",
+      "categories": [
+        {
+          "masterCode": "bz.36",
+          "slug": "haustier-tierpflege",
+          "confidence": "HIGH",
+          "role": "pet-products-trade"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The terms say sales are only to entrepreneurs. Dogsport Heimtierprodukte GmbH and HUNTER SHOP GmbH are named at the same street and were not registered separately."
+      },
+      "legalEntities": [
+        {
+          "name": "Hunter International GmbH",
+          "role": "B2B_COMPANY_ON_THE_TRADE_IMPRINT",
+          "address": "Mittelbreede 5, 33719 Bielefeld",
+          "register": "Amtsgericht Bielefeld HRB 42159 on the B2B imprint",
+          "vat": null
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "ENTREPRENEURS_ONLY",
+        "incoterms": "Net, unfrei ab Werk, in the terms valid from 1 March 2026",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "CATALOGUE_AND_PRICE_LIST_MENTIONED_NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://b2b.hunter.de/Impressum/",
+          "title": "Hunter B2B imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Hunter International GmbH, Bielefeld, HRB 42159.",
+          "unconfirmed": "A product GTIN."
+        },
+        {
+          "url": "https://www.hunter.de/en/imprint",
+          "title": "Hunter consumer imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "The same street with HRB 42162 and VAT DE 814820902.",
+          "unconfirmed": "That the two register numbers are one company."
+        },
+        {
+          "url": "https://www.hunter.de/en/agb",
+          "title": "Hunter terms, valid 1 March 2026",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Sales only to entrepreneurs. Prices are ex works. A new catalogue replaces the previous one.",
+          "unconfirmed": "The catalogue file and a minimum order."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.hunter.de/Impressum/",
+          "confirms": "A B2B portal exists. It was not logged into.",
+          "unconfirmed": "A product feed."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "ibc-solar",
+      "legalName": "IBC SOLAR AG, Amtsgericht Coburg HRB 3261.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.ibc-solar.de/impressum/",
+      "headquarters": "Am Hochgericht 10, 96231 Bad Staffelstein, Germany.",
+      "supplierType": "energy-supplier",
+      "priorityReason": "Renewable-energy company in a category that had two operators. Wholesale terms were not opened.",
+      "categories": [
+        {
+          "masterCode": "bz.50",
+          "slug": "erneuerbare-energie",
+          "confidence": "HIGH",
+          "role": "renewable-energy"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Udo Möhrstedt chairs the supervisory board and Julius Möhrstedt is CEO. The imprint does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "COMPANY_IDENTIFIED",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The imprint does not state a wholesale programme or a manufacturer relationship."
+      },
+      "legalEntities": [
+        {
+          "name": "IBC SOLAR AG",
+          "role": "COMPANY",
+          "address": "Am Hochgericht 10, 96231 Bad Staffelstein",
+          "register": "Amtsgericht Coburg HRB 3261",
+          "vat": "DE243867923"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://www.ibc-solar.de/impressum/",
+          "title": "IBC SOLAR imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "IBC SOLAR AG, Bad Staffelstein, HRB 3261.",
+          "unconfirmed": "A module catalogue and a warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ibc-solar.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "musik-meyer",
+      "legalName": "MUSIK MEYER GmbH, Amtsgericht Marburg HRB 1343.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.korg.com/de/corporate/imprint/",
+      "headquarters": "Industriestraße 20, 35041 Marburg, Germany.",
+      "supplierType": "distributor",
+      "priorityReason": "Music-trade distributor. The KORG imprint names this company as the KORG seller for six countries.",
+      "categories": [
+        {
+          "masterCode": "bz.33",
+          "slug": "musik-musikinstrumente",
+          "confidence": "HIGH",
+          "role": "musical-instruments-and-electronics"
+        }
+      ],
+      "sizeEvidence": "Not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The company history names the Meyer family and Matthias Meyer is a managing director. The company is not scored as small."
+      },
+      "supplyRelationship": {
+        "status": "DISTRIBUTOR_RELATIONSHIP_VERIFIED",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The KORG Germany imprint names MUSIK MEYER GmbH as the domain owner and as KORG distribution for Germany, Austria, Switzerland, Belgium, Luxembourg and the Netherlands. The word authorized was not printed."
+      },
+      "legalEntities": [
+        {
+          "name": "MUSIK MEYER GmbH",
+          "role": "DISTRIBUTOR_NAMED_ON_THE_KORG_IMPRINT",
+          "address": "Industriestraße 20, 35041 Marburg",
+          "register": "Amtsgericht Marburg HRB 1343",
+          "vat": "DE811448463"
+        }
+      ],
+      "warehouseNote": "The company page says there is a 10,000 square metre goods warehouse in Marburg and that 90 percent of orders leave within 24 hours. The warehouse street was not printed separately from the headquarters, so it was not marked verified.",
+      "commercialConditions": {
+        "b2bEligibility": "DEALER_PLATFORM",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://www.korg.com/de/corporate/imprint/",
+          "title": "KORG Germany imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "MUSIK MEYER GmbH, Marburg, HRB 1343, is responsible for the KORG site and is named as KORG distribution for six countries.",
+          "unconfirmed": "The word authorized."
+        },
+        {
+          "url": "https://www.musik-meyer.de/",
+          "title": "Musik Meyer home",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "A dealer login for orders, availability and invoices.",
+          "unconfirmed": "A product file."
+        },
+        {
+          "url": "https://www.musik-meyer.de/unternehmen",
+          "title": "Musik Meyer company page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Distribution and logistics from Marburg. A 10,000 square metre warehouse is claimed without a separate street.",
+          "unconfirmed": "That the headquarters building is the warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer platform",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.musik-meyer.de/",
+          "confirms": "Dealers can sign in for orders and availability. No login was attempted.",
+          "unconfirmed": "An API."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-12",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "boltze",
+      "legalName": "BOLTZE Gruppe GmbH, Amtsgericht Lübeck HRB 13844 HL.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.boltze.com/impressum",
+      "headquarters": "Alte Landstraße 42, 22145 Braak, Germany.",
+      "supplierType": "wholesaler",
+      "priorityReason": "Home-accessory and seasonal-decoration wholesaler. Terms apply to business customers. First-order minimum is published.",
+      "categories": [
+        {
+          "masterCode": "bz.46",
+          "slug": "saisonale-festtagsartikel",
+          "confidence": "HIGH",
+          "role": "seasonal-decorations"
+        },
+        {
+          "masterCode": "bz.41",
+          "slug": "geschenke-blumen-anlaesse",
+          "confidence": "HIGH",
+          "role": "gifts-and-home-accessories"
+        },
+        {
+          "masterCode": "bz.07",
+          "slug": "wohndekoration",
+          "confidence": "MEDIUM",
+          "role": "home-decoration"
+        }
+      ],
+      "sizeEvidence": "The company says about 15,000 customers and about 9,000 items a year. Those figures are not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The company calls itself a family business led by Adrian Boltze. The published scale is not used as a penalty."
+      },
+      "supplyRelationship": {
+        "status": "WHOLESALE_SUPPLY_EVIDENCE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "BOLTZE sells its own wholesale range to retailers. No third-party brand authorization was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "BOLTZE Gruppe GmbH",
+          "role": "WHOLESALER",
+          "address": "Alte Landstraße 42, 22145 Braak",
+          "register": "Amtsgericht Lübeck HRB 13844 HL",
+          "vat": "DE811190472"
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "Essen showroom",
+          "address": "Hermann-Drescher-Weg 15, 45329 Essen",
+          "note": "Published as a showroom and contact office, not as a warehouse."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "ENTREPRENEURS_ONLY",
+        "minimumOrderValue": "500 euro for the first order, on the seasonal page",
+        "incoterms": "The seasonal page says delivery is DDP and that BOLTZE covers the shipping cost",
+        "minimumOrderQuantity": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "DEALER_PORTAL_NOT_OPENED"
+      },
+      "sources": [
+        {
+          "url": "https://www.boltze.com/impressum",
+          "title": "BOLTZE imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "BOLTZE Gruppe GmbH, Braak, HRB 13844 HL.",
+          "unconfirmed": "A warehouse."
+        },
+        {
+          "url": "https://www.boltze.com/en/boltze-wholesaler-seasonal-decorations-aw",
+          "title": "BOLTZE seasonal wholesale page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "B2B seasonal decorations. First order minimum 500 euro. Delivery described as DDP.",
+          "unconfirmed": "A GTIN. Stock on that page was not treated as a warehouse address."
+        },
+        {
+          "url": "https://www.boltze.com/en/terms-and-conditions-1",
+          "title": "BOLTZE terms, June 2025",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Terms apply to entrepreneurs under section 14 of the German Civil Code.",
+          "unconfirmed": "A product row."
+        },
+        {
+          "url": "https://www.boltze.com/en/company/about-us",
+          "title": "BOLTZE about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+          "confirms": "Wholesaler of home accessories, gifts and seasonal items since 1964. Showrooms in Braak and Essen.",
+          "unconfirmed": "That a showroom is a warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.boltze.com/en/company/about-us",
+          "confirms": "my.BOLTZE is the dealer shop. No account was created.",
+          "unconfirmed": "A product feed."
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -17130,7 +18446,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v2",
+    "schema": "buzzard.brand-discovery.research.v3",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -17155,7 +18471,10 @@
         "phase11BrandsAdded": [
           "brand-nokian"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -17169,7 +18488,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -17182,7 +18504,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -17203,7 +18528,10 @@
           "brand-pritt",
           "brand-pattex"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -17214,7 +18542,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -17225,7 +18556,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -17236,7 +18570,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "boltze"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.08",
@@ -17247,7 +18586,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "dibella"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.09",
@@ -17258,7 +18602,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -17272,7 +18619,10 @@
         "phase11BrandsAdded": [
           "brand-hansgrohe"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -17293,7 +18643,10 @@
           "brand-spee",
           "brand-bref"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -17304,7 +18657,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -17315,7 +18671,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "herweck"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.14",
@@ -17326,7 +18687,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "herweck"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.15",
@@ -17337,7 +18703,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -17348,7 +18717,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -17362,7 +18734,10 @@
         "phase11BrandsAdded": [
           "brand-adidas"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -17378,7 +18753,10 @@
           "brand-adidas",
           "brand-birkenstock"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -17389,7 +18767,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -17405,7 +18786,10 @@
           "brand-nivea",
           "brand-loreal"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -17422,7 +18806,10 @@
           "brand-nivea",
           "brand-weleda"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -17436,7 +18823,10 @@
         "phase11BrandsAdded": [
           "brand-weleda"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -17447,7 +18837,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -17458,7 +18851,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -17469,7 +18865,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -17480,7 +18879,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -17494,7 +18896,10 @@
         "phase11BrandsAdded": [
           "brand-adidas"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -17505,7 +18910,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -17519,7 +18927,10 @@
         "phase11BrandsAdded": [
           "brand-faber-castell"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -17530,7 +18941,14 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "musik-meyer"
+        ],
+        "phase12BrandsAdded": [
+          "brand-korg"
+        ],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.34",
@@ -17541,7 +18959,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "kolibri-360"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.35",
@@ -17555,7 +18978,10 @@
         "phase11BrandsAdded": [
           "brand-faber-castell"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -17566,7 +18992,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "hunter-international"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.37",
@@ -17588,7 +19019,20 @@
           "brand-claas",
           "brand-john-deere"
         ],
-        "phase11Status": "RECORDS_ADDED"
+        "phase11Status": "RECORDS_ADDED",
+        "phase12SuppliersAdded": [
+          "bepco"
+        ],
+        "phase12BrandsAdded": [
+          "brand-fendt",
+          "brand-massey-ferguson",
+          "brand-new-holland",
+          "brand-case-ih",
+          "brand-landini",
+          "brand-mccormick",
+          "brand-valtra"
+        ],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -17602,7 +19046,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -17615,7 +19062,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -17626,7 +19076,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -17637,7 +19090,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "boltze"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.42",
@@ -17648,7 +19106,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -17659,7 +19120,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -17670,7 +19134,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -17681,7 +19148,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -17692,7 +19162,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "boltze"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.47",
@@ -17703,7 +19178,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -17714,7 +19192,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -17725,7 +19206,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -17738,7 +19222,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -17749,7 +19236,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -17760,7 +19250,10 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [],
+        "phase12BrandsAdded": [],
+        "phase12Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -17771,7 +19264,12 @@
         "phase11SuppliersAdded": [],
         "phase11BrandsAdded": [],
         "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11.",
+        "phase12SuppliersAdded": [
+          "ibc-solar"
+        ],
+        "phase12BrandsAdded": [],
+        "phase12Status": "RECORDS_ADDED"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -17961,7 +19459,8 @@
         "sourceUrl": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
         "sourceDate": "2026-11-30",
         "gaps": [
-          "No parts distributor and no parts catalogue."
+          "No parts distributor and no parts catalogue.",
+          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor."
         ]
       },
       {
@@ -17986,7 +19485,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "Independent partners are mentioned and not named.",
-          "No parts file."
+          "No parts file.",
+          "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor."
         ]
       },
       {
@@ -18342,8 +19842,274 @@
         "gaps": [
           "Named on the owner's site. No item row and no distributor."
         ]
+      },
+      {
+        "id": "brand-korg",
+        "brandName": "KORG",
+        "brandOwner": "NOT_IDENTIFIED_ON_THE_GERMAN_IMPRINT",
+        "manufacturer": "NOT_IDENTIFIED",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.33"
+        ],
+        "website": "https://www.korg.com/de/corporate/imprint/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "MUSIK MEYER GmbH",
+            "role": "NAMED_ON_THE_BRAND_IMPRINT",
+            "country": "DE",
+            "countriesNamed": [
+              "DE",
+              "AT",
+              "CH",
+              "BE",
+              "LU",
+              "NL"
+            ],
+            "relationship": "DISTRIBUTOR_RELATIONSHIP_VERIFIED"
+          }
+        ],
+        "relationship": "DISTRIBUTOR_NAMED",
+        "supplierId": "musik-meyer",
+        "verification": "DISTRIBUTOR_NAMED_ON_BRAND_SITE",
+        "sourceUrl": "https://www.korg.com/de/corporate/imprint/",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner was not on the German imprint.",
+          "The word authorized was not printed."
+        ]
+      },
+      {
+        "id": "brand-fendt",
+        "brandName": "Fendt",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-massey-ferguson",
+        "brandName": "Massey Ferguson",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-new-holland",
+        "brandName": "New Holland",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-case-ih",
+        "brandName": "Case IH",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-landini",
+        "brandName": "Landini",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-mccormick",
+        "brandName": "McCormick",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
+      },
+      {
+        "id": "brand-valtra",
+        "brandName": "Valtra",
+        "brandOwner": "NOT_OPENED_IN_THIS_PHASE",
+        "manufacturer": "NOT_OPENED_IN_THIS_PHASE",
+        "originCountry": "UNKNOWN",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "BEPCO PARTS SA",
+            "role": "INDEPENDENT_AFTERMARKET",
+            "country": "BE",
+            "relationship": "SUITABLE_FOR_NOT_AUTHORIZED"
+          }
+        ],
+        "relationship": "AFTERMARKET_SUITABLE_FOR",
+        "supplierId": "bepco",
+        "verification": "NAMED_ON_A_PARTS_WHOLESALER_PAGE",
+        "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "The brand owner's own page was not opened.",
+          "Suitable for is not an authorization."
+        ]
       }
-    ]
+    ],
+    "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
   },
-  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin"
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
 }

@@ -1,12 +1,12 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v11",
+  "schema": "buzzard.category-supplier-matrix.research.v12",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 113,
+  "supplierRecords": 121,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
-  "categoriesMeetingTheFloorOfThree": 41,
-  "categoriesReachingTen": 3,
+  "categoriesMeetingTheFloorOfThree": 49,
+  "categoriesReachingTen": 4,
   "rows": [
     {
       "masterCode": "bz.01",
@@ -604,7 +604,7 @@
       "slug": "wohndekoration",
       "name": "Wohndekoration",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -647,6 +647,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "home-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -654,7 +664,8 @@
         "wurm",
         "kaemingk",
         "ankorstore",
-        "orderchamp"
+        "orderchamp",
+        "boltze"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -664,8 +675,8 @@
       "num": 8,
       "slug": "heimtextilien",
       "name": "Heimtextilien",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -688,13 +699,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "dibella",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "commercial-home-and-hospitality-textiles",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "ibena"
       ],
       "secondary": [
-        "bierbaum"
+        "bierbaum",
+        "dibella"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1095,7 +1117,7 @@
       "slug": "computer-it",
       "name": "Computer & IT",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1138,6 +1160,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "herweck",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "it-and-ucc-hardware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -1146,7 +1178,8 @@
         "also"
       ],
       "secondary": [
-        "unite-mercateo"
+        "unite-mercateo",
+        "herweck"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1156,8 +1189,8 @@
       "num": 14,
       "slug": "mobil-telekommunikation",
       "name": "Mobil & Telekommunikation",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1180,13 +1213,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "herweck",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "mobile-and-network-distribution",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "komsa"
       ],
       "secondary": [
-        "unite-mercateo"
+        "unite-mercateo",
+        "herweck"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2163,8 +2207,8 @@
       "num": 30,
       "slug": "musik-musikinstrumente",
       "name": "Musik & Musikinstrumente",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2187,13 +2231,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "musik-meyer",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "musical-instruments-and-electronics",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "adam-hall"
       ],
       "secondary": [
-        "gewa"
+        "gewa",
+        "musik-meyer"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2203,8 +2258,8 @@
       "num": 31,
       "slug": "buecher-medien-unterhaltung",
       "name": "Bücher, Medien & Unterhaltung",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2227,13 +2282,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "kolibri-360",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "book-wholesale",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "libri"
       ],
       "secondary": [
-        "ravensburger"
+        "ravensburger",
+        "kolibri-360"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2304,8 +2370,8 @@
       "num": 33,
       "slug": "haustier-tierpflege",
       "name": "Haustier & Tierpflege",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2328,13 +2394,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "hunter-international",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pet-products-trade",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "agravis"
       ],
       "secondary": [
-        "trixie"
+        "trixie",
+        "hunter-international"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2345,9 +2422,9 @@
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 9,
+      "independentCandidateCount": 10,
       "target": "At least 3 independent operators. Ten where the market supports it.",
-      "targetOfTenMet": false,
+      "targetOfTenMet": true,
       "candidates": [
         {
           "supplierId": "baywa-agrarhandel",
@@ -2438,6 +2515,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "bepco",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "independent-tractor-replacement-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2451,7 +2538,8 @@
         "bkt",
         "yokohama-tws",
         "claas",
-        "john-deere"
+        "john-deere",
+        "bepco"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2690,8 +2778,8 @@
       "num": 38,
       "slug": "geschenke-blumen-anlaesse",
       "name": "Geschenke, Blumen & Anlässe",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2714,12 +2802,23 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "gifts-and-home-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "ravensburger",
-        "wurm"
+        "wurm",
+        "boltze"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2932,8 +3031,8 @@
       "num": 43,
       "slug": "saisonale-festtagsartikel",
       "name": "Saisonale & Festtagsartikel",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2956,12 +3055,23 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "seasonal-decorations",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "wurm",
-        "kaemingk"
+        "kaemingk",
+        "boltze"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3274,8 +3384,8 @@
       "num": 50,
       "slug": "erneuerbare-energie",
       "name": "Erneuerbare Energie",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -3298,13 +3408,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "ibc-solar",
+          "priority": "B",
+          "supplierType": "energy-supplier",
+          "confidence": "HIGH",
+          "role": "renewable-energy",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
         "krannich-solar"
       ],
       "secondary": [
-        "viessmann"
+        "viessmann",
+        "ibc-solar"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3388,5 +3509,6 @@
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links.",
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
-  "phase11Note": "Twelve operators were added from official pages. Brand names of those companies are in brandDiscovery.brands and are not extra suppliers."
+  "phase11Note": "Twelve operators were added from official pages. Brand names of those companies are in brandDiscovery.brands and are not extra suppliers.",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
 }

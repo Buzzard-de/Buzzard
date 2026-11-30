@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 11, 30 November 2026, 20:53 Europe/Berlin. No new EU street. No API server was verified. A catalogue file is not a warehouse.
+Phase 12, 30 November 2026, 21:00 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Phase 11, 30 November 2026, 20:53 Europe/Berlin. No new EU street. No API server
 | LocknLock 2022 container PDF | Eight parsed Classic rows, no GTIN | The 2026 files |
 | Victorinox 2017 and 2020 catalogues | Two item numbers with catalogue GTINs | A current-page repeat of those GTINs |
 
-EU cells: NOT_VERIFIED 1282, PARTIALLY_VERIFIED 13, VERIFIED 55.
+Current EU cells after Phase 12: NOT_VERIFIED 1253, PARTIALLY_VERIFIED 10, VERIFIED 87. Warehouse-verified cells: 0. The line that used to sit here recorded an earlier snapshot of 1282, 13 and 55.
 
 
 | Breukelaarweg 33, Varsseveld | Kramp Nederland B.V. and Kramp Groep B.V., two register numbers | A warehouse |
@@ -36,3 +36,13 @@ EU cells: NOT_VERIFIED 1282, PARTIALLY_VERIFIED 13, VERIFIED 55.
 | Nürnberger Straße 2, Stein | Faber-Castell AG | The Düsseldorf retail shop |
 | Möhlerstraße 3-5, Schwäbisch Gmünd | Weleda German branch | A Swiss street, which was not printed |
 | Pirkkalaistie 7, Nokia | Nokian Tyres head office. The company also calls it a factory | A verified warehouse |
+
+| Hamalandstraße 111, Bocholt | Dibella GmbH | The unnamed warehouse in North Rhine-Westphalia |
+| Hamelandroute 90, Aalten | Dibella b.v. | A warehouse |
+| Geistkircher Straße 18, St. Ingbert | Herweck AG | A logistics centre from a third-party directory |
+| Rue Chaumont 4D, Hermalle-sous-Huy | BEPCO PARTS SA | The 2013 Villers-le-Bouillet address |
+| Ettore-Bugatti-Straße 6-14, Köln | Kolibri 360 GmbH | The older Erfurt imprint |
+| Mittelbreede 5, Bielefeld | Hunter International GmbH | A warehouse |
+| Am Hochgericht 10, Bad Staffelstein | IBC SOLAR AG | A warehouse |
+| Industriestraße 20, Marburg | MUSIK MEYER GmbH | The 10,000 square metre warehouse, whose street was not printed |
+| Alte Landstraße 42, Braak | BOLTZE Gruppe GmbH | The Essen showroom |

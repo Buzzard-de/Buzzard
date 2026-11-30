@@ -1,8 +1,8 @@
 # Buzzard category research progress
 
-Phase 11, 30 November 2026, 20:53 Europe/Berlin.
+Phase 12, 30 November 2026, 21:00 Europe/Berlin.
 
-Supplier records: **113**. Brand records: **19**. At least three: **41**. Exactly two: **9**. Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
+Supplier records: **121**. Brand records: **27**. At least three: **49**. Exactly two: **1** (bz.28). Product rows: **40**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
@@ -12,14 +12,14 @@ Supplier records: **113**. Brand records: **19**. At least three: **41**. Exactl
 | `bz.04` | Heimwerken, Bau & Konstruktion | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.05` | Haus & Haushalt | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.06` | Möbel & Wohnen | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.07` | Wohndekoration | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.08` | Heimtextilien | 2 | BELOW_MINIMUM |
+| `bz.07` | Wohndekoration | 5 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.08` | Heimtextilien | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.09` | Küche & Kochen | 14 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.10` | Bad & Sanitär | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.11` | Reinigung & Hauspflege | 9 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.12` | Elektronik & Unterhaltungselektronik | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.13` | Computer & IT | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.14` | Mobil & Telekommunikation | 2 | BELOW_MINIMUM |
+| `bz.13` | Computer & IT | 5 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.14` | Mobil & Telekommunikation | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.15` | Smart Home & Sicherheit | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.16` | Haushaltsgeräte | 9 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.17` | Mode & Bekleidung | 4 | PARTIAL_MINIMUM_OF_3_MET |
@@ -35,24 +35,24 @@ Supplier records: **113**. Brand records: **19**. At least three: **41**. Exactl
 | `bz.30` | Sport & Fitness | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.31` | Outdoor, Camping & Abenteuer | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.32` | Hobby & Freizeit | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.33` | Musik & Musikinstrumente | 2 | BELOW_MINIMUM |
-| `bz.34` | Bücher, Medien & Unterhaltung | 2 | BELOW_MINIMUM |
+| `bz.33` | Musik & Musikinstrumente | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.34` | Bücher, Medien & Unterhaltung | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.35` | Büro, Schule & Schreibwaren | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.36` | Haustier & Tierpflege | 2 | BELOW_MINIMUM |
-| `bz.37` | Landwirtschaft & Agrar | 9 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.36` | Haustier & Tierpflege | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.37` | Landwirtschaft & Agrar | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.39` | Arbeitskleidung & Arbeitsschutz | 7 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.40` | Reisen & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.41` | Geschenke, Blumen & Anlässe | 2 | BELOW_MINIMUM |
+| `bz.41` | Geschenke, Blumen & Anlässe | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.42` | Kunsthandwerk, Nähen & DIY | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.43` | Beleuchtung & Lampen | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.44` | Heizung, Klima & Energie | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.45` | Pool, Spa & Wellness-Ausstattung | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.46` | Saisonale & Festtagsartikel | 2 | BELOW_MINIMUM |
+| `bz.46` | Saisonale & Festtagsartikel | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.47` | Luxus, Sammlerstücke & Wertvolles | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.48` | Allgemeine Produkte & Marktplatz | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.51` | Tierfutter | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.52` | Fahrzeug & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.53` | Verpackung & Versand | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.49` | Fahrrad & E-Bike | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.50` | Erneuerbare Energie | 2 | BELOW_MINIMUM |
+| `bz.50` | Erneuerbare Energie | 3 | PARTIAL_MINIMUM_OF_3_MET |

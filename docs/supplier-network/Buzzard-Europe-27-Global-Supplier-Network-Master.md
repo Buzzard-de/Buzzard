@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 11, 30 November 2026, 20:53 Europe/Berlin. Phase 10 product rows are unchanged. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 12, 30 November 2026, 21:00 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -140,3 +140,14 @@ Twelve operators and 19 brand records were added from official pages. A brand is
 - Categories with no new brand or supplier this phase: 37.
 
 Fendt, Massey Ferguson, New Holland, Case IH, Deutz-Fahr, Kubota and Valtra were not given records.
+
+
+## Phase 12 addition — 30 November 2026, 21:00 Europe/Berlin
+
+Eight commercial operators were added: Dibella, Herweck, Bepco, Kolibri 360, Hunter International, IBC SOLAR, MUSIK MEYER and BOLTZE. Supplier records moved from 113 to 121. Brand records moved from 19 to 27. Categories with at least three operators moved from 41 to 49. bz.28 remains the only category with exactly two. Categories with at least ten moved from 3 to 4 because bz.37 reached 10.
+
+Dibella's 2025 catalogue contributed four readable bed-linen names and no article number or GTIN. The catalogue was not fully parsed. Three Faber-Castell Grip 2001 item numbers came from official product pages. A reseller EAN was seen and not stored. Product rows moved from 33 to 40. Catalogue GTINs stay at 3. Shop second-level mappings stay at 30. Third-level mappings stay at 0.
+
+Bepco supplies independent replacement parts it describes as suitable for John Deere, CLAAS, Fendt, Massey Ferguson, New Holland, Case IH, Valtra, Landini and McCormick. That wording is not an authorization. Deutz-Fahr appeared only in a 2013 guide and was not recorded as a current claim. Kubota was not on the current page. No tyre size, load index, speed index or tyre GTIN was extracted.
+
+EU-27 cells stay at 1,350. Presence is 1,253 not verified, 10 partially verified and 87 verified. The previous phase was 1,257, 11 and 82. Warehouse-verified cells stay at zero. Live connections stay at zero. Sales remain closed.

@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 11, 30 November 2026, 20:53 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
+Phase 12, 30 November 2026, 21:00 Europe/Berlin. Retrieved files are research copies, not live feeds. No BigBuy, Qogita or Icecat call was made. The new LocknLock and Victorinox PDFs are not an API.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -182,3 +182,9 @@ Phase 11, 30 November 2026, 20:53 Europe/Berlin. Retrieved files are research co
 | `sk-polymer` | Public brochure | PUBLIC_DOCUMENTED | https://skpolymer.com/download/ |
 
 | `kramp` | EDI | PUBLIC_DOCUMENTED | https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture |
+
+| `musik-meyer` | Dealer platform | ACCOUNT_REQUIRED | https://www.musik-meyer.de/ |
+| `bepco` | MyBepcoFinder | ACCOUNT_REQUIRED | https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts |
+| `hunter-international` | B2B portal | ACCOUNT_REQUIRED | https://b2b.hunter.de/Impressum/ |
+| `boltze` | my.BOLTZE | ACCOUNT_REQUIRED | https://www.boltze.com/en/company/about-us |
+| `kolibri-360` | Bookseller portal | ACCOUNT_REQUIRED | https://www.buchkatalog.de/impressum |

@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v11",
+  "schema": "buzzard.supplier-country-coverage.research.v12",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -2287,18 +2287,28 @@
       "masterCode": "bz.37",
       "slug": "landwirtschaft-agrar",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "bepco",
+          "presenceStatus": "VERIFIED",
+          "note": "BEPCO PARTS SA, Rue Chaumont 4D, Hermalle-sous-Huy. Legal entity. Named warehouses have no street."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "BE",
@@ -10300,10 +10310,16 @@
           "supplierId": "kaemingk",
           "presenceStatus": "VERIFIED",
           "note": "Kaemingk GmbH office in Schwarzenbek. Not described as stock."
+        },
+        {
+          "supplierId": "boltze",
+          "presenceStatus": "VERIFIED",
+          "note": "BOLTZE Gruppe GmbH, Alte Landstraße 42, Braak. The Essen address is a showroom."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10318,7 +10334,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10333,10 +10349,16 @@
           "supplierId": "bierbaum",
           "presenceStatus": "VERIFIED",
           "note": "Borken plant includes dispatch and a high-bay store."
+        },
+        {
+          "supplierId": "dibella",
+          "presenceStatus": "VERIFIED",
+          "note": "Dibella GmbH, Hamalandstraße 111, Bocholt. Legal entity, not the unnamed NRW warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10486,18 +10508,28 @@
       "masterCode": "bz.13",
       "slug": "computer-it",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "herweck",
+          "presenceStatus": "VERIFIED",
+          "note": "Herweck AG, Geistkircher Straße 18, St. Ingbert. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10516,10 +10548,16 @@
           "supplierId": "komsa",
           "presenceStatus": "VERIFIED",
           "note": "KOMSA GmbH, KOMSA Allee 1, Hartmannsdorf. Visitor door is not a warehouse."
+        },
+        {
+          "supplierId": "herweck",
+          "presenceStatus": "VERIFIED",
+          "note": "Herweck AG, Geistkircher Straße 18, St. Ingbert. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11092,10 +11130,16 @@
           "supplierId": "gewa",
           "presenceStatus": "VERIFIED",
           "note": "GEWA music GmbH, Oelsnitzer Straße 58, Adorf."
+        },
+        {
+          "supplierId": "musik-meyer",
+          "presenceStatus": "VERIFIED",
+          "note": "MUSIK MEYER GmbH, Industriestraße 20, Marburg. The claimed warehouse has no separate street."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11108,10 +11152,10 @@
       "masterCode": "bz.34",
       "slug": "buecher-medien-unterhaltung",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -11125,12 +11169,21 @@
           "supplierId": "ravensburger",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Dealers seated in Germany can use the portal. A German warehouse address was not on the page."
+        },
+        {
+          "supplierId": "kolibri-360",
+          "presenceStatus": "VERIFIED",
+          "note": "Kolibri 360 GmbH, Ettore-Bugatti-Straße 6-14, Köln. The Erfurt address is an older imprint."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -11167,7 +11220,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -11182,10 +11235,16 @@
           "supplierId": "trixie",
           "presenceStatus": "VERIFIED",
           "note": "TRIXIE, Industriestraße 32, Tarp."
+        },
+        {
+          "supplierId": "hunter-international",
+          "presenceStatus": "VERIFIED",
+          "note": "Hunter International GmbH, Mittelbreede 5, Bielefeld. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11351,7 +11410,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -11366,10 +11425,16 @@
           "supplierId": "wurm",
           "presenceStatus": "VERIFIED",
           "note": "Cologne address on the official pages."
+        },
+        {
+          "supplierId": "boltze",
+          "presenceStatus": "VERIFIED",
+          "note": "BOLTZE Gruppe GmbH, Alte Landstraße 42, Braak. The Essen address is a showroom."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11520,10 +11585,16 @@
           "supplierId": "kaemingk",
           "presenceStatus": "VERIFIED",
           "note": "Kaemingk GmbH office in Schwarzenbek. Not described as stock."
+        },
+        {
+          "supplierId": "boltze",
+          "presenceStatus": "VERIFIED",
+          "note": "BOLTZE Gruppe GmbH, Alte Landstraße 42, Braak. The Essen address is a showroom."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11687,18 +11758,28 @@
       "masterCode": "bz.50",
       "slug": "erneuerbare-energie",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "ibc-solar",
+          "presenceStatus": "VERIFIED",
+          "note": "IBC SOLAR AG, Am Hochgericht 10, Bad Staffelstein. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "EL",
@@ -19185,18 +19266,28 @@
       "masterCode": "bz.08",
       "slug": "heimtextilien",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "dibella",
+          "presenceStatus": "VERIFIED",
+          "note": "Dibella b.v., Hamelandroute 90, Aalten. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 12 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "NL",
@@ -35700,5 +35791,6 @@
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "phase10Note": "New presence marks are legal entities or a published office. No warehouse was verified in this phase.",
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
-  "phase11Note": "New marks are legal entities. Nokian's own factory claim was not upgraded to a verified warehouse."
+  "phase11Note": "New marks are legal entities. Nokian's own factory claim was not upgraded to a verified warehouse.",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin"
 }

@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v10",
+  "schema": "buzzard.supplier-technical-capabilities.research.v11",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -3330,6 +3330,174 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "adidas",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.adidas.com/de/impressum",
+          "confirms": "No public API reference on the imprint.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "birkenstock",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.birkenstock.com/de/agb/legal-terms-and-conditions.html",
+          "confirms": "A consumer online shop exists.",
+          "unconfirmed": "A trade account."
+        }
+      ]
+    },
+    {
+      "id": "beiersdorf",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.beiersdorf.com/meta-pages/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "henkel",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.henkel.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "claas",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "john-deere",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.deere.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kaercher",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "loreal",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hansgrohe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Spare-parts web catalogue",
+          "status": "LOCATED_NOT_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE",
+          "confirms": "A portal exists.",
+          "unconfirmed": "Whether an account is required to see part numbers."
+        }
+      ]
+    },
+    {
+      "id": "faber-castell",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.grafvonfabercastell.de/legal/Legal-Notice",
+          "confirms": "A consumer shop contract partner is named.",
+          "unconfirmed": "A trade feed."
+        }
+      ]
+    },
+    {
+      "id": "weleda",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.weleda.de/footer/rechtliches/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "nokian-tyres",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.nokiantyres.com/about-us/contact-us/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -3341,5 +3509,6 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase9Note": "No new API, XML, CSV or EDI channel was verified. Catalogue PDFs are research copies.",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
-  "phase10Note": "Kramp documents EDI. No API call was made. Catalogue PDFs that were not downloaded are not feeds."
+  "phase10Note": "Kramp documents EDI. No API call was made. Catalogue PDFs that were not downloaded are not feeds.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin"
 }

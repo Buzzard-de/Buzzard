@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 10, 30 November 2026, 20:43 Europe/Berlin. Phase 9 product rows are unchanged. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 11, 30 November 2026, 20:53 Europe/Berlin. Phase 10 product rows are unchanged. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -123,3 +123,20 @@ Eleven operators were added from pages those companies publish. A brand name is 
 - Kramp documents EDI. No call was made. BigBuy, Qogita and Icecat remain without credentials.
 
 John Deere, Fendt, Massey Ferguson, New Holland, CLAAS and the other example brands were not given records, because their own pages were not opened in this pass.
+
+
+## Phase 11 addition — 30 November 2026, 20:53 Europe/Berlin
+
+Twelve operators and 19 brand records were added from official pages. A brand is not an extra supplier. Product rows stay at 33. Catalogue GTINs stay at 3. Shop mappings stay at 30 second-level and 0 third-level.
+
+- Suppliers: **113**. Brands in the new brand list: **19**. At least three operators: **41**. Exactly two: **9**. Categories at ten or more: **3**.
+- EU presence: {'NOT_VERIFIED': 1257, 'VERIFIED': 82, 'PARTIALLY_VERIFIED': 11}. New marks are legal entities. Nokian's factory wording was not stored as a verified warehouse.
+- Cosmetics and personal care: Beiersdorf (NIVEA), L'Oréal, Weleda, and Henkel haircare.
+- Cleaning: Henkel laundry brands and Kärcher equipment.
+- Footwear and textiles: adidas as brand owner, Birkenstock Europe GmbH as the shop operator. No Nike wholesale channel was opened.
+- Agriculture: CLAAS and John Deere as machinery brand owners. They are not spare-parts wholesalers. Kramp and GRANIT remain the parts wholesalers.
+- Tyres: Nokian Tyres plc. No size row was extracted.
+- Bathroom and writing: Hansgrohe and Faber-Castell.
+- Categories with no new brand or supplier this phase: 37.
+
+Fendt, Massey Ferguson, New Holland, Case IH, Deutz-Fahr, Kubota and Valtra were not given records.

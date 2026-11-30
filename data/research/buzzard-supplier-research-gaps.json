@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v10",
+  "schema": "buzzard.supplier-research-gaps.v11",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -62,8 +62,13 @@
     {
       "id": "G11",
       "text": "Phase 10 added eleven operators for parts and tyres. No GTIN was extracted. Mitas portfolio PDF and GRANIT catalogues were not downloaded. Brands named on the Kramp page are not authorized distributors. BigBuy, Qogita and Icecat still have no credential. Categories without a new supplier were reviewed and left unchanged."
+    },
+    {
+      "id": "G12",
+      "text": "Phase 11 added 12 operators and 19 brand records from official pages. No new GTIN and no parsed catalogue. Fendt, Massey Ferguson, New Holland, Case IH, Deutz-Fahr, Kubota and Valtra were not opened. Adidas, Nike-scale wholesale channels were not found. BigBuy, Qogita and Icecat still have no credential. Thirty-seven categories received no new brand or supplier in this phase."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
-  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin"
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin"
 }

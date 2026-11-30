@@ -129,3 +129,7 @@ No adapter was generated and no supplier was enabled. Thirty product rows now ca
 ## Phase 10 addition — 30 November 2026, 20:43 Europe/Berlin
 
 Eleven research records were added. No adapter was generated and no supplier was enabled. Kramp's published EDI note is not a live connection. The next safe technical step, after an approved read-only credential exists, remains a dry taxonomy read for BigBuy or Icecat Open.
+
+## Phase 11 addition — 30 November 2026, 20:53 Europe/Berlin
+
+Twelve research records were added. No adapter was generated. Hansgrohe's spare-parts portal was located and not retrieved. No supplier was enabled.

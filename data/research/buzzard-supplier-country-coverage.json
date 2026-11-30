@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v10",
+  "schema": "buzzard.supplier-country-coverage.research.v11",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -8113,18 +8113,28 @@
       "masterCode": "bz.01",
       "slug": "automotive-kfz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "nokian-tyres",
+          "presenceStatus": "VERIFIED",
+          "note": "Nokian Tyres plc, Pirkkalaistie 7, Nokia. The company calls this the head office and factory. It was not marked as a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FI",
@@ -9449,18 +9459,28 @@
       "masterCode": "bz.21",
       "slug": "beauty-kosmetik",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "loreal",
+          "presenceStatus": "VERIFIED",
+          "note": "L'Oréal SA, 14 rue Royale, Paris. The Clichy address is the administrative office, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "FR",
@@ -10190,11 +10210,17 @@
           "supplierId": "granit-parts",
           "presenceStatus": "VERIFIED",
           "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "henkel",
+          "presenceStatus": "VERIFIED",
+          "note": "Henkel AG & Co. KGaA, Henkelstraße 67, Düsseldorf. Legal entity, not a warehouse."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 10 legal-entity evidence only. This is not a warehouse."
+        "Phase 10 legal-entity evidence only. This is not a warehouse.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10358,7 +10384,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10368,10 +10394,16 @@
           "supplierId": "wenko",
           "presenceStatus": "VERIFIED",
           "note": "Hilden address on the B2B page. Hückelhoven warehouse has no street."
+        },
+        {
+          "supplierId": "hansgrohe",
+          "presenceStatus": "VERIFIED",
+          "note": "Hansgrohe SE, Klaus-Grohe-Straße 5-9, Schiltach. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10386,7 +10418,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10401,10 +10433,21 @@
           "supplierId": "leifheit",
           "presenceStatus": "VERIFIED",
           "note": "Leifheit AG, Leifheitstraße 1, Nassau. Factory shops are consumer outlets."
+        },
+        {
+          "supplierId": "henkel",
+          "presenceStatus": "VERIFIED",
+          "note": "Henkel AG & Co. KGaA, Henkelstraße 67, Düsseldorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "kaercher",
+          "presenceStatus": "VERIFIED",
+          "note": "Alfred Kärcher SE & Co. KG, Winnenden. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10547,18 +10590,28 @@
       "masterCode": "bz.17",
       "slug": "mode-bekleidung",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "adidas",
+          "presenceStatus": "VERIFIED",
+          "note": "adidas AG, Adi-Dassler-Straße 1, Herzogenaurach. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10567,7 +10620,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10582,10 +10635,21 @@
           "supplierId": "wortmann",
           "presenceStatus": "VERIFIED",
           "note": "Wortmann KG, Klingenbergstraße 1-3, Detmold."
+        },
+        {
+          "supplierId": "adidas",
+          "presenceStatus": "VERIFIED",
+          "note": "adidas AG, Adi-Dassler-Straße 1, Herzogenaurach. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "birkenstock",
+          "presenceStatus": "VERIFIED",
+          "note": "BIRKENSTOCK Europe GmbH, Burg Ockenfels, Linz am Rhein. Shop operator, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10654,10 +10718,16 @@
           "supplierId": "speick",
           "presenceStatus": "VERIFIED",
           "note": "Speick Naturkosmetik GmbH & Co. KG, Benzstraße 9, Leinfelden-Echterdingen."
+        },
+        {
+          "supplierId": "beiersdorf",
+          "presenceStatus": "VERIFIED",
+          "note": "Beiersdorf AG, Beiersdorfstraße 1-9, Hamburg. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10687,10 +10757,26 @@
           "supplierId": "speick",
           "presenceStatus": "VERIFIED",
           "note": "Speick Naturkosmetik GmbH & Co. KG, Benzstraße 9, Leinfelden-Echterdingen."
+        },
+        {
+          "supplierId": "beiersdorf",
+          "presenceStatus": "VERIFIED",
+          "note": "Beiersdorf AG, Beiersdorfstraße 1-9, Hamburg. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "henkel",
+          "presenceStatus": "VERIFIED",
+          "note": "Henkel AG & Co. KGaA, Henkelstraße 67, Düsseldorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "weleda",
+          "presenceStatus": "VERIFIED",
+          "note": "Weleda AG branch, Möhlerstraße 3-5, Schwäbisch Gmünd. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10720,10 +10806,16 @@
           "supplierId": "bauerfeind",
           "presenceStatus": "VERIFIED",
           "note": "Bauerfeind AG, Triebeser Straße 16, Zeulenroda-Triebes. Warehouse street still unpublished."
+        },
+        {
+          "supplierId": "weleda",
+          "presenceStatus": "VERIFIED",
+          "note": "Weleda AG branch, Möhlerstraße 3-5, Schwäbisch Gmünd. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10875,7 +10967,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "warehouseInCountry": "NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10890,10 +10982,16 @@
           "supplierId": "jako",
           "presenceStatus": "VERIFIED",
           "note": "JAKO AG, Amtstraße 82, Mulfingen. FCA point uses the same street with Hollenbach."
+        },
+        {
+          "supplierId": "adidas",
+          "presenceStatus": "VERIFIED",
+          "note": "adidas AG, Adi-Dassler-Straße 1, Herzogenaurach. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -10956,10 +11054,16 @@
           "supplierId": "rayher",
           "presenceStatus": "VERIFIED",
           "note": "Rayher Hobby GmbH, Fockestrasse 15, Laupheim."
+        },
+        {
+          "supplierId": "faber-castell",
+          "presenceStatus": "VERIFIED",
+          "note": "Faber-Castell AG, Nürnberger Straße 2, Stein. Legal entity, not a warehouse."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11033,18 +11137,28 @@
       "masterCode": "bz.35",
       "slug": "buero-schule-schreibwaren",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
-      "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+      "candidates": [
+        {
+          "supplierId": "faber-castell",
+          "presenceStatus": "VERIFIED",
+          "note": "Faber-Castell AG, Nürnberger Straße 2, Stein. Legal entity, not a warehouse."
+        }
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "notes": [
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
+      ],
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -11111,11 +11225,22 @@
           "supplierId": "granit-parts",
           "presenceStatus": "VERIFIED",
           "note": "Wilhelm Fricke SE, Zum Kreuzkamp 7, 27404 Heeslingen. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "claas",
+          "presenceStatus": "VERIFIED",
+          "note": "CLAAS KGaA mbH, Mühlenwinkel 1, Harsewinkel. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "john-deere",
+          "presenceStatus": "VERIFIED",
+          "note": "John Deere Walldorf International GmbH, Walldorf. The Mannheim address is a named plant and affiliate, not a verified warehouse."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 10 legal-entity evidence only. This is not a warehouse."
+        "Phase 10 legal-entity evidence only. This is not a warehouse.",
+        "Phase 11 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -35573,5 +35698,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase9Note": "No new street and no new EU cell. Coverage counts are unchanged.",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
-  "phase10Note": "New presence marks are legal entities or a published office. No warehouse was verified in this phase."
+  "phase10Note": "New presence marks are legal entities or a published office. No warehouse was verified in this phase.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase11Note": "New marks are legal entities. Nokian's own factory claim was not upgraded to a verified warehouse."
 }

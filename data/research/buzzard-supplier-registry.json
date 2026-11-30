@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v10",
+  "schema": "buzzard.supplier-registry.research.v11",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 101,
+  "candidateCount": 113,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -870,7 +870,8 @@
         "phase7": "Still no credential. No Open Icecat file was downloaded.",
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
-        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2133,7 +2134,8 @@
         "phase7": "Still no credential. No call. No catalogue retrieved.",
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
-        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2396,7 +2398,8 @@
         "phase7": "Still no credential. catalog:read was not used.",
         "phase8": "Still no credential. No call. No file retrieved.",
         "phase9": "Still no credential. No call. No file retrieved.",
-        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
+        "phase10": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
+        "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved."
       }
     },
     {
@@ -15409,6 +15412,1678 @@
         }
       ],
       "catalogueNote": "A 2025 portfolio PDF is linked from search results. The file was not downloaded, so no product row was stored."
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "adidas",
+      "legalName": "adidas AG, Amtsgericht Fürth HRB 3868.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://company.adidas.com/de/impressum",
+      "headquarters": "World of Sports, Adi-Dassler-Straße 1, 91074 Herzogenaurach, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Brand owner. The imprint does not list a wholesale programme or a product file.",
+      "categories": [
+        {
+          "masterCode": "bz.17",
+          "slug": "mode-bekleidung",
+          "confidence": "MEDIUM",
+          "role": "brand-owner"
+        },
+        {
+          "masterCode": "bz.18",
+          "slug": "schuhe",
+          "confidence": "MEDIUM",
+          "role": "brand-owner"
+        },
+        {
+          "masterCode": "bz.30",
+          "slug": "sport-fitness",
+          "confidence": "MEDIUM",
+          "role": "brand-owner"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint names the board. It does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "No distributor and no wholesale terms were opened."
+      },
+      "legalEntities": [
+        {
+          "name": "adidas AG",
+          "role": "BRAND_OWNER",
+          "address": "Adi-Dassler-Straße 1, 91074 Herzogenaurach",
+          "register": "Amtsgericht Fürth HRB 3868",
+          "vat": "DE 132490588"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Not listed on the imprint",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://company.adidas.com/de/impressum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://company.adidas.com/de/impressum",
+          "title": "adidas imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "adidas AG, Herzogenaurach, HRB 3868.",
+          "unconfirmed": "Product lines, a distributor, and a GTIN."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.adidas.com/de/impressum",
+          "confirms": "No public API reference on the imprint.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "birkenstock",
+      "legalName": "BIRKENSTOCK Europe GmbH. The imprint does not name the manufacturing company.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.birkenstock.com/de/impressum/legal-imprint.html",
+      "headquarters": "Burg Ockenfels, 53545 Linz am Rhein. Seat stated as München. Amtsgericht Montabaur HRB 27667.",
+      "supplierType": "brand-sales-company",
+      "priorityReason": "Operator of the German Birkenstock online shop. Consumer terms, not a wholesale account.",
+      "categories": [
+        {
+          "masterCode": "bz.18",
+          "slug": "schuhe",
+          "confidence": "HIGH",
+          "role": "footwear-online-shop"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_SALES_COMPANY",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "This company publishes the shop. It was not shown to be the manufacturer or an authorized wholesaler."
+      },
+      "legalEntities": [
+        {
+          "name": "BIRKENSTOCK Europe GmbH",
+          "role": "ONLINE_SHOP_OPERATOR",
+          "address": "Burg Ockenfels, 53545 Linz am Rhein",
+          "register": "Amtsgericht Montabaur HRB 27667",
+          "vat": "DE 341476854"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "retailerRegistration": "CONSUMER_ONLINE_SHOP",
+        "shipping": "The April 2025 German terms say orders on birkenstock.com/de are delivered only to customers in Germany.",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Birkenstock footwear on the consumer shop. No row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.birkenstock.com/de/agb/legal-terms-and-conditions.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.birkenstock.com/de/impressum/legal-imprint.html",
+          "title": "Birkenstock imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "BIRKENSTOCK Europe GmbH, Linz am Rhein, HRB 27667.",
+          "unconfirmed": "The manufacturing company."
+        },
+        {
+          "url": "https://www.birkenstock.com/de/agb/legal-terms-and-conditions.html",
+          "title": "Birkenstock German terms, April 2025",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "The shop contract is with this GmbH and delivery is limited to customers in Germany.",
+          "unconfirmed": "A wholesale price."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.birkenstock.com/de/agb/legal-terms-and-conditions.html",
+          "confirms": "A consumer online shop exists.",
+          "unconfirmed": "A trade account."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "beiersdorf",
+      "legalName": "Beiersdorf AG, Registergericht Hamburg HRB 1787.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.beiersdorf.com/meta-pages/imprint",
+      "headquarters": "Beiersdorfstraße 1-9, 22529 Hamburg, on the corporate imprint. The NIVEA imprint prints the same street with postal code 20245. The two codes were not merged.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Brand owner of NIVEA. No wholesale file was opened.",
+      "categories": [
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner"
+        },
+        {
+          "masterCode": "bz.22",
+          "slug": "koerperpflege",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "NIVEA is the brand on the site Beiersdorf publishes. No distributor was named."
+      },
+      "legalEntities": [
+        {
+          "name": "Beiersdorf AG",
+          "role": "BRAND_OWNER",
+          "address": "Beiersdorfstraße 1-9, Hamburg",
+          "register": "Registergericht Hamburg HRB 1787",
+          "vat": "DE 118 513 961"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "NIVEA. No item row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.nivea.de/ueber-uns/impressum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.beiersdorf.com/meta-pages/imprint",
+          "title": "Beiersdorf imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Beiersdorf AG, Beiersdorfstraße 1-9, 22529 Hamburg, HRB 1787.",
+          "unconfirmed": "A product GTIN."
+        },
+        {
+          "url": "https://www.nivea.de/ueber-uns/impressum",
+          "title": "NIVEA imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "The same company and register number. This page prints postal code 20245.",
+          "unconfirmed": "That the two postal codes are one building."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.beiersdorf.com/meta-pages/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "henkel",
+      "legalName": "Henkel AG & Co. KGaA, Amtsgericht Düsseldorf HRB 4724. General partner: Henkel Management AG.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.henkel.de/impressum",
+      "headquarters": "Henkelstraße 67, 40589 Düsseldorf, Germany. Postal address 40191 Düsseldorf.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Brand owner of Persil and other cleaning brands. The Düsseldorf page also names haircare production in Wassertrüdingen.",
+      "categories": [
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "HIGH",
+          "role": "laundry-and-cleaning-brands"
+        },
+        {
+          "masterCode": "bz.22",
+          "slug": "koerperpflege",
+          "confidence": "MEDIUM",
+          "role": "haircare-named-as-produced-in-wassertruedingen"
+        },
+        {
+          "masterCode": "bz.04",
+          "slug": "heimwerken-bau-konstruktion",
+          "confidence": "MEDIUM",
+          "role": "adhesives-named-as-produced-in-duesseldorf"
+        }
+      ],
+      "sizeEvidence": "The Düsseldorf site says more than 6,000 people work there. That figure is not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Dr. Simone Bagel-Trah chairs the supervisory board. The page does not define family ownership."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "Persil, Pril, Perwoll, Weißer Riese, Spee, Bref, Pritt and Pattex are named as brands produced for Henkel. No distributor contract was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Henkel AG & Co. KGaA",
+          "role": "BRAND_OWNER",
+          "address": "Henkelstraße 67, 40589 Düsseldorf",
+          "register": "Amtsgericht Düsseldorf HRB 4724",
+          "vat": "DE 11 94 29 301"
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "Wassertrüdingen",
+          "address": "Named as a haircare production place. No street was printed.",
+          "note": "Not a verified warehouse."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Laundry, dishwashing and cleaning brands named on the Düsseldorf page, plus Pritt and Pattex adhesives.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.henkel.de/impressum",
+          "title": "Henkel imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Henkel AG & Co. KGaA, Düsseldorf, HRB 4724.",
+          "unconfirmed": "A GTIN."
+        },
+        {
+          "url": "https://www.persil.de/meta/impressum.html",
+          "title": "Persil imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "The Persil site is published by the same company.",
+          "unconfirmed": "A product row."
+        },
+        {
+          "url": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+          "title": "Henkel Düsseldorf site",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Persil, Perwoll, Weißer Riese, Spee, Pril and Bref are produced in Düsseldorf. Pritt and Pattex are also named. Haircare is named at Wassertrüdingen.",
+          "unconfirmed": "A street in Wassertrüdingen."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.henkel.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "claas",
+      "legalName": "CLAAS KGaA mbH, Amtsgericht Gütersloh HRB 3027. General partner: Helmut Claas GmbH, HRB 2980.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+      "headquarters": "Mühlenwinkel 1, 33428 Harsewinkel, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Agricultural machinery brand owner. Not a spare-parts wholesaler.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Cathrina Claas-Mühlhäuser chairs the supervisory board and Helmut Claas GmbH is the general partner. The company is not treated as a small business. The family name is not a penalty."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "A parts wholesaler was not opened. Kramp and GRANIT remain the separate parts wholesalers already on file."
+      },
+      "legalEntities": [
+        {
+          "name": "CLAAS KGaA mbH",
+          "role": "BRAND_OWNER",
+          "address": "Mühlenwinkel 1, 33428 Harsewinkel",
+          "register": "Amtsgericht Gütersloh HRB 3027",
+          "vat": "DE 160 410 788"
+        },
+        {
+          "name": "Helmut Claas GmbH",
+          "role": "GENERAL_PARTNER_NOT_A_SECOND_SUPPLIER",
+          "address": "Not printed separately",
+          "register": "Amtsgericht Gütersloh HRB 2980",
+          "vat": null
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "CLAAS machinery. No parts row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.claas.com/de-de/ueber-claas/recht/impressum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+          "title": "CLAAS imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "CLAAS KGaA mbH, Harsewinkel, HRB 3027.",
+          "unconfirmed": "A spare-parts catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "john-deere",
+      "legalName": "Deere & Company, Delaware, is the site owner in the international terms. The German website imprint is John Deere Walldorf International GmbH.",
+      "sourcingCountry": "US",
+      "euLocalPresence": "DE",
+      "website": "https://www.deere.de/de-de/impressum",
+      "headquarters": "Deere & Company, One John Deere Place, Moline, Illinois 61265, USA, from the international terms. German website: John-Deere-Straße 1, 69190 Walldorf.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Machinery brand owner. The German page says products may be sold by independent partners. Those partners were not named.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "Independent distribution partners are mentioned and not named. No partner was registered. This is not a spare-parts wholesaler."
+      },
+      "legalEntities": [
+        {
+          "name": "Deere & Company",
+          "role": "COMPANY_NAMED_IN_THE_INTERNATIONAL_TERMS",
+          "address": "One John Deere Place, Moline, Illinois 61265, USA",
+          "register": "Delaware corporation, no number printed",
+          "vat": null
+        },
+        {
+          "name": "John Deere Walldorf International GmbH",
+          "role": "GERMAN_WEBSITE_OPERATOR",
+          "address": "John-Deere-Straße 1, 69190 Walldorf",
+          "register": "Amtsgericht Mannheim HRB 743035",
+          "vat": "DE351311890"
+        },
+        {
+          "name": "John Deere GmbH & Co. KG",
+          "role": "AFFILIATE_NAMED_IN_THE_2017_TERMS",
+          "address": "John Deere Strasse 70, 68163 Mannheim",
+          "register": "Not printed on the terms page",
+          "vat": null
+        }
+      ],
+      "addressNote": "A cafeteria portal prints John-Deere-Straße 90. That page was not used. The forum page uses Straße 70 for the Mannheim plant that builds 6M and 6R tractors.",
+      "commercialConditions": {
+        "b2bEligibility": "INDEPENDENT_PARTNERS_MENTIONED_NOT_NAMED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Tractors of series 6M and 6R are named as built in Mannheim. No parts row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.deere.de/de-de/john-deere-forum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.deere.de/de-de/impressum",
+          "title": "John Deere Germany imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "John Deere Walldorf International GmbH, Walldorf, HRB 743035. Products on the site may be sold by independent partners or other group companies.",
+          "unconfirmed": "The names of those partners."
+        },
+        {
+          "url": "https://www.deere.com/international/en/privacy-and-data/terms/index.html",
+          "title": "John Deere terms, updated 9 August 2017",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Deere & Company, Moline. An affiliate, John Deere GmbH & Co. KG, is named at John Deere Strasse 70, Mannheim.",
+          "unconfirmed": "That the 2017 street is still the registered office."
+        },
+        {
+          "url": "https://www.deere.de/de-de/john-deere-forum",
+          "title": "John Deere Mannheim forum",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "The Mannheim plant develops and builds 6M and 6R tractors. The forum address is John-Deere-Straße 70.",
+          "unconfirmed": "A parts price list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.deere.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "kaercher",
+      "legalName": "Alfred Kärcher SE & Co. KG, Amtsgericht Stuttgart HRA 260169. General partner: Kärcher SE, HRB 765434.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+      "headquarters": "Alfred-Kärcher-Straße 28-40, 71364 Winnenden, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Cleaning-equipment manufacturer. A separate German sales company was not merged into this record.",
+      "categories": [
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "HIGH",
+          "role": "cleaning-equipment"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Franziska Kärcher chairs the supervisory board. The company is not scored as small. The family name is not a penalty."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "Alfred Kärcher Vertriebs-GmbH, Friedrich-List-Straße, 71361 Winnenden, is a sales company on the contact page. It was not registered as a second supplier."
+      },
+      "legalEntities": [
+        {
+          "name": "Alfred Kärcher SE & Co. KG",
+          "role": "MANUFACTURER",
+          "address": "Alfred-Kärcher-Straße 28-40, 71364 Winnenden",
+          "register": "Amtsgericht Stuttgart HRA 260169",
+          "vat": "DE 147223775"
+        },
+        {
+          "name": "Alfred Kärcher Vertriebs-GmbH",
+          "role": "GERMAN_SALES_COMPANY_NOT_A_SECOND_SUPPLIER",
+          "address": "Friedrich-List-Straße, 71361 Winnenden",
+          "register": "Not printed",
+          "vat": null
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Cleaning systems, as the Winnenden page titles the site. The printed ILN is a company location number, not a product GTIN.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.karcher.com/de/de/unternehmen/anfahrt"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+          "title": "Kärcher imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Alfred Kärcher SE & Co. KG, Winnenden, HRA 260169. ILN 4039784000001.",
+          "unconfirmed": "A product row. The ILN was not stored as a GTIN."
+        },
+        {
+          "url": "https://www.karcher.com/de/de/services/kontakt",
+          "title": "Kärcher contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "A separate Vertriebs-GmbH address in Winnenden.",
+          "unconfirmed": "That the sales company is a warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "loreal",
+      "legalName": "L'Oréal, SA, RCS Paris 632 012 100.",
+      "sourcingCountry": "FR",
+      "euLocalPresence": "FR",
+      "website": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+      "headquarters": "Registered office 14 rue Royale, 75008 Paris. Administrative office 41 rue Martre, 92117 Clichy Cedex.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Cosmetics group. The legal notice names the L'ORÉAL brand. Other brand names were not on the page used.",
+      "categories": [
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "HIGH",
+          "role": "cosmetics-brand-owner"
+        }
+      ],
+      "sizeEvidence": "Share-capital figures differ across L'Oréal pages and were not reconciled. Headcount was not taken.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the legal notice."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "No distributor was named. Sub-brands that were not printed were not added."
+      },
+      "dataInfrastructure": {
+        "websiteHostNamed": "Microsoft Ireland Operations Limited, One Microsoft Place, Leopardstown, Dublin 18, for the group site",
+        "serverCountry": "UNKNOWN",
+        "note": "The host is not a L'Oréal warehouse and was not probed."
+      },
+      "legalEntities": [
+        {
+          "name": "L'Oréal SA",
+          "role": "BRAND_OWNER",
+          "address": "14 rue Royale, 75008 Paris",
+          "register": "RCS Paris 632 012 100",
+          "vat": "FR 10 632 012 100"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "The L'ORÉAL brand named on the legal notice. No item row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+          "title": "L'Oréal terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "L'Oréal SA, 14 rue Royale, Paris, RCS 632 012 100. Administrative address in Clichy. The page names the L'ORÉAL brand.",
+          "unconfirmed": "A catalogue and the capital figure, which other L'Oréal pages print differently."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "hansgrohe",
+      "legalName": "Hansgrohe SE, Amtsgericht Stuttgart HRB 740779.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.hansgrohe-group.com/de/impressum",
+      "headquarters": "Klaus-Grohe-Straße 5-9, 77761 Schiltach, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Bathroom brand owner. A spare-parts portal exists and was not parsed.",
+      "categories": [
+        {
+          "masterCode": "bz.10",
+          "slug": "bad-sanitaer",
+          "confidence": "HIGH",
+          "role": "bathroom-fittings"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The street uses the Grohe name. The imprint does not say the company is family-owned. The supervisory chair on the group imprint is Jonathon J. Nudi."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "No distributor was named."
+      },
+      "legalEntities": [
+        {
+          "name": "Hansgrohe SE",
+          "role": "BRAND_OWNER",
+          "address": "Klaus-Grohe-Straße 5-9, 77761 Schiltach",
+          "register": "Amtsgericht Stuttgart HRB 740779",
+          "vat": "DE 812782725"
+        }
+      ],
+      "addressNote": "The spare-parts contact page prints Auestraße 5-9 and a different supervisory chair. That address was not used as the headquarters.",
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Spare-parts portal located, not parsed.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE"
+        }
+      ],
+      "catalogueStatus": {
+        "located": true,
+        "retrieved": false,
+        "parsed": false,
+        "url": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE",
+        "note": "The portal contact page was seen. No spare-part row was extracted."
+      },
+      "sources": [
+        {
+          "url": "https://www.hansgrohe-group.com/de/impressum",
+          "title": "Hansgrohe imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Hansgrohe SE, Klaus-Grohe-Straße 5-9, Schiltach, HRB 740779.",
+          "unconfirmed": "A product row."
+        },
+        {
+          "url": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE",
+          "title": "Hansgrohe spares contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "A spare-parts site exists and prints Auestraße 5-9.",
+          "unconfirmed": "The contents of the parts catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Spare-parts web catalogue",
+          "status": "LOCATED_NOT_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE",
+          "confirms": "A portal exists.",
+          "unconfirmed": "Whether an account is required to see part numbers."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "faber-castell",
+      "legalName": "Faber-Castell Aktiengesellschaft, Amtsgericht Fürth HRB 8213.",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.faber-castell.de/legal/Legal-Notice",
+      "headquarters": "Nürnberger Straße 2, 90546 Stein, Germany.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Writing and drawing brand. The online-shop contract partner is a separate retail company.",
+      "categories": [
+        {
+          "masterCode": "bz.32",
+          "slug": "hobby-freizeit",
+          "confidence": "MEDIUM",
+          "role": "writing-and-drawing"
+        },
+        {
+          "masterCode": "bz.35",
+          "slug": "buero-schule-schreibwaren",
+          "confidence": "MEDIUM",
+          "role": "writing-instruments"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The company name contains a family name. The imprint does not say it is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "A.W. Faber-Castell Retail GmbH, Königsallee 2, 40212 Düsseldorf, HRB 71129, is the online-shop contract partner. It is a consumer retailer, not a second supplier and not a wholesaler."
+      },
+      "legalEntities": [
+        {
+          "name": "Faber-Castell Aktiengesellschaft",
+          "role": "BRAND_OWNER",
+          "address": "Nürnberger Straße 2, 90546 Stein",
+          "register": "Amtsgericht Fürth HRB 8213",
+          "vat": "DE 813 103 355"
+        },
+        {
+          "name": "A.W. Faber-Castell Retail GmbH",
+          "role": "CONSUMER_SHOP_CONTRACT_PARTNER",
+          "address": "Königsallee 2, 40212 Düsseldorf",
+          "register": "Amtsgericht Düsseldorf HRB 71129",
+          "vat": null
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "retailerRegistration": "CONSUMER_SHOP_NAMED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "No product row was extracted from the legal notice.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.faber-castell.de/legal/Legal-Notice"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.faber-castell.de/legal/Legal-Notice",
+          "title": "Faber-Castell imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Faber-Castell AG, Stein, HRB 8213.",
+          "unconfirmed": "A product list. The imprint does not state the product purpose."
+        },
+        {
+          "url": "https://www.grafvonfabercastell.de/legal/Legal-Notice",
+          "title": "Graf von Faber-Castell imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Online purchase contracts are with A.W. Faber-Castell Retail GmbH in Düsseldorf.",
+          "unconfirmed": "Wholesale terms."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.grafvonfabercastell.de/legal/Legal-Notice",
+          "confirms": "A consumer shop contract partner is named.",
+          "unconfirmed": "A trade feed."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "weleda",
+      "legalName": "Weleda AG, Schwäbisch Gmünd, a branch of Weleda A.G., Arlesheim, Switzerland. Amtsgericht Ulm HRB 700061.",
+      "sourcingCountry": "CH",
+      "euLocalPresence": "DE",
+      "website": "https://www.weleda.de/footer/rechtliches/impressum",
+      "headquarters": "Swiss parent named as Weleda A.G. Arlesheim. German branch: Möhlerstraße 3-5, 73525 Schwäbisch Gmünd.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Personal-care brand. The German branch is supervised for medicines. No medicine catalogue was opened.",
+      "categories": [
+        {
+          "masterCode": "bz.22",
+          "slug": "koerperpflege",
+          "confidence": "HIGH",
+          "role": "personal-care"
+        },
+        {
+          "masterCode": "bz.23",
+          "slug": "gesundheit-wellness",
+          "confidence": "MEDIUM",
+          "role": "natural-care"
+        }
+      ],
+      "sizeEvidence": "Not on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the imprint."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "No distributor was named. The consumer site is not a wholesale account."
+      },
+      "legalEntities": [
+        {
+          "name": "Weleda AG Schwäbisch Gmünd",
+          "role": "GERMAN_BRANCH_OF_THE_SWISS_COMPANY",
+          "address": "Möhlerstraße 3-5, 73525 Schwäbisch Gmünd",
+          "register": "Amtsgericht Ulm HRB 700061",
+          "vat": "DE 146 751 499"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "note": "Öko-Kontrollnummer DE-ÖKO-007 is printed. It is not a product identifier."
+      },
+      "productFamilies": [
+        {
+          "name": "No product row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.weleda.de/footer/rechtliches/impressum"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.weleda.de/footer/rechtliches/impressum",
+          "title": "Weleda imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "German branch of the Swiss company, Gmünd, HRB 700061. The medicines authority named is Regierungspräsidium Tübingen.",
+          "unconfirmed": "A product GTIN and a Swiss street."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.weleda.de/footer/rechtliches/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-11",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "id": "nokian-tyres",
+      "legalName": "Nokian Tyres plc, in Finnish Nokian Renkaat Oyj. Business ID 0680006-8.",
+      "sourcingCountry": "FI",
+      "euLocalPresence": "FI",
+      "website": "https://company.nokiantyres.com/about-us/contact-us/",
+      "headquarters": "Pirkkalaistie 7, P.O. Box 20, 37101 Nokia, Finland. Registered place of business: Nokia.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Tyre manufacturer. The contact page calls the Nokia address the head office and factory. That was not treated as a warehouse.",
+      "categories": [
+        {
+          "masterCode": "bz.01",
+          "slug": "automotive-kfz",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not on the contact page.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "No distributor was named."
+      },
+      "legalEntities": [
+        {
+          "name": "Nokian Tyres plc",
+          "role": "BRAND_OWNER",
+          "address": "Pirkkalaistie 7, 37101 Nokia, Finland",
+          "register": "Business ID 0680006-8",
+          "vat": null
+        }
+      ],
+      "otherSites": [
+        {
+          "name": "Helsinki office",
+          "address": "Töölönlahdenkatu 3 B, 00100 Helsinki",
+          "note": "An office, not the registered place of business and not a warehouse."
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "NOT_FOUND",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Tyres. The Finnish business register activity is tyre manufacturing and retreading. No size row was extracted.",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://company.nokiantyres.com/about-us/contact-us/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://company.nokiantyres.com/investors/corporate-governance/articles-of-association/",
+          "title": "Nokian articles",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "The company name is Nokian Renkaat Oyj, in English Nokian Tyres plc. The registered place is Nokia.",
+          "unconfirmed": "A street."
+        },
+        {
+          "url": "https://company.nokiantyres.com/about-us/contact-us/",
+          "title": "Nokian contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Head office and factory at Pirkkalaistie 7, Nokia, plus a Helsinki office.",
+          "unconfirmed": "A warehouse and a tyre size."
+        },
+        {
+          "url": "https://tietopalvelu.ytj.fi/yritys/0680006-8",
+          "title": "Finnish business register",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+          "confirms": "Business ID 0680006-8. Activity code 22110, tyre manufacturing, retreading and inner tubes.",
+          "unconfirmed": "A product row."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.nokiantyres.com/about-us/contact-us/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -15455,8 +17130,8 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v1",
-    "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened.",
+    "schema": "buzzard.brand-discovery.research.v2",
+    "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
       {
@@ -15473,7 +17148,14 @@
           "mann-hummel"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [
+          "nokian-tyres"
+        ],
+        "phase11BrandsAdded": [
+          "brand-nokian"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.02",
@@ -15483,7 +17165,11 @@
           "granit-parts"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.03",
@@ -15492,7 +17178,11 @@
           "kramp"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.04",
@@ -15505,210 +17195,378 @@
           "yokohama-tws"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [
+          "henkel"
+        ],
+        "phase11BrandsAdded": [
+          "brand-pritt",
+          "brand-pattex"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.05",
         "name": "Haus & Haushalt",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.06",
         "name": "Möbel & Wohnen",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.07",
         "name": "Wohndekoration",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.08",
         "name": "Heimtextilien",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.09",
         "name": "Küche & Kochen",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.10",
         "name": "Bad & Sanitär",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "hansgrohe"
+        ],
+        "phase11BrandsAdded": [
+          "brand-hansgrohe"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.11",
         "name": "Reinigung & Hauspflege",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "henkel",
+          "kaercher"
+        ],
+        "phase11BrandsAdded": [
+          "brand-karcher",
+          "brand-persil",
+          "brand-pril",
+          "brand-perwoll",
+          "brand-weisser-riese",
+          "brand-spee",
+          "brand-bref"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.12",
         "name": "Elektronik & Unterhaltungselektronik",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.13",
         "name": "Computer & IT",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.14",
         "name": "Mobil & Telekommunikation",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.15",
         "name": "Smart Home & Sicherheit",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.16",
         "name": "Haushaltsgeräte",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.17",
         "name": "Mode & Bekleidung",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "adidas"
+        ],
+        "phase11BrandsAdded": [
+          "brand-adidas"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.18",
         "name": "Schuhe",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "adidas",
+          "birkenstock"
+        ],
+        "phase11BrandsAdded": [
+          "brand-adidas",
+          "brand-birkenstock"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.19",
         "name": "Taschen, Koffer & Accessoires",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.21",
         "name": "Beauty & Kosmetik",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "beiersdorf",
+          "loreal"
+        ],
+        "phase11BrandsAdded": [
+          "brand-nivea",
+          "brand-loreal"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.22",
         "name": "Körperpflege",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "beiersdorf",
+          "henkel",
+          "weleda"
+        ],
+        "phase11BrandsAdded": [
+          "brand-nivea",
+          "brand-weleda"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.23",
         "name": "Gesundheit & Wellness",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "weleda"
+        ],
+        "phase11BrandsAdded": [
+          "brand-weleda"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.24",
         "name": "Apotheke & Medizinprodukte",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.27",
         "name": "Baby & Kinderzimmer",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.28",
         "name": "Kinder & Schule",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.29",
         "name": "Spielzeug & Spiele",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.30",
         "name": "Sport & Fitness",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "adidas"
+        ],
+        "phase11BrandsAdded": [
+          "brand-adidas"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.31",
         "name": "Outdoor, Camping & Abenteuer",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.32",
         "name": "Hobby & Freizeit",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "faber-castell"
+        ],
+        "phase11BrandsAdded": [
+          "brand-faber-castell"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.33",
         "name": "Musik & Musikinstrumente",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.34",
         "name": "Bücher, Medien & Unterhaltung",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.35",
         "name": "Büro, Schule & Schreibwaren",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [
+          "faber-castell"
+        ],
+        "phase11BrandsAdded": [
+          "brand-faber-castell"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.36",
         "name": "Haustier & Tierpflege",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.37",
@@ -15721,7 +17579,16 @@
           "yokohama-tws"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [
+          "claas",
+          "john-deere"
+        ],
+        "phase11BrandsAdded": [
+          "brand-claas",
+          "brand-john-deere"
+        ],
+        "phase11Status": "RECORDS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -15731,7 +17598,11 @@
           "michelin"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.39",
@@ -15740,77 +17611,121 @@
           "kramp"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.40",
         "name": "Reisen & Mobilität",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.41",
         "name": "Geschenke, Blumen & Anlässe",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.42",
         "name": "Kunsthandwerk, Nähen & DIY",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.43",
         "name": "Beleuchtung & Lampen",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.44",
         "name": "Heizung, Klima & Energie",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.45",
         "name": "Pool, Spa & Wellness-Ausstattung",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.46",
         "name": "Saisonale & Festtagsartikel",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.47",
         "name": "Luxus, Sammlerstücke & Wertvolles",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.48",
         "name": "Allgemeine Produkte & Marktplatz",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.51",
         "name": "Tierfutter",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.52",
@@ -15819,28 +17734,44 @@
           "yokohama-tws"
         ],
         "status": "SUPPLIERS_ADDED",
-        "note": "Suppliers above were added from official pages opened on 30 November 2026."
+        "note": "Suppliers above were added from official pages opened on 30 November 2026.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.53",
         "name": "Verpackung & Versand",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.49",
         "name": "Fahrrad & E-Bike",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       },
       {
         "masterCode": "bz.50",
         "name": "Erneuerbare Energie",
         "phase10SuppliersAdded": [],
         "status": "NO_NEW_SUPPLIER_THIS_PHASE",
-        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page."
+        "note": "Included in the Phase 10 discovery pass. No brand was added without an opened official page.",
+        "phase11SuppliersAdded": [],
+        "phase11BrandsAdded": [],
+        "phase11Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase11Note": "Reviewed. No official page for a new brand or supplier in this category was opened in Phase 11."
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -15922,6 +17853,497 @@
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
         "supplierId": "mann-hummel"
       }
+    ],
+    "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+    "brands": [
+      {
+        "id": "brand-adidas",
+        "brandName": "adidas",
+        "brandOwner": "adidas AG",
+        "manufacturer": "adidas AG",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.17",
+          "bz.18",
+          "bz.30"
+        ],
+        "website": "https://company.adidas.com/de/impressum",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "adidas",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://company.adidas.com/de/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Imprint does not list products, distributors or GTINs."
+        ]
+      },
+      {
+        "id": "brand-birkenstock",
+        "brandName": "Birkenstock",
+        "brandOwner": "NOT_IDENTIFIED_ON_THE_SHOP_IMPRINT",
+        "manufacturer": "NOT_IDENTIFIED",
+        "originCountry": "DE",
+        "brandOwnerCountry": "UNKNOWN",
+        "masterCodes": [
+          "bz.18"
+        ],
+        "website": "https://www.birkenstock.com/de/impressum/legal-imprint.html",
+        "catalog": {
+          "status": "LOCATED_NOT_RETRIEVED",
+          "url": "https://www.birkenstock.com/de/"
+        },
+        "distributors": [
+          {
+            "name": "BIRKENSTOCK Europe GmbH",
+            "role": "ONLINE_SHOP_OPERATOR",
+            "country": "DE",
+            "relationship": "RELATIONSHIP_NOT_VERIFIED"
+          }
+        ],
+        "relationship": "BRAND_SHOP_IDENTIFIED",
+        "supplierId": "birkenstock",
+        "verification": "SALES_COMPANY_IDENTIFIED",
+        "sourceUrl": "https://www.birkenstock.com/de/impressum/legal-imprint.html",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Manufacturer not named.",
+          "Wholesale channel not found."
+        ]
+      },
+      {
+        "id": "brand-nivea",
+        "brandName": "NIVEA",
+        "brandOwner": "Beiersdorf AG",
+        "manufacturer": "Beiersdorf AG",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.21",
+          "bz.22"
+        ],
+        "website": "https://www.nivea.de/ueber-uns/impressum",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "beiersdorf",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.nivea.de/ueber-uns/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No distributor and no GTIN."
+        ]
+      },
+      {
+        "id": "brand-claas",
+        "brandName": "CLAAS",
+        "brandOwner": "CLAAS KGaA mbH",
+        "manufacturer": "CLAAS KGaA mbH",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "claas",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No parts distributor and no parts catalogue."
+        ]
+      },
+      {
+        "id": "brand-john-deere",
+        "brandName": "John Deere",
+        "brandOwner": "Deere & Company",
+        "manufacturer": "Deere & Company, with a Mannheim plant named for 6M and 6R tractors",
+        "originCountry": "US",
+        "brandOwnerCountry": "US",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.deere.de/de-de/impressum",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "john-deere",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.deere.de/de-de/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Independent partners are mentioned and not named.",
+          "No parts file."
+        ]
+      },
+      {
+        "id": "brand-karcher",
+        "brandName": "Kärcher",
+        "brandOwner": "Alfred Kärcher SE & Co. KG",
+        "manufacturer": "Alfred Kärcher SE & Co. KG",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [
+          {
+            "name": "Alfred Kärcher Vertriebs-GmbH",
+            "role": "GERMAN_SALES_COMPANY",
+            "country": "DE",
+            "relationship": "GROUP_SALES_COMPANY"
+          }
+        ],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "kaercher",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No product row."
+        ]
+      },
+      {
+        "id": "brand-loreal",
+        "brandName": "L'ORÉAL",
+        "brandOwner": "L'Oréal SA",
+        "manufacturer": "L'Oréal SA",
+        "originCountry": "FR",
+        "brandOwnerCountry": "FR",
+        "masterCodes": [
+          "bz.21"
+        ],
+        "website": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "loreal",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Other L'Oréal brands were not on the page and were not added.",
+          "No GTIN."
+        ]
+      },
+      {
+        "id": "brand-hansgrohe",
+        "brandName": "Hansgrohe",
+        "brandOwner": "Hansgrohe SE",
+        "manufacturer": "Hansgrohe SE",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.10"
+        ],
+        "website": "https://www.hansgrohe-group.com/de/impressum",
+        "catalog": {
+          "status": "LOCATED_NOT_RETRIEVED",
+          "url": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "hansgrohe",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.hansgrohe-group.com/de/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Spare-parts portal not parsed."
+        ]
+      },
+      {
+        "id": "brand-faber-castell",
+        "brandName": "Faber-Castell",
+        "brandOwner": "Faber-Castell Aktiengesellschaft",
+        "manufacturer": "Faber-Castell Aktiengesellschaft",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.32",
+          "bz.35"
+        ],
+        "website": "https://www.faber-castell.de/legal/Legal-Notice",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [
+          {
+            "name": "A.W. Faber-Castell Retail GmbH",
+            "role": "CONSUMER_SHOP",
+            "country": "DE",
+            "relationship": "CONSUMER_RETAILER"
+          }
+        ],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "faber-castell",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.faber-castell.de/legal/Legal-Notice",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No trade catalogue."
+        ]
+      },
+      {
+        "id": "brand-weleda",
+        "brandName": "Weleda",
+        "brandOwner": "Weleda A.G., Arlesheim, through the German branch",
+        "manufacturer": "NOT_SEPARATED_FROM_THE_BRAND_OWNER",
+        "originCountry": "CH",
+        "brandOwnerCountry": "CH",
+        "masterCodes": [
+          "bz.22",
+          "bz.23"
+        ],
+        "website": "https://www.weleda.de/footer/rechtliches/impressum",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "weleda",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.weleda.de/footer/rechtliches/impressum",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No product row. Medicine catalogue not opened."
+        ]
+      },
+      {
+        "id": "brand-nokian",
+        "brandName": "Nokian Tyres",
+        "brandOwner": "Nokian Tyres plc",
+        "manufacturer": "Nokian Tyres plc",
+        "originCountry": "FI",
+        "brandOwnerCountry": "FI",
+        "masterCodes": [
+          "bz.01"
+        ],
+        "website": "https://company.nokiantyres.com/about-us/contact-us/",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "nokian-tyres",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://company.nokiantyres.com/about-us/contact-us/",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "No size row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-persil",
+        "brandName": "Persil",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-pril",
+        "brandName": "Pril",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-perwoll",
+        "brandName": "Perwoll",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-weisser-riese",
+        "brandName": "Weißer Riese",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-spee",
+        "brandName": "Spee",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-bref",
+        "brandName": "Bref",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.11"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-pritt",
+        "brandName": "Pritt",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.04"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      },
+      {
+        "id": "brand-pattex",
+        "brandName": "Pattex",
+        "brandOwner": "Henkel AG & Co. KGaA",
+        "manufacturer": "Henkel AG & Co. KGaA",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.04"
+        ],
+        "website": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "catalog": {
+          "status": "NOT_LOCATED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "henkel",
+        "verification": "BRAND_NAMED_BY_OWNER",
+        "sourceUrl": "https://www.henkel.de/presse-und-medien/zahlen-und-fakten/standort-duesseldorf",
+        "sourceDate": "2026-11-30",
+        "gaps": [
+          "Named on the owner's site. No item row and no distributor."
+        ]
+      }
     ]
-  }
+  },
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin"
 }

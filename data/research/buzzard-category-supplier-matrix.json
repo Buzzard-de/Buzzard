@@ -1,12 +1,12 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v10",
+  "schema": "buzzard.category-supplier-matrix.research.v11",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 101,
+  "supplierRecords": 113,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
-  "categoriesMeetingTheFloorOfThree": 38,
-  "categoriesReachingTen": 2,
+  "categoriesMeetingTheFloorOfThree": 41,
+  "categoriesReachingTen": 3,
   "rows": [
     {
       "masterCode": "bz.01",
@@ -14,7 +14,7 @@
       "slug": "automotive-kfz",
       "name": "Automotive & Kfz",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 12,
+      "independentCandidateCount": 13,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": true,
       "candidates": [
@@ -137,6 +137,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "nokian-tyres",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -152,7 +162,8 @@
         "zf-aftermarket",
         "bridgestone-europe",
         "goodyear-germany",
-        "mann-hummel"
+        "mann-hummel",
+        "nokian-tyres"
       ],
       "backup": [
         "lkq-europe"
@@ -355,9 +366,9 @@
       "slug": "heimwerken-bau-konstruktion",
       "name": "Heimwerken, Bau & Konstruktion",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 9,
+      "independentCandidateCount": 10,
       "target": "At least 3 independent operators. Ten where the market supports it.",
-      "targetOfTenMet": false,
+      "targetOfTenMet": true,
       "candidates": [
         {
           "supplierId": "etim",
@@ -458,6 +469,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "adhesives-named-as-produced-in-duesseldorf",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -471,7 +492,8 @@
         "granit-parts",
         "michelin",
         "bkt",
-        "yokohama-tws"
+        "yokohama-tws",
+        "henkel"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -854,8 +876,8 @@
       "num": 10,
       "slug": "bad-sanitaer",
       "name": "Bad & Sanitär",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -878,12 +900,23 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "hansgrohe",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bathroom-fittings",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "nobilia",
-        "wenko"
+        "wenko",
+        "hansgrohe"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -894,7 +927,7 @@
       "slug": "reinigung-hauspflege",
       "name": "Reinigung & Hauspflege",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 7,
+      "independentCandidateCount": 9,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -967,6 +1000,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "laundry-and-cleaning-brands",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kaercher",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cleaning-equipment",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -978,7 +1031,9 @@
         "bierbaum",
         "unite-mercateo",
         "leifheit",
-        "joseph-joseph"
+        "joseph-joseph",
+        "henkel",
+        "kaercher"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1311,7 +1366,7 @@
       "slug": "mode-bekleidung",
       "name": "Mode & Bekleidung",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1344,13 +1399,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "brandsdistribution",
         "ankorstore",
-        "orderchamp"
+        "orderchamp",
+        "adidas"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1361,7 +1427,7 @@
       "slug": "schuhe",
       "name": "Schuhe",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1394,13 +1460,35 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "birkenstock",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "footwear-online-shop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "brandsdistribution",
         "vaude",
-        "wortmann"
+        "wortmann",
+        "adidas",
+        "birkenstock"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1473,7 +1561,7 @@
       "slug": "beauty-kosmetik",
       "name": "Beauty & Kosmetik",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 5,
+      "independentCandidateCount": 7,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1526,6 +1614,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "beiersdorf",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "loreal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cosmetics-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -1534,7 +1642,9 @@
         "beauty-alliance",
         "ankorstore",
         "orderchamp",
-        "speick"
+        "speick",
+        "beiersdorf",
+        "loreal"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1544,8 +1654,8 @@
       "num": 21,
       "slug": "koerperpflege",
       "name": "Körperpflege",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1568,12 +1678,45 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "beiersdorf",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "haircare-named-as-produced-in-wassertruedingen",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "weleda",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "personal-care",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "beauty-alliance",
-        "speick"
+        "speick",
+        "beiersdorf",
+        "henkel",
+        "weleda"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1584,7 +1727,7 @@
       "slug": "gesundheit-wellness",
       "name": "Gesundheit & Wellness",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 4,
+      "independentCandidateCount": 5,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1627,6 +1770,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "weleda",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "natural-care",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
@@ -1634,7 +1787,8 @@
         "qogita",
         "hartmann",
         "bauerfeind",
-        "orderchamp"
+        "orderchamp",
+        "weleda"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1849,7 +2003,7 @@
       "slug": "sport-fitness",
       "name": "Sport & Fitness",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1882,13 +2036,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "sport-2000",
         "jako",
-        "giant"
+        "giant",
+        "adidas"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -1948,8 +2113,8 @@
       "num": 29,
       "slug": "hobby-freizeit",
       "name": "Hobby & Freizeit",
-      "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 2,
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -1972,12 +2137,23 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "faber-castell",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "writing-and-drawing",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "rayher",
-        "kippershobby"
+        "kippershobby",
+        "faber-castell"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2068,7 +2244,7 @@
       "slug": "buero-schule-schreibwaren",
       "name": "Büro, Schule & Schreibwaren",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 3,
+      "independentCandidateCount": 4,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2101,13 +2277,24 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "faber-castell",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "writing-instruments",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [],
       "secondary": [
         "lyreco",
         "orderchamp",
-        "unite-mercateo"
+        "unite-mercateo",
+        "faber-castell"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -2158,7 +2345,7 @@
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 7,
+      "independentCandidateCount": 9,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -2231,6 +2418,26 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "claas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "john-deere",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2242,7 +2449,9 @@
         "granit-parts",
         "michelin",
         "bkt",
-        "yokohama-tws"
+        "yokohama-tws",
+        "claas",
+        "john-deere"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3177,5 +3386,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase9Note": "No supplier was added. Operator counts are unchanged.",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
-  "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links."
+  "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase11Note": "Twelve operators were added from official pages. Brand names of those companies are in brandDiscovery.brands and are not extra suppliers."
 }

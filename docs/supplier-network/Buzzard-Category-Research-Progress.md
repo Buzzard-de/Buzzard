@@ -1,45 +1,45 @@
 # Buzzard category research progress
 
-Phase 10, 30 November 2026, 20:43 Europe/Berlin.
+Phase 11, 30 November 2026, 20:53 Europe/Berlin.
 
-Supplier records: **101**. At least three: **38**. Exactly two: **12**. Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
+Supplier records: **113**. Brand records: **19**. At least three: **41**. Exactly two: **9**. Product rows: **33**. Catalogue GTINs: **3**. Shop second level mapped: **30**. Shop third level mapped: **0**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
-| `bz.01` | Automotive & Kfz | 12 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.01` | Automotive & Kfz | 13 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.02` | Garten & Gartenbau | 5 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.03` | Werkzeuge & Werkstatt | 9 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.04` | Heimwerken, Bau & Konstruktion | 9 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.04` | Heimwerken, Bau & Konstruktion | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.05` | Haus & Haushalt | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.06` | Möbel & Wohnen | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.07` | Wohndekoration | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.08` | Heimtextilien | 2 | BELOW_MINIMUM |
 | `bz.09` | Küche & Kochen | 14 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.10` | Bad & Sanitär | 2 | BELOW_MINIMUM |
-| `bz.11` | Reinigung & Hauspflege | 7 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.10` | Bad & Sanitär | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.11` | Reinigung & Hauspflege | 9 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.12` | Elektronik & Unterhaltungselektronik | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.13` | Computer & IT | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.14` | Mobil & Telekommunikation | 2 | BELOW_MINIMUM |
 | `bz.15` | Smart Home & Sicherheit | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.16` | Haushaltsgeräte | 9 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.17` | Mode & Bekleidung | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.18` | Schuhe | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.17` | Mode & Bekleidung | 4 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.18` | Schuhe | 5 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.19` | Taschen, Koffer & Accessoires | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.21` | Beauty & Kosmetik | 5 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.22` | Körperpflege | 2 | BELOW_MINIMUM |
-| `bz.23` | Gesundheit & Wellness | 4 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.21` | Beauty & Kosmetik | 7 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.22` | Körperpflege | 5 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.23` | Gesundheit & Wellness | 5 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.24` | Apotheke & Medizinprodukte | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.27` | Baby & Kinderzimmer | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.28` | Kinder & Schule | 2 | BELOW_MINIMUM |
 | `bz.29` | Spielzeug & Spiele | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.30` | Sport & Fitness | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.30` | Sport & Fitness | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.31` | Outdoor, Camping & Abenteuer | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.32` | Hobby & Freizeit | 2 | BELOW_MINIMUM |
+| `bz.32` | Hobby & Freizeit | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.33` | Musik & Musikinstrumente | 2 | BELOW_MINIMUM |
 | `bz.34` | Bücher, Medien & Unterhaltung | 2 | BELOW_MINIMUM |
-| `bz.35` | Büro, Schule & Schreibwaren | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.35` | Büro, Schule & Schreibwaren | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.36` | Haustier & Tierpflege | 2 | BELOW_MINIMUM |
-| `bz.37` | Landwirtschaft & Agrar | 7 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.37` | Landwirtschaft & Agrar | 9 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.39` | Arbeitskleidung & Arbeitsschutz | 7 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.40` | Reisen & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |

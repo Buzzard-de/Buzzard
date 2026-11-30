@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 10, 30 November 2026, 20:43 Europe/Berlin. No new EU street. No API server was verified. A catalogue file is not a warehouse.
+Phase 11, 30 November 2026, 20:53 Europe/Berlin. No new EU street. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -22,3 +22,17 @@ EU cells: NOT_VERIFIED 1282, PARTIALLY_VERIFIED 13, VERIFIED 55.
 | Franklinstr. 61-63, Frankfurt | A Bridgestone regional office on the German page | A German register entry |
 | Svehlova 1900/3, Prague | Yokohama TWS Czech Republic a.s. | A tyre warehouse |
 | Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9 | Michelin legal notice | The directory street number 23 |
+
+| Adi-Dassler-Straße 1, Herzogenaurach | adidas AG | A warehouse |
+| Burg Ockenfels, Linz am Rhein | BIRKENSTOCK Europe GmbH | The manufacturer |
+| Beiersdorfstraße 1-9, Hamburg | Beiersdorf AG. Postal code 22529 on the corporate imprint and 20245 on the NIVEA imprint | One merged address |
+| Henkelstraße 67, Düsseldorf | Henkel AG & Co. KGaA | The Wassertrüdingen haircare site, which has no street here |
+| Mühlenwinkel 1, Harsewinkel | CLAAS KGaA mbH | A parts warehouse |
+| John-Deere-Straße 1, Walldorf | John Deere Walldorf International GmbH | The Mannheim plant |
+| John Deere Strasse 70, Mannheim | Affiliate named in the 2017 terms and the forum | A verified parts warehouse |
+| Alfred-Kärcher-Straße 28-40, Winnenden | Alfred Kärcher SE & Co. KG | The Vertriebs-GmbH on Friedrich-List-Straße |
+| 14 rue Royale, Paris | L'Oréal registered office | The Clichy administrative office |
+| Klaus-Grohe-Straße 5-9, Schiltach | Hansgrohe SE | The Auestraße printed on the spares page |
+| Nürnberger Straße 2, Stein | Faber-Castell AG | The Düsseldorf retail shop |
+| Möhlerstraße 3-5, Schwäbisch Gmünd | Weleda German branch | A Swiss street, which was not printed |
+| Pirkkalaistie 7, Nokia | Nokian Tyres head office. The company also calls it a factory | A verified warehouse |

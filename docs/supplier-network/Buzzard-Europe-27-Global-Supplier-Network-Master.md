@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 14, 30 November 2026, 21:25 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 15, 30 November 2026, 21:31 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -161,3 +161,8 @@ Lyreco and Pelikan Vertriebsgesellschaft were added. bz.28 now has at least thre
 ## Phase 14 addition — 30 November 2026, 21:25 Europe/Berlin
 
 No new supplier ID. Case IH's German parts catalogue is published by CNH Industrial Deutschland GmbH, HRB 100407, VAT DE145763447. Landini and McCormick are named by Argo Tractors S.p.A., Via Giacomo Matteotti 7, Fabbrico, VAT 02291970354. Bepco stays independent aftermarket. One Continental EPREL record was stored. Two Pelikan Ineo lines were read and not stored, because the item number sits after the next barcode. Product rows 47. Catalogue GTINs 8. EU cells unchanged: 1,253 not verified, 10 partial, 87 verified. Warehouse-verified cells stay at zero.
+
+
+## Phase 15 addition — 30 November 2026, 21:31 Europe/Berlin
+
+Six official tyre size rows were stored from EPREL information sheets: Michelin Primacy 4, Bridgestone Turanza T005, Goodyear EfficientGrip, Goodyear KMAX T, Continental Regional-Traffic HTR2+, and Nokian Tyres Powerproof 2. No GTIN was printed on those sheets. Registration numbers were not stored as article numbers. The Goodyear sheets name Goodyear S.A. Innovation Center, which was not merged with Goodyear Germany GmbH. A Nokian page that names Kumho as supplier was not used. Product rows 53. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.

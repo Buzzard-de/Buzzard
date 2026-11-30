@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v14",
+  "schema": "buzzard.supplier-research-gaps.v15",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -78,6 +78,10 @@
     {
       "id": "G15",
       "text": "Phase 14 opened the Case IH German parts-catalogue imprint and the Argo Tractors pages for Landini and McCormick. No new supplier ID. One Continental EPREL GTIN was stored. Two Pelikan Ineo lines were not stored because the item number and the barcode were not on the same unambiguous line. No tractor part number. No warehouse was verified. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G16",
+      "text": "Phase 15 stored six EPREL tyre size rows for Michelin, Bridgestone, Goodyear, Continental and Nokian. None of those sheets printed a GTIN. EPREL registration numbers and tyre type identifiers were not stored as article numbers. BKT, Mitas and Trelleborg still have no size row. No tractor part number was extracted. A Nokian Wetproof record that names Kumho as supplier was not used. EU cells and warehouse cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -85,5 +89,6 @@
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
   "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
-  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin"
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin"
 }

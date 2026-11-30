@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v14",
+  "schema": "buzzard.supplier-registry.research.v15",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -874,7 +874,8 @@
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
         "phase13": "Still no credential. No account was created. No call was made.",
-        "phase14": "Still no credential. No account was created. No call was made."
+        "phase14": "Still no credential. No account was created. No call was made.",
+        "phase15": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2141,7 +2142,8 @@
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
         "phase13": "Still no credential. No account was created. No call was made.",
-        "phase14": "Still no credential. No account was created. No call was made."
+        "phase14": "Still no credential. No account was created. No call was made.",
+        "phase15": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2408,7 +2410,8 @@
         "phase11": "Still no credential. No account was created. No call was made. No catalogue was retrieved.",
         "phase12": "Still no credential. No account was created. No call was made.",
         "phase13": "Still no credential. No account was created. No call was made.",
-        "phase14": "Still no credential. No account was created. No call was made."
+        "phase14": "Still no credential. No account was created. No call was made.",
+        "phase15": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -14357,7 +14360,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "ONE_EPREL_TYRE_RECORD",
+      "catalogueMapping": "EPREL_SAMPLE_NOT_A_FULL_CATALOGUE",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -14417,6 +14420,41 @@
           "date": "2026-11-30",
           "commercialTerms": "NOT_COPIED",
           "note": "Supplier on the record is Continental Reifen Deutschland GmbH, Continental-Plaza 1, 30175 Hannover. That address matches the existing imprint. One size only."
+        },
+        {
+          "supplierId": "continental-reifen",
+          "country": "DE",
+          "masterCode": "bz.01",
+          "brand": "Continental",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The information sheet says the tyre is class C3, for trucks and buses. Shop level 2 cat-05-05 is Reifen & Felgen. The third-level leaves are passenger summer, winter, all-season, and rims, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Continental Regional-Traffic HTR2+, 245/70 R 17.5 143/141L",
+          "productFamily": "Regional-Traffic HTR2+",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 658875",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_25/11/2022",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C3, truck and bus. Size 245/70 R 17.5. Load-capacity index 143 single and 141 dual. Speed category L, 120 km/h. Severe snow: Yes. Additional service description prints load 146/146 and speed F. EPREL tyre type identifier 0492094 and registration 658875 were not stored as a manufacturer article number. The sheet does not print a GTIN.",
+          "sourceUrl": "https://eprel.ec.europa.eu/informationsheet/Fiche_658875_EN.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The sheet names Continental Reifen Deutschland GmbH as manufacturer. That is the company already on this record. One size only. No GTIN was printed."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -14541,7 +14579,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "EPREL_SAMPLE_NOT_A_FULL_CATALOGUE",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -14565,7 +14603,43 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "michelin",
+          "country": "FR",
+          "masterCode": "bz.01",
+          "brand": "Michelin",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-01",
+            "shopL3Name": "Yaz Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The information sheet says the tyre is class C1 and is not for severe snow. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-01 is the summer-tyre leaf.",
+            "date": "2026-11-30"
+          },
+          "productName": "Michelin Primacy 4, 225/45R17 94Y XL",
+          "productFamily": "Primacy 4",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 411531",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_01/04/2019",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C1. Size 225/45R17. Load-capacity index 94. Speed category Y, 300 km/h. Load version XL. Severe snow: No. Severe ice: No. The additional line prints 225/45 R17 94Y XL TL PRIMACY 4. EPREL tyre type identifier 662780 and registration 411531 were not stored as a manufacturer article number. The sheet does not print a GTIN.",
+          "sourceUrl": "https://eprel.ec.europa.eu/fiches/tyres/Fiche_411531_EN.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The sheet prints Manufacture Francaise des Pneumatiques Michelin as manufacturer. That is the company already on this record. One size only. No GTIN was printed."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -14991,7 +15065,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "EPREL_SAMPLE_NOT_A_FULL_CATALOGUE",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -15015,7 +15089,43 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "bridgestone-europe",
+          "country": "BE",
+          "masterCode": "bz.01",
+          "brand": "Bridgestone",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-01",
+            "shopL3Name": "Yaz Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The information sheet says the tyre is class C1 and is not for severe snow. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-01 is the summer-tyre leaf.",
+            "date": "2026-11-30"
+          },
+          "productName": "Bridgestone Turanza T005, 245/45 R19 102Y XL",
+          "productFamily": "Turanza T005",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 382314",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_01/05/2018",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C1. Size 245/45 R19. Load-capacity index 102. Speed category Y, 300 km/h. Load version XL. Severe snow: No. Severe ice: No. Additional information prints IPC 8852. That line was not stored as a manufacturer article number. EPREL tyre type identifier 61108200 and registration 382314 were not stored as an article number. The sheet does not print a GTIN.",
+          "sourceUrl": "https://eprel.ec.europa.eu/fiches/tyres/Fiche_382314_EN.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The sheet names Bridgestone EU NV/SA as manufacturer. That is the company already on this record. One size only. No GTIN was printed."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -15138,7 +15248,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "NOT_RETRIEVED",
+      "catalogueMapping": "EPREL_SAMPLE_NOT_A_FULL_CATALOGUE",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -15162,7 +15272,78 @@
         "date": "2026-11-30"
       },
       "globalSourcing": true,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "goodyear-germany",
+          "country": "DE",
+          "masterCode": "bz.01",
+          "brand": "Goodyear",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": "cat-05-05-01",
+            "shopL3Name": "Yaz Lastigi",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The information sheet says the tyre is class C1 and is not for severe snow. Shop node cat-05 carries master code bz.01. Second level cat-05-05 is Reifen & Felgen. Third level cat-05-05-01 is the summer-tyre leaf.",
+            "date": "2026-11-30"
+          },
+          "productName": "Goodyear EfficientGrip, 205/50R17 93V XL",
+          "productFamily": "EfficientGrip",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 531003",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_01/05/2021",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C1. Size 205/50R17. Load-capacity index 93. Speed category V, 240 km/h. Load version XL. Severe snow: No. Severe ice: No. EPREL tyre type identifier 577591 and registration 531003 were not stored as a manufacturer article number. The sheet does not print a GTIN.",
+          "sourceUrl": "https://eprel.ec.europa.eu/informationsheet/Fiche_531003_EN.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The sheet names Goodyear S.A. Innovation Center as authorised representative. That company was not merged with Goodyear Germany GmbH. One size only. No GTIN was printed."
+        },
+        {
+          "supplierId": "goodyear-germany",
+          "country": "DE",
+          "masterCode": "bz.01",
+          "brand": "Goodyear",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The information sheet says the tyre is class C3, for trucks and buses. Shop level 2 cat-05-05 is Reifen & Felgen. The third-level leaves are passenger summer, winter, all-season, and rims, so no third level was assigned.",
+            "date": "2026-11-30"
+          },
+          "productName": "Goodyear KMAX T, 245/70R17.5 143/141J",
+          "productFamily": "KMAX T",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 530672",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_01/05/2021",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C3, truck and bus. Size 245/70R17.5. Load-capacity index 143 single and 141 dual. Speed category J, 100 km/h. Severe snow: Yes. Additional service description prints load 146/146 and speed F. EPREL tyre type identifier 572913 and registration 530672 were not stored as a manufacturer article number. The sheet does not print a GTIN.",
+          "sourceUrl": "https://eprel.ec.europa.eu/informationsheet/Fiche_530672_EN.pdf",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The sheet names Goodyear S.A. Innovation Center as authorised representative. That company was not merged with Goodyear Germany GmbH. One size only. No GTIN was printed."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -17173,7 +17354,7 @@
       "hostnameIsNotADataCenter": true,
       "companySize": "Not a score and not a filter.",
       "dropshippingStatus": "NOT_FOUND",
-      "catalogueMapping": "TWO_OFFICIAL_TYRE_SIZES_SAMPLED",
+      "catalogueMapping": "EPREL_SAMPLE_NOT_A_FULL_CATALOGUE",
       "scores": {
         "RESEARCH_SCORE": null,
         "TECHNICAL_SCORE": {
@@ -17267,6 +17448,41 @@
           "date": "2026-11-30",
           "commercialTerms": "NOT_COPIED",
           "note": "Two sizes from one official table. The page lists more sizes that were not stored. No manufacturer part number and no GTIN were on these rows. A reseller product code was not stored."
+        },
+        {
+          "supplierId": "nokian-tyres",
+          "country": "FI",
+          "masterCode": "bz.01",
+          "brand": "Nokian Tyres",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.01",
+            "masterName": "Automotive & Kfz",
+            "shopL1Id": "cat-05",
+            "shopL1Name": "Automotive & Kfz",
+            "shopL2Id": "cat-05-05",
+            "shopL2Name": "Reifen & Felgen",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Class C1 passenger tyre. The severe-snow value was not printed, so the summer and winter third levels were not used. Second level cat-05-05 is Reifen & Felgen.",
+            "date": "2026-11-30"
+          },
+          "productName": "Nokian Tyres Powerproof 2, 255/40R20 101Y XL",
+          "productFamily": "Powerproof 2",
+          "manufacturerItemCode": null,
+          "identifierType": "SIZE_AND_SERVICE_DESCRIPTION_NO_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THE_INFORMATION_SHEET",
+          "documentClass": "OFFICIAL_PRODUCT_REGISTRY",
+          "catalogueTitle": "EPREL information sheet 2502047",
+          "catalogueYear": "PLACED_ON_THE_UNION_MARKET_FROM_01/12/2025",
+          "catalogueStatus": "ONE_RECORD_NOT_A_FULL_CATALOGUE",
+          "specification": "Class C1. Size 255/40R20. Load-capacity index 101. Speed category Y, 300 km/h. Load version XL. The extract does not print a severe-snow value, so none was stored. The line TF00076 above the general information was not stored as a manufacturer article number. EPREL registration 2502047 was not stored as an article number. The page does not print a GTIN. The supplier address prints 37100 Nokia. The existing imprint prints 37101. The two postal codes were not merged.",
+          "sourceUrl": "https://eprel.ec.europa.eu/screen/product/tyres/2502047",
+          "date": "2026-11-30",
+          "commercialTerms": "NOT_COPIED",
+          "note": "The page names Nokian Tyres plc, Pirkkalaistie 7, 37100 Nokia. One size only. No GTIN was printed."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -19016,7 +19232,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v5",
+    "schema": "buzzard.brand-discovery.research.v6",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -19049,7 +19265,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "PRODUCT_ROWS_ADDED",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "PRODUCT_ROWS_ADDED"
       },
       {
         "masterCode": "bz.02",
@@ -19071,7 +19288,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -19092,7 +19310,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -19121,7 +19340,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -19140,7 +19360,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -19159,7 +19380,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -19180,7 +19402,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -19201,7 +19424,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -19220,7 +19444,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -19242,7 +19467,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -19271,7 +19497,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -19290,7 +19517,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -19311,7 +19539,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -19332,7 +19561,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -19351,7 +19581,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -19370,7 +19601,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -19392,7 +19624,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -19416,7 +19649,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -19435,7 +19669,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -19459,7 +19694,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -19484,7 +19720,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -19506,7 +19743,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -19525,7 +19763,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -19544,7 +19783,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -19569,7 +19809,8 @@
         ],
         "phase13Status": "RECORDS_ADDED",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -19588,7 +19829,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -19610,7 +19852,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -19629,7 +19872,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -19651,7 +19895,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -19674,7 +19919,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -19695,7 +19941,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -19721,7 +19968,8 @@
         ],
         "phase13Status": "RECORDS_ADDED",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -19742,7 +19990,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -19793,7 +20042,8 @@
           "brand-landini",
           "brand-mccormick"
         ],
-        "phase14Status": "BRAND_OWNERS_UPDATED"
+        "phase14Status": "BRAND_OWNERS_UPDATED",
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.38",
@@ -19815,7 +20065,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -19836,7 +20087,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -19855,7 +20107,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -19876,7 +20129,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -19895,7 +20149,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -19914,7 +20169,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -19933,7 +20189,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -19952,7 +20209,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -19973,7 +20231,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -19992,7 +20251,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -20011,7 +20271,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -20030,7 +20291,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -20051,7 +20313,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -20070,7 +20333,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -20089,7 +20353,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -20110,7 +20375,8 @@
         "phase13BrandsAdded": [],
         "phase13Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase14Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase14BrandsUpdated": []
+        "phase14BrandsUpdated": [],
+        "phase15Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -21186,10 +21452,12 @@
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
     "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
-    "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin"
+    "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+    "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
   "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
-  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin"
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin"
 }

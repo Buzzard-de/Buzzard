@@ -145,3 +145,7 @@ Pelikan's catalogue names EDI. No message was sent. AGCO Parts Books and the Lyr
 ## Phase 14 addition — 30 November 2026, 21:25 Europe/Berlin
 
 No new feed was opened. The Case IH parts catalogue imprint was read and not logged into. No adapter was generated.
+
+## Phase 15 addition — 30 November 2026, 21:31 Europe/Berlin
+
+EPREL information sheets were read in public. No supplier portal was logged into. No adapter was generated.

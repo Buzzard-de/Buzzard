@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v5",
+  "schema": "buzzard.supplier-country-coverage.research.v6",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -1349,18 +1349,27 @@
       "masterCode": "bz.42",
       "slug": "kunsthandwerk-naehen-diy",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "swarovski",
+          "presenceStatus": "VERIFIED",
+          "note": "Swarovski Austria Vertriebsgesellschaft m.b.H., Swarovskistrasse 30, Wattens."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
@@ -1439,18 +1448,27 @@
       "masterCode": "bz.47",
       "slug": "luxus-sammlerstuecke-wertvolles",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "swarovski",
+          "presenceStatus": "VERIFIED",
+          "note": "Swarovski Austria Vertriebsgesellschaft m.b.H., Swarovskistrasse 30, Wattens."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "AT",
@@ -9269,18 +9287,28 @@
       "masterCode": "bz.19",
       "slug": "taschen-koffer-accessoires",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "delsey",
+          "presenceStatus": "VERIFIED",
+          "note": "DELSEY, 12 rue Duhesme, Paris. Not a warehouse."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FR",
@@ -9601,18 +9629,28 @@
       "masterCode": "bz.40",
       "slug": "reisen-mobilitaet",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "delsey",
+          "presenceStatus": "VERIFIED",
+          "note": "DELSEY, 12 rue Duhesme, Paris. Not a warehouse."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FR",
@@ -10074,6 +10112,11 @@
           "supplierId": "wenko",
           "presenceStatus": "VERIFIED",
           "note": "Hilden address on the B2B page. Hückelhoven warehouse has no street."
+        },
+        {
+          "supplierId": "weber",
+          "presenceStatus": "VERIFIED",
+          "note": "Weber-Stephen Deutschland GmbH, Rheinstrasse 194, Ingelheim. Not described as stock."
         }
       ],
       "notes": [
@@ -10607,7 +10650,7 @@
       "masterCode": "bz.30",
       "slug": "sport-fitness",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
@@ -10619,12 +10662,21 @@
           "supplierId": "sport-2000",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "The company office address is published. A wholesale warehouse is mentioned without its own address."
+        },
+        {
+          "supplierId": "jako",
+          "presenceStatus": "VERIFIED",
+          "note": "JAKO AG, Amtstraße 82, Mulfingen. FCA point uses the same street with Hollenbach."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10648,6 +10700,11 @@
           "supplierId": "vaude",
           "presenceStatus": "VERIFIED",
           "note": "VAUDE, Vaude Straße 2, Tettnang. Logistics stated at the same site."
+        },
+        {
+          "supplierId": "weber",
+          "presenceStatus": "VERIFIED",
+          "note": "Weber-Stephen Deutschland GmbH, Rheinstrasse 194, Ingelheim. Not described as stock."
         }
       ],
       "notes": [
@@ -14093,18 +14150,28 @@
       "masterCode": "bz.06",
       "slug": "moebel-wohnen",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "calligaris",
+          "presenceStatus": "VERIFIED",
+          "note": "Calligaris registered office, Via E.T. Moneta 40, Milan. Manzano is an operational site."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "IT",
@@ -35191,5 +35258,7 @@
     "matchesTaxonomy": true
   },
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
-  "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier."
+  "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier.",
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "globalSourcingIsSeparate": "Suppliers in Switzerland, the United Kingdom, Japan, the United States and South Korea are sourcing records. They do not create an EU local-presence cell unless a separate EU street is published."
 }

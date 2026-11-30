@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v5",
+  "schema": "buzzard.supplier-registry.research.v6",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 71,
+  "candidateCount": 80,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -865,7 +865,8 @@
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
-        "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded."
+        "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded.",
+        "phase6": "Still no credential. CategoriesList.xml.gz was not downloaded."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2123,7 +2124,8 @@
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
-        "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made."
+        "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made.",
+        "phase6": "Still no credential. Public documentation only. No call. Example products were not imported."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2381,7 +2383,8 @@
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
         "liveApiConnectionVerified": false,
-        "phase5": "Credential still absent. catalog:read was not used. No account was created."
+        "phase5": "Credential still absent. catalog:read was not used. No account was created.",
+        "phase6": "Still no credential. catalog:read was not used. No account was created."
       }
     },
     {
@@ -9623,6 +9626,1285 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "jako",
+      "legalName": "JAKO AG",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.jako.com/de-de/info/impressum/",
+      "headquarters": "Amtstraße 82, 74673 Mulfingen, Germany. Amtsgericht Stuttgart HRB 590730.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Team-sport manufacturer with a dealer shop. Research candidate, not an approved primary.",
+      "categories": [
+        {
+          "masterCode": "bz.30",
+          "slug": "sport-fitness",
+          "confidence": "HIGH",
+          "role": "team-sport-manufacturer"
+        }
+      ],
+      "sizeEvidence": "The career page says 410 employees and that the company began in a garage in 1989. The board includes the Sprügel name. The page does not say family-owned.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "410 employees is a published fact, not a score. Family ownership is not stated."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "BUSINESSES_IN_DE_AT_LU",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "incoterms": "FCA Incoterms 2020 at Amtstraße 82, 74673 Mulfingen-Hollenbach",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "currency": "NOT_STATED_IN_THE_SECTIONS_READ",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Teamsport clothing and equipment",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.jako.com/de-de/ueber-jako/karriere/we-are-team/"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": true,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jako.com/de-de/info/impressum/",
+          "title": "JAKO imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "JAKO AG, Mulfingen, HRB 590730.",
+          "unconfirmed": "A product file."
+        },
+        {
+          "url": "https://b2b.jako.com/login/de/impressum/",
+          "title": "JAKO dealer-shop imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "A dealer shop exists.",
+          "unconfirmed": "Login was not attempted."
+        },
+        {
+          "url": "https://b2b.jako.com/userdata/files/b2b/AGB/01.01.23/AGB_DE_2023.pdf",
+          "title": "JAKO terms January 2023",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Terms for businesses in Germany, Austria and Luxembourg. Delivery is FCA at the Mulfingen-Hollenbach address.",
+          "unconfirmed": "A minimum order was not in the sections read."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.jako.com/login/de/impressum/",
+          "confirms": "A B2B shop exists. It was not logged into.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms PDF",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://b2b.jako.com/userdata/files/b2b/AGB/01.01.23/AGB_DE_2023.pdf",
+          "confirms": "FCA delivery point is published.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.jako.com/de-de/info/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "delsey",
+      "legalName": "DELSEY, SAS. Capital 52,099,596 euros. RCS Paris 572 017 507.",
+      "sourcingCountry": "FR",
+      "euLocalPresence": "FR",
+      "website": "https://www.delsey.com/fr-fr/policies/legal-notice",
+      "headquarters": "12 rue Duhesme, 75018 Paris, France.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Luggage maker. The opened terms are for consumers. Not an approved backup.",
+      "categories": [
+        {
+          "masterCode": "bz.40",
+          "slug": "reisen-mobilitaet",
+          "confidence": "HIGH",
+          "role": "luggage-manufacturer"
+        },
+        {
+          "masterCode": "bz.19",
+          "slug": "taschen-koffer-accessoires",
+          "confidence": "MEDIUM",
+          "role": "bags-and-accessories"
+        }
+      ],
+      "sizeEvidence": "Share capital is published. Headcount is not.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the legal notice."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The terms updated 1 April 2026 cover consumer sales."
+      },
+      "dataInfrastructure": {
+        "websitePlatformNamed": "Shopify, Inc., 151 O'Connor Street, Ottawa, ON K2P 2L8, Canada",
+        "serverCountry": "UNKNOWN",
+        "note": "The legal notice names the platform company. That address is not an API origin and was not probed."
+      },
+      "productFamilies": [
+        {
+          "name": "Articles de bagagerie and accessories",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.delsey.com/fr-fr/pages/terms-of-sales-france"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.delsey.com/fr-fr/policies/legal-notice",
+          "title": "Delsey legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "DELSEY SAS, Paris address, RCS 572 017 507. Shopify is named as host.",
+          "unconfirmed": "Wholesale terms. The SIRET on this page was not reconciled with a later directory number."
+        },
+        {
+          "url": "https://www.delsey.com/fr-fr/pages/terms-of-sales-france",
+          "title": "Delsey consumer terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "The company makes and distributes luggage, including for third parties. The shop sells to consumers.",
+          "unconfirmed": "A model list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.delsey.com/fr-fr/pages/terms-of-sales-france",
+          "confirms": "Consumer sales. Not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.delsey.com/fr-fr/policies/legal-notice",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "calligaris",
+      "legalName": "Calligaris S.p.A. a socio unico. VAT IT05617370969.",
+      "sourcingCountry": "IT",
+      "euLocalPresence": "IT",
+      "website": "https://www.calligaris.com/en-GB/service/corporate-data",
+      "headquarters": "Registered office Via E.T. Moneta 40, 20161 Milano, Italy. Operational site Via Trieste 12, Manzano (UD), Italy.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Italian furniture manufacturer. The web shop sells through licensees. Not an approved primary.",
+      "categories": [
+        {
+          "masterCode": "bz.06",
+          "slug": "moebel-wohnen",
+          "confidence": "HIGH",
+          "role": "furniture-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Share capital 43,000,000 euros, fully paid. Headcount is not on the corporate-data page.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Single-shareholder company. The shareholder is not named on the page used."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "LICENSEE_STORES_SELL_ON_THE_SITE",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "Interior furniture illustrated on the company site",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "warehouses": [
+        {
+          "label": "Operational site",
+          "address": "Via Trieste 12, Manzano (UD), Italy",
+          "status": "OPERATIONAL_SITE_NOT_CALLED_A_WAREHOUSE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.calligaris.com/en-GB/service/corporate-data",
+          "title": "Calligaris corporate data",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Registered office in Milan and the company numbers.",
+          "unconfirmed": "A factory description."
+        },
+        {
+          "url": "https://www.calligaris.com/it-IT/servizi/privacy-policy",
+          "title": "Calligaris privacy",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Operational site in Manzano.",
+          "unconfirmed": "Stock at that site."
+        },
+        {
+          "url": "https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita",
+          "title": "Calligaris terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Calligaris is the producer. Italian sales run through a licensee store.",
+          "unconfirmed": "Wholesale prices and collection names were not copied."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer site through licensees",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita",
+          "confirms": "No public trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "victorinox",
+      "legalName": "Victorinox AG. The international legal notice uses UID CHE-105.977.463. The Swiss online-shop notice uses UID CHE-114.775.160 for the company it names as the Swiss online supplier.",
+      "sourcingCountry": "CH",
+      "euLocalPresence": null,
+      "website": "https://www.victorinox.com/en/Legal-Notice/cms/legal-notice/",
+      "headquarters": "Schmiedgasse 57, 6438 Ibach-Schwyz, Switzerland.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Swiss manufacturer outside the EU. Global sourcing, not an EU local-presence cell.",
+      "categories": [
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "HIGH",
+          "role": "pocket-tools"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "cutlery"
+        },
+        {
+          "masterCode": "bz.40",
+          "slug": "reisen-mobilitaet",
+          "confidence": "MEDIUM",
+          "role": "travel-gear"
+        }
+      ],
+      "sizeEvidence": "Not stated on the legal notice.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says family values and a founder. It does not say the company is currently family-owned."
+      },
+      "countriesClaimed": "The about page says the brand operates in over 120 countries. Those countries are not local-presence cells.",
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The Swiss shop says phone and email orders are not possible."
+      },
+      "productFamilies": [
+        {
+          "name": "Swiss Army Knife and tools",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Household and professional knives",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Watches",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Travel gear",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Fragrances",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.victorinox.com/en/Legal-Notice/cms/legal-notice/",
+          "title": "Victorinox legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Victorinox AG, Ibach address, UID CHE-105.977.463.",
+          "unconfirmed": "Which UID is the manufacturing entity."
+        },
+        {
+          "url": "https://www.victorinox.com/en/Product/cms/product/",
+          "title": "Victorinox products",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Five named product categories.",
+          "unconfirmed": "SKUs."
+        },
+        {
+          "url": "https://www.victorinox.com/en-CH/Legal-Notice/cms/legal-notice/",
+          "title": "Victorinox Swiss shop notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "A second UID, CHE-114.775.160, for the Swiss online supplier at the same street.",
+          "unconfirmed": "A warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.victorinox.com/en-CH/Legal-Notice/cms/legal-notice/",
+          "confirms": "Online orders in Switzerland. Not a trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "joseph-joseph",
+      "legalName": "Joseph Joseph Ltd, company number 04609769.",
+      "sourcingCountry": "GB",
+      "euLocalPresence": null,
+      "website": "https://www.josephjoseph.com/pages/terms-conditions",
+      "headquarters": "100 Union Street, London, SE1 0NL, United Kingdom.",
+      "supplierType": "manufacturer",
+      "priorityReason": "UK housewares company outside the EU. Consumer prices are not wholesale prices.",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "kitchen-tools"
+        },
+        {
+          "masterCode": "bz.05",
+          "slug": "haus-haushalt",
+          "confidence": "MEDIUM",
+          "role": "household-storage"
+        },
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "MEDIUM",
+          "role": "cleaning-tools"
+        }
+      ],
+      "sizeEvidence": "Companies House classifies the SIC as wholesale of other household goods. Headcount is not on that overview.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Private limited company. Family ownership is not stated."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "BUSINESS_CONTACT_EXISTS",
+        "retailerRegistration": "TECHNICAL_CONTACT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "consumerCurrency": "GBP on the shop",
+        "wholesalePrice": "NOT_PUBLISHED"
+      },
+      "productFamilies": [
+        {
+          "name": "Nest Boards chopping-board set",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Glide Max Plus ironing board",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Totem Max waste bin",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Space Stack saucepan set",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "CleanTech cleaning-tool set",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.josephjoseph.com/pages/terms-conditions",
+          "title": "Joseph Joseph terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Joseph Joseph Ltd, London address, company 04609769. Businesses are told to write to info@josephjoseph.com. The shop is for consumers.",
+          "unconfirmed": "Wholesale prices."
+        },
+        {
+          "url": "https://www.josephjoseph.com/",
+          "title": "Joseph Joseph shop",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Named housewares sets. The visible prices are consumer GBP prices.",
+          "unconfirmed": "GTINs."
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/04609769",
+          "title": "UK Companies House",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Active private company at the same address.",
+          "unconfirmed": "A factory."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.josephjoseph.com/",
+          "confirms": "Named products and consumer prices. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Model names are not GTINs. The 2027 catalogue was not downloaded."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "zojirushi",
+      "legalName": "Zojirushi Corporation (象印マホービン株式会社).",
+      "sourcingCountry": "JP",
+      "euLocalPresence": null,
+      "website": "https://www.zojirushi.co.jp/corp/profile.html",
+      "headquarters": "1-20-5 Tenma, Kita-ku, Osaka 530-0043, Japan. The 2025 integrated report prints 530-8511 for the same street.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Japanese appliance maker. Model names are from the company report, not a trade file.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "household-appliances"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "cooking-appliances"
+        }
+      ],
+      "sizeEvidence": "1,515 consolidated employees on 20 November 2025, on the company profile. Not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed manufacturer. Not recorded as a family business."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "currency": "JPY figures in the report are company sales, not product prices."
+      },
+      "productFamilies": [
+        {
+          "name": "Embudaki induction rice cooker",
+          "model": "NX-AA",
+          "identifiers": "MODEL_NAME_ONLY"
+        },
+        {
+          "name": "Stainless carry tumbler",
+          "model": "SX-MAH",
+          "identifiers": "MODEL_NAME_ONLY"
+        },
+        {
+          "name": "Stainless cool bottle",
+          "model": "SD-KAH",
+          "identifiers": "MODEL_NAME_ONLY"
+        },
+        {
+          "name": "EVERINO oven range",
+          "model": "30-litre, twin-engine structure",
+          "identifiers": "MODEL_NAME_ONLY"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zojirushi.co.jp/corp/profile.html",
+          "title": "Zojirushi profile",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Osaka head office, cooking and household appliances, 1,515 employees.",
+          "unconfirmed": "A street-number conflict with the report's postal code."
+        },
+        {
+          "url": "https://www.zojirushi.global/",
+          "title": "Zojirushi global",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Model names SX-MAH, SD-KAH and SU-BA.",
+          "unconfirmed": "GTINs."
+        },
+        {
+          "url": "https://pdf.irpocket.com/C7965/uOn6/sfPf/dcUf.pdf",
+          "title": "Zojirushi integrated report 2025",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Embudaki NX-AA and the EVERINO oven. A 2027 household catalogue is announced.",
+          "unconfirmed": "The 2027 catalogue file was not downloaded."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Public catalogue announcement",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.zojirushi.global/",
+          "confirms": "A 2027 household catalogue is named. It was not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "The model list is a conformity sample, not a mapped catalogue."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "Weber-Stephen Deutschland GmbH, Rheinstrasse 194, 55218 Ingelheim, Germany.",
+        "Weber-Stephen Products (EMEA) GmbH, Franklinstraße 28/29, 10587 Berlin, Germany, named as a branch on the declaration."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "weber",
+      "legalName": "Weber-Stephen Products LLC. German company Weber-Stephen Deutschland GmbH is the same operator.",
+      "sourcingCountry": "US",
+      "euLocalPresence": "DE",
+      "website": "https://amer.weber.com/en-us/policies/contact-information",
+      "headquarters": "1415 S. Roselle Road, Palatine, Illinois 60067, United States.",
+      "supplierType": "manufacturer",
+      "priorityReason": "US grill maker with a named German company. Model numbers come from a declaration of conformity, not a trade catalogue.",
+      "categories": [
+        {
+          "masterCode": "bz.31",
+          "slug": "outdoor-camping-abenteuer",
+          "confidence": "HIGH",
+          "role": "outdoor-grills"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "outdoor-cooking"
+        }
+      ],
+      "sizeEvidence": "Not stated.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "LUMIN and LUMIN COMPACT outdoor electric barbecue",
+          "modelsSample": [
+            "91010853",
+            "91010869",
+            "91010874"
+          ],
+          "identifiers": "MODEL_NUMBERS_ON_A_CONFORMITY_DECLARATION",
+          "source": "https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": true,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "warehouses": [
+        {
+          "label": "Address the declaration calls the factory",
+          "address": "1415 S. Roselle Road, Palatine, Illinois 60067, USA",
+          "status": "SAME_STREET_AS_THE_PRINCIPAL_OFFICE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://amer.weber.com/en-us/policies/contact-information",
+          "title": "Weber contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Weber-Stephen Products LLC, Palatine address.",
+          "unconfirmed": "Wholesale terms."
+        },
+        {
+          "url": "https://www.weber.com/IE/en/legal/privacy-policy/privacypolicy.html",
+          "title": "Weber privacy",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "German joint controller at Rheinstrasse 194, Ingelheim.",
+          "unconfirmed": "Stock in Ingelheim."
+        },
+        {
+          "url": "https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733",
+          "title": "Weber declaration of conformity",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "LUMIN model numbers and the Palatine address labelled as the factory. Berlin branch address.",
+          "unconfirmed": "A full catalogue."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Conformity declaration",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733",
+          "confirms": "Model numbers for one grill family. Not a stock feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "The 2026 PDFs were not opened, so no SKU from them is recorded."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "locknlock",
+      "legalName": "LocknLock Co., Ltd.",
+      "sourcingCountry": "KR",
+      "euLocalPresence": null,
+      "website": "https://locknlock.com/eng/util/global-network/",
+      "headquarters": "20F, Grand Central A, Sejong-daero 14, Jung-gu, Seoul 04527, Republic of Korea.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Korean container and cookware maker. Catalogue PDFs are linked and were not downloaded.",
+      "categories": [
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "HIGH",
+          "role": "food-containers-and-cookware"
+        },
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "MEDIUM",
+          "role": "small-appliances"
+        }
+      ],
+      "sizeEvidence": "The 2022 sustainability report says 3,409 employees at home and abroad as of 31 December 2021. Not a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "productFamilies": [
+        {
+          "name": "Four-side locking container, Classic",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Bisfree Modular",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Top Class glass container",
+          "identifiers": "NOT_RETRIEVED"
+        },
+        {
+          "name": "Metro mug",
+          "identifiers": "NOT_RETRIEVED"
+        }
+      ],
+      "catalogLinksNotRetrieved": [
+        "https://www.locknlock.com/eng/product/catalog"
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "warehouses": [
+        {
+          "label": "Anseong office in the 2022 report",
+          "address": "1260 Mansae-ro, Wongok-myun, Anseong, Gyeonggi, Republic of Korea",
+          "status": "NAMED_WITH_A_DOMESTIC_MANUFACTURING_SITE"
+        },
+        {
+          "label": "Asan manufacturing site",
+          "status": "NAMED_WITHOUT_A_STREET"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://locknlock.com/eng/util/global-network/",
+          "title": "LocknLock network",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Seoul office address.",
+          "unconfirmed": "A current factory street."
+        },
+        {
+          "url": "https://www.locknlock.com/eng/product/catalog",
+          "title": "LocknLock catalogue index",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "2026 cookware, container and beverageware PDFs are offered.",
+          "unconfirmed": "The PDFs were not downloaded."
+        },
+        {
+          "url": "https://locknlock.com/eng/image/common/file/esg/2022%20%EB%9D%BD%EC%95%A4%EB%9D%BD%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C_%EC%98%81%EB%AC%B8.pdf",
+          "title": "LocknLock sustainability report 2022",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Product families, Anseong street, Asan site without a street, 3,409 employees.",
+          "unconfirmed": "2026 prices."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Catalogue PDF index",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.locknlock.com/eng/product/catalog",
+          "confirms": "Links exist. Files were not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-6",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No crystal SKU or trade price was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "Authorised distribution partners are listed by Swarovski. They are not separate Buzzard operators."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "globalSourcing": true,
+      "id": "swarovski",
+      "legalName": "Swarovski Austria Vertriebsgesellschaft m.b.H. The online shop is operated by Swarovski Crystal Online AG, Alte Landstrasse 411, 8708 Männedorf, Switzerland.",
+      "sourcingCountry": "AT",
+      "euLocalPresence": "AT",
+      "website": "https://www.swarovski.com/en-AT/s-imprint/Imprint",
+      "headquarters": "Swarovskistrasse 30, 6112 Wattens, Austria. Innsbruck FN 46528Z.",
+      "supplierType": "manufacturer",
+      "priorityReason": "Authorised crystal brand with a professional component programme. Not a grey-market importer and not an approved luxury primary.",
+      "categories": [
+        {
+          "masterCode": "bz.47",
+          "slug": "luxus-sammlerstuecke-wertvolles",
+          "confidence": "MEDIUM",
+          "role": "authorised-crystal-brand"
+        },
+        {
+          "masterCode": "bz.42",
+          "slug": "kunsthandwerk-naehen-diy",
+          "confidence": "MEDIUM",
+          "role": "professional-crystal-components"
+        }
+      ],
+      "sizeEvidence": "Not stated on the imprint.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No current family-ownership statement on the imprint."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "PROFESSIONAL_PROGRAMME_AND_AUTHORISED_PARTNERS",
+        "retailerRegistration": "ACCOUNT_OR_PARTNER_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED"
+      },
+      "productFamilies": [
+        {
+          "name": "Precision-cut crystal components for professionals",
+          "identifiers": "NOT_RETRIEVED",
+          "source": "https://www.swarovski.com/en-AT/s-professionals-ingredient-branding"
+        }
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.swarovski.com/en-AT/s-imprint/Imprint",
+          "title": "Swarovski imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Austrian sales company in Wattens and the Swiss online company in Männedorf.",
+          "unconfirmed": "A warehouse street."
+        },
+        {
+          "url": "https://www.swarovski.com/en-AT/s-professionals-ingredient-branding",
+          "title": "Swarovski professional programme",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "A professional component programme supplied through authorised distribution partners. Wattens is the headquarters named for the certifications.",
+          "unconfirmed": "Prices and SKUs."
+        },
+        {
+          "url": "https://asset.swarovski.com/raw/upload/v1687855394/Authorized_Distribution_Partner_List_Website.pdf",
+          "title": "Swarovski partner list",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+          "confirms": "Named authorised partners. They were not added as separate suppliers.",
+          "unconfirmed": "Each partner's own warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Professional programme",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-professionals-ingredient-branding",
+          "confirms": "Authorised partners. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-imprint/Imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -9662,5 +10944,6 @@
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
   "categoryCodeNote": "The 50 active codes are the taxonomy file, not the literal span bz.01 to bz.50. Retired bz.20, bz.25 and bz.26 stay out. bz.51, bz.52 and bz.53 are active positions 46 to 48. bz.49 and bz.50 are positions 49 and 50.",
   "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
-  "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier."
+  "businessPrinciple": "Supplier size, fame and API availability are not filters. EU local presence and global sourcing are separate. A homepage is not product mapping.",
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin"
 }

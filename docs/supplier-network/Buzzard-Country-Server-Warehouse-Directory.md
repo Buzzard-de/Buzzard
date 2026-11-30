@@ -1,24 +1,25 @@
 # Buzzard country, server and warehouse directory
 
-Phase 5, 30 November 2026, 19:57 Europe/Berlin.
+Phase 6, 30 November 2026, 20:04 Europe/Berlin.
 
-API server country, cloud region and CDN origin: **not verified for any supplier**. Opinel's legal notice names La Bonne Agence, 8 rue Jean Prévost, 38000 Grenoble, as the website host. That address was not probed and is not an API origin.
+API server country, cloud region and CDN origin remain unverified. Delsey's legal notice names Shopify, Inc., 151 O'Connor Street, Ottawa, as the website platform. That is not a probed origin.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
-| Industriestraße 32, Tarp | TRIXIE legal seat | A separate warehouse |
-| Oelsnitzer Straße 58, Adorf | GEWA legal seat | A current separate warehouse street |
-| Vaude Straße 2, Tettnang | VAUDE legal seat. The sustainability report says logistics are on this site | A second warehouse street |
-| August-Grosch-Straße 28-38, Bad Rodach | HABA legal seat | A Venlo street |
-| Klingenbergstraße 1-3, Detmold | Wortmann legal seat | Order-centre streets, which were not copied |
-| Keilaniementie 10, Espoo | Fiskars head office | A factory street |
-| ul. Leszno 46, Przasnysz | KROSS legal seat | A separate factory street. Starogard is a service workshop |
-| 508 boulevard Henry Bordeaux, Chambéry | Opinel legal seat | A factory street |
-| Richard-Steiff-Straße 4, Giengen | Steiff legal seat | A warehouse |
-| Carl-Miele-Straße 29, Gütersloh | Miele German sales-company seat | A factory |
-| Industriegebiet Süd, Kleinheubach | Josera petfood seat, no house number | A street number |
-| Benzstraße 9, Leinfelden-Echterdingen | Speick legal seat | A dealer feed |
-| Calle Sancho de Ávila 66, Barcelona | Simon legal seat | Streets for the Olot factory and the Canovellas logistics centre |
+| Amtstraße 82, Mulfingen | JAKO legal seat and FCA delivery point | A separate warehouse street |
+| 12 rue Duhesme, Paris | Delsey legal seat | A warehouse |
+| Via E.T. Moneta 40, Milan | Calligaris registered office | Stock |
+| Via Trieste 12, Manzano | Calligaris operational site | A warehouse label |
+| Schmiedgasse 57, Ibach | Victorinox address. Not an EU cell | Which UID belongs to the plant |
+| 100 Union Street, London | Joseph Joseph registered office. Not an EU cell | A factory |
+| 1-20-5 Tenma, Kita-ku, Osaka | Zojirushi head office. Not an EU cell | A plant street |
+| 1415 S. Roselle Road, Palatine | Weber principal office, also labelled factory on the declaration | A separate plant |
+| Rheinstrasse 194, Ingelheim | Weber German company | Stock |
+| Franklinstraße 28/29, Berlin | Weber EMEA branch on the declaration | Stock |
+| Sejong-daero 14, Seoul | LocknLock office | A current plant |
+| 1260 Mansae-ro, Anseong | LocknLock site in the 2022 report | Proof that it still holds stock |
+| Swarovskistrasse 30, Wattens | Austrian Swarovski sales company | A warehouse |
+| Alte Landstrasse 411, Männedorf | Swiss online-shop company. Not an EU cell | Stock |
 
-EU cells: NOT_VERIFIED 1288, PARTIALLY_VERIFIED 14, VERIFIED 48.
+EU cells: NOT_VERIFIED 1283, PARTIALLY_VERIFIED 13, VERIFIED 54.
 

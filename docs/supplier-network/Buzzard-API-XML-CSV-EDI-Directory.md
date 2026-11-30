@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 5, 30 November 2026, 19:57 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
+Phase 6, 30 November 2026, 20:04 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -160,3 +160,13 @@ Phase 5, 30 November 2026, 19:57 Europe/Berlin. A documented channel is not a li
 | `miele-de` | Professional site | PUBLIC_DOCUMENTED | https://www.miele-professional.de/impressum-3769 |
 | `josera` | Petfood portal | ACCOUNT_REQUIRED | https://petfood.josera-portal.de/impressum |
 | `simon-electric` | Product documentation site | PUBLIC_DOCUMENTED | https://www.simonelectric.com/es-es/aviso-legal |
+| `jako` | Dealer shop | ACCOUNT_REQUIRED | https://b2b.jako.com/login/de/impressum/ |
+| `jako` | Terms PDF | PUBLIC_DOCUMENTED | https://b2b.jako.com/userdata/files/b2b/AGB/01.01.23/AGB_DE_2023.pdf |
+| `delsey` | Consumer shop | PUBLIC_DOCUMENTED | https://www.delsey.com/fr-fr/pages/terms-of-sales-france |
+| `calligaris` | Consumer site through licensees | PUBLIC_DOCUMENTED | https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita |
+| `victorinox` | Consumer shop | PUBLIC_DOCUMENTED | https://www.victorinox.com/en-CH/Legal-Notice/cms/legal-notice/ |
+| `joseph-joseph` | Consumer shop | PUBLIC_DOCUMENTED | https://www.josephjoseph.com/ |
+| `zojirushi` | Public catalogue announcement | PUBLIC_DOCUMENTED | https://www.zojirushi.global/ |
+| `weber` | Conformity declaration | PUBLIC_DOCUMENTED | https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733 |
+| `locknlock` | Catalogue PDF index | PUBLIC_DOCUMENTED | https://www.locknlock.com/eng/product/catalog |
+| `swarovski` | Professional programme | TECHNICAL_CONTACT_REQUIRED | https://www.swarovski.com/en-AT/s-professionals-ingredient-branding |

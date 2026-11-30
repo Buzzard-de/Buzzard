@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v5",
+  "schema": "buzzard.supplier-technical-capabilities.research.v6",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -16,11 +16,6 @@
     {
       "id": "tecalliance-tecdoc",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "onedb.tecalliance.cn",
-        "developer.tecalliance.cn"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -139,11 +134,6 @@
     {
       "id": "inter-cars",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "docs.webapi.intercars.eu",
-        "data.webapi.intercars.eu"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -246,10 +236,6 @@
     {
       "id": "lkq-europe",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "acc-api-portal.automotivecloud.info"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -304,12 +290,6 @@
     {
       "id": "icecat",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "data.icecat.biz",
-        "live.icecat.biz",
-        "live-origin.icecat.biz"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "XML",
@@ -404,10 +384,6 @@
     {
       "id": "td-synnex-eu",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "developer.api.tdsynnex.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -494,10 +470,6 @@
     {
       "id": "ingram-micro",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "developer.ingrammicro.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -576,10 +548,6 @@
     {
       "id": "also",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.also.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "FTP",
@@ -658,11 +626,6 @@
     {
       "id": "farnell-element14",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "api.element14.com",
-        "partner.element14.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -765,11 +728,6 @@
     {
       "id": "conrad-seller-mirakl",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "platform.conrad.de",
-        "conradb2b-prod.mirakl.net"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -840,11 +798,6 @@
     {
       "id": "bigbuy",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "api.bigbuy.eu",
-        "www.bigbuy.eu"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -939,11 +892,6 @@
     {
       "id": "qogita",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "api.qogita.com",
-        "docs.api.qogita.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1046,11 +994,6 @@
     {
       "id": "etim",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "etimapi.etim-international.com",
-        "www.etim-international.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1113,11 +1056,6 @@
     {
       "id": "gs1-gdsn",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.gs1.org",
-        "navigator.gs1.org"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "XML",
@@ -1172,13 +1110,6 @@
     {
       "id": "wuerth",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.wuerth.de",
-        "www.wuerth-industrie.com",
-        "www.wurth.co.uk",
-        "www.wuerthindustri.no"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "OCI / PunchOut",
@@ -1249,10 +1180,6 @@
     {
       "id": "hoffmann-group",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.hoffmann-group.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "OCI / PunchOut",
@@ -1307,11 +1234,6 @@
     {
       "id": "berner-group",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.berner-group.com",
-        "shop.berner.eu"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "E-procurement",
@@ -1350,11 +1272,6 @@
     {
       "id": "hilti",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.hilti.de",
-        "www.hilti.co.uk"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1417,11 +1334,6 @@
     {
       "id": "baywa-agrarhandel",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.baywa-agrarhandel.de",
-        "www.baywa.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1452,10 +1364,6 @@
     {
       "id": "agravis",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.agravis.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1486,11 +1394,6 @@
     {
       "id": "brandsdistribution",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.brandsdistribution.com",
-        "idt2015.rewix.zero11.net"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1553,10 +1456,6 @@
     {
       "id": "lyreco",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.lyreco.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Punch-out",
@@ -1595,10 +1494,6 @@
     {
       "id": "libri",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.libri.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Catalogue data",
@@ -1637,11 +1532,6 @@
     {
       "id": "ratioform",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.ratioform.de",
-        "discover.kaiserkraft.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1672,11 +1562,6 @@
     {
       "id": "bunzl-continental-europe",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.bunzl.eu",
-        "globaledigeeks.eu"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "EDI",
@@ -1731,10 +1616,6 @@
     {
       "id": "noweda",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.noweda.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1765,10 +1646,6 @@
     {
       "id": "zeg",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.zeg.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -1799,10 +1676,6 @@
     {
       "id": "sport-2000",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.sport2000.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Order portal",
@@ -1841,10 +1714,6 @@
     {
       "id": "slv",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.slv.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Catalogue PDF",
@@ -1875,10 +1744,6 @@
     {
       "id": "uvex",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.uvex-safety-shop.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Portal",
@@ -1909,11 +1774,6 @@
     {
       "id": "krannich-solar",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "krannich-solar.com",
-        "shop.krannich-solar.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Webshop",
@@ -1952,11 +1812,6 @@
     {
       "id": "nobilia",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.nobilia.de",
-        "extranet.nobilia.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer portal",
@@ -1987,10 +1842,6 @@
     {
       "id": "ravensburger",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.ravensburger-gruppe.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer portal",
@@ -2029,10 +1880,6 @@
     {
       "id": "werner-mertz",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "wmprof.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -2063,10 +1910,6 @@
     {
       "id": "viessmann",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.viessmann.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Partner directory",
@@ -2097,11 +1940,6 @@
     {
       "id": "bsh-hausgeraete",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.bsh-group.com",
-        "portal.bsh-partner.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Supplier portal",
@@ -2132,10 +1970,6 @@
     {
       "id": "thommel",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.thommel.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Trade shop",
@@ -2166,10 +2000,6 @@
     {
       "id": "wenko",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.wenko.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2200,10 +2030,6 @@
     {
       "id": "wurm",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "wurm.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2234,10 +2060,6 @@
     {
       "id": "kaemingk",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.kaemingk.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Product data download",
@@ -2268,10 +2090,6 @@
     {
       "id": "rayher",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.rayher.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Trade contact",
@@ -2294,11 +2112,6 @@
     {
       "id": "ibena",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "b2b.ibena.shop",
-        "ibena.shop"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2329,10 +2142,6 @@
     {
       "id": "bierbaum",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.bierbaum-gruppe.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -2355,10 +2164,6 @@
     {
       "id": "komsa",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "komsa.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Partner interfaces",
@@ -2389,10 +2194,6 @@
     {
       "id": "adam-hall",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.adamhall.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2423,10 +2224,6 @@
     {
       "id": "beauty-alliance",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "beauty-alliance.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Partner portal",
@@ -2449,10 +2246,6 @@
     {
       "id": "schardt",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "schardt.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Consumer shop",
@@ -2475,10 +2268,6 @@
     {
       "id": "behncke",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.behncke.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer shop",
@@ -2509,11 +2298,6 @@
     {
       "id": "speck-pumps",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "badu.de",
-        "www.speck-pumps.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Product data",
@@ -2544,11 +2328,6 @@
     {
       "id": "fluidra-de",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.fluidra.de",
-        "esales.pro.fluidra.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B portal",
@@ -2579,10 +2358,6 @@
     {
       "id": "travelite",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.travelite.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Trade contact",
@@ -2605,10 +2380,6 @@
     {
       "id": "apc-ncc",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.apc-ncc.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2631,10 +2402,6 @@
     {
       "id": "kippershobby",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.kippershobby.nl"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Wholesale shop",
@@ -2657,12 +2424,6 @@
     {
       "id": "hartmann",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.hartmann.info",
-        "shop.hartmann.info",
-        "corporate.hartmann.info"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B shop",
@@ -2693,10 +2454,6 @@
     {
       "id": "bauerfeind",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.bauerfeind.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer shop",
@@ -2727,10 +2484,6 @@
     {
       "id": "ankorstore",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.ankorstore.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Marketplace order",
@@ -2753,10 +2506,6 @@
     {
       "id": "orderchamp",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.orderchamp.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Marketplace order",
@@ -2779,10 +2528,6 @@
     {
       "id": "unite-mercateo",
       "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
-      "hostnamesDocumented": [
-        "www.mercateo.com"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Procurement shop",
@@ -2805,12 +2550,6 @@
     {
       "id": "leifheit",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [
-        "www.leifheit-group.com",
-        "www.leifheit.de",
-        "lc.dvision-online.de"
-      ],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer portal",
@@ -2833,8 +2572,6 @@
     {
       "id": "trixie",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer application",
@@ -2857,8 +2594,6 @@
     {
       "id": "gewa",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Dealer sales",
@@ -2881,8 +2616,6 @@
     {
       "id": "vaude",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Consumer webshop",
@@ -2905,8 +2638,6 @@
     {
       "id": "haba",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Reseller shop",
@@ -2929,8 +2660,6 @@
     {
       "id": "wortmann",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B service portal",
@@ -2953,8 +2682,6 @@
     {
       "id": "fiskars",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -2969,8 +2696,6 @@
     {
       "id": "kross",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Consumer shop",
@@ -2993,8 +2718,6 @@
     {
       "id": "opinel",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Website host disclosure",
@@ -3017,8 +2740,6 @@
     {
       "id": "steiff",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "B2B partner shop",
@@ -3041,8 +2762,6 @@
     {
       "id": "miele-de",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Professional site",
@@ -3065,8 +2784,6 @@
     {
       "id": "josera",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Petfood portal",
@@ -3089,8 +2806,6 @@
     {
       "id": "speick",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "REST",
@@ -3105,8 +2820,6 @@
     {
       "id": "simon-electric",
       "serverLocation": "UNKNOWN",
-      "hostnamesDocumented": [],
-      "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
           "capability": "Product documentation site",
@@ -3125,9 +2838,168 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "jako",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.jako.com/login/de/impressum/",
+          "confirms": "A B2B shop exists. It was not logged into.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms PDF",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://b2b.jako.com/userdata/files/b2b/AGB/01.01.23/AGB_DE_2023.pdf",
+          "confirms": "FCA delivery point is published.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.jako.com/de-de/info/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "delsey",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.delsey.com/fr-fr/pages/terms-of-sales-france",
+          "confirms": "Consumer sales. Not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.delsey.com/fr-fr/policies/legal-notice",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "calligaris",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer site through licensees",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita",
+          "confirms": "No public trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "victorinox",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.victorinox.com/en-CH/Legal-Notice/cms/legal-notice/",
+          "confirms": "Online orders in Switzerland. Not a trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "joseph-joseph",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.josephjoseph.com/",
+          "confirms": "Named products and consumer prices. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "zojirushi",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public catalogue announcement",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.zojirushi.global/",
+          "confirms": "A 2027 household catalogue is named. It was not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "weber",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Conformity declaration",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733",
+          "confirms": "Model numbers for one grill family. Not a stock feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "locknlock",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Catalogue PDF index",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.locknlock.com/eng/product/catalog",
+          "confirms": "Links exist. Files were not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "swarovski",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Professional programme",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-professionals-ingredient-branding",
+          "confirms": "Authorised partners. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-imprint/Imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
-  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin"
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin"
 }

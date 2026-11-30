@@ -1,41 +1,31 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v4",
-  "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
-  "count": 14,
+  "schema": "buzzard.supplier-research-gaps.v5",
+  "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "count": 13,
   "gaps": [
     {
       "id": "G01",
-      "text": "bz.51, bz.52 and bz.53 are authoritative active codes. They were not removed. The misleading description is the phrase bz.01 through bz.50.",
-      "categories": [
-        "bz.51",
-        "bz.52",
-        "bz.53"
-      ]
+      "text": "Size is not a penalty. Five new records carry an official family statement: GEWA, VAUDE, HABA, Speick and Opinel. KROSS describes a small-shop origin and current large-entrepreneur status."
     },
     {
       "id": "G02",
-      "text": "Luxury still has no authorised wholesale source.",
+      "text": "Luxury now has one authorised collector manufacturer, Steiff, at medium confidence. No luxury price list or SKU was retrieved. Grey-market importers were not added.",
       "categories": [
         "bz.47"
       ]
     },
     {
       "id": "G03",
-      "text": "31 categories remain under three operators.",
+      "text": "24 categories remain under three operators.",
       "categories": [
-        "bz.02",
         "bz.05",
         "bz.06",
         "bz.08",
         "bz.10",
         "bz.14",
-        "bz.15",
         "bz.16",
-        "bz.18",
-        "bz.19",
         "bz.22",
         "bz.28",
-        "bz.29",
         "bz.30",
         "bz.31",
         "bz.32",
@@ -46,10 +36,8 @@
         "bz.40",
         "bz.41",
         "bz.42",
-        "bz.43",
-        "bz.44",
         "bz.46",
-        "bz.51",
+        "bz.47",
         "bz.52",
         "bz.53",
         "bz.49",
@@ -62,31 +50,31 @@
     },
     {
       "id": "G05",
-      "text": "BigBuy, Qogita and Icecat product files were not retrieved. No credential is available, and none was created."
+      "text": "No product catalogue was retrieved. BigBuy, Qogita and Icecat credentials are still absent. The BigBuy guide's example products were not imported."
     },
     {
       "id": "G06",
-      "text": "Server countries remain UNKNOWN. APC-NCC says EU hosting without a country. Cloudflare on that site is analytics."
+      "text": "No API server country was verified. Opinel's legal notice names a Grenoble website agency. That host was not probed."
     },
     {
       "id": "G07",
-      "text": "Fluidra names pickup warehouses in Lauchhammer and Langenfeld without streets. Bauerfeind claims warehouse goods without a street. KOMSA's second door is a visitor entrance."
+      "text": "Simon names a factory city, Olot, and a logistics city, Canovellas, without streets. Josera publishes an industrial area without a house number. VAUDE says logistics are at the headquarters."
     },
     {
       "id": "G08",
-      "text": "Minimum order value is confirmed only for Wurm at 285 euro. The other verified identities do not publish one."
+      "text": "Minimum order values for the new records are UNKNOWN. Wurm's 285 euro minimum remains the confirmed retail-trade minimum from phase 4."
     },
     {
       "id": "G09",
-      "text": "Bauerfeind names 15 subsidiaries and does not list them. They were not turned into country cells."
+      "text": "Most EU countries still have no verified local legal entity. New legal seats in this phase are in Germany, Finland, Poland, France and Spain."
     },
     {
       "id": "G10",
-      "text": "Medical, cosmetic and pool-product resale rules remain unchecked per SKU."
+      "text": "Hülsta was not added. The public pages disagree on the current legal entity."
     },
     {
       "id": "G11",
-      "text": "Shop levels 2 and 3 still have no supplier mapping. The shop tree stays 53 / 345 / 1,469."
+      "text": "Shop levels 2 and 3 remain unmapped. The shop tree stays 53 / 345 / 1,469."
     },
     {
       "id": "G12",
@@ -94,11 +82,7 @@
     },
     {
       "id": "G13",
-      "text": "No live call, account, order or licence purchase was made. Inter Cars remains a sandbox stub."
-    },
-    {
-      "id": "G14",
-      "text": "European TecDoc base URL remains unpublished."
+      "text": "No live call, account, order or licence purchase was made."
     }
   ]
 }

@@ -104,3 +104,7 @@ Company size is not a score penalty. Commercial, compliance and final scores sta
 ## Phase 4 addition — 30 November 2026, 19:49 Europe/Berlin
 
 The category matrix was checked against the taxonomy. It already held the 50 authoritative codes, including bz.51, bz.52 and bz.53. No second registry was created. No adapter was generated. The next safe implementation, after an approved read-only credential exists, is a dry taxonomy read for BigBuy or Icecat Open. Until then those platforms stay at documentation level.
+
+## Phase 5 addition — 30 November 2026, 19:57 Europe/Berlin
+
+Thirteen operators were added to the research registry only. No adapter was generated. Company size is not an input to selection. The next safe technical step, after an approved read-only credential exists, is still a dry taxonomy read for BigBuy or Icecat Open. Until then a dealer portal or a manual price file is a valid channel for a small producer.

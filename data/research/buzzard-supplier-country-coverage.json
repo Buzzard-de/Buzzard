@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v4",
+  "schema": "buzzard.supplier-country-coverage.research.v5",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -7999,36 +7999,56 @@
       "masterCode": "bz.02",
       "slug": "garten-gartenbau",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "fiskars",
+          "presenceStatus": "VERIFIED",
+          "note": "Fiskars Oyj Abp, Keilaniementie 10, Espoo. Not a factory street."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FI",
       "masterCode": "bz.03",
       "slug": "werkzeuge-werkstatt",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "fiskars",
+          "presenceStatus": "VERIFIED",
+          "note": "Fiskars Oyj Abp, Keilaniementie 10, Espoo. Not a factory street."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FI",
@@ -8933,18 +8953,28 @@
       "masterCode": "bz.03",
       "slug": "werkzeuge-werkstatt",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "opinel",
+          "presenceStatus": "VERIFIED",
+          "note": "OPINEL SAS, 508 boulevard Henry Bordeaux, Chambéry."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FR",
@@ -9041,18 +9071,28 @@
       "masterCode": "bz.09",
       "slug": "kueche-kochen",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "opinel",
+          "presenceStatus": "VERIFIED",
+          "note": "OPINEL SAS, 508 boulevard Henry Bordeaux, Chambéry."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "FR",
@@ -10214,18 +10254,27 @@
       "masterCode": "bz.16",
       "slug": "haushaltsgeraete",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "miele-de",
+          "presenceStatus": "VERIFIED",
+          "note": "Miele Vertriebsgesellschaft Deutschland KG, Carl-Miele-Straße 29, Gütersloh. Not proven as a factory."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10250,18 +10299,33 @@
       "masterCode": "bz.18",
       "slug": "schuhe",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "vaude",
+          "presenceStatus": "VERIFIED",
+          "note": "VAUDE, Vaude Straße 2, Tettnang. Logistics stated at the same site."
+        },
+        {
+          "supplierId": "wortmann",
+          "presenceStatus": "VERIFIED",
+          "note": "Wortmann KG, Klingenbergstraße 1-3, Detmold."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10270,7 +10334,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10285,6 +10349,11 @@
           "supplierId": "apc-ncc",
           "presenceStatus": "VERIFIED",
           "note": "APC-NCC Lederwaren GmbH, Im Weidig 18, Obernburg. Stock street not separate."
+        },
+        {
+          "supplierId": "vaude",
+          "presenceStatus": "VERIFIED",
+          "note": "VAUDE, Vaude Straße 2, Tettnang. Logistics stated at the same site."
         }
       ],
       "notes": [
@@ -10314,6 +10383,11 @@
           "supplierId": "beauty-alliance",
           "presenceStatus": "VERIFIED",
           "note": "Leverkusen office of the buying group. Not a warehouse."
+        },
+        {
+          "supplierId": "speick",
+          "presenceStatus": "VERIFIED",
+          "note": "Speick Naturkosmetik GmbH & Co. KG, Benzstraße 9, Leinfelden-Echterdingen."
         }
       ],
       "notes": [
@@ -10321,7 +10395,8 @@
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
-        "LOCAL_LEGAL_ENTITY"
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
       ]
     },
     {
@@ -10341,6 +10416,11 @@
           "supplierId": "beauty-alliance",
           "presenceStatus": "VERIFIED",
           "note": "Leverkusen office of the buying group. Not a warehouse."
+        },
+        {
+          "supplierId": "speick",
+          "presenceStatus": "VERIFIED",
+          "note": "Speick Naturkosmetik GmbH & Co. KG, Benzstraße 9, Leinfelden-Echterdingen."
         }
       ],
       "notes": [
@@ -10348,7 +10428,8 @@
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
-        "LOCAL_LEGAL_ENTITY"
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
       ]
     },
     {
@@ -10455,10 +10536,10 @@
       "masterCode": "bz.28",
       "slug": "kinder-schule",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "PARTIALLY_VERIFIED",
-      "legalEntityInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -10467,22 +10548,31 @@
           "supplierId": "libri",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Official page says the Bad Hersfeld warehouse holds about 10 to 12 million books in season and Booxpress delivers overnight. Street address not on that page."
+        },
+        {
+          "supplierId": "haba",
+          "presenceStatus": "VERIFIED",
+          "note": "Habermaass, August-Grosch-Straße 28-38, Bad Rodach."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.29",
       "slug": "spielzeug-spiele",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -10491,12 +10581,26 @@
           "supplierId": "ravensburger",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Dealers seated in Germany can use the portal. A German warehouse address was not on the page."
+        },
+        {
+          "supplierId": "haba",
+          "presenceStatus": "VERIFIED",
+          "note": "Habermaass, August-Grosch-Straße 28-38, Bad Rodach."
+        },
+        {
+          "supplierId": "steiff",
+          "presenceStatus": "VERIFIED",
+          "note": "Margarete Steiff GmbH, Richard-Steiff-Straße 4, Giengen."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10527,9 +10631,9 @@
       "masterCode": "bz.31",
       "slug": "outdoor-camping-abenteuer",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -10539,12 +10643,21 @@
           "supplierId": "sport-2000",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "The company office address is published. A wholesale warehouse is mentioned without its own address."
+        },
+        {
+          "supplierId": "vaude",
+          "presenceStatus": "VERIFIED",
+          "note": "VAUDE, Vaude Straße 2, Tettnang. Logistics stated at the same site."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10590,6 +10703,11 @@
           "supplierId": "adam-hall",
           "presenceStatus": "VERIFIED",
           "note": "Neu-Anspach imprint."
+        },
+        {
+          "supplierId": "gewa",
+          "presenceStatus": "VERIFIED",
+          "note": "GEWA music GmbH, Oelsnitzer Straße 58, Adorf."
         }
       ],
       "notes": [
@@ -10653,10 +10771,10 @@
       "masterCode": "bz.36",
       "slug": "haustier-tierpflege",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -10665,12 +10783,21 @@
           "supplierId": "agravis",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Headquarters city Münster and a Germany-wide wholesale claim. Street and warehouse addresses were not on these pages."
+        },
+        {
+          "supplierId": "trixie",
+          "presenceStatus": "VERIFIED",
+          "note": "TRIXIE, Industriestraße 32, Tarp."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_DISTRIBUTOR",
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10975,18 +11102,28 @@
       "masterCode": "bz.47",
       "slug": "luxus-sammlerstuecke-wertvolles",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "steiff",
+          "presenceStatus": "VERIFIED",
+          "note": "Margarete Steiff GmbH, Richard-Steiff-Straße 4, Giengen."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -11011,10 +11148,10 @@
       "masterCode": "bz.51",
       "slug": "tierfutter",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "legalEntityInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
@@ -11023,12 +11160,27 @@
           "supplierId": "agravis",
           "presenceStatus": "PARTIALLY_VERIFIED",
           "note": "Headquarters city Münster and a Germany-wide wholesale claim. Street and warehouse addresses were not on these pages."
+        },
+        {
+          "supplierId": "trixie",
+          "presenceStatus": "VERIFIED",
+          "note": "Same Tarp seat. Snacks are named, not a retrieved feed."
+        },
+        {
+          "supplierId": "josera",
+          "presenceStatus": "PARTIALLY_VERIFIED",
+          "note": "Josera petfood GmbH, Industriegebiet Süd, Kleinheubach. No house number."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "PARTIALLY_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_DISTRIBUTOR",
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -20263,18 +20415,28 @@
       "masterCode": "bz.49",
       "slug": "fahrrad-e-bike",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "kross",
+          "presenceStatus": "VERIFIED",
+          "note": "KROSS S.A., ul. Leszno 46, Przasnysz. Starogard is a service workshop."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "PL",
@@ -24223,18 +24385,28 @@
       "masterCode": "bz.15",
       "slug": "smart-home-sicherheit",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "simon-electric",
+          "presenceStatus": "VERIFIED",
+          "note": "Simon, S.A., Calle Sancho de Ávila 66, Barcelona. Olot and Canovellas have no street."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "ES",
@@ -24681,36 +24853,56 @@
       "masterCode": "bz.43",
       "slug": "beleuchtung-lampen",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "simon-electric",
+          "presenceStatus": "VERIFIED",
+          "note": "Simon, S.A., Calle Sancho de Ávila 66, Barcelona. Olot and Canovellas have no street."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "ES",
       "masterCode": "bz.44",
       "slug": "heizung-klima-energie",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "simon-electric",
+          "presenceStatus": "VERIFIED",
+          "note": "Simon, S.A., Calle Sancho de Ávila 66, Barcelona. Olot and Canovellas have no street."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "ES",
@@ -34997,5 +35189,7 @@
     "reason": "bz.51 Tierfutter, bz.52 Fahrzeug & Mobilität and bz.53 Verpackung & Versand are in buzzard_master_50_main_categories.json. They are active positions 46, 47 and 48. The phrase bz.01 through bz.50 does not describe a contiguous code list, because bz.20, bz.25 and bz.26 are retired and the three later codes keep the count at 50.",
     "matrixCodes": 50,
     "matchesTaxonomy": true
-  }
+  },
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier."
 }

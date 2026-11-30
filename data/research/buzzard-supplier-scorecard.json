@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v4",
+  "schema": "buzzard.supplier-scorecard.research.v5",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
@@ -1813,8 +1813,328 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       }
+    },
+    {
+      "id": "trixie",
+      "priority": "B",
+      "priorityReason": "Pet-supply wholesaler with a dealer application. A US company has announced a majority stake. Size is not a penalty.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The homepage says Garden & Pet Company is acquiring a majority. Not recorded as a family business."
+      }
+    },
+    {
+      "id": "gewa",
+      "priority": "B",
+      "priorityReason": "Family-run instrument maker and wholesaler. A missing API is not a reason to exclude it.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-run",
+        "evidence": "The about page says the company is still family-run."
+      }
+    },
+    {
+      "id": "vaude",
+      "priority": "B",
+      "priorityReason": "Family-owned outdoor manufacturer. Wholesale terms were not on the pages opened.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-owned",
+        "evidence": "The 2023 sustainability report says the company is 100 percent owned by the founding family."
+      }
+    },
+    {
+      "id": "haba",
+      "priority": "B",
+      "priorityReason": "Toy manufacturer with a reseller shop limited to businesses. The Dutch general partner of the group company has no street on the page.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-group",
+        "evidence": "The group imprint calls it the Habermaass family of companies."
+      }
+    },
+    {
+      "id": "wortmann",
+      "priority": "B",
+      "priorityReason": "Shoe manufacturer with its own B2B service portal. Brands such as Tamaris stay inside this operator.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state a headcount or family ownership."
+      }
+    },
+    {
+      "id": "fiskars",
+      "priority": "B",
+      "priorityReason": "Finnish manufacturer of tools and garden products. Being a listed company is not a reason to prefer or reject it.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed on Nasdaq Helsinki. Not recorded as a small or family supplier."
+      }
+    },
+    {
+      "id": "kross",
+      "priority": "B",
+      "priorityReason": "Polish bicycle manufacturer. The company says it is a large entrepreneur. That status is not a penalty and the earlier small-shop origin is not used to inflate a score.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "kind": "manufacturer-that-started-as-a-shop",
+        "evidence": "The about page describes a small shop opened by Zbigniew Sosnowski. The contact page says the company has large-entrepreneur status."
+      }
+    },
+    {
+      "id": "opinel",
+      "priority": "B",
+      "priorityReason": "Specialist knife maker. The founder’s family name is on the legal notice. No API is required for it to be useful.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "founder-family specialist",
+        "evidence": "The legal notice says the works were founded by Joseph Opinel and names François Opinel as publication director."
+      }
+    },
+    {
+      "id": "steiff",
+      "priority": "B",
+      "priorityReason": "Authorised plush and collector manufacturer with a business-only partner shop. Not a grey-market luxury importer.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The historic name is a family name. Current family ownership is not stated on the imprint."
+      }
+    },
+    {
+      "id": "miele-de",
+      "priority": "B",
+      "priorityReason": "Professional appliance sales company. The street is the sales-company seat, not a proven factory.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state family ownership or headcount."
+      }
+    },
+    {
+      "id": "josera",
+      "priority": "B",
+      "priorityReason": "Pet-food producer with its own portal. The address has no house number, so the cell stays partial.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Headcount and family ownership are not on the imprint."
+      }
+    },
+    {
+      "id": "speick",
+      "priority": "B",
+      "priorityReason": "Natural-cosmetics producer. Family names are on the imprint. Wholesale terms were not published.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-named producer",
+        "evidence": "The imprint names Wikhart Teuffel and Valentin Teuffel, and the general partner is Teuffel Geschäftsführungsgesellschaft mbH."
+      }
+    },
+    {
+      "id": "simon-electric",
+      "priority": "B",
+      "priorityReason": "Spanish electrical manufacturer. The 2023 report names a factory in Olot and logistics in Canovellas without streets.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The report gives a headcount. Size is not a penalty."
+      }
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
-  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin"
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "sizeIsNotAPenalty": true
 }

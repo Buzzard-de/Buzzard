@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v4",
+  "schema": "buzzard.supplier-technical-capabilities.research.v5",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -2829,8 +2829,305 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "trixie",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Dealer application",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.trixie.de/de/haendler-werden",
+          "confirms": "Trade registration is required before dealer contact.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.trixie.de/de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "gewa",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Dealer sales",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://gewawinds.com/de/service",
+          "confirms": "The winds FAQ says the company does not sell to private customers.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.gewamusic.com/de/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "vaude",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.vaude.com/de/de/agb.html",
+          "confirms": "The terms are for consumers. They are not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.vaude.com/de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "haba",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Reseller shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://reseller.haba.de/de-de",
+          "confirms": "Business customers can order after approval. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://reseller.haba.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "wortmann",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B service portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "A business portal exists. No public catalogue file was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fiskars",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://fiskarsgroup.com/contact-us/",
+          "confirms": "No public product API on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kross",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "A consumer shop exists. It is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "opinel",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Website host disclosure",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "A Grenoble agency is named as the website host. No product API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "No public product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "steiff",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "B2B partner shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.b2b.steiff.com/eshop(bD1kZSZjPTAwMSZkPW1pbg==)/app.do?fcode=i_lg_lnchg&i_lg_gv_language=E",
+          "confirms": "Business login. Availability is claimed after login and was not retrieved.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.steiff.com/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "miele-de",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Professional site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "A professional site exists. No public API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "josera",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Petfood portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "A portal exists. No catalogue was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "speick",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.speick.de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "simon-electric",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Product documentation site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "Product families are described. No order API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
-  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin"
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin"
 }

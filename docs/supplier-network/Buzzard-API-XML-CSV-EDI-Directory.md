@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 4, 30 November 2026, 19:49 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
+Phase 5, 30 November 2026, 19:57 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -149,3 +149,14 @@ Phase 4, 30 November 2026, 19:49 Europe/Berlin. A documented channel is not a li
 | `orderchamp` | Marketplace order | ACCOUNT_REQUIRED | https://www.orderchamp.com/ |
 | `unite-mercateo` | Procurement shop | ACCOUNT_REQUIRED | https://www.mercateo.com/ |
 | `leifheit` | Dealer portal | ACCOUNT_REQUIRED | https://lc.dvision-online.de/ |
+| `trixie` | Dealer application | ACCOUNT_REQUIRED | https://www.trixie.de/de/haendler-werden |
+| `gewa` | Dealer sales | ACCOUNT_REQUIRED | https://gewawinds.com/de/service |
+| `vaude` | Consumer webshop | PUBLIC_DOCUMENTED | https://www.vaude.com/de/de/agb.html |
+| `haba` | Reseller shop | ACCOUNT_REQUIRED | https://reseller.haba.de/de-de |
+| `wortmann` | B2B service portal | ACCOUNT_REQUIRED | https://serviceportal.wortmann-group.com/de/footer/impressum.html |
+| `kross` | Consumer shop | PUBLIC_DOCUMENTED | https://kross.pl/kontakt |
+| `opinel` | Website host disclosure | PUBLIC_DOCUMENTED | https://www.opinel.com/fr-fr/mentions-legales |
+| `steiff` | B2B partner shop | ACCOUNT_REQUIRED | https://www.b2b.steiff.com/eshop(bD1kZSZjPTAwMSZkPW1pbg==)/app.do?fcode=i_lg_lnchg&i_lg_gv_language=E |
+| `miele-de` | Professional site | PUBLIC_DOCUMENTED | https://www.miele-professional.de/impressum-3769 |
+| `josera` | Petfood portal | ACCOUNT_REQUIRED | https://petfood.josera-portal.de/impressum |
+| `simon-electric` | Product documentation site | PUBLIC_DOCUMENTED | https://www.simonelectric.com/es-es/aviso-legal |

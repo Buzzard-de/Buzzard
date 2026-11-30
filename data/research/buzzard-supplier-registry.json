@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v4",
+  "schema": "buzzard.supplier-registry.research.v5",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 58,
+  "candidateCount": 71,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -864,7 +864,8 @@
         "taxonomyFileRetrieved": false,
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
-        "liveApiConnectionVerified": false
+        "liveApiConnectionVerified": false,
+        "phase5": "Credential still absent. CategoriesList.xml.gz was not downloaded."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2121,11 +2122,22 @@
         "taxonomyFileRetrieved": false,
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
-        "liveApiConnectionVerified": false
+        "liveApiConnectionVerified": false,
+        "phase5": "Credential still absent. The public API guide documents GET /rest/catalog/taxonomies.json and product fields including sku, ean13, dimensions, wholesalePrice and stock timestamps. The example records in that guide were not imported. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
-      ]
+      ],
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": false,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false,
+        "officialDocumentationDescribesProductFields": true
+      }
     },
     {
       "id": "qogita",
@@ -2368,7 +2380,8 @@
         "taxonomyFileRetrieved": false,
         "productCatalogueRetrieved": false,
         "productLevelMappingCompleted": false,
-        "liveApiConnectionVerified": false
+        "liveApiConnectionVerified": false,
+        "phase5": "Credential still absent. catalog:read was not used. No account was created."
       }
     },
     {
@@ -8038,6 +8051,1578 @@
       "complianceNotes": [],
       "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
       "regionalOperationalProviders": []
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Snack lines are named. No product file was retrieved. The majority-stake announcement is not a second supplier."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "trixie",
+      "legalName": "TRIXIE Heimtierbedarf GmbH & Co. KG. General partner TRIXIE Heimtierbedarf Verwaltungs GmbH.",
+      "website": "https://www.trixie.de/de/impressum",
+      "headquarters": "Industriestraße 32, 24963 Tarp, Germany. Seat Flensburg, HRA 1918.",
+      "supplierType": "wholesaler",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Pet-supply wholesaler with a dealer application. A US company has announced a majority stake. Size is not a penalty.",
+      "categories": [
+        {
+          "masterCode": "bz.36",
+          "slug": "haustier-tierpflege",
+          "confidence": "HIGH",
+          "role": "pet-supply-wholesaler"
+        },
+        {
+          "masterCode": "bz.51",
+          "slug": "tierfutter",
+          "confidence": "MEDIUM",
+          "role": "pet-snacks-named-on-homepage"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The homepage says Garden & Pet Company is acquiring a majority. Not recorded as a family business."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DEALER_APPLICATION_WITH_TRADE_REGISTRATION",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "AFTER_ACCOUNT",
+        "stock": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://www.trixie.de/de/impressum",
+          "title": "TRIXIE imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Legal name, Tarp address, HRA 1918.",
+          "unconfirmed": "A separate warehouse street and an API."
+        },
+        {
+          "url": "https://www.trixie.de/de/haendler-werden",
+          "title": "TRIXIE dealer application",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "A trade registration for pet supplies is required.",
+          "unconfirmed": "Minimum order."
+        },
+        {
+          "url": "https://www.trixie.de/de/",
+          "title": "TRIXIE home",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "The page calls the company a wholesaler of pet accessories and snacks.",
+          "unconfirmed": "Individual GTINs."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer application",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.trixie.de/de/haendler-werden",
+          "confirms": "Trade registration is required before dealer contact.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.trixie.de/de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [
+        "GEWA Austria Musikinstrumente GmbH is named on the locations page without a street. Not a second counted operator and not an Austria cell."
+      ],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "gewa",
+      "legalName": "GEWA music GmbH",
+      "website": "https://www.gewamusic.com/de/imprint",
+      "headquarters": "Oelsnitzer Straße 58, 08626 Adorf, Germany. Amtsgericht Chemnitz HRB 24484.",
+      "supplierType": "manufacturer-wholesaler",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Family-run instrument maker and wholesaler. A missing API is not a reason to exclude it.",
+      "categories": [
+        {
+          "masterCode": "bz.33",
+          "slug": "musik-musikinstrumente",
+          "confidence": "HIGH",
+          "role": "instrument-manufacturer-wholesaler"
+        }
+      ],
+      "countriesServed": "The about page says an international sales network and does not list countries.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-run",
+        "evidence": "The about page says the company is still family-run."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "STATED_AS_B2B_ONLY_ON_THE_WINDS_FAQ",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://www.gewamusic.com/de/imprint",
+          "title": "GEWA imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "GEWA music GmbH, Adorf address, HRB 24484.",
+          "unconfirmed": "API and a separate warehouse street."
+        },
+        {
+          "url": "https://www.gewamusic.com/de/about",
+          "title": "GEWA about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Family-run. Makes instruments, cases and wholesales accessories. A central warehouse in Adorf is described historically, not as a current separate street.",
+          "unconfirmed": "Named export countries."
+        },
+        {
+          "url": "https://gewawinds.com/de/service",
+          "title": "GEWA Winds FAQ",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "The winds division says it sells only to dealers.",
+          "unconfirmed": "An endpoint."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer sales",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://gewawinds.com/de/service",
+          "confirms": "The winds FAQ says the company does not sell to private customers.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.gewamusic.com/de/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "vaude",
+      "legalName": "VAUDE Sport GmbH & Co. KG. General partner VAUDE Sport Verwaltungs-GmbH.",
+      "website": "https://www.vaude.com/de/de/impressum.html",
+      "headquarters": "Vaude Straße 2, 88069 Tettnang, Germany. Amtsgericht Ulm HRA 631071.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Family-owned outdoor manufacturer. Wholesale terms were not on the pages opened.",
+      "categories": [
+        {
+          "masterCode": "bz.31",
+          "slug": "outdoor-camping-abenteuer",
+          "confidence": "HIGH",
+          "role": "outdoor-manufacturer"
+        },
+        {
+          "masterCode": "bz.19",
+          "slug": "taschen-koffer-accessoires",
+          "confidence": "MEDIUM",
+          "role": "backpacks-and-bags"
+        },
+        {
+          "masterCode": "bz.18",
+          "slug": "schuhe",
+          "confidence": "MEDIUM",
+          "role": "outdoor-footwear"
+        }
+      ],
+      "countriesServed": "The sustainability report names sales offices in Spain and Switzerland without streets. Those are not local-presence cells.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-owned",
+        "evidence": "The 2023 sustainability report says the company is 100 percent owned by the founding family."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The opened terms are for the consumer shop."
+      },
+      "warehouses": [
+        {
+          "label": "Logistics named at the headquarters",
+          "address": "Vaude Straße 2, 88069 Tettnang",
+          "status": "STATED_AT_THE_SAME_SITE_AS_THE_OFFICE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vaude.com/de/de/impressum.html",
+          "title": "VAUDE imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Legal name and Tettnang address.",
+          "unconfirmed": "Wholesale terms."
+        },
+        {
+          "url": "https://nachhaltigkeitsbericht.vaude.com/2023/gri/vaude/unsere-organisation.html",
+          "title": "VAUDE sustainability profile",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Family ownership. Products named: outdoor clothing, backpacks, bags, sleeping bags, tents, shoes, camping accessories. Logistics and a factory shop are at the headquarters.",
+          "unconfirmed": "A separate warehouse street and Spain or Switzerland streets."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.vaude.com/de/de/agb.html",
+          "confirms": "The terms are for consumers. They are not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.vaude.com/de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "haba",
+      "legalName": "Habermaass GmbH & Co. KG. The HABA Group B.V. & Co. KG is the same family group and is not a second supplier.",
+      "website": "https://reseller.haba.de/de-de/impressum",
+      "headquarters": "August-Grosch-Straße 28-38, 96476 Bad Rodach, Germany. Registergericht Coburg HRA 5220.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Toy manufacturer with a reseller shop limited to businesses. The Dutch general partner of the group company has no street on the page.",
+      "categories": [
+        {
+          "masterCode": "bz.29",
+          "slug": "spielzeug-spiele",
+          "confidence": "HIGH",
+          "role": "toy-manufacturer"
+        },
+        {
+          "masterCode": "bz.28",
+          "slug": "kinder-schule",
+          "confidence": "MEDIUM",
+          "role": "school-and-kindergarten-range"
+        }
+      ],
+      "countriesServed": "Not listed. HABA Management B.V. is named in Venlo without a street.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-group",
+        "evidence": "The group imprint calls it the Habermaass family of companies."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "BUSINESSES_ONLY",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "AFTER_ACCOUNT",
+        "stock": "NOT_RETRIEVED"
+      },
+      "sources": [
+        {
+          "url": "https://reseller.haba.de/de-de/impressum",
+          "title": "HABA reseller imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Habermaass GmbH & Co. KG, Bad Rodach, HRA 5220. The shop does not sell to consumers.",
+          "unconfirmed": "Product identifiers and a minimum order."
+        },
+        {
+          "url": "https://habermaass.de/de/impressum",
+          "title": "HABA group imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "The group company names a Dutch general partner in Venlo without a street.",
+          "unconfirmed": "A Netherlands warehouse."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Reseller shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://reseller.haba.de/de-de",
+          "confirms": "Business customers can order after approval. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://reseller.haba.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "wortmann",
+      "legalName": "Wortmann KG Internationale Schuhproduktionen. The consumer shop is run by Wortmann Fashion Retail GmbH & Co. KG and is not a second supplier.",
+      "website": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+      "headquarters": "Klingenbergstraße 1-3, 32758 Detmold, Germany. Amtsgericht Lemgo HRA 2842.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Shoe manufacturer with its own B2B service portal. Brands such as Tamaris stay inside this operator.",
+      "categories": [
+        {
+          "masterCode": "bz.18",
+          "slug": "schuhe",
+          "confidence": "HIGH",
+          "role": "shoe-manufacturer"
+        }
+      ],
+      "countriesServed": "A sales-contact page names order centres. The addresses were not copied because the page mixed streets.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state a headcount or family ownership."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "B2B_PORTAL_EXISTS",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "title": "Wortmann B2B imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Wortmann KG, Detmold, HRA 2842.",
+          "unconfirmed": "Minimum order and a product file."
+        },
+        {
+          "url": "https://tamaris.com/de-DE/impressum/imprint.html",
+          "title": "Tamaris imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Tamaris is a Wortmann brand. The online shop is a sister company.",
+          "unconfirmed": "Wholesale prices."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B service portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "A business portal exists. No public catalogue file was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "fiskars",
+      "legalName": "Fiskars Oyj Abp, business ID 0214036-5.",
+      "website": "https://fiskarsgroup.com/contact-us/",
+      "headquarters": "Keilaniementie 10, P.O. Box 91, FI-02151 Espoo, Finland.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Finnish manufacturer of tools and garden products. Being a listed company is not a reason to prefer or reject it.",
+      "categories": [
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "HIGH",
+          "role": "tool-manufacturer"
+        },
+        {
+          "masterCode": "bz.02",
+          "slug": "garten-gartenbau",
+          "confidence": "MEDIUM",
+          "role": "garden-brands"
+        }
+      ],
+      "countriesServed": "Not listed on the contact page.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed on Nasdaq Helsinki. Not recorded as a small or family supplier."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://fiskarsgroup.com/contact-us/",
+          "title": "Fiskars contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Head office in Espoo.",
+          "unconfirmed": "A factory street and a dealer portal."
+        },
+        {
+          "url": "https://fiskarsgroup.com/wp-content/uploads/2026/02/Fiskars-Oyj-Abp-AGM-2026-Privacy-Notice.pdf",
+          "title": "Fiskars privacy notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Legal name Fiskars Corporation and business ID 0214036-5. The postal code on this PDF is FI-02150 for the street and FI-02151 for the box.",
+          "unconfirmed": "Product identifiers."
+        },
+        {
+          "url": "https://fiskarsgroup.com/fi/sijoittajat/",
+          "title": "Fiskars investors",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "The group describes design brands for homes, gardens and the outdoors.",
+          "unconfirmed": "A country list."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://fiskarsgroup.com/contact-us/",
+          "confirms": "No public product API on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "kross",
+      "legalName": "KROSS S.A.",
+      "website": "https://kross.pl/kontakt",
+      "headquarters": "ul. Leszno 46, 06-300 Przasnysz, Poland. KRS 0000223853.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Polish bicycle manufacturer. The company says it is a large entrepreneur. That status is not a penalty and the earlier small-shop origin is not used to inflate a score.",
+      "categories": [
+        {
+          "masterCode": "bz.49",
+          "slug": "fahrrad-e-bike",
+          "confidence": "HIGH",
+          "role": "bicycle-manufacturer"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "kind": "manufacturer-that-started-as-a-shop",
+        "evidence": "The about page describes a small shop opened by Zbigniew Sosnowski. The contact page says the company has large-entrepreneur status."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The opened shop is a consumer shop."
+      },
+      "warehouses": [
+        {
+          "label": "Service workshop",
+          "address": "Ul. Zblewska 10b, 83-200 Starogard Gdański, Poland",
+          "status": "SERVICE_WORKSHOP_NOT_A_WAREHOUSE"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://kross.pl/kontakt",
+          "title": "KROSS contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "KROSS S.A., Przasnysz address, KRS 0000223853, large-entrepreneur status.",
+          "unconfirmed": "A warehouse street and wholesale terms."
+        },
+        {
+          "url": "https://kross.pl/swiat-kross/o-nas",
+          "title": "KROSS about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "A factory in Przasnysz is described. The published street is the company seat.",
+          "unconfirmed": "A separate factory street."
+        },
+        {
+          "url": "https://kross.pl/regulamin-serwisu-rowerowego-kross",
+          "title": "KROSS service rules",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "A service workshop in Starogard Gdański.",
+          "unconfirmed": "Stock at that workshop."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "A consumer shop exists. It is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "opinel",
+      "legalName": "OPINEL SAS. The museum shop Coutellerie de Savoie is a separate company and is not counted.",
+      "website": "https://www.opinel.com/fr-fr/mentions-legales",
+      "headquarters": "508 boulevard Henry Bordeaux, 73000 Chambéry, France. RCS Chambéry 745 821 025.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier C"
+      ],
+      "priorityReason": "Specialist knife maker. The founder’s family name is on the legal notice. No API is required for it to be useful.",
+      "categories": [
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "HIGH",
+          "role": "knife-manufacturer"
+        },
+        {
+          "masterCode": "bz.09",
+          "slug": "kueche-kochen",
+          "confidence": "MEDIUM",
+          "role": "kitchen-knives"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "founder-family specialist",
+        "evidence": "The legal notice says the works were founded by Joseph Opinel and names François Opinel as publication director."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "dataInfrastructure": {
+        "websiteHostDeclared": "La Bonne Agence, 8 rue Jean Prévost, 38000 Grenoble, France",
+        "serverCountry": "UNKNOWN",
+        "note": "The legal notice names the website agency. That is not an API origin and was not probed."
+      },
+      "sources": [
+        {
+          "url": "https://www.opinel.com/fr-fr/mentions-legales",
+          "title": "Opinel legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "OPINEL SAS, Chambéry address, RCS 745 821 025. Website host named as a Grenoble agency.",
+          "unconfirmed": "Wholesale terms and a factory street separate from the seat."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Website host disclosure",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "A Grenoble agency is named as the website host. No product API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "No public product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No collector SKU was retrieved. bz.47 is a medium-confidence authorised collector channel, not a luxury catalogue."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "steiff",
+      "legalName": "Margarete Steiff GmbH",
+      "website": "https://www.steiff.com/de-de/impressum",
+      "headquarters": "Richard-Steiff-Straße 4, 89537 Giengen (Brenz), Germany. Amtsgericht Ulm HRB 660412.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Authorised plush and collector manufacturer with a business-only partner shop. Not a grey-market luxury importer.",
+      "categories": [
+        {
+          "masterCode": "bz.29",
+          "slug": "spielzeug-spiele",
+          "confidence": "HIGH",
+          "role": "plush-manufacturer"
+        },
+        {
+          "masterCode": "bz.47",
+          "slug": "luxus-sammlerstuecke-wertvolles",
+          "confidence": "MEDIUM",
+          "role": "authorised-collector-range"
+        }
+      ],
+      "countriesServed": "Authorised dealers are described as worldwide. Shops in Austria and Switzerland are named without streets.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The historic name is a family name. Current family ownership is not stated on the imprint."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "BUSINESSES_ONLY",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "AFTER_ACCOUNT",
+        "stock": "The partner shop claims current availability after login. Not retrieved."
+      },
+      "sources": [
+        {
+          "url": "https://www.steiff.com/de-de/impressum",
+          "title": "Steiff imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Margarete Steiff GmbH, Giengen, HRB 660412.",
+          "unconfirmed": "A warehouse street."
+        },
+        {
+          "url": "https://www.steiff.com/de-de/hilfe",
+          "title": "Steiff help",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Authorised dealers and a corporate-business contact. The page does not publish a luxury price list.",
+          "unconfirmed": "Which articles are collector pieces."
+        },
+        {
+          "url": "https://www.b2b.steiff.com/eshop(bD1kZSZjPTAwMSZkPW1pbg==)/app.do?i_gv_comp=appuserreq&i_rq_gv_init=X",
+          "title": "Steiff B2B registration",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Registration is refused for private customers.",
+          "unconfirmed": "Product identifiers."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "B2B partner shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.b2b.steiff.com/eshop(bD1kZSZjPTAwMSZkPW1pbg==)/app.do?fcode=i_lg_lnchg&i_lg_gv_language=E",
+          "confirms": "Business login. Availability is claimed after login and was not retrieved.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.steiff.com/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "miele-de",
+      "legalName": "Miele Vertriebsgesellschaft Deutschland KG",
+      "website": "https://www.miele-professional.de/impressum-3769",
+      "headquarters": "Carl-Miele-Straße 29, 33332 Gütersloh, Germany. Registergericht Gütersloh HRA 8269.",
+      "supplierType": "manufacturer-distribution-company",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Professional appliance sales company. The street is the sales-company seat, not a proven factory.",
+      "categories": [
+        {
+          "masterCode": "bz.16",
+          "slug": "haushaltsgeraete",
+          "confidence": "HIGH",
+          "role": "professional-appliance-distribution"
+        }
+      ],
+      "countriesServed": "This record is the German sales company only.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state family ownership or headcount."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "PROFESSIONAL_SITE",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://www.miele-professional.de/impressum-3769",
+          "title": "Miele Professional imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "German sales company, Gütersloh address, HRA 8269.",
+          "unconfirmed": "A factory street, a feed and a minimum order."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Professional site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "A professional site exists. No public API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "josera",
+      "legalName": "Josera petfood GmbH. The consumer shop foodforplanet GmbH, HRB 18141, is not a second supplier.",
+      "website": "https://petfood.josera-portal.de/impressum",
+      "headquarters": "Industriegebiet Süd, 63924 Kleinheubach, Germany. Amtsgericht Aschaffenburg HRB 18142. No house number is published.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Pet-food producer with its own portal. The address has no house number, so the cell stays partial.",
+      "categories": [
+        {
+          "masterCode": "bz.51",
+          "slug": "tierfutter",
+          "confidence": "HIGH",
+          "role": "pet-food-producer"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Headcount and family ownership are not on the imprint."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "PORTAL_EXISTS",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://petfood.josera-portal.de/impressum",
+          "title": "Josera petfood imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Josera petfood GmbH, industrial area in Kleinheubach, HRB 18142.",
+          "unconfirmed": "A house number, a feed and prices."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Petfood portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "A portal exists. No catalogue was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not used as a score. Headcount is recorded only when the page states it.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "speick",
+      "legalName": "Speick Naturkosmetik GmbH & Co. KG. General partner Teuffel Geschäftsführungsgesellschaft mbH.",
+      "website": "https://www.speick.de/de/impressum.html",
+      "headquarters": "Benzstraße 9, 70771 Leinfelden-Echterdingen, Germany. Amtsgericht Stuttgart HRA 736271.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier C"
+      ],
+      "priorityReason": "Natural-cosmetics producer. Family names are on the imprint. Wholesale terms were not published.",
+      "categories": [
+        {
+          "masterCode": "bz.21",
+          "slug": "beauty-kosmetik",
+          "confidence": "HIGH",
+          "role": "natural-cosmetics-producer"
+        },
+        {
+          "masterCode": "bz.22",
+          "slug": "koerperpflege",
+          "confidence": "HIGH",
+          "role": "body-care-producer"
+        }
+      ],
+      "countriesServed": "Not listed.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-named producer",
+        "evidence": "The imprint names Wikhart Teuffel and Valentin Teuffel, and the general partner is Teuffel Geschäftsführungsgesellschaft mbH."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "sources": [
+        {
+          "url": "https://www.speick.de/de/impressum.html",
+          "title": "Speick imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Speick Naturkosmetik GmbH & Co. KG, Leinfelden-Echterdingen, HRA 736271.",
+          "unconfirmed": "A dealer portal and product identifiers."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.speick.de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-5",
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "3,658 workers worldwide in the 2023 report. Recorded as a fact, not a score.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "productCatalogRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "supplierConnectionTechnicallyVerified": false
+      },
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No GTIN, SKU, wholesale price or stock file was retrieved."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "id": "simon-electric",
+      "legalName": "Simon, S.A., NIF A08078651.",
+      "website": "https://www.simonelectric.com/es-es/aviso-legal",
+      "headquarters": "Calle Sancho de Ávila 66, 08018 Barcelona, Spain. Barcelona mercantile register, sheet B-162618.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier B"
+      ],
+      "priorityReason": "Spanish electrical manufacturer. The 2023 report names a factory in Olot and logistics in Canovellas without streets.",
+      "categories": [
+        {
+          "masterCode": "bz.15",
+          "slug": "smart-home-sicherheit",
+          "confidence": "HIGH",
+          "role": "electrical-and-security-manufacturer"
+        },
+        {
+          "masterCode": "bz.43",
+          "slug": "beleuchtung-lampen",
+          "confidence": "HIGH",
+          "role": "lighting-manufacturer"
+        },
+        {
+          "masterCode": "bz.44",
+          "slug": "heizung-klima-energie",
+          "confidence": "MEDIUM",
+          "role": "vehicle-charging"
+        }
+      ],
+      "countriesServed": "The 2023 report says 16 countries and does not name them.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The report gives a headcount. Size is not a penalty."
+      },
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "retailerRegistration": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "note": "The website says it is informative and is not a contractual offer."
+      },
+      "warehouses": [
+        {
+          "label": "Main logistics centre",
+          "city": "Canovellas, Spain",
+          "status": "CITY_NAMED_IN_THE_2023_REPORT",
+          "streetAddress": "NOT_IN_THE_REPORT"
+        },
+        {
+          "label": "Main factory",
+          "city": "Olot, Girona, Spain",
+          "status": "CITY_NAMED_IN_THE_2023_REPORT",
+          "streetAddress": "NOT_IN_THE_REPORT"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.simonelectric.com/es-es/aviso-legal",
+          "title": "Simon legal notice",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Simon, S.A., Barcelona address, NIF A08078651. The site is not a contractual offer.",
+          "unconfirmed": "An API."
+        },
+        {
+          "url": "https://static.simonelectric.com/sites/default/files/2024-08/240619_EINF%20SIMON%202023-VF.pdf",
+          "title": "Simon 2023 non-financial statement",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+          "confirms": "Electrical material, lighting, security and vehicle charging. Factory city Olot. Logistics city Canovellas. 3,658 workers.",
+          "unconfirmed": "Streets for the factory and the logistics centre."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Product documentation site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "Product families are described. No order API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -8075,5 +9660,7 @@
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
-  "categoryCodeNote": "The 50 active codes are the taxonomy file, not the literal span bz.01 to bz.50. Retired bz.20, bz.25 and bz.26 stay out. bz.51, bz.52 and bz.53 are active positions 46 to 48. bz.49 and bz.50 are positions 49 and 50."
+  "categoryCodeNote": "The 50 active codes are the taxonomy file, not the literal span bz.01 to bz.50. Retired bz.20, bz.25 and bz.26 stay out. bz.51, bz.52 and bz.53 are active positions 46 to 48. bz.49 and bz.50 are positions 49 and 50.",
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "businessPrinciple": "Supplier size is not a score, a filter or a penalty. A one-country or one-category producer is eligible. A missing API is not a reason to exclude a supplier."
 }

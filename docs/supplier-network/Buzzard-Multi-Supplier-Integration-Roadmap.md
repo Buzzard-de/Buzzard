@@ -157,3 +157,7 @@ John Deere Digital Parts and the CLAAS connect brochure were read in public. No 
 ## Phase 17 addition — 30 November 2026, 21:41 Europe/Berlin
 
 The Fendt German parts page was read in public. AGCO Parts Books was not opened. No account was created. No adapter was generated.
+
+## Phase 18 addition — 30 November 2026, 21:47 Europe/Berlin
+
+No parts portal was opened. Fendt AGCO Parts Books still needs a partner login. No account was created. No adapter was generated.

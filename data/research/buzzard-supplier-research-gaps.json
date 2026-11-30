@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v17",
+  "schema": "buzzard.supplier-research-gaps.v18",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -90,6 +90,10 @@
     {
       "id": "G18",
       "text": "Phase 17 stored one Trelleborg TM1000 High Power size, IF 900/60R42 180D, from the 2013 official range list. No GTIN and no article number. The Spanish publisher was not registered as a separate supplier. Fendt AGCO Parts Books still needs partner access. No Fendt part number was extracted. The 12-month original-parts warranty was recorded. The central warehouse still has no street. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G19",
+      "text": "Phase 18 stored the other six TM1000 High Power sizes from the same 2013 line. None has an article number or a GTIN. The forestry and TH400 lists in that magazine were not stored because the extracted text does not keep a clean size-to-index pairing. No new tractor part number was found. Fendt Parts Books still needs partner access. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -100,5 +104,6 @@
   "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
   "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
   "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
-  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin"
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin"
 }

@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 17, 30 November 2026, 21:41 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 18, 30 November 2026, 21:47 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -176,3 +176,8 @@ Three product rows were stored. BKT Agrimax Elos 420/85 R 28 uses the printed US
 ## Phase 17 addition — 30 November 2026, 21:41 Europe/Berlin
 
 One Trelleborg TM1000 High Power size was stored: IF 900/60R42, load index 180, speed symbol D. The 2013 official range list prints no GTIN and no article number. The magazine publisher, Trelleborg Wheel Systems España S.A. in Barcelona, was not merged with Yokohama TWS Czech Republic a.s. The German Fendt parts page confirms that AGCO Parts Books needs a sales-partner login. It states 12 months warranty on original parts and their installation. Fendt24 names a central warehouse and gives no street. No Fendt part number was extracted. Bepco stays independent aftermarket. Product rows 57. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.
+
+
+## Phase 18 addition — 30 November 2026, 21:47 Europe/Berlin
+
+The six remaining TM1000 High Power sizes from the 2013 range line were stored: IF 600/70R30 159D, IF 650/60R34 159D, IF 650/65R34 161D, IF 710/60R34 164D, IF 710/70R42 179D and IF 710/75R42 176D. None has an article number or a GTIN. Together with IF 900/60R42 180D, that is the whole printed line. It is not a full catalogue. The forestry and TH400 lists in the same magazine were not stored. No new tractor part number was found. Fendt Parts Books still needs partner access. Product rows 63. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.

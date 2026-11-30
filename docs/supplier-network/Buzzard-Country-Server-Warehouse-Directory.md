@@ -1,16 +1,20 @@
 # Buzzard country, server and warehouse directory
 
-Phase 3 update, 30 November 2026, 19:40 Europe/Berlin.
+Phase 4, 30 November 2026, 19:49 Europe/Berlin.
 
-| Fact | Result |
-| --- | --- |
-| Server, API origin, cloud region, CDN region | 0 verified. Every record remains SERVER_LOCATION_NOT_PUBLICLY_VERIFIED. |
-| New legal-entity streets | WENKO, Hilden. Wurm, Cologne. Kaemingk B.V., Aalten. Kaemingk GmbH, Schwarzenbek. Kaemingk N.V., Oudenaarde. IBENA, Bocholt. Bierbaum, Borken. Adam Hall GmbH, Neu-Anspach. beauty alliance, Leverkusen. unidice GmbH / Schardt, Mitwitz. BEHNCKE, Hohenbrunn. KippersHobby, Zwolle. |
-| Warehouse or dispatch with a street | Bierbaum describes dispatch and a 12,000-pallet high-bay store at the Borken plant. Kaemingk's careers page names dispatch at the Aalten headquarters. Neither is a separate proven distribution centre. |
-| City only | WENKO high-bay warehouse in Hückelhoven. Speck, Neunkirchen am Sand, street not taken from the association directory. |
-| Address from another company's dealer list | Fluidra Deutschland GmbH, Bauhofstraße 18, 63762 Großostheim, on Speck's dealer search. fluidra.de was not opened. |
-| Not a warehouse | beauty alliance in Leverkusen is a buying-group office. Kaemingk's German and Belgian addresses are an office and a showroom. |
-| Phase 2 streets that remain | Thommel pickup counters in Ravensburg and Lindau. Libri names Bad Hersfeld. ZEG names Cologne without a street. |
+Server country, API origin, cloud region and CDN origin: **0 verified**. APC-NCC’s privacy notice says the website host processes data on servers inside the EU and does not name the country. Cloudflare on that site is analytics, not the origin.
 
-EU-27 cells: 1,350. Presence: NOT_VERIFIED 1306, PARTIALLY_VERIFIED 19, VERIFIED 25. A VERIFIED cell is a street for that country. It is not a warehouse and not a ship-to list.
+| Place | What the page supports | What it does not support |
+| --- | --- | --- |
+| KOMSA Allee 1, Hartmannsdorf | Legal seat of KOMSA GmbH | A warehouse. Ernst-Lässig-Straße 7 is a visitor entrance. |
+| August-Horch-Straße 17, Köln | Legal seat and showroom of G. Wurm GmbH + Co. KG | A separate warehouse. |
+| Fockestrasse 15, Laupheim | Legal seat of Rayher Hobby GmbH | A warehouse. |
+| Merkurring 70-72, Hamburg | Legal seat of travelite GmbH + Co. KG | A warehouse. 52 countries are points of sale. |
+| Im Weidig 18, Obernburg | Legal seat of APC-NCC Lederwaren GmbH | A separate stock address. |
+| Paul-Hartmann-Straße 12, Heidenheim | Legal seat of PAUL HARTMANN AG | A warehouse. |
+| Triebeser Straße 16, Zeulenroda-Triebes | Legal seat of Bauerfeind AG | The warehouse behind the same-day dispatch claim. |
+| Bauhofstr. 18D, Großostheim | Legal seat of Fluidra Deutschland GmbH | The streets of the Lauchhammer and Langenfeld pickup warehouses. |
+| Leifheitstraße 1, Nassau | Legal seat of Leifheit AG | A warehouse. The Nassau and Zuzenhausen factory shops are consumer outlets. |
+
+EU cells remain 1,350. Presence: NOT_VERIFIED 1299, PARTIALLY_VERIFIED 19, VERIFIED 32. A verified cell is a street, not stock.
 

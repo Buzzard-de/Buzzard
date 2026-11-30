@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-technical-capabilities.research.v3",
+  "schema": "buzzard.supplier-technical-capabilities.research.v4",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "evidenceClasses": [
@@ -2199,7 +2199,7 @@
     },
     {
       "id": "wurm",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "wurm.com"
       ],
@@ -2267,7 +2267,7 @@
     },
     {
       "id": "rayher",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "www.rayher.com"
       ],
@@ -2354,7 +2354,7 @@
     },
     {
       "id": "komsa",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "komsa.com"
       ],
@@ -2543,25 +2543,42 @@
     },
     {
       "id": "fluidra-de",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
-        "www.fluidra.de"
+        "www.fluidra.de",
+        "esales.pro.fluidra.com"
       ],
       "hostnameIsNotADataCenter": true,
       "capabilities": [
         {
-          "capability": "Own catalogue",
-          "status": "OFFICIAL_CONFIRMATION_REQUIRED",
-          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
-          "sourceUrl": "https://www.fluidra.de",
-          "confirms": "The domain is the one Speck publishes. The site itself was not opened.",
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/rechtliche-hinweise",
+          "confirms": "Business-customer portal operated by Fluidra Deutschland GmbH.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/trading-guidelines",
+          "confirms": "Terms dated 1 March 2026 name pickup warehouses in Lauchhammer and Langenfeld.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.fluidra.de/de/impressum",
+          "confirms": "No public API reference on the pages opened.",
           "unconfirmed": ""
         }
       ]
     },
     {
       "id": "travelite",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "www.travelite.com"
       ],
@@ -2587,7 +2604,7 @@
     },
     {
       "id": "apc-ncc",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "www.apc-ncc.de"
       ],
@@ -2639,41 +2656,43 @@
     },
     {
       "id": "hartmann",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
-        "www.hartmann.info"
+        "www.hartmann.info",
+        "shop.hartmann.info",
+        "corporate.hartmann.info"
       ],
       "hostnameIsNotADataCenter": true,
       "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://corporate.hartmann.info/de-de/kontakt/locations",
+          "confirms": "shop.hartmann.info is named as the B2B shop. No public API reference.",
+          "unconfirmed": ""
+        },
         {
           "capability": "PUSH Order",
           "status": "PUBLICLY_DOCUMENTED",
           "evidenceClass": "ACCOUNT_REQUIRED",
           "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "Digital order and stock management for practices and care sites.",
-          "unconfirmed": ""
-        },
-        {
-          "capability": "Catalogue download",
-          "status": "PUBLICLY_DOCUMENTED",
-          "evidenceClass": "PUBLIC_DOCUMENTED",
-          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "Brochures and downloads are offered. File format not stated.",
+          "confirms": "Digital order and stock tool. No public base URL.",
           "unconfirmed": ""
         },
         {
           "capability": "REST",
           "status": "NOT_FOUND",
           "evidenceClass": "NOT_FOUND",
-          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "No public API reference.",
+          "sourceUrl": "https://www.hartmann.info/de-de/impressum",
+          "confirms": "No public API reference on the pages opened.",
           "unconfirmed": ""
         }
       ]
     },
     {
       "id": "bauerfeind",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnamesDocumented": [
         "www.bauerfeind.de"
       ],
@@ -2782,7 +2801,36 @@
           "unconfirmed": ""
         }
       ]
+    },
+    {
+      "id": "leifheit",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [
+        "www.leifheit-group.com",
+        "www.leifheit.de",
+        "lc.dvision-online.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://lc.dvision-online.de/",
+          "confirms": "Trade proof is required before dealer prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.leifheit-group.com/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
     }
   ],
-  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin"
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin"
 }

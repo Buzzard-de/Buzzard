@@ -100,3 +100,7 @@ The registry now holds 57 sourced records. Marketplaces and buying groups are da
 `emptyProduct` was inspected again and not changed. Present: sku, ean, gtin, name, brand, categoryId, description, images, price, currency, stock, availability, supplierId, raw. Absent as their own fields: manufacturer SKU, attributes, variants, dimensions, weight, documents, warehouse, shipping cost, VAT, delivery estimate, data source, last synchronization time. A compatible extension is to keep those inside `raw` until a versioned model change is approved.
 
 Company size is not a score penalty. Commercial, compliance and final scores stay null. None of the technical scores approves a supplier or opens the sales lock.
+
+## Phase 4 addition — 30 November 2026, 19:49 Europe/Berlin
+
+The category matrix was checked against the taxonomy. It already held the 50 authoritative codes, including bz.51, bz.52 and bz.53. No second registry was created. No adapter was generated. The next safe implementation, after an approved read-only credential exists, is a dry taxonomy read for BigBuy or Icecat Open. Until then those platforms stay at documentation level.

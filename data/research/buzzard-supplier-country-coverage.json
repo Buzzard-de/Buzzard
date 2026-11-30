@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v3",
+  "schema": "buzzard.supplier-country-coverage.research.v4",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -9917,6 +9917,11 @@
           "supplierId": "wenko",
           "presenceStatus": "VERIFIED",
           "note": "Hilden address on the B2B page. Hückelhoven warehouse has no street."
+        },
+        {
+          "supplierId": "leifheit",
+          "presenceStatus": "VERIFIED",
+          "note": "Leifheit AG, Leifheitstraße 1, Nassau. Factory shops are consumer outlets."
         }
       ],
       "notes": [
@@ -10085,6 +10090,11 @@
           "supplierId": "bierbaum",
           "presenceStatus": "VERIFIED",
           "note": "Borken plant includes dispatch and a high-bay store."
+        },
+        {
+          "supplierId": "leifheit",
+          "presenceStatus": "VERIFIED",
+          "note": "Leifheit AG, Leifheitstraße 1, Nassau. Factory shops are consumer outlets."
         }
       ],
       "notes": [
@@ -10145,25 +10155,34 @@
       "masterCode": "bz.14",
       "slug": "mobil-telekommunikation",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "komsa",
+          "presenceStatus": "VERIFIED",
+          "note": "KOMSA GmbH, KOMSA Allee 1, Hartmannsdorf. Visitor door is not a warehouse."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.15",
       "slug": "smart-home-sicherheit",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "LEGAL_ENTITY_VERIFIED_WAREHOUSE_NOT_IMPLIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "PARTIALLY_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
@@ -10175,12 +10194,20 @@
           "supplierId": "thommel",
           "presenceStatus": "VERIFIED",
           "note": "Company address and two pickup markets are published. The page does not call them distribution centres."
+        },
+        {
+          "supplierId": "komsa",
+          "presenceStatus": "VERIFIED",
+          "note": "KOMSA GmbH, KOMSA Allee 1, Hartmannsdorf. Visitor door is not a warehouse."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10241,18 +10268,34 @@
       "masterCode": "bz.19",
       "slug": "taschen-koffer-accessoires",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "presenceStatus": "VERIFIED",
+          "note": "travelite GmbH + Co. KG, Merkurring 70-72, Hamburg. Not a warehouse."
+        },
+        {
+          "supplierId": "apc-ncc",
+          "presenceStatus": "VERIFIED",
+          "note": "APC-NCC Lederwaren GmbH, Im Weidig 18, Obernburg. Stock street not separate."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_DISTRIBUTOR",
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10313,25 +10356,40 @@
       "masterCode": "bz.23",
       "slug": "gesundheit-wellness",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "hartmann",
+          "presenceStatus": "VERIFIED",
+          "note": "PAUL HARTMANN AG, Paul-Hartmann-Straße 12, Heidenheim."
+        },
+        {
+          "supplierId": "bauerfeind",
+          "presenceStatus": "VERIFIED",
+          "note": "Bauerfeind AG, Triebeser Straße 16, Zeulenroda-Triebes. Warehouse street still unpublished."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.24",
       "slug": "apotheke-medizinprodukte",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "LEGAL_ENTITY_VERIFIED_WAREHOUSE_NOT_IMPLIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "WAREHOUSE_LOCATION_NOT_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
@@ -10343,12 +10401,21 @@
           "supplierId": "noweda",
           "presenceStatus": "VERIFIED",
           "note": "Headquarters address in Essen is published. Twenty German branches are stated. Their street addresses were not copied, so warehouse status stays unverified."
+        },
+        {
+          "supplierId": "hartmann",
+          "presenceStatus": "VERIFIED",
+          "note": "PAUL HARTMANN AG, Paul-Hartmann-Straße 12, Heidenheim."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10484,18 +10551,27 @@
       "masterCode": "bz.32",
       "slug": "hobby-freizeit",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "presenceStatus": "VERIFIED",
+          "note": "Rayher Hobby GmbH, Fockestrasse 15, Laupheim."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10656,36 +10732,56 @@
       "masterCode": "bz.39",
       "slug": "arbeitskleidung-arbeitsschutz",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "hartmann",
+          "presenceStatus": "VERIFIED",
+          "note": "PAUL HARTMANN AG, Paul-Hartmann-Straße 12, Heidenheim."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
       "masterCode": "bz.40",
       "slug": "reisen-mobilitaet",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "presenceStatus": "VERIFIED",
+          "note": "travelite GmbH + Co. KG, Merkurring 70-72, Hamburg. Not a warehouse."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY",
+        "LOCAL_MANUFACTURER"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10725,18 +10821,27 @@
       "masterCode": "bz.42",
       "slug": "kunsthandwerk-naehen-diy",
       "coverageStatus": "NOT_VERIFIED",
-      "localPresence": "NOT_VERIFIED",
+      "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
       "warehouseInCountry": "NOT_VERIFIED",
-      "legalEntityInCountry": "NOT_VERIFIED",
+      "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
       "localFulfillmentPartner": "NOT_VERIFIED",
-      "candidates": [],
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "presenceStatus": "VERIFIED",
+          "note": "Rayher Hobby GmbH, Fockestrasse 15, Laupheim."
+        }
+      ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass."
       ],
-      "presenceStatus": "NOT_VERIFIED"
+      "presenceStatus": "VERIFIED",
+      "localRoles": [
+        "LOCAL_LEGAL_ENTITY"
+      ]
     },
     {
       "countryCode": "DE",
@@ -10800,7 +10905,7 @@
       "coverageStatus": "NOT_VERIFIED",
       "localPresence": "VERIFIED",
       "shipsToCountry": "NOT_VERIFIED",
-      "warehouseInCountry": "NOT_VERIFIED",
+      "warehouseInCountry": "PARTIALLY_VERIFIED",
       "legalEntityInCountry": "VERIFIED",
       "localApiEndpoint": "NOT_VERIFIED",
       "localInventory": "NOT_VERIFIED",
@@ -34885,5 +34990,12 @@
   ],
   "phase2Rule": "presenceStatus is the phase-2 field. Shipping to a country is not local presence. Farnell storeInfo.id remains an API catalogue parameter.",
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
-  "phase3Rule": "A new VERIFIED cell means a street on an official page for that country. It does not mean a warehouse. Shipping-to remains NOT_VERIFIED unless a page lists the destination."
+  "phase3Rule": "A new VERIFIED cell means a street on an official page for that country. It does not mean a warehouse. Shipping-to remains NOT_VERIFIED unless a page lists the destination.",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "categoryCodeReconciliation": {
+    "result": "NO_ROWS_REMOVED",
+    "reason": "bz.51 Tierfutter, bz.52 Fahrzeug & Mobilität and bz.53 Verpackung & Versand are in buzzard_master_50_main_categories.json. They are active positions 46, 47 and 48. The phrase bz.01 through bz.50 does not describe a contiguous code list, because bz.20, bz.25 and bz.26 are retired and the three later codes keep the count at 50.",
+    "matrixCodes": 50,
+    "matchesTaxonomy": true
+  }
 }

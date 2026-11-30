@@ -1,10 +1,10 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v3",
+  "schema": "buzzard.category-supplier-matrix.research.v4",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 57,
-  "categoriesWithTwoOrMoreIndependentCandidates": 35,
+  "supplierRecords": 58,
+  "categoriesWithTwoOrMoreIndependentCandidates": 36,
   "categoriesMeetingTheFloorOfThree": 18,
   "categoriesReachingTen": 0,
   "rows": [
@@ -242,7 +242,7 @@
       "slug": "haus-haushalt",
       "name": "Haus & Haushalt",
       "researchStatus": "BELOW_MINIMUM",
-      "independentCandidateCount": 1,
+      "independentCandidateCount": 2,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -254,11 +254,21 @@
           "role": "manufacturer-trade-shop",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "leifheit",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "household-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [],
       "secondary": [
-        "wenko"
+        "wenko",
+        "leifheit"
       ],
       "backup": []
     },
@@ -301,7 +311,7 @@
         {
           "supplierId": "wurm",
           "priority": "B",
-          "supplierType": "wholesaler",
+          "supplierType": "importer-wholesaler",
           "confidence": "HIGH",
           "role": "decoration-wholesaler",
           "integrationStatus": "RESEARCH_ONLY",
@@ -469,7 +479,7 @@
       "slug": "reinigung-hauspflege",
       "name": "Reinigung & Hauspflege",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 5,
+      "independentCandidateCount": 6,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": false,
       "candidates": [
@@ -517,6 +527,15 @@
           "role": "cleaning",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
+        },
+        {
+          "supplierId": "leifheit",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cleaning-tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true
         }
       ],
       "primary": [
@@ -526,7 +545,8 @@
         "berner-group",
         "werner-mertz",
         "bierbaum",
-        "unite-mercateo"
+        "unite-mercateo",
+        "leifheit"
       ],
       "backup": []
     },
@@ -819,7 +839,7 @@
         {
           "supplierId": "travelite",
           "priority": "B",
-          "supplierType": "brand-owner",
+          "supplierType": "manufacturer",
           "confidence": "HIGH",
           "role": "luggage-brand",
           "integrationStatus": "RESEARCH_ONLY",
@@ -1545,7 +1565,7 @@
         {
           "supplierId": "travelite",
           "priority": "B",
-          "supplierType": "brand-owner",
+          "supplierType": "manufacturer",
           "confidence": "MEDIUM",
           "role": "travel-luggage",
           "integrationStatus": "RESEARCH_ONLY",
@@ -1580,7 +1600,7 @@
         {
           "supplierId": "wurm",
           "priority": "B",
-          "supplierType": "wholesaler",
+          "supplierType": "importer-wholesaler",
           "confidence": "MEDIUM",
           "role": "gift-and-florist-supply",
           "integrationStatus": "RESEARCH_ONLY",
@@ -1734,9 +1754,9 @@
         },
         {
           "supplierId": "fluidra-de",
-          "priority": "C",
+          "priority": "B",
           "supplierType": "wholesaler",
-          "confidence": "MEDIUM",
+          "confidence": "HIGH",
           "role": "pool-wholesaler",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true
@@ -1746,10 +1766,10 @@
         "behncke",
         "speck-pumps"
       ],
-      "secondary": [],
-      "backup": [
+      "secondary": [
         "fluidra-de"
-      ]
+      ],
+      "backup": []
     },
     {
       "masterCode": "bz.46",
@@ -1764,7 +1784,7 @@
         {
           "supplierId": "wurm",
           "priority": "B",
-          "supplierType": "wholesaler",
+          "supplierType": "importer-wholesaler",
           "confidence": "HIGH",
           "role": "seasonal-decoration",
           "integrationStatus": "RESEARCH_ONLY",
@@ -2011,5 +2031,69 @@
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
   "independentOperatorCount": 57,
-  "regionalOperationalProviderNote": "Kaemingk is one operator with three named companies. Würth, Hoffmann, BERNER, ZEG and the other phase-2 groups stay one operator each."
+  "regionalOperationalProviderNote": "Kaemingk is one operator with three named companies. Würth, Hoffmann, BERNER, ZEG and the other phase-2 groups stay one operator each.",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "authoritativeCodes": [
+    "bz.01",
+    "bz.02",
+    "bz.03",
+    "bz.04",
+    "bz.05",
+    "bz.06",
+    "bz.07",
+    "bz.08",
+    "bz.09",
+    "bz.10",
+    "bz.11",
+    "bz.12",
+    "bz.13",
+    "bz.14",
+    "bz.15",
+    "bz.16",
+    "bz.17",
+    "bz.18",
+    "bz.19",
+    "bz.21",
+    "bz.22",
+    "bz.23",
+    "bz.24",
+    "bz.27",
+    "bz.28",
+    "bz.29",
+    "bz.30",
+    "bz.31",
+    "bz.32",
+    "bz.33",
+    "bz.34",
+    "bz.35",
+    "bz.36",
+    "bz.37",
+    "bz.38",
+    "bz.39",
+    "bz.40",
+    "bz.41",
+    "bz.42",
+    "bz.43",
+    "bz.44",
+    "bz.45",
+    "bz.46",
+    "bz.47",
+    "bz.48",
+    "bz.51",
+    "bz.52",
+    "bz.53",
+    "bz.49",
+    "bz.50"
+  ],
+  "retiredCodesExcluded": [
+    "bz.20",
+    "bz.25",
+    "bz.26"
+  ],
+  "categoryCodeReconciliation": {
+    "result": "NO_ROWS_REMOVED",
+    "reason": "bz.51 Tierfutter, bz.52 Fahrzeug & Mobilität and bz.53 Verpackung & Versand are in buzzard_master_50_main_categories.json. They are active positions 46, 47 and 48. The phrase bz.01 through bz.50 does not describe a contiguous code list, because bz.20, bz.25 and bz.26 are retired and the three later codes keep the count at 50.",
+    "matrixCodes": 50,
+    "matchesTaxonomy": true
+  }
 }

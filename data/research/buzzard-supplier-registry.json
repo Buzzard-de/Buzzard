@@ -1,11 +1,11 @@
 {
-  "schema": "buzzard.supplier-registry.research.v3",
+  "schema": "buzzard.supplier-registry.research.v4",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
   "notLive": true,
   "salesLock": "BUZZARD_SALES_ENABLED is not set to 1 by this research. server/lib/salesMode.js keeps checkout closed unless that variable is 1 and the sales gate allows it.",
-  "candidateCount": 57,
+  "candidateCount": 58,
   "suppliers": [
     {
       "id": "tecalliance-tecdoc",
@@ -669,7 +669,7 @@
       "buzzardIntegrationStatus": "DOCUMENTED",
       "repositoryState": "No Icecat connector is present.",
       "categories": [],
-      "categoryNote": "The manuals describe brand-sponsored product datasheets. They do not list Buzzard category codes. Overlap with bz.12, bz.13 and bz.16 is plausible and NOT_VERIFIED until the Open Icecat brand list is downloaded. Phase 3: CategoriesList.xml.gz is documented for Open Icecat at https://data.icecat.biz/export/freexml/refs/ and for Full Icecat under level4. The manual says an unauthenticated request returns 401. The XML example uses Notebooks under Computers. That example is not a Buzzard category map.",
+      "categoryNote": "The manuals describe brand-sponsored product datasheets. They do not list Buzzard category codes. Overlap with bz.12, bz.13 and bz.16 is plausible and NOT_VERIFIED until the Open Icecat brand list is downloaded. Phase 3: CategoriesList.xml.gz is documented for Open Icecat at https://data.icecat.biz/export/freexml/refs/ and for Full Icecat under level4. The manual says an unauthenticated request returns 401. The XML example uses Notebooks under Computers. That example is not a Buzzard category map. Phase 4: No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection.",
       "countsTowardMinimum": false,
       "countriesServed": "Language locales are documented. Country warehouses are not applicable to a content provider.",
       "subsidiaries": "NOT_VERIFIED",
@@ -857,7 +857,18 @@
         "FINAL_SUPPLIER_SCORE": null
       },
       "researchPhase": "phase-1",
-      "catalogueMapping": "REFERENCE_FILE_DOCUMENTED_DOWNLOAD_RETURNS_401_WITHOUT_CREDENTIALS"
+      "catalogueMapping": "NOT_RETRIEVED_NO_AUTHORIZED_CREDENTIAL",
+      "catalogueLevels": {
+        "homepageDiscovery": "DONE",
+        "officialTaxonomyDocumentation": "DONE",
+        "taxonomyFileRetrieved": false,
+        "productCatalogueRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "liveApiConnectionVerified": false
+      },
+      "unresolved": [
+        "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
+      ]
     },
     {
       "id": "td-synnex-eu",
@@ -1908,7 +1919,7 @@
       "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
       "repositoryState": "No BigBuy connector is present.",
       "categories": [],
-      "categoryNote": "Products are classified in BigBuy taxonomies. Those taxonomies were not retrieved. Do not treat BigBuy as a verified supplier for every Buzzard category. Phase 3: the public API guide documents GET /rest/catalog/taxonomies.json and an example taxonomy name 'Acampada y senderismo'. The tree was not downloaded. One sample name is not a Buzzard mapping. Authentication for the ecommerce pack is still required.",
+      "categoryNote": "Products are classified in BigBuy taxonomies. Those taxonomies were not retrieved. Do not treat BigBuy as a verified supplier for every Buzzard category. Phase 3: the public API guide documents GET /rest/catalog/taxonomies.json and an example taxonomy name 'Acampada y senderismo'. The tree was not downloaded. One sample name is not a Buzzard mapping. Authentication for the ecommerce pack is still required. Phase 4: No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection.",
       "countsTowardMinimum": false,
       "countriesServed": "The API guide uses a sample shipping address in France and names carriers. A sample address is not a coverage map.",
       "subsidiaries": "NOT_VERIFIED",
@@ -2103,7 +2114,18 @@
         "FINAL_SUPPLIER_SCORE": null
       },
       "researchPhase": "phase-1",
-      "catalogueMapping": "ENDPOINT_DOCUMENTED_TREE_NOT_DOWNLOADED"
+      "catalogueMapping": "NOT_RETRIEVED_NO_AUTHORIZED_CREDENTIAL",
+      "catalogueLevels": {
+        "homepageDiscovery": "NOT_USED_AS_A_MAP",
+        "officialTaxonomyDocumentation": "DONE",
+        "taxonomyFileRetrieved": false,
+        "productCatalogueRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "liveApiConnectionVerified": false
+      },
+      "unresolved": [
+        "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
+      ]
     },
     {
       "id": "qogita",
@@ -2132,7 +2154,7 @@
           "role": "health-wholesale-marketplace"
         }
       ],
-      "categoryNote": "The German homepage calls Qogita a wholesale marketplace for beauty and health, with more than 600 suppliers, 20,000 brands and 500,000 products. The API categories filter exists. The category slug list and the product export were not downloaded, because both need an account token. This is a platform-level map, not a product-level map.",
+      "categoryNote": "The German homepage calls Qogita a wholesale marketplace for beauty and health, with more than 600 suppliers, 20,000 brands and 500,000 products. The API categories filter exists. The category slug list and the product export were not downloaded, because both need an account token. This is a platform-level map, not a product-level map. Phase 4: No Qogita credential is present. catalog:read was not exercised and no account was created. Level reached: homepage departments plus official API documentation. Not reached: category slug file, GTIN export, product-level mapping, live connection.",
       "countsTowardMinimum": true,
       "countriesServed": "Documentation samples show country NL and buying_countries NL and DE as account-settings examples. They are not a coverage statement.",
       "subsidiaries": "NOT_VERIFIED",
@@ -2335,10 +2357,19 @@
         "FINAL_SUPPLIER_SCORE": null
       },
       "researchPhase": "phase-1",
-      "catalogueMapping": "PLATFORM_STATEMENT_ONLY_EXPORT_NOT_DOWNLOADED",
+      "catalogueMapping": "NOT_RETRIEVED_NO_AUTHORIZED_CREDENTIAL",
       "unresolved": [
-        "Category slug enumeration and GTIN export require catalog:read. Not called."
-      ]
+        "Category slug enumeration and GTIN export require catalog:read. Not called.",
+        "No Qogita credential is present. catalog:read was not exercised and no account was created. Level reached: homepage departments plus official API documentation. Not reached: category slug file, GTIN export, product-level mapping, live connection."
+      ],
+      "catalogueLevels": {
+        "homepageDiscovery": "DONE",
+        "officialTaxonomyDocumentation": "DONE",
+        "taxonomyFileRetrieved": false,
+        "productCatalogueRetrieved": false,
+        "productLevelMappingCompleted": false,
+        "liveApiConnectionVerified": false
+      }
     },
     {
       "id": "etim",
@@ -5475,7 +5506,7 @@
       }
     },
     {
-      "headquarters": "August-Horch-Straße 17, 51149 Köln, Germany. Published on the company pages.",
+      "headquarters": "August-Horch-Straße 17, 51149 Köln, Germany. Registergericht Köln HRA 28161.",
       "tiers": [
         "Tier A"
       ],
@@ -5483,12 +5514,19 @@
       "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
       "countsTowardMinimum": true,
       "subsidiaries": [],
-      "warehouses": [],
+      "warehouses": [
+        {
+          "label": "Showroom at the company address",
+          "address": "August-Horch-Straße 17, 51149 Köln",
+          "status": "SHOWROOM_NOT_DESCRIBED_AS_A_WAREHOUSE",
+          "hours": "Monday to Friday 08:00-15:00"
+        }
+      ],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
-      "companySize": "More than 7,000 articles. Family business. Headcount not published.",
+      "companySize": "About 100 permanent employees on the company page, plus seasonal staff. Not a score penalty.",
       "dropshippingStatus": "PUBLIC_DOCUMENTED_WITH_PARTNER_VONEXIO",
       "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
       "complianceNotes": [],
@@ -5497,9 +5535,9 @@
       ],
       "regionalOperationalProviders": [],
       "id": "wurm",
-      "legalName": "Wurm. Legal form was not on the pages opened. Family business, trading since 1958.",
+      "legalName": "G. Wurm GmbH + Co. KG",
       "website": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
-      "supplierType": "wholesaler",
+      "supplierType": "importer-wholesaler",
       "priority": "B",
       "priorityReason": "Specialist decoration wholesaler that explicitly accepts small retailers. Minimum order 285 euro.",
       "categories": [
@@ -5544,6 +5582,24 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Trade-only, VAT id required. Minimum 285 euro. Free delivery in Germany from 1,200 euro. Dropshipping with Vonexio is named. Small shops are explicitly accepted. Seasonal decoration, candles, ceramics, home and florist supplies.",
           "unconfirmed": "The dropshipping contract and Vonexio's own terms."
+        },
+        {
+          "url": "https://wurm.com/impressum/",
+          "title": "Wurm imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "G. Wurm GmbH + Co. KG at the Cologne address already used in phase 3.",
+          "unconfirmed": "A separate warehouse street."
+        },
+        {
+          "url": "https://wurm.com/unternehmen/ueber-uns/",
+          "title": "Wurm about",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Importer and wholesaler of gifts and home accessories. About 100 employees. Export share stated above 50 percent without a country list.",
+          "unconfirmed": "Named export countries."
         }
       ],
       "capabilities": [
@@ -5585,6 +5641,19 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_TRADE_ONLY_VAT_ID",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "285 EUR, stated on the official shop page",
+        "freeDelivery": "Germany from 1,200 EUR, stated on the official shop page",
+        "dropshipping": "NAMED_WITH_VONEXIO_CONDITIONS_NOT_IN_THE_CONTRACT_TEXT",
+        "countryCoverage": "Export share above 50 percent is claimed. Destination countries are not listed."
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
       }
     },
     {
@@ -5731,7 +5800,7 @@
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "Fockestrasse 15, 88471 Laupheim, Germany. Amtsgericht Ulm HRB 640972.",
       "tiers": [
         "Tier A"
       ],
@@ -5741,7 +5810,7 @@
       "subsidiaries": [],
       "warehouses": [],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "More than 12,000 products. About 200 employees in the group, including subsidiaries, on the company page.",
@@ -5753,11 +5822,11 @@
       ],
       "regionalOperationalProviders": [],
       "id": "rayher",
-      "legalName": "Rayher. Legal form and street address were not on the pages opened.",
-      "website": "https://www.rayher.com/de/unternehmen",
+      "legalName": "Rayher Hobby GmbH",
+      "website": "https://www.rayher.com/de/impressum",
       "supplierType": "wholesaler",
       "priority": "B",
-      "priorityReason": "Craft supplier that sells both to creative retailers and to consumers. Small catalogue niches are part of the stated range.",
+      "priorityReason": "Craft manufacturer-wholesaler with a verified Laupheim address. Trade terms and a feed are still not published.",
       "categories": [
         {
           "masterCode": "bz.42",
@@ -5794,6 +5863,15 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Trade enquiries are accepted by phone and email on weekdays.",
           "unconfirmed": "A self-service catalogue."
+        },
+        {
+          "url": "https://www.rayher.com/de/impressum",
+          "title": "Rayher imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Rayher Hobby GmbH, Laupheim address and register number.",
+          "unconfirmed": "Warehouse, minimum order and API."
         }
       ],
       "capabilities": [
@@ -5827,6 +5905,18 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "TRADE_ENQUIRIES_ACCEPTED",
+        "retailerRegistration": "TECHNICAL_CONTACT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "countryCoverage": "NOT_VERIFIED"
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
       }
     },
     {
@@ -6043,17 +6133,25 @@
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "KOMSA Allee 1, 09232 Hartmannsdorf, Germany.",
       "tiers": [
         "Tier A"
       ],
       "buzzardIntegrationStatus": "RESEARCH_ONLY",
       "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
       "countsTowardMinimum": true,
-      "subsidiaries": [],
-      "warehouses": [],
+      "subsidiaries": [
+        "aetka GmbH, same street, Amtsgericht Chemnitz HRB 38417. A related company, not a second counted supplier."
+      ],
+      "warehouses": [
+        {
+          "label": "Visitor entrance",
+          "address": "Ernst-Lässig-Straße 7, 09232 Hartmannsdorf",
+          "status": "VISITOR_DOOR_NOT_A_WAREHOUSE"
+        }
+      ],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "More than 35,000 products, more than 200 technology partners, about 25,000 parcels a day. Headcount not on the pages opened.",
@@ -6065,8 +6163,8 @@
       ],
       "regionalOperationalProviders": [],
       "id": "komsa",
-      "legalName": "KOMSA. Legal form was not on the pages opened.",
-      "website": "https://komsa.com/",
+      "legalName": "KOMSA GmbH. Converted from KOMSA AG (Amtsgericht Chemnitz HRB 17771) by a change of form. The new entry is HRB 38399, registered 17 June 2026.",
+      "website": "https://komsa.com/impressum",
       "supplierType": "distributor",
       "priority": "A",
       "priorityReason": "IT and mobile distributor whose own pages name mobile devices, wearables and smart-home products.",
@@ -6115,6 +6213,24 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "B2B range of more than 35,000 products, including connectivity and network equipment.",
           "unconfirmed": "A public catalogue."
+        },
+        {
+          "url": "https://komsa.com/impressum",
+          "title": "KOMSA imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "KOMSA GmbH, Hartmannsdorf address, HRB 38399, VAT id.",
+          "unconfirmed": "Warehouse street and API host country."
+        },
+        {
+          "url": "https://komsa.com/information-zur-umfirmierung",
+          "title": "KOMSA change of form",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "The GmbH entry replaces the AG. Existing contracts continue. aetka GmbH is a separate register entry at the same address.",
+          "unconfirmed": "Whether aetka holds different stock."
         }
       ],
       "capabilities": [
@@ -6156,6 +6272,19 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_FOR_RESELLERS",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "DELIVERY_IN_THE_RESELLERS_NAME_DESCRIBED_PROTOCOL_UNKNOWN",
+        "countryCoverage": "NOT_VERIFIED_BEYOND_THE_GERMAN_LEGAL_ENTITY"
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30",
+        "productLevelCatalogue": "NOT_RETRIEVED"
       }
     },
     {
@@ -6675,7 +6804,7 @@
       }
     },
     {
-      "headquarters": "Bauhofstraße 18, 63762 Großostheim, Germany. Address published on Speck's dealer search, not on a Fluidra page opened in this pass.",
+      "headquarters": "Bauhofstr. 18D, 63762 Großostheim, Germany. Registergericht Aschaffenburg HRB 3701. Confirmed on Fluidra's own imprint. The earlier Speck listing omitted the letter D.",
       "tiers": [
         "Tier A"
       ],
@@ -6683,9 +6812,22 @@
       "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
       "countsTowardMinimum": true,
       "subsidiaries": [],
-      "warehouses": [],
-      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "warehouses": [
+        {
+          "label": "Lager Lauchhammer",
+          "country": "DE",
+          "status": "CITY_NAMED_IN_TERMS",
+          "streetAddress": "NOT_IN_THE_TERMS"
+        },
+        {
+          "label": "Lager Langenfeld Pro Center",
+          "country": "DE",
+          "status": "CITY_NAMED_IN_TERMS",
+          "streetAddress": "NOT_IN_THE_TERMS"
+        }
+      ],
+      "warehouseStatus": "PARTIALLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "Not published on the page used.",
@@ -6698,21 +6840,22 @@
       "regionalOperationalProviders": [],
       "id": "fluidra-de",
       "legalName": "Fluidra Deutschland GmbH",
-      "website": "https://www.fluidra.de",
+      "website": "https://www.fluidra.de/de/impressum",
       "supplierType": "wholesaler",
-      "priority": "C",
-      "priorityReason": "Pool wholesaler identified from an official manufacturer dealer search. Own site not opened, so the product range is not taken from Fluidra.",
+      "priority": "B",
+      "priorityReason": "Own imprint and a business-customer portal now confirm the wholesaler. Pickup warehouses are named by city only.",
       "categories": [
         {
           "masterCode": "bz.45",
           "slug": "pool-spa-wellness-ausstattung",
-          "confidence": "MEDIUM",
+          "confidence": "HIGH",
           "role": "pool-wholesaler"
         }
       ],
       "countriesServed": "Germany entity only, from the dealer listing.",
       "hostnamesDocumented": [
-        "www.fluidra.de"
+        "www.fluidra.de",
+        "esales.pro.fluidra.com"
       ],
       "sources": [
         {
@@ -6723,15 +6866,49 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Fluidra Deutschland GmbH is listed as Großhändler at Bauhofstraße 18, 63762 Großostheim, with www.fluidra.de.",
           "unconfirmed": "Fluidra's own assortment, API and warehouse."
+        },
+        {
+          "url": "https://www.fluidra.de/de/impressum",
+          "title": "Fluidra Deutschland imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Fluidra Deutschland GmbH, Bauhofstr. 18D, Großostheim, HRB 3701.",
+          "unconfirmed": "Server country."
+        },
+        {
+          "url": "https://esales.pro.fluidra.com/fld-de/de-de/trading-guidelines",
+          "title": "Fluidra terms",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "B2B only. Prices ex warehouse. Pickup from Lauchhammer and Langenfeld. No minimum order value in the sections read.",
+          "unconfirmed": "Street addresses of the two warehouses and an API."
         }
       ],
       "capabilities": [
         {
-          "capability": "Own catalogue",
-          "status": "OFFICIAL_CONFIRMATION_REQUIRED",
-          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
-          "sourceUrl": "https://www.fluidra.de",
-          "confirms": "The domain is the one Speck publishes. The site itself was not opened.",
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/rechtliche-hinweise",
+          "confirms": "Business-customer portal operated by Fluidra Deutschland GmbH.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/trading-guidelines",
+          "confirms": "Terms dated 1 March 2026 name pickup warehouses in Lauchhammer and Langenfeld.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.fluidra.de/de/impressum",
+          "confirms": "No public API reference on the pages opened.",
           "unconfirmed": ""
         }
       ],
@@ -6748,20 +6925,37 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_ENTREPRENEURS_ONLY",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "prices": "Ex warehouse or ex works, plus VAT, in euro. Buyer pays transport.",
+        "payment": "30 days from invoice, not before delivery. Prepayment can be required.",
+        "pickupWarehouses": "Lauchhammer and Langenfeld (Pro Center). Streets not in the terms.",
+        "dropshipping": "NOT_FOUND"
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30",
+        "note": "Own imprint replaces the Speck-only address."
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "Merkurring 70-72, 22143 Hamburg, Germany. Amtsgericht Hamburg HRA 63382.",
       "tiers": [
         "Tier A"
       ],
       "buzzardIntegrationStatus": "RESEARCH_ONLY",
       "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
       "countsTowardMinimum": true,
-      "subsidiaries": [],
+      "subsidiaries": [
+        "Brands travelite, TITAN and IMPACKT are named in the company's own B2B brochure. Counted once."
+      ],
       "warehouses": [],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
@@ -6773,9 +6967,9 @@
       ],
       "regionalOperationalProviders": [],
       "id": "travelite",
-      "legalName": "travelite. Legal form was not on the B2B page. An association membership list names travelite GmbH + Co. KG; that list was not used as proof.",
-      "website": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
-      "supplierType": "brand-owner",
+      "legalName": "travelite GmbH + Co. KG. General partner Skyline Hamburg 1981 GmbH, Amtsgericht Hamburg HRB 28259.",
+      "website": "https://www.travelite.com/de/Impressum/",
+      "supplierType": "manufacturer",
       "priority": "B",
       "priorityReason": "Luggage brand with a trade contact for retailers. A single-brand supplier is still useful for bags and travel.",
       "categories": [
@@ -6805,6 +6999,15 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Trade team handles assortment and conditions for retailers that want travelite products.",
           "unconfirmed": "Address, API and warehouse."
+        },
+        {
+          "url": "https://www.travelite.com/de/Impressum/",
+          "title": "travelite imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "travelite GmbH + Co. KG, Hamburg address, HRA 63382.",
+          "unconfirmed": "Warehouse and minimum order."
         }
       ],
       "capabilities": [
@@ -6838,10 +7041,23 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_CONTACT_FORM_FOR_RETAILERS",
+        "retailerRegistration": "TECHNICAL_CONTACT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "oem": "The company brochure describes OEM and small-run decoration. It does not publish a price list.",
+        "countryCoverage": "The brochure says points of sale in more than 52 countries. Those countries are not named and are not warehouses."
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "Im Weidig 18, 63785 Obernburg a. Main, Germany. Amtsgericht Aschaffenburg HRB 13249.",
       "tiers": [
         "Tier A"
       ],
@@ -6851,7 +7067,7 @@
       "subsidiaries": [],
       "warehouses": [],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "Trading since 1983. Headcount not published. Brands Bernardo Bossi, Louiz&Lou and Stefano are presented as its own ranges, not separate suppliers.",
@@ -6863,8 +7079,8 @@
       ],
       "regionalOperationalProviders": [],
       "id": "apc-ncc",
-      "legalName": "APC-NCC Lederwaren. Legal form was not on the page.",
-      "website": "https://www.apc-ncc.de/",
+      "legalName": "APC-NCC Lederwaren GmbH",
+      "website": "https://www.apc-ncc.de/Rechtliches/Impressum/",
       "supplierType": "wholesaler",
       "priority": "C",
       "priorityReason": "Small leather-goods wholesaler since 1983, aimed at specialist shops. The web shop was not fully switched on. Still a real trade source for bags.",
@@ -6889,6 +7105,24 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Wholesale of bags, backpacks, wallets and accessories for retailers since 1983. Dealer prices after approval. The shop's mail dispatch was still being switched, so registration was not fully productive.",
           "unconfirmed": "Street address and API."
+        },
+        {
+          "url": "https://www.apc-ncc.de/Rechtliches/Impressum/",
+          "title": "APC-NCC imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "APC-NCC Lederwaren GmbH, Obernburg address, HRB 13249.",
+          "unconfirmed": "A separate warehouse street."
+        },
+        {
+          "url": "https://www.apc-ncc.de/Rechtliches/Datenschutz/",
+          "title": "APC-NCC privacy",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Website hosting is inside the EU. The host is not named. Cloudflare is used for analytics.",
+          "unconfirmed": "The EU member state of the server."
         }
       ],
       "capabilities": [
@@ -6922,6 +7156,26 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_FOR_RETAILERS",
+        "retailerRegistration": "ACCOUNT_REQUIRED_MAIL_SIGNUP_NOT_FULLY_LIVE",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "shipping": "DPD is named. Destinations are not listed.",
+        "countryCoverage": "NOT_VERIFIED"
+      },
+      "dataInfrastructure": {
+        "websiteHosting": "An unnamed provider processes the website on servers inside the European Union. Country not named.",
+        "cdn": "Cloudflare Web Analytics is named. That is not the origin server.",
+        "serverCountry": "UNKNOWN",
+        "dataProcessingRegion": "EU_COUNTRY_NOT_NAMED"
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30",
+        "note": "Lagerware is claimed. The imprint address is the legal seat, not a proven warehouse."
       }
     },
     {
@@ -7015,7 +7269,7 @@
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "Paul-Hartmann-Straße 12, 89522 Heidenheim, Germany. Amtsgericht Ulm HRB 661090.",
       "tiers": [
         "Tier A"
       ],
@@ -7025,7 +7279,7 @@
       "subsidiaries": [],
       "warehouses": [],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
@@ -7039,8 +7293,8 @@
       ],
       "regionalOperationalProviders": [],
       "id": "hartmann",
-      "legalName": "HARTMANN. Legal entity and street were not on the trade page opened.",
-      "website": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+      "legalName": "PAUL HARTMANN AG",
+      "website": "https://www.hartmann.info/de-de/impressum",
       "supplierType": "manufacturer",
       "priority": "B",
       "priorityReason": "Manufacturer selling disinfection, wound care, protective equipment and incontinence products to specialist trade.",
@@ -7066,7 +7320,9 @@
       ],
       "countriesServed": "The page describes a Germany-wide field team. Other countries are not listed.",
       "hostnamesDocumented": [
-        "www.hartmann.info"
+        "www.hartmann.info",
+        "shop.hartmann.info",
+        "corporate.hartmann.info"
       ],
       "sources": [
         {
@@ -7077,31 +7333,49 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Trade partner for disinfection, wound care, protective equipment and incontinence. PUSH Order is a digital order and inventory manager. Catalogues can be downloaded.",
           "unconfirmed": "Legal address and which products require a professional buyer."
+        },
+        {
+          "url": "https://www.hartmann.info/de-de/impressum",
+          "title": "HARTMANN imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "PAUL HARTMANN AG, Heidenheim address, HRB 661090.",
+          "unconfirmed": "Warehouse street and server country."
+        },
+        {
+          "url": "https://corporate.hartmann.info/de-de/kontakt/locations",
+          "title": "HARTMANN locations",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Heidenheim is the headquarters. A separate B2B shop hostname is named.",
+          "unconfirmed": "Which building holds stock."
         }
       ],
       "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://corporate.hartmann.info/de-de/kontakt/locations",
+          "confirms": "shop.hartmann.info is named as the B2B shop. No public API reference.",
+          "unconfirmed": ""
+        },
         {
           "capability": "PUSH Order",
           "status": "PUBLICLY_DOCUMENTED",
           "evidenceClass": "ACCOUNT_REQUIRED",
           "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "Digital order and stock management for practices and care sites.",
-          "unconfirmed": ""
-        },
-        {
-          "capability": "Catalogue download",
-          "status": "PUBLICLY_DOCUMENTED",
-          "evidenceClass": "PUBLIC_DOCUMENTED",
-          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "Brochures and downloads are offered. File format not stated.",
+          "confirms": "Digital order and stock tool. No public base URL.",
           "unconfirmed": ""
         },
         {
           "capability": "REST",
           "status": "NOT_FOUND",
           "evidenceClass": "NOT_FOUND",
-          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
-          "confirms": "No public API reference.",
+          "sourceUrl": "https://www.hartmann.info/de-de/impressum",
+          "confirms": "No public API reference on the pages opened.",
           "unconfirmed": ""
         }
       ],
@@ -7118,10 +7392,22 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_B2B_SHOP",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "countryCoverage": "A Germany page and a distributor-management desk are published. Subsidiary addresses were not copied."
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
       }
     },
     {
-      "headquarters": "NOT_ON_THE_PAGES_OPENED",
+      "headquarters": "Triebeser Straße 16, 07937 Zeulenroda-Triebes, Germany. Amtsgericht Jena HRB 206561.",
       "tiers": [
         "Tier A"
       ],
@@ -7139,7 +7425,7 @@
         }
       ],
       "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
-      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "serverLocation": "UNKNOWN",
       "hostnameIsNotADataCenter": true,
       "researchPhase": "phase-3",
       "companySize": "NOT_PUBLISHED_AS_A_HEADCOUNT. Size is not a selection filter.",
@@ -7153,8 +7439,8 @@
       ],
       "regionalOperationalProviders": [],
       "id": "bauerfeind",
-      "legalName": "Bauerfeind. Legal form and street were not on the dealer-service page.",
-      "website": "https://www.bauerfeind.de/de/kundenservice",
+      "legalName": "Bauerfeind AG",
+      "website": "https://www.bauerfeind-life.com/impressum/",
       "supplierType": "manufacturer",
       "priority": "B",
       "priorityReason": "Orthopaedic manufacturer that sells to medical dealers, with electronic ordering and stated same-day dispatch of warehouse goods.",
@@ -7179,6 +7465,15 @@
           "accessedLabel": "30 November 2026, 19:40 Europe/Berlin",
           "confirms": "Medical dealers order supports, orthoses and compression products. wheel-it or the online shop shows availability and order status. Warehouse goods ordered by 15:00 are dispatched the same working day. Returns are collected after a form.",
           "unconfirmed": "Headquarters street and the wheel-it protocol."
+        },
+        {
+          "url": "https://www.bauerfeind-life.com/impressum/",
+          "title": "Bauerfeind imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Bauerfeind AG, Zeulenroda-Triebes address, HRB 206561.",
+          "unconfirmed": "Warehouse street. The 15 subsidiaries are not listed."
         }
       ],
       "capabilities": [
@@ -7220,6 +7515,20 @@
         "COMMERCIAL_SCORE": null,
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
+      },
+      "commercialConditions": {
+        "b2bEligibility": "DOCUMENTED_FOR_MEDICAL_DEALERS",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "Shipping free above 200 EUR and for made-to-measure, from the dealer-service page already recorded.",
+        "sameDayDispatch": "Warehouse goods ordered by 15:00, claimed. The warehouse street is not published.",
+        "dropshipping": "NOT_FOUND",
+        "returns": "Collection after a return form, claimed on the dealer page.",
+        "countryCoverage": "The group page says 15 European, Middle East and US subsidiaries. Their addresses were not on the page used, so they are not local-presence cells."
+      },
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
       }
     },
     {
@@ -7595,6 +7904,140 @@
         "COMPLIANCE_SCORE": null,
         "FINAL_SUPPLIER_SCORE": null
       }
+    },
+    {
+      "id": "leifheit",
+      "legalName": "Leifheit AG. Soehnle is a brand of the same group, not a second supplier.",
+      "website": "https://www.leifheit-group.com/impressum",
+      "headquarters": "Leifheitstraße 1, 56377 Nassau, Germany. Amtsgericht Montabaur HRB 2857.",
+      "supplierType": "manufacturer",
+      "tiers": [
+        "Tier A"
+      ],
+      "priority": "B",
+      "priorityReason": "Household manufacturer with a dealer campus. The campus shows consumer prices until a trade registration is approved.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "categories": [
+        {
+          "masterCode": "bz.05",
+          "slug": "haus-haushalt",
+          "confidence": "HIGH",
+          "role": "household-manufacturer"
+        },
+        {
+          "masterCode": "bz.11",
+          "slug": "reinigung-hauspflege",
+          "confidence": "MEDIUM",
+          "role": "cleaning-tools"
+        }
+      ],
+      "countsTowardMinimum": true,
+      "countriesServed": "Not listed on the pages opened.",
+      "subsidiaries": [
+        "Soehnle is named as a group brand on the imprint (battery register) and on the factory-shop page."
+      ],
+      "warehouses": [
+        {
+          "label": "Werksverkauf Nassau",
+          "address": "Amtsstraße 22, 56377 Nassau",
+          "status": "FACTORY_OUTLET_NOT_A_WAREHOUSE"
+        },
+        {
+          "label": "Werksverkauf Zuzenhausen",
+          "address": "Friedrich-Ruschitzka-Straße 1, 74939 Zuzenhausen",
+          "status": "FACTORY_OUTLET_NOT_A_WAREHOUSE"
+        }
+      ],
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnamesDocumented": [
+        "www.leifheit-group.com",
+        "www.leifheit.de",
+        "lc.dvision-online.de"
+      ],
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Headcount not on the imprint. Not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "commercialConditions": {
+        "b2bEligibility": "DEALER_CAMPUS_AFTER_TRADE_PROOF",
+        "retailerRegistration": "ACCOUNT_REQUIRED",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND"
+      },
+      "researchPhase": "phase-4",
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-11-30"
+      },
+      "sources": [
+        {
+          "url": "https://www.leifheit-group.com/impressum",
+          "title": "Leifheit imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Leifheit AG, Nassau address, HRB 2857.",
+          "unconfirmed": "API and warehouse."
+        },
+        {
+          "url": "https://lc.dvision-online.de/",
+          "title": "Leifheit Campus",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Dealer shop. Access is by invitation or after a trade-registration check. Consumer prices show until approval.",
+          "unconfirmed": "The portal host is not a Leifheit data-center country."
+        },
+        {
+          "url": "https://www.leifheit.de/de-de/service/werksverkauf",
+          "title": "Leifheit factory shops",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-11-30",
+          "accessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+          "confirms": "Cleaning tools, ironing boards, dryers and kitchen tools are in the factory-shop range. Those shops are consumer outlets.",
+          "unconfirmed": "A trade feed."
+        }
+      ],
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://lc.dvision-online.de/",
+          "confirms": "Trade proof is required before dealer prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.leifheit-group.com/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ],
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer campus exists. No public API.",
+          "limitations": "Portal hostname is not a server country.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not a penalty."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Minimum order and warehouse street."
+      ],
+      "complianceNotes": [],
+      "catalogueMapping": "NOT_A_MULTI_CATEGORY_PLATFORM",
+      "regionalOperationalProviders": []
     }
   ],
   "existingDryConnectors": [
@@ -7630,5 +8073,7 @@
     }
   ],
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
-  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin"
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "categoryCodeNote": "The 50 active codes are the taxonomy file, not the literal span bz.01 to bz.50. Retired bz.20, bz.25 and bz.26 stay out. bz.51, bz.52 and bz.53 are active positions 46 to 48. bz.49 and bz.50 are positions 49 and 50."
 }

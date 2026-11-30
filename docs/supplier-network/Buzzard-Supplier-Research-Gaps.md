@@ -1,25 +1,19 @@
 # Buzzard supplier research gaps
 
-Phase 3, 30 November 2026, 19:40 Europe/Berlin. Open gaps: **20**.
+Phase 4, 30 November 2026, 19:49 Europe/Berlin.
 
-- **G01.** Luxury and collectibles still has no sourced operator. Grey-market importers were not added.
-- **G02.** 31 categories remain under three independent operators.
-- **G03.** No category has ten operators.
-- **G04.** BigBuy taxonomy endpoint is documented and was not called. The sample category in the public guide is camping and was not mapped.
-- **G05.** Icecat CategoriesList requires authentication. The manual's Notebooks example is not a Buzzard map. An unauthenticated download is documented as 401.
-- **G06.** Qogita is mapped only from the homepage statement beauty and health. The category slug list and the GTIN export were not downloaded.
-- **G07.** Hauck Retail GmbH and roba Baumann GmbH were opened and not counted. The pages are a consumer shop and a legal notice.
-- **G08.** Märklin's dealer search was opened. It does not publish wholesale terms, so Märklin is not a supplier record.
-- **G09.** Samsonite and Picard appear on a promotional-goods association list and on retailer sites. Their own trade terms were not opened.
-- **G10.** Fluidra Deutschland is recorded from Speck's dealer search. fluidra.de was not opened.
-- **G11.** KOMSA, Rayher, Wurm, travelite, APC-NCC, KippersHobby, Hartmann and Bauerfeind still lack a legal form or a street on the pages used.
-- **G12.** Server and API origin countries remain unverified for every supplier, including the new ones.
-- **G13.** Medical, cosmetic, children's-product and pool-chemical compliance is not cleared per SKU.
-- **G14.** Ankorstore, Orderchamp and Unite name departments. Their product files were not downloaded, so the maps stay at homepage level.
-- **G15.** Level 2 and level 3 shop nodes still have no supplier mapping.
-- **G16.** The 42-market file was not changed. GCC and Egypt stay absent.
-- **G17.** No live call, account, order or credential test was run.
-- **G18.** The Inter Cars adapter remains a sandbox stub and does not call the documented host.
-- **G19.** European TecDoc base URL remains unpublished in the opened pages.
-- **G20.** Body care has only the beauty-alliance range. A dedicated body-care factory wholesaler was not opened.
 
+- **G01.** bz.51, bz.52 and bz.53 are authoritative active codes. They were not removed. The misleading description is the phrase bz.01 through bz.50.
+- **G02.** Luxury still has no authorised wholesale source.
+- **G03.** 31 categories remain under three operators.
+- **G04.** No category has ten operators.
+- **G05.** BigBuy, Qogita and Icecat product files were not retrieved. No credential is available, and none was created.
+- **G06.** Server countries remain UNKNOWN. APC-NCC says EU hosting without a country. Cloudflare on that site is analytics.
+- **G07.** Fluidra names pickup warehouses in Lauchhammer and Langenfeld without streets. Bauerfeind claims warehouse goods without a street. KOMSA's second door is a visitor entrance.
+- **G08.** Minimum order value is confirmed only for Wurm at 285 euro. The other verified identities do not publish one.
+- **G09.** Bauerfeind names 15 subsidiaries and does not list them. They were not turned into country cells.
+- **G10.** Medical, cosmetic and pool-product resale rules remain unchecked per SKU.
+- **G11.** Shop levels 2 and 3 still have no supplier mapping. The shop tree stays 53 / 345 / 1,469.
+- **G12.** Markets stay at 42. GCC and Egypt were not added.
+- **G13.** No live call, account, order or licence purchase was made. Inter Cars remains a sandbox stub.
+- **G14.** European TecDoc base URL remains unpublished.

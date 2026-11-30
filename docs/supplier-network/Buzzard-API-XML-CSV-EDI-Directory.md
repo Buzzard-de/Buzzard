@@ -1,6 +1,6 @@
 # Buzzard API, XML, CSV and EDI directory
 
-Phase 3 update, 30 November 2026, 19:40 Europe/Berlin. A channel is listed only when a page documents it. A shop login is not an API. A hostname is not a data-center country.
+Phase 4, 30 November 2026, 19:49 Europe/Berlin. A documented channel is not a live connection. No BigBuy, Qogita or Icecat call was made.
 
 | Supplier | Capability | Evidence class | Source |
 | --- | --- | --- | --- |
@@ -136,17 +136,16 @@ Phase 3 update, 30 November 2026, 19:40 Europe/Berlin. A channel is listed only 
 | `behncke` | Price list | ACCOUNT_REQUIRED | https://www.behncke.com/haendlerbereich |
 | `speck-pumps` | Product data | TECHNICAL_CONTACT_REQUIRED | https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler |
 | `speck-pumps` | Catalogue portal | ACCOUNT_REQUIRED | https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler |
-| `fluidra-de` | Own catalogue | OFFICIAL_CONFIRMATION_REQUIRED | https://www.fluidra.de |
+| `fluidra-de` | B2B portal | ACCOUNT_REQUIRED | https://esales.pro.fluidra.com/fld-de/de-de/rechtliche-hinweise |
+| `fluidra-de` | Terms | PUBLIC_DOCUMENTED | https://esales.pro.fluidra.com/fld-de/de-de/trading-guidelines |
 | `travelite` | Trade contact | TECHNICAL_CONTACT_REQUIRED | https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/ |
 | `apc-ncc` | B2B shop | ACCOUNT_REQUIRED | https://www.apc-ncc.de/ |
 | `kippershobby` | Wholesale shop | ACCOUNT_REQUIRED | https://www.kippershobby.nl/de/marken/prym/ |
+| `hartmann` | B2B shop | ACCOUNT_REQUIRED | https://corporate.hartmann.info/de-de/kontakt/locations |
 | `hartmann` | PUSH Order | ACCOUNT_REQUIRED | https://www.hartmann.info/de-de/kundenloesungen/fachhandel |
-| `hartmann` | Catalogue download | PUBLIC_DOCUMENTED | https://www.hartmann.info/de-de/kundenloesungen/fachhandel |
 | `bauerfeind` | Dealer shop | ACCOUNT_REQUIRED | https://www.bauerfeind.de/de/kundenservice |
 | `bauerfeind` | Electronic ordering | ACCOUNT_REQUIRED | https://www.bauerfeind.de/de/kundenservice |
 | `ankorstore` | Marketplace order | ACCOUNT_REQUIRED | https://www.ankorstore.com/company/about-us |
 | `orderchamp` | Marketplace order | ACCOUNT_REQUIRED | https://www.orderchamp.com/ |
 | `unite-mercateo` | Procurement shop | ACCOUNT_REQUIRED | https://www.mercateo.com/ |
-
-Capabilities left at NOT_FOUND stay in `data/research/buzzard-supplier-technical-capabilities.json`.
-
+| `leifheit` | Dealer portal | ACCOUNT_REQUIRED | https://lc.dvision-online.de/ |

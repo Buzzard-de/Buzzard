@@ -69,6 +69,8 @@ Tests: `phase33SalesSafety.test.mjs`, `salesChildFlags.test.mjs`, and `items18to
 
 No deploy was run. `ci.yml` still has a quality job and no deploy job. `deploy-pages.yml` sets `NEXT_PUBLIC_SALES_ENABLED` to `"0"` and does not run on pull requests. `deploy-api.yml` does not run on pull requests. The workflow assertion in `phases33to50Integration.test.mjs` passed. Existing production deploy workflows on `main` were not edited and were not executed.
 
+The quality check on head `b9a34d0cf48d1fc57a64b47795bfbce02298ca32` succeeded. Actions run 46742603207, job 142983525164, 21:52–21:55 Europe/Berlin on 1 December 2026. GitHub reported one warning: `actions/checkout@v4` and `actions/setup-node@v4` still target Node.js 20, which the runner is moving to Node.js 24. That warning did not fail the job. It was not changed here.
+
 ### Phase 35 — EXTERNAL_DEPENDENCY
 
 `submitSupplierOrder` returns `supplier_order_disabled` and `supplierOrderCreated: false` before any supplier HTTP call. `resolveConfig` keeps live import off and dry-run on unless the environment says otherwise. No supplier credential was present and no live OEM response was requested. The internal refusal is verified. Live access is not claimed.

@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v22",
+  "schema": "buzzard.supplier-registry.research.v23",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -882,7 +882,8 @@
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
-        "phase22": "Still no credential. No account was created. No call was made."
+        "phase22": "Still no credential. No account was created. No call was made.",
+        "phase23": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2157,7 +2158,8 @@
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
-        "phase22": "Still no credential. No account was created. No call was made."
+        "phase22": "Still no credential. No account was created. No call was made.",
+        "phase23": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2432,7 +2434,8 @@
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
-        "phase22": "Still no credential. No account was created. No call was made."
+        "phase22": "Still no credential. No account was created. No call was made.",
+        "phase23": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -20543,7 +20546,47 @@
         "date": "2026-12-01"
       },
       "globalSourcing": false,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "deuter",
+          "country": "DE",
+          "masterCode": "bz.31",
+          "brand": "deuter",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L1_ONLY",
+            "masterCode": "bz.31",
+            "masterName": "Outdoor, Camping & Abenteuer",
+            "shopL1Id": "cat-33",
+            "shopL1Name": "Outdoor, Camping & Abenteuer",
+            "shopL2Id": null,
+            "shopL2Name": null,
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The page calls the product a backpacking pack. Shop level 1 cat-33 is outdoor. No backpack leaf exists under it, so level 2 was left empty.",
+            "date": "2026-12-01"
+          },
+          "productName": "deuter Aircontact Core 50+10, black",
+          "productFamily": "Aircontact Core",
+          "manufacturerItemCode": "4046051185576",
+          "identifierType": "NUMBER_IN_OFFICIAL_PAGE_TITLE_AND_URL",
+          "gtin": "4046051185576",
+          "gtinStatus": "PRINTED_IN_TITLE_AND_URL_CHECKSUM_VALID_NOT_LABELED_EAN_IN_BODY",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "deuter Aircontact Core 50+10",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "Backpacking pack. Volume 50 litres. Weight 2310 g. Dimensions 82 / 33 / 27 cm. Recommended load 10-20 kg. Back length 42-62 cm. Body height 170-205 cm. Colour black. The page says currently unavailable. Consumer price 280.00 EUR including VAT. 30-day returns. 2-year warranty. The 13-digit number is in the page title and the URL. The body does not label it EAN.",
+          "sourceUrl": "https://www.deuter.com/int-en/aircontact-core-50-10/4046051185576",
+          "date": "2026-12-01",
+          "commercialTerms": "CONSUMER_PRICE_280_EUR_INCLUDING_VAT. Not a wholesale price. Unavailable is not dropshipping.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED",
+            "supplierLegalCountry": "DE"
+          },
+          "note": "One article. The catalogue is not fully parsed."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -20602,12 +20645,12 @@
         "warranty": "NOT_STATED"
       },
       "catalogueStatus": {
-        "located": false,
-        "retrieved": false,
+        "located": true,
+        "retrieved": true,
         "parsed": false,
-        "sampleRows": 0,
-        "title": null,
-        "url": null
+        "sampleRows": 1,
+        "title": "Aircontact Core 50+10",
+        "url": "https://www.deuter.com/int-en/aircontact-core-50-10/4046051185576"
       },
       "sources": [
         {
@@ -20680,7 +20723,48 @@
         "date": "2026-12-01"
       },
       "globalSourcing": false,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "staedtler",
+          "country": "DE",
+          "masterCode": "bz.35",
+          "brand": "STAEDTLER",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED",
+            "masterCode": "bz.35",
+            "masterName": "Büro, Schule & Schreibwaren",
+            "shopL1Id": "cat-04",
+            "shopL1Name": "Büro, Schule & Schreibwaren",
+            "shopL2Id": "cat-04-02",
+            "shopL2Name": "Schreibwaren",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The page is a graphite pencil. Shop level 2 cat-04-02 is Schreibwaren. Its level-3 children are merchandising tiers, so level 3 was left empty.",
+            "date": "2026-12-01"
+          },
+          "productName": "STAEDTLER Noris 120 graphite pencil, blister of 10 HB, article 120-2BK10D",
+          "productFamily": "Noris 120",
+          "manufacturerItemCode": "120-2BK10D",
+          "identifierType": "MANUFACTURER_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "STAEDTLER Noris 120, article 120-2BK10D",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "Article number 120-2BK10D. Blistercard containing 10 graphite pencils HB. Hexagonal. Upcycled wood. Degrees offered by the family are 2B, B, HB, H and 2H. The page prints Made in Germany. No GTIN on this page. No price on this page.",
+          "sourceUrl": "https://www.staedtler.com/intl/en/products/pencils-and-accessories/graphite-pencils/noris-120-graphite-pencil-120-2bk10d/",
+          "date": "2026-12-01",
+          "commercialTerms": "NOT_STATED",
+          "locationFields": {
+            "partManufacturingCountry": "DE",
+            "evidence": "The product page prints Made in Germany.",
+            "supplierLegalCountry": "DE"
+          },
+          "note": "One article. The 2020 stationery PDF was not parsed into rows. Its barcode column shows packing counts, not GTINs."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -20745,12 +20829,12 @@
         "warranty": "NOT_STATED"
       },
       "catalogueStatus": {
-        "located": false,
-        "retrieved": false,
+        "located": true,
+        "retrieved": true,
         "parsed": false,
-        "sampleRows": 0,
-        "title": null,
-        "url": null
+        "sampleRows": 1,
+        "title": "Noris 120 article 120-2BK10D",
+        "url": "https://www.staedtler.com/intl/en/products/pencils-and-accessories/graphite-pencils/noris-120-graphite-pencil-120-2bk10d/"
       },
       "sources": [
         {
@@ -21194,6 +21278,280 @@
         "dropshipping": "NOT_FOUND",
         "accountOrContract": "NOT_VERIFIED"
       }
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-23",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sizeEvidence": "Not used as a score.",
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      },
+      "id": "yanmar-europe",
+      "legalName": "Yanmar Europe B.V.",
+      "sourcingCountry": "NL",
+      "euLocalPresence": "NL",
+      "website": "https://www.yanmar.com/eu/about/company/",
+      "headquarters": "Brugplein 11, 1332 BS Almere, The Netherlands",
+      "supplierType": "group-company-regional-headquarters",
+      "priorityReason": "The official Europe page identifies the Dutch group company and says it assembles compact tractors.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "european-group-company"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The page uses the words family values. It does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "GROUP_COMPANY_NOT_THE_BRAND_OWNER",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "Named as a group company of Yanmar Co Ltd and as the EMEA headquarters. Yanmar Co Ltd was not given its own supplier ID."
+      },
+      "legalEntities": [
+        {
+          "name": "Yanmar Europe B.V.",
+          "role": "EUROPEAN_GROUP_COMPANY",
+          "address": "Brugplein 11, 1332 BS Almere",
+          "register": "NOT_ON_THIS_PAGE",
+          "vat": "NOT_ON_THIS_PAGE"
+        }
+      ],
+      "unresolved": [
+        "No named tractor model and no OEM part number were on this page. A 5,000 square metre spare-parts warehouse is claimed at the head office without its own address line."
+      ],
+      "locationFields": {
+        "brandOriginCountry": "JP",
+        "manufacturerLegalCountry": "NOT_VERIFIED_FOR_YANMAR_CO_LTD",
+        "machineProductionCountry": "NOT_VERIFIED_FOR_A_NAMED_MODEL",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "NL",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "The page says Almere is the EMEA headquarters and that compact tractors are assembled there. It does not list European model variants."
+      },
+      "sources": [
+        {
+          "url": "https://www.yanmar.com/eu/about/company/",
+          "title": "Yanmar Europe BV",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+          "confirms": "Yanmar Europe B.V., Brugplein 11, 1332 BS Almere. Group company of Yanmar Co Ltd. Founded in Japan in 1912. Assembly of compact tractors is stated in Almere. A 5,000 square metre warehouse for spare parts and fluids is said to be housed at the head office.",
+          "unconfirmed": "A chamber number, a VAT number, a named tractor model, an OEM part number, and a warehouse street separate from the head office."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-23",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sizeEvidence": "Not used as a score.",
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      },
+      "id": "estella",
+      "legalName": "ESTELLA Ateliers – Die besondere Bettwäsche GmbH",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.estella.de/impressum/",
+      "headquarters": "Josef-Kühnl-Weg 1–3, 91413 Neustadt a. d. Aisch, Germany",
+      "supplierType": "manufacturer",
+      "priorityReason": "The official imprint and the same page call the company a German bedding manufacturer.",
+      "categories": [
+        {
+          "masterCode": "bz.08",
+          "slug": "heimtextilien",
+          "confidence": "HIGH",
+          "role": "bedding-manufacturer"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint names a managing director. It does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The same page also runs a consumer online shop. Wholesale terms were not printed. A third-party register address of 1-5 was not used."
+      },
+      "legalEntities": [
+        {
+          "name": "ESTELLA Ateliers – Die besondere Bettwäsche GmbH",
+          "role": "BRAND_OWNER_AND_MANUFACTURER",
+          "address": "Josef-Kühnl-Weg 1–3, 91413 Neustadt a. d. Aisch",
+          "register": "Amtsgericht Fürth, HRB 6258",
+          "vat": "DE 812 066 683"
+        }
+      ],
+      "unresolved": [
+        "No article number was printed on the imprint. The page does not state a wholesale MOQ."
+      ],
+      "locationFields": {
+        "brandOriginCountry": "DE",
+        "manufacturerLegalCountry": "DE",
+        "machineProductionCountry": "NOT_APPLICABLE",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "DE",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "The page is a German consumer shop. Shipping countries were not printed."
+      },
+      "sources": [
+        {
+          "url": "https://www.estella.de/impressum/",
+          "title": "Estella imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+          "confirms": "ESTELLA Ateliers – Die besondere Bettwäsche GmbH, Josef-Kühnl-Weg 1–3, 91413 Neustadt a. d. Aisch. Amtsgericht Fürth HRB 6258. VAT DE 812 066 683. Managing director Daniel Heuser. The same page calls the company a German manufacturer of bedding, fitted sheets, towels and home textiles, and it operates the official online shop.",
+          "unconfirmed": "A factory street distinct from the imprint. A wholesale price. The hotline says telephone orders are not accepted."
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -21240,7 +21598,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v12",
+    "schema": "buzzard.brand-discovery.research.v13",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -21281,7 +21639,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -21311,7 +21670,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -21346,7 +21706,8 @@
         "phase21BrandsAdded": [
           "brand-knipex"
         ],
-        "phase22Status": "PRODUCT_ROW_ADDED"
+        "phase22Status": "PRODUCT_ROW_ADDED",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -21383,7 +21744,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -21410,7 +21772,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -21437,7 +21800,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -21466,7 +21830,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -21495,7 +21860,11 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "SUPPLIER_ADDED",
+        "phase23SuppliersAdded": [
+          "estella"
+        ]
       },
       {
         "masterCode": "bz.09",
@@ -21522,7 +21891,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -21552,7 +21922,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -21589,7 +21960,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -21616,7 +21988,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -21645,7 +22018,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -21674,7 +22048,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -21701,7 +22076,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -21728,7 +22104,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -21758,7 +22135,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -21790,7 +22168,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -21817,7 +22196,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -21849,7 +22229,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -21882,7 +22263,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -21912,7 +22294,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -21939,7 +22322,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -21966,7 +22350,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -21999,7 +22384,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -22026,7 +22412,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -22056,7 +22443,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -22089,7 +22477,8 @@
         "phase21BrandsAdded": [
           "brand-deuter"
         ],
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "PRODUCT_ROW_ADDED"
       },
       {
         "masterCode": "bz.32",
@@ -22125,7 +22514,8 @@
         "phase21BrandsAdded": [
           "brand-staedtler"
         ],
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -22156,7 +22546,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -22185,7 +22576,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -22225,7 +22617,8 @@
         "phase21BrandsAdded": [
           "brand-staedtler"
         ],
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "PRODUCT_ROW_ADDED"
       },
       {
         "masterCode": "bz.36",
@@ -22254,7 +22647,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -22327,6 +22721,10 @@
           "brand-lamborghini-trattori",
           "brand-hurlimann",
           "brand-gregoire"
+        ],
+        "phase23Status": "SUPPLIER_ADDED_NO_PART_NUMBER",
+        "phase23SuppliersAdded": [
+          "yanmar-europe"
         ]
       },
       {
@@ -22357,7 +22755,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -22386,7 +22785,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -22413,7 +22813,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -22442,7 +22843,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -22469,7 +22871,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -22502,7 +22905,8 @@
         "phase21BrandsAdded": [
           "brand-paulmann"
         ],
-        "phase22Status": "PRODUCT_ROW_ADDED"
+        "phase22Status": "PRODUCT_ROW_ADDED",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -22529,7 +22933,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -22556,7 +22961,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -22585,7 +22991,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -22612,7 +23019,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -22639,7 +23047,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -22666,7 +23075,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -22695,7 +23105,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -22722,7 +23133,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -22749,7 +23161,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -22778,7 +23191,8 @@
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -23934,7 +24348,8 @@
         ],
         "website": "https://www.deuter.com/de-de/impressum/",
         "catalog": {
-          "status": "NOT_RETRIEVED"
+          "status": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "article": "4046051185576"
         },
         "distributors": [],
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
@@ -23944,7 +24359,8 @@
         "sourceDate": "2026-12-01",
         "gaps": [
           "No article number or GTIN was retrieved. Production partners were not named.",
-          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED."
+          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED.",
+          "Phase 23 stored Aircontact Core 50+10. The 13-digit number is in the title and URL. The body does not label it EAN. The catalogue is not fully parsed."
         ]
       },
       {
@@ -23960,7 +24376,8 @@
         ],
         "website": "https://www.staedtler.com/de/de/entdecken/staedtler-zahlen-und-fakten/",
         "catalog": {
-          "status": "NOT_RETRIEVED"
+          "status": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "article": "120-2BK10D"
         },
         "distributors": [],
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
@@ -23970,7 +24387,8 @@
         "sourceDate": "2026-12-01",
         "gaps": [
           "No article number or GTIN was retrieved. The facts page is not a parsed catalogue.",
-          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED."
+          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED.",
+          "Phase 23 stored article 120-2BK10D. No GTIN. The catalogue is not fully parsed."
         ]
       },
       {
@@ -23994,7 +24412,8 @@
         "sourceUrl": "https://www.lindner-traktoren.at/de-at/impressum",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "Lintrac, Unitrac and Geotrac are trademarks on the imprint. No year range and no part number were printed."
+          "Lintrac, Unitrac and Geotrac are trademarks on the imprint. No year range and no part number were printed.",
+          "The parts shop prints article numbers, but the German and English pages disagree on which models they fit and on made in Europe versus made in France. Those articles were not stored. The detailed parts list needs a Mein Lindner account and was not opened."
         ],
         "modelEvidence": [
           {
@@ -24011,6 +24430,75 @@
             "series": "Geotrac",
             "evidence": "TRADEMARK_ON_IMPRINT",
             "fitment": "NOT_STATED"
+          },
+          {
+            "series": "Geotrac",
+            "models": [
+              "Geotrac 50",
+              "Geotrac 60",
+              "Geotrac 63",
+              "Geotrac 63 Alpin",
+              "Geotrac 64",
+              "Geotrac 64 ep",
+              "Geotrac 65",
+              "Geotrac 70",
+              "Geotrac 73",
+              "Geotrac 73 Alpin",
+              "Geotrac 74",
+              "Geotrac 74 ep",
+              "Geotrac 75 A",
+              "Geotrac 80",
+              "Geotrac 83",
+              "Geotrac 83T",
+              "Geotrac 84",
+              "Geotrac 84 ep",
+              "Geotrac 84 ep PRO",
+              "Geotrac 85",
+              "Geotrac 93",
+              "Geotrac 94",
+              "Geotrac 94 ep",
+              "Geotrac 100",
+              "Geotrac 103",
+              "Geotrac 104 ep",
+              "Geotrac 114",
+              "Geotrac 114 ep",
+              "Geotrac 124",
+              "Geotrac 134 ep"
+            ],
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED",
+            "fitment": "MODEL_NAMES_ONLY",
+            "sourceUrl": "https://www.lindner-traktoren.at/de-at/service-kontakt/ersatzteile"
+          },
+          {
+            "series": "1000er",
+            "models": [
+              "Lindner 1048 A",
+              "Lindner 1048 N",
+              "Lindner 1055 A",
+              "Lindner 1055 N",
+              "Lindner 1065 A",
+              "Lindner 1065 N",
+              "Lindner 1450 A",
+              "Lindner 1500 A",
+              "Lindner 1500 Alpin",
+              "Lindner 1500 N",
+              "Lindner 1600 A-40",
+              "Lindner 1600 N-40",
+              "Lindner 1600 Alpin",
+              "Lindner 1600 N",
+              "Lindner 1650 A",
+              "Lindner 1650 N",
+              "Lindner 1650 A-40",
+              "Lindner 1700 A",
+              "Lindner 1700 N",
+              "Lindner 1750 A-40",
+              "Lindner 1750 N-40"
+            ],
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED",
+            "fitment": "MODEL_NAMES_ONLY",
+            "sourceUrl": "https://www.lindner-traktoren.at/de-at/service-kontakt/ersatzteile"
           }
         ]
       },
@@ -24035,7 +24523,8 @@
         "sourceUrl": "https://www.zetor.com/zetor-major",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "MAJOR HS 80 is named in use stories. No OEM part number. The 13 July 2026 news says Brno production is ending. Spare parts stay in Brno without a new street."
+          "MAJOR HS 80 is named in use stories. No OEM part number. The 13 July 2026 news says Brno production is ending. Spare parts stay in Brno without a new street.",
+          "Phase 23 opened the spare-parts page. No OEM number was printed. The parts portal was not logged into."
         ],
         "modelEvidence": [
           {
@@ -24045,6 +24534,15 @@
             "transmission": "MAJOR CL: reversing four-ratio synchronised gearbox with three ranges.",
             "fitment": "NO_PART_NUMBER",
             "sourceUrl": "https://www.zetor.com/zetor-major"
+          },
+          {
+            "series": "UR I, UR II and UR III",
+            "models": "NOT_LISTED_ON_THE_SPARE_PARTS_PAGE",
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED",
+            "fitment": "NO_PART_NUMBER",
+            "sourceUrl": "https://www.zetor.com/spare-parts",
+            "note": "The page says original spare parts exist for these unified ranges and claims more than 22,000 parts. It prints no part number."
           }
         ]
       },
@@ -24167,6 +24665,64 @@
         "gaps": [
           "Named on the SDF brands page next to the tractor brands. The page does not describe the machines. No imprint or part number was opened."
         ]
+      },
+      {
+        "id": "brand-yanmar",
+        "brandName": "Yanmar",
+        "brandOwner": "Yanmar Co Ltd, named on the Europe page; Japanese legal form not printed there",
+        "manufacturer": "Yanmar Co Ltd, named on the Europe page; Japanese legal form not printed there",
+        "originCountry": "JP",
+        "brandOwnerCountry": "JP",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.yanmar.com/eu/about/company/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "yanmar-europe",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.yanmar.com/eu/about/company/",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "No named tractor model and no OEM part number were opened. Compact-tractor assembly in Almere is not a production country for every model. The Japanese company was not given its own imprint in this phase."
+        ],
+        "locationFields": {
+          "brandOriginCountry": "JP",
+          "manufacturerLegalCountry": "NOT_SEPARATELY_VERIFIED",
+          "supplierLegalCountry": "NL"
+        }
+      },
+      {
+        "id": "brand-estella",
+        "brandName": "ESTELLA",
+        "brandOwner": "ESTELLA Ateliers – Die besondere Bettwäsche GmbH",
+        "manufacturer": "ESTELLA Ateliers – Die besondere Bettwäsche GmbH",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.08"
+        ],
+        "website": "https://www.estella.de/impressum/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "estella",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.estella.de/impressum/",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "No article number was retrieved. The page is a manufacturer imprint and a consumer shop. Wholesale terms were not printed."
+        ],
+        "locationFields": {
+          "brandOriginCountry": "DE",
+          "manufacturerLegalCountry": "DE",
+          "supplierLegalCountry": "DE"
+        }
       }
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -24179,7 +24735,8 @@
     "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
     "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
     "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
-    "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
+    "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+    "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -24192,5 +24749,6 @@
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
-  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
 }

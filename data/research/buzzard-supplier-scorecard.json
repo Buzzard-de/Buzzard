@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-scorecard.research.v22",
+  "schema": "buzzard.supplier-scorecard.research.v23",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
@@ -3572,6 +3572,56 @@
         "evidence": "The company page says the brand has a strong family bond. It also names new partners."
       },
       "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "yanmar-europe",
+      "priority": "B",
+      "priorityReason": "The official Europe page identifies the Dutch group company and says it assembles compact tractors.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The page uses the words family values. It does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "estella",
+      "priority": "B",
+      "priorityReason": "The official imprint and the same page call the company a German bedding manufacturer.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint names a managing director. It does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not a score."
     }
   ],
   "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
@@ -3596,5 +3646,6 @@
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
-  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
 }

@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v22",
+  "schema": "buzzard.supplier-country-coverage.research.v23",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -10372,11 +10372,17 @@
           "supplierId": "dibella",
           "presenceStatus": "VERIFIED",
           "note": "Dibella GmbH, Hamalandstraße 111, Bocholt. Legal entity, not the unnamed NRW warehouse."
+        },
+        {
+          "supplierId": "estella",
+          "presenceStatus": "VERIFIED",
+          "note": "ESTELLA Ateliers, Josef-Kühnl-Weg 1–3, Neustadt a. d. Aisch. Legal entity. Not a warehouse."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 12 legal-entity evidence only. This is not a warehouse."
+        "Phase 12 legal-entity evidence only. This is not a warehouse.",
+        "Phase 23 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -19848,11 +19854,17 @@
           "supplierId": "kramp",
           "presenceStatus": "VERIFIED",
           "note": "Kramp Nederland B.V., Breukelaarweg 33, Varsseveld. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "yanmar-europe",
+          "presenceStatus": "VERIFIED",
+          "note": "Yanmar Europe B.V., Brugplein 11, Almere. Legal entity. The 5,000 square metre warehouse claim is not a separate street."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 10 legal-entity evidence only. This is not a warehouse."
+        "Phase 10 legal-entity evidence only. This is not a warehouse.",
+        "Phase 23 legal-entity evidence only. The warehouse claim stays NOT_VERIFIED."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -35876,5 +35888,6 @@
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
-  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
 }

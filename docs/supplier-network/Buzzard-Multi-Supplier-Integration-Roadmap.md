@@ -177,3 +177,7 @@ Four manufacturer websites were read. No API, XML, CSV or EDI file was retrieved
 ## Phase 22 addition — 01 December 2026, 19:05 Europe/Berlin
 
 Official tractor and product pages were read in public. No parts portal login was created. No adapter was generated.
+
+## Phase 23 addition — 01 December 2026, 19:15 Europe/Berlin
+
+Public company and product pages were read. The Lindner Mein Lindner parts list and the Zetor portal were not opened. No adapter was generated.

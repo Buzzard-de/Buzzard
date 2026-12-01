@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 22, 01 December 2026, 19:05 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 23, 01 December 2026, 19:15 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -201,3 +201,8 @@ Four manufacturers were added from their own pages: KNIPEX-Werk C. Gustav Putsch
 ## Phase 22 addition — 01 December 2026, 19:05 Europe/Berlin
 
 Lindner in Kundl, Zetor in Brno and Antonio Carraro in Campodarsego were added from their own pages. SAME, Lamborghini Trattori, Hürlimann and Grégoire are named on the SDF brands page and have no supplier ID. The ZETOR MAJOR page names MAJOR HS 80 and a 75.3 HP four-cylinder core. No tractor part number was stored. KNIPEX article 87 01 250 and Paulmann article 94471 were stored. No GTIN was added. The Italy agricultural cell is now a legal-entity record. Warehouse-verified cells stay at zero. EU presence counts: NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.
+
+
+## Phase 23 addition — 01 December 2026, 19:15 Europe/Berlin
+
+Yanmar Europe B.V. in Almere was added as a Japanese-origin group company. The page says compact tractors are assembled there. No model and no part number were printed. Estella in Neustadt an der Aisch was added from its imprint as a bedding manufacturer. deuter Aircontact Core 50+10 and STAEDTLER Noris article 120-2BK10D were stored. The Lindner parts shop was opened in German and English. The two languages disagree on fitment, so no Lindner article was stored. The official Lindner parts page lists Geotrac and 1000-series model names without article numbers. Zetor's spare-parts page names the UR I, UR II and UR III ranges and prints no part number. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.

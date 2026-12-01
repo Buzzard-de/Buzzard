@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v22",
+  "schema": "buzzard.supplier-research-gaps.v23",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -110,6 +110,10 @@
     {
       "id": "G23",
       "text": "Phase 22 added Lindner, Zetor and Antonio Carraro, and named SAME, Lamborghini Trattori, Hürlimann and Grégoire from the SDF brands page without supplier IDs. One KNIPEX article and one Paulmann article were stored. No GTIN and no tractor part number were added. deuter and STAEDTLER catalogues stay unretrieved. Household and home-textile operator counts were not increased. Brno spare parts and the Lindner innovation centre have no warehouse street. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G24",
+      "text": "Phase 23 added Yanmar Europe B.V. and Estella. deuter article 4046051185576 and STAEDTLER article 120-2BK10D were stored. Lindner shop articles 3007769, 3007770, 3007793, 3007983 and 5184003601 were not stored because the German and English pages disagree on fitment and on Europe versus France. No tractor OEM part number was stored. Zetor, Antonio Carraro, SAME, Lamborghini Trattori, Hürlimann and Grégoire still have no part number. Steyr, Ursus, Mahindra, MTZ, YTO and LOVOL were not opened. The Almere warehouse claim has no separate street. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -125,5 +129,6 @@
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
-  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
 }

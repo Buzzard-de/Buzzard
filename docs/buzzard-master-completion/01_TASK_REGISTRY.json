@@ -165,8 +165,8 @@
       "source": ".github/workflows/ci.yml",
       "testFile": "",
       "testCommand": "workflow inspection; gh pr checks 515 previously reported no checks",
-      "testResult": "PR 515 still has no checks. The quality workflow on this branch now triggers on every pull_request and still pushes only on main.",
-      "evidence": "ci.yml quality job is lint, typecheck, test:unit:ci, next build, render preflight, and security check. No deploy job and no new secret. The change is on this head, so it does not attach a check to PR 515 until that pull request contains the workflow.",
+      "testResult": "PR 518 quality check succeeded on 1c39c221 (run 46740832321, 21:43-21:45 Europe/Berlin). PR 515 still has no checks.",
+      "evidence": "ci.yml quality job is lint, typecheck, test:unit:ci, next build, render preflight, and security check. No deploy job and no new secret. The workflow ran for this pull request because its head contains the pull_request trigger. PR 515 does not contain that edit.",
       "remainingGap": "PR 515 base is cursor/save-three-day-records-c293 and its head does not contain this workflow edit.",
       "externalDependency": "",
       "nextAction": "Do not retarget PR 515 onto main and do not merge it"

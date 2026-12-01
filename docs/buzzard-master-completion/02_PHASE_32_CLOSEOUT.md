@@ -8,6 +8,7 @@ Times are Europe/Berlin on 1 December 2026.
 
 - Branch: `cursor/phase-32-test-recovery-c293`.
 - Baseline commit: `40f6a24b62eb8800cc7e761030117be485a231d1` ("Stabilize the Phase 32 test baseline without opening sales.").
+- Closeout implementation commit: `a4679da5a249c364be416e54b5e3a121ea719638`.
 - That commit is a descendant of Phase 31 `05023ee1` and of PR #515.
 - PR #518 is OPEN. Base is `cursor/237-morning-status-c293`. It is stacked on PR #515.
 - The working tree was clean before this closeout. No reset was used.

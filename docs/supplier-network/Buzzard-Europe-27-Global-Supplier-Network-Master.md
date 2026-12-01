@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 24, 01 December 2026, 19:20 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 25, 01 December 2026, 19:35 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -211,3 +211,8 @@ Yanmar Europe B.V. in Almere was added as a Japanese-origin group company. The p
 ## Phase 24 addition — 01 December 2026, 19:20 Europe/Berlin
 
 John Deere part AL213203 is stored with the fitment sentence printed on the same German parts page. LVB25110 was not stored. CNH Österreich GmbH is the named operator of the Steyr agriculture site. The German and English imprints do not name the same managing director. The homepage names IMPULS CVT and SPEZIAL F CVT and says the tractors are from Austria. Mahindra & Mahindra Ltd. is named on the Indian tractor contact page. The about page calls the brand Indian and does not name a European model or a part number. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.
+
+
+## Phase 25 addition — 01 December 2026, 19:35 Europe/Berlin
+
+Three John Deere parts were added from German public pages: AL151508, BSJ10455 and combine filter HXE11090. AL213203 was not changed. Steyr kit 73332256 was taken from the Polish genuine-parts table, including the printed CVT order 6185 do 6170. BAŞAK Traktör was added from its about page. No register number, no warehouse and no Basak part number were printed. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.

@@ -185,3 +185,7 @@ Public company and product pages were read. The Lindner Mein Lindner parts list 
 ## Phase 24 addition — 01 December 2026, 19:20 Europe/Berlin
 
 Public pages were read. Mein Lindner, the Zetor portal, CLAAS Parts Doc and Fendt Parts Books were not opened. No adapter was generated.
+
+## Phase 25 addition — 01 December 2026, 19:35 Europe/Berlin
+
+Public parts pages were read. No portal login was used. No adapter was generated.

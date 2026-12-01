@@ -9,7 +9,8 @@ describe("integration snapshots", () => {
     process.env.BUZZARD_SALES_ENABLED = "0";
     const snap = buildIntegrationSnapshots();
     expect(snap.live).toBe(false);
-    expect(snap.marketplace.channelCount).toBe(10);
+    expect(snap.marketplace.channelCount).toBe(11);
+    expect(snap.marketplace.anyLive).toBe(false);
     expect(snap.hubSeo.ok).toBe(true);
     expect(snap.syntheticJourney.ok).toBe(true);
     expect(snap.shipping.liveShipment).toBe(false);

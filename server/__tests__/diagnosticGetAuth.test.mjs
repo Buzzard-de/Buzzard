@@ -39,7 +39,14 @@ describe("diagnostic GET prefixes", () => {
 
     const health = await api.request("GET", "/api/health");
     expect(health.status).toBe(200);
-    expect(health.json).toEqual({ success: true, ok: true, live: false, isolated: true });
+    expect(health.json).toMatchObject({
+      success: true,
+      ok: true,
+      live: false,
+      isolated: true,
+      adminData: { isolated: true },
+      commercial: { webhooks: { configured: false } },
+    });
     const openDiagnostics = await api.request("GET", "/api/health/diagnostics");
     expect(openDiagnostics.status).toBe(401);
     const diagnostics = await api.request("GET", "/api/health/diagnostics", { token: adminToken });

@@ -158,7 +158,7 @@ describe("Buzzard ordered master phases 6–21", () => {
       }
       if (n === 10) {
         expect(result.evidence.registry.ok).toBe(true);
-        expect(result.evidence.registry.count).toBe(10);
+        expect(result.evidence.registry.count).toBe(11);
         expect(result.evidence.registry.anyLive).toBe(false);
         expect(result.evidence.account.ok).toBe(true);
         expect(result.evidence.listing.ok).toBe(true);
@@ -266,7 +266,7 @@ describe("Buzzard ordered master phases 6–21", () => {
         expect(result.evidence.ok).toBe(true);
         expect(result.evidence.salesEnabled).toBe(false);
         expect(result.evidence.live).toBe(false);
-        expect(result.evidence.channels).toBe(10);
+        expect(result.evidence.channels).toBe(11);
         expect(result.evidence.filingLive).toBe(false);
         expect(result.evidence.hubs).toBe(50);
         expect(result.blockedExternal).toContain("ADM_LIVE_BI");

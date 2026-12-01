@@ -279,7 +279,11 @@ describe("council live speech and media", () => {
     const voiced = session.spoken.filter((clip) => clip.speech);
     expect(voiced).toHaveLength(12);
     expect(new Set(voiced.map((clip) => clip.voiceId)).size).toBe(12);
-    expect(voiced.every((clip) => clip.naturalSpeech && clip.lipSync && clip.is3d === false && clip.assetStatus === "BLOCKED_ASSET" && clip.css === false)).toBe(true);
+    expect(voiced.every((clip) => clip.naturalSpeech && clip.lipSync && clip.css === false)).toBe(true);
+    const pusatClip = voiced.find((clip) => clip.agentId === "pusat");
+    expect(pusatClip.is3d).toBe(true);
+    expect(pusatClip.assetStatus).toBe("PARTIAL");
+    expect(voiced.filter((clip) => clip.agentId !== "pusat").every((clip) => clip.is3d === false && clip.assetStatus === "BLOCKED_ASSET")).toBe(true);
     expect(voiced.every((clip) => clip.voiceModel === TURKISH.file && clip.ownVoice === false && clip.personalAsset === "BLOCKED_ASSET")).toBe(true);
     expect(session.assets).toHaveLength(17);
     expect(session.assets.every((row) => row.personalVoice === "BLOCKED_ASSET" && row.productIsPersonal === false)).toBe(true);

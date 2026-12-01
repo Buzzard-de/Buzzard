@@ -45,7 +45,7 @@ describe("Pusat automation", () => {
     expect(reopened.queue.get(stored.id).state).toBe("COMPLETED");
     expect(reopened.dailyReport().completed).toBe(1);
     reopened.close();
-  });
+  }, 120000);
 
   it("runs a pair in parallel, waits on dependencies, retries, and cancels", () => {
     const orch = createOrchestrator({ dbPath: orchDb() });

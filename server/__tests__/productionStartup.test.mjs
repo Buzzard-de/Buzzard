@@ -110,7 +110,15 @@ describe("production with a complete configuration", () => {
 
     const health = await api.request("GET", "/api/health");
     expect(health.status).toBe(200);
-    expect(health.json).toEqual({ success: true, ok: true, live: false, isolated: true });
+    expect(health.json).toMatchObject({
+      success: true,
+      ok: true,
+      live: false,
+      isolated: true,
+      adminData: { mode: "custom_path", isolated: true },
+      commercial: { webhooks: { configured: false } },
+    });
+    expect(health.json.commercial.webhooks.scopes.every((row) => row.configured === false)).toBe(true);
     expect(health.text).not.toContain(api.root);
     const openDiagnostics = await api.request("GET", "/api/health/diagnostics");
     expect(openDiagnostics.status).toBe(401);
@@ -190,6 +198,9 @@ describe("development configuration", () => {
     expect(res.status).toBe(200);
     expect(api.readStore("admin-users.json").map((user) => user.id).sort()).toEqual(seed.map((entry) => entry.id).sort());
     expect(api.output()).not.toContain(seed[0].password);
-    expect((await api.request("GET", "/api/health", { headers: { Origin: "null" } })).headers.get("access-control-allow-origin")).toBe("null");
+    const nullOrigin = await api.request("GET", "/api/health", { headers: { Origin: "null" } });
+    expect(nullOrigin.headers.get("access-control-allow-origin")).toBeNull();
+    const local = await api.request("GET", "/api/health", { headers: { Origin: "http://localhost:3000" } });
+    expect(local.headers.get("access-control-allow-origin")).toBe("http://localhost:3000");
   }, 90_000);
 });

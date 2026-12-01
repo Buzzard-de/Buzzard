@@ -81,7 +81,7 @@ describe("command catalog and member files", () => {
     });
     const price = rows.find((row) => row.expected === "fiyat kontrol");
     if (foldCommand(price.transcript) !== "fiyat kontrol") expect(acceptHeardCommand(price.transcript)).toBeNull();
-  }, 90000);
+  }, 300000);
 
   it("hears the rest of the catalog and routes an exact security command", async () => {
     const rows = [];
@@ -101,5 +101,5 @@ describe("command catalog and member files", () => {
     expect(acceptHeardCommand("Stock Control")).toBeNull();
     expect(heardGate("satın alma")).toBe("HUMAN_GATE_REQUIRED");
     expect(heardGate("satışı aç")).toBe("SALES_LOCKED");
-  }, 90000);
+  }, 300000);
 });

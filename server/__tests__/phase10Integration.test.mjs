@@ -19,7 +19,7 @@ describe("phase 10 marketplace integration", () => {
     process.env.BUZZARD_SALES_ENABLED = "0";
     const evidence = runPhase10Evidence();
     expect(evidence.code).not.toBe("REFUSED_PRODUCTION_DB");
-    expect(evidence.registry.count).toBe(10);
+    expect(evidence.registry.count).toBe(11);
     expect(evidence.account.unknownCode).toBe("CHANNEL_UNKNOWN");
     expect(evidence.listing.invalidAccepted).toBe(false);
     expect(evidence.listing.mappedSku).toBe("AMZ-PHASE10-SYN-001");

@@ -1,5 +1,5 @@
 {
-  "agent_count": 55,
+  "agent_count": 58,
   "categories": [
     {
       "category_id": "CATEGORY_01",
@@ -99,7 +99,7 @@
     {
       "category_id": "CATEGORY_20",
       "buzzard_id": "cat-20",
-      "name": "Landwirtschaft & Agrar"
+      "name": "Traktoren, Landmaschinen und Geräte"
     },
     {
       "category_id": "CATEGORY_21",
@@ -265,6 +265,21 @@
       "category_id": "CATEGORY_53",
       "buzzard_id": "cat-53",
       "name": "Luxus, Sammlerstücke & Wertvolles"
+    },
+    {
+      "category_id": "CATEGORY_54",
+      "buzzard_id": "cat-54",
+      "name": "Reifen und Felgen"
+    },
+    {
+      "category_id": "CATEGORY_55",
+      "buzzard_id": "cat-55",
+      "name": "Baumaschinen und Ersatzteile"
+    },
+    {
+      "category_id": "CATEGORY_56",
+      "buzzard_id": "cat-56",
+      "name": "Nutztierhaltung & Viehzucht"
     },
     {
       "category_id": "CATEGORY_42",

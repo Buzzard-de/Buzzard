@@ -3226,7 +3226,7 @@
     {
       "id": "cat-05",
       "menu_order": 5,
-      "name": "Automotive und motorisierte Fahrzeuge",
+      "name": "Automotive & Kfz",
       "slug": "automotive",
       "url": "/kategorie/automotive",
       "level": 1,
@@ -8442,7 +8442,7 @@
       "master_code": "bz.01",
       "master_slug": "automotive-kfz",
       "master_name": "Automotive & Kfz",
-      "master_synced_at": "2026-08-20T17:14:29+00:00"
+      "master_synced_at": "2026-12-01T19:09:59+00:00"
     },
     {
       "id": "cat-06",
@@ -39967,7 +39967,7 @@
     "source": "data/taxonomy/buzzard_master_48_main_categories_de.json",
     "master_main_categories": 48,
     "shop_main_categories": 56,
-    "synced_at": "2026-08-20T17:14:29+00:00",
+    "synced_at": "2026-12-01T19:09:59+00:00",
     "mapped_master_codes": [
       "bz.01",
       "bz.02",

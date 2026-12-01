@@ -2307,8 +2307,8 @@
       "slug": "16-reifen",
       "shop_root_id": "cat-05",
       "shop_l2_id": "cat-05-05",
-      "shop_l2_name": "Reifen & Felgen",
-      "shop_l2_slug": "reifen-und-felgen",
+      "shop_l2_name": null,
+      "shop_l2_slug": null,
       "subcategory_count": 9,
       "l3_count": 11,
       "competitor_coverage": {
@@ -2453,8 +2453,8 @@
       "slug": "17-felgen",
       "shop_root_id": "cat-05",
       "shop_l2_id": "cat-05-05",
-      "shop_l2_name": "Reifen & Felgen",
-      "shop_l2_slug": "reifen-und-felgen",
+      "shop_l2_name": null,
+      "shop_l2_slug": null,
       "subcategory_count": 9,
       "l3_count": 10,
       "competitor_coverage": {

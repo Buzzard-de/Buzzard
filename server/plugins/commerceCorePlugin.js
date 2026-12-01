@@ -275,6 +275,38 @@ module.exports = {
       });
     });
 
+    app.post("/api/commerce/orders/:id/cancel", (req, res) => {
+      const credential = commerce.assertCommerceCredential(req);
+      if (!credential || credential.blocked) {
+        return res.status(401).json({ success: false, errorKey: "auth_required", blocked: true });
+      }
+      const result = commerce.orderService.cancelOrder(req.params.id, {
+        customerId: credential.identity.id,
+        actorId: credential.identity.id,
+        req,
+      });
+      if (result.error) {
+        return res.status(result.status || 403).json({
+          success: false,
+          errorKey: result.error,
+          code: result.code || result.error,
+          refundIssued: false,
+          captured: false,
+          realMoneyMovement: false,
+        });
+      }
+      return res.json({
+        success: true,
+        code: result.code,
+        idempotent: result.idempotent === true,
+        refundIssued: false,
+        captured: false,
+        realMoneyMovement: false,
+        salesEnabled: result.salesEnabled === true,
+        order: result.order,
+      });
+    });
+
     app.get("/api/commerce/orders/:id", (req, res) => {
       const order = commerce.orderService.getOrder(req.params.id, { customerId: req.query.customerId, req });
       if (order.error) return res.status(order.status || 404).json({ success: false, errorKey: order.error });

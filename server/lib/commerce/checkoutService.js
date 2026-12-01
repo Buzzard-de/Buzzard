@@ -276,6 +276,16 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
 
 function completeCheckout(checkoutId, body = {}, ctx = {}) {
   const run = () => {
+    if (require("../salesMode").isEmergencyStop()) {
+      return {
+        error: "EMERGENCY_STOP",
+        code: "EMERGENCY_STOP",
+        status: 403,
+        blocked: true,
+        salesEnabled: false,
+        realMoneyMovement: false,
+      };
+    }
     const checkout = getCheckout(checkoutId, ctx);
     if (checkout.error) return checkout;
     if (checkout.state !== CHECKOUT_STATE.READY) {

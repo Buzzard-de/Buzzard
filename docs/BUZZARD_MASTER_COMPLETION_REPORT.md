@@ -1,0 +1,169 @@
+# Buzzard master completion report
+
+Phases 33–50 were executed on `cursor/phases-33-50-completion-c293`, branched from the verified Phase 32 HEAD `e709d68e17fc0048988c81651b4b9b452f74e930`. Sales remain closed. Nothing was deployed and no pull request was merged.
+
+The final commit is recorded below after this report is committed. The branch name is `cursor/phases-33-50-completion-c293`.
+
+## Phase 32–50 status
+
+| Phase | Name | Status |
+| --- | --- | --- |
+| 32 | Test recovery | COMPLETE |
+| 33 | Sales, orders, and payment safety | COMPLETE |
+| 34 | CI, build, and deployment readiness | COMPLETE |
+| 35 | Supplier and OEM integrations | EXTERNAL_DEPENDENCY |
+| 36 | Product, catalogue, fitment, and GTIN quality | PARTIAL |
+| 37 | Pricing, profit, and VAT | COMPLETE |
+| 38 | Financial reconciliation and tax | PARTIAL |
+| 39 | Logistics and warehouse | EXTERNAL_DEPENDENCY |
+| 40 | Security, privacy, and compliance | PARTIAL |
+| 41 | AI orchestrator and automation | COMPLETE |
+| 42 | Voice, phone, and digital human | EXTERNAL_DEPENDENCY |
+| 43 | Storefront, mobile, and multilingual UX | UNVERIFIED |
+| 44 | Marketplace and country readiness | PARTIAL |
+| 45 | Customer service, email, and marketing | COMPLETE |
+| 46 | Agricultural machinery category preparation | PARTIAL |
+| 47 | Readiness dashboard and data quality | COMPLETE |
+| 48 | Configuration drift, emergency stop, and recovery | PARTIAL |
+| 49 | Fraud, abuse, and anomaly detection | COMPLETE |
+| 50 | Final production readiness gate | COMPLETE as an audit. Launch is not authorized. |
+
+## Phase 32 closeout and remaining issues
+
+Phase 32 stays complete. It is not reopened. Recorded remainders:
+
+- Full Vitest: 2,309 passed, 3 failed, 1 skipped. The three failures are the Phase 1 score, the Phase 1 clean-checkout check, and the lock-release test under suite contention.
+- Phase 1 integrity: BLOCKED. The gitignored `buzzard.db` does not match the checkpoint. It was not deleted or rebaselined.
+- Lock-release test: UNRESOLVED under full-suite contention. It passes alone. The 200-second timeout was reverted.
+- PR #515 quality checks: UNRESOLVED. That pull request's head does not contain the pull-request workflow.
+- Integrity pack `6e9d1926`: BLOCKED. It removes the sales safety gate and was not copied.
+
+PR #518 quality check on `1c39c221` succeeded (Actions run 46740832321). PR #518 and PR #515 stay open.
+
+## What changed in source
+
+- `server/lib/salesMode.js`: `BUZZARD_SALES_GATE_BYPASS` no longer opens sales. `BUZZARD_EMERGENCY_STOP=1` forces sales closed even when the gate would be ready.
+- `server/lib/commerce/orderService.js`: persisted unpaid orders can be cancelled. The cancel is idempotent, writes an audit event, and does not capture or refund. Paid orders stay `REFUND_NOT_LIVE`.
+- `server/plugins/commerceCorePlugin.js`: `POST /api/commerce/orders/:id/cancel` requires a commerce credential.
+- `server/__tests__/adminRouteMatrix.test.mjs`: the cancel route is classified `signed-in`.
+- `server/lib/commerce/checkoutService.js`: emergency stop refuses completion before any order is created.
+- `server/lib/commerce/riskEngine.js`: checkout risk calls `fraudScreen`. A large amount is `REVIEW`. The provider stays non-live and the dry-run checkout is not newly blocked.
+- `server/lib/buzzardNative/core/specialistDispatch.js`: `STOCK_BUY` calls `buyStockBeforeOrder`. An approved dry run still purchases nothing.
+- `server/lib/commerce/taxProvider.js`: tax results say `taxAdvice: false` and `liveService: false`.
+- `server/lib/commerce/shippingProvider.js`: shipping results say `liveCarrier: false`.
+- `server/lib/masterCompletion/readiness.js` and `GET /api/health`: public readiness booleans come from the sales gate, supplier config, marketplace snapshot, held email dispatch, and voice network status. No secret or filesystem path is added.
+- `server/__tests__/phase33SalesSafety.test.mjs` and `server/__tests__/phases33to50Integration.test.mjs`.
+- `docs/buzzard-master-completion/03_PHASE_46_AGRICULTURAL_CATEGORY_PLAN.md`.
+
+## Phase evidence
+
+Times are Europe/Berlin on 1 December 2026.
+
+### Phase 33 — COMPLETE
+
+Starting point: `e709d68e`. The unit-runner bypass can no longer open sales. `POST /api/commerce/orders/:id/cancel` is the order entry point. An unpaid `DRY_RUN` order becomes `CANCELLED` with `refundIssued: false`. A second cancel is `ALREADY_CANCELLED`. A `PAID` order and a `REFUNDED` transition stay `REFUND_NOT_LIVE`. `capturePayment` stays `PAYMENT_NOT_LIVE`.
+
+Tests: `phase33SalesSafety.test.mjs`, `salesChildFlags.test.mjs`, and `items18to33Foundation.test.mjs` — 11 passed. `adminRouteMatrix.test.mjs` — 124 passed, duration 31.91s, started 21:47.
+
+### Phase 34 — COMPLETE
+
+No deploy was run. `ci.yml` still has a quality job and no deploy job. `deploy-pages.yml` sets `NEXT_PUBLIC_SALES_ENABLED` to `"0"` and does not run on pull requests. `deploy-api.yml` does not run on pull requests. The workflow assertion in `phases33to50Integration.test.mjs` passed. Existing production deploy workflows on `main` were not edited and were not executed.
+
+### Phase 35 — EXTERNAL_DEPENDENCY
+
+`submitSupplierOrder` returns `supplier_order_disabled` and `supplierOrderCreated: false` before any supplier HTTP call. `resolveConfig` keeps live import off and dry-run on unless the environment says otherwise. No supplier credential was present and no live OEM response was requested. The internal refusal is verified. Live access is not claimed.
+
+### Phase 36 — PARTIAL
+
+`validateGtin("123")` and `validateGtin("")` fail, and the result has no fitment field. Existing product, supplier, and storefront quality modules already call this validator. No product, vehicle compatibility, or GTIN was invented. Duplicate detection and a full catalogue quality pass were not re-run.
+
+### Phase 37 — COMPLETE
+
+`quotePrice` stays `recommendationOnly`. With supplier cost 40, shipping 6, marketplace fee 4, and return reserve 1, `minimumPrice` is above cost. `applyPriceChange` by `pricing_ai` returns `AI_PRICE_WRITE_DENIED`. Approved pricing rules were not changed.
+
+### Phase 38 — PARTIAL
+
+`calculateTax` for Germany returns rate 19, `dryRun: true`, `taxAdvice: false`, and `liveService: false`. This is a software rate table, not tax advice and not a live tax service. Reconciliation reserves already exist in `server/lib/finance/taxReserves.js` and were not given a new live ledger.
+
+### Phase 39 — EXTERNAL_DEPENDENCY
+
+`calculateShipping` returns `shipmentCreated: false` and `liveCarrier: false`. Carrier adapters already exist and were not pointed at a live carrier. No tracking number was fabricated.
+
+### Phase 40 — PARTIAL
+
+`productionStartup.test.mjs` passed in the combined run at 21:50: authentication still refuses a missing, short, or placeholder JWT secret, a weak administrator password, and payment flags while sales are off. Sanctions screening stays `UNKNOWN` and `clear: false`. No authentication or privacy test was weakened. A new full security review was not run.
+
+### Phase 41 — COMPLETE
+
+`dispatch` for `stock_ai` / `STOCK_BUY` now calls `buyStockBeforeOrder`. Without approval the code is `HUMAN_GATE_REQUIRED`. With `humanApproved: true` the code stays `APPROVED_DRY_RUN`, `purchased` is false, and the purchase gate is `ok: false`. `remainingSoftwareGaps.test.mjs` passed after this connection.
+
+### Phase 42 — EXTERNAL_DEPENDENCY
+
+`internetCallStatus()` still reports `internet: false`. The readiness field `voiceLiveNetwork` is false. Phase 32 already classified the local loopback and the missing Pusat avatar assets. No live STT, TTS, phone, or media account was configured or simulated.
+
+### Phase 43 — UNVERIFIED
+
+No storefront, mobile, or translation file was edited. Browser verification was not run. Existing pages were left as they are, including the approved brand and language configuration.
+
+### Phase 44 — PARTIAL
+
+`snapshot()` reports 11 channels and `anyLive: false`. Every connector is sandbox. Publish stays blocked without an explicit flag and credentials. No channel was marked live. Country VAT and shipping configuration remain the dry-run providers above.
+
+### Phase 45 — COMPLETE
+
+`dispatchEmail()` returns `status: "held"` and `providerCalled: false`. `callProvider()` returns `called: false`. No customer message or campaign was sent.
+
+### Phase 46 — PARTIAL
+
+The plan is `docs/buzzard-master-completion/03_PHASE_46_AGRICULTURAL_CATEGORY_PLAN.md`. The live `cat-20` rename is already on `main`. This branch does not change category ids, retire categories, or apply a new name. Further nomenclature needs a human approval that names the id, both display names, and whether any level-2 id is retired. That approval was not present, so the phase stops there.
+
+### Phase 47 — COMPLETE
+
+`publicReadiness()` is returned by `GET /api/health` as `readiness`. It is computed from `isSalesEnabled`, the sales gate, supplier config, the marketplace snapshot, held email, and voice network status. The integration test asserts sales closed, no live marketplace, no sent email, no live voice network, and supplier dry-run. `productionStartup.test.mjs` still passed with the added field. The object does not include secrets or paths.
+
+### Phase 48 — PARTIAL
+
+`BUZZARD_EMERGENCY_STOP=1` makes `isSalesEnabled()` false and makes `completeCheckout` return `EMERGENCY_STOP` with `realMoneyMovement: false` before it reads a checkout. The default is off, so existing dry-run checkout tests are unchanged. Deployment drift remains in `server/lib/deploymentIdentity.js` and was not re-executed in this pass.
+
+### Phase 49 — COMPLETE
+
+Checkout risk calls the existing `fraudScreen`. An amount of 25000 returns `REVIEW`, `live: false`, and a signal `amount_review`. The dry-run checkout is not blocked by that signal, and payment capture remains `PAYMENT_NOT_LIVE`. No counterattack or external investigation was added.
+
+### Phase 50 — audit complete, launch not authorized
+
+The checks above were executed. The sales lock is closed. The bypass does not open it. The emergency stop closes it. No live order, payment, supplier purchase, carrier shipment, marketplace publish, or customer email was performed. Production readiness is not granted.
+
+## Integration matrix
+
+| Component | Source | Owner | Entry point | Test evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| Sales lock | `server/lib/salesMode.js`, `server/lib/salesSafetyGate.js` | Commerce safety | `isSalesEnabled` | Phase 33 tests, 11 passed | INTERNALLY_INTEGRATED. Live sales closed. |
+| Order cancel | `server/lib/commerce/orderService.js` | Order engine | `POST /api/commerce/orders/:id/cancel` | Phase 33 tests; route matrix 124 passed | INTERNALLY_INTEGRATED. No refund. |
+| Payment capture | `server/lib/commerce/paymentService.js` | Payment boundary | `capturePayment` | Phase 33 capture assertion | Fail-closed. `PAYMENT_NOT_LIVE`. |
+| Release workflows | `.github/workflows/ci.yml`, `deploy-pages.yml`, `deploy-api.yml` | CI | pull request quality job | Workflow assertion passed | Validation only. No deploy from this branch. |
+| Supplier order | `server/lib/commerce/orderService.js`, `server/lib/supplier/realSupplierConnector.js` | Supplier engine | `submitSupplierOrder` | Integration test | EXTERNAL_DEPENDENCY. |
+| GTIN check | `server/lib/supplier/supplierIdentity.js` | Catalogue quality | `validateGtin` | Invalid and empty GTIN rejected | PARTIAL. No fitment invented. |
+| Pricing quote | `server/lib/commerce/pricingIntegration.js` | Pricing engine | `quotePrice`, `applyPriceChange` | AI write denied | INTERNALLY_INTEGRATED. Rules unchanged. |
+| Tax table | `server/lib/commerce/taxProvider.js` | Tax foundation | `calculateTax` via checkout | Germany rate 19, not advice | PARTIAL. Not a live tax service. |
+| Shipping quote | `server/lib/commerce/shippingProvider.js` | Logistics | `calculateShipping` via checkout | `liveCarrier: false` | EXTERNAL_DEPENDENCY for a carrier. |
+| Startup auth | `server` production startup | Security | process boot | `productionStartup.test.mjs` passed | PARTIAL. Existing restrictions preserved. |
+| Sanctions screen | `server/lib/compliance/sanctionsAdapter.js` | Compliance | specialist `SANCTIONS_SCREEN` | `UNKNOWN`, not clear | UNVERIFIED against a live list. |
+| Stock purchase | `server/lib/buzzardNative/core/specialistDispatch.js` | AI orchestrator | `STOCK_BUY` | Approved dry run purchases nothing | INTERNALLY_INTEGRATED. |
+| Voice network | `server/lib/voice/rtcMedia.js` | Voice | `internetCallStatus` | `voiceLiveNetwork: false` | EXTERNAL_DEPENDENCY. |
+| Marketplace registry | `server/lib/marketplace/marketplaceConnectorRegistry.js` | Marketplace | `snapshot` | 11 channels, `anyLive: false` | Sandbox only. |
+| Email dispatch | `server/lib/notificationEngine.js` | Customer communication | `dispatchEmail` | Held, provider not called | INTERNALLY_INTEGRATED. No send. |
+| Readiness | `server/lib/masterCompletion/readiness.js` | Operations | `GET /api/health` | Integration test and production startup | INTERNALLY_INTEGRATED. |
+| Emergency stop | `server/lib/salesMode.js`, `checkoutService.js` | Recovery | `BUZZARD_EMERGENCY_STOP` | Completion refused | INTERNALLY_INTEGRATED. Drift check not re-run. |
+| Fraud screen | `server/lib/finance/bankingAdapter.js` | Risk | `assessCheckoutRisk` | Amount 25000 is `REVIEW` | INTERNALLY_INTEGRATED. No live provider. |
+| Agricultural categories | live `cat-20` on `main` | Catalogue | none on this branch | Plan only | BLOCKED pending human approval for any further rename. |
+
+## External dependencies and approvals
+
+- Supplier, OEM, TecDoc, carrier, marketplace publish, payment, tax-service, voice, and phone accounts are not connected.
+- Phase 46 needs a named human approval before any further category id or name change.
+- Opening sales requires the existing P0 gate, an explicit decision to set `BUZZARD_SALES_ENABLED=1`, and the absence of `BUZZARD_EMERGENCY_STOP`. This report does not do that.
+- PR #515 and PR #518 remain open and unmerged.
+
+## Production readiness
+
+Not ready to launch. The sales lock is closed. The audit found no evidence that would justify opening sales, deploying, or merging.

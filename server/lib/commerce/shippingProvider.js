@@ -35,6 +35,7 @@ function calculateShipping({ methodId = "standard", country = "DE", subtotal = 0
     estimatedDelivery: estimatedDelivery.toISOString().slice(0, 10),
     dryRun: true,
     shipmentCreated: false,
+    liveCarrier: false,
     itemCount,
   };
 }

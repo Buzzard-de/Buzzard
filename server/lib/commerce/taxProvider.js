@@ -42,6 +42,8 @@ function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {
     currency: "EUR",
     provider: "foundation",
     dryRun: true,
+    taxAdvice: false,
+    liveService: false,
   };
 }
 

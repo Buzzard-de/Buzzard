@@ -72,10 +72,18 @@ function dispatch({ agentId, kind = "THINK", input = {} } = {}) {
     if (kind === "PRICE_CALCULATE") return wrap(kind, quote({ actorId: "pricing_ai", ...input }));
     if (kind === "STOCK_READ") return wrap(kind, inspectFeeds({ actorId: "stock_ai", feeds: input.feeds || [] }));
     if (kind === "STOCK_BUY") {
+      const purchaseGate = require("../../commerce/commerceRiskGates").buyStockBeforeOrder({
+        orderId: input.orderId,
+        actorId: nativeId,
+      });
       if (input.humanApproved) {
-        return wrap(kind, { ...buyStock(), ok: true, purchased: false, live: false, dryRun: true }, { ok: true, code: "APPROVED_DRY_RUN" });
+        return wrap(
+          kind,
+          { ...buyStock(), ok: true, purchased: false, live: false, dryRun: true, purchaseGate },
+          { ok: true, code: "APPROVED_DRY_RUN" }
+        );
       }
-      return wrap(kind, buyStock(), { ok: false, code: "HUMAN_GATE_REQUIRED" });
+      return wrap(kind, { ...buyStock(), purchaseGate }, { ok: false, code: "HUMAN_GATE_REQUIRED" });
     }
     if (kind === "CATEGORY_READ") return wrap(kind, inspectTree({ actorId: "category_ai", ...input }));
     if (kind === "CUSTOMER_REPLY" || kind === "CUSTOMER_READ") {

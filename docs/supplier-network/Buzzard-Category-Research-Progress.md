@@ -1,8 +1,8 @@
 # Buzzard category research progress
 
-Phase 29, 01 December 2026, 19:42 Europe/Berlin.
+Phase 30, 01 December 2026, 19:46 Europe/Berlin.
 
-Supplier records: **138**. Brand records: **51**. At least three: **50**. Exactly two: **0** (none). Product rows: **109**. Catalogue GTINs: **9**. Shop second level mapped: **105**. Shop third level mapped: **8**.
+Supplier records: **138**. Brand records: **51**. At least three: **50**. Exactly two: **0** (none). Product rows: **113**. Catalogue GTINs: **9**. Shop second level mapped: **109**. Shop third level mapped: **8**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |

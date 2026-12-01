@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 29, 01 December 2026, 19:42 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 30, 01 December 2026, 19:46 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -236,3 +236,8 @@ BELARUS 2103 parts G 130061, 2103-1109020 and 2103-1205010 were stored from the 
 ## Phase 29 addition — 01 December 2026, 19:42 Europe/Berlin
 
 TORUM 750 air-filter elements AF55318 and AF55024 were stored. 中国一拖集团有限公司 was registered from its contact page without a part number. Mahindra NOVO model names were stored without a part number. No EU cell and no warehouse were added. Presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.
+
+
+## Phase 30 addition — 01 December 2026, 19:46 Europe/Berlin
+
+Three TORUM 785 air-filter rows and BELARUS guard 2103-1200020 were stored. No supplier was added. No EU cell and no warehouse were added. Presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.

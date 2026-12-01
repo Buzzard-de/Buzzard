@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 29, 01 December 2026, 19:42 Europe/Berlin.
+Phase 30, 01 December 2026, 19:46 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -52,3 +52,5 @@ Phase 29, 01 December 2026, 19:42 Europe/Berlin.
 - **G29.** Three BELARUS 2103 parts and two ACROS 550 parts were stored. Lovol has a printed company name and no model-linked part. Sonalika's about page has no OEM number. The earlier conflicts stayed unresolved. No category was added.
 
 - **G30.** Two TORUM 750 filter elements were stored. YTO has a company name and no part number. Mahindra NOVO names were stored without parts. Ursus did not load. JCB, Renault Agriculture, Fortschritt, Sonalika and Lovol still have no model-linked part. Earlier conflicts stayed unresolved. No category was added.
+
+- **G31.** Three TORUM 785 filter rows and one BELARUS 2103 guard were stored. Ursus returned 403. JCB fitment needs a serial number. Renault, Fortschritt, YTO parts, Sonalika parts and LOVOL parts stayed blocked. Earlier conflicts stayed unresolved. No category was added.

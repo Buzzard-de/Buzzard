@@ -558,8 +558,25 @@ function collectHealth() {
 module.exports = {
   register(app) {
     app.get("/api/health", (_req, res) => {
-      const { isolated } = getDataDirInfo();
-      return res.json({ success: true, ok: true, live: false, isolated: isolated === true });
+      const info = getDataDirInfo();
+      const scopes = require("../lib/webhookGate").describeConfiguration().map((row) => ({
+        scope: row.scope,
+        configured: row.configured === true,
+        rejected: row.rejected === true,
+      }));
+      return res.json({
+        success: true,
+        ok: true,
+        live: false,
+        isolated: info.isolated === true,
+        adminData: { mode: info.mode, isolated: info.isolated === true },
+        commercial: {
+          webhooks: {
+            configured: scopes.every((row) => row.configured),
+            scopes,
+          },
+        },
+      });
     });
 
     app.get("/api/health/diagnostics", (req, res) => {

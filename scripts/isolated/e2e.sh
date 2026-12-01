@@ -172,15 +172,25 @@ wait_for() {
 }
 wait_for "$API_URL/api/health" "API (limiter $BUZZARD_E2E_LIMITER)"
 
-# The API that answers must be the one started above, on the throwaway data.
+# The public probe reports only whether storage is under the temporary directory.
+# It does not include the filesystem path. This process check proves the server
+# we started is the one bound to this run's throwaway database.
+api_pid="${pids[0]}"
+if ! tr '\0' '\n' < "/proc/${api_pid}/environ" | grep -Fxq "BUZZARD_DATA_DIR=$ROOT/data" \
+  || ! tr '\0' '\n' < "/proc/${api_pid}/environ" | grep -Fxq "BUZZARD_DB_PATH=$ROOT/catalog.sqlite"; then
+  echo "[isolated-e2e] ABORT: the API process is not using this run's throwaway storage" >&2
+  exit 96
+fi
 if ! curl -fs -m 10 "$API_URL/api/health" | ROOT="$ROOT" node -e '
   let text = "";
   process.stdin.on("data", (chunk) => (text += chunk)).on("end", () => {
     const health = JSON.parse(text);
-    const root = require("fs").realpathSync(process.env.ROOT) + "/";
-    const db = String(health.database?.path || "");
-    const ok = health.adminData?.isolated === true && db.startsWith(root);
-    if (!ok) console.error(`[isolated-e2e] API reports isolated=${health.adminData?.isolated}, database below the run directory=${db.startsWith(root)}`);
+    const ok = health.isolated === true && health.adminData?.isolated === true && health.live !== true;
+    if (!ok) console.error(`[isolated-e2e] API reports isolated=${health.isolated}, adminData.isolated=${health.adminData?.isolated}, live=${health.live}`);
+    if (text.includes("catalog.sqlite") || text.includes(process.env.ROOT || "\0never")) {
+      console.error("[isolated-e2e] API health included a storage path");
+      process.exit(1);
+    }
     process.exit(ok ? 0 : 1);
   });
 '; then

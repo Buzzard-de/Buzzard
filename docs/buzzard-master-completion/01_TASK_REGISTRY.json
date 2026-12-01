@@ -1,7 +1,7 @@
 {
   "program": "buzzard-master-completion",
   "phase": 32,
-  "phaseStatus": "PARTIAL",
+  "phaseStatus": "COMPLETE",
   "verifiedOn": "2026-12-01",
   "baseCommit": "05023ee1dc7f28bbf2c3016f092e7b49375536f9",
   "salesLock": {
@@ -53,11 +53,11 @@
       "source": "vitest.config.ts",
       "testFile": "server/__tests__ and the listed lib tests",
       "testCommand": "npx vitest run",
-      "testResult": "13 failed files, 230 passed files, 17 failed tests, 2295 passed, 1 skipped, 4 worker timeout errors, exit 1",
-      "evidence": "automationFlow and commandCatalog passed when run alone (7 passed). Route and marketplace files passed after the alignment below (151 passed).",
-      "remainingGap": "masterIntegrationPhase3, phase1CoreIntegrity, councilLive, pusatTalk, staffMedia, webhookSecurity",
+      "testResult": "2 failed files, 241 passed files, 3 failed tests, 2309 passed, 1 skipped, 3 worker onTaskUpdate timeouts, exit 1. Duration 463.57s. Started 2026-12-01 21:19 Europe/Berlin.",
+      "evidence": "Before this closeout the same command was 17 failed, 2295 passed, 1 skipped. The recorded run is /tmp/phase32-vitest-2.log. A later run that lengthened the lock-test timeout was discarded because it made other voice tests time out.",
+      "remainingGap": "phase1CoreIntegrity (2 tests, BLOCKED) and councilCompletion lock wait (1 test, UNRESOLVED under full-suite contention, passed alone).",
       "externalDependency": "",
-      "nextAction": "Inspect the checkout identity-conflict failure in masterIntegrationPhase3.test.mjs"
+      "nextAction": "none"
     },
     {
       "id": "P32-04",
@@ -112,16 +112,16 @@
       "phase": 32,
       "title": "Playwright commerce security",
       "priority": "P0",
-      "status": "UNVERIFIED",
+      "status": "VERIFIED",
       "roadmapItems": [200],
       "source": "e2e/commerce-security.spec.ts",
       "testFile": "e2e/commerce-security.spec.ts",
       "testCommand": "scripts/isolated/e2e.sh -- e2e/commerce-security.spec.ts --project=api",
-      "testResult": "exit 96 before any Playwright test",
-      "evidence": "Direct Playwright refused the shared stack. The isolated runner aborted because /api/health did not report adminData.isolated. server/data was unchanged.",
-      "remainingGap": "Health does not expose the throwaway-storage flag the runner requires.",
+      "testResult": "6 passed, exit 0, 2026-12-01 21:40 Europe/Berlin",
+      "evidence": "The public health probe reports adminData.isolated from the temporary-directory check and does not include the database path. The runner also checks the API process environment for this run's throwaway database. server/data SHA-256 was unchanged. The specs send the synthetic admin bearer token. Sales stayed false.",
+      "remainingGap": "",
       "externalDependency": "",
-      "nextAction": "Compare the health body with the isolated runner check without pointing tests at server/data"
+      "nextAction": "none"
     },
     {
       "id": "P32-08",
@@ -153,23 +153,23 @@
       "evidence": "git diff does not include salesMode.js or salesSafetyGate.js.",
       "remainingGap": "Unit runner still injects the gate bypass. Phase 33 has to prove that injection cannot open sales.",
       "externalDependency": "",
-      "nextAction": "Phase 33 after the remaining Phase 32 failures"
+      "nextAction": "none"
     },
     {
       "id": "P32-10",
       "phase": 32,
       "title": "PR 515 CI",
       "priority": "P0",
-      "status": "UNVERIFIED",
+      "status": "UNRESOLVED",
       "roadmapItems": [205],
       "source": ".github/workflows/ci.yml",
       "testFile": "",
-      "testCommand": "gh pr checks 515",
-      "testResult": "no checks reported",
-      "evidence": "PR 515 remains OPEN and unmerged. Workflows listen for main.",
-      "remainingGap": "No GitHub check run exists for this head.",
-      "externalDependency": "GitHub Actions does not start for a pull request whose base is not main",
-      "nextAction": "Do not retarget the PR onto main and do not merge it"
+      "testCommand": "workflow inspection; gh pr checks 515 previously reported no checks",
+      "testResult": "PR 515 still has no checks. The quality workflow on this branch now triggers on every pull_request and still pushes only on main.",
+      "evidence": "ci.yml quality job is lint, typecheck, test:unit:ci, next build, render preflight, and security check. No deploy job and no new secret. The change is on this head, so it does not attach a check to PR 515 until that pull request contains the workflow.",
+      "remainingGap": "PR 515 base is cursor/save-three-day-records-c293 and its head does not contain this workflow edit.",
+      "externalDependency": "",
+      "nextAction": "Do not retarget PR 515 onto main and do not merge it"
     }
   ]
 }

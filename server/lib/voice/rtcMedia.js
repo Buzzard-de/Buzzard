@@ -16,7 +16,14 @@ function waitGather(pc) {
   });
 }
 
-async function exchange(payload) {
+function mediaBytes(input) {
+  if (Buffer.isBuffer(input)) return input;
+  if (input && Buffer.isBuffer(input.wav)) return input.wav;
+  if (input && Buffer.isBuffer(input.payload)) return input.payload;
+  return null;
+}
+
+async function exchangePayload(payload) {
   const left = new RTCPeerConnection({ iceServers: [] });
   const right = new RTCPeerConnection({ iceServers: [] });
   const track = new MediaStreamTrack({ kind: "audio" });
@@ -64,6 +71,7 @@ async function exchange(payload) {
     dtls: left.connectionState === "connected",
     srtp: Boolean(received && received.length),
     packets: received ? 1 : 0,
+    bytes: received ? received.length : 0,
     payload: received ? received.toString("utf8") : null,
     network: "LOOPBACK",
     internet: false,
@@ -76,10 +84,45 @@ async function exchange(payload) {
   return result;
 }
 
+async function exchange(input) {
+  const wav = mediaBytes(input);
+  if (!wav || wav.length < 1) {
+    return {
+      ok: false,
+      mediaVerified: false,
+      bytes: 0,
+      liveNetwork: false,
+      internet: false,
+      network: "LOOPBACK",
+      ice: { configured: false, state: null },
+      turn: false,
+      paid: false,
+    };
+  }
+  const result = await exchangePayload(wav);
+  return {
+    ...result,
+    mediaVerified: result.ok === true && result.internet === false && result.bytes === wav.length,
+    liveNetwork: result.internet === true,
+    ice: { configured: false, state: result.ice },
+  };
+}
+
+async function reconnect(input) {
+  const wav = mediaBytes(input);
+  if (!wav || wav.length < 1) return { ok: false, reconnected: false, internet: false, liveNetwork: false };
+  const result = await loopbackMedia({ payload: wav, reconnect: true });
+  return {
+    ...result,
+    reconnected: result.ok === true && result.reconnect === true && result.internet === false,
+    liveNetwork: result.internet === true,
+  };
+}
+
 async function loopbackMedia({ payload = Buffer.from("buzzard-pcm-frame"), reconnect = false } = {}) {
-  const first = await exchange(payload);
+  const first = await exchangePayload(payload);
   if (!reconnect) return first;
-  const second = await exchange(Buffer.from(`${payload.toString("utf8")}-again`));
+  const second = await exchangePayload(Buffer.from(`${payload.toString("utf8")}-again`));
   return { ...first, reconnect: second.ok === true, second };
 }
 
@@ -383,4 +426,4 @@ async function localTurnProbe() {
   };
 }
 
-module.exports = { loopbackMedia, twoProcessMedia, gatherCandidates, internetCallStatus, localTurnProbe };
+module.exports = { exchange, reconnect, loopbackMedia, twoProcessMedia, gatherCandidates, internetCallStatus, localTurnProbe };

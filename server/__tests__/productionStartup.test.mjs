@@ -110,7 +110,15 @@ describe("production with a complete configuration", () => {
 
     const health = await api.request("GET", "/api/health");
     expect(health.status).toBe(200);
-    expect(health.json).toEqual({ success: true, ok: true, live: false, isolated: true });
+    expect(health.json).toMatchObject({
+      success: true,
+      ok: true,
+      live: false,
+      isolated: true,
+      adminData: { mode: "custom_path", isolated: true },
+      commercial: { webhooks: { configured: false } },
+    });
+    expect(health.json.commercial.webhooks.scopes.every((row) => row.configured === false)).toBe(true);
     expect(health.text).not.toContain(api.root);
     const openDiagnostics = await api.request("GET", "/api/health/diagnostics");
     expect(openDiagnostics.status).toBe(401);

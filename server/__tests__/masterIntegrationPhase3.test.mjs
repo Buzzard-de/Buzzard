@@ -85,8 +85,9 @@ describe("master integration phase 3", () => {
     expect(missing.code).toBe("PRODUCT_NOT_FOUND");
 
     const product = sellableProduct(productService);
-    const cart = cartService.createCart({ sessionId: `p3-id-${product.sku}` });
-    expect(cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1 }).items.length).toBe(1);
+    const customerId = `cust-${product.sku}`;
+    const cart = cartService.createCart({ sessionId: `p3-id-${product.sku}`, customerId });
+    expect(cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1, customerId }).items.length).toBe(1);
     productSot.upsertIdentityMap({
       sourceSystem: "A",
       sourceId: `conflict-${product.id}`,
@@ -95,11 +96,15 @@ describe("master integration phase 3", () => {
       collisionStatus: "CONFIRMED",
       confidence: 0.2,
     });
-    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
+    const guest = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
+    expect(guest.error).toBe("auth_required");
+    expect(guest.blocked).toBe(true);
+    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, customerId, orderType: "DRY_RUN" });
+    expect(chk.id).toBeTruthy();
     const validated = checkoutService.validateCheckout(chk.id, {
       billingAddress: address,
       shippingAddress: address,
-    });
+    }, { customerId });
     expect(validated.code).toBe("PRODUCT_IDENTITY_CONFLICT");
   });
 
@@ -123,18 +128,19 @@ describe("master integration phase 3", () => {
     const checkoutService = await import("../lib/commerce/checkoutService.js");
     const orderService = await import("../lib/commerce/orderService.js");
     const product = sellableProduct(productService);
-    const cart = cartService.createCart({ sessionId: `p3-ck-${product.sku}` });
-    cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1 });
-    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
+    const customerId = `cust-${product.sku}`;
+    const cart = cartService.createCart({ sessionId: `p3-ck-${product.sku}`, customerId });
+    cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1, customerId });
+    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, customerId, orderType: "DRY_RUN" });
     const validated = checkoutService.validateCheckout(chk.id, {
       billingAddress: address,
       shippingAddress: address,
       shippingMethod: "standard",
-    });
+    }, { customerId });
     expect(validated.state).toBe("READY");
     expect(validated.salesEnabled).toBe(false);
 
-    const first = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3" });
+    const first = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3", customerId });
     expect(first.order?.id).toBeTruthy();
     expect(first.payment.captured).toBe(false);
     expect(first.payment.mode).toBe("DRY_RUN");
@@ -143,18 +149,18 @@ describe("master integration phase 3", () => {
     expect(first.order.status).not.toBe("PAID");
 
     productService.updateProduct(product.id, { price: 99.99 }, { actorId: "phase3" });
-    const stored = orderService.getOrder(first.order.id);
+    const stored = orderService.getOrder(first.order.id, { customerId });
     expect(stored.items[0].priceSnapshot).toBe(21.5);
     expect(stored.items[0].productSnapshot.title).toBe("Phase 3 sellable product");
 
-    const replay = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3" });
+    const replay = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3", customerId });
     expect(replay.idempotencyReplay).toBe(true);
     expect(replay.order.id).toBe(first.order.id);
 
     const conflict = checkoutService.completeCheckout(chk.id, {
       idempotencyKey: `idem-${product.sku}`,
       capture: true,
-    }, { actorId: "phase3" });
+    }, { actorId: "phase3", customerId });
     expect(conflict.code).toBe("ORDER_IDEMPOTENCY_CONFLICT");
   });
 
@@ -171,16 +177,17 @@ describe("master integration phase 3", () => {
     expect(capture.captured).toBe(false);
 
     const product = sellableProduct(productService);
+    const customerId = `cust-${product.sku}`;
     const cartService = await import("../lib/commerce/cartService.js");
     const checkoutService = await import("../lib/commerce/checkoutService.js");
-    const cart = cartService.createCart({ sessionId: `p3-stt-${product.sku}` });
-    cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1 });
-    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
+    const cart = cartService.createCart({ sessionId: `p3-stt-${product.sku}`, customerId });
+    cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1, customerId });
+    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, customerId, orderType: "DRY_RUN" });
     checkoutService.validateCheckout(chk.id, {
       billingAddress: address,
       shippingAddress: address,
-    });
-    const done = checkoutService.completeCheckout(chk.id, { idempotencyKey: `st-${product.sku}` }, { actorId: "phase3" });
+    }, { customerId });
+    const done = checkoutService.completeCheckout(chk.id, { idempotencyKey: `st-${product.sku}` }, { actorId: "phase3", customerId });
     const paid = orderService.transitionOrderStatus(done.order.id, "PAID", { actorId: "phase3" });
     expect(["PAYMENT_NOT_LIVE", "illegal_order_transition"]).toContain(paid.code || paid.error);
     const shipped = orderService.transitionOrderStatus(done.order.id, "SHIPPED", { actorId: "phase3" });

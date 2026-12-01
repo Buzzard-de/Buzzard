@@ -79,12 +79,20 @@ describe("council staff media", () => {
     expect(twilio.secretState().configured).toBe(false);
     const outbound = await twilio.placeCall({ to: "+10000000002", transport: async () => ({ status: 0 }) });
     expect(outbound.code).toBe("NOT_CONFIGURED");
-    const moved = rtc.exchange({ wav });
+    const moved = await rtc.exchange({ wav });
     expect(moved.mediaVerified).toBe(true);
     expect(moved.bytes).toBe(wav.length);
     expect(moved.liveNetwork).toBe(false);
+    expect(moved.internet).toBe(false);
+    expect(moved.network).toBe("LOOPBACK");
     expect(moved.ice.configured).toBe(false);
-    expect(rtc.reconnect({ wav }).reconnected).toBe(true);
+    expect(moved.ice.state).toBe("connected");
+    const again = await rtc.reconnect({ wav });
+    expect(again.reconnected).toBe(true);
+    expect(again.internet).toBe(false);
+    const empty = await rtc.exchange({});
+    expect(empty.mediaVerified).toBe(false);
+    expect(empty.liveNetwork).toBe(false);
   });
 
   it("binds spoken reports and mouth timing to the same meeting", () => {

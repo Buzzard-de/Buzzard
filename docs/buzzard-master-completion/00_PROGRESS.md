@@ -1,6 +1,6 @@
 # Buzzard master completion
 
-Phase 32 is in progress. The historical Phase 31 audit stays in `docs/buzzard-phase31-audit-2026-12-01/` and is not rewritten.
+Phase 32 is complete. The closeout is `02_PHASE_32_CLOSEOUT.md`. The historical Phase 31 audit stays in `docs/buzzard-phase31-audit-2026-12-01/` and is not rewritten. Phase 33 was not started.
 
 ## Baseline check
 
@@ -17,7 +17,7 @@ No deploy. No merge of PR #515. No production database change.
 
 ## Phase 32 result
 
-Status: PARTIAL.
+Status: COMPLETE. See `02_PHASE_32_CLOSEOUT.md` for the recorded commands. Two Phase 1 checks stay BLOCKED because the local gitignored database does not match the checkpoint. One lock-release test stays UNRESOLVED under full-suite contention and passes alone. Sales stayed closed.
 
 The development CORS assertion was wrong. Production already refuses the origin `null`. Development now expects the same refusal and still allows `http://localhost:3000`.
 

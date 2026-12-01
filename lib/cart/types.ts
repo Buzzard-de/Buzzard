@@ -1,3 +1,5 @@
+import { requiredStandardVat } from "@/lib/tax/standardVat";
+
 export function createCartLineId(productId: string, variantIds: string[]): string {
   const key = [...variantIds].sort().join(",");
   return key ? `${productId}::${key}` : productId;
@@ -54,7 +56,7 @@ export function migrateLegacyCart(raw: unknown[]): CartLineItem[] {
           qty: Math.max(1, Number(item.qty) || 1),
           variantIds: [],
           variantLabel: "",
-          vatRate: 19,
+          vatRate: requiredStandardVat("DE"),
         } satisfies CartLineItem;
       }
       return null;

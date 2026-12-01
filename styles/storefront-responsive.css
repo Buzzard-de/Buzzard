@@ -144,3 +144,50 @@ body {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+@media (max-width: 1400px) {
+  .header-actions .hdr-action span {
+    display: none;
+  }
+
+  .search-wrap {
+    flex: 1 1 280px;
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mega-menu-shell.mobile .home-sidebar.embedded {
+    position: static;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .mega-menu-shell.mobile .home-sidebar-head {
+    display: none;
+  }
+
+  .language-selector {
+    display: block;
+  }
+
+  .language-selector,
+  .country-selector {
+    order: 8;
+  }
+
+  .language-selector select,
+  .country-selector select {
+    max-width: 42vw;
+  }
+}

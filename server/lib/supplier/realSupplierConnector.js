@@ -403,6 +403,20 @@ function isLiveImportEnabled() {
   return envFlag("REAL_SUPPLIER_LIVE_IMPORT", "0");
 }
 
+function liveRequirements() {
+  const missing = [];
+  if (!process.env.REAL_SUPPLIER_CODE && !process.env.SUPPLIER_CODE) missing.push("REAL_SUPPLIER_CODE");
+  if (!process.env.REAL_SUPPLIER_API_URL && !process.env.SUPPLIER_API_URL) missing.push("REAL_SUPPLIER_API_URL");
+  if (!process.env.REAL_SUPPLIER_API_KEY && !process.env.SUPPLIER_API_KEY) missing.push("REAL_SUPPLIER_API_KEY");
+  if (process.env.REAL_SUPPLIER_LIVE_IMPORT !== "1") missing.push("REAL_SUPPLIER_LIVE_IMPORT");
+  return {
+    live: false,
+    called: false,
+    externalDependency: "EXTERNAL_DEPENDENCY",
+    missing,
+  };
+}
+
 module.exports = {
   RealSupplierConnector,
   createConnectorFromEnv,
@@ -416,5 +430,6 @@ module.exports = {
   areCredentialsConfigured,
   canAttemptLiveFetch,
   isLiveImportEnabled,
+  liveRequirements,
   redactSecrets,
 };

@@ -1,4 +1,5 @@
 import type { BuzzardLocale } from "@/lib/i18n/types";
+import { requiredStandardVat } from "@/lib/tax/standardVat";
 import type { LocalizedCatalogProduct } from "./types";
 import type { PublicProduct, StockStatus } from "@/lib/products/types";
 
@@ -70,7 +71,7 @@ export function mapLocalizedProductToPublic(product: LocalizedCatalogProduct): P
     },
     variants: [],
     price: product.price,
-    vatRate: 19,
+    vatRate: requiredStandardVat("DE"),
     stock: product.stock,
     stockStatus: stockStatus(product.stock),
     shipping: {

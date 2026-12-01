@@ -15,9 +15,12 @@ function validateMachineryAttributes(raw = {}) {
   }
   const attrs = raw.attributes && typeof raw.attributes === "object" ? raw.attributes : {};
   const issues = [];
-  if (attrs.power_kw != null && attrs.power_kw !== "") {
-    const power = Number(attrs.power_kw);
-    if (!Number.isFinite(power) || power < 0) issues.push("MACHINERY_POWER_INVALID");
+  for (const key of ["power_kw", "pto_rpm", "working_width_m", "weight_kg"]) {
+    if (attrs[key] == null || attrs[key] === "") continue;
+    const value = Number(attrs[key]);
+    if (!Number.isFinite(value) || value < 0) {
+      issues.push(key === "power_kw" ? "MACHINERY_POWER_INVALID" : "MACHINERY_MEASURE_INVALID");
+    }
   }
   for (const key of ["hitch", "drive"]) {
     if (attrs[key] == null || attrs[key] === "") continue;

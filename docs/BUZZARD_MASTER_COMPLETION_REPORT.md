@@ -221,3 +221,21 @@ The checks above were executed. The sales lock is closed. The bypass does not op
 ## Production readiness
 
 Not ready to launch. The sales lock is closed. The audit found no evidence that would justify opening sales, deploying, or merging.
+
+## Remaining-gap pass
+
+This pass changed only the items the previous report still left partial or externally blocked. Sales stayed locked. No payment, order, stock purchase, or deploy was made. Category ids and names were not changed.
+
+| Gap | Result |
+| --- | --- |
+| Storefront browser | Desktop 1280×800 and mobile 390×844 were opened in Chromium against the local Next dev server. Language changed the document language to `tr`. Country changed to `FR` and back to `DE`. Search opened `/products/?q=filter`. Category `cat-20` opened as “Landwirtschaft & Agrar”. Product “Premium Bremsscheibe Testprodukt” opened. Cart and checkout showed the inquiry screen, with no checkout pay button. No page errors. |
+| Storefront layout | The header search field was 126px wide at 1280px; it now keeps at least 240px. The language selector was hidden below 767px; it is visible. The mobile category sheet was a fixed panel covering its own search and close button; the embedded sheet now stays in the menu column. |
+| Tax | `data/standard-vat.json` is the only EU standard-rate table. Checkout, cart, orders, quotes, and the market context read it. A country missing from that table is not given 19%. Germany remains 19%. France uses 20%. This is not tax advice and not a live tax service. |
+| Fitment | Normalized fitment is `verified: false`. The public compatibility response is sandbox, `live: false`. The product note does not say a part fits a vehicle unless `live` and `compatibilityVerified` are both true. |
+| Emergency stop | `startCheckout`, `validateCheckout`, `authorizePayment`, and `capturePayment` return `EMERGENCY_STOP` while the flag is set. Clearing the flag left `isSalesEnabled()` false. |
+| Marketplace | Sandbox sync rejects an invalid payload, rejects a country the channel does not list, and replays an idempotency key. `live` stays false. No marketplace account is connected: `EXTERNAL_DEPENDENCY`. |
+| Agricultural attributes | Existing `cat-20` ids gain checks for a present `pto_rpm`, `working_width_m`, or `weight_kg`. Empty values are still allowed. No id or name changed. |
+| Sanctions | A sanctions screen now returns `HUMAN_APPROVAL_REQUIRED` and releases no customer data. The screen itself stays `UNKNOWN` and `clear: false`. |
+| Supplier, carrier, voice | Readiness lists the missing env names only: `REAL_SUPPLIER_CODE`, `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, `REAL_SUPPLIER_LIVE_IMPORT`; each `CARRIER_<ID>_API_KEY`; `TURN_REACHABLE_ADDRESS`, `TURN_LONG_TERM_CREDENTIAL`, `PHONE_CARRIER_ACCOUNT`; TecDoc `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, `TECDOC_CATALOG_COUNTRY`. No live call was made. |
+
+Tests run: `gapClosure.test.mjs`, `phases33to50Integration.test.mjs`, `items89to115Commerce.test.mjs`, `phase10Integration.test.mjs`, `tecdocSandboxService.test.mjs`. 5 files, 22 tests, all passed. The browser pass is the one above, not a production build.

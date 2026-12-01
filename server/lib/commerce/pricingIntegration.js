@@ -8,7 +8,6 @@ const events = require("../eventBus");
 const exceptions = require("../exceptionBus");
 const { MODE, label } = require("../integrationMode");
 const { calculateTax } = require("./taxProvider");
-const { roundMoney } = require("./commerceValidation");
 
 function quotePrice({
   productId,
@@ -16,7 +15,6 @@ function quotePrice({
   shippingCost = 0,
   marketplaceFee = 0,
   paymentFee = 0,
-  vatRate = 0.19,
   country = "DE",
   returnReserve = 0,
   operationalCost = 0,
@@ -40,14 +38,10 @@ function quotePrice({
     minimumMarginPercent: 12,
     currency: currency || product?.currency || "EUR",
   });
-  const vatAmount = roundMoney(recommended.amount * Number(vatRate));
   const taxTable = calculateTax({ country, subtotal: recommended.amount });
-  const tableRate = taxTable.ok ? taxTable.rate / 100 : null;
-  const taxMatchesTable =
-    taxTable.ok === true &&
-    tableRate != null &&
-    Math.abs(Number(vatRate) - tableRate) < 0.0001 &&
-    Math.abs(vatAmount - taxTable.tax) <= 0.01;
+  const vatRate = taxTable.ok ? taxTable.rate / 100 : null;
+  const vatAmount = taxTable.ok ? taxTable.tax : null;
+  const taxMatchesTable = taxTable.ok === true;
   const profit = Math.round((recommended.amount - landed) * 100) / 100;
   const minByProfit = landed + Number(minimumProfit);
   const minimumPrice = Math.round(Math.max(landed * 1.12, minByProfit) * 100) / 100;

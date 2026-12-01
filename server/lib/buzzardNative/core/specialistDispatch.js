@@ -102,7 +102,12 @@ function dispatch({ agentId, kind = "THINK", input = {} } = {}) {
           code: "HUMAN_APPROVAL_REQUIRED",
         });
       }
-      return wrap(kind, screen(input));
+      const screened = screen(input);
+      return wrap(
+        kind,
+        { ...screened, dataReleased: false, customerDataReleased: false },
+        { ok: false, code: "HUMAN_APPROVAL_REQUIRED" }
+      );
     }
     if (kind === "TAX_SPLIT") return wrap(kind, { ok: true, ...split(input) });
     if (kind === "BANK_TRANSFER") return wrap(kind, initiateTransfer(), { ok: false, code: "HUMAN_GATE_REQUIRED" });

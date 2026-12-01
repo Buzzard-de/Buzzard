@@ -321,28 +321,13 @@ const DEFAULT_LOCALES = [
   ["es-ES", "Español", "EUR", "ES"],
 ];
 
-const DEFAULT_TAX_RATES = [
-  ["DE", 0.19],
-  ["FR", 0.2],
-  ["NL", 0.21],
-  ["PL", 0.23],
-  ["GB", 0.2],
-  ["TR", 0.2],
-  ["RS", 0.2],
-  ["BA", 0.17],
-  ["AL", 0.2],
-  ["MK", 0.18],
-  ["BG", 0.2],
-  ["RO", 0.21],
-  ["GR", 0.24],
-  ["HR", 0.25],
-  ["HU", 0.27],
-  ["CZ", 0.21],
-  ["SK", 0.23],
-  ["SI", 0.22],
-  ["IT", 0.22],
-  ["ES", 0.21],
-];
+function standardTaxSeedRows() {
+  const rates = require("../../data/standard-vat.json");
+  return Object.entries(rates).map(([code, percent]) => [
+    code === "EL" ? "GR" : code,
+    Number(percent) / 100,
+  ]);
+}
 
 function migrateLocalizationFeeds() {
   const insertLocale = db.prepare(
@@ -351,7 +336,7 @@ function migrateLocalizationFeeds() {
   for (const row of DEFAULT_LOCALES) insertLocale.run(...row);
 
   const insertTax = db.prepare("INSERT OR IGNORE INTO tax_rates(country_code, rate) VALUES(?,?)");
-  for (const row of DEFAULT_TAX_RATES) insertTax.run(...row);
+  for (const row of standardTaxSeedRows()) insertTax.run(...row);
 
   const shippingCount = db.prepare("SELECT COUNT(*) n FROM shipping_rates").get().n;
   if (shippingCount === 0) {

@@ -1,4 +1,5 @@
 import type { CartLineItem } from "@/lib/cart/types";
+import { requiredStandardVat } from "@/lib/tax/standardVat";
 import type { CommerceAddress, CommerceCartItem } from "@/lib/commerce/types";
 import type { CheckoutAddress, CheckoutCustomer } from "@/lib/checkout/types";
 
@@ -13,7 +14,7 @@ export function mapCommerceItemToCartLine(item: CommerceCartItem): CartLineItem 
     variantIds: item.variantId ? [item.variantId] : [],
     variantLabel: item.variantId ? String(item.metadata?.variantLabel || item.variantId) : "",
     imageKey: typeof item.metadata?.imageKey === "string" ? item.metadata.imageKey : "default",
-    vatRate: 19,
+    vatRate: requiredStandardVat("DE"),
   };
 }
 

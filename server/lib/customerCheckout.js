@@ -6,9 +6,8 @@ function isEnabled() {
 }
 
 function getTaxRate(countryCode) {
-  const country = String(countryCode || "DE").toUpperCase();
-  const row = db.prepare("SELECT rate FROM tax_rates WHERE country_code = ?").get(country);
-  return row?.rate ?? 0.19;
+  const percent = require("./commerce/taxProvider").getTaxRate(countryCode);
+  return percent == null ? null : percent / 100;
 }
 
 function resolveCurrency(countryCode, currency) {
@@ -209,6 +208,9 @@ function calculateCheckoutQuote(body = {}) {
 
   const net = Math.max(0, subtotal - discount);
   const taxRate = getTaxRate(country);
+  if (taxRate == null) {
+    return { ok: false, code: "tax_rate_unknown", tax: null, taxAdvice: false, liveService: false };
+  }
   const tax = Number((net * taxRate).toFixed(2));
   const total = Number((net + shipping + tax).toFixed(2));
 

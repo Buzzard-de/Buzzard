@@ -130,9 +130,13 @@ describe("catalogue, tax, security, and recovery gaps", () => {
       vatRate: 0.19,
     });
     expect(fr.taxTable.rate).toBe(20);
-    expect(fr.taxMatchesTable).toBe(false);
+    expect(fr.vatRate).toBe(0.2);
+    expect(fr.taxMatchesTable).toBe(true);
     expect(fr.taxAdvice).toBe(false);
     expect(fr.recommendedPrice).toBe(de.recommendedPrice);
+    const unknown = quotePrice({ supplierCost: 40, country: "XX" });
+    expect(unknown.taxMatchesTable).toBe(false);
+    expect(unknown.vatAmount).toBeNull();
   });
 
   it("keeps the emergency stop and the unit-runner bypass from opening sales", () => {
@@ -149,6 +153,27 @@ describe("catalogue, tax, security, and recovery gaps", () => {
     expect(isSalesEnabled()).toBe(false);
     const drift = getDeploymentDrift(getDeploymentIdentity().commitFull);
     expect(drift.status).toBe("SYNCED");
+    process.env.BUZZARD_EMERGENCY_STOP = "1";
+    const { startCheckout, validateCheckout } = require("../lib/commerce/checkoutService");
+    const { authorizePayment, capturePayment } = require("../lib/commerce/paymentService");
+    expect(startCheckout({ cartId: "missing" }).code).toBe("EMERGENCY_STOP");
+    expect(validateCheckout("missing").code).toBe("EMERGENCY_STOP");
+    expect(authorizePayment({}).captured).toBe(false);
+    expect(capturePayment({}).code).toBe("EMERGENCY_STOP");
+    delete process.env.BUZZARD_EMERGENCY_STOP;
+    expect(isSalesEnabled()).toBe(false);
+    expect(getDeploymentIdentity().salesEnabled).toBe(false);
+  });
+
+  it("keeps marketplace sync sandboxed, idempotent, and country-checked", async () => {
+    const { createConnector } = require("../lib/marketplace/marketplaceConnectorRegistry");
+    const amazon = createConnector("amazon");
+    expect((await amazon.syncStock("nope")).code).toBe("PAYLOAD_INVALID");
+    const first = await amazon.syncStock({ idempotencyKey: "gap-1", country: "DE" });
+    const again = await amazon.syncStock({ idempotencyKey: "gap-1", country: "DE" });
+    expect(first).toMatchObject({ ok: true, dryRun: true, live: false, updated: 0, sandbox: true, externalDependency: "EXTERNAL_DEPENDENCY" });
+    expect(again.idempotent).toBe(true);
+    expect((await amazon.syncPrice({ country: "US" })).code).toBe("COUNTRY_NOT_CONFIGURED");
   });
 
   it("holds a legal request and a marketplace publish", () => {

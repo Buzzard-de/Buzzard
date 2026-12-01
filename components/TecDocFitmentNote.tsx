@@ -21,16 +21,18 @@ export default function TecDocFitmentNote({ sku }: TecDocFitmentNoteProps) {
 
     let cancelled = false;
     fetchTecDocCompatibility(sku)
-      .then((rows) => {
+      .then((result) => {
         if (cancelled) return;
-        const match = rows.some((row) => row.vehicle_id === vehicle.vehicleId);
-        if (rows.length === 0) {
-          setMessage("Noch keine TecDoc-Zuordnung für dieses Produkt hinterlegt.");
-        } else if (match) {
-          setMessage(`Passt zu Ihrem Fahrzeug (${vehicle.brand} ${vehicle.model}).`);
-        } else {
-          setMessage("TecDoc: Keine bestätigte Passform für das gewählte Fahrzeug.");
+        if (result.live !== true) {
+          setMessage("TecDoc-Sandbox: keine bestätigte Live-Passform.");
+          return;
         }
+        const match = result.rows.some((row) => String(row.vehicle_id) === String(vehicle.vehicleId));
+        setMessage(
+          match
+            ? `Passt zu Ihrem Fahrzeug (${vehicle.brand} ${vehicle.model}).`
+            : "TecDoc: Keine bestätigte Passform für das gewählte Fahrzeug."
+        );
       })
       .catch(() => {
         if (!cancelled) setMessage(null);

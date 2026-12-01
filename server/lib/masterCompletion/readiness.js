@@ -5,7 +5,7 @@
 const { isSalesEnabled, isEmergencyStop } = require("../salesMode");
 const { evaluateSalesGate } = require("../salesSafetyGate");
 const { snapshot: marketplaceSnapshot } = require("../marketplace/marketplaceConnectorRegistry");
-const { resolveConfig } = require("../supplier/realSupplierConnector");
+const { resolveConfig, liveRequirements } = require("../supplier/realSupplierConnector");
 const { dispatchEmail } = require("../notificationEngine");
 const { internetCallStatus } = require("../voice/rtcMedia");
 const { snapshot: carrierSnapshot } = require("../logistics/shippingConnectorRegistry");
@@ -35,6 +35,10 @@ function publicReadiness() {
     carrierCount: carriers.carrierCount,
     tecdocLive: tecdoc.live === true,
     tecdocMode: tecdoc.mode,
+    supplierMissing: liveRequirements().missing,
+    carrierMissingEnv: carriers.missingEnv,
+    voiceMissingAccounts: voice.missingAccounts,
+    marketplaceExternal: "EXTERNAL_DEPENDENCY",
   };
 }
 

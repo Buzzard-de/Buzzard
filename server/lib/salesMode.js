@@ -17,6 +17,18 @@ function isSalesEnabled() {
   }
 }
 
+function emergencyStopBlock() {
+  if (!isEmergencyStop()) return null;
+  return {
+    error: "EMERGENCY_STOP",
+    code: "EMERGENCY_STOP",
+    status: 403,
+    blocked: true,
+    salesEnabled: false,
+    realMoneyMovement: false,
+  };
+}
+
 function salesDisabledResponse() {
   return {
     error: "Online ordering is currently disabled (catalog mode)",
@@ -42,6 +54,7 @@ function requireSalesEnabled(req, res) {
 module.exports = {
   isSalesEnabled,
   isEmergencyStop,
+  emergencyStopBlock,
   salesDisabledResponse,
   assertSalesEnabled,
   requireSalesEnabled,

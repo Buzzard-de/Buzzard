@@ -2,21 +2,12 @@
  * Part 8 — Tax calculation foundation (no hard-coded wrong VAT for go-live)
  */
 const { roundMoney } = require("./commerceValidation");
+const { STANDARD_VAT, getStandardVat } = require("./ab27Tax");
 
-const VAT_BY_COUNTRY = Object.freeze({
-  DE: 19,
-  AT: 20,
-  FR: 20,
-  IT: 22,
-  ES: 21,
-  BE: 21,
-  NL: 21,
-  PL: 23,
-});
+const VAT_BY_COUNTRY = STANDARD_VAT;
 
 function getTaxRate(country) {
-  const code = String(country || "DE").toUpperCase();
-  return VAT_BY_COUNTRY[code] ?? null;
+  return getStandardVat(country);
 }
 
 function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {

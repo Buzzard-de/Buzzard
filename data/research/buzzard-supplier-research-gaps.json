@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v21",
+  "schema": "buzzard.supplier-research-gaps.v22",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -106,6 +106,10 @@
     {
       "id": "G22",
       "text": "Phase 21 registered KNIPEX, Paulmann Licht, Deuter Sport and STAEDTLER from their own pages. No new product row and no new GTIN were stored. Rennsteig, Orbis Will, LMIS, SIB Tooling and Schwan-Stabilo were named and not registered. No warehouse street was verified. Dibella, LocknLock, Victorinox, Hansgrohe, Birkenstock, Pelikan, herlitz and Faber-Castell catalogues were not newly parsed. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G23",
+      "text": "Phase 22 added Lindner, Zetor and Antonio Carraro, and named SAME, Lamborghini Trattori, Hürlimann and Grégoire from the SDF brands page without supplier IDs. One KNIPEX article and one Paulmann article were stored. No GTIN and no tractor part number were added. deuter and STAEDTLER catalogues stay unretrieved. Household and home-textile operator counts were not increased. Brno spare parts and the Lindner innovation centre have no warehouse street. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -120,5 +124,6 @@
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
-  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
 }

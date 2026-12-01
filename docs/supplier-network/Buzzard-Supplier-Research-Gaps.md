@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 21, 01 December 2026, 18:50 Europe/Berlin.
+Phase 22, 01 December 2026, 19:05 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -36,3 +36,5 @@ Phase 21, 01 December 2026, 18:50 Europe/Berlin.
 - **G21.** Four John Deere series-5 part numbers and two CLAAS shop articles were stored. BSJ10640 was not stored. No new GTIN. Parts Doc was not opened.
 
 - **G22.** KNIPEX, Paulmann, deuter and STAEDTLER were registered. No new product row or GTIN. No warehouse street. The eight sampled household and stationery catalogues were not newly parsed.
+
+- **G23.** Lindner, Zetor and Antonio Carraro were registered. Four SDF brands were named without supplier IDs. Two non-tractor articles were stored. No tractor part number and no new GTIN. deuter and STAEDTLER catalogues were not opened. Household and home textiles were not expanded.

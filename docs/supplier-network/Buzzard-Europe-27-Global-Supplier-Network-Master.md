@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 21, 01 December 2026, 18:50 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 22, 01 December 2026, 19:05 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -196,3 +196,8 @@ Four genuine John Deere part numbers were stored from the public series-5 electr
 ## Phase 21 addition — 01 December 2026, 18:50 Europe/Berlin
 
 Four manufacturers were added from their own pages: KNIPEX-Werk C. Gustav Putsch KG in Wuppertal, Paulmann Licht GmbH in Springe, Deuter Sport GmbH in Gersthofen, and STAEDTLER SE in Nuremberg. Supplier records are 126. Brand records are 35. No product row and no GTIN were added. Named group companies were not registered. EU cells stay 1,253 / 10 / 87. Warehouse-verified cells stay at zero.
+
+
+## Phase 22 addition — 01 December 2026, 19:05 Europe/Berlin
+
+Lindner in Kundl, Zetor in Brno and Antonio Carraro in Campodarsego were added from their own pages. SAME, Lamborghini Trattori, Hürlimann and Grégoire are named on the SDF brands page and have no supplier ID. The ZETOR MAJOR page names MAJOR HS 80 and a 75.3 HP four-cylinder core. No tractor part number was stored. KNIPEX article 87 01 250 and Paulmann article 94471 were stored. No GTIN was added. The Italy agricultural cell is now a legal-entity record. Warehouse-verified cells stay at zero. EU presence counts: NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.

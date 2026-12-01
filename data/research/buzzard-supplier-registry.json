@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v21",
+  "schema": "buzzard.supplier-registry.research.v22",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -881,7 +881,8 @@
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
-        "phase21": "Still no credential. No account was created. No call was made."
+        "phase21": "Still no credential. No account was created. No call was made.",
+        "phase22": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2155,7 +2156,8 @@
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
-        "phase21": "Still no credential. No account was created. No call was made."
+        "phase21": "Still no credential. No account was created. No call was made.",
+        "phase22": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2429,7 +2431,8 @@
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
         "phase20": "Still no credential. No account was created. No call was made.",
-        "phase21": "Still no credential. No account was created. No call was made."
+        "phase21": "Still no credential. No account was created. No call was made.",
+        "phase22": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -20194,7 +20197,43 @@
         "date": "2026-12-01"
       },
       "globalSourcing": false,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "knipex",
+          "country": "DE",
+          "masterCode": "bz.03",
+          "brand": "KNIPEX",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.03",
+            "masterName": "Werkzeuge & Werkstatt",
+            "shopL1Id": "cat-09",
+            "shopL1Name": "Werkzeuge & Werkstatt",
+            "shopL2Id": "cat-09-01",
+            "shopL2Name": "Hand Werkzeuge",
+            "shopL3Id": "cat-09-01-02",
+            "shopL3Name": "Pense",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The page names a Wasserpumpenzange. Shop level 3 cat-09-01-02 is Pense under Hand Werkzeuge.",
+            "date": "2026-12-01"
+          },
+          "productName": "KNIPEX Cobra Hightech-Wasserpumpenzange, Artikel-Nr. 87 01 250",
+          "productFamily": "Cobra Wasserpumpenzange",
+          "manufacturerItemCode": "87 01 250",
+          "identifierType": "MANUFACTURER_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "KNIPEX product page, Cobra 87 01 250",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "Artikel-Nr. 87 01 250. Grey atramentised pliers, polished head, plastic-coated handles. 335 g. 250 x 49 x 17 mm. DIN ISO 8976. 25 adjustment positions. Pipe capacity 2 inch and 50 mm. Nut capacity 46 mm. Chrome-vanadium electric steel. No GTIN on this page. No numeric price on this page.",
+          "sourceUrl": "https://www.knipex.de/produkte/rohr-und-wasserpumpenzangen/knipex-cobra-hightech-wasserpumpenzangen/knipex-cobra-hightech-wasserpumpenzangen/8701250",
+          "date": "2026-12-01",
+          "commercialTerms": "NOT_STATED",
+          "note": "One article from the public product page. A 2020 new-products PDF prints an EAN prefix and a suffix in separate cells. The joined 13-digit candidate failed the check digit, so no GTIN was stored."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -20253,12 +20292,12 @@
         "warranty": "NOT_STATED"
       },
       "catalogueStatus": {
-        "located": false,
-        "retrieved": false,
+        "located": true,
+        "retrieved": true,
         "parsed": false,
-        "sampleRows": 0,
-        "title": null,
-        "url": null
+        "sampleRows": 1,
+        "title": "KNIPEX Cobra 87 01 250 product page",
+        "url": "https://www.knipex.de/produkte/rohr-und-wasserpumpenzangen/knipex-cobra-hightech-wasserpumpenzangen/knipex-cobra-hightech-wasserpumpenzangen/8701250"
       },
       "sources": [
         {
@@ -20331,7 +20370,43 @@
         "date": "2026-12-01"
       },
       "globalSourcing": false,
-      "productRecords": [],
+      "productRecords": [
+        {
+          "supplierId": "paulmann",
+          "country": "DE",
+          "masterCode": "bz.43",
+          "brand": "Paulmann",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L3_MAPPED",
+            "masterCode": "bz.43",
+            "masterName": "Beleuchtung & Lampen",
+            "shopL1Id": "cat-22",
+            "shopL1Name": "Beleuchtung & Lampen",
+            "shopL2Id": "cat-22-01",
+            "shopL2Name": "LED Beleuchtung",
+            "shopL3Id": "cat-22-01-04",
+            "shopL3Name": "Spot",
+            "shopL3Status": "MAPPED",
+            "mappingSource": "The page names an LED Einbauleuchte and Einbaustrahler. Shop level 3 cat-22-01-04 is Spot.",
+            "date": "2026-12-01"
+          },
+          "productName": "Paulmann LED Einbauleuchte Nova, Artikel-Nr. 94471",
+          "productFamily": "Nova LED Einbauleuchte",
+          "manufacturerItemCode": "94471",
+          "identifierType": "MANUFACTURER_ARTICLE_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PRODUCT_PAGE",
+          "catalogueTitle": "Paulmann shop page, Nova 94471",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "specification": "Artikel-Nr. 94471. LED recessed luminaire Nova, 3x6 W, 3x470 lm, 230 V, 2700 K, matt black. Set of three luminaires with LED module. Diameter 84 mm, cut-out 68 mm, install depth 45 mm. Coin base. The page prints a consumer price of 57.99 EUR including VAT. No GTIN on the opened text.",
+          "sourceUrl": "https://de.paulmann.com/p/led-einbauleuchte-nova-coin-3x6w-3x470lm-230v-2700k-schwarz-matt/94471",
+          "date": "2026-12-01",
+          "commercialTerms": "CONSUMER_SHOP_PRICE_INCLUDING_VAT_57_99_EUR. Not a wholesale price. Dispatch sentence is not dropshipping.",
+          "note": "Other colour SKUs appear in the page data and were not stored as separate rows."
+        }
+      ],
       "gtinStatus": "NOT_FOUND",
       "productSourcingLevel": {
         "supplierIdentified": true,
@@ -20390,12 +20465,12 @@
         "warranty": "NOT_STATED"
       },
       "catalogueStatus": {
-        "located": false,
-        "retrieved": false,
+        "located": true,
+        "retrieved": true,
         "parsed": false,
-        "sampleRows": 0,
-        "title": null,
-        "url": null
+        "sampleRows": 1,
+        "title": "Paulmann Nova 94471",
+        "url": "https://de.paulmann.com/p/led-einbauleuchte-nova-coin-3x6w-3x470lm-230v-2700k-schwarz-matt/94471"
       },
       "sources": [
         {
@@ -20708,6 +20783,417 @@
         "dropshipping": "NOT_FOUND",
         "accountOrContract": "NOT_VERIFIED"
       }
+    },
+    {
+      "id": "lindner",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-22",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No public OEM part number was found on the imprint. Parts Doc style catalogues were not opened."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "Traktorenwerk Lindner GesmbH",
+      "sourcingCountry": "AT",
+      "euLocalPresence": "AT",
+      "website": "https://www.lindner-traktoren.at/de-at/impressum",
+      "headquarters": "Ing.-H.-Lindner-Str. 4, 6250 Kundl, Tirol, Austria",
+      "supplierType": "manufacturer",
+      "priorityReason": "The official imprint identifies the Austrian tractor works in Kundl.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "tractor-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The imprint lists Lintrac, Unitrac and Geotrac as trademarks. Those names are not a parts-fitment list."
+      },
+      "legalEntities": [
+        {
+          "name": "Traktorenwerk Lindner GesmbH",
+          "role": "BRAND_OWNER",
+          "address": "Ing.-H.-Lindner-Str. 4, 6250 Kundl",
+          "register": "FN 39278 m, Landesgericht Innsbruck",
+          "vat": "ATU 32429805"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.lindner-traktoren.at/de-at/impressum",
+          "title": "Lindner imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "Traktorenwerk Lindner GesmbH, Kundl, Tirol, FN 39278 m, UID ATU 32429805. Works at Ing.-H.-Lindner-Str. 4. Trademarks Lintrac, Unitrac, Geotrac, TracLink and LDrive.",
+          "unconfirmed": "A parts catalogue, an OEM part number, or a warehouse. Weinberg 25 is named as an innovation centre, not a warehouse."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "zetor",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-22",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "The 2022 product-range PDF was not used as the current factory statement, because the 13 July 2026 news says Brno tractor production is ending."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "ZETOR TRACTORS a. s.",
+      "sourcingCountry": "CZ",
+      "euLocalPresence": "CZ",
+      "website": "https://www.zetor.com/contact",
+      "headquarters": "Trnkova 111, 628 00 Brno - Líšeň, Czech Republic",
+      "supplierType": "manufacturer",
+      "priorityReason": "The official contact page and the MAJOR page identify the Czech tractor company.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "tractor-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The opened pages do not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The MAJOR page describes the tractor series. It does not print an OEM part number. The July 2026 news says Brno production is ending and spare parts stay in Brno, without a separate street."
+      },
+      "legalEntities": [
+        {
+          "name": "ZETOR TRACTORS a. s.",
+          "role": "BRAND_OWNER",
+          "address": "Trnkova 111, 628 00 Brno - Líšeň",
+          "register": "Regional Court in Brno, Section B, Insert 4126",
+          "vat": "CZ26921782"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zetor.com/contact",
+          "title": "Zetor contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "ZETOR TRACTORS a. s., Trnkova 111, 628 00 Brno - Líšeň. IČ 26921782. DIČ CZ26921782. Commercial Register, Regional Court in Brno, Section B, Insert 4126.",
+          "unconfirmed": "A second street. A 2022 brochure address form was not used."
+        },
+        {
+          "url": "https://www.zetor.com/zetor-major",
+          "title": "ZETOR MAJOR",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "MAJOR is a universal agricultural wheeled tractor. The page names MAJOR HS 80 in two use stories. It says the core is a four-cylinder engine of 75.3 HP and that MAJOR CL has a reversing four-ratio synchronised gearbox with three ranges.",
+          "unconfirmed": "That 75.3 HP applies to every MAJOR variant. No part number is printed."
+        },
+        {
+          "url": "https://www.zetor.com/news/detail/195",
+          "title": "Zetor news, 13 July 2026",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "Tractor production at the Brno facility is ending. Brno remains the headquarters, development centre and spare-parts operation. A European distribution centre is named without a street. New manufacture is described as outside Europe, including a Zetor India joint venture with VST.",
+          "unconfirmed": "A warehouse street. VST and Zetor India were not registered. The named Carraro axles were not linked to Antonio Carraro S.p.A."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "antonio-carraro",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-22",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No OEM part number was retrieved. Commercial branches in Australia, Spain and Turkey were named without streets and were not given supplier IDs."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "Antonio Carraro S.p.A.",
+      "sourcingCountry": "IT",
+      "euLocalPresence": "IT",
+      "website": "https://www.antoniocarraro.it/it/info/privacy",
+      "headquarters": "Via Caltana 24, 35011 Campodarsego (PD), Italy",
+      "supplierType": "manufacturer",
+      "priorityReason": "The official privacy policy and company page identify an Italian compact-tractor maker.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "tractor-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company page says the brand has a strong family bond. It also names new partners."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The company page says Antonio Carraro produces compact tractors for specialised agriculture and civil maintenance. No model-year table and no part number were opened."
+      },
+      "legalEntities": [
+        {
+          "name": "Antonio Carraro S.p.A.",
+          "role": "BRAND_OWNER_AND_MANUFACTURER",
+          "address": "Via Caltana 24, 35011 Campodarsego (PD)",
+          "register": "NOT_PRINTED",
+          "vat": "00186830287"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.antoniocarraro.it/it/info/privacy",
+          "title": "Antonio Carraro privacy policy",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "Antonio Carraro S.p.A., VAT 00186830287, registered office via Caltana 24, 35011 Campodarsego (PD).",
+          "unconfirmed": "A companies-register number. It is not printed on this page."
+        },
+        {
+          "url": "https://www.antoniocarraro.it/en/company/about-us",
+          "title": "Antonio Carraro about us",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+          "confirms": "Compact tractors for specialised agriculture and civil maintenance. Founded by Giovanni Carraro in 1910. Campodarsego. About 535 employees. Manufacturing facilities are described as 40,000 square metres inside a 120,000 square metre covered area, without a second street.",
+          "unconfirmed": "A parts list or a warehouse separate from the registered office."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
     }
   ],
   "existingDryConnectors": [
@@ -20754,7 +21240,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v11",
+    "schema": "buzzard.brand-discovery.research.v12",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -20794,7 +21280,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -20823,7 +21310,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -20857,7 +21345,8 @@
         ],
         "phase21BrandsAdded": [
           "brand-knipex"
-        ]
+        ],
+        "phase22Status": "PRODUCT_ROW_ADDED"
       },
       {
         "masterCode": "bz.04",
@@ -20893,7 +21382,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -20919,7 +21409,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -20945,7 +21436,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -20973,7 +21465,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -21001,7 +21494,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -21027,7 +21521,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -21056,7 +21551,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -21092,7 +21588,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -21118,7 +21615,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -21146,7 +21644,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -21174,7 +21673,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -21200,7 +21700,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -21226,7 +21727,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -21255,7 +21757,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -21286,7 +21789,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -21312,7 +21816,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -21343,7 +21848,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -21375,7 +21881,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -21404,7 +21911,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -21430,7 +21938,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -21456,7 +21965,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -21488,7 +21998,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -21514,7 +22025,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -21543,7 +22055,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -21575,7 +22088,8 @@
         ],
         "phase21BrandsAdded": [
           "brand-deuter"
-        ]
+        ],
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -21610,7 +22124,8 @@
         ],
         "phase21BrandsAdded": [
           "brand-staedtler"
-        ]
+        ],
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -21640,7 +22155,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -21668,7 +22184,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -21707,7 +22224,8 @@
         ],
         "phase21BrandsAdded": [
           "brand-staedtler"
-        ]
+        ],
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -21735,7 +22253,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -21793,7 +22312,22 @@
         "phase18Status": "TYRE_SIZES_ADDED",
         "phase19Status": "PRODUCT_ROWS_ADDED",
         "phase20Status": "PRODUCT_ROWS_ADDED",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "RECORDS_ADDED",
+        "phase22SuppliersAdded": [
+          "lindner",
+          "zetor",
+          "antonio-carraro"
+        ],
+        "phase22BrandsAdded": [
+          "brand-lindner",
+          "brand-zetor",
+          "brand-antonio-carraro",
+          "brand-same",
+          "brand-lamborghini-trattori",
+          "brand-hurlimann",
+          "brand-gregoire"
+        ]
       },
       {
         "masterCode": "bz.38",
@@ -21822,7 +22356,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -21850,7 +22385,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -21876,7 +22412,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -21904,7 +22441,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -21930,7 +22468,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -21962,7 +22501,8 @@
         ],
         "phase21BrandsAdded": [
           "brand-paulmann"
-        ]
+        ],
+        "phase22Status": "PRODUCT_ROW_ADDED"
       },
       {
         "masterCode": "bz.44",
@@ -21988,7 +22528,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -22014,7 +22555,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -22042,7 +22584,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -22068,7 +22611,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -22094,7 +22638,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -22120,7 +22665,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -22148,7 +22694,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -22174,7 +22721,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -22200,7 +22748,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -22228,7 +22777,8 @@
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase22Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -23271,7 +23821,8 @@
           "No parts catalogue was opened.",
           "No part number or GTIN was extracted.",
           "The German page says the website is for non-commercial information. No wholesale term was found.",
-          "The three addresses were not merged."
+          "The three addresses were not merged.",
+          "Phase 22 recorded SAME, Lamborghini Trattori, Hürlimann and Grégoire from the SDF brands page. They were not merged into Deutz-Fahr."
         ]
       },
       {
@@ -23331,7 +23882,8 @@
         ],
         "website": "https://www.knipex.de/impressum",
         "catalog": {
-          "status": "NOT_RETRIEVED"
+          "status": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "article": "87 01 250"
         },
         "distributors": [],
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
@@ -23340,7 +23892,8 @@
         "sourceUrl": "https://www.knipex.de/unternehmen/knipex-gruppe",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "No trade catalogue and no article number were retrieved."
+          "No trade catalogue and no article number were retrieved.",
+          "Phase 22 stored article 87 01 250. No GTIN. The catalogue is not fully parsed."
         ]
       },
       {
@@ -23355,7 +23908,8 @@
         ],
         "website": "https://de.paulmann.com/rechtliches/impressum/",
         "catalog": {
-          "status": "NOT_RETRIEVED"
+          "status": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "article": "94471"
         },
         "distributors": [],
         "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
@@ -23364,7 +23918,8 @@
         "sourceUrl": "https://de.paulmann.com/paulmann/ueber-uns/unternehmen/",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "The company page states more than 3,000 products. No article number or GTIN was retrieved."
+          "The company page states more than 3,000 products. No article number or GTIN was retrieved.",
+          "Phase 22 stored article 94471. No GTIN. The catalogue is not fully parsed."
         ]
       },
       {
@@ -23388,7 +23943,8 @@
         "sourceUrl": "https://www.deuter.com/de-de/deuter/unsere-marke/",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "No article number or GTIN was retrieved. Production partners were not named."
+          "No article number or GTIN was retrieved. Production partners were not named.",
+          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED."
         ]
       },
       {
@@ -23413,7 +23969,203 @@
         "sourceUrl": "https://www.staedtler.com/de/de/entdecken/staedtler-zahlen-und-fakten/",
         "sourceDate": "2026-12-01",
         "gaps": [
-          "No article number or GTIN was retrieved. The facts page is not a parsed catalogue."
+          "No article number or GTIN was retrieved. The facts page is not a parsed catalogue.",
+          "Phase 22 did not open a product page. The catalogue stays NOT_RETRIEVED."
+        ]
+      },
+      {
+        "id": "brand-lindner",
+        "brandName": "Lindner",
+        "brandOwner": "Traktorenwerk Lindner GesmbH",
+        "manufacturer": "Traktorenwerk Lindner GesmbH",
+        "originCountry": "AT",
+        "brandOwnerCountry": "AT",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.lindner-traktoren.at/de-at/impressum",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "lindner",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.lindner-traktoren.at/de-at/impressum",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Lintrac, Unitrac and Geotrac are trademarks on the imprint. No year range and no part number were printed."
+        ],
+        "modelEvidence": [
+          {
+            "series": "Lintrac",
+            "evidence": "TRADEMARK_ON_IMPRINT",
+            "fitment": "NOT_STATED"
+          },
+          {
+            "series": "Unitrac",
+            "evidence": "TRADEMARK_ON_IMPRINT",
+            "fitment": "NOT_STATED"
+          },
+          {
+            "series": "Geotrac",
+            "evidence": "TRADEMARK_ON_IMPRINT",
+            "fitment": "NOT_STATED"
+          }
+        ]
+      },
+      {
+        "id": "brand-zetor",
+        "brandName": "ZETOR",
+        "brandOwner": "ZETOR TRACTORS a. s.",
+        "manufacturer": "ZETOR TRACTORS a. s.",
+        "originCountry": "CZ",
+        "brandOwnerCountry": "CZ",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.zetor.com/zetor-major",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "zetor",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.zetor.com/zetor-major",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "MAJOR HS 80 is named in use stories. No OEM part number. The 13 July 2026 news says Brno production is ending. Spare parts stay in Brno without a new street."
+        ],
+        "modelEvidence": [
+          {
+            "series": "MAJOR",
+            "model": "MAJOR HS 80",
+            "engine": "The MAJOR page says the core is a four-cylinder engine of 75.3 HP.",
+            "transmission": "MAJOR CL: reversing four-ratio synchronised gearbox with three ranges.",
+            "fitment": "NO_PART_NUMBER",
+            "sourceUrl": "https://www.zetor.com/zetor-major"
+          }
+        ]
+      },
+      {
+        "id": "brand-antonio-carraro",
+        "brandName": "Antonio Carraro",
+        "brandOwner": "Antonio Carraro S.p.A.",
+        "manufacturer": "Antonio Carraro S.p.A.",
+        "originCountry": "IT",
+        "brandOwnerCountry": "IT",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.antoniocarraro.it/en/company/about-us",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "antonio-carraro",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.antoniocarraro.it/en/company/about-us",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Compact tractors for specialised agriculture are stated. No model table and no part number were opened."
+        ]
+      },
+      {
+        "id": "brand-same",
+        "brandName": "SAME",
+        "brandOwner": "SDF",
+        "manufacturer": "SDF",
+        "originCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "brandOwnerCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.sdfgroup.com/en-us/our-brands",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_NAMED_BY_OWNER_NO_SEPARATE_SUPPLIER_ID",
+        "supplierId": null,
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.sdfgroup.com/en-us/our-brands",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Named on the SDF brands page. No SAME imprint, model or part number was opened. No supplier ID."
+        ]
+      },
+      {
+        "id": "brand-lamborghini-trattori",
+        "brandName": "Lamborghini Trattori",
+        "brandOwner": "SDF",
+        "manufacturer": "SDF",
+        "originCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "brandOwnerCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.sdfgroup.com/en-us/our-brands",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_NAMED_BY_OWNER_NO_SEPARATE_SUPPLIER_ID",
+        "supplierId": null,
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.sdfgroup.com/en-us/our-brands",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Named on the SDF brands page. This is not the car company. No imprint, model or part number was opened."
+        ]
+      },
+      {
+        "id": "brand-hurlimann",
+        "brandName": "Hürlimann",
+        "brandOwner": "SDF",
+        "manufacturer": "SDF",
+        "originCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "brandOwnerCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.sdfgroup.com/en-us/our-brands",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_NAMED_BY_OWNER_NO_SEPARATE_SUPPLIER_ID",
+        "supplierId": null,
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.sdfgroup.com/en-us/our-brands",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Named on the SDF brands page. No Swiss imprint, model or part number was opened. Origin country is the historical Swiss brand, not a verified current seat."
+        ]
+      },
+      {
+        "id": "brand-gregoire",
+        "brandName": "Grégoire",
+        "brandOwner": "SDF",
+        "manufacturer": "SDF",
+        "originCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "brandOwnerCountry": "NOT_STATED_ON_THE_BRANDS_PAGE",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.sdfgroup.com/en-us/our-brands",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_NAMED_BY_OWNER_NO_SEPARATE_SUPPLIER_ID",
+        "supplierId": null,
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.sdfgroup.com/en-us/our-brands",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "Named on the SDF brands page next to the tractor brands. The page does not describe the machines. No imprint or part number was opened."
         ]
       }
     ],
@@ -23426,7 +24178,8 @@
     "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
     "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
     "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
-    "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
+    "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+    "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -23438,5 +24191,6 @@
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
-  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin"
 }

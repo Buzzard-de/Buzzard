@@ -2,7 +2,7 @@
 
 Phases 33–50 were executed on `cursor/phases-33-50-completion-c293`, branched from the verified Phase 32 HEAD `e709d68e17fc0048988c81651b4b9b452f74e930`. Sales remain closed. Nothing was deployed and no pull request was merged.
 
-The final commit is recorded below after this report is committed. The branch name is `cursor/phases-33-50-completion-c293`.
+Implementation commit: `33cc20b6c6e932d7ffc6ea3a38a0792e1aa21269`. Branch: `cursor/phases-33-50-completion-c293`. Starting commit: `e709d68e17fc0048988c81651b4b9b452f74e930`.
 
 ## Phase 32–50 status
 

@@ -9,7 +9,8 @@ describe("commercial integration status", () => {
     process.env.BUZZARD_SALES_ENABLED = "0";
     const status = getIntegrationStatus();
     expect(status.operational.live).toBe(false);
-    expect(status.operational.marketplace.channelCount).toBe(10);
+    expect(status.operational.marketplace.channelCount).toBe(11);
+    expect(status.operational.marketplace.anyLive).toBe(false);
     expect(status.operational.pusatAutomation.ok).toBe(true);
   });
 });

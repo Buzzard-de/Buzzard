@@ -14,7 +14,8 @@ function evaluatePhase19AdminReporting() {
       ok: operational.live === false
         && operational.productionReady === false
         && operational.salesEnabled === false
-        && operational.marketplace?.channelCount === 10,
+        && operational.marketplace?.channelCount === 11
+        && operational.marketplace?.anyLive === false,
     },
     {
       id: "ADM_SNAPSHOTS",

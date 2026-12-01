@@ -51,6 +51,7 @@ const DIAGNOSTIC_POSTS = new Set([
  *   auth       sign-in, sign-up and password recovery; public by nature, rate limited and locked per account
  *   guest      guest action of the storefront; validated input, rate limited, no access to other people's data
  *   gated      would create an order or payment; refused while sales are locked
+ *   local      development-only voice turn; production answers 404 and does not open a network session
  */
 const OTHER_WRITES = {
   "POST /api/account/register": "auth",
@@ -159,8 +160,7 @@ const OTHER_WRITES = {
   "POST /api/intelligence/storefront/cart/:cartId/items": "gated",
   "POST /api/intelligence/storefront/cart/:cartId/checkout": "gated",
   "POST /api/orders": "gated",
-
-
+  "POST /api/pusat/talk": "local",
 };
 
 /** Records that could be read by id without a session before this sprint. */
@@ -403,7 +403,7 @@ describe("write routes without a back-office policy", () => {
   });
 
   it("answer guest actions with a client error or a result, never with a server error", async () => {
-    for (const route of unguardedWrites().filter((entry) => ["guest", "auth"].includes(OTHER_WRITES[key(entry)]))) {
+    for (const route of unguardedWrites().filter((entry) => ["guest", "auth", "local"].includes(OTHER_WRITES[key(entry)]))) {
       const result = await call(route, null);
       expect(result.status, key(route)).toBeLessThan(500);
     }

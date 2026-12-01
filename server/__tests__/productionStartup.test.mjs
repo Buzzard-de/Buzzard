@@ -190,6 +190,9 @@ describe("development configuration", () => {
     expect(res.status).toBe(200);
     expect(api.readStore("admin-users.json").map((user) => user.id).sort()).toEqual(seed.map((entry) => entry.id).sort());
     expect(api.output()).not.toContain(seed[0].password);
-    expect((await api.request("GET", "/api/health", { headers: { Origin: "null" } })).headers.get("access-control-allow-origin")).toBe("null");
+    const nullOrigin = await api.request("GET", "/api/health", { headers: { Origin: "null" } });
+    expect(nullOrigin.headers.get("access-control-allow-origin")).toBeNull();
+    const local = await api.request("GET", "/api/health", { headers: { Origin: "http://localhost:3000" } });
+    expect(local.headers.get("access-control-allow-origin")).toBe("http://localhost:3000");
   }, 90_000);
 });

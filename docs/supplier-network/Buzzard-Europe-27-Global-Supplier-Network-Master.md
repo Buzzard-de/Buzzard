@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 25, 01 December 2026, 19:35 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 26, 01 December 2026, 19:40 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -216,3 +216,8 @@ John Deere part AL213203 is stored with the fitment sentence printed on the same
 ## Phase 25 addition — 01 December 2026, 19:35 Europe/Berlin
 
 Three John Deere parts were added from German public pages: AL151508, BSJ10455 and combine filter HXE11090. AL213203 was not changed. Steyr kit 73332256 was taken from the Polish genuine-parts table, including the printed CVT order 6185 do 6170. BAŞAK Traktör was added from its about page. No register number, no warehouse and no Basak part number were printed. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.
+
+
+## Phase 26 addition — 01 December 2026, 19:40 Europe/Berlin
+
+Six John Deere OEM rows were added: LV150155, BSJ10592, SJ23950, HXE11091, AH164062 and AXE64212. The five earlier fitment records were not edited. Basak's field-tractor names and the 5120 Red Power specification were stored. No Basak part number was printed. No supplier was added. No master category was added. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.

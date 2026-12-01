@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v25",
+  "schema": "buzzard.supplier-research-gaps.v26",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -122,6 +122,10 @@
     {
       "id": "G26",
       "text": "Phase 25 stored John Deere AL151508, BSJ10455 and HXE11090, and Steyr kit 73332256. TA32591 and LVB25110 stayed out because one page gives each two fitments. BSJ10391 stayed out because its model column says 5E and its fitment sentence says 5M. Basak was registered without a legal-form extract, a model or a part number. Mahindra still has no part page. The Lindner language conflict was not resolved. No aftermarket cross-reference was created. Mein Lindner, the Zetor portal, CLAAS Parts Doc and Fendt Parts Books stayed closed."
+    },
+    {
+      "id": "G27",
+      "text": "Phase 26 added six John Deere OEM rows. The five earlier fitment records were not edited. TA32591, LVB25110 and BSJ10391 stayed unresolved. Basak field-tractor names and the 5120 engine specification were stored. No Basak part number was found. No Steyr part was added. No aftermarket cross-reference was created. No master category was added. The Lindner language conflict was not resolved."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -140,5 +144,6 @@
   "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
   "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
-  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin"
+  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin"
 }

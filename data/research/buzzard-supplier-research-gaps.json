@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v26",
+  "schema": "buzzard.supplier-research-gaps.v27",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -126,6 +126,10 @@
     {
       "id": "G27",
       "text": "Phase 26 added six John Deere OEM rows. The five earlier fitment records were not edited. TA32591, LVB25110 and BSJ10391 stayed unresolved. Basak field-tractor names and the 5120 engine specification were stored. No Basak part number was found. No Steyr part was added. No aftermarket cross-reference was created. No master category was added. The Lindner language conflict was not resolved."
+    },
+    {
+      "id": "G28",
+      "text": "Phase 27 stored seven John Deere OEM rows, including 8R, 3E, a Mazzotti sprayer fitment, S/T/W combine hydraulic filter AH128449, and two combine-header parts. RE198488 prints AbyJD/Vapormatic JXRE198488. AH128449 prints AbyJD/Vapormatic VPK1551. TA32591 still has two headings and stayed out. LVB25110, BSJ10391, the excluded Steyr kits and the Lindner language split were not resolved. A Rostselmash Orenburg page prints part rows, but the P788963 fitment sentence is cut off and the page is a dealer page, so no Rostselmash record was stored. Mahindra third-party PDFs were not used. No master category was added."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -145,5 +149,6 @@
   "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
-  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin"
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
 }

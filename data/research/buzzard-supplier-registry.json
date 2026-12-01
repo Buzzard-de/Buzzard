@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v26",
+  "schema": "buzzard.supplier-registry.research.v27",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -886,7 +886,8 @@
         "phase23": "Still no credential. No account was created. No call was made.",
         "phase24": "Still no credential. No account was created. No call was made.",
         "phase25": "Still no credential. No account was created. No call was made.",
-        "phase26": "Still no credential. No account was created. No call was made."
+        "phase26": "Still no credential. No account was created. No call was made.",
+        "phase27": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2165,7 +2166,8 @@
         "phase23": "Still no credential. No account was created. No call was made.",
         "phase24": "Still no credential. No account was created. No call was made.",
         "phase25": "Still no credential. No account was created. No call was made.",
-        "phase26": "Still no credential. No account was created. No call was made."
+        "phase26": "Still no credential. No account was created. No call was made.",
+        "phase27": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2444,7 +2446,8 @@
         "phase23": "Still no credential. No account was created. No call was made.",
         "phase24": "Still no credential. No account was created. No call was made.",
         "phase25": "Still no credential. No account was created. No call was made.",
-        "phase26": "Still no credential. No account was created. No call was made."
+        "phase26": "Still no credential. No account was created. No call was made.",
+        "phase27": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -17901,6 +17904,366 @@
             "partManufacturingCountry": "NOT_VERIFIED"
           },
           "note": "This is a forage-harvester row, not a tractor row."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Hauptluftfiltereinsatz, Teile-Nr. RE587791",
+          "productFamily": "8R",
+          "manufacturerItemCode": "RE587791",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Teile-Nr. RE587791. Description: Hauptluftfiltereinsatz. Heading and table both say 8R. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "8R",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Hauptluftfiltereinsatz. Modell: 8R."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/wartungsteile-1/filter",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "8R was not expanded into individual tractor model numbers."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Sekundärluftfiltereinsatz, Teile-Nr. RE587792",
+          "productFamily": "8R",
+          "manufacturerItemCode": "RE587792",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Teile-Nr. RE587792. Description: Sekundärluftfiltereinsatz. Heading and table both say 8R. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "8R",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Sekundärluftfiltereinsatz. Modell: 8R."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/wartungsteile-1/filter",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "This is not HXE11091."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Motorölfilter, Teile-Nr. MIU800650",
+          "productFamily": "3E",
+          "manufacturerItemCode": "MIU800650",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Teile-Nr. MIU800650. Description: Motorölfilter. Heading and table both say 3E. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "3E",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Motorölfilter. Modell: 3E."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/wartungsteile-1/filter",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "3E was not treated as a 5E tractor."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Kabinen-Frischluftfilter, Teile-Nr. RE198488",
+          "productFamily": "Mazzotti Feldspritzen, 5E, 5M, 5R",
+          "manufacturerItemCode": "RE198488",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "AGRICULTURAL_SPRAYER_AND_TRACTOR",
+          "specification": "Teile-Nr. RE198488. Description: Kabinen-Frischluftfilter. Heading and table name Mazzotti sprayers and tractor families 5E, 5M and 5R. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "Mazzotti Feldspritzen, 5E, 5M, 5R",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Kabinen-Frischluftfilter. Modell: Mazzotti Feldspritzen, 5E, 5M, 5R."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/wartungsteile-1/filter",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "One list covers sprayers and tractors. It was not split.",
+          "crossReference": {
+            "status": "PRINTED_ON_THE_SAME_PAGE_UNDER_THIS_PART",
+            "exactLabel": "AbyJD/Vapormatic JXRE198488",
+            "note": "Stored as printed. Not turned into a separate product and not treated as a GTIN."
+          }
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Hydraulikölfilter, Teile-Nr. AH128449",
+          "productFamily": "S-, T- und W-Mähdrescher",
+          "manufacturerItemCode": "AH128449",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "COMBINE_HARVESTER",
+          "specification": "Teile-Nr. AH128449. Description: Hydraulikölfilter. Heading and table say S-, T- and W-combines. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "S-, T-, W-Mähdrescher",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Hydraulikölfilter. Modell: S-, T-, W-Mähdrescher."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/wartungsteile-1/filter",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Not extended to X9 or to a tractor series.",
+          "crossReference": {
+            "status": "PRINTED_ON_THE_SAME_PAGE_UNDER_THIS_PART",
+            "exactLabel": "AbyJD/Vapormatic VPK1551",
+            "note": "Stored as printed. Not turned into a separate product and not treated as a GTIN."
+          }
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere 3-Zoll-Grobabschnitt, Teile-Nr. Z93077",
+          "productFamily": "600R, 700PF, 600X, 700X",
+          "manufacturerItemCode": "Z93077",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "COMBINE_HEADER",
+          "specification": "Teile-Nr. Z93077. Description: 3-Zoll-Grobabschnitt. The page also prints System 3 in and 19 teeth per edge, and recommends it for coarse grain such as soybeans. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "600R, 700PF, 600X, 700X",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "3-Zoll-Grobabschnitt. Modell: 600R, 700PF, 600X, 700X."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/maehdrescher/erntevorsaetze-und-schneidwerke",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Header knife section. Not a combine-series tractor."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere Hochverschleißschutz, stumpfe Stelle, Bandschneidwerk, Teile-Nr. H229538",
+          "productFamily": "600D/F/FD, 700D/FD, 900D, RDF, HDX, HDF, HDR",
+          "manufacturerItemCode": "H229538",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "COMBINE_HEADER",
+          "specification": "Teile-Nr. H229538. Description: Hochverschleißschutz (stumpfe Stelle, Bandschneidwerk). The page prints System 4 in and the arrangement Kurz-Lang-Kurz, alternating with Lang-Kurz-Lang. No year and no GTIN.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "600D/F/FD, 700D/FD, 900D, RDF, HDX, HDF, HDR",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Hochverschleißschutz (stumpfe Stelle, Bandschneidwerk). Modell: 600D/F/FD, 700D/FD, 900D, RDF, HDX, HDF, HDR."
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/maehdrescher/erntevorsaetze-und-schneidwerke",
+          "date": "2026-12-01",
+          "commercialTerms": "The row prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Header guard. The arrangement sentence was not rewritten."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -22577,7 +22940,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v16",
+    "schema": "buzzard.brand-discovery.research.v17",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -22622,7 +22985,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -22656,7 +23020,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -22695,7 +23060,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -22736,7 +23102,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -22767,7 +23134,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -22798,7 +23166,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -22831,7 +23200,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -22867,7 +23237,8 @@
         ],
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -22898,7 +23269,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -22932,7 +23304,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -22973,7 +23346,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -23004,7 +23378,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -23037,7 +23412,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -23070,7 +23446,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -23101,7 +23478,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -23132,7 +23510,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -23166,7 +23545,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -23202,7 +23582,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -23233,7 +23614,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -23269,7 +23651,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -23306,7 +23689,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -23340,7 +23724,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -23371,7 +23756,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -23402,7 +23788,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -23439,7 +23826,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -23470,7 +23858,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -23504,7 +23893,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -23541,7 +23931,8 @@
         "phase23Status": "PRODUCT_ROW_ADDED",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -23581,7 +23972,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -23616,7 +24008,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -23649,7 +24042,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -23693,7 +24087,8 @@
         "phase23Status": "PRODUCT_ROW_ADDED",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -23726,7 +24121,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -23810,7 +24206,8 @@
           "mahindra"
         ],
         "phase25Status": "PARTS_AND_ONE_MANUFACTURER",
-        "phase26Status": "PARTS_ADDED"
+        "phase26Status": "PARTS_ADDED",
+        "phase27Status": "PARTS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -23844,7 +24241,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -23877,7 +24275,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -23908,7 +24307,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -23941,7 +24341,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -23972,7 +24373,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -24009,7 +24411,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -24040,7 +24443,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -24071,7 +24475,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -24104,7 +24509,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -24135,7 +24541,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -24166,7 +24573,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -24197,7 +24605,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -24230,7 +24639,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -24261,7 +24671,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -24292,7 +24703,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -24325,7 +24737,8 @@
         "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase26Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -24557,7 +24970,8 @@
           "Phase 20 stored four series-5 part numbers from the public electronics page. BSJ10640 was not stored because the page prints two different model lists for it. The page is not a full catalogue.",
           "Phase 24 stored AL213203 from the German series-5 engine page. LVB25110 was not stored because that same page gives it two different fitments.",
           "Phase 25 stored AL151508, BSJ10455 and HXE11090. AL213203 was left unchanged. TA32591 and LVB25110 were not stored.",
-          "Phase 26 stored LV150155, BSJ10592, SJ23950, HXE11091, AH164062 and AXE64212. The earlier fitment sentences were not edited. TA32591, LVB25110 and BSJ10391 stayed out."
+          "Phase 26 stored LV150155, BSJ10592, SJ23950, HXE11091, AH164062 and AXE64212. The earlier fitment sentences were not edited. TA32591, LVB25110 and BSJ10391 stayed out.",
+          "Phase 27 stored RE587791, RE587792, MIU800650, RE198488, AH128449, Z93077 and H229538. Earlier fitment records were not edited. TA32591 still has two model headings. RE210857 has a table row and no Teile-Nr. heading, so it was not stored."
         ]
       },
       {
@@ -25932,7 +26346,8 @@
         "gaps": [
           "No OEM part number was on the opened pages. The German and English imprints name different managing directors. No other Steyr series was copied from memory.",
           "Phase 25 stored kit 73332256 from the Polish genuine-parts page. The other three kit rows were not stored. No German Steyr part number was found on an open page.",
-          "Phase 26 did not add a Steyr part. Kit 73332256 was left unchanged. The other three kit rows stayed unstored."
+          "Phase 26 did not add a Steyr part. Kit 73332256 was left unchanged. The other three kit rows stayed unstored.",
+          "Phase 27 did not reopen the excluded Steyr kits. No stronger source was found."
         ]
       },
       {
@@ -25967,7 +26382,8 @@
         },
         "gaps": [
           "No model name and no OEM part number were opened. Eight manufacturing countries are claimed and not named. Europe was not stated.",
-          "Phase 25 did not open a Mahindra parts or model page."
+          "Phase 25 did not open a Mahindra parts or model page.",
+          "Phase 27 did not use Mahindra catalogues hosted on itpagrisolutions.com or mahindratractorspareparts.com. The public Mahindra USA lookup did not print an article number."
         ]
       },
       {
@@ -26002,7 +26418,8 @@
         },
         "gaps": [
           "No model name and no OEM part number were opened. The 26 HP to 165 HP sentence is a range, not a model.",
-          "Phase 26 stored field-tractor names and the 5120 specification. No OEM part number was printed. EU Stage V is an emission label, not a country list. The 26 HP to 165 HP range was not turned into models."
+          "Phase 26 stored field-tractor names and the 5120 specification. No OEM part number was printed. EU Stage V is an emission label, not a country list. The 26 HP to 165 HP range was not turned into models.",
+          "Phase 27 found no Basak OEM part number."
         ],
         "modelEvidence": [
           {
@@ -26065,7 +26482,8 @@
     "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
     "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
     "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
-    "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin"
+    "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+    "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -26082,5 +26500,6 @@
   "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
-  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin"
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
 }

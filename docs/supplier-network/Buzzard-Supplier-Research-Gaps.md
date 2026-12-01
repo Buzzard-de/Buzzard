@@ -1,6 +1,6 @@
 # Buzzard supplier research gaps
 
-Phase 26, 01 December 2026, 19:40 Europe/Berlin.
+Phase 27, 01 December 2026, 19:32 Europe/Berlin.
 
 - **G01.** LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed. A reseller EAN was rejected.
 - **G02.** The three 2026 PDFs were opened. Beverageware was not normalized. Mixed catalogue columns were not stored as sizes.
@@ -46,3 +46,5 @@ Phase 26, 01 December 2026, 19:40 Europe/Berlin.
 - **G26.** Four OEM rows were stored. Conflicting John Deere numbers stayed out. Basak has no part number. Mahindra, Lindner and the closed portals were not advanced.
 
 - **G27.** Six John Deere parts were stored. Basak has model names and one engine specification, and still no part number. Conflicting numbers and the Lindner language split stayed unresolved. No category was added.
+
+- **G28.** Seven John Deere parts were stored. TA32591 still has two model headings. The Rostselmash Orenburg air-filter sentence is cut off, so it was not stored. Mahindra third-party PDFs were not used. No category was added.

@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 26, 01 December 2026, 19:40 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 27, 01 December 2026, 19:32 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -221,3 +221,8 @@ Three John Deere parts were added from German public pages: AL151508, BSJ10455 a
 ## Phase 26 addition — 01 December 2026, 19:40 Europe/Berlin
 
 Six John Deere OEM rows were added: LV150155, BSJ10592, SJ23950, HXE11091, AH164062 and AXE64212. The five earlier fitment records were not edited. Basak's field-tractor names and the 5120 Red Power specification were stored. No Basak part number was printed. No supplier was added. No master category was added. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.
+
+
+## Phase 27 addition — 01 December 2026, 19:32 Europe/Berlin
+
+Seven John Deere OEM rows were added: RE587791, RE587792, MIU800650, RE198488, AH128449, Z93077 and H229538. Earlier fitment records were not edited. Two printed AbyJD/Vapormatic labels were stored with their OEM rows. No supplier was added. No master category was added. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.

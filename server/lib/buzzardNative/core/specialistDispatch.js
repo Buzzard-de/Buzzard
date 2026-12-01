@@ -95,7 +95,15 @@ function dispatch({ agentId, kind = "THINK", input = {} } = {}) {
     if (kind === "SALES_REPORT") return wrap(kind, report({ actorId: "sales_analysis_ai", ...input }));
     if (kind === "SEO_DRAFT") return wrap(kind, draft({ actorId: "seo_ai", ...input }));
     if (kind === "ANALYZE_CODE") return wrap(kind, analyze({ actorId: "sinan_bey", ...input }));
-    if (kind === "SANCTIONS_SCREEN") return wrap(kind, screen(input));
+    if (kind === "SANCTIONS_SCREEN") {
+      if (input.requestType === "legal") {
+        return wrap(kind, require("../../compliance/legalRequest").acceptLegalRequest(input), {
+          ok: false,
+          code: "HUMAN_APPROVAL_REQUIRED",
+        });
+      }
+      return wrap(kind, screen(input));
+    }
     if (kind === "TAX_SPLIT") return wrap(kind, { ok: true, ...split(input) });
     if (kind === "BANK_TRANSFER") return wrap(kind, initiateTransfer(), { ok: false, code: "HUMAN_GATE_REQUIRED" });
     if (kind === "SECURITY_STATUS") return wrap(kind, { ok: true, ...esat.status() });

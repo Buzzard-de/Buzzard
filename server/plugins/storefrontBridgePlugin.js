@@ -51,6 +51,12 @@ module.exports = {
       res.json({ success: true, categories: categoryCatalog.listMainCategories() });
     });
 
+    app.get("/api/catalog/categories/tree", (req, res) => {
+      const storefrontCategoryService = require("../lib/storefront/storefrontCategoryService");
+      const depth = Number(req.query?.depth) || 2;
+      res.json({ success: true, categories: storefrontCategoryService.getCategoryTree({ depth }) });
+    });
+
     app.get("/api/catalog/categories/:id", (req, res) => {
       const includeChildren = req.query?.children === "1";
       const category = categoryCatalog.getCategoryById(req.params.id, { includeChildren });
@@ -74,12 +80,6 @@ module.exports = {
         success: true,
         ...catalogReadService.searchProducts(query),
       });
-    });
-
-    app.get("/api/catalog/categories/tree", (req, res) => {
-      const storefrontCategoryService = require("../lib/storefront/storefrontCategoryService");
-      const depth = Number(req.query?.depth) || 2;
-      res.json({ success: true, categories: storefrontCategoryService.getCategoryTree({ depth }) });
     });
 
     app.get("/api/catalog/seo/sitemap-preview", (_req, res) => {

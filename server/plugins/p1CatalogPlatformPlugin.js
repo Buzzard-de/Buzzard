@@ -6,7 +6,6 @@ const { requireSalesEnabled, isSalesEnabled } = require("../lib/salesMode");
 const productStore = require("../lib/productStore");
 const productValidator = require("../lib/productValidator");
 const supplierAdapter = require("../lib/adapters/supplierAdapter");
-const tecdocAdapter = require("../lib/adapters/tecdocAdapter");
 const priceStockQueue = require("../lib/priceStockQueue");
 const productAi = require("../lib/productAi");
 const customsAi = require("../lib/customsAi");
@@ -68,16 +67,28 @@ module.exports = {
       return res.json({ success: true, job, mock: true });
     });
 
-    app.get("/api/admin/p1/tecdoc/vehicles", (req, res) => {
+    app.get("/api/admin/p1/tecdoc/vehicles", async (req, res) => {
       if (!requireAuth(req, res)) return;
       if (!requirePermission(req, res, "products.read")) return;
-      return res.json({ success: true, vehicles: tecdocAdapter.lookupVehicle(req.query || {}) });
+      const result = await require("../lib/adapters/tecdocSandboxService").lookupVehicle(req.query || {});
+      return res.status(result.ok ? 200 : 404).json({
+        success: result.ok === true,
+        ...result,
+        compatibilityVerified: false,
+        live: false,
+      });
     });
 
-    app.get("/api/admin/p1/tecdoc/compatibility/:sku", (req, res) => {
+    app.get("/api/admin/p1/tecdoc/compatibility/:sku", async (req, res) => {
       if (!requireAuth(req, res)) return;
       if (!requirePermission(req, res, "products.read")) return;
-      return res.json({ success: true, compatibility: tecdocAdapter.getCompatibility(req.params.sku) });
+      const result = await require("../lib/adapters/tecdocSandboxService").compatibility(req.params.sku);
+      return res.status(result.ok ? 200 : 404).json({
+        success: result.ok === true,
+        ...result,
+        compatibilityVerified: false,
+        live: false,
+      });
     });
 
     app.get("/api/admin/p1/price-stock/queue", (req, res) => {

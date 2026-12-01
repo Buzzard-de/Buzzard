@@ -8,6 +8,8 @@ const { snapshot: marketplaceSnapshot } = require("../marketplace/marketplaceCon
 const { resolveConfig } = require("../supplier/realSupplierConnector");
 const { dispatchEmail } = require("../notificationEngine");
 const { internetCallStatus } = require("../voice/rtcMedia");
+const { snapshot: carrierSnapshot } = require("../logistics/shippingConnectorRegistry");
+const { status: tecdocStatus } = require("../adapters/tecdocSandboxService");
 
 function publicReadiness() {
   const gate = evaluateSalesGate();
@@ -15,6 +17,8 @@ function publicReadiness() {
   const supplier = resolveConfig();
   const email = dispatchEmail();
   const voice = internetCallStatus();
+  const carriers = carrierSnapshot();
+  const tecdoc = tecdocStatus();
   return {
     salesEnabled: isSalesEnabled() === true,
     emergencyStop: isEmergencyStop() === true,
@@ -27,6 +31,10 @@ function publicReadiness() {
     emailStatus: email.status,
     emailSent: email.providerCalled === true,
     voiceLiveNetwork: voice.internet === true,
+    carrierAnyLive: carriers.anyLive === true,
+    carrierCount: carriers.carrierCount,
+    tecdocLive: tecdoc.live === true,
+    tecdocMode: tecdoc.mode,
   };
 }
 

@@ -19,7 +19,7 @@ Starting commit: `e709d68e17fc0048988c81651b4b9b452f74e930`. Implementation comm
 | 40 | Security, privacy, and compliance | PARTIAL |
 | 41 | AI orchestrator and automation | COMPLETE |
 | 42 | Voice, phone, and digital human | EXTERNAL_DEPENDENCY |
-| 43 | Storefront, mobile, and multilingual UX | UNVERIFIED |
+| 43 | Storefront, mobile, and multilingual UX | PARTIAL |
 | 44 | Marketplace and country readiness | PARTIAL |
 | 45 | Customer service, email, and marketing | COMPLETE |
 | 46 | Agricultural machinery category preparation | PARTIAL |
@@ -27,6 +27,58 @@ Starting commit: `e709d68e17fc0048988c81651b4b9b452f74e930`. Implementation comm
 | 48 | Configuration drift, emergency stop, and recovery | PARTIAL |
 | 49 | Fraud, abuse, and anomaly detection | COMPLETE |
 | 50 | Final production readiness gate | COMPLETE as an audit. Launch is not authorized. |
+
+## Gap closure after the phases 33–50 audit
+
+This pass started from head `5b75d14999729f03a42c9c98abb36bdb5b63c8cc`. It did not repeat the Phase 33–50 implementation. Sales stayed closed. Nothing was deployed and pull requests #519, #518, and #515 were not merged.
+
+### Closed in source
+
+- Storefront category tree is registered before `/api/catalog/categories/:id`, so `GET /api/catalog/categories/tree` is reachable.
+- The TecDoc admin routes call `tecdocSandboxService`. Without `TECDOC_API_KEY` they return unavailable. They report `live: false` and `compatibilityVerified: false`. Mock rows are not written onto products.
+- The product validation pipeline rejects a record whose `ean`, `gtin`, and `ean_gtin` disagree (`IDENTIFIER_CONFLICT`). It does not pick one and continue.
+- `cat-20` and its existing child ids gain machinery attribute checks for `power_kw`, `hitch`, and `drive`. Placeholder values are rejected. No category id or name was changed.
+- `quotePrice` now calls `calculateTax` for the same amount. The recommended price is unchanged. A Germany quote at 19% matches the table. A France quote at the caller’s 19% is reported as not matching the 20% table. Both say `taxAdvice: false`.
+- A legal or privacy request sent through `SANCTIONS_SCREEN` with `requestType: "legal"` returns `HUMAN_APPROVAL_REQUIRED` and releases no customer data.
+- Deployment identity reports `salesEnabled` from `isSalesEnabled()` and reports the emergency stop. Clearing the stop does not open sales. A local drift comparison of the running commit against itself is `SYNCED`.
+- Readiness now includes carrier and TecDoc live flags. Both are false.
+
+### Tests
+
+`npx vitest run server/__tests__/gapClosure.test.mjs server/__tests__/phases33to50Integration.test.mjs server/__tests__/tecdocSandboxService.test.mjs server/__tests__/part13Foundation.test.mjs` at 22:18 Europe/Berlin on 1 December 2026: 19 passed.
+
+The storefront case started the real API on an isolated loopback port. It checked categories, the category tree, `cat-20`, search, a missing product (404), checkout readiness PASS, health with sales, marketplace, carrier, and TecDoc closed, an unauthenticated checkout attempt (401), and an unauthenticated TecDoc lookup (401).
+
+### Status that stays open
+
+| Phase | Status now | Why it is not complete |
+| --- | --- | --- |
+| 35 Supplier orders | EXTERNAL_DEPENDENCY | `submitSupplierOrder` stays disabled. Live import needs `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, and an explicit decision to set `REAL_SUPPLIER_LIVE_IMPORT=1`. None of those calls were made. |
+| 36 Catalogue, GTIN, fitment | PARTIAL | Conflict checks and machinery attributes are integrated. TecDoc still needs `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, and `TECDOC_CATALOG_COUNTRY` plus a catalog license. No live fitment was fetched or invented. |
+| 38 Tax | PARTIAL | The shared table is used by the price quote. This is not tax advice and not a certified filing integration. A professional review is still required before any country rate is treated as legal advice. |
+| 39 Carriers | EXTERNAL_DEPENDENCY | The carrier registry reports `anyLive: false`. Each carrier needs its own `CARRIER_<ID>_API_KEY`. No label or tracking call was made. |
+| 40 Security | PARTIAL | The bypass, emergency stop, and legal-request hold were tested. A full security review was not repeated. No authentication test was weakened. |
+| 42 Voice and phone | EXTERNAL_DEPENDENCY | `voiceLiveNetwork` is false. A reachable TURN server, long-term credentials, and a phone account are still absent. |
+| 43 Storefront | PARTIAL | The catalogue, search, category, checkout, and health routes were exercised on the isolated API. Page files and a responsive stylesheet exist. A browser pass of homepage, mobile layout, and translation gaps was not run. |
+| 44 Marketplace | PARTIAL | `preflightListing` for Amazon stays `live: false` and `publishAllowed: false`. No channel credentials were used. |
+| 46 Agricultural category | PARTIAL | Attribute validation is integrated for the existing `cat-20` ids. The live display name on `main` is not copied here. A further rename still needs a human approval naming the id, both display names, and any retired level-2 id. |
+| 48 Emergency stop | PARTIAL | The stop, the recovery after clearing it, and the local drift report were verified. The running process was not compared with the Render host. |
+
+### Phase 32 carry-forward, rechecked
+
+- Phase 1 score is still 91.7 and `ok: false` because the gitignored database hash does not match. The database was not deleted or rebaselined. The same two Phase 1 tests fail. The file result was 2 failed, 14 passed.
+- The lock-release test passed alone in this run. Its full-suite timeout remains UNRESOLVED and was not raised.
+- PR #515 is open at `05023ee1` and still has no checks.
+- Integrity pack `6e9d1926` was not copied.
+- The earlier full Vitest result, 2,309 passed, 3 failed, 1 skipped, was not rerun.
+
+### Next steps
+
+1. Run a browser pass of the homepage, category, product, cart, login, language, and mobile layouts.
+2. Obtain the named supplier, TecDoc, carrier, marketplace, and voice credentials before any live claim.
+3. Get a named approval before changing `cat-20` or any other category id.
+4. Leave the local `buzzard.db` and the blocked integrity pack untouched.
+5. Keep sales closed until an explicit launch decision.
 
 ## Phase 32 closeout and remaining issues
 

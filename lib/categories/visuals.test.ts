@@ -76,7 +76,7 @@ describe("main category visuals", () => {
       ...getChildren("cat-55"),
       ...getChildren("cat-56"),
     ];
-    expect(hubs).toHaveLength(414);
+    expect(hubs).toHaveLength(422);
     const missing = hubs.filter(
       (cat) => !existsSync(join(process.cwd(), "public", "images", "categories", `${cat.id}.webp`)),
     );

@@ -1,8 +1,8 @@
 # Buzzard category research progress
 
-Phase 27, 01 December 2026, 19:32 Europe/Berlin.
+Phase 28, 01 December 2026, 19:36 Europe/Berlin.
 
-Supplier records: **134**. Brand records: **47**. At least three: **50**. Exactly two: **0** (none). Product rows: **102**. Catalogue GTINs: **9**. Shop second level mapped: **98**. Shop third level mapped: **8**.
+Supplier records: **137**. Brand records: **50**. At least three: **50**. Exactly two: **0** (none). Product rows: **107**. Catalogue GTINs: **9**. Shop second level mapped: **103**. Shop third level mapped: **8**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
@@ -39,7 +39,7 @@ Supplier records: **134**. Brand records: **47**. At least three: **50**. Exactl
 | `bz.34` | Bücher, Medien & Unterhaltung | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.35` | Büro, Schule & Schreibwaren | 6 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.36` | Haustier & Tierpflege | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.37` | Landwirtschaft & Agrar | 17 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.37` | Landwirtschaft & Agrar | 20 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.39` | Arbeitskleidung & Arbeitsschutz | 7 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.40` | Reisen & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |

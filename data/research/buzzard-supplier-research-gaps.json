@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v27",
+  "schema": "buzzard.supplier-research-gaps.v28",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -130,6 +130,10 @@
     {
       "id": "G28",
       "text": "Phase 27 stored seven John Deere OEM rows, including 8R, 3E, a Mazzotti sprayer fitment, S/T/W combine hydraulic filter AH128449, and two combine-header parts. RE198488 prints AbyJD/Vapormatic JXRE198488. AH128449 prints AbyJD/Vapormatic VPK1551. TA32591 still has two headings and stayed out. LVB25110, BSJ10391, the excluded Steyr kits and the Lindner language split were not resolved. A Rostselmash Orenburg page prints part rows, but the P788963 fitment sentence is cut off and the page is a dealer page, so no Rostselmash record was stored. Mahindra third-party PDFs were not used. No master category was added."
+    },
+    {
+      "id": "G29",
+      "text": "Phase 28 stored three BELARUS 2103 parts and two ACROS 550 parts. Lovol's company name and Weifang address were stored, and its material codes were not, because no tractor model is printed. Sonalika's about page was read and has no OEM part number. Its Europe sentence and the Germany parts-centre sentence were not treated as fitment or as a warehouse. YTO, MTZ beyond the 2103 sample, Ursus, JCB, Fortschritt and Renault Agriculture were not opened. TA32591, LVB25110, BSJ10391, the Steyr kits, the Lindner language split, RE210857, the header rows without a Teile-Nr. heading, and KXE10424 stayed unresolved. No master category was added."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -150,5 +154,6 @@
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
   "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
-  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
 }

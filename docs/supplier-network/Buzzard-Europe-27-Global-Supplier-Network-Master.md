@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 27, 01 December 2026, 19:32 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 28, 01 December 2026, 19:36 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -226,3 +226,8 @@ Six John Deere OEM rows were added: LV150155, BSJ10592, SJ23950, HXE11091, AH164
 ## Phase 27 addition — 01 December 2026, 19:32 Europe/Berlin
 
 Seven John Deere OEM rows were added: RE587791, RE587792, MIU800650, RE198488, AH128449, Z93077 and H229538. Earlier fitment records were not edited. Two printed AbyJD/Vapormatic labels were stored with their OEM rows. No supplier was added. No master category was added. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.
+
+
+## Phase 28 addition — 01 December 2026, 19:36 Europe/Berlin
+
+BELARUS 2103 parts G 130061, 2103-1109020 and 2103-1205010 were stored from the official catalogue. ACROS 550 parts 101422059 and 101141266 were stored from the official parts page. Lovol's company name was stored without a model-linked part. No EU cell and no warehouse were added. Presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.

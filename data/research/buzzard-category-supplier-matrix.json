@@ -1,9 +1,9 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v27",
+  "schema": "buzzard.category-supplier-matrix.research.v28",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 134,
+  "supplierRecords": 137,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
   "categoriesMeetingTheFloorOfThree": 50,
   "categoriesReachingTen": 5,
@@ -2505,7 +2505,7 @@
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 17,
+      "independentCandidateCount": 20,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": true,
       "candidates": [
@@ -2678,6 +2678,36 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "mtz-holding",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "belarus-2103-catalogue",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "rostselmash",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "acros-550-parts-catalogue",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lovol",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "company-named-on-the-tender-notice",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2692,7 +2722,10 @@
         "yokohama-tws",
         "claas",
         "john-deere",
-        "bepco"
+        "bepco",
+        "mtz-holding",
+        "rostselmash",
+        "lovol"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3688,5 +3721,6 @@
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
   "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
-  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
 }

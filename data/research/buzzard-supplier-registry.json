@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v27",
+  "schema": "buzzard.supplier-registry.research.v28",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -22894,6 +22894,443 @@
           "unconfirmed": "A registered company name, a register number, a warehouse, a model name and a part number."
         }
       ]
+    },
+    {
+      "id": "mtz-holding",
+      "legalName": "МТЗ-ХОЛДИНГ",
+      "sourcingCountry": null,
+      "euLocalPresence": null,
+      "website": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+      "headquarters": "NOT_VERIFIED_AS_THE_REGISTERED_SEAT",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "The official BELARUS 2103 parts catalogue names МТЗ-ХОЛДИНГ and lists parts for that crawler tractor.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "catalogue-publisher-named-on-the-belarus-2103-catalogue"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The catalogue names МТЗ-ХОЛДИНГ. It does not say the holding is a small family firm."
+      },
+      "supplyRelationship": {
+        "status": "NAMED_ON_THE_OFFICIAL_PAGE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "No trade-register extract was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "МТЗ-ХОЛДИНГ",
+          "role": "NAME_ON_THE_OFFICIAL_PAGE",
+          "address": "NOT_TIED_TO_A_REGISTERED_SEAT",
+          "register": "NOT_ON_THIS_PAGE",
+          "vat": "NOT_ON_THIS_PAGE"
+        }
+      ],
+      "locationFields": {
+        "brandOriginCountry": "NOT_VERIFIED",
+        "manufacturerLegalCountry": "NOT_VERIFIED",
+        "machineProductionCountry": "NOT_VERIFIED",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "NOT_VERIFIED",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "NOT_VERIFIED",
+        "europeanModelCompatibility": "NOT_VERIFIED"
+      },
+      "sources": [
+        {
+          "url": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "title": "МТЗ-ХОЛДИНГ",
+          "sourceType": "official-page",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+          "confirms": "The catalogue is for the crawler tractor БЕЛАРУС 2103 and matches factory documentation as of May 2015. It says the air-cleaning system is ordered from this catalogue. Orders are directed to ОАО «Мозырский машиностроительный завод» by telephone, or to МТЗ-ХОЛДИНГ technical centres. No street is printed.",
+          "unconfirmed": "A register number, a street, a warehouse, a production country and European fitment."
+        }
+      ],
+      "productRecords": [
+        {
+          "supplierId": "mtz-holding",
+          "country": null,
+          "masterCode": "bz.37",
+          "brand": "BELARUS",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "Фильтр воздушный G 130061",
+          "productFamily": "БЕЛАРУС 2103",
+          "manufacturerItemCode": "G 130061",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_CATALOGUE",
+          "catalogueTitle": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Figure 9, position 13, quantity 1, inside assembly 2103-1109010 Система очистки воздуха. The designation column is empty. The number is printed in the name cell. The catalogue says the air-cleaning system is ordered from this catalogue. Catalogue documentation state: May 2015. That date is not a tractor production year.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_OFFICIAL_PAGE",
+            "modelColumn": "Гусеничный трактор БЕЛАРУС 2103",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Фильтр воздушный G 130061. Quantity 1. Система очистки воздуха 2103-1109010."
+          },
+          "sourceUrl": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "date": "2026-12-01",
+          "commercialTerms": "No price is printed on the row.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "The designation column was blank, so the name-cell number was kept as printed."
+        },
+        {
+          "supplierId": "mtz-holding",
+          "country": null,
+          "masterCode": "bz.37",
+          "brand": "BELARUS",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "Воздухопровод 2103-1109020",
+          "productFamily": "БЕЛАРУС 2103",
+          "manufacturerItemCode": "2103-1109020",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_CATALOGUE",
+          "catalogueTitle": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Figure 9, position 8, quantity 1, inside assembly 2103-1109010. The designation column prints 2103-1109020. Catalogue documentation state: May 2015.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_OFFICIAL_PAGE",
+            "modelColumn": "Гусеничный трактор БЕЛАРУС 2103",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Воздухопровод. Обозначение 2103-1109020. Количество 1."
+          },
+          "sourceUrl": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "date": "2026-12-01",
+          "commercialTerms": "No price is printed on the row.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Not expanded to other BELARUS models."
+        },
+        {
+          "supplierId": "mtz-holding",
+          "country": null,
+          "masterCode": "bz.37",
+          "brand": "BELARUS",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "Глушитель 2103-1205010",
+          "productFamily": "БЕЛАРУС 2103",
+          "manufacturerItemCode": "2103-1205010",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_CATALOGUE",
+          "catalogueTitle": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "TRACTOR",
+          "specification": "Figure 10, position 1, quantity 1, under Система выпуска 2103-1200010. The designation column prints 2103-1205010. Catalogue documentation state: May 2015.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_OFFICIAL_PAGE",
+            "modelColumn": "Гусеничный трактор БЕЛАРУС 2103",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "NOT_STATED",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Глушитель. Обозначение 2103-1205010. Количество 1."
+          },
+          "sourceUrl": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "date": "2026-12-01",
+          "commercialTerms": "No price is printed on the row.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Exhaust part for the 2103 catalogue only."
+        }
+      ]
+    },
+    {
+      "id": "rostselmash",
+      "legalName": "NOT_STATED_ON_THE_PARTS_PAGE",
+      "sourcingCountry": null,
+      "euLocalPresence": null,
+      "website": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+      "headquarters": "NOT_VERIFIED_AS_THE_REGISTERED_SEAT",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "The official Rostselmash parts catalogue prints ACROS 550 assembly rows with product codes.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "parts-catalogue-operator"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The parts page does not describe the company's ownership."
+      },
+      "supplyRelationship": {
+        "status": "NAMED_ON_THE_OFFICIAL_PAGE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "No trade-register extract was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "NOT_STATED_ON_THE_PARTS_PAGE",
+          "role": "NAME_ON_THE_OFFICIAL_PAGE",
+          "address": "NOT_TIED_TO_A_REGISTERED_SEAT",
+          "register": "NOT_ON_THIS_PAGE",
+          "vat": "NOT_ON_THIS_PAGE"
+        }
+      ],
+      "locationFields": {
+        "brandOriginCountry": "NOT_VERIFIED",
+        "manufacturerLegalCountry": "NOT_VERIFIED",
+        "machineProductionCountry": "NOT_VERIFIED",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "NOT_VERIFIED",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "NOT_VERIFIED",
+        "europeanModelCompatibility": "NOT_VERIFIED"
+      },
+      "sources": [
+        {
+          "url": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "title": "NOT_STATED_ON_THE_PARTS_PAGE",
+          "sourceType": "official-page",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+          "confirms": "The page heading is ACROS 550, electrical communications of the entry platform. The stored rows have a product code, a drawing number, a name and table dates, and they do not contain the dealer-selection sentence.",
+          "unconfirmed": "A legal company name, a register number, a street, a warehouse and European fitment. Rows that contain the dealer-selection sentence were not stored."
+        }
+      ],
+      "productRecords": [
+        {
+          "supplierId": "rostselmash",
+          "country": null,
+          "masterCode": "bz.37",
+          "brand": "Rostselmash",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "Блок диодов БД5-1 ЦНСК 431411.001",
+          "productFamily": "ACROS 550",
+          "manufacturerItemCode": "101422059",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_CATALOGUE",
+          "catalogueTitle": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "COMBINE_HARVESTER",
+          "specification": "Product code 101422059. Drawing number БД5-1 ЦНСК 431411.001. Name: Блок диодов. Quantity 2. Table start 01.01.2014. The end-date cell is empty. The row does not contain the dealer-selection sentence.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_OFFICIAL_PAGE",
+            "modelColumn": "ACROS 550, коммуникации электрические площадки входа",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "Table start 01.01.2014. End date cell empty.",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Блок диодов. Код 101422059. Чертежный номер БД5-1 ЦНСК 431411.001. Начало 01.01.2014."
+          },
+          "sourceUrl": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "date": "2026-12-01",
+          "commercialTerms": "No price is printed on the row.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "The date is the table column, not a claim that every ACROS 550 uses this part outside that assembly."
+        },
+        {
+          "supplierId": "rostselmash",
+          "country": null,
+          "masterCode": "bz.37",
+          "brand": "Rostselmash",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "Agricultural machine part on the existing farm-equipment leaf. No new master category and no shop-tree change.",
+            "date": "2026-12-01"
+          },
+          "productName": "Вилка COBO 25.002.200.01",
+          "productFamily": "ACROS 550",
+          "manufacturerItemCode": "101141266",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_CATALOGUE",
+          "catalogueTitle": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "SAMPLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "machineClass": "COMBINE_HARVESTER",
+          "specification": "Product code 101141266. Drawing number 25.002.200.01. Name: Вилка COBO. Quantity 1. Table start 01.01.2014. Table end 01.12.2015. The row does not contain the dealer-selection sentence.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_OFFICIAL_PAGE",
+            "modelColumn": "ACROS 550, коммуникации электрические площадки входа",
+            "engine": "NOT_STATED",
+            "transmission": "NOT_STATED",
+            "productionYears": "01.01.2014 to 01.12.2015, as printed in the table.",
+            "emissionsStage": "NOT_STATED",
+            "marketRestriction": "NOT_STATED",
+            "exactSentence": "Вилка COBO. Код 101141266. Чертежный номер 25.002.200.01. Начало 01.01.2014. Окончание 01.12.2015."
+          },
+          "sourceUrl": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "date": "2026-12-01",
+          "commercialTerms": "No price is printed on the row.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED"
+          },
+          "note": "Not extended to other ACROS models."
+        }
+      ]
+    },
+    {
+      "id": "lovol",
+      "legalName": "潍柴雷沃智慧农业科技股份有限公司",
+      "sourcingCountry": null,
+      "euLocalPresence": null,
+      "website": "https://www.lovol.com/about/noticenews-detail-3313.htm",
+      "headquarters": "NOT_VERIFIED_AS_THE_REGISTERED_SEAT",
+      "supplierType": "manufacturer",
+      "priority": "B",
+      "priorityReason": "The official tender notice prints this company name and a Weifang address. It does not tie a material code to a tractor model.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "company-named-on-the-tender-notice"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The notice is a company tender. It does not say the firm is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "NAMED_ON_THE_OFFICIAL_PAGE",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "No trade-register extract was opened."
+      },
+      "legalEntities": [
+        {
+          "name": "潍柴雷沃智慧农业科技股份有限公司",
+          "role": "NAME_ON_THE_OFFICIAL_PAGE",
+          "address": "NOT_TIED_TO_A_REGISTERED_SEAT",
+          "register": "NOT_ON_THIS_PAGE",
+          "vat": "NOT_ON_THIS_PAGE"
+        }
+      ],
+      "locationFields": {
+        "brandOriginCountry": "NOT_VERIFIED",
+        "manufacturerLegalCountry": "NOT_VERIFIED",
+        "machineProductionCountry": "NOT_VERIFIED",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "NOT_VERIFIED",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "NOT_VERIFIED",
+        "europeanModelCompatibility": "NOT_VERIFIED",
+        "addressPrintedOnTheNotice": "山东省潍坊市坊子新区北海南路192号",
+        "addressRole": "PRINTED_ON_THE_NOTICE_AND_NAMED_AS_THE_BID_OPENING_COMPANY"
+      },
+      "sources": [
+        {
+          "url": "https://www.lovol.com/about/noticenews-detail-3313.htm",
+          "title": "潍柴雷沃智慧农业科技股份有限公司",
+          "sourceType": "official-page",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+          "confirms": "The notice prints 潍柴雷沃智慧农业科技股份有限公司 and the address 山东省潍坊市坊子新区北海南路192号. The same company name is the bid-opening place. The notice date is 13 March 2023. Package 1 is tractor bearing parts. The material rows print codes and bearing descriptions, and no tractor model.",
+          "unconfirmed": "A register extract, a warehouse, a model-linked OEM part, production country and European fitment. The printed address was not treated as a warehouse or as a verified registered seat."
+        }
+      ],
+      "productRecords": []
     }
   ],
   "existingDryConnectors": [
@@ -22940,7 +23377,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v17",
+    "schema": "buzzard.brand-discovery.research.v18",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -22986,7 +23423,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -23021,7 +23459,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -23061,7 +23500,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -23103,7 +23543,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -23135,7 +23576,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -23167,7 +23609,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -23201,7 +23644,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -23238,7 +23682,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -23270,7 +23715,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -23305,7 +23751,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -23347,7 +23794,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -23379,7 +23827,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -23413,7 +23862,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -23447,7 +23897,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -23479,7 +23930,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -23511,7 +23963,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -23546,7 +23999,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -23583,7 +24037,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -23615,7 +24070,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -23652,7 +24108,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -23690,7 +24147,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -23725,7 +24183,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -23757,7 +24216,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -23789,7 +24249,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -23827,7 +24288,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -23859,7 +24321,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -23894,7 +24357,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -23932,7 +24396,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -23973,7 +24438,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -24009,7 +24475,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -24043,7 +24510,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -24088,7 +24556,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -24122,7 +24591,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -24207,7 +24677,8 @@
         ],
         "phase25Status": "PARTS_AND_ONE_MANUFACTURER",
         "phase26Status": "PARTS_ADDED",
-        "phase27Status": "PARTS_ADDED"
+        "phase27Status": "PARTS_ADDED",
+        "phase28Status": "PARTS_ADDED"
       },
       {
         "masterCode": "bz.38",
@@ -24242,7 +24713,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -24276,7 +24748,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -24308,7 +24781,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -24342,7 +24816,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -24374,7 +24849,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -24412,7 +24888,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -24444,7 +24921,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -24476,7 +24954,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -24510,7 +24989,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -24542,7 +25022,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -24574,7 +25055,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -24606,7 +25088,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -24640,7 +25123,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -24672,7 +25156,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -24704,7 +25189,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -24738,7 +25224,8 @@
         "phase24Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase25Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase26Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase27Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase27Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase28Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -24971,7 +25458,8 @@
           "Phase 24 stored AL213203 from the German series-5 engine page. LVB25110 was not stored because that same page gives it two different fitments.",
           "Phase 25 stored AL151508, BSJ10455 and HXE11090. AL213203 was left unchanged. TA32591 and LVB25110 were not stored.",
           "Phase 26 stored LV150155, BSJ10592, SJ23950, HXE11091, AH164062 and AXE64212. The earlier fitment sentences were not edited. TA32591, LVB25110 and BSJ10391 stayed out.",
-          "Phase 27 stored RE587791, RE587792, MIU800650, RE198488, AH128449, Z93077 and H229538. Earlier fitment records were not edited. TA32591 still has two model headings. RE210857 has a table row and no Teile-Nr. heading, so it was not stored."
+          "Phase 27 stored RE587791, RE587792, MIU800650, RE198488, AH128449, Z93077 and H229538. Earlier fitment records were not edited. TA32591 still has two model headings. RE210857 has a table row and no Teile-Nr. heading, so it was not stored.",
+          "Phase 28 did not add a John Deere part and did not resolve TA32591, LVB25110, BSJ10391 or RE210857."
         ]
       },
       {
@@ -25963,7 +26451,8 @@
         "sourceDate": "2026-12-01",
         "gaps": [
           "Lintrac, Unitrac and Geotrac are trademarks on the imprint. No year range and no part number were printed.",
-          "The parts shop prints article numbers, but the German and English pages disagree on which models they fit and on made in Europe versus made in France. Those articles were not stored. The detailed parts list needs a Mein Lindner account and was not opened."
+          "The parts shop prints article numbers, but the German and English pages disagree on which models they fit and on made in Europe versus made in France. Those articles were not stored. The detailed parts list needs a Mein Lindner account and was not opened.",
+          "Phase 28 did not choose between the German and English floor-mat pages."
         ],
         "modelEvidence": [
           {
@@ -26347,7 +26836,8 @@
           "No OEM part number was on the opened pages. The German and English imprints name different managing directors. No other Steyr series was copied from memory.",
           "Phase 25 stored kit 73332256 from the Polish genuine-parts page. The other three kit rows were not stored. No German Steyr part number was found on an open page.",
           "Phase 26 did not add a Steyr part. Kit 73332256 was left unchanged. The other three kit rows stayed unstored.",
-          "Phase 27 did not reopen the excluded Steyr kits. No stronger source was found."
+          "Phase 27 did not reopen the excluded Steyr kits. No stronger source was found.",
+          "Phase 28 did not reopen kits 73332257, 73332259 and 73333906."
         ]
       },
       {
@@ -26466,6 +26956,108 @@
             "sourceUrl": "https://basaktraktor.com.tr/urunler/traktorler/tarla-traktorleri/5120-red-power"
           }
         ]
+      },
+      {
+        "id": "brand-belarus",
+        "brandName": "БЕЛАРУС",
+        "brandOwner": "NOT_VERIFIED_BY_A_REGISTER_EXTRACT",
+        "manufacturer": "МТЗ-ХОЛДИНГ, as named in the 2103 catalogue",
+        "originCountry": "NOT_VERIFIED",
+        "brandOwnerCountry": "NOT_VERIFIED",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+        "catalog": {
+          "status": "OFFICIAL_PDF_SAMPLE"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "mtz-holding",
+        "verification": "MODEL_AND_PARTS_IN_THE_OFFICIAL_CATALOGUE",
+        "sourceUrl": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+        "sourceDate": "2026-12-01",
+        "locationFields": {
+          "brandOriginCountry": "NOT_VERIFIED",
+          "manufacturerLegalCountry": "NOT_VERIFIED",
+          "machineProductionCountry": "NOT_VERIFIED",
+          "partManufacturingCountry": "NOT_VERIFIED",
+          "supplierLegalCountry": "NOT_VERIFIED",
+          "warehouseCountry": "NOT_VERIFIED",
+          "europeanMarketAvailability": "NOT_VERIFIED",
+          "europeanModelCompatibility": "NOT_VERIFIED"
+        },
+        "gaps": [
+          "The catalogue does not print a country, a street or a register number. Mozyr is an order contact by telephone, not a stored street. May 2015 is the documentation date, not a production range. Borrowed part numbers were not treated as fitment for other models."
+        ]
+      },
+      {
+        "id": "brand-rostselmash",
+        "brandName": "Rostselmash",
+        "brandOwner": "NOT_VERIFIED_BY_A_REGISTER_EXTRACT",
+        "manufacturer": "NOT_STATED_ON_THE_PARTS_PAGE",
+        "originCountry": "NOT_VERIFIED",
+        "brandOwnerCountry": "NOT_VERIFIED",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+        "catalog": {
+          "status": "OFFICIAL_CATALOGUE_SAMPLE"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "rostselmash",
+        "verification": "PARTS_ON_THE_ACROS_550_PAGE_LEGAL_ENTITY_NOT_STATED",
+        "sourceUrl": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+        "sourceDate": "2026-12-01",
+        "locationFields": {
+          "brandOriginCountry": "NOT_VERIFIED",
+          "manufacturerLegalCountry": "NOT_VERIFIED",
+          "machineProductionCountry": "NOT_VERIFIED",
+          "partManufacturingCountry": "NOT_VERIFIED",
+          "supplierLegalCountry": "NOT_VERIFIED",
+          "warehouseCountry": "NOT_VERIFIED",
+          "europeanMarketAvailability": "NOT_VERIFIED",
+          "europeanModelCompatibility": "NOT_VERIFIED"
+        },
+        "gaps": [
+          "No legal name was printed on the stored parts page. Rows that tell the reader to ask a dealer before choosing the part were not stored. P788963 on the Orenburg dealer page remains unused because its fitment sentence is cut off."
+        ]
+      },
+      {
+        "id": "brand-lovol",
+        "brandName": "LOVOL",
+        "brandOwner": "NOT_VERIFIED_BY_A_REGISTER_EXTRACT",
+        "manufacturer": "潍柴雷沃智慧农业科技股份有限公司",
+        "originCountry": "NOT_VERIFIED",
+        "brandOwnerCountry": "NOT_VERIFIED",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.lovol.com/about/noticenews-detail-3313.htm",
+        "catalog": {
+          "status": "TENDER_NOTICE_NO_MODEL_FITMENT"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "lovol",
+        "verification": "COMPANY_NAME_PRINTED_NO_MODEL_LINKED_PART",
+        "sourceUrl": "https://www.lovol.com/about/noticenews-detail-3313.htm",
+        "sourceDate": "2026-12-01",
+        "locationFields": {
+          "brandOriginCountry": "NOT_VERIFIED",
+          "manufacturerLegalCountry": "NOT_VERIFIED",
+          "machineProductionCountry": "NOT_VERIFIED",
+          "partManufacturingCountry": "NOT_VERIFIED",
+          "supplierLegalCountry": "NOT_VERIFIED",
+          "warehouseCountry": "NOT_VERIFIED",
+          "europeanMarketAvailability": "NOT_VERIFIED",
+          "europeanModelCompatibility": "NOT_VERIFIED"
+        },
+        "gaps": [
+          "The tender prints bearing and hydraulic material codes. No row names a tractor model, so no part was stored. The Weifang street is the notice address, not a warehouse and not a register extract. Shandong in the address was not used to mark an EU cell."
+        ]
       }
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -26483,7 +27075,8 @@
     "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
     "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
     "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
-    "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
+    "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+    "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -26501,5 +27094,6 @@
   "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
   "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
-  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin"
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
 }

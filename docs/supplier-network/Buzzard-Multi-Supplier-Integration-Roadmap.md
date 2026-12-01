@@ -197,3 +197,7 @@ Public parts pages were read. No portal login was used. No adapter was generated
 ## Phase 27 addition — 01 December 2026, 19:32 Europe/Berlin
 
 Public parts pages were read. No portal login was used. No adapter was generated. No category was added.
+
+## Phase 28 addition — 01 December 2026, 19:36 Europe/Berlin
+
+Public catalogues and one public tender notice were read. No portal login was used. No adapter was generated. No category was added.

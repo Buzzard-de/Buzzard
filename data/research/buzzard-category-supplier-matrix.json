@@ -1,9 +1,9 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v23",
+  "schema": "buzzard.category-supplier-matrix.research.v24",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 131,
+  "supplierRecords": 133,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
   "categoriesMeetingTheFloorOfThree": 50,
   "categoriesReachingTen": 5,
@@ -2505,7 +2505,7 @@
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 14,
+      "independentCandidateCount": 16,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": true,
       "candidates": [
@@ -2645,6 +2645,26 @@
           "supplierType": "group-company-regional-headquarters",
           "confidence": "HIGH",
           "role": "european-group-company-compact-tractors",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "cnh-oesterreich",
+          "priority": "B",
+          "supplierType": "website-operator",
+          "confidence": "HIGH",
+          "role": "steyr-website-operator",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "mahindra",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "indian-tractor-brand",
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
@@ -3654,5 +3674,6 @@
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
   "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
-  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin"
 }

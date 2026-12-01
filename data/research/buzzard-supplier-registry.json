@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v23",
+  "schema": "buzzard.supplier-registry.research.v24",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -883,7 +883,8 @@
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
         "phase22": "Still no credential. No account was created. No call was made.",
-        "phase23": "Still no credential. No account was created. No call was made."
+        "phase23": "Still no credential. No account was created. No call was made.",
+        "phase24": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2159,7 +2160,8 @@
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
         "phase22": "Still no credential. No account was created. No call was made.",
-        "phase23": "Still no credential. No account was created. No call was made."
+        "phase23": "Still no credential. No account was created. No call was made.",
+        "phase24": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2435,7 +2437,8 @@
         "phase20": "Still no credential. No account was created. No call was made.",
         "phase21": "Still no credential. No account was created. No call was made.",
         "phase22": "Still no credential. No account was created. No call was made.",
-        "phase23": "Still no credential. No account was created. No call was made."
+        "phase23": "Still no credential. No account was created. No call was made.",
+        "phase24": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -17421,6 +17424,53 @@
           "date": "2026-11-30",
           "commercialTerms": "NOT_STATED",
           "note": "Taken from the table row only. No separate Passend-fuer sentence is printed for this number."
+        },
+        {
+          "supplierId": "john-deere",
+          "country": "DE",
+          "masterCode": "bz.37",
+          "brand": "John Deere",
+          "shopMapping": {
+            "status": "MASTER_AND_SHOP_L2_MAPPED_L3_UNMAPPED",
+            "masterCode": "bz.37",
+            "masterName": "Landwirtschaft & Agrar",
+            "shopL1Id": "cat-20",
+            "shopL1Name": "Landwirtschaft & Agrar",
+            "shopL2Id": "cat-20-02",
+            "shopL2Name": "Farm Ausrüstung",
+            "shopL3Id": null,
+            "shopL3Name": null,
+            "shopL3Status": "UNMAPPED",
+            "mappingSource": "The page is a tractor parts page. Shop level 2 cat-20-02 is Farm Ausrüstung. Its third-level leaves are merchandising tiers.",
+            "date": "2026-12-01"
+          },
+          "productName": "John Deere abschließbarer Einfülldeckel für Kraftstofftank, Teile-Nr. AL213203",
+          "productFamily": "Serie 5E",
+          "manufacturerItemCode": "AL213203",
+          "identifierType": "OEM_PART_NUMBER",
+          "gtin": null,
+          "gtinStatus": "NOT_ON_THIS_PAGE",
+          "documentClass": "OFFICIAL_PARTS_PAGE",
+          "catalogueTitle": "John Deere Digital Parts, Motor und Getriebe, German",
+          "catalogueYear": "PAGE_READ_2026-12-01",
+          "catalogueStatus": "ONE_ARTICLE_NOT_A_FULL_CATALOGUE",
+          "partType": "GENUINE_OEM",
+          "specification": "Teile-Nr. AL213203. Description on the page: Abschließbarer Einfülldeckel für Kraftstofftank. The model column says 5E. The same German page says: Passend für: Für Traktoren 5050E, 5055E, 5058E, 5065E, 5067E, 5075E, 5075EN und 5090EN der Stufen IIIA und IIIB für die Türkei, der Stufen IIIA, IIIB und V für Europa, der Stufe II für MENA Pune und der weltweiten Ausführung für Mexiko. No numeric price. No GTIN. No engine code on this part.",
+          "fitment": {
+            "status": "VERIFIED_ON_THE_SAME_GERMAN_PAGE",
+            "modelColumn": "5E",
+            "exactSentence": "Für Traktoren 5050E, 5055E, 5058E, 5065E, 5067E, 5075E, 5075EN und 5090EN der Stufen IIIA und IIIB für die Türkei, der Stufen IIIA, IIIB und V für Europa, der Stufe II für MENA Pune und der weltweiten Ausführung für Mexiko.",
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED"
+          },
+          "sourceUrl": "https://digitalparts.deere.com/de/traktoren-der-serie-5/motor-und-getriebe",
+          "date": "2026-12-01",
+          "commercialTerms": "The page prints inkl. MwSt. and no numeric price.",
+          "locationFields": {
+            "partManufacturingCountry": "NOT_VERIFIED",
+            "note": "Pune, Mannheim and Augusta in other rows on this page were not copied onto AL213203."
+          },
+          "note": "One pair from the German page. LVB25110 appears twice on the same page with two different fitments and was not stored."
         }
       ],
       "gtinStatus": "NOT_FOUND",
@@ -21552,6 +21602,311 @@
           "unconfirmed": "A factory street distinct from the imprint. A wholesale price. The hotline says telephone orders are not accepted."
         }
       ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-24",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sizeEvidence": "Not used as a score.",
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      },
+      "id": "cnh-oesterreich",
+      "legalName": "CNH Österreich GmbH",
+      "sourcingCountry": "AT",
+      "euLocalPresence": "AT",
+      "website": "https://www.steyr-traktoren.com/de-at/landwirtschaft/impressum",
+      "headquarters": "Steyrerstrasse 32, 4300 St. Valentin, Austria",
+      "supplierType": "website-operator",
+      "priorityReason": "The German Steyr agriculture imprint names this company as responsible for the site.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "steyr-website-operator"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not say the company is family-owned."
+      },
+      "supplyRelationship": {
+        "status": "WEBSITE_OPERATOR_NOT_PROVEN_BRAND_OWNER",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The imprint says CNH Österreich GmbH is responsible for the Steyr agriculture site. It does not say the company owns the Steyr trademark."
+      },
+      "legalEntities": [
+        {
+          "name": "CNH Österreich GmbH",
+          "role": "WEBSITE_OPERATOR",
+          "address": "Steyrerstrasse 32, A-4300 St. Valentin",
+          "register": "146352z, Landesgericht St. Pölten",
+          "vat": "ATU46355108"
+        }
+      ],
+      "unresolved": [
+        "The German imprint names Geschäftsführer Hannes Wögerbauer. The English agriculture imprint names Managing Director Christian Huber. The director was not stored as a single fact. No OEM part number was printed."
+      ],
+      "locationFields": {
+        "brandOriginCountry": "AT",
+        "brandOriginEvidence": "The German agriculture homepage title says tractors from Austria. That is not a factory address for one model.",
+        "manufacturerLegalCountry": "AT",
+        "machineProductionCountry": "NOT_VERIFIED_FOR_A_NAMED_MODEL",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "AT",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "The site is the Austrian agriculture site. It does not print a country-by-country availability list.",
+        "europeanModelCompatibility": "NOT_VERIFIED"
+      },
+      "sources": [
+        {
+          "url": "https://www.steyr-traktoren.com/de-at/landwirtschaft/impressum",
+          "title": "Steyr agriculture imprint, German",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+          "confirms": "CNH Österreich GmbH, Steyrerstrasse 32, A-4300 St. Valentin. GmbH. Seat St. Valentin. UID ATU46355108. Firmenbuch 146352z. Landesgericht St. Pölten. The German page names Hannes Wögerbauer.",
+          "unconfirmed": "A warehouse. An OEM part number. Trademark ownership."
+        },
+        {
+          "url": "https://www.steyr-traktoren.com/en/agriculture/imprint",
+          "title": "Steyr agriculture imprint, English",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+          "confirms": "The same company, street, UID and register number. The English page names Christian Huber.",
+          "unconfirmed": "Which managing-director name is current."
+        },
+        {
+          "url": "https://www.steyr-traktoren.com/de-at/landwirtschaft",
+          "title": "Steyr agriculture homepage, German",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+          "confirms": "The title says tractors from Austria. It names IMPULS CVT and SPEZIAL F CVT. SPEZIAL F CVT is described as a specialist tractor, up to 120 hp, with S-Control CVT, for professional fruit and orchards.",
+          "unconfirmed": "A production year, an engine code, and an OEM part number."
+        }
+      ]
+    },
+    {
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-24",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": false,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "sizeEvidence": "Not used as a score.",
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      },
+      "id": "mahindra",
+      "legalName": "Mahindra & Mahindra Ltd.",
+      "sourcingCountry": "IN",
+      "euLocalPresence": null,
+      "website": "https://www.mahindratractor.com/get-in-touch/contactus",
+      "headquarters": "Farm Equipment Sector, Farm Division, 1st Floor, Mahindra Towers, Akurli Road, Kandivali (East), Mumbai 400101",
+      "supplierType": "manufacturer",
+      "priorityReason": "The official tractor contact page names Mahindra & Mahindra Ltd., and the about page calls Mahindra an Indian tractor brand.",
+      "categories": [
+        {
+          "masterCode": "bz.37",
+          "slug": "landwirtschaft-agrar",
+          "confidence": "HIGH",
+          "role": "tractor-brand"
+        }
+      ],
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page names a chairman and chief executives. It does not say the company is a small family firm."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_PRESENTED_BY_THE_NAMED_COMPANY",
+        "brandOwner": false,
+        "authorizedDistributor": false,
+        "note": "The contact page names Mahindra & Mahindra Ltd. No companies-register extract was opened, so brand ownership is not marked verified."
+      },
+      "legalEntities": [
+        {
+          "name": "Mahindra & Mahindra Ltd.",
+          "role": "NAMED_ON_THE_TRACTOR_CONTACT_PAGE",
+          "address": "Mahindra Towers, Akurli Road, Kandivali (East), Mumbai 400101",
+          "register": "NOT_ON_THE_OPENED_PAGES",
+          "vat": "NOT_ON_THE_OPENED_PAGES"
+        }
+      ],
+      "unresolved": [
+        "No OEM part number and no named tractor model were on the opened pages. Manufacturing is said to be in eight countries, and those countries are not listed."
+      ],
+      "locationFields": {
+        "brandOriginCountry": "IN",
+        "brandOriginEvidence": "The about page says Mahindra has been India's tractor brand.",
+        "manufacturerLegalCountry": "NOT_VERIFIED",
+        "machineProductionCountry": "NOT_VERIFIED",
+        "partManufacturingCountry": "NOT_VERIFIED",
+        "supplierLegalCountry": "NOT_VERIFIED",
+        "warehouseCountry": "NOT_VERIFIED",
+        "europeanMarketAvailability": "NOT_VERIFIED",
+        "europeanModelCompatibility": "NOT_VERIFIED"
+      },
+      "sources": [
+        {
+          "url": "https://www.mahindratractor.com/get-in-touch/contactus",
+          "title": "Mahindra Tractors contact",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+          "confirms": "Mahindra & Mahindra Ltd., Farm Equipment Sector, Farm Division, 1st Floor, Mahindra Towers, Akurli Road, Kandivali (East), Mumbai 400101. Toll-free 1800 2100 700. Email tractorcare@mahindra.com.",
+          "unconfirmed": "The word India is not on this page. No register number. No warehouse."
+        },
+        {
+          "url": "https://www.mahindratractor.com/about-us",
+          "title": "About Mahindra Tractors",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+          "confirms": "The page calls Mahindra India's tractor brand and says it manufactures tractors. It says manufacturing facilities are in eight countries and does not name them. It names Anand Mahindra, Anish Shah, Rajesh Jejurikar, Veejay Ram Nakra and Harsh Rai.",
+          "unconfirmed": "A legal-seat country, a European model, and a part number. The volume-leadership sentence is the company's own claim."
+        }
+      ]
     }
   ],
   "existingDryConnectors": [
@@ -21598,7 +21953,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v13",
+    "schema": "buzzard.brand-discovery.research.v14",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -21640,7 +21995,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -21671,7 +22027,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -21707,7 +22064,8 @@
           "brand-knipex"
         ],
         "phase22Status": "PRODUCT_ROW_ADDED",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.04",
@@ -21745,7 +22103,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -21773,7 +22132,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -21801,7 +22161,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -21831,7 +22192,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -21864,7 +22226,8 @@
         "phase23Status": "SUPPLIER_ADDED",
         "phase23SuppliersAdded": [
           "estella"
-        ]
+        ],
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -21892,7 +22255,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -21923,7 +22287,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -21961,7 +22326,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -21989,7 +22355,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -22019,7 +22386,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -22049,7 +22417,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -22077,7 +22446,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -22105,7 +22475,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -22136,7 +22507,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -22169,7 +22541,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -22197,7 +22570,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -22230,7 +22604,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -22264,7 +22639,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -22295,7 +22671,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -22323,7 +22700,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -22351,7 +22729,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -22385,7 +22764,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -22413,7 +22793,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -22444,7 +22825,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -22478,7 +22860,8 @@
           "brand-deuter"
         ],
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "PRODUCT_ROW_ADDED"
+        "phase23Status": "PRODUCT_ROW_ADDED",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.32",
@@ -22515,7 +22898,8 @@
           "brand-staedtler"
         ],
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.33",
@@ -22547,7 +22931,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -22577,7 +22962,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -22618,7 +23004,8 @@
           "brand-staedtler"
         ],
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "PRODUCT_ROW_ADDED"
+        "phase23Status": "PRODUCT_ROW_ADDED",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.36",
@@ -22648,7 +23035,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -22725,6 +23113,11 @@
         "phase23Status": "SUPPLIER_ADDED_NO_PART_NUMBER",
         "phase23SuppliersAdded": [
           "yanmar-europe"
+        ],
+        "phase24Status": "OEM_PAIR_AND_TWO_SUPPLIERS",
+        "phase24SuppliersAdded": [
+          "cnh-oesterreich",
+          "mahindra"
         ]
       },
       {
@@ -22756,7 +23149,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -22786,7 +23180,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -22814,7 +23209,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -22844,7 +23240,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -22872,7 +23269,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -22906,7 +23304,8 @@
           "brand-paulmann"
         ],
         "phase22Status": "PRODUCT_ROW_ADDED",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.44",
@@ -22934,7 +23333,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -22962,7 +23362,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -22992,7 +23393,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -23020,7 +23422,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -23048,7 +23451,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -23076,7 +23480,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -23106,7 +23511,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -23134,7 +23540,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -23162,7 +23569,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -23192,7 +23600,8 @@
         "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase21Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase22Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase23Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase23Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase24Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -23421,7 +23830,8 @@
           "Bepco's current tractor page says its replacement parts are suitable for this make. That is not an authorization and Bepco was not registered as an authorized distributor.",
           "Phase 13 did not find an authorized parts distributor. Bepco remains an independent aftermarket source.",
           "Phase 16 stored one public genuine part number. No GTIN. No authorized distributor was named.",
-          "Phase 20 stored four series-5 part numbers from the public electronics page. BSJ10640 was not stored because the page prints two different model lists for it. The page is not a full catalogue."
+          "Phase 20 stored four series-5 part numbers from the public electronics page. BSJ10640 was not stored because the page prints two different model lists for it. The page is not a full catalogue.",
+          "Phase 24 stored AL213203 from the German series-5 engine page. LVB25110 was not stored because that same page gives it two different fitments."
         ]
       },
       {
@@ -24723,6 +25133,94 @@
           "manufacturerLegalCountry": "DE",
           "supplierLegalCountry": "DE"
         }
+      },
+      {
+        "id": "brand-steyr",
+        "brandName": "STEYR",
+        "brandOwner": "NOT_STATED_ON_THE_IMPRINT",
+        "manufacturer": "CNH Österreich GmbH is the named website operator",
+        "originCountry": "AT",
+        "brandOwnerCountry": "NOT_STATED_ON_THE_IMPRINT",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.steyr-traktoren.com/de-at/landwirtschaft",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_ON_THE_OPERATOR_SITE",
+        "supplierId": "cnh-oesterreich",
+        "verification": "OPERATOR_IDENTIFIED_OWNER_NOT_STATED",
+        "sourceUrl": "https://www.steyr-traktoren.com/de-at/landwirtschaft/impressum",
+        "sourceDate": "2026-12-01",
+        "locationFields": {
+          "brandOriginCountry": "AT",
+          "manufacturerLegalCountry": "AT",
+          "machineProductionCountry": "NOT_VERIFIED_FOR_A_NAMED_MODEL",
+          "partManufacturingCountry": "NOT_VERIFIED",
+          "supplierLegalCountry": "AT",
+          "warehouseCountry": "NOT_VERIFIED",
+          "europeanModelCompatibility": "NOT_VERIFIED"
+        },
+        "modelEvidence": [
+          {
+            "series": "IMPULS CVT",
+            "models": "NOT_LISTED",
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED",
+            "fitment": "NAME_ONLY",
+            "sourceUrl": "https://www.steyr-traktoren.com/de-at/landwirtschaft"
+          },
+          {
+            "series": "SPEZIAL F CVT",
+            "models": "NOT_LISTED",
+            "power": "Bis zu 120 hp, as printed",
+            "transmission": "S-Control CVT",
+            "use": "Spezialtraktor for professional fruit and orchards",
+            "productionYears": "NOT_STATED",
+            "engine": "NOT_STATED",
+            "fitment": "NO_PART_NUMBER",
+            "sourceUrl": "https://www.steyr-traktoren.com/de-at/landwirtschaft"
+          }
+        ],
+        "gaps": [
+          "No OEM part number was on the opened pages. The German and English imprints name different managing directors. No other Steyr series was copied from memory."
+        ]
+      },
+      {
+        "id": "brand-mahindra",
+        "brandName": "Mahindra",
+        "brandOwner": "NOT_VERIFIED_BY_A_REGISTER_EXTRACT",
+        "manufacturer": "Mahindra & Mahindra Ltd., named on the tractor contact page",
+        "originCountry": "IN",
+        "brandOwnerCountry": "NOT_VERIFIED",
+        "masterCodes": [
+          "bz.37"
+        ],
+        "website": "https://www.mahindratractor.com/about-us",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "mahindra",
+        "verification": "BRAND_COUNTRY_STATED_LEGAL_SEAT_NOT_REGISTERED",
+        "sourceUrl": "https://www.mahindratractor.com/about-us",
+        "sourceDate": "2026-12-01",
+        "locationFields": {
+          "brandOriginCountry": "IN",
+          "manufacturerLegalCountry": "NOT_VERIFIED",
+          "machineProductionCountry": "NOT_VERIFIED",
+          "partManufacturingCountry": "NOT_VERIFIED",
+          "supplierLegalCountry": "NOT_VERIFIED",
+          "warehouseCountry": "NOT_VERIFIED",
+          "europeanMarketAvailability": "NOT_VERIFIED",
+          "europeanModelCompatibility": "NOT_VERIFIED"
+        },
+        "gaps": [
+          "No model name and no OEM part number were opened. Eight manufacturing countries are claimed and not named. Europe was not stated."
+        ]
       }
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -24736,7 +25234,8 @@
     "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
     "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
     "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
-    "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
+    "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+    "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -24750,5 +25249,6 @@
   "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
   "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
   "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
-  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin"
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin"
 }

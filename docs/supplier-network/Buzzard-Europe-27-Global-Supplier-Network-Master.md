@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 23, 01 December 2026, 19:15 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 24, 01 December 2026, 19:20 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -206,3 +206,8 @@ Lindner in Kundl, Zetor in Brno and Antonio Carraro in Campodarsego were added f
 ## Phase 23 addition — 01 December 2026, 19:15 Europe/Berlin
 
 Yanmar Europe B.V. in Almere was added as a Japanese-origin group company. The page says compact tractors are assembled there. No model and no part number were printed. Estella in Neustadt an der Aisch was added from its imprint as a bedding manufacturer. deuter Aircontact Core 50+10 and STAEDTLER Noris article 120-2BK10D were stored. The Lindner parts shop was opened in German and English. The two languages disagree on fitment, so no Lindner article was stored. The official Lindner parts page lists Geotrac and 1000-series model names without article numbers. Zetor's spare-parts page names the UR I, UR II and UR III ranges and prints no part number. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.
+
+
+## Phase 24 addition — 01 December 2026, 19:20 Europe/Berlin
+
+John Deere part AL213203 is stored with the fitment sentence printed on the same German parts page. LVB25110 was not stored. CNH Österreich GmbH is the named operator of the Steyr agriculture site. The German and English imprints do not name the same managing director. The homepage names IMPULS CVT and SPEZIAL F CVT and says the tractors are from Austria. Mahindra & Mahindra Ltd. is named on the Indian tractor contact page. The about page calls the brand Indian and does not name a European model or a part number. EU presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. Warehouse-verified cells stay at zero.

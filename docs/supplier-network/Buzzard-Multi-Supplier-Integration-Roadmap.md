@@ -181,3 +181,7 @@ Official tractor and product pages were read in public. No parts portal login wa
 ## Phase 23 addition — 01 December 2026, 19:15 Europe/Berlin
 
 Public company and product pages were read. The Lindner Mein Lindner parts list and the Zetor portal were not opened. No adapter was generated.
+
+## Phase 24 addition — 01 December 2026, 19:20 Europe/Berlin
+
+Public pages were read. Mein Lindner, the Zetor portal, CLAAS Parts Doc and Fendt Parts Books were not opened. No adapter was generated.

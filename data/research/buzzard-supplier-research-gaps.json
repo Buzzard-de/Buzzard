@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v20",
+  "schema": "buzzard.supplier-research-gaps.v21",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -102,6 +102,10 @@
     {
       "id": "G21",
       "text": "Phase 20 stored four John Deere series-5 part numbers and two more CLAAS Parts Shop articles. BSJ10640 was not stored because the page gives it two different model lists. No GTIN was added. Parts Doc and Fendt Parts Books still need login. The seven TM1000 and seven TH400 rows were not duplicated. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G22",
+      "text": "Phase 21 registered KNIPEX, Paulmann Licht, Deuter Sport and STAEDTLER from their own pages. No new product row and no new GTIN were stored. Rennsteig, Orbis Will, LMIS, SIB Tooling and Schwan-Stabilo were named and not registered. No warehouse street was verified. Dibella, LocknLock, Victorinox, Hansgrohe, Birkenstock, Pelikan, herlitz and Faber-Castell catalogues were not newly parsed. BigBuy, Qogita and Icecat still have no credential."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -115,5 +119,6 @@
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
-  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin"
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
 }

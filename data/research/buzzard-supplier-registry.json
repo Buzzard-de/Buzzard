@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-registry.research.v20",
+  "schema": "buzzard.supplier-registry.research.v21",
   "researchedAt": "2026-11-30",
   "accessedLabel": "30 November 2026 (Europe/Berlin)",
   "method": "Official pages opened on 30 November 2026. No account was created, no feed was downloaded, no order was sent, and no network scan was performed. Phase 2 on the same date appends operators whose own sites or official documents were opened. Phase 1 objects were kept. Same-group brands were not counted twice.",
@@ -880,7 +880,8 @@
         "phase17": "Still no credential. No account was created. No call was made.",
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
-        "phase20": "Still no credential. No account was created. No call was made."
+        "phase20": "Still no credential. No account was created. No call was made.",
+        "phase21": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No Icecat credential is present. CategoriesList.xml.gz was not downloaded. The manual says an anonymous request returns 401. Open versus Full remains a licence split. Level reached: official reference-file documentation. Not reached: category file, product catalogue, product-level mapping, live connection."
@@ -2153,7 +2154,8 @@
         "phase17": "Still no credential. No account was created. No call was made.",
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
-        "phase20": "Still no credential. No account was created. No call was made."
+        "phase20": "Still no credential. No account was created. No call was made.",
+        "phase21": "Still no credential. No account was created. No call was made."
       },
       "unresolved": [
         "No BigBuy credential is present in this environment. GET /rest/catalog/taxonomies.json was not called. Level reached: official taxonomy documentation. Not reached: taxonomy file, product catalogue, product-level mapping, live connection."
@@ -2426,7 +2428,8 @@
         "phase17": "Still no credential. No account was created. No call was made.",
         "phase18": "Still no credential. No account was created. No call was made.",
         "phase19": "Still no credential. No account was created. No call was made.",
-        "phase20": "Still no credential. No account was created. No call was made."
+        "phase20": "Still no credential. No account was created. No call was made.",
+        "phase21": "Still no credential. No account was created. No call was made."
       }
     },
     {
@@ -20151,6 +20154,560 @@
           "unconfirmed": "A live connection."
         }
       ]
+    },
+    {
+      "id": "knipex",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-21",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Rennsteig Werkzeuge GmbH, Orbis Will GmbH + Co. KG, LMIS AG and SIB Tooling GmbH are named on the group page and were not given supplier IDs."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "KNIPEX-Werk C. Gustav Putsch KG",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.knipex.de/impressum",
+      "headquarters": "Oberkamper Str. 13, 42349 Wuppertal, Germany",
+      "supplierType": "manufacturer",
+      "priorityReason": "Official pages identify an independent family-owned pliers manufacturer in Wuppertal.",
+      "categories": [
+        {
+          "masterCode": "bz.03",
+          "slug": "werkzeuge-werkstatt",
+          "confidence": "HIGH",
+          "role": "pliers-manufacturer"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company group page says KNIPEX has been an independent family company for more than 140 years."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The same page calls KNIPEX the manufacturer of pliers for professional users. It is not a record of a third-party distributor."
+      },
+      "legalEntities": [
+        {
+          "name": "KNIPEX-Werk C. Gustav Putsch KG",
+          "role": "BRAND_OWNER_AND_MANUFACTURER",
+          "address": "Oberkamper Str. 13, 42349 Wuppertal",
+          "register": "Amtsgericht Wuppertal HRA 8724",
+          "vat": "DE121109667"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.knipex.de/impressum",
+          "title": "KNIPEX imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "KNIPEX-Werk C. Gustav Putsch KG, Oberkamper Str. 13, 42349 Wuppertal, Amtsgericht Wuppertal A 8724, VAT DE121109667. Managing director Ralf Putsch.",
+          "unconfirmed": "A warehouse street. The imprint does not use the word family."
+        },
+        {
+          "url": "https://www.knipex.de/unternehmen/knipex-gruppe",
+          "title": "KNIPEX group page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Pliers manufacturer, independent family company, about 1,800 people in Wuppertal, same legal name and street.",
+          "unconfirmed": "That Rennsteig, Orbis Will, LMIS or SIB Tooling are Buzzard suppliers. They were not registered."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "paulmann",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-21",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "The company page names a logistics centre without a street. It was not recorded as a warehouse."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "Paulmann Licht GmbH",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://de.paulmann.com/rechtliches/impressum/",
+      "headquarters": "Quezinger Feld 2, 31832 Springe-Völksen, Germany",
+      "supplierType": "manufacturer",
+      "priorityReason": "Official pages identify a family-owned lighting manufacturer in Springe.",
+      "categories": [
+        {
+          "masterCode": "bz.43",
+          "slug": "beleuchtung-lampen",
+          "confidence": "HIGH",
+          "role": "lamps-and-luminaires"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company page says Paulmann Licht is a family company with its headquarters in Springe."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The company page says Paulmann lamps and luminaires meet the claim of good light. No distributor appointment was printed."
+      },
+      "legalEntities": [
+        {
+          "name": "Paulmann Licht GmbH",
+          "role": "BRAND_OWNER_AND_MANUFACTURER",
+          "address": "Quezinger Feld 2, 31832 Springe-Völksen",
+          "register": "Amtsgericht Hannover HRB 101047",
+          "vat": "DE 115509096"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://de.paulmann.com/rechtliches/impressum/",
+          "title": "Paulmann imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Paulmann Licht GmbH, Quezinger Feld 2, 31832 Springe-Völksen, Amtsgericht Hannover HRB 101047, VAT DE 115509096, WEEE DE 39236390.",
+          "unconfirmed": "A separate warehouse street."
+        },
+        {
+          "url": "https://de.paulmann.com/paulmann/ueber-uns/unternehmen/",
+          "title": "Paulmann company page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Family company since 1978. Lamps and luminaires. More than 3,000 products and lighting systems. Headquarters in Springe. About 300 of 400 people work in Springe/Völksen.",
+          "unconfirmed": "The logistics centre named later on the page has no street, so it is not a verified warehouse. The 1 to 3 day shop dispatch sentence is not dropshipping."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "deuter",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-21",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "Schwan-Stabilo is the named group and was not given a supplier ID. The consumer shop is not a B2B catalogue."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "Deuter Sport GmbH",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://www.deuter.com/de-de/impressum/",
+      "headquarters": "Daimlerstraße 23, 86368 Gersthofen, Germany",
+      "supplierType": "manufacturer",
+      "priorityReason": "Official pages identify the deuter backpack and sleeping-bag brand company in Gersthofen.",
+      "categories": [
+        {
+          "masterCode": "bz.31",
+          "slug": "outdoor-camping-abenteuer",
+          "confidence": "HIGH",
+          "role": "backpacks-and-sleeping-bags"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The fetched pages do not say the company is family-owned. The imprint says it is part of the Schwan-Stabilo group."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The brand page calls deuter the largest backpack manufacturer in Europe and a sleeping-bag specialist. The same page says the company works with long-standing production partners. That is not a named authorized distributor."
+      },
+      "legalEntities": [
+        {
+          "name": "Deuter Sport GmbH",
+          "role": "BRAND_COMPANY",
+          "address": "Daimlerstraße 23, 86368 Gersthofen",
+          "register": "Amtsgericht Augsburg HRB 28381",
+          "vat": "DE292528768"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.deuter.com/de-de/impressum/",
+          "title": "deuter imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Deuter Sport GmbH, Daimlerstraße 23, 86368 Gersthofen, Amtsgericht Augsburg HRB 28381, VAT DE292528768. Part of the Schwan-Stabilo group. Managing director Robert Schieferle.",
+          "unconfirmed": "A warehouse. Schwan-Stabilo was not registered as a separate supplier."
+        },
+        {
+          "url": "https://www.deuter.com/de-de/deuter/unsere-marke/",
+          "title": "deuter brand page",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Backpack manufacturer and sleeping-bag specialist for mountain sports. Production partners are mentioned without names or addresses.",
+          "unconfirmed": "A wholesale price list, an API, or a factory street."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "staedtler",
+      "priority": "B",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "repositoryState": "NOT_IN_SUPPLIER_REGISTRY_CODE",
+      "countsTowardMinimum": true,
+      "researchPhase": "phase-21",
+      "approvalStatus": "NOT_APPROVED",
+      "warehouseStatus": "WAREHOUSE_LOCATION_NOT_VERIFIED",
+      "serverLocation": "UNKNOWN",
+      "hostnameIsNotADataCenter": true,
+      "companySize": "Not a score and not a filter.",
+      "dropshippingStatus": "NOT_FOUND",
+      "catalogueMapping": "NOT_RETRIEVED",
+      "scores": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "unresolved": [
+        "No production-site street was printed, so no warehouse cell was added. Presence in 25 countries was not treated as local stock."
+      ],
+      "complianceNotes": [],
+      "regionalOperationalProviders": [],
+      "subsidiaries": [],
+      "verification": {
+        "identity": "VERIFIED",
+        "date": "2026-12-01"
+      },
+      "globalSourcing": false,
+      "productRecords": [],
+      "gtinStatus": "NOT_FOUND",
+      "productSourcingLevel": {
+        "supplierIdentified": true,
+        "productCategoryConfirmed": true,
+        "productRangeConfirmed": true,
+        "productIdentifiersConfirmed": false,
+        "catalogRetrieved": false,
+        "catalogParsed": false,
+        "productMappingCompleted": false,
+        "commercialTermsConfirmed": false,
+        "technicalIntegrationVerified": false,
+        "gtinConfirmed": false
+      },
+      "legalName": "STAEDTLER SE",
+      "sourcingCountry": "DE",
+      "euLocalPresence": "DE",
+      "website": "https://staedtler-promotional.de/Informationen/Impressum/",
+      "headquarters": "Moosäckerstraße 3, 90427 Nürnberg, Germany",
+      "supplierType": "manufacturer",
+      "priorityReason": "Official pages identify the STAEDTLER writing and creative-products manufacturer in Nuremberg.",
+      "categories": [
+        {
+          "masterCode": "bz.35",
+          "slug": "buero-schule-schreibwaren",
+          "confidence": "HIGH",
+          "role": "writing-and-creative-products"
+        },
+        {
+          "masterCode": "bz.32",
+          "slug": "hobby-freizeit",
+          "confidence": "MEDIUM",
+          "role": "drawing-and-modelling-products"
+        }
+      ],
+      "sizeEvidence": "Not used as a score.",
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The facts page says the STAEDTLER Stiftung has held all shares of the STAEDTLER group since 1997. That is not a current family-ownership statement."
+      },
+      "supplyRelationship": {
+        "status": "BRAND_OWNER",
+        "brandOwner": true,
+        "authorizedDistributor": false,
+        "note": "The facts page says STAEDTLER is a manufacturer of writing, painting, drawing and modelling products, for consumers and for industry. No distributor was appointed on that page."
+      },
+      "legalEntities": [
+        {
+          "name": "STAEDTLER SE",
+          "role": "BRAND_OWNER_AND_MANUFACTURER",
+          "address": "Moosäckerstraße 3, 90427 Nürnberg",
+          "register": "Amtsgericht Nürnberg HRB 42321",
+          "vat": "DE 361522179"
+        }
+      ],
+      "commercialConditions": {
+        "b2bEligibility": "UNKNOWN",
+        "minimumOrderQuantity": "UNKNOWN",
+        "minimumOrderValue": "UNKNOWN",
+        "dropshipping": "NOT_FOUND",
+        "wholesalePrice": "NOT_RETRIEVED",
+        "returns": "NOT_STATED",
+        "warranty": "NOT_STATED"
+      },
+      "catalogueStatus": {
+        "located": false,
+        "retrieved": false,
+        "parsed": false,
+        "sampleRows": 0,
+        "title": null,
+        "url": null
+      },
+      "sources": [
+        {
+          "url": "https://staedtler-promotional.de/Informationen/Impressum/",
+          "title": "STAEDTLER promotional imprint",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "STAEDTLER SE, Moosäckerstraße 3, 90427 Nürnberg, Amtsgericht Nürnberg HRB 42321, VAT DE 361522179. Executive board Matthias Greiner, Dr. Konstantin Czeschka and Hannes Marohn.",
+          "unconfirmed": "That this promotional site is a trade-price catalogue."
+        },
+        {
+          "url": "https://www.staedtler.com/de/de/entdecken/staedtler-zahlen-und-fakten/",
+          "title": "STAEDTLER facts",
+          "sourceType": "official-website",
+          "dateAccessed": "2026-12-01",
+          "accessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+          "confirms": "Headquarters Nuremberg. Manufacturer of writing, painting, drawing and modelling products. STAEDTLER Stiftung has held all group shares since 1997. Six production sites are named as a count, four in Germany and two in Peru, with no streets.",
+          "unconfirmed": "A street for any production site. Presence in 25 countries was not turned into EU cells."
+        }
+      ],
+      "capabilities": {
+        "api": "NOT_VERIFIED",
+        "xml": "NOT_VERIFIED",
+        "csv": "NOT_VERIFIED",
+        "edi": "NOT_VERIFIED",
+        "publicProductSearch": "NOT_VERIFIED",
+        "publicStock": "NOT_VERIFIED",
+        "publicPrice": "NOT_VERIFIED",
+        "dropshipping": "NOT_FOUND",
+        "accountOrContract": "NOT_VERIFIED"
+      }
     }
   ],
   "existingDryConnectors": [
@@ -20197,7 +20754,7 @@
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
   "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "brandDiscovery": {
-    "schema": "buzzard.brand-discovery.research.v10",
+    "schema": "buzzard.brand-discovery.research.v11",
     "rule": "A brand is not a supplier. A name printed on a wholesaler page is not an authorization. Authorization status stays RELATIONSHIP_NOT_VERIFIED unless an official authorization page was opened. Phase 11 brand records are separate from supplier IDs. A brand of a registered company is not an extra supplier.",
     "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
     "categories": [
@@ -20236,7 +20793,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.02",
@@ -20264,7 +20822,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.03",
@@ -20291,7 +20850,14 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "RECORDS_ADDED",
+        "phase21SuppliersAdded": [
+          "knipex"
+        ],
+        "phase21BrandsAdded": [
+          "brand-knipex"
+        ]
       },
       {
         "masterCode": "bz.04",
@@ -20326,7 +20892,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.05",
@@ -20351,7 +20918,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.06",
@@ -20376,7 +20944,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.07",
@@ -20403,7 +20972,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.08",
@@ -20430,7 +21000,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.09",
@@ -20455,7 +21026,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.10",
@@ -20483,7 +21055,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.11",
@@ -20518,7 +21091,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.12",
@@ -20543,7 +21117,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.13",
@@ -20570,7 +21145,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.14",
@@ -20597,7 +21173,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.15",
@@ -20622,7 +21199,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.16",
@@ -20647,7 +21225,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.17",
@@ -20675,7 +21254,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.18",
@@ -20705,7 +21285,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.19",
@@ -20730,7 +21311,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.21",
@@ -20760,7 +21342,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.22",
@@ -20791,7 +21374,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.23",
@@ -20819,7 +21403,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.24",
@@ -20844,7 +21429,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.27",
@@ -20869,7 +21455,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.28",
@@ -20900,7 +21487,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.29",
@@ -20925,7 +21513,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.30",
@@ -20953,7 +21542,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.31",
@@ -20978,7 +21568,14 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "RECORDS_ADDED",
+        "phase21SuppliersAdded": [
+          "deuter"
+        ],
+        "phase21BrandsAdded": [
+          "brand-deuter"
+        ]
       },
       {
         "masterCode": "bz.32",
@@ -21006,7 +21603,14 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "RECORDS_ADDED",
+        "phase21SuppliersAdded": [
+          "staedtler"
+        ],
+        "phase21BrandsAdded": [
+          "brand-staedtler"
+        ]
       },
       {
         "masterCode": "bz.33",
@@ -21035,7 +21639,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.34",
@@ -21062,7 +21667,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.35",
@@ -21094,7 +21700,14 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "RECORDS_ADDED",
+        "phase21SuppliersAdded": [
+          "staedtler"
+        ],
+        "phase21BrandsAdded": [
+          "brand-staedtler"
+        ]
       },
       {
         "masterCode": "bz.36",
@@ -21121,7 +21734,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.37",
@@ -21178,7 +21792,8 @@
         "phase17Status": "PRODUCT_OR_ACCESS_NOTE_ADDED",
         "phase18Status": "TYRE_SIZES_ADDED",
         "phase19Status": "PRODUCT_ROWS_ADDED",
-        "phase20Status": "PRODUCT_ROWS_ADDED"
+        "phase20Status": "PRODUCT_ROWS_ADDED",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.38",
@@ -21206,7 +21821,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.39",
@@ -21233,7 +21849,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.40",
@@ -21258,7 +21875,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.41",
@@ -21285,7 +21903,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.42",
@@ -21310,7 +21929,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.43",
@@ -21335,7 +21955,14 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "RECORDS_ADDED",
+        "phase21SuppliersAdded": [
+          "paulmann"
+        ],
+        "phase21BrandsAdded": [
+          "brand-paulmann"
+        ]
       },
       {
         "masterCode": "bz.44",
@@ -21360,7 +21987,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.45",
@@ -21385,7 +22013,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.46",
@@ -21412,7 +22041,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.47",
@@ -21437,7 +22067,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.48",
@@ -21462,7 +22093,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.51",
@@ -21487,7 +22119,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.52",
@@ -21514,7 +22147,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.53",
@@ -21539,7 +22173,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.49",
@@ -21564,7 +22199,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       },
       {
         "masterCode": "bz.50",
@@ -21591,7 +22227,8 @@
         "phase17Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase18Status": "NO_NEW_RECORD_THIS_PHASE",
         "phase19Status": "NO_NEW_RECORD_THIS_PHASE",
-        "phase20Status": "NO_NEW_RECORD_THIS_PHASE"
+        "phase20Status": "NO_NEW_RECORD_THIS_PHASE",
+        "phase21Status": "NO_NEW_RECORD_THIS_PHASE"
       }
     ],
     "brandsNamedButNotRegistered": [
@@ -21732,7 +22369,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "Manufacturer not named.",
-          "Wholesale channel not found."
+          "Wholesale channel not found.",
+          "Phase 21 did not open a new catalogue file for this brand. No new article number was stored."
         ]
       },
       {
@@ -21900,7 +22538,8 @@
         "sourceUrl": "https://www.hansgrohe-group.com/de/impressum",
         "sourceDate": "2026-11-30",
         "gaps": [
-          "Spare-parts portal not parsed."
+          "Spare-parts portal not parsed.",
+          "Phase 21 did not open a new catalogue file for this brand. No new article number was stored."
         ]
       },
       {
@@ -21932,7 +22571,8 @@
         "sourceUrl": "https://www.faber-castell.de/legal/Legal-Notice",
         "sourceDate": "2026-11-30",
         "gaps": [
-          "No trade catalogue."
+          "No trade catalogue.",
+          "Phase 21 did not open a new catalogue file for this brand. No new article number was stored."
         ]
       },
       {
@@ -22542,7 +23182,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "The manufacturing site was not opened.",
-          "Hamelin GmbH publishes the current German website and was not treated as the brand owner."
+          "Hamelin GmbH publishes the current German website and was not treated as the brand owner.",
+          "Phase 21 did not open a new catalogue file for this brand. No new article number was stored."
         ]
       },
       {
@@ -22575,7 +23216,8 @@
         "sourceDate": "2026-11-30",
         "gaps": [
           "Product rows were not extracted because the text extract mixed legend barcodes with table headers.",
-          "A local distribution partner is mentioned and not named."
+          "A local distribution partner is mentioned and not named.",
+          "Phase 21 did not open a new catalogue file for this brand. No new article number was stored."
         ]
       },
       {
@@ -22676,6 +23318,103 @@
           "The legal notice says Kubota Holdings Europe owns the names Kubota, Kverneland, Vicon, FEDE and ROC. No parts catalogue was opened.",
           "Bepco's current tractor page did not name Kubota."
         ]
+      },
+      {
+        "id": "brand-knipex",
+        "brandName": "KNIPEX",
+        "brandOwner": "KNIPEX-Werk C. Gustav Putsch KG",
+        "manufacturer": "KNIPEX-Werk C. Gustav Putsch KG",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.03"
+        ],
+        "website": "https://www.knipex.de/impressum",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "knipex",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.knipex.de/unternehmen/knipex-gruppe",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "No trade catalogue and no article number were retrieved."
+        ]
+      },
+      {
+        "id": "brand-paulmann",
+        "brandName": "Paulmann",
+        "brandOwner": "Paulmann Licht GmbH",
+        "manufacturer": "Paulmann Licht GmbH",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.43"
+        ],
+        "website": "https://de.paulmann.com/rechtliches/impressum/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "paulmann",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://de.paulmann.com/paulmann/ueber-uns/unternehmen/",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "The company page states more than 3,000 products. No article number or GTIN was retrieved."
+        ]
+      },
+      {
+        "id": "brand-deuter",
+        "brandName": "deuter",
+        "brandOwner": "Deuter Sport GmbH",
+        "manufacturer": "Deuter Sport GmbH",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.31"
+        ],
+        "website": "https://www.deuter.com/de-de/impressum/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "deuter",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.deuter.com/de-de/deuter/unsere-marke/",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "No article number or GTIN was retrieved. Production partners were not named."
+        ]
+      },
+      {
+        "id": "brand-staedtler",
+        "brandName": "STAEDTLER",
+        "brandOwner": "STAEDTLER SE",
+        "manufacturer": "STAEDTLER SE",
+        "originCountry": "DE",
+        "brandOwnerCountry": "DE",
+        "masterCodes": [
+          "bz.35",
+          "bz.32"
+        ],
+        "website": "https://www.staedtler.com/de/de/entdecken/staedtler-zahlen-und-fakten/",
+        "catalog": {
+          "status": "NOT_RETRIEVED"
+        },
+        "distributors": [],
+        "relationship": "BRAND_OF_REGISTERED_SUPPLIER",
+        "supplierId": "staedtler",
+        "verification": "BRAND_OWNER_IDENTIFIED",
+        "sourceUrl": "https://www.staedtler.com/de/de/entdecken/staedtler-zahlen-und-fakten/",
+        "sourceDate": "2026-12-01",
+        "gaps": [
+          "No article number or GTIN was retrieved. The facts page is not a parsed catalogue."
+        ]
       }
     ],
     "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -22686,7 +23425,8 @@
     "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
     "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
     "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
-    "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin"
+    "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+    "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
   },
   "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
   "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
@@ -22697,5 +23437,6 @@
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
-  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin"
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
 }

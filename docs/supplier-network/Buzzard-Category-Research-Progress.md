@@ -1,14 +1,14 @@
 # Buzzard category research progress
 
-Phase 20, 30 November 2026, 21:57 Europe/Berlin.
+Phase 21, 01 December 2026, 18:50 Europe/Berlin.
 
-Supplier records: **122**. Brand records: **31**. At least three: **50**. Exactly two: **0** (none). Product rows: **80**. Catalogue GTINs: **8**. Shop second level mapped: **77**. Shop third level mapped: **6**.
+Supplier records: **126**. Brand records: **35**. At least three: **50**. Exactly two: **0** (none). Product rows: **80**. Catalogue GTINs: **8**. Shop second level mapped: **77**. Shop third level mapped: **6**.
 
 | Code | Name | Count | Status |
 | --- | --- | ---: | --- |
 | `bz.01` | Automotive & Kfz | 13 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.02` | Garten & Gartenbau | 5 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.03` | Werkzeuge & Werkstatt | 9 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.03` | Werkzeuge & Werkstatt | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.04` | Heimwerken, Bau & Konstruktion | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.05` | Haus & Haushalt | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.06` | Möbel & Wohnen | 3 | PARTIAL_MINIMUM_OF_3_MET |
@@ -33,11 +33,11 @@ Supplier records: **122**. Brand records: **31**. At least three: **50**. Exactl
 | `bz.28` | Kinder & Schule | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.29` | Spielzeug & Spiele | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.30` | Sport & Fitness | 4 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.31` | Outdoor, Camping & Abenteuer | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.32` | Hobby & Freizeit | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.31` | Outdoor, Camping & Abenteuer | 4 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.32` | Hobby & Freizeit | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.33` | Musik & Musikinstrumente | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.34` | Bücher, Medien & Unterhaltung | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.35` | Büro, Schule & Schreibwaren | 5 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.35` | Büro, Schule & Schreibwaren | 6 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.36` | Haustier & Tierpflege | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.37` | Landwirtschaft & Agrar | 10 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.38` | Industrie & Gewerbebedarf | 6 | PARTIAL_MINIMUM_OF_3_MET |
@@ -45,7 +45,7 @@ Supplier records: **122**. Brand records: **31**. At least three: **50**. Exactl
 | `bz.40` | Reisen & Mobilität | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.41` | Geschenke, Blumen & Anlässe | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.42` | Kunsthandwerk, Nähen & DIY | 3 | PARTIAL_MINIMUM_OF_3_MET |
-| `bz.43` | Beleuchtung & Lampen | 3 | PARTIAL_MINIMUM_OF_3_MET |
+| `bz.43` | Beleuchtung & Lampen | 4 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.44` | Heizung, Klima & Energie | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.45` | Pool, Spa & Wellness-Ausstattung | 3 | PARTIAL_MINIMUM_OF_3_MET |
 | `bz.46` | Saisonale & Festtagsartikel | 3 | PARTIAL_MINIMUM_OF_3_MET |

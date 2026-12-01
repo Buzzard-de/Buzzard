@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 20, 30 November 2026, 21:57 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 21, 01 December 2026, 18:50 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -191,3 +191,8 @@ Two CLAAS Parts Shop articles were read in public: Zusatzgewicht 00 2157 209 2 a
 ## Phase 20 addition — 30 November 2026, 21:57 Europe/Berlin
 
 Four genuine John Deere part numbers were stored from the public series-5 electronics page: BSJ10638, BSJ10478, BSJ10516 and RE573609. BSJ10640 was left out because the page prints two different model lists for it. Two more CLAAS Parts Shop articles were read without a login: Frontgewicht 00 2152 871 1, concrete, 650 kg, and COATEX 1400-2200-16µ, article 00 0148 065 0. Neither page prints a machine or a GTIN. Parts Doc was not opened. No new tyre row was added. Product rows 80. Catalogue GTINs 8. EU cells unchanged. Warehouse-verified cells stay at zero.
+
+
+## Phase 21 addition — 01 December 2026, 18:50 Europe/Berlin
+
+Four manufacturers were added from their own pages: KNIPEX-Werk C. Gustav Putsch KG in Wuppertal, Paulmann Licht GmbH in Springe, Deuter Sport GmbH in Gersthofen, and STAEDTLER SE in Nuremberg. Supplier records are 126. Brand records are 35. No product row and no GTIN were added. Named group companies were not registered. EU cells stay 1,253 / 10 / 87. Warehouse-verified cells stay at zero.

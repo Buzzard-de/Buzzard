@@ -169,3 +169,7 @@ The CLAAS Parts Shop article pages were read without a login. Parts Doc was not 
 ## Phase 20 addition — 30 November 2026, 21:57 Europe/Berlin
 
 The John Deere series-5 page and two CLAAS article pages were read in public. Parts Doc was not opened. No account was created. No adapter was generated.
+
+## Phase 21 addition — 01 December 2026, 18:50 Europe/Berlin
+
+Four manufacturer websites were read. No API, XML, CSV or EDI file was retrieved. No account was created. No adapter was generated.

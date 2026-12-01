@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-country-coverage.research.v20",
+  "schema": "buzzard.supplier-country-coverage.research.v21",
   "researchedAt": "2026-11-30",
   "vatSnapshot": {
     "source": "server/lib/commerce/ab27Tax.js",
@@ -10182,11 +10182,17 @@
           "supplierId": "kramp",
           "presenceStatus": "VERIFIED",
           "note": "Kramp GmbH, Siemensstraße 1, 96129 Strullendorf. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "knipex",
+          "presenceStatus": "VERIFIED",
+          "note": "KNIPEX-Werk C. Gustav Putsch KG, Oberkamper Str. 13, Wuppertal. Legal entity. Not a warehouse."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 10 legal-entity evidence only. This is not a warehouse."
+        "Phase 10 legal-entity evidence only. This is not a warehouse.",
+        "Phase 21 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11075,10 +11081,16 @@
           "supplierId": "weber",
           "presenceStatus": "VERIFIED",
           "note": "Weber-Stephen Deutschland GmbH, Rheinstrasse 194, Ingelheim. Not described as stock."
+        },
+        {
+          "supplierId": "deuter",
+          "presenceStatus": "VERIFIED",
+          "note": "Deuter Sport GmbH, Daimlerstraße 23, Gersthofen. Legal entity. Part of Schwan-Stabilo, which was not registered."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 21 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11108,11 +11120,17 @@
           "supplierId": "faber-castell",
           "presenceStatus": "VERIFIED",
           "note": "Faber-Castell AG, Nürnberger Straße 2, Stein. Legal entity, not a warehouse."
+        },
+        {
+          "supplierId": "staedtler",
+          "presenceStatus": "VERIFIED",
+          "note": "STAEDTLER SE, Moosäckerstraße 3, Nürnberg. Legal entity. Production-site counts have no streets."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
-        "Phase 11 legal-entity evidence only. This is not a warehouse."
+        "Phase 11 legal-entity evidence only. This is not a warehouse.",
+        "Phase 21 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11223,12 +11241,18 @@
           "supplierId": "lyreco",
           "presenceStatus": "VERIFIED",
           "note": "Lyreco Deutschland GmbH, Lyreco-Straße 4, Barsinghausen. Legal entity. The claimed logistics centre has no separate street."
+        },
+        {
+          "supplierId": "staedtler",
+          "presenceStatus": "VERIFIED",
+          "note": "STAEDTLER SE, Moosäckerstraße 3, Nürnberg. Legal entity. Production-site counts have no streets."
         }
       ],
       "notes": [
         "No locally evidenced supplier for this country and category in this pass.",
         "Phase 11 legal-entity evidence only. This is not a warehouse.",
-        "Phase 13 legal-entity evidence only. This is not a warehouse."
+        "Phase 13 legal-entity evidence only. This is not a warehouse.",
+        "Phase 21 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -11508,10 +11532,16 @@
           "supplierId": "adam-hall",
           "presenceStatus": "VERIFIED",
           "note": "Neu-Anspach imprint."
+        },
+        {
+          "supplierId": "paulmann",
+          "presenceStatus": "VERIFIED",
+          "note": "Paulmann Licht GmbH, Quezinger Feld 2, Springe-Völksen. Legal entity. The named logistics centre has no street."
         }
       ],
       "notes": [
-        "No locally evidenced supplier for this country and category in this pass."
+        "No locally evidenced supplier for this country and category in this pass.",
+        "Phase 21 legal-entity evidence only. This is not a warehouse."
       ],
       "presenceStatus": "VERIFIED",
       "localRoles": [
@@ -35822,5 +35852,6 @@
   "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
   "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
   "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
-  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin"
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin"
 }

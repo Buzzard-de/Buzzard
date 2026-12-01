@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pusat</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 18px/1.45 system-ui, sans-serif; background: #121212; color: #f4f1ea; }
+    main { max-width: 28rem; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.3rem; }
+    p { margin: 0.35rem 0; color: #b7b1a6; }
+    canvas { display: block; width: 100%; height: auto; background: #101010; border-radius: 12px; }
+    a { color: #d7b15e; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pusat</h1>
+    <canvas id="figure" width="720" height="1280"></canvas>
+    <p>Ayakta durur. Nefes alır, gövdesi hafif sallanır, başı öne ve yana döner, gözlerini kırpar.</p>
+    <p>Tam dönüş ve uzun adım düz fotoğrafı gerer. Yan profil bu karede ölçülmedi. Ses Antalia'dır. <a href="/public/pusat/talk.html">Konuş</a></p>
+  </main>
+  <script src="/public/pusat/figure.js"></script>
+  <script>
+    PusatFigure.mount(document.querySelector("#figure"), { frame: "body" }).catch((error) => {
+      const note = document.querySelector("p");
+      note.textContent = error && error.message ? error.message : "Şekil açılmadı";
+    });
+  </script>
+</body>
+</html>

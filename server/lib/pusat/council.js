@@ -17,6 +17,9 @@ const MEMBERS = Object.freeze([
     id: "pusat",
     name: "Pusat Orchestrator",
     role: "central_coordination",
+    avatar: "/council/pusat-body.png",
+    office: "/council/pusat-office/desk.png",
+    model: "data/models/avatars/pusat.glb",
     canRoute: true,
     permissions: ["ai.route", "ai.read", "meeting.chair", "shared.read", "shared.write"],
     share: [CLASSIFICATION.PUBLIC, CLASSIFICATION.SHARED],
@@ -304,6 +307,8 @@ function roster() {
     liveCalls: m.liveCalls === true,
     gender: m.gender || null,
     avatar: m.avatar || null,
+    model: m.model || null,
+    office: m.office || null,
     commercialCommit: m.commercialCommit === true,
     alwaysOnProcess: m.alwaysOnProcess === true,
   }));

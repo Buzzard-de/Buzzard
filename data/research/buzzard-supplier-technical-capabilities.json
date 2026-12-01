@@ -1,0 +1,3891 @@
+{
+  "schema": "buzzard.supplier-technical-capabilities.research.v30",
+  "researchedAt": "2026-11-30",
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "evidenceClasses": [
+    "PUBLIC_DOCUMENTED",
+    "ACCOUNT_REQUIRED",
+    "CONTRACT_REQUIRED",
+    "PAID_LICENSE_REQUIRED",
+    "TECHNICAL_CONTACT_REQUIRED",
+    "OFFICIAL_CONFIRMATION_REQUIRED",
+    "UNKNOWN",
+    "NOT_FOUND"
+  ],
+  "suppliers": [
+    {
+      "id": "tecalliance-tecdoc",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://developer.tecalliance.cn/en/tecdoc-api/function/ampart-search-all-options/index.html",
+          "confirms": "China OneDB REST/JSON at https://onedb.tecalliance.cn/api/articles and /api/vehicles.",
+          "unconfirmed": "EU production host.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Responses are JSON.",
+          "unconfirmed": "EU host.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "API key",
+          "status": "REQUIRES_CONTRACT",
+          "sourceUrl": "https://developer.tecalliance.cn/en/get-started/",
+          "confirms": "Key comes from a TecAlliance solution manager.",
+          "unconfirmed": "Buzzard has no key and no contract.",
+          "evidenceClass": "CONTRACT_REQUIRED"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Pages describe REST/JSON.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "SOAP",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described on the pages opened.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "XML",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://tecallianceindia.com/wp-content/uploads/2026/01/TecDoc-Webservice.pdf",
+          "confirms": "The PDF describes a web service. The payload format of the European service was not copied.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described as a customer CSV feed on these pages.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "SFTP",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "FTP",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "TecDoc is catalogue data. These pages do not offer order placement.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Stock",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "Pages describe catalogue data, not distributor stock.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.tecalliance.cn/en/introduction/",
+          "confirms": "No trade price feed on these pages.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "inter-cars",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-news-inter-cars/adding-the-gtucode-field-in-ic-api-direct",
+          "confirms": "Official news names GET/catalog/products.",
+          "unconfirmed": "Full production base URL was not copied from an OpenAPI index in this pass.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "CSV",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://docs.webapi.intercars.eu/ic-api/docs/documentation/csv/ProductInformation",
+          "confirms": "ProductInformation, WholesalePricing and Stock files.",
+          "unconfirmed": "File layout of WholesalePricing and Stock was not opened field by field.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://docs.webapi.intercars.eu/ic-api/docs/documentation/csv/ProductInformation",
+          "confirms": "A third-party summary called the API JSON. The official CSV page itself is a field table. JSON is not restated on that CSV page.",
+          "unconfirmed": "Treat JSON response format as not re-confirmed on the CSV page.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Help Center activation and a password for the CSV host.",
+          "unconfirmed": "Buzzard has no Inter Cars customer credentials in this task.",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "The official page says the customer can place an order through the API.",
+          "unconfirmed": "The order path was not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Stock file and location availability are described.",
+          "unconfirmed": "Update SLA beyond 'more frequently than daily' was not quantified.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "WholesalePricing carries net prices and individual discounts.",
+          "unconfirmed": "Currency list and VAT treatment were not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "SOAP",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-employee-inter-cars",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Invoice",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://intercars.com/en/business-solutions-inter-cars/business-services/software/api-and-csv-news-inter-cars/adding-the-gtucode-field-in-ic-api-direct",
+          "confirms": "GTU codes are described as matching the Polish invoice. An invoice API was not documented on this page.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "lkq-europe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://acc-api-portal.automotivecloud.info/",
+          "confirms": "Portal URL exists. Indexed content did not document a usable endpoint.",
+          "unconfirmed": "Private APIs described only by an integrator.",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "CSV",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://i4b.pl/case-study/web-api-for-auto-parts-distributor-lkq-europe",
+          "confirms": "Integrator says supplier catalogues can be onboarded from CSV into LKQ's own platform.",
+          "unconfirmed": "Not an official customer feed.",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "Order submission",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://i4b.pl/case-study/web-api-for-auto-parts-distributor-lkq-europe",
+          "confirms": "Integrator describes an order service.",
+          "unconfirmed": "Not official documentation.",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://acc-api-portal.automotivecloud.info/",
+          "confirms": "Not documented.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "SOAP",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://i4b.pl/case-study/web-api-for-auto-parts-distributor-lkq-europe",
+          "confirms": "Integrator mentions SOAP among ordering systems.",
+          "unconfirmed": "Not official.",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://acc-api-portal.automotivecloud.info/",
+          "confirms": "Not documented on the pages used.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "icecat",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "XML",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://iceclog.com/open-catalog-interface-oci-open-icecat-xml-and-full-icecat-xml-repositories/",
+          "confirms": "https://data.icecat.biz/xml_s3/xml_server3.cgi",
+          "unconfirmed": "Account may be required by the fair-use policy.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "https://live.icecat.biz/api and https://live-origin.icecat.biz/api",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "GET only on the JSON API.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Open catalogue",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://iceclog.com/open-catalog-interface-oci-open-icecat-xml-and-full-icecat-xml-repositories/",
+          "confirms": "Open Icecat is a free sponsored subset.",
+          "unconfirmed": "Fair-use limits were not fully copied.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Full catalogue",
+          "status": "REQUIRES_PAID_LICENSE",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Full Icecat depends on subscription and tokens.",
+          "unconfirmed": "",
+          "evidenceClass": "PAID_LICENSE_REQUIRED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Content API only.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Stock",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Not a stock feed.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Not a price feed.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/open-catalog-interface-oci-open-icecat-xml-and-full-icecat-xml-repositories/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://iceclog.com/manual-for-icecat-json-product-requests/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "td-synnex-eu",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu/docs/resellers/catalogue",
+          "confirms": "Reseller catalogue request with Bearer authentication.",
+          "unconfirmed": "Path string was not in the excerpt.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu/docs/resellers/catalogue",
+          "confirms": "The documented body is a JSON-style payload.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu/docs/resellers/catalogue",
+          "confirms": "Bearer token and customer-part agreements.",
+          "unconfirmed": "",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu/docs/resellers/catalogue",
+          "confirms": "includeStock returns available quantity.",
+          "unconfirmed": "Warehouse identifiers were not in the excerpt.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu/docs/resellers/catalogue",
+          "confirms": "includePrice and quantity-break flags.",
+          "unconfirmed": "Currency and VAT rules were not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Data feed",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu",
+          "confirms": "The portal home mentions bulk data feeds.",
+          "unconfirmed": "Feed format and host were not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Order submission",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu",
+          "confirms": "The pages opened were the catalogue, not the order reference.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu",
+          "confirms": "Not described on the pages opened.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.api.tdsynnex.com/eu",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "ingram-micro",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Product Catalog API is documented at overview level.",
+          "unconfirmed": "Base URL not on this page.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Sandbox",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "A sandbox is part of onboarding.",
+          "unconfirmed": "Buzzard has not used it.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Active reseller account, sales history and app approval.",
+          "unconfirmed": "",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "SKU stock and warehouse locations are named as response data.",
+          "unconfirmed": "No address list.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Real-time price is named.",
+          "unconfirmed": "Price conditions not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "This page is the getting-started overview.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Not described on this page.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://developer.ingrammicro.com/reseller/getting-started/api-overview",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "FTP",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "TXT files on ALSO FTP servers, weekday updates from 07:00.",
+          "unconfirmed": "Hostname requires the customer configuration.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "CSV",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://www.also.com/ec/cms5/en_2420/2420/company/faq/index.jsp",
+          "confirms": "The Dutch FAQ says the customer chooses a file format.",
+          "unconfirmed": "The Swiss terms specify TXT.",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "The service is a customer e-service under ALSO terms.",
+          "unconfirmed": "",
+          "evidenceClass": "CONTRACT_REQUIRED"
+        },
+        {
+          "capability": "Wholesale price",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "A structured price list is part of the file.",
+          "unconfirmed": "Discount rules not copied.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Stock",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "The opened terms describe product and price data, not a stock SLA.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "The documented channel is FTP.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "This document is the data service, not an order API.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "Not in this document.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.also.com/ec/cms5/media/documents/6110/legal_2/en_also_product_data_service.pdf",
+          "confirms": "Not in this document.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "farnell-element14",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "https://api.element14.com/catalog/products",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "callInfo.responseDataFormat XML or JSON.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "XML",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "XML is a documented response format.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "SOAP",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "REST is described as built over the SOAP API, with SOAP operation names for the three searches.",
+          "unconfirmed": "WSDL URL was not copied.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "API key",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "callInfo.apiKey is mandatory.",
+          "unconfirmed": "No key is stored in this research.",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Contract price",
+          "status": "REQUIRES_CONTRACT",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "Customer id and secret key come from the local sales contact.",
+          "unconfirmed": "",
+          "evidenceClass": "CONTRACT_REQUIRED"
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "Inventory response group and inStock filter.",
+          "unconfirmed": "Sample quantities are not live stock.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "This document is product search.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://partner.element14.com/docs/Product_Search_API_REST__Description",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Compliance attributes",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://ee.farnell.com/services/purchasing-procurement-support/search-api",
+          "confirms": "RoHS and country of origin are named as available fields.",
+          "unconfirmed": "Not a full compliance file.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        }
+      ]
+    },
+    {
+      "id": "conrad-seller-mirakl",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "Seller API host https://conradb2b-prod.mirakl.net.",
+          "unconfirmed": "Buyer read API not found.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "CSV",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "CSV and Excel are seller import options.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "Mirakl seller login and API key.",
+          "unconfirmed": "",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Order status",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "The page says sellers can automate order processing, shipping confirmation and billing.",
+          "unconfirmed": "Endpoint paths for those calls were not opened.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Buyer catalogue",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "The page is for sellers listing products.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://platform.conrad.de/en/seller/competence-center/verkaufaufderplatform/katalogverwaltung/aggregatoren.html",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "bigbuy",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "https://api.bigbuy.eu",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Catalogue paths end in .json.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "sourceUrl": "https://www.bigbuy.eu/academy/en/how-do-you-obtain-api-access/",
+          "confirms": "Ecommerce pack or higher.",
+          "unconfirmed": "No subscription was created.",
+          "evidenceClass": "CONTRACT_REQUIRED"
+        },
+        {
+          "capability": "FTP",
+          "status": "REQUIRES_CONTRACT",
+          "sourceUrl": "https://www.bigbuy.eu/academy/en/how-do-you-obtain-api-access/",
+          "confirms": "FTP is offered beside the API key for contracted packs.",
+          "unconfirmed": "FTP host not opened.",
+          "evidenceClass": "CONTRACT_REQUIRED"
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Stock by preparation time, with a recommended poll interval.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Order check and create calls are described.",
+          "unconfirmed": "This research placed no order.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Shipping price",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.bigbuy.eu/fr/api_bigbuy.html",
+          "confirms": "A shipping-cost API is described on the French API page.",
+          "unconfirmed": "Endpoint path taken from the PDF narrative, not retyped as a live call.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Tracking",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.bigbuy.eu/fr/api_bigbuy.html",
+          "confirms": "A tracking API is described.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "qogita",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "https://api.qogita.com/v1/buyers/product-exports/ and offer-exports.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "CSV",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Exports are CSV files.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Export creation returns JSON.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://docs.api.qogita.com/authentication",
+          "confirms": "Buyer login, then an API credential.",
+          "unconfirmed": "No account was created.",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Order submission",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://help.qogita.com/developer-hub",
+          "confirms": "orders:place is a documented capability.",
+          "unconfirmed": "No order was placed.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Tracking",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://help.qogita.com/developer-hub",
+          "confirms": "Shipments include a carrier tracking link.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Invoice",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://help.qogita.com/developer-hub",
+          "confirms": "Invoices are readable through the API.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Minimum order value",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://help.qogita.com/developer-hub",
+          "confirms": "Each supplier minimum order value is included in the offer data.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Webhooks",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Not described on the pages opened.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Stock",
+          "status": "UNKNOWN",
+          "sourceUrl": "https://docs.api.qogita.com/",
+          "confirms": "Offer exports exist. A live quantity SLA was not opened.",
+          "unconfirmed": "",
+          "evidenceClass": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "etim",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "JSON services with OpenAPI.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "JSON",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "JSON classification payloads.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "OAuth2",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "client_id and client_secret.",
+          "unconfirmed": "No credential was requested.",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "Product stock",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "Classification only.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "Classification only.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://etimapi.etim-international.com/",
+          "confirms": "Not described.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.etim-international.com/etim-classification-is-now-integrated-into-gdsn-gs1-global-data-synchronisation-network/",
+          "confirms": "GDSN XML can carry ETIM classes. That is a standard channel, not an ETIM order EDI.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "gs1-gdsn",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "XML",
+          "status": "CONFIRMED_BY_OFFICIAL_DOCUMENTATION",
+          "sourceUrl": "https://www.gs1.org/docs/gdsn/3.1/BMS_GDSN_Trade_Item_Modules_r3p1p32_i1p4p48_Mar_17_2025.pdf",
+          "confirms": "GDSN trade-item messages.",
+          "unconfirmed": "",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "sourceUrl": "https://www.gs1.org/docs/gdsn/3.1/BMS_GDSN_Trade_Item_Modules_r3p1p32_i1p4p48_Mar_17_2025.pdf",
+          "confirms": "GDSN is a master-data exchange standard used between data pools.",
+          "unconfirmed": "Buzzard has no pool connection.",
+          "evidenceClass": "PUBLIC_DOCUMENTED"
+        },
+        {
+          "capability": "Participation",
+          "status": "REQUIRES_ACCOUNT",
+          "sourceUrl": "https://www.etim-international.com/etim-classification-is-now-integrated-into-gdsn-gs1-global-data-synchronisation-network/",
+          "confirms": "Local GS1 office contact is the stated implementation path.",
+          "unconfirmed": "",
+          "evidenceClass": "ACCOUNT_REQUIRED"
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.gs1.org/docs/gdsn/3.1/BMS_GDSN_Trade_Item_Modules_r3p1p32_i1p4p48_Mar_17_2025.pdf",
+          "confirms": "The opened document is a message standard, not a public product REST API.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Order submission",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.gs1.org/docs/gdsn/3.1/BMS_GDSN_Trade_Item_Modules_r3p1p32_i1p4p48_Mar_17_2025.pdf",
+          "confirms": "Master data, not order placement.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        },
+        {
+          "capability": "Stock",
+          "status": "NOT_FOUND",
+          "sourceUrl": "https://www.gs1.org/docs/gdsn/3.1/BMS_GDSN_Trade_Item_Modules_r3p1p32_i1p4p48_Mar_17_2025.pdf",
+          "confirms": "Not a stock feed.",
+          "unconfirmed": "",
+          "evidenceClass": "NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "wuerth",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "OCI / PunchOut",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.wuerth.de/web/de/awkg/loesungen/elektronische_beschaffung/erp_system.php",
+          "confirms": "OCI and IDS Connect.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.wuerth.de/web/de/awkg/loesungen/elektronische_beschaffung/erp_system.php",
+          "confirms": "EDIFACT/OpenTrans and SAP IDoc.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "cXML",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.wuerth-industrie.com/web/en/wuerthindustrie/cteile_management/ecommerce/eprocurement/elektronische-kataloge.php",
+          "confirms": "cXML PunchOut.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "FTP",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.wuerthindustri.no/web/en/wisno/cparts_management/e_procurement/data-interchange.php",
+          "confirms": "Named on the Norway page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "SFTP",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.wuerthindustri.no/web/en/wisno/cparts_management/e_procurement/data-interchange.php",
+          "confirms": "Named on the Norway page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.wuerth.de/web/de/awkg/loesungen/elektronische_beschaffung/erp_system.php",
+          "confirms": "No public REST base URL on these pages.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.wuerth.de/web/de/awkg/loesungen/elektronische_beschaffung/erp_system.php",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wuerth.de/web/de/awkg/loesungen/elektronische_beschaffung/erp_system.php",
+          "confirms": "Shop login or customer service.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hoffmann-group",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "OCI / PunchOut",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hoffmann-group.com/DE/de/hom/services/e-business/oci/e/37183/",
+          "confirms": "OCI, cXML PunchOut and IDS.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hoffmann-group.com/DE/de/hom/services/e-business/oci/e/37183/",
+          "confirms": "Approved baskets are sent back by EDI.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://ecatalog.hoffmann-group.com/eng_GB_GBP/catalogs/21050018/pdf/complete.pdf",
+          "confirms": "Catalogue PDF names BMEcat, CIF, CSV, XLSX and txt.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hoffmann-group.com/DE/de/hom/services/e-business/oci/e/37183/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hoffmann-group.com/DE/de/hom/services/e-business/oci/e/37183/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hoffmann-group.com/GB/en/houk/services/e-business/oci/e/37183/",
+          "confirms": "Customer contact is required.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "berner-group",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "E-procurement",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.berner-group.com/unternehmen",
+          "confirms": "Electronic procurement is named. Protocol is not.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.berner-group.com/unternehmen",
+          "confirms": "No API reference on the pages opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.berner-group.com/unternehmen",
+          "confirms": "Not named.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://shop.berner.eu/de-de/",
+          "confirms": "Shop is a B2B channel.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hilti",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hilti.co.uk/content/resources/sales-channels/e-procurement",
+          "confirms": "A real-time product, price and availability API is described. The base URL is not on the page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "OCI / cXML",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hilti.de/content/resources/sales-channels/local/b2b-eprocurement",
+          "confirms": "OCI PunchOut and cXML.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hilti.de/content/resources/sales-channels/local/b2b-eprocurement",
+          "confirms": "EDIFACT, cXML, XML, IDoc and OpenTrans.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hilti.co.uk/content/resources/sales-channels/e-procurement",
+          "confirms": "CSV and Excel files of net prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Invoice",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.hilti.de/content/resources/sales-channels/local/b2b-eprocurement",
+          "confirms": "eRechnung as EDI or PDF.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hilti.de/content/resources/sales-channels/local/b2b-eprocurement",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hilti.de/content/resources/sales-channels/local/b2b-eprocurement",
+          "confirms": "Hilti Online login and customer number.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "baywa-agrarhandel",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.baywa-agrarhandel.de/",
+          "confirms": "No API on the page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.baywa-agrarhandel.de/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.baywa-agrarhandel.de/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "agravis",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.agravis.de/de/agravis-regional/maerkte/grosshandel",
+          "confirms": "No feed documented.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.agravis.de/en/the-company/about-us",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "UNKNOWN",
+          "evidenceClass": "UNKNOWN",
+          "sourceUrl": "https://www.agravis.de/de/agravis-regional/maerkte/grosshandel",
+          "confirms": "Wholesale relationship is described. The access method is not.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "brandsdistribution",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "XML REST paths for products and orders.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "XML",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "products.xml",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "products.csv",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Order submission",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "SendOrder is documented. No order was sent.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Stock",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "Quantities on models. Incremental file every 4 minutes as documented.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.brandsdistribution.com/en/cms/developers",
+          "confirms": "API key from the dropshipping desk.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "lyreco",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Punch-out",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
+          "confirms": "Dynamic catalogue into a P2P suite.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "JSON",
+          "status": "UNKNOWN",
+          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "sourceUrl": "https://lyreco-th-ebook.cld.bz/Lyreco-Procure-to-Pay-P2P-Suite-EN/3/",
+          "confirms": "A Lyreco manager is quoted that Lyreco is JSON compatible. No endpoint is given.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
+          "confirms": "No public REST reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://www.lyreco.com/group/thailand/en/customer-excellence/integrating-digital-product-catalogue-your-procure-pay-p2p-suite",
+          "confirms": "Integration is arranged with Lyreco.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "B2B webshop",
+          "status": "PUBLIC_CATEGORY_PAGE",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.lyreco.com/webshop/DEDE/searchCategory/003002009001",
+          "confirms": "A public school category exists. No account was created.",
+          "unconfirmed": "An API or a file feed."
+        }
+      ]
+    },
+    {
+      "id": "libri",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Catalogue data",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.libri.de/de/fuer-den-handel/",
+          "confirms": "Produktdaten and order transmission are services for the trade.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.libri.de/de/fuer-den-handel/",
+          "confirms": "No public REST reference on these pages.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "UNKNOWN",
+          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "sourceUrl": "https://www.libri.de/de/fuer-den-handel/",
+          "confirms": "Order transmission is named. The message standard is not.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.libri.de/de/fuer-den-handel/",
+          "confirms": "Services are for the book trade.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ratioform",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ratioform.de/verpackungsloesungen/kartons/rf/kts/",
+          "confirms": "Shop only.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ratioform.de/verpackungsloesungen/kartons/rf/kts/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://discover.kaiserkraft.com/ratioform",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bunzl-continental-europe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://globaledigeeks.eu/wp-content/uploads/EDI-Trading-partner-data-sheet-1.53.pdf",
+          "confirms": "EDIFACT D01B and D96A, UBL BIS3, cXML/UBL.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "SFTP",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://globaledigeeks.eu/wp-content/uploads/EDI-Trading-partner-data-sheet-1.53.pdf",
+          "confirms": "sFTP is a preferred channel.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "AS2",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://globaledigeeks.eu/wp-content/uploads/EDI-Trading-partner-data-sheet-1.53.pdf",
+          "confirms": "Drummond-certified AS2 is claimed in the kit.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bunzl.eu/",
+          "confirms": "Not described on the pages opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "GraphQL",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bunzl.eu/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://globaledigeeks.eu/other-edi-for-suppliers/edi-via-existing-solution/",
+          "confirms": "Trading-partner data and a local Bunzl contact.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "noweda",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.noweda.de/organisation/standorte-der-noweda",
+          "confirms": "No API on this page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.noweda.de/industrie",
+          "confirms": "Data services are named without a message standard.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://www.noweda.de/industrie",
+          "confirms": "Supply is to member pharmacies and industry partners.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "zeg",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.zeg.de/ueber-uns",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.zeg.de/ueber-uns",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.zeg.de/ueber-uns",
+          "confirms": "Services are for member dealers.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "sport-2000",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Order portal",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.sport2000.de/haendler-werden",
+          "confirms": "Web order and Quintet24 are named for partners.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "UNKNOWN",
+          "evidenceClass": "OFFICIAL_CONFIRMATION_REQUIRED",
+          "sourceUrl": "https://www.sport2000.de/haendler-werden",
+          "confirms": "Orders and confirmations are named. The message standard is not.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.sport2000.de/haendler-werden",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://www.sport2000.de/haendler-werden",
+          "confirms": "Partnership for retailers.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "slv",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Catalogue PDF",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.slv.com/en-gb/service/tools-resources/lighting-catalogues",
+          "confirms": "Downloadable catalogues.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.slv.com/en/service/tools-resources/downloads",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.slv.com/en/service/tools-resources/downloads",
+          "confirms": "Price list format not stated.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "uvex",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Portal",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.uvex-safety-shop.de/de/home",
+          "confirms": "Login shop.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.uvex-safety-shop.de/de/home",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.uvex-safety-shop.de/de/home",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "krannich-solar",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://shop.krannich-solar.com/de-de/",
+          "confirms": "Trade shop. Becoming a customer is required.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://krannich-solar.com/de-de/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://krannich-solar.com/de-de/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Delivery estimate",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://krannich-solar.com/de-de/",
+          "confirms": "The webshop is said to show delivery dates.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "nobilia",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://extranet.nobilia.de/de/",
+          "confirms": "Registration through the nobilia sales contact.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://extranet.nobilia.de/de/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://extranet.nobilia.de/de/",
+          "confirms": "Downloads are mentioned without a format.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ravensburger",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.ravensburger-gruppe.de/de/geschaeftskunden/index.html",
+          "confirms": "Orders and availability for registered dealers.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Images",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.ravensburger-gruppe.de/de/geschaeftskunden/index.html",
+          "confirms": "Image download is named.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ravensburger-gruppe.de/de/geschaeftskunden/index.html",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ravensburger-gruppe.de/de/geschaeftskunden/index.html",
+          "confirms": "Catalogue download format not stated.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "werner-mertz",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://wmprof.com/de/marken/tana-professional/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "CSV",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://wmprof.com/de/marken/tana-professional/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Account",
+          "status": "UNKNOWN",
+          "evidenceClass": "UNKNOWN",
+          "sourceUrl": "https://wmprof.com/de/marken/tana-professional/",
+          "confirms": "Trade access is not described on this brand page.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "viessmann",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Partner directory",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.viessmann.de/de/partner-vor-ort-suche.html",
+          "confirms": "Postcode search for partners.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.viessmann.de/de/partner-vor-ort-suche.html",
+          "confirms": "No product API on these pages.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.viessmann.de/de/partner-vor-ort-suche.html",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bsh-hausgeraete",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Supplier portal",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bsh-group.com/about-bsh/cooperation-platform/",
+          "confirms": "Registration for existing suppliers.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Buyer catalogue",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bsh-group.com/about-bsh/cooperation-platform/",
+          "confirms": "Not a reseller feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bsh-group.com/about-bsh/cooperation-platform/",
+          "confirms": "No public product API on this page.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "thommel",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Trade shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.thommel.de/de/unternehmen/kontakte/site/",
+          "confirms": "Shop after registration.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.thommel.de/de/unternehmen/kontakte/site/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "EDI",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.thommel.de/de/unternehmen/kontakte/site/",
+          "confirms": "Not described.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "wenko",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "Product data is inside the trade customer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "No API reference on the page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Product data",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.wenko.com/de/b2b",
+          "confirms": "The trade area is described as a place to view product data.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "wurm",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Prices appear after registration.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Dropshipping",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "Direct dispatch to end customers is offered with fulfillment partner Vonexio when conditions are met.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://wurm.com/grosshandel-fuer-wiederverkaeufer/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kaemingk",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Product data download",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "Your Kaemingk offers product information and media downloads.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "B2B account",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kaemingk.com/de/purchasing/",
+          "confirms": "A registered company and VAT id are required.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "rayher",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.rayher.com/de/kontakt",
+          "confirms": "Trade assortment questions go through the contact channel.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.rayher.com/de/unternehmen",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ibena",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "Dealer login after a company check.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Invoices",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.ibena.shop/kontakt",
+          "confirms": "Orders and documents are in the customer account.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://b2b.ibena.shop/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bierbaum",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade supply",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.bierbaum-gruppe.de/",
+          "confirms": "The site describes supply to trade and industry, not a public shop.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "komsa",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Partner interfaces",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Schnittstellenanbindung is named without a protocol.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Reseller-name delivery",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "Logistics can deliver in the partner's name.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://komsa.com/",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "adam-hall",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Dealer shop. The 2025 brochure says it shows real-time stock and personal prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Stock",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "Real-time stock is a shop function in the brochure.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.adamhall.com/shop/de",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "beauty-alliance",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Partner portal",
+          "status": "REQUIRES_CONTRACT",
+          "evidenceClass": "CONTRACT_REQUIRED",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "Conditions and bonuses are handled in a partner portal for members.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://beauty-alliance.de/category-management/",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "schardt",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://schardt.com/",
+          "confirms": "The shop accepts consumer orders. That is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Trade terms",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://schardt.com/Wir-ueber-uns",
+          "confirms": "No dealer price list on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "behncke",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "Specialist dealers can order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Price list",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "A trade price list is published for the dealer area.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.behncke.com/haendlerbereich",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "speck-pumps",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Product data",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "Data and images through Open Datacheck in the usual formats.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Catalogue portal",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler",
+          "confirms": "OXOMI e-paper portal.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://badu.de/de/badu/privat/grosshaendler",
+          "confirms": "No Speck-hosted API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fluidra-de",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/rechtliche-hinweise",
+          "confirms": "Business-customer portal operated by Fluidra Deutschland GmbH.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://esales.pro.fluidra.com/fld-de/de-de/trading-guidelines",
+          "confirms": "Terms dated 1 March 2026 name pickup warehouses in Lauchhammer and Langenfeld.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.fluidra.de/de/impressum",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "travelite",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Trade contact",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "B2B form for conditions and assortment.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.travelite.com/de/Service/Servicebereich/B2B-Handel-Firmenkunden/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "apc-ncc",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "Dealer account after a company check. Mail signup was not fully live.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.apc-ncc.de/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kippershobby",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Wholesale shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "Retailers register and order online.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kippershobby.nl/de/marken/prym/",
+          "confirms": "No API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hartmann",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://corporate.hartmann.info/de-de/kontakt/locations",
+          "confirms": "shop.hartmann.info is named as the B2B shop. No public API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "PUSH Order",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.hartmann.info/de-de/kundenloesungen/fachhandel",
+          "confirms": "Digital order and stock tool. No public base URL.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.hartmann.info/de-de/impressum",
+          "confirms": "No public API reference on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bauerfeind",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Online shop with availability and order status.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Electronic ordering",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "wheel-it is named as an electronic order system.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Tracking",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bauerfeind.de/de/kundenservice",
+          "confirms": "Order status is named. Carrier tracking is not.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "ankorstore",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "Retailers order from brands. A public API was not on this page.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ankorstore.com/company/about-us",
+          "confirms": "No API reference on the page opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "orderchamp",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Marketplace order",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "Approved businesses see prices and order from brands.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.orderchamp.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "unite-mercateo",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Procurement shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "Offer is for companies and freelancers. Prices shown as net.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mercateo.com/",
+          "confirms": "No API reference on the homepage.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "leifheit",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://lc.dvision-online.de/",
+          "confirms": "Trade proof is required before dealer prices.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.leifheit-group.com/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "trixie",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer application",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.trixie.de/de/haendler-werden",
+          "confirms": "Trade registration is required before dealer contact.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.trixie.de/de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "gewa",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer sales",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://gewawinds.com/de/service",
+          "confirms": "The winds FAQ says the company does not sell to private customers.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.gewamusic.com/de/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "vaude",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.vaude.com/de/de/agb.html",
+          "confirms": "The terms are for consumers. They are not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.vaude.com/de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "haba",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Reseller shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://reseller.haba.de/de-de",
+          "confirms": "Business customers can order after approval. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://reseller.haba.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "wortmann",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B service portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "A business portal exists. No public catalogue file was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://serviceportal.wortmann-group.com/de/footer/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fiskars",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://fiskarsgroup.com/contact-us/",
+          "confirms": "No public product API on the pages opened.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kross",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "A consumer shop exists. It is not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://kross.pl/kontakt",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "opinel",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Website host disclosure",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "A Grenoble agency is named as the website host. No product API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.opinel.com/fr-fr/mentions-legales",
+          "confirms": "No public product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "steiff",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "B2B partner shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.b2b.steiff.com/eshop(bD1kZSZjPTAwMSZkPW1pbg==)/app.do?fcode=i_lg_lnchg&i_lg_gv_language=E",
+          "confirms": "Business login. Availability is claimed after login and was not retrieved.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.steiff.com/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "miele-de",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Professional site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "A professional site exists. No public API reference.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.miele-professional.de/impressum-3769",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "josera",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Petfood portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "A portal exists. No catalogue was opened.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://petfood.josera-portal.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "speick",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.speick.de/de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "simon-electric",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Product documentation site",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "Product families are described. No order API.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.simonelectric.com/es-es/aviso-legal",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "jako",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Dealer shop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.jako.com/login/de/impressum/",
+          "confirms": "A B2B shop exists. It was not logged into.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "Terms PDF",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://b2b.jako.com/userdata/files/b2b/AGB/01.01.23/AGB_DE_2023.pdf",
+          "confirms": "FCA delivery point is published.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.jako.com/de-de/info/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "delsey",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.delsey.com/fr-fr/pages/terms-of-sales-france",
+          "confirms": "Consumer sales. Not a wholesale feed.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.delsey.com/fr-fr/policies/legal-notice",
+          "confirms": "No product API.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "calligaris",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer site through licensees",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.calligaris.com/it-IT/servizi/condizioni-generali-di-vendita",
+          "confirms": "No public trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "victorinox",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.victorinox.com/en-CH/Legal-Notice/cms/legal-notice/",
+          "confirms": "Online orders in Switzerland. Not a trade feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "joseph-joseph",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.josephjoseph.com/",
+          "confirms": "Named products and consumer prices. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "zojirushi",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public catalogue announcement",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.zojirushi.global/",
+          "confirms": "A 2027 household catalogue is named. It was not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "weber",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Conformity declaration",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.weber.com/cms-remote-assets/EC-Declaration-of-Conformity_79809_110422.pdf?mtime=20230510054733",
+          "confirms": "Model numbers for one grill family. Not a stock feed.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "locknlock",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Catalogue PDF index",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.locknlock.com/eng/product/catalog",
+          "confirms": "Links exist. Files were not retrieved.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "swarovski",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Professional programme",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-professionals-ingredient-branding",
+          "confirms": "Authorised partners. No public product file.",
+          "unconfirmed": ""
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.swarovski.com/en-AT/s-imprint/Imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "haier",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public product page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.haier.com/cooling/20260225_287260.shtml",
+          "confirms": "One model. Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "nilkamal",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Enquiry mail",
+          "status": "TECHNICAL_CONTACT_REQUIRED",
+          "evidenceClass": "TECHNICAL_CONTACT_REQUIRED",
+          "sourceUrl": "https://nilkamal.com/contact-us/",
+          "confirms": "No public trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "arcelik",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.arcelik.com.tr/",
+          "confirms": "Not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "giant",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public model family",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.giant-bicycles.com/global/tcr",
+          "confirms": "Model names. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "minh-long",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Consumer shop and sales mail",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://minhlong.com/pages/lien-he",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "breville",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Promotion terms with model numbers",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://birite.com.au/cdn/shop/files/Australia_Promotion_H1FY27_FTP_Espresso_T_Cs.pdf?v=15830961026337721094",
+          "confirms": "A terms file, not a trade catalogue.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "fisher-paykel",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Trade portal",
+          "status": "ACCOUNT_REQUIRED",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://tradeportal.fisherpaykel.com/msdportal/terms-and-conditions",
+          "confirms": "The portal was not logged into.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "maspion",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public company page",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://logamjawa.com/about-us/",
+          "confirms": "No trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "danby",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public owner's manual",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://cdnns.danby.com/4973611/DCF035A5WDB_DCF050A5WDB_DCF070A5WDB_DCF100A5WDB_A5_EFS_20240125.1006815.pdf",
+          "confirms": "Four models. Not a dealer file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "sk-polymer",
+      "serverLocation": "UNKNOWN",
+      "capabilities": [
+        {
+          "capability": "Public brochure",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://skpolymer.com/download/",
+          "confirms": "A brochure download exists. It is not a trade file.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kramp",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.kramp.com/shop-de/en/i/about-kramp/our-markets/agriculture",
+          "confirms": "Kramp says customer systems can be linked by EDI.",
+          "unconfirmed": "A live message was not sent."
+        },
+        {
+          "capability": "Dealer webshop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.kramp.com/shop-gb/en/i/farmer/ordering-and-delivery",
+          "confirms": "Orders go through a dealer online service.",
+          "unconfirmed": "No login was attempted."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kramp.com/shop-nl/nl/i/aanbiederinformatie",
+          "confirms": "No public API reference on the pages read.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "granit-parts",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Trade webshop",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.granit-parts.eu/",
+          "confirms": "A partnershop registration is offered to dealers.",
+          "unconfirmed": "No account was created."
+        },
+        {
+          "capability": "Catalogue",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.granit-parts.at/e/service/company",
+          "confirms": "The company says catalogues exist.",
+          "unconfirmed": "No catalogue file was downloaded."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.granit-parts.eu/service/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bosch",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.boschaftermarket.com/de/de/imprint.html",
+          "confirms": "No public API reference on the imprint.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "continental-reifen",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.continental-reifen.de/legal-pages/imprint/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "michelin",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://pro.michelin.fr/mentions-legales",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bkt",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bkt-tires.com/company/about-bkt/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "zf-aftermarket",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Aftermarket portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://aftermarket.zf.com/de/aftermarket-portal/kontakt/",
+          "confirms": "The contact page refers to registration for the portal and online services.",
+          "unconfirmed": "The registration terms were not opened."
+        },
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.zf.com/site/meta/de/imprint.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bridgestone-europe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.bridgestone.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "goodyear-germany",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.goodyear.eu/de_de/consumer/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "mann-hummel",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mann-filter.com/de-de/impressum.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "yokohama-tws",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.mitas-tires.com/en/products/agricultural-tires",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "adidas",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.adidas.com/de/impressum",
+          "confirms": "No public API reference on the imprint.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "birkenstock",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.birkenstock.com/de/agb/legal-terms-and-conditions.html",
+          "confirms": "A consumer online shop exists.",
+          "unconfirmed": "A trade account."
+        }
+      ]
+    },
+    {
+      "id": "beiersdorf",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.beiersdorf.com/meta-pages/imprint",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "henkel",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.henkel.de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "claas",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.claas.com/de-de/ueber-claas/recht/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "john-deere",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.deere.de/de-de/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "kaercher",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "loreal",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.loreal.com/fr/groupe/conditions-d-utilisation/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "hansgrohe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Spare-parts web catalogue",
+          "status": "LOCATED_NOT_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://spares.hansgrohe.com/etk/INT/content/page_contactus?lang=de_DE",
+          "confirms": "A portal exists.",
+          "unconfirmed": "Whether an account is required to see part numbers."
+        }
+      ]
+    },
+    {
+      "id": "faber-castell",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Consumer webshop",
+          "status": "PUBLICLY_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.grafvonfabercastell.de/legal/Legal-Notice",
+          "confirms": "A consumer shop contract partner is named.",
+          "unconfirmed": "A trade feed."
+        }
+      ]
+    },
+    {
+      "id": "weleda",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.weleda.de/footer/rechtliches/impressum",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "nokian-tyres",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://company.nokiantyres.com/about-us/contact-us/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "dibella",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Trade catalogue PDF",
+          "status": "SAMPLE_RETRIEVED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.dibellatextiles.com/wp-content/uploads/2025/06/dibella-produktkatalog-2025-de.pdf",
+          "confirms": "A 2025 product catalogue is public.",
+          "unconfirmed": "A full parse and an order feed."
+        }
+      ]
+    },
+    {
+      "id": "herweck",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://herweck.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "bepco",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer catalogue",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.bepcoparts.com/en-xx/sector/agriculture/tractor-parts",
+          "confirms": "MyBepcoFinder is a customer catalogue. No account was created.",
+          "unconfirmed": "A public product file."
+        }
+      ]
+    },
+    {
+      "id": "kolibri-360",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "B2B portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.buchkatalog.de/impressum",
+          "confirms": "A bookseller portal is named at kolibri360.de. It was not logged into.",
+          "unconfirmed": "A catalogue download."
+        }
+      ]
+    },
+    {
+      "id": "hunter-international",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://b2b.hunter.de/Impressum/",
+          "confirms": "A B2B portal exists. It was not logged into.",
+          "unconfirmed": "A product feed."
+        }
+      ]
+    },
+    {
+      "id": "ibc-solar",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "REST",
+          "status": "NOT_FOUND",
+          "evidenceClass": "NOT_FOUND",
+          "sourceUrl": "https://www.ibc-solar.de/impressum/",
+          "confirms": "No public API reference.",
+          "unconfirmed": ""
+        }
+      ]
+    },
+    {
+      "id": "musik-meyer",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer platform",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.musik-meyer.de/",
+          "confirms": "Dealers can sign in for orders and availability. No login was attempted.",
+          "unconfirmed": "An API."
+        }
+      ]
+    },
+    {
+      "id": "boltze",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "Dealer portal",
+          "status": "REQUIRES_ACCOUNT",
+          "evidenceClass": "ACCOUNT_REQUIRED",
+          "sourceUrl": "https://www.boltze.com/en/company/about-us",
+          "confirms": "my.BOLTZE is the dealer shop. No account was created.",
+          "unconfirmed": "A product feed."
+        }
+      ]
+    },
+    {
+      "id": "pelikan-vertrieb",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "EDI",
+          "status": "PUBLIC_DOCUMENTED",
+          "evidenceClass": "PUBLIC_DOCUMENTED",
+          "sourceUrl": "https://www.pelikan.com/images/assets/catalogs/pelikan_gesamtkatalog_deutsch_2024.pdf",
+          "confirms": "The catalogue names Order, Orderresp, DESADV and Invoic by direct EDI or PBSeasy. No message was sent.",
+          "unconfirmed": "A live connection."
+        }
+      ]
+    },
+    {
+      "id": "knipex",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.knipex.de/impressum",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI document was found on the pages opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "paulmann",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://de.paulmann.com/rechtliches/impressum/",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI document was found on the pages opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "deuter",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.deuter.com/de-de/impressum/",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI document was found on the pages opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "staedtler",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://staedtler-promotional.de/Informationen/Impressum/",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI document was found on the pages opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "lindner",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.lindner-traktoren.at/de-at/impressum",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "zetor",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.zetor.com/contact",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "antonio-carraro",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.antoniocarraro.it/it/info/privacy",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "yanmar-europe",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.yanmar.com/eu/about/company/",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "estella",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.estella.de/impressum/",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "cnh-oesterreich",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.steyr-traktoren.com/de-at/landwirtschaft/impressum",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "mahindra",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.mahindratractor.com/get-in-touch/contactus",
+          "confirms": "An official company page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "basak",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_WEBSITE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://basaktraktor.com.tr/kurumsal/hakkimizda",
+          "confirms": "The about page was read. No API, XML, CSV or EDI file was opened.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "mtz-holding",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_PAGE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://belarus-tractor.com/upload/iblock/94d/fzjtwfh9rycnrqkycq0d83u0upc033xs.pdf",
+          "confirms": "An official page was read. No API, XML, CSV or EDI call was made.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "rostselmash",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_PAGE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://pp.rostselmash.com/catalog/zernouborochnye-kombayny-i-adaptery/acros/103026339/103029081/101683560/",
+          "confirms": "An official page was read. No API, XML, CSV or EDI call was made.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "lovol",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_PAGE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "https://www.lovol.com/about/noticenews-detail-3313.htm",
+          "confirms": "An official page was read. No API, XML, CSV or EDI call was made.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    },
+    {
+      "id": "yto",
+      "serverLocation": "SERVER_LOCATION_NOT_PUBLICLY_VERIFIED",
+      "capabilities": [
+        {
+          "capability": "PUBLIC_PAGE",
+          "status": "VERIFIED",
+          "evidenceClass": "OFFICIAL_PAGE",
+          "sourceUrl": "http://yituo.com.cn/gyyt/lxwm/",
+          "confirms": "The contact page was read. No API call was made.",
+          "unconfirmed": "A live feed."
+        }
+      ]
+    }
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase9Note": "No new API, XML, CSV or EDI channel was verified. Catalogue PDFs are research copies.",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase10Note": "Kramp documents EDI. No API call was made. Catalogue PDFs that were not downloaded are not feeds.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin",
+  "phase30AccessedLabel": "01 December 2026, 19:46 Europe/Berlin"
+}

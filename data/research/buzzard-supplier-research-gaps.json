@@ -1,0 +1,169 @@
+{
+  "schema": "buzzard.supplier-research-gaps.v30",
+  "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "count": 10,
+  "gaps": [
+    {
+      "id": "G01",
+      "text": "LocknLock catalogues from 2021, 2022 and 2026 were opened. No manufacturer GTIN is printed in the container file. A reseller EAN was rejected and was not stored."
+    },
+    {
+      "id": "G02",
+      "text": "The 2026 container, cookware and beverageware PDFs were opened from the public index. Beverageware was not normalized. Some container pages mix columns, so only cross-checked rows were stored."
+    },
+    {
+      "id": "G03",
+      "text": "Victorinox 2017, 2020 and the 2026 corporate-gifts catalogues were opened. Three rows have a catalogue GTIN. Current product pages and the 2026 gifts file do not repeat those GTINs. Prices were not copied."
+    },
+    {
+      "id": "G04",
+      "text": "Food containers are mapped to master bz.09 and shop L2 cat-24-03. Suit SAGE cookware is mapped to shop L2 cat-24-01. Third level stays unmapped. Pocket knives stay shop-unmapped because no pocket-knife leaf exists."
+    },
+    {
+      "id": "G05",
+      "text": "Haier, Danby and Breville still have model numbers only. Nilkamal, Arçelik, Giant, Minh Long, Fisher & Paykel, Maspion, JAKO, Delsey, Calligaris, Joseph Joseph, Zojirushi, Weber and Swarovski still have no new GTIN from an official file opened in this phase."
+    },
+    {
+      "id": "G06",
+      "text": "S.K. Polymer is a Thailand record. Its brochure is not a trade catalogue."
+    },
+    {
+      "id": "G07",
+      "text": "BigBuy, Qogita and Icecat still have no credential. No call was made."
+    },
+    {
+      "id": "G08",
+      "text": "Categories that still have exactly two operators.",
+      "categories": [
+        "bz.08",
+        "bz.10",
+        "bz.14",
+        "bz.22",
+        "bz.28",
+        "bz.32",
+        "bz.33",
+        "bz.34",
+        "bz.36",
+        "bz.37",
+        "bz.41",
+        "bz.46",
+        "bz.52",
+        "bz.50"
+      ]
+    },
+    {
+      "id": "G09",
+      "text": "Manuals, promotion terms and conformity declarations remain outside the trade-catalogue count."
+    },
+    {
+      "id": "G10",
+      "text": "No live connection, account or order was made."
+    },
+    {
+      "id": "G11",
+      "text": "Phase 10 added eleven operators for parts and tyres. No GTIN was extracted. Mitas portfolio PDF and GRANIT catalogues were not downloaded. Brands named on the Kramp page are not authorized distributors. BigBuy, Qogita and Icecat still have no credential. Categories without a new supplier were reviewed and left unchanged."
+    },
+    {
+      "id": "G12",
+      "text": "Phase 11 added 12 operators and 19 brand records from official pages. No new GTIN and no parsed catalogue. Fendt, Massey Ferguson, New Holland, Case IH, Deutz-Fahr, Kubota and Valtra were not opened. Adidas, Nike-scale wholesale channels were not found. BigBuy, Qogita and Icecat still have no credential. Thirty-seven categories received no new brand or supplier in this phase."
+    },
+    {
+      "id": "G13",
+      "text": "Phase 12 added eight commercial operators. Dibella's 2025 catalogue was sampled for four bed-linen names and no GTIN. Faber-Castell Grip 2001 item numbers were taken from official pages. A reseller EAN was not stored. Bepco is independent aftermarket, not an authorized John Deere or CLAAS distributor. Deutz-Fahr and Kubota were not on the current Bepco tractor page and were not added. SIMBA-DICKIE-GROUP GmbH was seen and not registered because the register purpose shown is holding participations. bz.28 still has two operators. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G14",
+      "text": "Phase 13 added Lyreco and Pelikan Vertriebsgesellschaft for bz.28. Four griffix lines have catalogue GTINs. Two Nokian winter-tyre sizes were sampled and have no GTIN. AGCO, SDF and Kubota brand owners were identified. No tractor part number was extracted. AGCO Parts Books requires a dealer login. The eight Phase 12 operators received no new commercial term. BigBuy, Qogita and Icecat still have no credential. Warehouse-verified cells stay at zero."
+    },
+    {
+      "id": "G15",
+      "text": "Phase 14 opened the Case IH German parts-catalogue imprint and the Argo Tractors pages for Landini and McCormick. No new supplier ID. One Continental EPREL GTIN was stored. Two Pelikan Ineo lines were not stored because the item number and the barcode were not on the same unambiguous line. No tractor part number. No warehouse was verified. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G16",
+      "text": "Phase 15 stored six EPREL tyre size rows for Michelin, Bridgestone, Goodyear, Continental and Nokian. None of those sheets printed a GTIN. EPREL registration numbers and tyre type identifiers were not stored as article numbers. BKT, Mitas and Trelleborg still have no size row. No tractor part number was extracted. A Nokian Wetproof record that names Kumho as supplier was not used. EU cells and warehouse cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G17",
+      "text": "Phase 16 stored one BKT Agrimax Elos size, one Mitas HC 2000 size, and one John Deere genuine part number. None has a GTIN. Trelleborg still has no size row. CLAAS Parts Doc was located and not opened. No account was created. Bepco remains independent aftermarket. EU cells and warehouse cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G18",
+      "text": "Phase 17 stored one Trelleborg TM1000 High Power size, IF 900/60R42 180D, from the 2013 official range list. No GTIN and no article number. The Spanish publisher was not registered as a separate supplier. Fendt AGCO Parts Books still needs partner access. No Fendt part number was extracted. The 12-month original-parts warranty was recorded. The central warehouse still has no street. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G19",
+      "text": "Phase 18 stored the other six TM1000 High Power sizes from the same 2013 line. None has an article number or a GTIN. The forestry and TH400 lists in that magazine were not stored because the extracted text does not keep a clean size-to-index pairing. No new tractor part number was found. Fendt Parts Books still needs partner access. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G20",
+      "text": "Phase 19 stored two public CLAAS Parts Shop articles and two more John Deere part numbers from the existing LED page. Parts Doc was not opened. Seven TH400 sizes whose service description agrees, or is not contradicted, were stored. 480/80R26 and 400/70R24 were not stored because the brochure prints conflicting service descriptions. No GTIN was added. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G21",
+      "text": "Phase 20 stored four John Deere series-5 part numbers and two more CLAAS Parts Shop articles. BSJ10640 was not stored because the page gives it two different model lists. No GTIN was added. Parts Doc and Fendt Parts Books still need login. The seven TM1000 and seven TH400 rows were not duplicated. EU cells are unchanged. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G22",
+      "text": "Phase 21 registered KNIPEX, Paulmann Licht, Deuter Sport and STAEDTLER from their own pages. No new product row and no new GTIN were stored. Rennsteig, Orbis Will, LMIS, SIB Tooling and Schwan-Stabilo were named and not registered. No warehouse street was verified. Dibella, LocknLock, Victorinox, Hansgrohe, Birkenstock, Pelikan, herlitz and Faber-Castell catalogues were not newly parsed. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G23",
+      "text": "Phase 22 added Lindner, Zetor and Antonio Carraro, and named SAME, Lamborghini Trattori, Hürlimann and Grégoire from the SDF brands page without supplier IDs. One KNIPEX article and one Paulmann article were stored. No GTIN and no tractor part number were added. deuter and STAEDTLER catalogues stay unretrieved. Household and home-textile operator counts were not increased. Brno spare parts and the Lindner innovation centre have no warehouse street. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G24",
+      "text": "Phase 23 added Yanmar Europe B.V. and Estella. deuter article 4046051185576 and STAEDTLER article 120-2BK10D were stored. Lindner shop articles 3007769, 3007770, 3007793, 3007983 and 5184003601 were not stored because the German and English pages disagree on fitment and on Europe versus France. No tractor OEM part number was stored. Zetor, Antonio Carraro, SAME, Lamborghini Trattori, Hürlimann and Grégoire still have no part number. Steyr, Ursus, Mahindra, MTZ, YTO and LOVOL were not opened. The Almere warehouse claim has no separate street. BigBuy, Qogita and Icecat still have no credential."
+    },
+    {
+      "id": "G25",
+      "text": "Phase 24 stored John Deere AL213203 with the German page's own fitment sentence. LVB25110 was rejected because the same page lists two fitments. Steyr is recorded through CNH Österreich GmbH. The German and English imprints name different directors. Mahindra & Mahindra Ltd. is recorded from its tractor pages. No Mahindra model, part number, register number, warehouse or European fitment was printed. The Lindner language conflict was not resolved. Mein Lindner, the Zetor portal, CLAAS Parts Doc and Fendt Parts Books were not opened."
+    },
+    {
+      "id": "G26",
+      "text": "Phase 25 stored John Deere AL151508, BSJ10455 and HXE11090, and Steyr kit 73332256. TA32591 and LVB25110 stayed out because one page gives each two fitments. BSJ10391 stayed out because its model column says 5E and its fitment sentence says 5M. Basak was registered without a legal-form extract, a model or a part number. Mahindra still has no part page. The Lindner language conflict was not resolved. No aftermarket cross-reference was created. Mein Lindner, the Zetor portal, CLAAS Parts Doc and Fendt Parts Books stayed closed."
+    },
+    {
+      "id": "G27",
+      "text": "Phase 26 added six John Deere OEM rows. The five earlier fitment records were not edited. TA32591, LVB25110 and BSJ10391 stayed unresolved. Basak field-tractor names and the 5120 engine specification were stored. No Basak part number was found. No Steyr part was added. No aftermarket cross-reference was created. No master category was added. The Lindner language conflict was not resolved."
+    },
+    {
+      "id": "G28",
+      "text": "Phase 27 stored seven John Deere OEM rows, including 8R, 3E, a Mazzotti sprayer fitment, S/T/W combine hydraulic filter AH128449, and two combine-header parts. RE198488 prints AbyJD/Vapormatic JXRE198488. AH128449 prints AbyJD/Vapormatic VPK1551. TA32591 still has two headings and stayed out. LVB25110, BSJ10391, the excluded Steyr kits and the Lindner language split were not resolved. A Rostselmash Orenburg page prints part rows, but the P788963 fitment sentence is cut off and the page is a dealer page, so no Rostselmash record was stored. Mahindra third-party PDFs were not used. No master category was added."
+    },
+    {
+      "id": "G29",
+      "text": "Phase 28 stored three BELARUS 2103 parts and two ACROS 550 parts. Lovol's company name and Weifang address were stored, and its material codes were not, because no tractor model is printed. Sonalika's about page was read and has no OEM part number. Its Europe sentence and the Germany parts-centre sentence were not treated as fitment or as a warehouse. YTO, MTZ beyond the 2103 sample, Ursus, JCB, Fortschritt and Renault Agriculture were not opened. TA32591, LVB25110, BSJ10391, the Steyr kits, the Lindner language split, RE210857, the header rows without a Teile-Nr. heading, and KXE10424 stayed unresolved. No master category was added."
+    },
+    {
+      "id": "G30",
+      "text": "Phase 29 stored TORUM 750 air-filter elements AF55318 and AF55024. YTO was registered from the contact page without a part number. Mahindra NOVO model names were stored without a part number and without splitting the 49 to 74 HP range. Ursus about page timed out and was not stored. JCB part 403/T5042 has no model list. The CLAAS Renault page prints no part number. Fortschritt, Sonalika and Lovol still have no model-linked part. Earlier conflicts stayed unresolved. No category was added."
+    },
+    {
+      "id": "G31",
+      "text": "Phase 30 stored three TORUM 785 air-filter rows and BELARUS guard 2103-1200020. Ursus returned HTTP 403, so no Ursus record was stored. JCB parts pages require a serial number, and JCB Service Pro requires login. The CLAAS Renault page prints no article number. No official Fortschritt catalogue was found. YTO's parts shop was not indexable and was not opened. Sonalika service prices require a chassis number and a one-time code. LOVOL's parts system was not opened. P788963 stays unused because the fitment sentence is cut off. TA32591, LVB25110, BSJ10391, the Steyr kits, the Lindner language split, RE210857, the header rows without a Teile-Nr. heading, and KXE10424 stayed unresolved. No category was added."
+    }
+  ],
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin",
+  "phase30AccessedLabel": "01 December 2026, 19:46 Europe/Berlin"
+}

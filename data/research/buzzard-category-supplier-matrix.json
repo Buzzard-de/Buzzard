@@ -1,0 +1,3739 @@
+{
+  "schema": "buzzard.category-supplier-matrix.research.v30",
+  "researchedAt": "2026-11-30",
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "mainCategoryCount": 50,
+  "supplierRecords": 138,
+  "categoriesWithTwoOrMoreIndependentCandidates": 50,
+  "categoriesMeetingTheFloorOfThree": 50,
+  "categoriesReachingTen": 5,
+  "rows": [
+    {
+      "masterCode": "bz.01",
+      "num": 1,
+      "slug": "automotive-kfz",
+      "name": "Automotive & Kfz",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 13,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": true,
+      "candidates": [
+        {
+          "supplierId": "tecalliance-tecdoc",
+          "priority": "A",
+          "supplierType": "catalogue-data-provider",
+          "confidence": "HIGH",
+          "role": "catalogue",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "inter-cars",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lkq-europe",
+          "priority": "C",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "workshop-chemicals-and-fasteners",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bosch",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "automotive-aftermarket-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "continental-reifen",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "commercial-vehicle-tyres-named-as-an-india-expansion",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "zf-aftermarket",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "vehicle-aftermarket-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bridgestone-europe",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "goodyear-germany",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "passenger-and-truck-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "mann-hummel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "vehicle-filters",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "nokian-tyres",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tyre-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "tecalliance-tecdoc",
+        "inter-cars"
+      ],
+      "secondary": [
+        "berner-group",
+        "bosch",
+        "continental-reifen",
+        "michelin",
+        "bkt",
+        "zf-aftermarket",
+        "bridgestone-europe",
+        "goodyear-germany",
+        "mann-hummel",
+        "nokian-tyres"
+      ],
+      "backup": [
+        "lkq-europe"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.02",
+      "num": 2,
+      "slug": "garten-gartenbau",
+      "name": "Garten & Gartenbau",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "garden-furniture-and-planters",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fiskars",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "garden-brands",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "forest-and-garden-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "garden-machinery-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [
+        "kaemingk",
+        "fiskars",
+        "kramp",
+        "granit-parts"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.03",
+      "num": 3,
+      "slug": "werkzeuge-werkstatt",
+      "name": "Werkzeuge & Werkstatt",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 10,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": true,
+      "candidates": [
+        {
+          "supplierId": "wuerth",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hoffmann-group",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hilti",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fiskars",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "tool-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "opinel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "knife-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "victorinox",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pocket-tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "tools-and-workshop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "knipex",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pliers-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "wuerth",
+        "hoffmann-group",
+        "hilti"
+      ],
+      "secondary": [
+        "berner-group",
+        "unite-mercateo",
+        "fiskars",
+        "opinel",
+        "victorinox",
+        "kramp"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.04",
+      "num": 4,
+      "slug": "heimwerken-bau-konstruktion",
+      "name": "Heimwerken, Bau & Konstruktion",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 10,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": true,
+      "candidates": [
+        {
+          "supplierId": "etim",
+          "priority": "B",
+          "supplierType": "classification-standard",
+          "confidence": "MEDIUM",
+          "role": "classification",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": false,
+          "approved": false
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hilti",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "wholesale-to-markets",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "building-services",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "construction-equipment-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "construction-machinery-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "civil-engineering-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "construction-and-earthmoving-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "construction-tyres-named-in-the-2023-acquisition-notice",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "adhesives-named-as-produced-in-duesseldorf",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "hilti",
+        "agravis"
+      ],
+      "secondary": [
+        "berner-group",
+        "unite-mercateo",
+        "kramp",
+        "granit-parts",
+        "michelin",
+        "bkt",
+        "yokohama-tws",
+        "henkel"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.05",
+      "num": 5,
+      "slug": "haus-haushalt",
+      "name": "Haus & Haushalt",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer-trade-shop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "leifheit",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "household-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "joseph-joseph",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "household-storage",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "wenko",
+        "leifheit",
+        "joseph-joseph"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.06",
+      "num": 6,
+      "slug": "moebel-wohnen",
+      "name": "Möbel & Wohnen",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "calligaris",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "furniture-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "nilkamal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "furniture-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "nobilia",
+        "calligaris",
+        "nilkamal"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.07",
+      "num": 7,
+      "slug": "wohndekoration",
+      "name": "Wohndekoration",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "importer-wholesaler",
+          "confidence": "HIGH",
+          "role": "decoration-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "seasonal-home-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "home-interior-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "home-and-living",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "home-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "wurm",
+        "kaemingk",
+        "ankorstore",
+        "orderchamp",
+        "boltze"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.08",
+      "num": 8,
+      "slug": "heimtextilien",
+      "name": "Heimtextilien",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ibena",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-textile-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bierbaum",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bedding-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "dibella",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "commercial-home-and-hospitality-textiles",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "estella",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bedding-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "ibena"
+      ],
+      "secondary": [
+        "bierbaum",
+        "dibella"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.09",
+      "num": 9,
+      "slug": "kueche-kochen",
+      "name": "Küche & Kochen",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 14,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": true,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "kitchen-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "kitchen-and-dining",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "opinel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "kitchen-knives",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "victorinox",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cutlery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "joseph-joseph",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "kitchen-tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "zojirushi",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cooking-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "weber",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "outdoor-cooking",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "locknlock",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "food-containers-and-cookware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "minh-long",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "porcelain-tableware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "breville",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "kitchen-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fisher-paykel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cooking-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "maspion",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "aluminium-cookware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "sk-polymer",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "reusable-silicone-straw",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "nobilia",
+        "wenko",
+        "orderchamp",
+        "opinel",
+        "victorinox",
+        "joseph-joseph",
+        "zojirushi",
+        "weber",
+        "locknlock",
+        "minh-long",
+        "breville",
+        "fisher-paykel",
+        "maspion"
+      ],
+      "backup": [
+        "sk-polymer"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.10",
+      "num": 10,
+      "slug": "bad-sanitaer",
+      "name": "Bad & Sanitär",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "nobilia",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "bathroom-planning",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "wenko",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "bathroom-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hansgrohe",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bathroom-fittings",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "nobilia",
+        "wenko",
+        "hansgrohe"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.11",
+      "num": 11,
+      "slug": "reinigung-hauspflege",
+      "name": "Reinigung & Hauspflege",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 9,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "professional-chemicals",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "werner-mertz",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bierbaum",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cleaning-cloth-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "cleaning",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "leifheit",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cleaning-tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "joseph-joseph",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "cleaning-tools",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "laundry-and-cleaning-brands",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kaercher",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cleaning-equipment",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe"
+      ],
+      "secondary": [
+        "berner-group",
+        "werner-mertz",
+        "bierbaum",
+        "unite-mercateo",
+        "leifheit",
+        "joseph-joseph",
+        "henkel",
+        "kaercher"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.12",
+      "num": 12,
+      "slug": "elektronik-unterhaltungselektronik",
+      "name": "Elektronik & Unterhaltungselektronik",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "farnell-element14",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "electronic-components",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "conrad-seller-mirakl",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "marketplace-seller-api",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "electronics",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "farnell-element14"
+      ],
+      "secondary": [
+        "conrad-seller-mirakl",
+        "unite-mercateo"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.13",
+      "num": 13,
+      "slug": "computer-it",
+      "name": "Computer & IT",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "td-synnex-eu",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ingram-micro",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "also",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "hardware-and-software",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "herweck",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "it-and-ucc-hardware",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "td-synnex-eu",
+        "ingram-micro",
+        "also"
+      ],
+      "secondary": [
+        "unite-mercateo",
+        "herweck"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.14",
+      "num": 14,
+      "slug": "mobil-telekommunikation",
+      "name": "Mobil & Telekommunikation",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "komsa",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "mobile-and-connectivity-distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "telecommunications",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "herweck",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "mobile-and-network-distribution",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "komsa"
+      ],
+      "secondary": [
+        "unite-mercateo",
+        "herweck"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.15",
+      "num": 15,
+      "slug": "smart-home-sicherheit",
+      "name": "Smart Home & Sicherheit",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "thommel",
+          "priority": "C",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "regional-distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "komsa",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "smart-home-devices",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "simon-electric",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "electrical-and-security-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "komsa"
+      ],
+      "secondary": [
+        "simon-electric"
+      ],
+      "backup": [
+        "thommel"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.16",
+      "num": 16,
+      "slug": "haushaltsgeraete",
+      "name": "Haushaltsgeräte",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 9,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "bsh-hausgeraete",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "miele-de",
+          "priority": "B",
+          "supplierType": "manufacturer-distribution-company",
+          "confidence": "HIGH",
+          "role": "professional-appliance-distribution",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "zojirushi",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "household-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "locknlock",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "small-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "haier",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "arcelik",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "home-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "breville",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "small-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fisher-paykel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "dishwashers-and-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "danby",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "compact-appliances",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "miele-de",
+        "zojirushi",
+        "locknlock",
+        "haier",
+        "arcelik",
+        "breville",
+        "fisher-paykel",
+        "danby"
+      ],
+      "backup": [
+        "bsh-hausgeraete"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.17",
+      "num": 17,
+      "slug": "mode-bekleidung",
+      "name": "Mode & Bekleidung",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "brandsdistribution",
+          "priority": "B",
+          "supplierType": "dropshipping",
+          "confidence": "MEDIUM",
+          "role": "dropshipping",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "fashion-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "fashion",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "brandsdistribution",
+        "ankorstore",
+        "orderchamp",
+        "adidas"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.18",
+      "num": 18,
+      "slug": "schuhe",
+      "name": "Schuhe",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "brandsdistribution",
+          "priority": "B",
+          "supplierType": "dropshipping",
+          "confidence": "MEDIUM",
+          "role": "dropshipping",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "vaude",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "outdoor-footwear",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "wortmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "shoe-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "birkenstock",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "footwear-online-shop",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "brandsdistribution",
+        "vaude",
+        "wortmann",
+        "adidas",
+        "birkenstock"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.19",
+      "num": 19,
+      "slug": "taschen-koffer-accessoires",
+      "name": "Taschen, Koffer & Accessoires",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "luggage-brand",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "apc-ncc",
+          "priority": "C",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "bag-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "vaude",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "backpacks-and-bags",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "delsey",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "bags-and-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "travelite",
+        "vaude",
+        "delsey"
+      ],
+      "backup": [
+        "apc-ncc"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.21",
+      "num": 20,
+      "slug": "beauty-kosmetik",
+      "name": "Beauty & Kosmetik",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 7,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "qogita",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "beauty-wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "beauty-alliance",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "beauty-buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "cosmetics-filter",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "speick",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "natural-cosmetics-producer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "beiersdorf",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "loreal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "cosmetics-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "qogita",
+        "beauty-alliance",
+        "ankorstore",
+        "orderchamp",
+        "speick",
+        "beiersdorf",
+        "loreal"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.22",
+      "num": 21,
+      "slug": "koerperpflege",
+      "name": "Körperpflege",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "beauty-alliance",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "body-care-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "speick",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "body-care-producer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "beiersdorf",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "nivea-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "henkel",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "haircare-named-as-produced-in-wassertruedingen",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "weleda",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "personal-care",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "beauty-alliance",
+        "speick",
+        "beiersdorf",
+        "henkel",
+        "weleda"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.23",
+      "num": 22,
+      "slug": "gesundheit-wellness",
+      "name": "Gesundheit & Wellness",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 5,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "qogita",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "medical-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bauerfeind",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "orthopaedic-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "health-and-beauty",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "weleda",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "natural-care",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "qogita",
+        "hartmann",
+        "bauerfeind",
+        "orderchamp",
+        "weleda"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.24",
+      "num": 23,
+      "slug": "apotheke-medizinprodukte",
+      "name": "Apotheke & Medizinprodukte",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "healthcare-distribution",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "noweda",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "pharmaceutical-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "medical-devices",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "medical-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe",
+        "noweda"
+      ],
+      "secondary": [
+        "hartmann",
+        "unite-mercateo"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.27",
+      "num": 24,
+      "slug": "baby-kinderzimmer",
+      "name": "Baby & Kinderzimmer",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ibena",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "baby-bedding",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "schardt",
+          "priority": "C",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "children-furniture-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "kids-and-baby",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "ibena"
+      ],
+      "secondary": [
+        "orderchamp"
+      ],
+      "backup": [
+        "schardt"
+      ],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.28",
+      "num": 25,
+      "slug": "kinder-schule",
+      "name": "Kinder & Schule",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "libri",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "school-books",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "haba",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "school-and-kindergarten-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "learn-to-write-and-school-stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "school-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "libri"
+      ],
+      "secondary": [
+        "haba",
+        "pelikan-vertrieb",
+        "lyreco"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.29",
+      "num": 26,
+      "slug": "spielzeug-spiele",
+      "name": "Spielzeug & Spiele",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "haba",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "toy-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "steiff",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "plush-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "ravensburger",
+        "haba",
+        "steiff"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.30",
+      "num": 27,
+      "slug": "sport-fitness",
+      "name": "Sport & Fitness",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "sport-2000",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "jako",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "team-sport-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "giant",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "indoor-cycling-trainers",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "adidas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "sport-2000",
+        "jako",
+        "giant",
+        "adidas"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.31",
+      "num": 28,
+      "slug": "outdoor-camping-abenteuer",
+      "name": "Outdoor, Camping & Abenteuer",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "sport-2000",
+          "priority": "B",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "outdoor-format",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "vaude",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "outdoor-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "weber",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "outdoor-grills",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "deuter",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "backpacks-and-sleeping-bags",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "sport-2000",
+        "vaude",
+        "weber"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.32",
+      "num": 29,
+      "slug": "hobby-freizeit",
+      "name": "Hobby & Freizeit",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "hobby-and-diy-materials",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kippershobby",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "hobby-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "faber-castell",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "writing-and-drawing",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "staedtler",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "drawing-and-modelling-products",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "rayher",
+        "kippershobby",
+        "faber-castell"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.33",
+      "num": 30,
+      "slug": "musik-musikinstrumente",
+      "name": "Musik & Musikinstrumente",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "adam-hall",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pro-audio-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "gewa",
+          "priority": "B",
+          "supplierType": "manufacturer-wholesaler",
+          "confidence": "HIGH",
+          "role": "instrument-manufacturer-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "musik-meyer",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "musical-instruments-and-electronics",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "adam-hall"
+      ],
+      "secondary": [
+        "gewa",
+        "musik-meyer"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.34",
+      "num": 31,
+      "slug": "buecher-medien-unterhaltung",
+      "name": "Bücher, Medien & Unterhaltung",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "libri",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "books",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kolibri-360",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "book-wholesale",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "libri"
+      ],
+      "secondary": [
+        "ravensburger",
+        "kolibri-360"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.35",
+      "num": 32,
+      "slug": "buero-schule-schreibwaren",
+      "name": "Büro, Schule & Schreibwaren",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 6,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "office-supplies",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "faber-castell",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "writing-instruments",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "pelikan-vertrieb",
+          "priority": "B",
+          "supplierType": "brand-sales-company",
+          "confidence": "HIGH",
+          "role": "trade-stationery",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "staedtler",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "writing-and-creative-products",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "lyreco",
+        "orderchamp",
+        "unite-mercateo",
+        "faber-castell",
+        "pelikan-vertrieb"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.36",
+      "num": 33,
+      "slug": "haustier-tierpflege",
+      "name": "Haustier & Tierpflege",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "trixie",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pet-supply-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hunter-international",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pet-products-trade",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [
+        "trixie",
+        "hunter-international"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.37",
+      "num": 34,
+      "slug": "landwirtschaft-agrar",
+      "name": "Landwirtschaft & Agrar",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 21,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": true,
+      "candidates": [
+        {
+          "supplierId": "baywa-agrarhandel",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-spare-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "agricultural-replacement-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "agricultural-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bkt",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-and-off-highway-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-tyres",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "claas",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "john-deere",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "agricultural-machinery-brand-owner",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bepco",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "independent-tractor-replacement-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lindner",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "austrian-tractor-works",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "zetor",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "czech-tractor-company",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "antonio-carraro",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "italian-compact-tractors",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yanmar-europe",
+          "priority": "B",
+          "supplierType": "group-company-regional-headquarters",
+          "confidence": "HIGH",
+          "role": "european-group-company-compact-tractors",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "cnh-oesterreich",
+          "priority": "B",
+          "supplierType": "website-operator",
+          "confidence": "HIGH",
+          "role": "steyr-website-operator",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "mahindra",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "indian-tractor-brand",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "basak",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "turkish-tractor-works",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "mtz-holding",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "belarus-2103-catalogue",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "rostselmash",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "acros-550-parts-catalogue",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lovol",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "company-named-on-the-tender-notice",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yto",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "company-named-on-the-contact-page",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [
+        "baywa-agrarhandel",
+        "kramp",
+        "granit-parts",
+        "michelin",
+        "bkt",
+        "yokohama-tws",
+        "claas",
+        "john-deere",
+        "bepco",
+        "mtz-holding",
+        "rostselmash",
+        "lovol",
+        "yto"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.38",
+      "num": 35,
+      "slug": "industrie-gewerbebedarf",
+      "name": "Industrie & Gewerbebedarf",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 6,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "farnell-element14",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "electronic-components",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "wuerth",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hoffmann-group",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "granit-parts",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "forklift-parts",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "michelin",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "materials-handling-tyres-named-on-the-professional-site",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "farnell-element14",
+        "wuerth",
+        "hoffmann-group"
+      ],
+      "secondary": [
+        "berner-group",
+        "granit-parts",
+        "michelin"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.39",
+      "num": 36,
+      "slug": "arbeitskleidung-arbeitsschutz",
+      "name": "Arbeitskleidung & Arbeitsschutz",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 7,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "berner-group",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ppe",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "lyreco",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ppe",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "bunzl-continental-europe",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "uvex",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "hartmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "protective-equipment",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "workwear-and-safety",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kramp",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "work-clothes-named-in-the-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "bunzl-continental-europe"
+      ],
+      "secondary": [
+        "berner-group",
+        "lyreco",
+        "uvex",
+        "hartmann",
+        "unite-mercateo",
+        "kramp"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.40",
+      "num": 37,
+      "slug": "reisen-mobilitaet",
+      "name": "Reisen & Mobilität",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "travelite",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "travel-luggage",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "delsey",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "luggage-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "victorinox",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "travel-gear",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "travelite",
+        "delsey",
+        "victorinox"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.41",
+      "num": 38,
+      "slug": "geschenke-blumen-anlaesse",
+      "name": "Geschenke, Blumen & Anlässe",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ravensburger",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "promotional",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "importer-wholesaler",
+          "confidence": "MEDIUM",
+          "role": "gift-and-florist-supply",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "gifts-and-home-accessories",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "ravensburger",
+        "wurm",
+        "boltze"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.42",
+      "num": 39,
+      "slug": "kunsthandwerk-naehen-diy",
+      "name": "Kunsthandwerk, Nähen & DIY",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "rayher",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "craft-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kippershobby",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "sewing-and-craft-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "swarovski",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "professional-crystal-components",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "rayher",
+        "kippershobby",
+        "swarovski"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.43",
+      "num": 40,
+      "slug": "beleuchtung-lampen",
+      "name": "Beleuchtung & Lampen",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 4,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "slv",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "adam-hall",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "stage-and-installation-lighting",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "simon-electric",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "lighting-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "paulmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "lamps-and-luminaires",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "adam-hall"
+      ],
+      "secondary": [
+        "slv",
+        "simon-electric"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.44",
+      "num": 41,
+      "slug": "heizung-klima-energie",
+      "name": "Heizung, Klima & Energie",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "viessmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "speck-pumps",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "heating-and-pressure-pumps",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "simon-electric",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "vehicle-charging",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "speck-pumps"
+      ],
+      "secondary": [
+        "viessmann",
+        "simon-electric"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.45",
+      "num": 42,
+      "slug": "pool-spa-wellness-ausstattung",
+      "name": "Pool, Spa & Wellness-Ausstattung",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "behncke",
+          "priority": "A",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pool-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "speck-pumps",
+          "priority": "A",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pool-pump-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "fluidra-de",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "pool-wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "behncke",
+        "speck-pumps"
+      ],
+      "secondary": [
+        "fluidra-de"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.46",
+      "num": 43,
+      "slug": "saisonale-festtagsartikel",
+      "name": "Saisonale & Festtagsartikel",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "wurm",
+          "priority": "B",
+          "supplierType": "importer-wholesaler",
+          "confidence": "HIGH",
+          "role": "seasonal-decoration",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kaemingk",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "seasonal-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "boltze",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "HIGH",
+          "role": "seasonal-decorations",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "wurm",
+        "kaemingk",
+        "boltze"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.47",
+      "num": 44,
+      "slug": "luxus-sammlerstuecke-wertvolles",
+      "name": "Luxus, Sammlerstücke & Wertvolles",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "steiff",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "authorised-collector-range",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "swarovski",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "authorised-crystal-brand",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "minh-long",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "premium-porcelain",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "steiff",
+        "swarovski",
+        "minh-long"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.48",
+      "num": 45,
+      "slug": "allgemeine-produkte-marktplatz",
+      "name": "Allgemeine Produkte & Marktplatz",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ankorstore",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "orderchamp",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "wholesale-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "HIGH",
+          "role": "procurement-marketplace",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "ankorstore",
+        "orderchamp",
+        "unite-mercateo"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.51",
+      "num": 46,
+      "slug": "tierfutter",
+      "name": "Tierfutter",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "agravis",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "trixie",
+          "priority": "B",
+          "supplierType": "wholesaler",
+          "confidence": "MEDIUM",
+          "role": "pet-snacks-named-on-homepage",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "josera",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "pet-food-producer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "agravis"
+      ],
+      "secondary": [
+        "trixie",
+        "josera"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.52",
+      "num": 47,
+      "slug": "fahrzeug-mobilitaet",
+      "name": "Fahrzeug & Mobilität",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "zeg",
+          "priority": "A",
+          "supplierType": "buying-group",
+          "confidence": "MEDIUM",
+          "role": "e-bike",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "krannich-solar",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "MEDIUM",
+          "role": "ev-charging",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "yokohama-tws",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "two-wheeler-tyres-named-on-the-mitas-brand-page",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "zeg",
+        "krannich-solar"
+      ],
+      "secondary": [
+        "yokohama-tws"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.53",
+      "num": 48,
+      "slug": "verpackung-versand",
+      "name": "Verpackung & Versand",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "ratioform",
+          "priority": "B",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "distributor",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "unite-mercateo",
+          "priority": "B",
+          "supplierType": "b2b-marketplace",
+          "confidence": "MEDIUM",
+          "role": "packaging",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "nilkamal",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "rigid-packaging-and-bubbleguard",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [],
+      "secondary": [
+        "ratioform",
+        "unite-mercateo",
+        "nilkamal"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.49",
+      "num": 49,
+      "slug": "fahrrad-e-bike",
+      "name": "Fahrrad & E-Bike",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "zeg",
+          "priority": "A",
+          "supplierType": "buying-group",
+          "confidence": "HIGH",
+          "role": "buying-group",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "kross",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bicycle-manufacturer",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "giant",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "bicycles",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "zeg"
+      ],
+      "secondary": [
+        "kross",
+        "giant"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    },
+    {
+      "masterCode": "bz.50",
+      "num": 50,
+      "slug": "erneuerbare-energie",
+      "name": "Erneuerbare Energie",
+      "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
+      "independentCandidateCount": 3,
+      "target": "At least 3 independent operators. Ten where the market supports it.",
+      "targetOfTenMet": false,
+      "candidates": [
+        {
+          "supplierId": "krannich-solar",
+          "priority": "A",
+          "supplierType": "distributor",
+          "confidence": "HIGH",
+          "role": "wholesaler",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "viessmann",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "MEDIUM",
+          "role": "partner-network",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        },
+        {
+          "supplierId": "ibc-solar",
+          "priority": "B",
+          "supplierType": "energy-supplier",
+          "confidence": "HIGH",
+          "role": "renewable-energy",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
+        }
+      ],
+      "primary": [
+        "krannich-solar"
+      ],
+      "secondary": [
+        "viessmann",
+        "ibc-solar"
+      ],
+      "backup": [],
+      "candidateNote": "Priority letters are research labels. None is an approval."
+    }
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "independentOperatorCount": 57,
+  "regionalOperationalProviderNote": "Kaemingk is one operator with three named companies. Würth, Hoffmann, BERNER, ZEG and the other phase-2 groups stay one operator each.",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "authoritativeCodes": [
+    "bz.01",
+    "bz.02",
+    "bz.03",
+    "bz.04",
+    "bz.05",
+    "bz.06",
+    "bz.07",
+    "bz.08",
+    "bz.09",
+    "bz.10",
+    "bz.11",
+    "bz.12",
+    "bz.13",
+    "bz.14",
+    "bz.15",
+    "bz.16",
+    "bz.17",
+    "bz.18",
+    "bz.19",
+    "bz.21",
+    "bz.22",
+    "bz.23",
+    "bz.24",
+    "bz.27",
+    "bz.28",
+    "bz.29",
+    "bz.30",
+    "bz.31",
+    "bz.32",
+    "bz.33",
+    "bz.34",
+    "bz.35",
+    "bz.36",
+    "bz.37",
+    "bz.38",
+    "bz.39",
+    "bz.40",
+    "bz.41",
+    "bz.42",
+    "bz.43",
+    "bz.44",
+    "bz.45",
+    "bz.46",
+    "bz.47",
+    "bz.48",
+    "bz.51",
+    "bz.52",
+    "bz.53",
+    "bz.49",
+    "bz.50"
+  ],
+  "retiredCodesExcluded": [
+    "bz.20",
+    "bz.25",
+    "bz.26"
+  ],
+  "categoryCodeReconciliation": {
+    "result": "NO_ROWS_REMOVED",
+    "reason": "bz.51 Tierfutter, bz.52 Fahrzeug & Mobilität and bz.53 Verpackung & Versand are in buzzard_master_50_main_categories.json. They are active positions 46, 47 and 48. The phrase bz.01 through bz.50 does not describe a contiguous code list, because bz.20, bz.25 and bz.26 are retired and the three later codes keep the count at 50.",
+    "matrixCodes": 50,
+    "matchesTaxonomy": true
+  },
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "sizeIsNotAPenalty": true,
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "priorityIsNotApproval": true,
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase9Note": "No supplier was added. Operator counts are unchanged.",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase10Note": "Eleven operators were added from official pages. Priority B is not an approval. Counts include only HIGH and MEDIUM category links.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase11Note": "Twelve operators were added from official pages. Brand names of those companies are in brandDiscovery.brands and are not extra suppliers.",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin",
+  "phase30AccessedLabel": "01 December 2026, 19:46 Europe/Berlin"
+}

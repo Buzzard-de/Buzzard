@@ -1,0 +1,3833 @@
+{
+  "schema": "buzzard.supplier-scorecard.research.v30",
+  "researchedAt": "2026-11-30",
+  "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
+  "rule": "RESEARCH_SCORE, TECHNICAL_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE are separate. Null means no evidence. A score is not an approval and not LIVE_CONNECTION_VERIFIED. Company size, a single-country model and the absence of a public API are not penalties. RESEARCH_SCORE, COMMERCIAL_SCORE, COMPLIANCE_SCORE and FINAL_SUPPLIER_SCORE stay null until evidence exists. A technical score is not an approval.",
+  "suppliers": [
+    {
+      "id": "tecalliance-tecdoc",
+      "priority": "A",
+      "priorityReason": "Official vehicle and parts catalogue documentation exists. This is a data source, not a parts warehouse.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation for the China OneDB catalogue, plus a TecDoc Web Service function list.",
+          "limitations": "The European base URL, server country, stock and price were not on these pages. Score covers documentation of a catalogue API, not a proven EU connection.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation for the China OneDB catalogue, plus a TecDoc Web Service function list.",
+          "limitations": "The European base URL, server country, stock and price were not on these pages. Score covers documentation of a catalogue API, not a proven EU connection.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "inter-cars",
+      "priority": "A",
+      "priorityReason": "Official customer API and CSV documentation for an automotive distributor. Access requires an Inter Cars customer activation.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official Inter Cars pages document API activation, CSV product, price and stock files, and GET/catalog/products.",
+          "limitations": "No live call was made. Country coverage and the order path remain unread.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official Inter Cars pages document API activation, CSV product, price and stock files, and GET/catalog/products.",
+          "limitations": "No live call was made. Country coverage and the order path remain unread.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "lkq-europe",
+      "priority": "C",
+      "priorityReason": "Independent automotive distributor identity is supported by a UK trade catalogue and an integrator case study. Official API documentation was not verified.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official API evidence was not found. A portal URL and a third-party case study exist.",
+          "limitations": "Score is low because the portal content seen was not usable documentation.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official API evidence was not found. A portal URL and a third-party case study exist.",
+          "limitations": "Score is low because the portal content seen was not usable documentation.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "icecat",
+      "priority": "A",
+      "priorityReason": "Official Open Icecat XML and JSON product-content APIs are documented. Icecat does not sell or ship the goods.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official XML and JSON manuals publish endpoints, identifiers and authentication.",
+          "limitations": "No category overlap was verified. No goods, stock or price.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official XML and JSON manuals publish endpoints, identifiers and authentication.",
+          "limitations": "No category overlap was verified. No goods, stock or price.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "td-synnex-eu",
+      "priority": "A",
+      "priorityReason": "Official European reseller catalogue API documents product search, stock and price flags.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "MEDIUM",
+          "evidence": "Official EU developer portal documents catalogue search, stock and price flags.",
+          "limitations": "Endpoint path, warehouses and order API were not opened. Category mapping is the IT reseller catalogue, not a full class list.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "MEDIUM",
+          "evidence": "Official EU developer portal documents catalogue search, stock and price flags.",
+          "limitations": "Endpoint path, warehouses and order API were not opened. Category mapping is the IT reseller catalogue, not a full class list.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ingram-micro",
+      "priority": "A",
+      "priorityReason": "Official reseller API overview documents a product catalogue with price, availability and a sandbox.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official overview documents catalogue, price, stock, warehouse fields and a sandbox.",
+          "limitations": "No endpoint URL was opened, so the score stays below the fully pathed APIs.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official overview documents catalogue, price, stock, warehouse fields and a sandbox.",
+          "limitations": "No endpoint URL was opened, so the score stays below the fully pathed APIs.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "also",
+      "priority": "A",
+      "priorityReason": "Official ICT product-data terms document an FTP file of product and price data for resellers.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "Official terms name the ICT FTP product and price file and the update window.",
+          "limitations": "FTP host, stock and order API were not in the document. Two legal names are not a Europe warehouse map.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "Official terms name the ICT FTP product and price file and the update window.",
+          "limitations": "FTP host, stock and order API were not in the document. Two legal names are not a Europe warehouse map.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "farnell-element14",
+      "priority": "A",
+      "priorityReason": "Official REST product-search API for electronic components, with a documented per-country storeInfo.id list.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation includes the endpoint, search fields, storefront ids and an inventory example.",
+          "limitations": "storeInfo.id is a catalogue region, not a verified warehouse. Sample warehouse labels are documentation examples.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 9,
+          "confidence": "HIGH",
+          "evidence": "Official REST documentation includes the endpoint, search fields, storefront ids and an inventory example.",
+          "limitations": "storeInfo.id is a catalogue region, not a verified warehouse. Sample warehouse labels are documentation examples.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "conrad-seller-mirakl",
+      "priority": "B",
+      "priorityReason": "Official seller API exists for merchants uploading offers to Conrad. It is not a buyer purchasing API.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 6,
+          "confidence": "MEDIUM",
+          "evidence": "Official seller documentation names the Mirakl host, CSV import and catalogue endpoints.",
+          "limitations": "This does not let Buzzard buy Conrad stock. Direction of integration is seller-to-marketplace.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 6,
+          "confidence": "MEDIUM",
+          "evidence": "Official seller documentation names the Mirakl host, CSV import and catalogue endpoints.",
+          "limitations": "This does not let Buzzard buy Conrad stock. Direction of integration is seller-to-marketplace.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bigbuy",
+      "priority": "B",
+      "priorityReason": "Official REST documentation covers catalogue, stock, shipping and orders. The taxonomy was not downloaded, so Buzzard category overlap is unknown.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official guide publishes the base URL, catalogue paths, stock guidance and order flow.",
+          "limitations": "Category overlap and warehouses are unverified. No account was opened and no order was sent.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official guide publishes the base URL, catalogue paths, stock guidance and order flow.",
+          "limitations": "Category overlap and warehouses are unverified. No account was opened and no order was sent.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "qogita",
+      "priority": "B",
+      "priorityReason": "Official buyer API documents multi-supplier offer exports, carts, orders, shipments and invoices. The category code list was not retrieved.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official API reference documents authentication, CSV offer exports, orders, tracking and invoices.",
+          "limitations": "No Buzzard category was matched because the category list was not retrieved.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official API reference documents authentication, CSV offer exports, orders, tracking and invoices.",
+          "limitations": "No Buzzard category was matched because the category list was not retrieved.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "etim",
+      "priority": "B",
+      "priorityReason": "Official classification API. ETIM does not sell products.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OpenAPI and OAuth2 documentation for the classification model.",
+          "limitations": "Not a product, price or stock source.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OpenAPI and OAuth2 documentation for the classification model.",
+          "limitations": "Not a product, price or stock source.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "gs1-gdsn",
+      "priority": "B",
+      "priorityReason": "Public GS1 standard for GTIN and product master-data exchange. Not a wholesaler.",
+      "buzzardIntegrationStatus": "DOCUMENTED",
+      "dimensions": {
+        "productRange": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "countryCoverage": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "reliability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "productDataQuality": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "stockAccuracy": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "orderAutomation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "dropshippingSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "shippingAndReturns": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "commercialSuitability": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "complianceDocumentation": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "integrationEffort": {
+          "score": null,
+          "reason": "NOT_SCORED_NO_EVIDENCE"
+        },
+        "apiFeed": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "The GDSN trade-item standard is a public GS1 document and defines GTIN plus target market.",
+          "limitations": "A standard is not a supplier feed Buzzard can call without a data pool.",
+          "dateResearched": "2026-11-30"
+        },
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "HIGH",
+          "evidence": "The GDSN trade-item standard is a public GS1 document and defines GTIN plus target market.",
+          "limitations": "A standard is not a supplier feed Buzzard can call without a data pool.",
+          "dateResearched": "2026-11-30"
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "wuerth",
+      "priority": "A",
+      "priorityReason": "Official German page documents OCI, IDS, EDI, EDIFACT/OpenTrans and SAP IDoc for a professional tools and C-parts range.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official pages name OCI, cXML, EDI and file protocols.",
+          "limitations": "No public REST URL and no warehouse list.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hoffmann-group",
+      "priority": "A",
+      "priorityReason": "Official e-business pages document OCI, PunchOut, IDS, EDI and electronic catalogues for more than 100,000 tools articles.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official OCI, EDI and catalogue-format statements.",
+          "limitations": "No endpoint URL was published on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "berner-group",
+      "priority": "B",
+      "priorityReason": "Official company page describes a European B2B wholesaler for mobility, construction and industry, with e-procurement named but not specified.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "E-procurement is named without a protocol or endpoint.",
+          "limitations": "Do not treat the shop as an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hilti",
+      "priority": "A",
+      "priorityReason": "Official German and UK pages document cXML, OCI, EDI and a real-time product, price and availability API for construction tools.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "Official pages describe API, OCI, EDI, CSV and invoice messages.",
+          "limitations": "The API base URL and warehouses were not published.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "baywa-agrarhandel",
+      "priority": "B",
+      "priorityReason": "Official agricultural wholesaler for seed, inputs and feed in named German states.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "The official site describes the wholesale range and does not describe an API.",
+          "limitations": "Technical score is low because no feed was found, not because the company is unsuitable.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "agravis",
+      "priority": "A",
+      "priorityReason": "Official pages document an agricultural trading company and a wholesale supply to Raiffeisen markets covering garden, pet food and DIY goods.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale assortment is described. No technical interface is described.",
+          "limitations": "Commercial terms were not opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "brandsdistribution",
+      "priority": "B",
+      "priorityReason": "Official dropshipping terms and API documentation. Shoe packaging is explicit. A full category list was not downloaded.",
+      "buzzardIntegrationStatus": "SUPPLIER_AUTHENTICATION_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 7,
+          "confidence": "MEDIUM",
+          "evidence": "Official API and terms exist. The developer page is dated 2019.",
+          "limitations": "Category coverage beyond shoes and fashion branding was not downloaded. Endpoint freshness was not tested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "lyreco",
+      "priority": "B",
+      "priorityReason": "A Lyreco Group page documents punch-out catalogues for office, workplace and PPE supplies. It does not prove a German warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Punch-out is officially described.",
+          "limitations": "The page is a Thailand group article. EU presence was not verified from it.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "libri",
+      "priority": "A",
+      "priorityReason": "Official German book wholesaler with a named warehouse and overnight delivery to bookshops.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Catalogue data and order transmission are official trade services.",
+          "limitations": "The interface standard was not published on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ratioform",
+      "priority": "B",
+      "priorityReason": "Official packaging shop for cartons, void fill and packaging machines. No API was found.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official assortment pages do not describe a feed.",
+          "limitations": "Integration would start from a trade account, which was not requested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bunzl-continental-europe",
+      "priority": "A",
+      "priorityReason": "Official site and EDI kit document cleaning, hygiene, safety and healthcare distribution, with EDIFACT, UBL and AS2/sFTP.",
+      "buzzardIntegrationStatus": "SUPPLIER_CONTRACT_REQUIRED",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 8,
+          "confidence": "HIGH",
+          "evidence": "The April 2026 EDI kit names messages and protocols.",
+          "limitations": "Server country remains unverified. The kit says Bunzl will never be the server.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "noweda",
+      "priority": "A",
+      "priorityReason": "Official full-line pharmaceutical wholesaler for member pharmacies in Germany.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official identity and address are documented. No interface is documented.",
+          "limitations": "Pharmaceutical supply is not a general dropship feed.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "zeg",
+      "priority": "A",
+      "priorityReason": "Official bicycle buying cooperative with a named central warehouse in Cologne.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale identity without a published feed.",
+          "limitations": "Member brands are one operator.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "sport-2000",
+      "priority": "B",
+      "priorityReason": "Official sports retail buying group with a wholesale warehouse and web order. The warehouse street address is not the office address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "A partner order system and master-data cooperation are described.",
+          "limitations": "No endpoint and no warehouse address.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "slv",
+      "priority": "B",
+      "priorityReason": "Official lighting catalogues and price lists. No product API was found.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official catalogues exist. No feed endpoint was found.",
+          "limitations": "A PDF catalogue is not an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "uvex",
+      "priority": "B",
+      "priorityReason": "Official B2B shop for personal protective equipment. Prices require login.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "A B2B shop is official. No feed is documented.",
+          "limitations": "Login prices were not requested.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "krannich-solar",
+      "priority": "A",
+      "priorityReason": "Official photovoltaic wholesaler for installers, with modules, inverters, storage and wallboxes.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official wholesale shop. No API document.",
+          "limitations": "A phone prefix is not a headquarters city.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "nobilia",
+      "priority": "B",
+      "priorityReason": "Official kitchen manufacturer selling only through specialist dealers, with a dealer extranet.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "A dealer extranet is official.",
+          "limitations": "It is not a public catalogue API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ravensburger",
+      "priority": "B",
+      "priorityReason": "Official dealer portal for Germany and Austria with orders, availability, images and catalogues. A Swiss portal is separate.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official dealer ordering and availability.",
+          "limitations": "No API document.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "werner-mertz",
+      "priority": "B",
+      "priorityReason": "Official professional cleaning brand covering cleaners, care products and disinfectants.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 1,
+          "confidence": "HIGH",
+          "evidence": "Official product identity without a feed.",
+          "limitations": "Disinfectant sale rules were not researched.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "viessmann",
+      "priority": "B",
+      "priorityReason": "Official heating manufacturer. Sales and installation go through trained specialist partners, not a public wholesale feed.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official partner route. No catalogue feed.",
+          "limitations": "Not a dropshipping source.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bsh-hausgeraete",
+      "priority": "C",
+      "priorityReason": "Official supplier portal for companies that supply BSH. It is not a reseller catalogue Buzzard can buy from.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "MEDIUM",
+          "evidence": "An official partner portal exists.",
+          "limitations": "Direction is supplier-to-manufacturer, so it does not stock a Buzzard order.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "thommel",
+      "priority": "C",
+      "priorityReason": "Regional trade wholesaler for security technology. Found while searching for a music wholesaler. It is not the music retailer Thomann.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "HIGH",
+          "evidence": "Official trade shop and addresses.",
+          "limitations": "Regional security distributor, not a national feed.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "wenko",
+      "priority": "B",
+      "priorityReason": "Manufacturer with its own trade shop for bathroom, kitchen, laundry and living products. Useful for household even without a public API.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop describes product data inside the customer area. No public API reference.",
+          "limitations": "The shop is not an API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "wurm",
+      "priority": "B",
+      "priorityReason": "Specialist decoration wholesaler that explicitly accepts small retailers. Minimum order 285 euro.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Official wholesale page offers a trade shop and names dropshipping with a fulfillment partner. No API.",
+          "limitations": "Dropshipping conditions are not the technical protocol.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "kaemingk",
+      "priority": "B",
+      "priorityReason": "Seasonal-decoration manufacturer selling to retailers with a VAT id. Three named operating companies.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Your Kaemingk is documented as a place to download product data and media. No public API.",
+          "limitations": "Download is behind a B2B account.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "rayher",
+      "priority": "B",
+      "priorityReason": "Craft supplier that sells both to creative retailers and to consumers. Small catalogue niches are part of the stated range.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "The company page says it supplies creative retailers. No shop protocol is described.",
+          "limitations": "Address and legal form were not on the pages opened.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ibena",
+      "priority": "A",
+      "priorityReason": "Home-textile manufacturer with a dealer shop and no stated minimum order on the shop homepage.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Official dealer shop for home textiles. No public API.",
+          "limitations": "Stock figures are behind the dealer login.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bierbaum",
+      "priority": "B",
+      "priorityReason": "Family bedding and cleaning-cloth manufacturer. Independent of IBENA.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer site describes trade and industry supply. No order API.",
+          "limitations": "The Czech plant is production, not a proven sales warehouse.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "komsa",
+      "priority": "A",
+      "priorityReason": "IT and mobile distributor whose own pages name mobile devices, wearables and smart-home products.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "The company says it offers interface connections and delivery in the reseller's name. No protocol is named.",
+          "limitations": "Logistics-centre addresses are not published.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "adam-hall",
+      "priority": "A",
+      "priorityReason": "Music and event-equipment manufacturer with a dealer shop and real-time stock. Own brands are one group.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Official B2B shop shows real-time stock and personal prices. No public base URL for an API.",
+          "limitations": "Stock is an account function.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "beauty-alliance",
+      "priority": "B",
+      "priorityReason": "Perfume-retail buying cooperative. It negotiates assortment and terms for members. It is not a public warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "A partner portal for conditions is documented. It is not a product feed.",
+          "limitations": "Membership is not a catalogue download.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "schardt",
+      "priority": "C",
+      "priorityReason": "Family-owned children's furniture factory. The opened shop is a consumer store, so trade conditions remain unknown. Still a real manufacturer for the baby-room category.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Manufacturer identity and factory address are on the imprint. Trade terms are not.",
+          "limitations": "The opened shop sells to consumers.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "behncke",
+      "priority": "A",
+      "priorityReason": "Pool-technology wholesaler with a dealer shop, a price list and a service workshop. Speck's dealer search also labels it a wholesaler at this address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer shop, price list and order flow are documented for pool specialists. No public API.",
+          "limitations": "Prices sit behind the dealer area.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "speck-pumps",
+      "priority": "A",
+      "priorityReason": "Pool-pump manufacturer that sells through wholesalers and publishes product data for their shops.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Product data and media are offered to wholesalers through Open Datacheck and OXOMI.",
+          "limitations": "Formats are named as the usual ones, not a Buzzard field map.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "fluidra-de",
+      "priority": "C",
+      "priorityReason": "Pool wholesaler identified from an official manufacturer dealer search. Own site not opened, so the product range is not taken from Fluidra.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Named as a wholesaler on the manufacturer's dealer search, with a street and a website. The company's own site was not opened.",
+          "limitations": "Do not treat the Speck listing as Fluidra's own catalogue.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "travelite",
+      "priority": "B",
+      "priorityReason": "Luggage brand with a trade contact for retailers. A single-brand supplier is still useful for bags and travel.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "Official B2B contact for retailers. No feed.",
+          "limitations": "Legal form was not on that page.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "apc-ncc",
+      "priority": "C",
+      "priorityReason": "Small leather-goods wholesaler since 1983, aimed at specialist shops. The web shop was not fully switched on. Still a real trade source for bags.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "B2B wholesaler site describes dealer prices after approval. The shop mail was not fully live on the day the page was opened.",
+          "limitations": "No API.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "kippershobby",
+      "priority": "B",
+      "priorityReason": "Hobby wholesaler that accepts an order from one piece. Useful for small craft ranges and for the Netherlands.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Online wholesale registration and piece-level ordering are described. No API.",
+          "limitations": "Shipping outside the Netherlands is not stated.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "hartmann",
+      "priority": "B",
+      "priorityReason": "Manufacturer selling disinfection, wound care, protective equipment and incontinence products to specialist trade.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "MEDIUM",
+          "evidence": "PUSH Order is documented as digital order and stock management for professional customers. No public base URL.",
+          "limitations": "Medical-device scope is unresolved.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "bauerfeind",
+      "priority": "B",
+      "priorityReason": "Orthopaedic manufacturer that sells to medical dealers, with electronic ordering and stated same-day dispatch of warehouse goods.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 5,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer ordering by shop and by the wheel-it electronic system, with availability and order status.",
+          "limitations": "The electronic system is not given a public endpoint.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "ankorstore",
+      "priority": "B",
+      "priorityReason": "European wholesale marketplace for independent brands. Goods come from the brands, not from one Ankorstore warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Marketplace with a stated category filter. No public API on the pages opened.",
+          "limitations": "The 33 countries are not named.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "orderchamp",
+      "priority": "B",
+      "priorityReason": "Independent European wholesale marketplace. Brands ship the goods. Useful where a category still has few specialist wholesalers.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "Wholesale marketplace with named departments. Prices require an approved account. No API on the page.",
+          "limitations": "The shipping-country sentence was cut off in the fetch and is not used.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "unite-mercateo",
+      "priority": "B",
+      "priorityReason": "Business procurement marketplace covering several Buzzard categories at once. One operator, not one supplier per department.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "B2B procurement marketplace with named departments. No API on the homepage.",
+          "limitations": "A supplier behind Unite is not the same as Unite itself.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not a penalty. A technical documentation score only."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "leifheit",
+      "priority": "B",
+      "priorityReason": "Household manufacturer with a dealer campus. The campus shows consumer prices until a trade registration is approved.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "MEDIUM",
+          "evidence": "Dealer campus exists. No public API.",
+          "limitations": "Portal hostname is not a server country.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not a penalty."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      }
+    },
+    {
+      "id": "trixie",
+      "priority": "B",
+      "priorityReason": "Pet-supply wholesaler with a dealer application. A US company has announced a majority stake. Size is not a penalty.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The homepage says Garden & Pet Company is acquiring a majority. Not recorded as a family business."
+      }
+    },
+    {
+      "id": "gewa",
+      "priority": "B",
+      "priorityReason": "Family-run instrument maker and wholesaler. A missing API is not a reason to exclude it.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-run",
+        "evidence": "The about page says the company is still family-run."
+      }
+    },
+    {
+      "id": "vaude",
+      "priority": "B",
+      "priorityReason": "Family-owned outdoor manufacturer. Wholesale terms were not on the pages opened.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-owned",
+        "evidence": "The 2023 sustainability report says the company is 100 percent owned by the founding family."
+      }
+    },
+    {
+      "id": "haba",
+      "priority": "B",
+      "priorityReason": "Toy manufacturer with a reseller shop limited to businesses. The Dutch general partner of the group company has no street on the page.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-group",
+        "evidence": "The group imprint calls it the Habermaass family of companies."
+      }
+    },
+    {
+      "id": "wortmann",
+      "priority": "B",
+      "priorityReason": "Shoe manufacturer with its own B2B service portal. Brands such as Tamaris stay inside this operator.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state a headcount or family ownership."
+      }
+    },
+    {
+      "id": "fiskars",
+      "priority": "B",
+      "priorityReason": "Finnish manufacturer of tools and garden products. Being a listed company is not a reason to prefer or reject it.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed on Nasdaq Helsinki. Not recorded as a small or family supplier."
+      }
+    },
+    {
+      "id": "kross",
+      "priority": "B",
+      "priorityReason": "Polish bicycle manufacturer. The company says it is a large entrepreneur. That status is not a penalty and the earlier small-shop origin is not used to inflate a score.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "kind": "manufacturer-that-started-as-a-shop",
+        "evidence": "The about page describes a small shop opened by Zbigniew Sosnowski. The contact page says the company has large-entrepreneur status."
+      }
+    },
+    {
+      "id": "opinel",
+      "priority": "B",
+      "priorityReason": "Specialist knife maker. The founder’s family name is on the legal notice. No API is required for it to be useful.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "founder-family specialist",
+        "evidence": "The legal notice says the works were founded by Joseph Opinel and names François Opinel as publication director."
+      }
+    },
+    {
+      "id": "steiff",
+      "priority": "B",
+      "priorityReason": "Authorised plush and collector manufacturer with a business-only partner shop. Not a grey-market luxury importer.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The historic name is a family name. Current family ownership is not stated on the imprint."
+      }
+    },
+    {
+      "id": "miele-de",
+      "priority": "B",
+      "priorityReason": "Professional appliance sales company. The street is the sales-company seat, not a proven factory.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not state family ownership or headcount."
+      }
+    },
+    {
+      "id": "josera",
+      "priority": "B",
+      "priorityReason": "Pet-food producer with its own portal. The address has no house number, so the cell stays partial.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Headcount and family ownership are not on the imprint."
+      }
+    },
+    {
+      "id": "speick",
+      "priority": "B",
+      "priorityReason": "Natural-cosmetics producer. Family names are on the imprint. Wholesale terms were not published.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "kind": "family-named producer",
+        "evidence": "The imprint names Wikhart Teuffel and Valentin Teuffel, and the general partner is Teuffel Geschäftsführungsgesellschaft mbH."
+      }
+    },
+    {
+      "id": "simon-electric",
+      "priority": "B",
+      "priorityReason": "Spanish electrical manufacturer. The 2023 report names a factory in Olot and logistics in Canovellas without streets.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No public API was found.",
+          "limitations": "A missing API is not a quality penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Company size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The report gives a headcount. Size is not a penalty."
+      }
+    },
+    {
+      "id": "jako",
+      "priority": "B",
+      "priorityReason": "Team-sport manufacturer with a dealer shop. Research candidate, not an approved primary.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 4,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "410 employees is a published fact, not a score. Family ownership is not stated."
+      },
+      "sizeEvidence": "The career page says 410 employees and that the company began in a garage in 1989. The board includes the Sprügel name. The page does not say family-owned."
+    },
+    {
+      "id": "delsey",
+      "priority": "B",
+      "priorityReason": "Luggage maker. The opened terms are for consumers. Not an approved backup.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the legal notice."
+      },
+      "sizeEvidence": "Share capital is published. Headcount is not."
+    },
+    {
+      "id": "calligaris",
+      "priority": "B",
+      "priorityReason": "Italian furniture manufacturer. The web shop sells through licensees. Not an approved primary.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Single-shareholder company. The shareholder is not named on the page used."
+      },
+      "sizeEvidence": "Share capital 43,000,000 euros, fully paid. Headcount is not on the corporate-data page."
+    },
+    {
+      "id": "victorinox",
+      "priority": "B",
+      "priorityReason": "Swiss manufacturer outside the EU. Global sourcing, not an EU local-presence cell.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says family values and a founder. It does not say the company is currently family-owned."
+      },
+      "sizeEvidence": "Not stated on the legal notice."
+    },
+    {
+      "id": "joseph-joseph",
+      "priority": "B",
+      "priorityReason": "UK housewares company outside the EU. Consumer prices are not wholesale prices.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Private limited company. Family ownership is not stated."
+      },
+      "sizeEvidence": "Companies House classifies the SIC as wholesale of other household goods. Headcount is not on that overview."
+    },
+    {
+      "id": "zojirushi",
+      "priority": "B",
+      "priorityReason": "Japanese appliance maker. Model names are from the company report, not a trade file.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed manufacturer. Not recorded as a family business."
+      },
+      "sizeEvidence": "1,515 consolidated employees on 20 November 2025, on the company profile. Not a score."
+    },
+    {
+      "id": "weber",
+      "priority": "B",
+      "priorityReason": "US grill maker with a named German company. Model numbers come from a declaration of conformity, not a trade catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "locknlock",
+      "priority": "B",
+      "priorityReason": "Korean container and cookware maker. Catalogue PDFs are linked and were not downloaded.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "The 2022 sustainability report says 3,409 employees at home and abroad as of 31 December 2021. Not a score."
+    },
+    {
+      "id": "swarovski",
+      "priority": "B",
+      "priorityReason": "Authorised crystal brand with a professional component programme. Not a grey-market importer and not an approved luxury primary.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No current family-ownership statement on the imprint."
+      },
+      "sizeEvidence": "Not stated on the imprint."
+    },
+    {
+      "id": "haier",
+      "priority": "B",
+      "priorityReason": "Chinese appliance maker. One model page was read. Not an approved supplier.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed company. Not recorded as a family business."
+      },
+      "sizeEvidence": "Not stated on the pages read."
+    },
+    {
+      "id": "nilkamal",
+      "priority": "B",
+      "priorityReason": "Indian furniture and packaging maker. Product families are named. No model list was retrieved.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not a headcount. Share structure was not copied."
+    },
+    {
+      "id": "arcelik",
+      "priority": "B",
+      "priorityReason": "Turkish appliance maker. Plant cities are published without streets. Not an approved supplier.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "giant",
+      "priority": "B",
+      "priorityReason": "Taiwan bicycle maker with a named model family and a Dutch importer address.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "The headquarters block prints 268 employees. That figure is not treated as the whole group, and it is not a score."
+    },
+    {
+      "id": "minh-long",
+      "priority": "B",
+      "priorityReason": "Vietnamese porcelain maker. Collection names are published. No item code was copied.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The story begins with a small workshop led by Lý Ngọc Minh. The pages read do not say the company is currently family-owned."
+      },
+      "sizeEvidence": "The careers page says more than 3,000 artisans, technicians and staff. Not a score."
+    },
+    {
+      "id": "breville",
+      "priority": "B",
+      "priorityReason": "Australian small-appliance group. Model numbers come from a promotion file, not a trade catalogue. Sage is the same product line in markets where the Breville name is not used.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "Listed group. Not a family-ownership claim."
+      },
+      "sizeEvidence": "Not stated in the sections read."
+    },
+    {
+      "id": "fisher-paykel",
+      "priority": "B",
+      "priorityReason": "New Zealand appliance maker with an agent order path. Model codes below are on a certification list, not in a retrieved manufacturer catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 3,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "maspion",
+      "priority": "B",
+      "priorityReason": "Indonesian cookware maker. The factory postal code differs between two of its own pages.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": null,
+      "sizeEvidence": null
+    },
+    {
+      "id": "danby",
+      "priority": "B",
+      "priorityReason": "Canadian appliance company. Four freezer model numbers come from a retrieved owner's manual, not a trade catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page says Canadian-owned since 1947. It does not say family-owned."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "sk-polymer",
+      "priority": "C",
+      "priorityReason": "Thai polymer maker. A brochure was retrieved. It is not a trade catalogue and it has no item code.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": 2,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "kramp",
+      "priority": "B",
+      "priorityReason": "Agricultural, forest, garden and construction spare-parts wholesaler. Research candidate, not an approval.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "granit-parts",
+      "priority": "B",
+      "priorityReason": "Trade wholesaler of replacement parts for agricultural, garden, forklift and construction machinery.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "bosch",
+      "priority": "B",
+      "priorityReason": "Brand owner of Bosch automotive aftermarket parts. Not a wholesale account.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "continental-reifen",
+      "priority": "B",
+      "priorityReason": "Tyre manufacturer. The website sends contract terms to an authorized dealer rather than opening a wholesale account.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "michelin",
+      "priority": "B",
+      "priorityReason": "Tyre manufacturer. The professional site is reserved for resellers and industrial-tyre users.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "bkt",
+      "priority": "B",
+      "priorityReason": "Off-highway tyre manufacturer. Agricultural, construction and industrial tyres are the core range. Not a European warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "zf-aftermarket",
+      "priority": "B",
+      "priorityReason": "Vehicle aftermarket manufacturer. The aftermarket office is in Schweinfurt and is not the Friedrichshafen headquarters.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "bridgestone-europe",
+      "priority": "B",
+      "priorityReason": "Tyre manufacturer. EMEA headquarters is in Zaventem. The Frankfurt address is a regional office.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "goodyear-germany",
+      "priority": "B",
+      "priorityReason": "Tyre company. The consumer imprint and the truck-tyre imprint use the same register number.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "mann-hummel",
+      "priority": "B",
+      "priorityReason": "Filter manufacturer. The MANN-FILTER and automotive-aftermarket pages name this GmbH.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "yokohama-tws",
+      "priority": "B",
+      "priorityReason": "Current operator of the Mitas and Trelleborg off-highway tyre brands. Agricultural tyres are documented on the product page.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "adidas",
+      "priority": "B",
+      "priorityReason": "Brand owner. The imprint does not list a wholesale programme or a product file.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "birkenstock",
+      "priority": "B",
+      "priorityReason": "Operator of the German Birkenstock online shop. Consumer terms, not a wholesale account.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "beiersdorf",
+      "priority": "B",
+      "priorityReason": "Brand owner of NIVEA. No wholesale file was opened.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "henkel",
+      "priority": "B",
+      "priorityReason": "Brand owner of Persil and other cleaning brands. The Düsseldorf page also names haircare production in Wassertrüdingen.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "claas",
+      "priority": "B",
+      "priorityReason": "Agricultural machinery brand owner. Not a spare-parts wholesaler.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "john-deere",
+      "priority": "B",
+      "priorityReason": "Machinery brand owner. The German page says products may be sold by independent partners. Those partners were not named.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "kaercher",
+      "priority": "B",
+      "priorityReason": "Cleaning-equipment manufacturer. A separate German sales company was not merged into this record.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "loreal",
+      "priority": "B",
+      "priorityReason": "Cosmetics group. The legal notice names the L'ORÉAL brand. Other brand names were not on the page used.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "hansgrohe",
+      "priority": "B",
+      "priorityReason": "Bathroom brand owner. A spare-parts portal exists and was not parsed.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "faber-castell",
+      "priority": "B",
+      "priorityReason": "Writing and drawing brand. The online-shop contract partner is a separate retail company.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "weleda",
+      "priority": "B",
+      "priorityReason": "Personal-care brand. The German branch is supervised for medicines. No medicine catalogue was opened.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "nokian-tyres",
+      "priority": "B",
+      "priorityReason": "Tyre manufacturer. The contact page calls the Nokia address the head office and factory. That was not treated as a warehouse.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "dibella",
+      "priority": "B",
+      "priorityReason": "Commercial supplier of hotel and healthcare textiles. A 2025 catalogue was sampled. It is not a consumer shop.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "herweck",
+      "priority": "B",
+      "priorityReason": "B2B distributor of mobile hardware and network contracts. Not a consumer phone shop.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "bepco",
+      "priority": "B",
+      "priorityReason": "Independent agricultural replacement-parts wholesaler. Parts are described as suitable for named tractor makes. That is not an authorization.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "kolibri-360",
+      "priority": "B",
+      "priorityReason": "The current imprint separates B2B service for booksellers from consumer orders on buchkatalog.de.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "hunter-international",
+      "priority": "B",
+      "priorityReason": "Pet-product company whose terms limit sales to businesses. A separate consumer shop company shares the street and was not merged.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "ibc-solar",
+      "priority": "B",
+      "priorityReason": "Renewable-energy company in a category that had two operators. Wholesale terms were not opened.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "musik-meyer",
+      "priority": "B",
+      "priorityReason": "Music-trade distributor. The KORG imprint names this company as the KORG seller for six countries.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "boltze",
+      "priority": "B",
+      "priorityReason": "Home-accessory and seasonal-decoration wholesaler. Terms apply to business customers. First-order minimum is published.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "pelikan-vertrieb",
+      "priority": "B",
+      "priorityReason": "Trade catalogue for stationery and school writing products, addressed to trade partners, with EDI named.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-11-30",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "No family-ownership statement on the pages used."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "knipex",
+      "priority": "B",
+      "priorityReason": "Official pages identify an independent family-owned pliers manufacturer in Wuppertal.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company group page says KNIPEX has been an independent family company for more than 140 years."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "paulmann",
+      "priority": "B",
+      "priorityReason": "Official pages identify a family-owned lighting manufacturer in Springe.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company page says Paulmann Licht is a family company with its headquarters in Springe."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "deuter",
+      "priority": "B",
+      "priorityReason": "Official pages identify the deuter backpack and sleeping-bag brand company in Gersthofen.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The fetched pages do not say the company is family-owned. The imprint says it is part of the Schwan-Stabilo group."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "staedtler",
+      "priority": "B",
+      "priorityReason": "Official pages identify the STAEDTLER writing and creative-products manufacturer in Nuremberg.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The facts page says the STAEDTLER Stiftung has held all shares of the STAEDTLER group since 1997. That is not a current family-ownership statement."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "lindner",
+      "priority": "B",
+      "priorityReason": "The official imprint identifies the Austrian tractor works in Kundl.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "zetor",
+      "priority": "B",
+      "priorityReason": "The official contact page and the MAJOR page identify the Czech tractor company.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The opened pages do not say the company is family-owned."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "antonio-carraro",
+      "priority": "B",
+      "priorityReason": "The official privacy policy and company page identify an Italian compact-tractor maker.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": true,
+        "evidence": "The company page says the brand has a strong family bond. It also names new partners."
+      },
+      "sizeEvidence": "Not stated."
+    },
+    {
+      "id": "yanmar-europe",
+      "priority": "B",
+      "priorityReason": "The official Europe page identifies the Dutch group company and says it assembles compact tractors.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The page uses the words family values. It does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "estella",
+      "priority": "B",
+      "priorityReason": "The official imprint and the same page call the company a German bedding manufacturer.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint names a managing director. It does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "cnh-oesterreich",
+      "priority": "B",
+      "priorityReason": "The German Steyr agriculture imprint names this company as responsible for the site.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The imprint does not say the company is family-owned."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "mahindra",
+      "priority": "B",
+      "priorityReason": "The official tractor contact page names Mahindra & Mahindra Ltd., and the about page calls Mahindra an Indian tractor brand.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The about page names a chairman and chief executives. It does not say the company is a small family firm."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "basak",
+      "priority": "B",
+      "priorityReason": "The official about page says BAŞAK Traktör builds tractors in Sakarya.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The page names ASKO Holding. It does not say the firm is family-owned."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "mtz-holding",
+      "priority": "B",
+      "priorityReason": "Official BELARUS 2103 parts catalogue.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The catalogue names МТЗ-ХОЛДИНГ."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "rostselmash",
+      "priority": "B",
+      "priorityReason": "Official ACROS 550 parts page.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The parts page does not describe ownership."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "lovol",
+      "priority": "B",
+      "priorityReason": "Official tender notice with a company name and no model-linked part.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The notice is a company tender."
+      },
+      "sizeEvidence": "Not a score."
+    },
+    {
+      "id": "yto",
+      "priority": "B",
+      "priorityReason": "Official contact page. No model-linked part.",
+      "buzzardIntegrationStatus": "RESEARCH_ONLY",
+      "dimensions": {
+        "RESEARCH_SCORE": null,
+        "TECHNICAL_SCORE": {
+          "score": null,
+          "confidence": "LOW",
+          "evidence": "No successful authorized call.",
+          "limitations": "A missing API is not a penalty.",
+          "dateResearched": "2026-12-01",
+          "note": "Not an approval. Size is not an input."
+        },
+        "COMMERCIAL_SCORE": null,
+        "COMPLIANCE_SCORE": null,
+        "FINAL_SUPPLIER_SCORE": null
+      },
+      "businessCharacter": {
+        "familyOrSmall": false,
+        "evidence": "The page names a group and a listed company."
+      },
+      "sizeEvidence": "Not a score."
+    }
+  ],
+  "phase3AccessedLabel": "30 November 2026, 19:40 Europe/Berlin",
+  "phase4AccessedLabel": "30 November 2026, 19:49 Europe/Berlin",
+  "phase5AccessedLabel": "30 November 2026, 19:57 Europe/Berlin",
+  "sizeIsNotAPenalty": true,
+  "phase6AccessedLabel": "30 November 2026, 20:04 Europe/Berlin",
+  "phase7AccessedLabel": "30 November 2026, 20:11 Europe/Berlin",
+  "phase8AccessedLabel": "30 November 2026, 20:19 Europe/Berlin",
+  "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
+  "phase9Note": "No score was set. Product research is not an approval.",
+  "phase10AccessedLabel": "30 November 2026, 20:43 Europe/Berlin",
+  "phase10Note": "New records stay unscored. Size is not an input. A technical note is not an approval.",
+  "phase11AccessedLabel": "30 November 2026, 20:53 Europe/Berlin",
+  "phase12AccessedLabel": "30 November 2026, 21:00 Europe/Berlin",
+  "phase13AccessedLabel": "30 November 2026, 21:18 Europe/Berlin",
+  "phase14AccessedLabel": "30 November 2026, 21:25 Europe/Berlin",
+  "phase15AccessedLabel": "30 November 2026, 21:31 Europe/Berlin",
+  "phase16AccessedLabel": "30 November 2026, 21:36 Europe/Berlin",
+  "phase17AccessedLabel": "30 November 2026, 21:41 Europe/Berlin",
+  "phase18AccessedLabel": "30 November 2026, 21:47 Europe/Berlin",
+  "phase19AccessedLabel": "30 November 2026, 21:52 Europe/Berlin",
+  "phase20AccessedLabel": "30 November 2026, 21:57 Europe/Berlin",
+  "phase21AccessedLabel": "01 December 2026, 18:50 Europe/Berlin",
+  "phase22AccessedLabel": "01 December 2026, 19:05 Europe/Berlin",
+  "phase23AccessedLabel": "01 December 2026, 19:15 Europe/Berlin",
+  "phase24AccessedLabel": "01 December 2026, 19:20 Europe/Berlin",
+  "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
+  "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
+  "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin",
+  "phase30AccessedLabel": "01 December 2026, 19:46 Europe/Berlin"
+}

@@ -22,34 +22,16 @@ const rootDir = path.join(__dirname, '..');
 const pluginsDir = path.join(__dirname, 'plugins');
 const routes = [];
 const apiRateLimit = createRateLimiter({ windowMs: 60 * 1000, max: 180, keyPrefix: 'api:' });
+const healthRateLimit = createRateLimiter({ windowMs: 60 * 1000, max: 240, keyPrefix: 'health:' });
 const anonymousWriteLimit = createRateLimiter({ windowMs: 60 * 1000, max: 60, keyPrefix: 'api-anon-write:' });
 
 function setCommonHeaders(res) {
   setSecurityHeaders(res);
 }
 
-function getAllowedOrigins() {
-  const defaults = [
-    "http://localhost:8000",
-    "http://localhost:3000",
-    "http://localhost:3001",
-    "https://buzzard24.de",
-    "https://www.buzzard24.de",
-  ];
-  // "null" is the origin of file:// pages and sandboxed frames. Local HTML
-  // prototypes rely on it; a deployed API has no reason to trust it.
-  if (!require("./lib/runtimeEnv").isProduction()) defaults.push("null");
-  const extra = (process.env.BUZZARD_CORS_ORIGINS || "")
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-  return new Set([...defaults, ...extra]);
-}
-
 function setApiCorsHeaders(req, res) {
   const origin = req.headers.origin;
-  const allowed = getAllowedOrigins();
-  if (origin && allowed.has(origin)) {
+  if (require("./lib/corsOrigins").originAllowed(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
   }
@@ -200,7 +182,8 @@ function sendFile(res, filePath) {
     '.jpeg': 'image/jpeg',
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
-    '.webmanifest': 'application/manifest+json'
+    '.webmanifest': 'application/manifest+json',
+    '.glb': 'model/gltf-binary',
   };
   const contentType = mimeTypes[ext] || 'application/octet-stream';
 
@@ -216,6 +199,25 @@ function sendFile(res, filePath) {
 
 
 const MAX_BODY_BYTES = 256 * 1024;
+const TALK_AUDIO_BYTES = 1500 * 1024;
+
+function readRawBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let totalBytes = 0;
+    req.on("data", (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > limit) {
+        reject(new Error("Payload too large"));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
+  });
+}
 
 function parseBody(req) {
   return new Promise((resolve, reject) => {
@@ -325,13 +327,7 @@ if (process.env.BUZZARD_WORKER_ENABLED === "1") {
   const jobScheduler = require("./lib/jobScheduler");
   jobWorker.setupGracefulShutdown();
   jobWorker.startWorker({ pollIntervalMs: Number(process.env.BUZZARD_WORKER_POLL_MS) || 3000 });
-  setInterval(() => {
-    try {
-      jobScheduler.tickScheduler();
-    } catch (err) {
-      console.error("[scheduler] tick error:", err.message);
-    }
-  }, Number(process.env.BUZZARD_SCHEDULER_POLL_MS) || 60_000).unref();
+  jobScheduler.startSchedulerLoop();
 }
 
 async function handleRequest(req, res) {
@@ -372,7 +368,8 @@ async function serveRequest(req, res) {
       return;
     }
 
-    if (apiRateLimit(req)) {
+    const healthProbe = pathname === '/api/health' || pathname.startsWith('/api/health/');
+    if (healthProbe ? healthRateLimit(req) : apiRateLimit(req)) {
       logSecurityEvent({
         type: 'api_rate_limited',
         success: false,
@@ -417,7 +414,10 @@ async function serveRequest(req, res) {
     req.params = route.params;
     req.routePath = route.routePath;
     req.query = Object.fromEntries(requestUrl.searchParams.entries());
-    if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE') {
+    if (pathname === "/api/pusat/talk" && req.method === "POST") {
+      req.talkAudio = await readRawBody(req, TALK_AUDIO_BYTES);
+      req.body = {};
+    } else if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE') {
       req.body = await parseBody(req);
     }
     await route.handler(req, res);
@@ -428,6 +428,23 @@ async function serveRequest(req, res) {
   if (!filePath) {
     sendJson(res, 404, { message: 'Seite nicht gefunden.' });
     return;
+  }
+
+  if (pathname === "/public/pusat/talk.html" || pathname === "/public/pusat/live.html" || pathname === "/public/pusat/figure.js" || pathname === "/public/pusat/figure.glb" || pathname === "/public/pusat/figure.png") {
+    if (require("./lib/runtimeEnv").isProduction()) {
+      sendJson(res, 404, { message: "Seite nicht gefunden." });
+      return;
+    }
+    if (pathname === "/public/pusat/figure.glb" || pathname === "/public/pusat/figure.png") {
+      const file = path.join(rootDir, "data/models/avatars", pathname.endsWith(".glb") ? "pusat.glb" : "pusat-figure.png");
+      sendFile(res, file);
+      return;
+    }
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    );
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), payment=(), usb=()");
   }
 
   sendFile(res, filePath);

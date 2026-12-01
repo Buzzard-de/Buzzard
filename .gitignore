@@ -250,3 +250,15 @@ intelligence/buzzard_ki_gesamt/snapshots/latest/
 intelligence/buzzard_ki_gesamt/snapshots/20*/
 intelligence/buzzard_ki_gesamt/snapshots/*.zip
 test-results/
+
+# Local model weights and speech runtimes stay off the git history.
+data/models/*.gguf
+data/models/language/
+data/models/speech/
+
+# Pusat's personal voice reference is a private recording. The public repo does not store it.
+assets/voice-reference/*
+!assets/voice-reference/.gitkeep
+tools/llama/
+tools/piper/
+tools/whisper/

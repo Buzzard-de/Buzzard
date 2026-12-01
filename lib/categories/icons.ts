@@ -19,7 +19,7 @@ export const mainCategoryIcons: Record<string, string> = {
   "cat-17": "baby",
   "cat-18": "baby",
   "cat-19": "sport",
-  "cat-20": "pet",
+  "cat-20": "garden",
   "cat-21": "build",
   "cat-22": "electronics",
   "cat-23": "build",

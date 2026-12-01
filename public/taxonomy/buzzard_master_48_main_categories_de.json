@@ -41,7 +41,7 @@
     { "num": 34, "code": "bz.34", "name": "Bücher, Medien & Unterhaltung", "slug": "buecher-medien-unterhaltung" },
     { "num": 35, "code": "bz.35", "name": "Büro, Schule & Schreibwaren", "slug": "buero-schule-schreibwaren" },
     { "num": 36, "code": "bz.36", "name": "Haustier & Tierpflege", "slug": "haustier-tierpflege" },
-    { "num": 37, "code": "bz.37", "name": "Landwirtschaft & Agrar", "slug": "landwirtschaft-agrar" },
+    { "num": 37, "code": "bz.37", "name": "Traktoren, Landmaschinen und Geräte", "slug": "landwirtschaft-agrar" },
     { "num": 38, "code": "bz.38", "name": "Industrie & Gewerbebedarf", "slug": "industrie-gewerbebedarf" },
     { "num": 39, "code": "bz.39", "name": "Arbeitskleidung & Arbeitsschutz", "slug": "arbeitskleidung-arbeitsschutz" },
     { "num": 40, "code": "bz.40", "name": "Reisen & Mobilität", "slug": "reisen-mobilitaet" },

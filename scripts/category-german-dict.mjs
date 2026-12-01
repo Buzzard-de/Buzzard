@@ -20,7 +20,7 @@ export const mainDe = {
   "cat-17": "Mutter & Baby",
   "cat-18": "Spielzeug & Kinder",
   "cat-19": "Hobby & Freizeit",
-  "cat-20": "Tier- & Landwirtschaftsausrüstung",
+  "cat-20": "Traktoren, Landmaschinen und Geräte",
   "cat-21": "Bau & Konstruktion",
   "cat-22": "Elektro & Beleuchtung",
   "cat-23": "Wasser, Heizung & Sanitär",

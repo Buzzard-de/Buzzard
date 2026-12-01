@@ -926,7 +926,7 @@ export const categoryLabelsDe: Record<string, string> = {
   "cat-19-07-02": "Premium",
   "cat-19-07-03": "Setler",
   "cat-19-07-04": "Zubehör",
-  "cat-20": "Tier- & Landwirtschaftsausrüstung",
+  "cat-20": "Traktoren, Landmaschinen und Geräte",
   "cat-20-01": "Stall Ausrüstung",
   "cat-20-01-01": "Alltag",
   "cat-20-01-02": "Premium",

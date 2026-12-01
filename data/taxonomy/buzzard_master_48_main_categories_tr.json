@@ -41,7 +41,7 @@
     { "num": 34, "code": "bz.34", "name": "Kitap, Medya & Eğlence", "slug": "kitap-medya-eglence" },
     { "num": 35, "code": "bz.35", "name": "Ofis, Okul & Kırtasiye", "slug": "ofis-okul-kirtasiye" },
     { "num": 36, "code": "bz.36", "name": "Evcil Hayvan & Hayvan Bakımı", "slug": "evcil-hayvan-hayvan-bakimi" },
-    { "num": 37, "code": "bz.37", "name": "Tarım & Çiftçilik", "slug": "tarim-ciftcilik" },
+    { "num": 37, "code": "bz.37", "name": "Traktör ve Tarım Makinaları ve Ekipmanları", "slug": "tarim-ciftcilik" },
     { "num": 38, "code": "bz.38", "name": "Sanayi & Ticari İhtiyaçlar", "slug": "sanayi-ticari-ihtiyaclar" },
     { "num": 39, "code": "bz.39", "name": "İş Kıyafetleri & İş Güvenliği", "slug": "is-kiyafetleri-is-guvenligi" },
     { "num": 40, "code": "bz.40", "name": "Seyahat & Mobilite", "slug": "seyahat-mobilite" },

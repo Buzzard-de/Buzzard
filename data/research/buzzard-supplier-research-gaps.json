@@ -1,5 +1,5 @@
 {
-  "schema": "buzzard.supplier-research-gaps.v28",
+  "schema": "buzzard.supplier-research-gaps.v29",
   "accessedLabel": "30 November 2026, 20:43 Europe/Berlin",
   "count": 10,
   "gaps": [
@@ -134,6 +134,10 @@
     {
       "id": "G29",
       "text": "Phase 28 stored three BELARUS 2103 parts and two ACROS 550 parts. Lovol's company name and Weifang address were stored, and its material codes were not, because no tractor model is printed. Sonalika's about page was read and has no OEM part number. Its Europe sentence and the Germany parts-centre sentence were not treated as fitment or as a warehouse. YTO, MTZ beyond the 2103 sample, Ursus, JCB, Fortschritt and Renault Agriculture were not opened. TA32591, LVB25110, BSJ10391, the Steyr kits, the Lindner language split, RE210857, the header rows without a Teile-Nr. heading, and KXE10424 stayed unresolved. No master category was added."
+    },
+    {
+      "id": "G30",
+      "text": "Phase 29 stored TORUM 750 air-filter elements AF55318 and AF55024. YTO was registered from the contact page without a part number. Mahindra NOVO model names were stored without a part number and without splitting the 49 to 74 HP range. Ursus about page timed out and was not stored. JCB part 403/T5042 has no model list. The CLAAS Renault page prints no part number. Fortschritt, Sonalika and Lovol still have no model-linked part. Earlier conflicts stayed unresolved. No category was added."
     }
   ],
   "phase9AccessedLabel": "30 November 2026, 20:31 Europe/Berlin",
@@ -155,5 +159,6 @@
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
   "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
   "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
-  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin"
 }

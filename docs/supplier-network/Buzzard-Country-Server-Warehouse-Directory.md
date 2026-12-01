@@ -1,6 +1,6 @@
 # Buzzard country, server and warehouse directory
 
-Phase 28, 01 December 2026, 19:36 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
+Phase 29, 01 December 2026, 19:42 Europe/Berlin. New streets below are legal offices or showrooms. None is a verified warehouse. No API server was verified. A catalogue file is not a warehouse.
 
 | Place | What the page supports | What it does not support |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Phase 28, 01 December 2026, 19:36 Europe/Berlin. New streets below are legal off
 | LocknLock 2022 container PDF | Eight parsed Classic rows, no GTIN | The 2026 files |
 | Victorinox 2017 and 2020 catalogues | Two item numbers with catalogue GTINs | A current-page repeat of those GTINs |
 
-Current EU cells after Phase 28: NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. No warehouse street was added. Warehouse-verified cells: 0. Lovol's Weifang street is a notice address, not a warehouse and not an EU cell. Earlier snapshots remain in the master document.
+Current EU cells after Phase 29: NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88. No warehouse street was added. Warehouse-verified cells: 0. YTO's Luoyang line is a correspondence address, not a warehouse and not an EU cell. Earlier snapshots remain in the master document.
 
 
 | Breukelaarweg 33, Varsseveld | Kramp Nederland B.V. and Kramp Groep B.V., two register numbers | A warehouse |

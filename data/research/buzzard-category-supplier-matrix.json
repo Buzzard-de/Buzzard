@@ -1,9 +1,9 @@
 {
-  "schema": "buzzard.category-supplier-matrix.research.v28",
+  "schema": "buzzard.category-supplier-matrix.research.v29",
   "researchedAt": "2026-11-30",
   "phase2AccessedLabel": "30 November 2026, 19:25 Europe/Berlin",
   "mainCategoryCount": 50,
-  "supplierRecords": 137,
+  "supplierRecords": 138,
   "categoriesWithTwoOrMoreIndependentCandidates": 50,
   "categoriesMeetingTheFloorOfThree": 50,
   "categoriesReachingTen": 5,
@@ -2505,7 +2505,7 @@
       "slug": "landwirtschaft-agrar",
       "name": "Landwirtschaft & Agrar",
       "researchStatus": "PARTIAL_MINIMUM_OF_3_MET",
-      "independentCandidateCount": 20,
+      "independentCandidateCount": 21,
       "target": "At least 3 independent operators. Ten where the market supports it.",
       "targetOfTenMet": true,
       "candidates": [
@@ -2708,6 +2708,16 @@
           "integrationStatus": "RESEARCH_ONLY",
           "countsTowardMinimum": true,
           "approved": false
+        },
+        {
+          "supplierId": "yto",
+          "priority": "B",
+          "supplierType": "manufacturer",
+          "confidence": "HIGH",
+          "role": "company-named-on-the-contact-page",
+          "integrationStatus": "RESEARCH_ONLY",
+          "countsTowardMinimum": true,
+          "approved": false
         }
       ],
       "primary": [
@@ -2725,7 +2735,8 @@
         "bepco",
         "mtz-holding",
         "rostselmash",
-        "lovol"
+        "lovol",
+        "yto"
       ],
       "backup": [],
       "candidateNote": "Priority letters are research labels. None is an approval."
@@ -3722,5 +3733,6 @@
   "phase25AccessedLabel": "01 December 2026, 19:35 Europe/Berlin",
   "phase26AccessedLabel": "01 December 2026, 19:40 Europe/Berlin",
   "phase27AccessedLabel": "01 December 2026, 19:32 Europe/Berlin",
-  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin"
+  "phase28AccessedLabel": "01 December 2026, 19:36 Europe/Berlin",
+  "phase29AccessedLabel": "01 December 2026, 19:42 Europe/Berlin"
 }

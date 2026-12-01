@@ -1,6 +1,6 @@
 # Buzzard Europe-27 and global supplier network
 
-Phase 28, 01 December 2026, 19:36 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
+Phase 29, 01 December 2026, 19:42 Europe/Berlin. Phase 8 counts are kept below. A model number is not a GTIN. A brochure is not a trade catalogue. A reseller barcode was not copied.
 
 Sales remain closed. PR #515 stays open.
 
@@ -231,3 +231,8 @@ Seven John Deere OEM rows were added: RE587791, RE587792, MIU800650, RE198488, A
 ## Phase 28 addition — 01 December 2026, 19:36 Europe/Berlin
 
 BELARUS 2103 parts G 130061, 2103-1109020 and 2103-1205010 were stored from the official catalogue. ACROS 550 parts 101422059 and 101141266 were stored from the official parts page. Lovol's company name was stored without a model-linked part. No EU cell and no warehouse were added. Presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.
+
+
+## Phase 29 addition — 01 December 2026, 19:42 Europe/Berlin
+
+TORUM 750 air-filter elements AF55318 and AF55024 were stored. 中国一拖集团有限公司 was registered from its contact page without a part number. Mahindra NOVO model names were stored without a part number. No EU cell and no warehouse were added. Presence counts stay NOT_VERIFIED 1252, PARTIALLY_VERIFIED 10, VERIFIED 88.

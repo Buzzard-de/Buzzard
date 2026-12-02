@@ -1,0 +1,495 @@
+{
+  "counts": {
+    "YES": 464,
+    "NO": 5982,
+    "PARTIAL": 1403,
+    "byLevel": {
+      "1": {
+        "YES": 52,
+        "NO": 5,
+        "PARTIAL": 1
+      },
+      "2": {
+        "YES": 54,
+        "NO": 23,
+        "PARTIAL": 291
+      },
+      "3": {
+        "YES": 358,
+        "NO": 1256,
+        "PARTIAL": 1111
+      },
+      "4": {
+        "YES": 0,
+        "NO": 4698,
+        "PARTIAL": 0
+      }
+    }
+  },
+  "mains": [
+    {
+      "id": "cat-01",
+      "liveName": "Textil",
+      "existingInBuzzard": "YES",
+      "YES": 59,
+      "NO": 223,
+      "PARTIAL": 20
+    },
+    {
+      "id": "cat-02",
+      "liveName": "Kosmetik & Körperpflege",
+      "existingInBuzzard": "YES",
+      "YES": 30,
+      "NO": 139,
+      "PARTIAL": 20
+    },
+    {
+      "id": "cat-03",
+      "liveName": "Reinigung & Hauspflege",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 128,
+      "PARTIAL": 40
+    },
+    {
+      "id": "cat-04",
+      "liveName": "Büro, Schule & Schreibwaren",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-05",
+      "liveName": "Automotive & Kfz",
+      "existingInBuzzard": "YES",
+      "YES": 42,
+      "NO": 201,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-06",
+      "liveName": "Haustier & Tierpflege",
+      "existingInBuzzard": "YES",
+      "YES": 41,
+      "NO": 160,
+      "PARTIAL": 20
+    },
+    {
+      "id": "cat-07",
+      "liveName": "Garten & Gartenbau",
+      "existingInBuzzard": "YES",
+      "YES": 30,
+      "NO": 171,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-08",
+      "liveName": "Arbeitskleidung & Arbeitsschutz",
+      "existingInBuzzard": "YES",
+      "YES": 8,
+      "NO": 162,
+      "PARTIAL": 45
+    },
+    {
+      "id": "cat-09",
+      "liveName": "Werkzeuge & Werkstatt",
+      "existingInBuzzard": "YES",
+      "YES": 34,
+      "NO": 132,
+      "PARTIAL": 15
+    },
+    {
+      "id": "cat-10",
+      "liveName": "Haus & Haushalt",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 128,
+      "PARTIAL": 48
+    },
+    {
+      "id": "cat-11",
+      "liveName": "Möbel & Wohnen",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-12",
+      "liveName": "Elektronik & Unterhaltungselektronik",
+      "existingInBuzzard": "YES",
+      "YES": 29,
+      "NO": 117,
+      "PARTIAL": 15
+    },
+    {
+      "id": "cat-13",
+      "liveName": "Haushaltsgeräte",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 36
+    },
+    {
+      "id": "cat-14",
+      "liveName": "Sport & Outdoor",
+      "existingInBuzzard": "YES",
+      "YES": 47,
+      "NO": 160,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-15",
+      "liveName": "Schuhe",
+      "existingInBuzzard": "YES",
+      "YES": 13,
+      "NO": 126,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-16",
+      "liveName": "Taschen, Koffer & Accessoires",
+      "existingInBuzzard": "YES",
+      "YES": 9,
+      "NO": 114,
+      "PARTIAL": 32
+    },
+    {
+      "id": "cat-17",
+      "liveName": "Baby & Kinderzimmer",
+      "existingInBuzzard": "YES",
+      "YES": 10,
+      "NO": 136,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-18",
+      "liveName": "Spielzeug & Spiele",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-19",
+      "liveName": "Hobby & Freizeit",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-20",
+      "liveName": "Landwirtschaft & Agrar",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 36
+    },
+    {
+      "id": "cat-21",
+      "liveName": "Heimwerken, Bau & Konstruktion",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-22",
+      "liveName": "Beleuchtung & Lampen",
+      "existingInBuzzard": "YES",
+      "YES": 25,
+      "NO": 108,
+      "PARTIAL": 15
+    },
+    {
+      "id": "cat-23",
+      "liveName": "Wasser, Heizung & Sanitär",
+      "existingInBuzzard": "YES",
+      "YES": 7,
+      "NO": 111,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-24",
+      "liveName": "Küche & Kochen",
+      "existingInBuzzard": "YES",
+      "YES": 18,
+      "NO": 106,
+      "PARTIAL": 20
+    },
+    {
+      "id": "cat-25",
+      "liveName": "Lebensmittel & Supermarkt",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-26",
+      "liveName": "Tierfutter",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 36
+    },
+    {
+      "id": "cat-27",
+      "liveName": "Gesundheit & Wellness",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 80,
+      "PARTIAL": 25
+    },
+    {
+      "id": "cat-28",
+      "liveName": "Industrie & Gewerbebedarf",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-29",
+      "liveName": "Verpackung & Versand",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 112,
+      "PARTIAL": 35
+    },
+    {
+      "id": "cat-30",
+      "liveName": "Industrie & Gewerbebedarf",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-31",
+      "liveName": "Smart Home & Sicherheit",
+      "existingInBuzzard": "YES",
+      "YES": 7,
+      "NO": 95,
+      "PARTIAL": 25
+    },
+    {
+      "id": "cat-32",
+      "liveName": "Reisen & Mobilität",
+      "existingInBuzzard": "YES",
+      "YES": 5,
+      "NO": 89,
+      "PARTIAL": 26
+    },
+    {
+      "id": "cat-33",
+      "liveName": "Outdoor, Camping & Abenteuer",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-34",
+      "liveName": "Saisonale & Festtagsartikel",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-35",
+      "liveName": "Wohndekoration",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-36",
+      "liveName": "Mobil & Telekommunikation",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-37",
+      "liveName": "Foto & Video",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-38",
+      "liveName": "Computer & IT",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 96,
+      "PARTIAL": 30
+    },
+    {
+      "id": "cat-39",
+      "liveName": "Fahrzeug & Mobilität",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 80,
+      "PARTIAL": 25
+    },
+    {
+      "id": "cat-40",
+      "liveName": "Heizung, Klima & Energie",
+      "existingInBuzzard": "YES",
+      "YES": 16,
+      "NO": 100,
+      "PARTIAL": 20
+    },
+    {
+      "id": "cat-41",
+      "liveName": "Allgemeine Produkte & Marktplatz",
+      "existingInBuzzard": "PARTIAL",
+      "YES": 0,
+      "NO": 112,
+      "PARTIAL": 36
+    },
+    {
+      "id": "cat-42",
+      "liveName": "Heimtextilien",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-43",
+      "liveName": "Schmuck & Uhren",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-44",
+      "liveName": "Körperpflege",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-45",
+      "liveName": "Apotheke & Medizinprodukte",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-46",
+      "liveName": "Getränke",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-47",
+      "liveName": "Kinder & Schule",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-48",
+      "liveName": "Musik & Musikinstrumente",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-49",
+      "liveName": "Bücher, Medien & Unterhaltung",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-50",
+      "liveName": "Geschenke, Blumen & Anlässe",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-51",
+      "liveName": "Kunsthandwerk, Nähen & DIY",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-52",
+      "liveName": "Pool, Spa & Wellness-Ausstattung",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "cat-53",
+      "liveName": "Luxus, Sammlerstücke & Wertvolles",
+      "existingInBuzzard": "YES",
+      "YES": 1,
+      "NO": 64,
+      "PARTIAL": 16
+    },
+    {
+      "id": "prop-cat-54",
+      "liveName": "Optical and eyewear",
+      "existingInBuzzard": "NO",
+      "YES": 0,
+      "NO": 86,
+      "PARTIAL": 0
+    },
+    {
+      "id": "prop-cat-55",
+      "liveName": "Marine and boating",
+      "existingInBuzzard": "NO",
+      "YES": 0,
+      "NO": 86,
+      "PARTIAL": 0
+    },
+    {
+      "id": "prop-cat-56",
+      "liveName": "HoReCa supplies",
+      "existingInBuzzard": "NO",
+      "YES": 0,
+      "NO": 86,
+      "PARTIAL": 0
+    },
+    {
+      "id": "prop-cat-57",
+      "liveName": "Printing, labels, and retail supplies",
+      "existingInBuzzard": "NO",
+      "YES": 0,
+      "NO": 69,
+      "PARTIAL": 0
+    },
+    {
+      "id": "prop-cat-58",
+      "liveName": "Laboratory supplies, non-medical",
+      "existingInBuzzard": "NO",
+      "YES": 0,
+      "NO": 69,
+      "PARTIAL": 0
+    }
+  ]
+}

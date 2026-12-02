@@ -1,0 +1,463 @@
+# B2B supplier candidates
+
+Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. Dropshipping, feed protocol, and minimum order quantity stay unknown unless a status below says otherwise.
+
+## sup-001 — Adolf Würth GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.wuerth.com/wuerth-group/Company/Company.php
+- Headquarters: Reinhold-Würth-Straße 12–17, 74653 Künzelsau-Gaisbach, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, WHOLESALE_B2B
+- Catalog mains: `cat-09`, `cat-21`, `cat-28`, `cat-30`
+- Product range: Fastening and assembly materials
+- Brands named by the source: Würth
+- B2B requirements: `UNVERIFIED` — The company page describes development, production, and sale. Account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The group is described as operating in 80 countries with more than 400 companies. Buzzard fulfillment terms were not stated.
+- Contact: https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php
+- Sources: https://www.wuerth.com/wuerth-group/Company/Company.php, https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php, https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php
+- Open questions: Which legal entity would contract outside Germany? Is a product file offered to resellers?
+
+## sup-002 — Hoffmann SE
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.hoffmann-group.com/
+- Headquarters: Bodenseestrasse 343, 81249 Munich, Germany
+- Country: Germany
+- Supplier type: WHOLESALE_B2B, MANUFACTURER
+- Catalog mains: `cat-08`, `cat-09`, `cat-28`, `cat-30`
+- Product range: Machining, clamping, measuring, grinding, cutting, hand tools, personal protective equipment, workshop equipment, workstations, and storage
+- Brands named by the source: GARANT, HOLEX
+- B2B requirements: `PARTIALLY_VERIFIED` — The company describes industrial customers and technical consulting. The registration steps were not published on the cited pages.
+- Dropshipping: `UNVERIFIED` — Not stated. The fact sheet describes parcels shipped from LogisticCity, which is the company's own logistics.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `PARTIALLY_VERIFIED` — More than 120,000 items are described as available ex stock. A price or stock file format was not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Partners in more than 50 countries and locations in Europe, Asia, and North America are stated. A central warehouse in Nuremberg is named.
+- Contact: https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/impressum/e/116046/
+- Sources: https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/ueber-uns/e/63555/, https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/impressum/e/116046/, https://assets.hoffmann-group.com/media/de/downloads_1/HoffmannGroupFactsheetENG.pdf
+- Open questions: What does the named e-business service actually exchange? Are GARANT and HOLEX made by Hoffmann, and which other brands are only resold?
+
+## sup-003 — Inter Cars S.A.
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.intercars.com.pl
+- Headquarters: Swobodnia 35, 05-180 Swobodnia, Poland
+- Country: Poland
+- Supplier type: WHOLESALE_B2B, IMPORTER_EXPORTER
+- Catalog mains: `cat-05`, `cat-39`
+- Product range: Spare parts for passenger cars and commercial vehicles
+- Brands named by the source: None recorded.
+- B2B requirements: `UNVERIFIED` — Import and distribution are stated. Customer registration was not reviewed.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The parent states that its main area of activity is Poland and names its European Logistics Centre at the same address. Group countries beyond Poland were not extracted.
+- Contact: https://inwestor.intercars.com/en/structure-of-the-capital-group/
+- Sources: https://inwestor.intercars.com/en/structure-of-the-capital-group/, https://inwestor.intercars.com/en/current-report/registration-of-amendments-to-inter-cars-articles-of-association-and-new-registered-office-address/
+- Open questions: An older strategy page still says Warsaw. The 1 December 2025 registration notice is the address used here. Which brands are authorized, and is a reseller file available?
+
+## sup-004 — Lyreco
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.lyreco.com/group/
+- Headquarters: Rue du 19 Mars 1962, 59770 Marly, France
+- Country: France
+- Supplier type: WHOLESALE_B2B
+- Catalog mains: `cat-03`, `cat-04`, `cat-08`, `cat-11`, `prop-cat-57`
+- Product range: Office supplies, furniture, IT equipment, printing solutions, personal protective equipment, hygiene, coffee, and catering
+- Brands named by the source: Lyreco
+- B2B requirements: `VERIFIED` — The privacy policy states that Lyreco supplies other companies in business-to-business relationships.
+- Dropshipping: `UNVERIFIED` — Not stated. Next-day delivery is described for its own distribution.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated. A fact sheet says more than 10,000 products are offered.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Direct operations in 25 countries in Europe and Asia, plus partners for further markets, are stated. A 2024 fact sheet names 19 distribution centres.
+- Contact: https://www.lyreco.com/group/contacts
+- Sources: https://www.lyreco.com/group/, https://www.lyreco.com/group/contacts, https://www.lyreco.com/group/ce/en/lyreco-privacy-policy, https://www.lyreco.com/group/ce/system/files/media-files/2024-01/Lyreco%20Company%20Fact%20Sheet_A4%20.pdf
+- Open questions: Furniture here is workplace furniture, not a full home-furniture range. Coffee and catering need the food approval before any listing.
+
+## sup-005 — RAJA Group
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.raja-group.com/
+- Headquarters: 16 rue de l'Étang, Paris Nord 2, 93290 Tremblay-en-France, France
+- Country: France
+- Supplier type: WHOLESALE_B2B
+- Catalog mains: `cat-03`, `cat-04`, `cat-08`, `cat-11`, `cat-29`
+- Product range: Packaging, office supplies and furniture, industrial equipment, hygiene and cleaning, and personal protective equipment
+- Brands named by the source: RAJA
+- B2B requirements: `PARTIALLY_VERIFIED` — The group describes business customers from tradespeople to international companies. Account steps were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `PARTIALLY_VERIFIED` — The 2026 progress report says 400,000 products are available in stock. A feed format was not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Operations in 19 European countries, 27 companies, and 17 distribution centres are stated.
+- Contact: https://www.raja-group.com/en/contact-us
+- Sources: https://www.raja-group.com/en/contact-us, https://www.rajapack.co.uk/about-us/our-presence-in-europe_cms_000019.html, https://www.raja-group.com/system/files/press_files/CoP_2026%20version%20finale_signee_23102026%20EN.pdf
+- Open questions: The progress report is a company PDF. Confirm the current stock figure before any commercial use.
+
+## sup-006 — TD SYNNEX Corporation
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.tdsynnex.com/
+- Headquarters: 44201 Nobel Drive, Fremont, California, United States; also Clearwater, Florida
+- Country: United States
+- Supplier type: AUTHORIZED_DISTRIBUTOR, WHOLESALE_B2B
+- Catalog mains: `cat-12`, `cat-36`, `cat-38`, `prop-cat-57`
+- Product range: Personal computing devices and peripherals, mobile phones and accessories, printers, servers, datacenter infrastructure, hybrid cloud, security, networking, communications, storage, and system components
+- Brands named by the source: None recorded.
+- B2B requirements: `PARTIALLY_VERIFIED` — The Form 10-K describes customers as resellers and retailers. Partner enrollment was not reviewed.
+- Dropshipping: `UNVERIFIED` — Not stated in the cited filing excerpts.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — A catalog of more than 200,000 technology products is stated. A feed format was not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published in the cited excerpts.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Reportable segments are the Americas, Europe, and Asia-Pacific and Japan. Distribution facilities are stated without a Buzzard lane.
+- Contact: https://www.tdsynnex.com/us/en/contact-us.html
+- Sources: https://www.tdsynnex.com/us/en/contact-us.html, https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/snx-20251130.htm
+- Open questions: About 2,500 OEMs are mentioned. Individual brand authorization was not checked. Retail customers are part of the model. Buzzard still needs a reseller agreement, not a marketplace scrape.
+
+## sup-007 — ALSO Holding AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.also.com/
+- Headquarters: Meierhofstrasse 5, 6032 Emmen, Switzerland
+- Country: Switzerland
+- Supplier type: AUTHORIZED_DISTRIBUTOR, WHOLESALE_B2B
+- Catalog mains: `cat-12`, `cat-38`, `prop-cat-57`
+- Product range: IT hardware, software, cloud platforms, and IT services for resellers
+- Brands named by the source: None recorded.
+- B2B requirements: `VERIFIED` — The company site addresses IT partners and a webshop for those partners.
+- Dropshipping: `UNVERIFIED` — Not stated. Shop integration for a reseller's own shop is a different capability.
+- Feed: `PARTIALLY_VERIFIED` (partner webshop; e-commerce integration described without a protocol)
+- Stock and price feed: `UNVERIFIED` — Product integration into a partner shop is described. Stock and price fields were not specified.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Hardware and software sales in 30 European countries are stated. Logistics services are named without lanes or lead times.
+- Contact: https://www.also.com/ec/cms5/en_6000/6000_ir/legal/imprint/index.jsp
+- Sources: https://www.also.com/ec/cms5/en_6000/6000/index.jsp, https://www.also.com/ec/cms5/en_6000/6000_ir/, https://www.also.com/ec/cms5/en_6000/6000_ir/legal/imprint/index.jsp
+- Open questions: Confirm whether myStore or the partner integration exposes stock and price before calling it a feed.
+
+## sup-008 — BayWa AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.baywa.com/
+- Headquarters: Arabellastraße 4, 81925 Munich, Germany
+- Country: Germany
+- Supplier type: WHOLESALE_B2B
+- Catalog mains: `cat-20`, `cat-21`, `cat-25`, `cat-26`, `cat-40`
+- Product range: Agricultural inputs, feed, agricultural equipment, building materials, and energy
+- Brands named by the source: BayWa
+- B2B requirements: `UNVERIFIED` — The corporate profile describes trade with agriculture, construction, and energy. Account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Activity in over 40 countries is stated. Harvest marketing and agricultural logistics are described without a parcel model.
+- Contact: https://www.baywa.com/en/imprint
+- Sources: https://www.baywa.com/en/investor-relations/corporate-profile/corporate-profile, https://www.baywa.com/en/about/agriculture-nutrition/agriculture-nutrition, https://www.baywa.com/en/imprint
+- Open questions: Crop protection, feed, and food trading need a separate compliance decision. Equipment brands sold by BayWa were not listed from these pages.
+
+## sup-009 — Robert Bosch GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.bosch.com/
+- Headquarters: Robert-Bosch-Platz 1, 70839 Gerlingen-Schillerhöhe, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-05`, `cat-07`, `cat-09`, `cat-13`, `cat-31`, `cat-39`, `cat-40`
+- Product range: Mobility, industrial technology, consumer goods including power tools and home appliances, and energy and building technology including building security and building automation
+- Brands named by the source: Bosch
+- B2B requirements: `PARTIALLY_VERIFIED` — A supply-chain portal for suppliers and service providers is cited. A reseller price list was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Own companies in more than 60 countries are stated.
+- Contact: https://www.bosch.com/company/supply-chain/information-for-business-partners/
+- Sources: https://www.bosch.com/faq/, https://www.bosch-mobility.com/en/company/company-information/
+- Open questions: Home appliances are also made by BSH, recorded separately. Building automation is named. A smart-home catalog was not reviewed.
+
+## sup-010 — Alfred Kärcher SE & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.kaercher.com/
+- Headquarters: Alfred-Kärcher-Strasse 28-40, 71364 Winnenden, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-03`, `cat-13`
+- Product range: Cleaning equipment, including high-pressure cleaners
+- Brands named by the source: Kärcher
+- B2B requirements: `UNVERIFIED` — A dealer and service search is linked from the contact page. Dealer requirements were not opened.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Headquarters and the cleaning-equipment business are stated. Sales countries were not extracted.
+- Contact: https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html
+- Sources: https://www.kaercher.com/int/inside-kaercher/company.html, https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html
+- Open questions: Separate professional and consumer ranges before mapping subcategories.
+
+## sup-011 — BSH Hausgeräte GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.bsh-group.com/
+- Headquarters: Carl-Wery-Str. 34, 81739 Munich, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-13`, `cat-24`
+- Product range: Large home appliances and small appliances, including cooktops, ovens, hoods, dishwashers, washers, dryers, fridges, freezers, vacuum cleaners, espresso machines, and kitchen machines
+- Brands named by the source: Bosch, Siemens, Gaggenau, Neff, Thermador
+- B2B requirements: `UNVERIFIED` — The company describes appliance brands. Reseller terms were not stated. Bosch and Siemens names are used as a licensee.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Sales, production, and service companies in around 50 countries, and 37 factories, are stated as of March 2026.
+- Contact: https://www.bsh-group.com/legal-notice/
+- Sources: https://www.bsh-group.com/about-bsh/company-portrait/, https://www.bsh-group.com/about-bsh/bsh-worldwide/, https://www.bsh-group.com/legal-notice/
+- Open questions: Confirm which brand licenses allow third-party resale.
+
+## sup-012 — UVEX GROUP GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.uvex-group.com/
+- Headquarters: Würzburger Str. 181, 90766 Fürth, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-08`, `cat-14`, `prop-cat-54`
+- Product range: Personal protective equipment, sports protection, and eyewear
+- Brands named by the source: uvex safety, laservision, Heckel, HexArmor, uvex sports, ALPINA, Hiplok, Filtral, Primetta
+- B2B requirements: `UNVERIFIED` — Product divisions are public. Trade-account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The safety site states 47 production and sales locations in 22 countries.
+- Contact: https://www.uvex-group.com/en/contact/
+- Sources: https://www.uvex-group.com/en/company/, https://www.uvex-group.com/en/imprint/, https://www.uvex-safety.co.uk/en/about-uvex/who-we-are/locations/
+- Open questions: Filtral and Primetta are eyewear brands on the company page. Prescription fulfillment and contact lenses were not offered there.
+
+## sup-013 — METRO AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.metroag.de/
+- Headquarters: Metro-Straße 1, 40235 Düsseldorf, Germany
+- Country: Germany
+- Supplier type: WHOLESALE_B2B
+- Catalog mains: `cat-25`, `prop-cat-56`
+- Product range: Food and non-food wholesale for hotels, restaurants, caterers, and independent traders
+- Brands named by the source: METRO, MAKRO
+- B2B requirements: `VERIFIED` — The company states that its customers are professional HoReCa businesses and traders, mostly small and medium-sized enterprises.
+- Dropshipping: `UNVERIFIED` — Out-of-store delivery and food-service distribution are stated. Consumer dropshipping is not.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — As of 30 September 2025, operations in more than 30 countries, 622 stores in 21 countries, and delivery depots are stated.
+- Contact: https://www.metroag.de/en/imprint
+- Sources: https://company.metroag.de/, https://www.metroag.de/en/imprint
+- Open questions: Alcohol and other regulated food were not itemized. Customer eligibility is a commercial approval, not a catalog decision.
+
+## sup-014 — MANN+HUMMEL International GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.mann-hummel.com/
+- Headquarters: Schwieberdinger Straße 126, 71636 Ludwigsburg, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-05`, `cat-39`
+- Product range: Filtration for mobility, air, water, and industrial equipment
+- Brands named by the source: MANN+HUMMEL
+- B2B requirements: `UNVERIFIED` — A business request form is linked for purchases. Terms were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — More than 80 locations worldwide are stated.
+- Contact: https://www.mann-hummel.com/en/contact.html
+- Sources: https://www.mann-hummel.com/en/imprint.html, https://www.mann-hummel.com/en-us.html
+- Open questions: Water and industrial filters may fit later categories after the product list is reviewed.
+
+## sup-015 — Smurfit Westrock plc
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.smurfitwestrock.com/
+- Headquarters: Beech Hill, Clonskeagh, Dublin 4, D04 N2R2, Ireland
+- Country: Ireland
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-29`
+- Product range: Paper-based packaging, including corrugated containers, consumer packaging, solidboard, kraft paper, paper sacks, and bag-in-box
+- Brands named by the source: Smurfit Westrock
+- B2B requirements: `UNVERIFIED` — The filing describes packaging for customers. Account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated in the cited filing.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated in the cited filing.
+- Minimum order quantity: `UNVERIFIED` — Not published in the cited excerpts. Packaging is commonly made to order, but that was not quoted as a rule.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The Form 10-K describes a global paper-based packaging business. A country list was not copied.
+- Contact: https://www.smurfitwestrock.com/locations/ireland
+- Sources: https://www.smurfitwestrock.com/locations/ireland, https://www.sec.gov/Archives/edgar/data/2005951/000162828026012555/smur-20251231.htm
+- Open questions: Smurfit Kappa is now part of Smurfit Westrock. Use the combined company name.
+
+## sup-016 — HABA Group B.V. & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.haba-play.com/
+- Headquarters: August-Grosch-Str. 28-38, 96476 Bad Rodach, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-17`, `cat-18`, `cat-47`
+- Product range: Baby and toddler toys, building blocks, games, outdoor play, and products for play, education, and family facilities
+- Brands named by the source: HABA
+- B2B requirements: `PARTIALLY_VERIFIED` — The company says products are available from selected specialist retailers. Application steps were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Distribution in over 50 countries is stated. Wooden toy production is in Bad Rodach.
+- Contact: https://habermaass.de/de/impressum
+- Sources: https://www.haba-play.com/en-de/s/about-haba, https://habermaass.de/en/unser-unternehmen, https://habermaass.de/de/impressum
+- Open questions: Clothing and furniture are named at group level. Those ranges were not itemized. Education mapping to cat-47 is only as broad as the company wording.
+
+## sup-017 — Henkel AG & Co. KGaA
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.henkel.com/
+- Headquarters: Henkelstraße 67, 40589 Düsseldorf, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-02`, `cat-03`, `cat-21`, `cat-44`
+- Product range: Adhesives, sealants and coatings, laundry and home care, and hair care
+- Brands named by the source: Loctite, Technomelt, Bonderite, Teroson, Aquence, Pritt, Ceresit, Pattex, Persil, Schwarzkopf, Syoss
+- B2B requirements: `UNVERIFIED` — Industrial and consumer businesses are described. Reseller onboarding was not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — A global business with its head office in Düsseldorf is stated. Country coverage was not copied.
+- Contact: https://www.henkel.com/company/locations
+- Sources: https://www.henkel.com/company/locations, https://www.henkel.com/our-businesses, https://www.henkel.com/press-and-media/facts-and-figures/company-profile
+- Open questions: Hair and laundry brands are not a full cosmetics or professional-cleaning catalog.
+
+## sup-018 — Eppendorf SE
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.eppendorf.com/
+- Headquarters: Barkhausenweg 1, 22339 Hamburg, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `prop-cat-58`
+- Product range: Laboratory instruments and consumables, including pipettes, pipette tips, centrifuges, mixers, ultra-low temperature freezers, and bioreactors
+- Brands named by the source: Eppendorf
+- B2B requirements: `UNVERIFIED` — The company sells to laboratories. Account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Subsidiaries in 30 countries and production in Europe, Asia, and North America are stated.
+- Contact: https://corporate.eppendorf.com/en/imprint
+- Sources: https://corporate.eppendorf.com/en/imprint, https://www.eppendorf.com/us-en/company-careers/about-us/
+- Open questions: Bioreactors and freezers stay in the non-medical laboratory proposal. Clinical claims are out of scope.
+
+## sup-019 — ANDREAS STIHL AG & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.stihl.com/
+- Headquarters: Badstraße 115, 71336 Waiblingen, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-07`, `cat-20`
+- Product range: Outdoor power tools for professional applications, produced in Germany
+- Brands named by the source: STIHL
+- B2B requirements: `UNVERIFIED` — Professional products and German plants are stated. Dealer appointment rules were not opened.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Eight German plants are named, with the head office in Waiblingen. Export terms were not stated.
+- Contact: https://www.stihl.com/en/legal-notice
+- Sources: https://www.stihl.com/en/legal-notice, https://corporate.stihl.com/en/about-stihl/production-sales/stihl-germany
+- Open questions: Confirm whether dealers are exclusive before treating STIHL as an open wholesale source.
+
+## sup-020 — SMA Solar Technology AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.sma.de/
+- Headquarters: Sonnenallee 1, 34266 Niestetal, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-40`
+- Product range: Systems for generating, storing, and using energy
+- Brands named by the source: SMA
+- B2B requirements: `UNVERIFIED` — The company describes production in Niestetal and sales subsidiaries. Installer authorization was not reviewed.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Sales and service subsidiaries in 19 countries are stated. Production in Niestetal is stated.
+- Contact: https://www.sma.de/en/contact/contact-germany
+- Sources: https://www.sma.de/en/company/about-sma, https://www.sma.de/information-for-apps/en-en-imprint.html
+- Open questions: Inverters and storage need electrical-compliance review before a catalog leaf is attached.
+
+## sup-021 — RATIONAL AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.rational-online.com/
+- Headquarters: Siegfried-Meister-Straße 1, 86899 Landsberg am Lech, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-24`, `prop-cat-56`
+- Product range: Combi ovens and complementary commercial cooking appliances, accessories, care products, and spare parts
+- Brands named by the source: RATIONAL, iCombi, iVario
+- B2B requirements: `UNVERIFIED` — Products are for commercial kitchens. Dealer terms were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Worldwide marketing through 32 subsidiaries, including 22 sales companies, and local trading partners. Combi ovens are produced in Landsberg am Lech. iVario is manufactured in Wittenheim, France.
+- Contact: https://portal.rational-online.com/fs4p/en/footernavigation/impressum/impressum.php
+- Sources: https://portal.rational-online.com/fs4p/en/footernavigation/impressum/impressum.php, https://www.rational-online.com/media/investor-relations/modern-slavery/erklaerung-zum-modern-slavery-act-2025-englisch.pdf
+- Open questions: Confirm dealer eligibility before listing commercial kitchen equipment.
+
+## sup-022 — KNIPEX-Werk C. Gustav Putsch KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.knipex.com/
+- Headquarters: Oberkamper Straße 13, 42349 Wuppertal, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-09`
+- Product range: Pliers and related tools for professional users
+- Brands named by the source: KNIPEX
+- B2B requirements: `UNVERIFIED` — A contact form collects company details. Trade terms were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Manufacture is only in Wuppertal. A logistics centre in Wuppertal-Ronsdorf is named. Customers are described as worldwide.
+- Contact: https://www.knipex.com/kontakt
+- Sources: https://www.knipex.com/imprint, https://www.knipex.com/company/about-us, https://www.knipex.com/company/knipex-group
+- Open questions: Confirm the distributor path for each country. The factory does not by itself offer an open wholesale account.
+
+## sup-023 — Vitakraft pet care GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.vitakraft.com/
+- Headquarters: Mahndorfer Heerstraße 9, 28307 Bremen, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-06`, `cat-26`
+- Product range: Pet food, snacks, toys, and care products for dogs, cats, rodents, birds, fish, turtles, and hedgehogs
+- Brands named by the source: Vitakraft
+- B2B requirements: `UNVERIFIED` — Development, production, and distribution are stated. Trade-account rules were not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED`
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Export to more than 50 countries and 20 subsidiaries on three continents are stated.
+- Contact: https://www.vitakraft.com/en/imprint
+- Sources: https://www.vitakraft.com/en/about-us, https://www.vitakraft.com/en/imprint, https://www.vitakraft.com/en/locations
+- Open questions: Pet-food claims remain on the catalog approval list. Live animals are not part of this range.

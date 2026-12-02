@@ -1,0 +1,37 @@
+# Supplier onboarding and integration priority
+
+This roadmap does not authorize contact, a contract, a feed, or a live connection. Sales stay closed.
+
+## Priority 1 — Trade wholesalers with an existing professional customer model
+
+These companies already describe business customers, and their ranges cover several Buzzard mains. The first integration question is whether a reseller account and a product file exist, which this research did not confirm.
+
+1. Adolf Würth GmbH & Co. KG — fastening, assembly, tools, industrial supply.
+2. Hoffmann Group — industrial tools, workstations, personal protective equipment.
+3. Inter Cars S.A. — automotive spare-parts distribution.
+4. Lyreco — workplace products for businesses only.
+5. RAJA Group — packaging and business supplies.
+6. ALSO Holding AG and TD SYNNEX — IT products for resellers. ALSO describes a partner webshop and shop integration. The technical interface was not specified.
+
+## Priority 2 — Manufacturers for core product families
+
+Use these when the catalog needs a brand owner rather than a wholesaler: Robert Bosch, MANN+HUMMEL, STIHL, KNIPEX, Kärcher, BSH Hausgeräte, Henkel, uvex, Vitakraft, HABA, SMA Solar Technology, RATIONAL, Eppendorf, and Smurfit Westrock.
+
+Manufacturer sites in this batch describe products and locations. They do not describe a dropshipping program or a public stock file.
+
+## Priority 3 — Regulated ranges, only after the catalog approval list
+
+METRO and BayWa cover food, foodservice, agriculture, and energy. Do not add alcohol, pharmacy, or special-diet claims from this research. Those remain on the catalog human-approval list.
+
+## Integration order once a person approves contact
+
+1. Confirm the legal entity and the countries that entity is allowed to sell into.
+2. Ask whether a reseller or professional account is offered.
+3. Ask which of API, XML, CSV, EDI, or manual exchange is actually offered.
+4. Ask whether stock, price, and order status are in that file.
+5. Record minimum order quantity, shipping regions, and returns only from the written answer.
+6. Map accepted products to catalog ids in a later file. Do not write those ids into the live category tree in the same step.
+
+## Not in this roadmap
+
+No credential storage, no sandbox order, no payment, and no change to category ids.

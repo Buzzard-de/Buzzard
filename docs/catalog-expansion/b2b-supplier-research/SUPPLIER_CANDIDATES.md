@@ -2,37 +2,49 @@
 
 Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. A status is recorded only when the cited page supports it.
 
+Assessed roles are in each `roleProfile`. `unknown` means the reviewed official pages did not answer that question.
+
 ## sup-001 — Adolf Würth GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The Würth Line page states production and sale of fastening and assembly materials for skilled trades and industry, and names the online shop, the Würth App, and e-procurement. Those channels are not described as an API, XML, CSV, or EDI product feed. Whether products outside the in-house range are other companies' brands was not stated.
 - Website: https://www.wuerth.com/wuerth-group/Company/Company.php
 - Headquarters: Reinhold-Würth-Straße 12–17, 74653 Künzelsau-Gaisbach, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, WHOLESALE_B2B
 - Catalog mains: `cat-09`, `cat-21`, `cat-28`, `cat-30`
 - Product range: Fastening and assembly materials
 - Brands named by the source: Würth
-- B2B requirements: `UNVERIFIED` — The company page describes development, production, and sale. Account rules were not stated.
+- B2B requirements: `PARTIALLY_VERIFIED` — The Würth Line states production and sale for customers in the skilled trades and industry, through shops, field sales, an online shop, and e-procurement. Account steps for a new reseller were not published on the cited pages.
 - Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
 - Feed: `UNVERIFIED`
 - Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
 - Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
 - Shipping and fulfillment: `PARTIALLY_VERIFIED` — The group is described as operating in 80 countries with more than 400 companies. Buzzard fulfillment terms were not stated.
 - Contact: https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php
-- Sources: https://www.wuerth.com/wuerth-group/Company/Company.php, https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php, https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php
-- Open questions: Which legal entity would contract outside Germany? Is a product file offered to resellers?
+- Sources: https://www.wuerth.com/wuerth-group/Company/Company.php, https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php, https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php, https://www.wuerth.com/wuerth-group/Company/Operational-units/Overview-Divisions.php
+- Open questions: Which legal entity would contract outside Germany? Is a product file offered to resellers, and does e-procurement use a named protocol?
 
 ## sup-002 — Hoffmann SE
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The official fact sheet states manufacture of GARANT and HOLEX products and sale of tools to industrial customers. It also states more than 120,000 catalogue items from more than 500 brands. A reseller data-file format and a dealer-login protocol were not stated.
 - Website: https://www.hoffmann-group.com/
 - Headquarters: Bodenseestrasse 343, 81249 Munich, Germany
 - Country: Germany
-- Supplier type: WHOLESALE_B2B, MANUFACTURER
 - Catalog mains: `cat-08`, `cat-09`, `cat-28`, `cat-30`
 - Product range: Machining, clamping, measuring, grinding, cutting, hand tools, personal protective equipment, workshop equipment, workstations, and storage
 - Brands named by the source: GARANT, HOLEX
-- B2B requirements: `PARTIALLY_VERIFIED` — The company describes industrial customers and technical consulting. The registration steps were not published on the cited pages.
+- B2B requirements: `PARTIALLY_VERIFIED` — The fact sheet states technical consulting and sale to industrial customers, including manufacture of GARANT and HOLEX and sale of more than 500 brands. Registration steps were not published on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — Industrial customers are stated. A separate dealer-registration program was not described.
+- Product catalog: `PARTIALLY_VERIFIED` — The fact sheet states more than 120,000 catalogue items. A downloadable reseller price file was not linked.
 - Dropshipping: `UNVERIFIED` — Not stated. The fact sheet describes parcels shipped from LogisticCity, which is the company's own logistics.
 - Feed: `UNVERIFIED`
 - Stock and price feed: `PARTIALLY_VERIFIED` — More than 120,000 items are described as available ex stock. A price or stock file format was not stated.
@@ -40,15 +52,19 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 - Shipping and fulfillment: `PARTIALLY_VERIFIED` — Partners in more than 50 countries and locations in Europe, Asia, and North America are stated. A central warehouse in Nuremberg is named.
 - Contact: https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/impressum/e/116046/
 - Sources: https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/ueber-uns/e/63555/, https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/impressum/e/116046/, https://assets.hoffmann-group.com/media/de/downloads_1/HoffmannGroupFactsheetENG.pdf
-- Open questions: What does the named e-business service actually exchange? Are GARANT and HOLEX made by Hoffmann, and which other brands are only resold?
+- Open questions: What does the named e-business service actually exchange?
 
 ## sup-003 — Inter Cars S.A.
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, IMPORTER_EXPORTER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Investor pages state import and distribution of spare parts. That is a business supply model. Own manufacture, the brands distributed, and a reseller file were not stated.
 - Website: https://www.intercars.com.pl
 - Headquarters: Swobodnia 35, 05-180 Swobodnia, Poland
 - Country: Poland
-- Supplier type: WHOLESALE_B2B, IMPORTER_EXPORTER
 - Catalog mains: `cat-05`, `cat-39`
 - Product range: Spare parts for passenger cars and commercial vehicles
 - Brands named by the source: None recorded.
@@ -65,10 +81,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-004 — Lyreco
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The privacy policy states that Lyreco supplies companies in business-to-business relationships. Own manufacture was not stated, so the manufacturer fields stay unknown.
 - Website: https://www.lyreco.com/group/
 - Headquarters: Rue du 19 Mars 1962, 59770 Marly, France
 - Country: France
-- Supplier type: WHOLESALE_B2B
 - Catalog mains: `cat-03`, `cat-04`, `cat-08`, `cat-11`, `prop-cat-57`
 - Product range: Office supplies, furniture, IT equipment, printing solutions, personal protective equipment, hygiene, coffee, and catering
 - Brands named by the source: Lyreco
@@ -85,10 +105,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-005 — RAJA Group
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The group describes business customers from tradespeople to international companies. Own manufacture was not stated.
 - Website: https://www.raja-group.com/
 - Headquarters: 16 rue de l'Étang, Paris Nord 2, 93290 Tremblay-en-France, France
 - Country: France
-- Supplier type: WHOLESALE_B2B
 - Catalog mains: `cat-03`, `cat-04`, `cat-08`, `cat-11`, `cat-29`
 - Product range: Packaging, office supplies and furniture, industrial equipment, hygiene and cleaning, and personal protective equipment
 - Brands named by the source: RAJA
@@ -105,10 +129,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-006 — TD SYNNEX Corporation
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, AUTHORIZED_DISTRIBUTOR
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The Form 10-K describes an IT distributor whose customers include resellers and names about 2,500 OEMs. It does not say the company manufactures those products. No product-feed protocol was extracted.
 - Website: https://www.tdsynnex.com/
 - Headquarters: 44201 Nobel Drive, Fremont, California, United States; also Clearwater, Florida
 - Country: United States
-- Supplier type: AUTHORIZED_DISTRIBUTOR, WHOLESALE_B2B
 - Catalog mains: `cat-12`, `cat-36`, `cat-38`, `prop-cat-57`
 - Product range: Personal computing devices and peripherals, mobile phones and accessories, printers, servers, datacenter infrastructure, hybrid cloud, security, networking, communications, storage, and system components
 - Brands named by the source: None recorded.
@@ -125,10 +153,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-007 — ALSO Holding AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, AUTHORIZED_DISTRIBUTOR
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The company addresses IT partners and a partner webshop. The shop protocol, stock fields, and whether ALSO manufactures products were not stated.
 - Website: https://www.also.com/
 - Headquarters: Meierhofstrasse 5, 6032 Emmen, Switzerland
 - Country: Switzerland
-- Supplier type: AUTHORIZED_DISTRIBUTOR, WHOLESALE_B2B
 - Catalog mains: `cat-12`, `cat-38`, `prop-cat-57`
 - Product range: IT hardware, software, cloud platforms, and IT services for resellers
 - Brands named by the source: None recorded.
@@ -145,10 +177,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-008 — BayWa AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The corporate profile describes trade with agriculture, construction, and energy. Own manufacture was not stated.
 - Website: https://www.baywa.com/
 - Headquarters: Arabellastraße 4, 81925 Munich, Germany
 - Country: Germany
-- Supplier type: WHOLESALE_B2B
 - Catalog mains: `cat-20`, `cat-21`, `cat-25`, `cat-26`, `cat-40`
 - Product range: Agricultural inputs, feed, agricultural equipment, building materials, and energy
 - Brands named by the source: BayWa
@@ -165,10 +201,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-009 — Robert Bosch GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Bosch describes its own business sectors, including products it makes. The cited supply-chain portal is for companies that supply Bosch. A reseller account for buying from Bosch was not found, so direct B2B supply stays unknown.
 - Website: https://www.bosch.com/
 - Headquarters: Robert-Bosch-Platz 1, 70839 Gerlingen-Schillerhöhe, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-05`, `cat-07`, `cat-09`, `cat-13`, `cat-31`, `cat-39`, `cat-40`
 - Product range: Mobility, industrial technology, consumer goods including power tools and home appliances, and energy and building technology including building security and building automation
 - Brands named by the source: Bosch
@@ -185,10 +225,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-010 — Alfred Kärcher SE & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Kärcher states that it makes cleaning equipment. A dealer search is linked, and its terms were not opened, so a dealer program and direct ordering stay unknown.
 - Website: https://www.kaercher.com/
 - Headquarters: Alfred-Kärcher-Strasse 28-40, 71364 Winnenden, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-03`, `cat-13`
 - Product range: Cleaning equipment, including high-pressure cleaners
 - Brands named by the source: Kärcher
@@ -205,10 +249,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-011 — BSH Hausgeräte GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: BSH states factories and appliance brands. Reseller terms were not stated.
 - Website: https://www.bsh-group.com/
 - Headquarters: Carl-Wery-Str. 34, 81739 Munich, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-13`, `cat-24`
 - Product range: Large home appliances and small appliances, including cooktops, ovens, hoods, dishwashers, washers, dryers, fridges, freezers, vacuum cleaners, espresso machines, and kitchen machines
 - Brands named by the source: Bosch, Siemens, Gaggenau, Neff, Thermador
@@ -225,10 +273,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-012 — UVEX GROUP GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: uvex states production and sales locations and its own brands. Trade-account rules were not stated.
 - Website: https://www.uvex-group.com/
 - Headquarters: Würzburger Str. 181, 90766 Fürth, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-08`, `cat-14`, `prop-cat-54`
 - Product range: Personal protective equipment, sports protection, and eyewear
 - Brands named by the source: uvex safety, laservision, Heckel, HexArmor, uvex sports, ALPINA, Hiplok, Filtral, Primetta
@@ -245,10 +297,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-013 — METRO AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: METRO states that its customers are professional HoReCa businesses and traders. The pages do not state that METRO manufactures the goods it sells.
 - Website: https://www.metroag.de/
 - Headquarters: Metro-Straße 1, 40235 Düsseldorf, Germany
 - Country: Germany
-- Supplier type: WHOLESALE_B2B
 - Catalog mains: `cat-25`, `prop-cat-56`
 - Product range: Food and non-food wholesale for hotels, restaurants, caterers, and independent traders
 - Brands named by the source: METRO, MAKRO
@@ -265,10 +321,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-014 — MANN+HUMMEL International GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: MANN+HUMMEL states filtration manufacture. A direct reseller account was not stated.
 - Website: https://www.mann-hummel.com/
 - Headquarters: Schwieberdinger Straße 126, 71636 Ludwigsburg, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-05`, `cat-39`
 - Product range: Filtration for mobility, air, water, and industrial equipment
 - Brands named by the source: MANN+HUMMEL
@@ -285,10 +345,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-015 — Smurfit Westrock plc
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Smurfit Westrock states paper-based packaging manufacture. Direct order terms for a reseller were not stated.
 - Website: https://www.smurfitwestrock.com/
 - Headquarters: Beech Hill, Clonskeagh, Dublin 4, D04 N2R2, Ireland
 - Country: Ireland
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-29`
 - Product range: Paper-based packaging, including corrugated containers, consumer packaging, solidboard, kraft paper, paper sacks, and bag-in-box
 - Brands named by the source: Smurfit Westrock
@@ -305,10 +369,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-016 — HABA Group B.V. & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: HABA states production of wooden toys and sale through selected specialist retailers. Direct ordering by a new reseller was not stated.
 - Website: https://www.haba-play.com/
 - Headquarters: August-Grosch-Str. 28-38, 96476 Bad Rodach, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-17`, `cat-18`, `cat-47`
 - Product range: Baby and toddler toys, building blocks, games, outdoor play, and products for play, education, and family facilities
 - Brands named by the source: HABA
@@ -325,10 +393,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-017 — Henkel AG & Co. KGaA
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Henkel states manufacture of adhesives, laundry, and hair brands. A public reseller account was not stated.
 - Website: https://www.henkel.com/
 - Headquarters: Henkelstraße 67, 40589 Düsseldorf, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-02`, `cat-03`, `cat-21`, `cat-44`
 - Product range: Adhesives, sealants and coatings, laundry and home care, and hair care
 - Brands named by the source: Loctite, Technomelt, Bonderite, Teroson, Aquence, Pritt, Ceresit, Pattex, Persil, Schwarzkopf, Syoss
@@ -345,10 +417,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-018 — Eppendorf SE
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Eppendorf states laboratory equipment manufacture. Distributor or direct-order terms were not stated.
 - Website: https://www.eppendorf.com/
 - Headquarters: Barkhausenweg 1, 22339 Hamburg, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `prop-cat-58`
 - Product range: Laboratory instruments and consumables, including pipettes, pipette tips, centrifuges, mixers, ultra-low temperature freezers, and bioreactors
 - Brands named by the source: Eppendorf
@@ -365,10 +441,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-019 — ANDREAS STIHL AG & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: STIHL states its own plants. Authorized-dealer rules were not reviewed, so direct sale and a dealer program stay unknown.
 - Website: https://www.stihl.com/
 - Headquarters: Badstraße 115, 71336 Waiblingen, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-07`, `cat-20`
 - Product range: Outdoor power tools for professional applications, produced in Germany
 - Brands named by the source: STIHL
@@ -385,10 +465,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-020 — SMA Solar Technology AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: SMA states energy-system manufacture and sales subsidiaries. Installer and reseller terms were not reviewed.
 - Website: https://www.sma.de/
 - Headquarters: Sonnenallee 1, 34266 Niestetal, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-40`
 - Product range: Systems for generating, storing, and using energy
 - Brands named by the source: SMA
@@ -405,10 +489,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-021 — RATIONAL AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: RATIONAL states production of its cooking systems. Dealer eligibility was not confirmed.
 - Website: https://www.rational-online.com/
 - Headquarters: Siegfried-Meister-Straße 1, 86899 Landsberg am Lech, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-24`, `prop-cat-56`
 - Product range: Combi ovens and complementary commercial cooking appliances, accessories, care products, and spare parts
 - Brands named by the source: RATIONAL, iCombi, iVario
@@ -425,10 +513,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-022 — KNIPEX-Werk C. Gustav Putsch KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: KNIPEX states that it manufactures pliers in Wuppertal. A wholesale account was not stated. Manufacture alone is not direct B2B supply.
 - Website: https://www.knipex.com/
 - Headquarters: Oberkamper Straße 13, 42349 Wuppertal, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-09`
 - Product range: Pliers and related tools for professional users
 - Brands named by the source: KNIPEX
@@ -445,10 +537,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-023 — Vitakraft pet care GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Vitakraft states pet-care manufacture and export. Trade-account terms were not stated.
 - Website: https://www.vitakraft.com/
 - Headquarters: Mahndorfer Heerstraße 9, 28307 Bremen, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-06`, `cat-26`
 - Product range: Pet food, snacks, toys, and care products for dogs, cats, rodents, birds, fish, turtles, and hedgehogs
 - Brands named by the source: Vitakraft
@@ -465,10 +561,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-024 — Trigema W. Grupp KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: trigema states in-house production. The public shop is a consumer shop. A trade account was not described.
 - Website: https://www.trigema.de/
 - Headquarters: Josef-Mayer-Str. 31-35, 72393 Burladingen, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-01`
 - Product range: Sports and leisurewear, and underwear, for women, men, and children. The company states that it carries out knitting, finishing, cutting, garment production, and customisation itself.
 - Brands named by the source: trigema
@@ -488,10 +588,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-025 — FALKE KGaA
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The supplier-requirements page names FALKE Strumpffabrik GmbH and FALKE Slovakia, so the group has its own hosiery production. The B2B portal lets existing dealers order and download PDF product catalogues. EDI, Excel, and XML on that requirements page are inbound formats for FALKE's suppliers, not a reseller price or stock feed.
 - Website: https://www.falke.com/
 - Headquarters: Oststraße 5, 57392 Schmallenberg, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER, WHOLESALE_B2B
 - Catalog mains: `cat-01`
 - Product range: Premium legwear. The B2B portal also lists the brands FALKE, Burlington, and ESPRIT.
 - Brands named by the source: FALKE, Burlington, ESPRIT
@@ -505,16 +609,20 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 - Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
 - Shipping and fulfillment: `UNVERIFIED` — The company describes itself as internationally active from Schmallenberg. Shipping regions were not stated on the cited pages.
 - Contact: https://www.falkeb2b.com/de/en/
-- Sources: https://www.falke.com/de_de/service/imprint/, https://www.falke.com/us_en/about-us/company/, https://www.falkeb2b.com/de/en/, https://www.falkeb2b.com/de/en/page/privacy, https://www.falkeb2b.com/de/de/account/register
-- Open questions: Does the portal expose stock and price, or only orders and PDF lookbooks? ESPRIT is listed as a portal brand. Manufacturing ownership of that brand was not stated.
+- Sources: https://www.falke.com/de_de/service/imprint/, https://www.falke.com/us_en/about-us/company/, https://www.falkeb2b.com/de/en/, https://www.falkeb2b.com/de/en/page/privacy, https://www.falkeb2b.com/de/de/account/register, https://www.falke.com/de_de/company/requirements-suppliers/
+- Open questions: Do the B2B PDF catalogues include prices or stock, or only product descriptions? The supplier-requirements EDI is inbound. Is there a separate outbound product feed?
 
 ## sup-026 — ESTELLA Ateliers – Die besondere Bettwäsche GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: ESTELLA states bedding manufacture. The cited shop is a consumer shop. Wholesale terms were not stated.
 - Website: https://www.estella.de/
 - Headquarters: Josef-Kühnl-Weg 1–3, 91413 Neustadt an der Aisch, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-42`
 - Product range: Bedding sets, fitted sheets, and other home textiles for sleep and living
 - Brands named by the source: ESTELLA
@@ -534,10 +642,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-027 — CAWÖ TEXTIL GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: CAWÖ states an integrated mill. An export contact is not a reviewed dealer program.
 - Website: https://www.cawoe.de/
 - Headquarters: Brookweg 91, 48282 Emsdetten, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-42`
 - Product range: Terry towels and bathrobes
 - Brands named by the source: Cawö
@@ -557,10 +669,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-028 — JAB JOSEF ANSTOETZ KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Company history states a wholesale fabric business and ready-made products made in Bielefeld. The headquarters showroom is described for interior-design experts and their customers. Which fabrics are bought in remains open, so distribution of other brands stays unknown.
 - Website: https://www.jab.de/
 - Headquarters: Potsdamer Straße 160, 33719 Bielefeld, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, WHOLESALE_B2B, BRAND_OWNER
 - Catalog mains: `cat-11`, `cat-42`
 - Product range: Decorative and upholstery fabrics, curtains, sun shading, carpets and rugs, wallpapers, and upholstered furniture
 - Brands named by the source: JAB ANSTOETZ, Chivasso, Carlucci, Gardisette
@@ -580,10 +696,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-029 — Birkenstock Group B.V. & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Birkenstock states its own production. Sales offices are not a reviewed reseller program.
 - Website: https://www.birkenstock-group.com/
 - Headquarters: Burg Ockenfels, 53545 Linz am Rhein, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-15`
 - Product range: Footwear. All footbeds are produced in Germany, and final assembly is stated to be in the EU.
 - Brands named by the source: BIRKENSTOCK
@@ -603,10 +723,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-030 — RICOSTA Schuhfabriken GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: RICOSTA states its own shoe plants. Trade terms were not stated.
 - Website: https://www.ricosta.de/
 - Headquarters: Dürrheimer Str. 43, 78166 Donaueschingen, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-15`
 - Product range: Children's shoes, developed in Donaueschingen and made mainly in the company's own plants
 - Brands named by the source: RICOSTA, PEPINO, QNUFFS
@@ -626,10 +750,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-031 — Deuter Sport GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: deuter states that it designs backpacks and sleeping bags and has a factory shop. The cited pages do not say the products are manufactured there, so manufacturer and direct B2B stay unknown. The earlier manufacturer type is not removed, and it is not repeated in the assessed roles.
 - Website: https://www.deuter.com/
 - Headquarters: Daimlerstraße 23, 86368 Gersthofen, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-16`, `cat-33`
 - Product range: Technical backpacks and sleeping bags
 - Brands named by the source: deuter
@@ -649,10 +777,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-032 — ORTLIEB Sportartikel GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: ORTLIEB states manufacture in Heilsbronn and international distribution partners. Partner terms were not opened, so direct ordering by Buzzard stays unknown. A partner network is not itself a product feed.
 - Website: https://www.ortlieb.com/
 - Headquarters: Rainstraße 6, 91560 Heilsbronn, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-16`, `cat-37`
 - Product range: Waterproof bags, backpacks, travel luggage, and camera bags. Waterproof products are manufactured in Heilsbronn.
 - Brands named by the source: ORTLIEB
@@ -672,10 +804,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-033 — ERCO GmbH
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: ERCO states manufacture in Lüdenscheid and independent sales organisations in about 55 countries. Appointment rules were not stated, so direct B2B ordering stays unknown.
 - Website: https://www.erco.com/
 - Headquarters: Brockhauser Weg 80-82, 58507 Lüdenscheid, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-22`
 - Product range: LED luminaires for architectural lighting, developed and manufactured in Lüdenscheid, including project-specific versions
 - Brands named by the source: ERCO
@@ -695,14 +831,18 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-034 — TRILUX GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: TRILUX states plants in Arnsberg, Zaragoza, and Świdnik, and an in-house manufactory that produces project luminaires from a quantity of one for project developers, architects, and lighting planners. This is direct project supply. A stocked reseller price file was not found. BIM data sets are planning data, not a commercial feed.
 - Website: https://www.trilux.com/
 - Headquarters: Heidestraße 4, 59759 Arnsberg, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-22`
 - Product range: Professional lighting, including configurable LED systems for offices and other applications
 - Brands named by the source: TRILUX
-- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- B2B requirements: `PARTIALLY_VERIFIED` — TRILUX states project-specific manufacture and supply for professional project customers. A general reseller registration was not found.
 - Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
 - Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
 - Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
@@ -712,16 +852,20 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 - Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
 - Shipping and fulfillment: `PARTIALLY_VERIFIED` — The company describes itself as a leading supplier in the European lighting market, with its head office in Arnsberg. Country-by-country shipping was not extracted.
 - Contact: https://www.trilux.com/en/footer/legal-notice
-- Sources: https://www.trilux.com/en/footer/legal-notice, https://www.trilux.com/en/company/trilux/about-trilux/about-trilux, https://www.trilux.com/de/
-- Open questions: A dealer login or product-data file was not found on the cited pages.
+- Sources: https://www.trilux.com/en/footer/legal-notice, https://www.trilux.com/en/company/trilux/about-trilux/about-trilux, https://www.trilux.com/de/, https://www.trilux.com/en/company/sustainability/circular-economy/production-processes, https://www.trilux.com/en/applications/architectural/architectural
+- Open questions: Is project supply open to a reseller, or only to a specified project customer?
 
 ## sup-035 — Geberit AG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Geberit states production plants and sanitary products. The selling path for a reseller was not stated.
 - Website: https://www.geberit.com/
 - Headquarters: Schachenstrasse 77, 8645 Rapperswil-Jona, Switzerland
 - Country: Switzerland
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-23`
 - Product range: Sanitary technology and bathroom ceramics
 - Brands named by the source: Geberit
@@ -741,10 +885,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-036 — Hansgrohe SE
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Hansgrohe states faucet and shower production. Wholesale terms were not stated. A spare-parts contact is not a reseller file.
 - Website: https://www.hansgrohe.com/
 - Headquarters: Klaus-Grohe-Straße 5-9, 77761 Schiltach, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER, BRAND_OWNER
 - Catalog mains: `cat-23`, `cat-24`
 - Product range: Faucets, showers, and shower systems for bathrooms and kitchens
 - Brands named by the source: hansgrohe, AXOR
@@ -764,10 +912,14 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 ## sup-037 — Viega GmbH & Co. KG
 
 - Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Viega states its own production and publishes a product catalogue PDF. The PDF is not a price list, stock feed, or proof that a reseller can order directly.
 - Website: https://www.viega.com/
 - Headquarters: Viega Platz 1, 57439 Attendorn, Germany
 - Country: Germany
-- Supplier type: MANUFACTURER
 - Catalog mains: `cat-23`
 - Product range: Installation technology: pipeline systems, pre-wall systems, and drainage technology. The company states more than 17,000 products and systems.
 - Brands named by the source: Viega
@@ -783,3 +935,57 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 - Contact: https://www.viega.com/en/meta/footer/imprint.html
 - Sources: https://www.viega.com/en/meta/footer/imprint.html, https://www.viega.com/en/company.html, https://www.viega.com.au/content/dam/viegadm/download-assets/en_au/Viega-AU-K-2025-complete.pdf
 - Open questions: Confirm whether the European range has an equivalent public file and whether prices are issued only to trade accounts.
+
+## sup-038 — Strauss Deutschland GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `false`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Strauss states its own CI factories in Schlüchtern and Chattogram for small series and customised workwear, and says more than 90 percent of manufacturing is at partner businesses. It also sells directly to B2B customers through e-commerce and catalogues. It explicitly does not offer a separate reseller discount. No API, XML, CSV, or EDI product feed was stated.
+- Website: https://www.strauss.com/
+- Headquarters: Frankfurter Straße 98-108, 63599 Biebergemünd, Germany
+- Country: Germany
+- Catalog mains: `cat-01`, `cat-08`, `cat-15`
+- Product range: Workwear, utility gear, and personal protective equipment. The social report also names customising of safety shoes at the CI Factory in Schlüchtern. The social report names the e.s.botanica collection.
+- Brands named by the source: Strauss
+- B2B requirements: `PARTIALLY_VERIFIED` — The 2024 social report states B2B customers in skilled trades, industry, and services, plus B2C. B2B terms say products are ordered for an independent professional activity. The help page states that no separate dealer or reseller discount is offered.
+- Dealer or wholesale program: `NOT_AVAILABLE` — The official help page states that Strauss does not offer special dealer or reseller discounts. Quantity prices apply to B2B and B2C customers alike.
+- Product catalog: `VERIFIED` — The social report lists a catalogue among the sales channels, and the help page says prices are printed in catalogues and shown in the online shop.
+- Reseller file: `UNVERIFIED` — A machine-readable reseller price or stock file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI product feed for resellers was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The social report names logistics in Biebergemünd and Schlüchtern, subsidiaries in Europe and worldwide, and B2B delivery terms that name free shipping inside Europe above 150 euro excluding VAT, with non-EU countries excluded. A Buzzard lane was not agreed.
+- Contact: https://www.strauss.com/de/de/Rechtliches/Impressum
+- Sources: https://www.strauss.com/de/de/Rechtliches/Impressum, https://www.strauss.com/de/de/Rechtliches/AGB/B2B/B2B_Print, https://help.strauss.de/hc/de/articles/48741255449105-Welche-Preisvorteile-haben-B2B-und-B2C-Kunden-Wiederverk%C3%A4ufer-und-H%C3%A4ndler-bei-STRAUSS, https://cdn.strauss.com/de/assets/mf/images/Save/documents/0000007374.mobile.de/Sozialbericht_311456-2_639020711084476273.pdf?fileName=Social_Report_2024.pdf
+- Open questions: Most manufacturing is at partner businesses. Which articles are made in the two CI factories? The published catalogue prices are shop prices, not a confirmed reseller data file.
+
+## sup-039 — Mascot International GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `unknown`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: mascot.de states own SA8000-certified factories in Vietnam and Laos and sells to business customers with net prices and logo finishing. A machine-readable feed and a separate dealer program were not stated.
+- Website: https://mascot.de/
+- Headquarters: Neustadt 10, 24939 Flensburg, Germany
+- Country: Germany
+- Catalog mains: `cat-01`, `cat-08`, `cat-15`
+- Product range: Workwear and safety shoes for skilled trades, construction, industry, and logistics. The majority of products are stated to be made in the company's own factories in Vietnam and Laos.
+- Brands named by the source: MASCOT
+- B2B requirements: `PARTIALLY_VERIFIED` — mascot.de presents workwear to companies, shows prices excluding VAT, and states delivery with printing or embroidery.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer-registration program was not described on the cited page.
+- Product catalog: `PARTIALLY_VERIFIED` — The company site states more than 900 products and more than 41,000 article numbers, with prices excluding VAT. A separate reseller file was not linked.
+- Reseller file: `UNVERIFIED` — A machine-readable reseller price or stock file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI product feed for resellers was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The German company is in Flensburg. Own factories are stated in Vietnam and Laos. Shipping countries were not listed.
+- Contact: https://mascot.de/
+- Sources: https://mascot.de/
+- Open questions: The page says MASCOT is a Danish family company and names the German GmbH. The contracting entity for a given country was not separated. A dealer login separate from the public shop was not found.

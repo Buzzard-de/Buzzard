@@ -6,20 +6,20 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 
 | Catalog id | Family | Candidates |
 | --- | --- | --- |
-| cat-01 | Textiles and apparel | sup-024 trigema, sup-025 FALKE |
+| cat-01 | Textiles and apparel | sup-024 trigema, sup-025 FALKE, sup-038 Strauss, sup-039 MASCOT |
 | cat-02 | Cosmetics and personal care, hair only | sup-017 Henkel |
 | cat-03 | Cleaning | sup-004 Lyreco, sup-005 RAJA, sup-010 Kärcher, sup-017 Henkel |
 | cat-04 | Office, school, and stationery | sup-004 Lyreco, sup-005 RAJA |
 | cat-05 | Automotive | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL |
 | cat-06 | Pets | sup-023 Vitakraft |
 | cat-07 | Garden | sup-009 Bosch, sup-019 STIHL |
-| cat-08 | Workwear and safety | sup-002 Hoffmann, sup-004 Lyreco, sup-005 RAJA, sup-012 uvex |
+| cat-08 | Workwear and safety | sup-002 Hoffmann, sup-004 Lyreco, sup-005 RAJA, sup-012 uvex, sup-038 Strauss, sup-039 MASCOT |
 | cat-09 | Tools and workshop | sup-001 Würth, sup-002 Hoffmann, sup-009 Bosch, sup-022 KNIPEX |
 | cat-11 | Furniture | sup-004 Lyreco, sup-005 RAJA, sup-028 JAB ANSTOETZ |
 | cat-12 | Electronics | sup-006 TD SYNNEX, sup-007 ALSO |
 | cat-13 | Appliances | sup-009 Bosch, sup-010 Kärcher, sup-011 BSH |
 | cat-14 | Sport | sup-012 uvex |
-| cat-15 | Footwear | sup-029 BIRKENSTOCK, sup-030 RICOSTA |
+| cat-15 | Footwear | sup-029 BIRKENSTOCK, sup-030 RICOSTA, sup-038 Strauss, sup-039 MASCOT |
 | cat-16 | Bags and luggage | sup-031 deuter, sup-032 ORTLIEB |
 | cat-17 | Baby, toys only | sup-016 HABA |
 | cat-18 | Toys and games | sup-016 HABA |

@@ -8,5 +8,8 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_REGISTRY.json` — machine-readable registry
 - `COVERAGE_REPORT.md` — progress, including pull requests #520 and #521
 - `BATCH_2_REPORT.md` — apparel, textiles, footwear, bags, lighting, and sanitary
+- `DUAL_ROLE_CLASSIFICATION.md` — manufacturer and direct B2B reassessment
+- `DUAL_ROLE_SHORTLIST.md` — companies that both manufacture and sell direct to businesses
+- `BATCH_3_REPORT.md` — dual-role pass
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 37,
+    "candidates": 39,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 37,
+    "PARTIALLY_VERIFIED": 39,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -46,8 +46,8 @@
         "Würth"
       ],
       "b2bRequirements": {
-        "status": "UNVERIFIED",
-        "detail": "The company page describes development, production, and sale. Account rules were not stated."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The Würth Line states production and sale for customers in the skilled trades and industry, through shops, field sales, an online shop, and e-procurement. Account steps for a new reseller were not published on the cited pages."
       },
       "dropshipping": {
         "status": "UNVERIFIED",
@@ -73,14 +73,44 @@
       "sourceUrls": [
         "https://www.wuerth.com/wuerth-group/Company/Company.php",
         "https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php",
-        "https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php"
+        "https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php",
+        "https://www.wuerth.com/wuerth-group/Company/Operational-units/Overview-Divisions.php"
       ],
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Which legal entity would contract outside Germany?",
-        "Is a product file offered to resellers?"
-      ]
+        "Is a product file offered to resellers, and does e-procurement use a named protocol?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.wuerth.com/wuerth-group/Company/Company.php",
+          "https://www.wuerth.com/wuerth-gruppe/Rechtliches/Impressum.php",
+          "https://www.wuerth.com/wuerth-group/Company/W%C3%BCrth-worldwide/W%C3%BCrth-worldwide.php",
+          "https://www.wuerth.com/wuerth-group/Company/Operational-units/Overview-Divisions.php"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The Würth Line page states production and sale of fastening and assembly materials for skilled trades and industry, and names the online shop, the Würth App, and e-procurement. Those channels are not described as an API, XML, CSV, or EDI product feed. Whether products outside the in-house range are other companies' brands was not stated."
+      }
     },
     {
       "id": "sup-002",
@@ -108,7 +138,7 @@
       ],
       "b2bRequirements": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "The company describes industrial customers and technical consulting. The registration steps were not published on the cited pages."
+        "detail": "The fact sheet states technical consulting and sale to industrial customers, including manufacture of GARANT and HOLEX and sale of more than 500 brands. Registration steps were not published on the cited pages."
       },
       "dropshipping": {
         "status": "UNVERIFIED",
@@ -139,9 +169,44 @@
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
-        "What does the named e-business service actually exchange?",
-        "Are GARANT and HOLEX made by Hoffmann, and which other brands are only resold?"
-      ]
+        "What does the named e-business service actually exchange?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/ueber-uns/e/63555/",
+          "https://www.hoffmann-group.com/DE/de/hom/hoffmann-group/impressum/e/116046/",
+          "https://assets.hoffmann-group.com/media/de/downloads_1/HoffmannGroupFactsheetENG.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The official fact sheet states manufacture of GARANT and HOLEX products and sale of tools to industrial customers. It also states more than 120,000 catalogue items from more than 500 brands. A reseller data-file format and a dealer-login protocol were not stated."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The fact sheet states more than 120,000 catalogue items. A downloadable reseller price file was not linked."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "Industrial customers are stated. A separate dealer-registration program was not described."
+      }
     },
     {
       "id": "sup-003",
@@ -196,7 +261,33 @@
       "openQuestions": [
         "An older strategy page still says Warsaw. The 1 December 2025 registration notice is the address used here.",
         "Which brands are authorized, and is a reseller file available?"
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "IMPORTER_EXPORTER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://inwestor.intercars.com/en/structure-of-the-capital-group/",
+          "https://inwestor.intercars.com/en/current-report/registration-of-amendments-to-inter-cars-articles-of-association-and-new-registered-office-address/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Investor pages state import and distribution of spare parts. That is a business supply model. Own manufacture, the brands distributed, and a reseller file were not stated."
+      }
     },
     {
       "id": "sup-004",
@@ -257,7 +348,34 @@
       "openQuestions": [
         "Furniture here is workplace furniture, not a full home-furniture range.",
         "Coffee and catering need the food approval before any listing."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.lyreco.com/group/",
+          "https://www.lyreco.com/group/contacts",
+          "https://www.lyreco.com/group/ce/en/lyreco-privacy-policy",
+          "https://www.lyreco.com/group/ce/system/files/media-files/2024-01/Lyreco%20Company%20Fact%20Sheet_A4%20.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The privacy policy states that Lyreco supplies companies in business-to-business relationships. Own manufacture was not stated, so the manufacturer fields stay unknown."
+      }
     },
     {
       "id": "sup-005",
@@ -316,7 +434,33 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "The progress report is a company PDF. Confirm the current stock figure before any commercial use."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.raja-group.com/en/contact-us",
+          "https://www.rajapack.co.uk/about-us/our-presence-in-europe_cms_000019.html",
+          "https://www.raja-group.com/system/files/press_files/CoP_2026%20version%20finale_signee_23102026%20EN.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The group describes business customers from tradespeople to international companies. Own manufacture was not stated."
+      }
     },
     {
       "id": "sup-006",
@@ -373,7 +517,33 @@
       "openQuestions": [
         "About 2,500 OEMs are mentioned. Individual brand authorization was not checked.",
         "Retail customers are part of the model. Buzzard still needs a reseller agreement, not a marketplace scrape."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "AUTHORIZED_DISTRIBUTOR"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.tdsynnex.com/us/en/contact-us.html",
+          "https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/snx-20251130.htm"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The Form 10-K describes an IT distributor whose customers include resellers and names about 2,500 OEMs. It does not say the company manufactures those products. No product-feed protocol was extracted."
+      }
     },
     {
       "id": "sup-007",
@@ -432,7 +602,34 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Confirm whether myStore or the partner integration exposes stock and price before calling it a feed."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "AUTHORIZED_DISTRIBUTOR"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.also.com/ec/cms5/en_6000/6000/index.jsp",
+          "https://www.also.com/ec/cms5/en_6000/6000_ir/",
+          "https://www.also.com/ec/cms5/en_6000/6000_ir/legal/imprint/index.jsp"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The company addresses IT partners and a partner webshop. The shop protocol, stock fields, and whether ALSO manufactures products were not stated."
+      }
     },
     {
       "id": "sup-008",
@@ -492,7 +689,33 @@
       "openQuestions": [
         "Crop protection, feed, and food trading need a separate compliance decision.",
         "Equipment brands sold by BayWa were not listed from these pages."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.baywa.com/en/investor-relations/corporate-profile/corporate-profile",
+          "https://www.baywa.com/en/about/agriculture-nutrition/agriculture-nutrition",
+          "https://www.baywa.com/en/imprint"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The corporate profile describes trade with agriculture, construction, and energy. Own manufacture was not stated."
+      }
     },
     {
       "id": "sup-009",
@@ -554,7 +777,32 @@
       "openQuestions": [
         "Home appliances are also made by BSH, recorded separately.",
         "Building automation is named. A smart-home catalog was not reviewed."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.bosch.com/faq/",
+          "https://www.bosch-mobility.com/en/company/company-information/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Bosch describes its own business sectors, including products it makes. The cited supply-chain portal is for companies that supply Bosch. A reseller account for buying from Bosch was not found, so direct B2B supply stays unknown."
+      }
     },
     {
       "id": "sup-010",
@@ -610,7 +858,32 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Separate professional and consumer ranges before mapping subcategories."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.kaercher.com/int/inside-kaercher/company.html",
+          "https://www.kaercher.com/int/inside-kaercher/company/legal/imprint.html"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Kärcher states that it makes cleaning equipment. A dealer search is linked, and its terms were not opened, so a dealer program and direct ordering stay unknown."
+      }
     },
     {
       "id": "sup-011",
@@ -671,7 +944,33 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Confirm which brand licenses allow third-party resale."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.bsh-group.com/about-bsh/company-portrait/",
+          "https://www.bsh-group.com/about-bsh/bsh-worldwide/",
+          "https://www.bsh-group.com/legal-notice/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "BSH states factories and appliance brands. Reseller terms were not stated."
+      }
     },
     {
       "id": "sup-012",
@@ -737,7 +1036,33 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Filtral and Primetta are eyewear brands on the company page. Prescription fulfillment and contact lenses were not offered there."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.uvex-group.com/en/company/",
+          "https://www.uvex-group.com/en/imprint/",
+          "https://www.uvex-safety.co.uk/en/about-uvex/who-we-are/locations/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "uvex states production and sales locations and its own brands. Trade-account rules were not stated."
+      }
     },
     {
       "id": "sup-013",
@@ -794,7 +1119,33 @@
       "openQuestions": [
         "Alcohol and other regulated food were not itemized.",
         "Customer eligibility is a commercial approval, not a catalog decision."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://company.metroag.de/",
+          "https://www.metroag.de/en/imprint"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "METRO states that its customers are professional HoReCa businesses and traders. The pages do not state that METRO manufactures the goods it sells."
+      }
     },
     {
       "id": "sup-014",
@@ -849,7 +1200,31 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Water and industrial filters may fit later categories after the product list is reviewed."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.mann-hummel.com/en/imprint.html",
+          "https://www.mann-hummel.com/en-us.html"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "MANN+HUMMEL states filtration manufacture. A direct reseller account was not stated."
+      }
     },
     {
       "id": "sup-015",
@@ -903,7 +1278,31 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Smurfit Kappa is now part of Smurfit Westrock. Use the combined company name."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.smurfitwestrock.com/locations/ireland",
+          "https://www.sec.gov/Archives/edgar/data/2005951/000162828026012555/smur-20251231.htm"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Smurfit Westrock states paper-based packaging manufacture. Direct order terms for a reseller were not stated."
+      }
     },
     {
       "id": "sup-016",
@@ -962,7 +1361,33 @@
       "openQuestions": [
         "Clothing and furniture are named at group level. Those ranges were not itemized.",
         "Education mapping to cat-47 is only as broad as the company wording."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.haba-play.com/en-de/s/about-haba",
+          "https://habermaass.de/en/unser-unternehmen",
+          "https://habermaass.de/de/impressum"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "HABA states production of wooden toys and sale through selected specialist retailers. Direct ordering by a new reseller was not stated."
+      }
     },
     {
       "id": "sup-017",
@@ -1031,7 +1456,33 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Hair and laundry brands are not a full cosmetics or professional-cleaning catalog."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.henkel.com/company/locations",
+          "https://www.henkel.com/our-businesses",
+          "https://www.henkel.com/press-and-media/facts-and-figures/company-profile"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Henkel states manufacture of adhesives, laundry, and hair brands. A public reseller account was not stated."
+      }
     },
     {
       "id": "sup-018",
@@ -1085,7 +1536,31 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Bioreactors and freezers stay in the non-medical laboratory proposal. Clinical claims are out of scope."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://corporate.eppendorf.com/en/imprint",
+          "https://www.eppendorf.com/us-en/company-careers/about-us/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Eppendorf states laboratory equipment manufacture. Distributor or direct-order terms were not stated."
+      }
     },
     {
       "id": "sup-019",
@@ -1141,7 +1616,32 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Confirm whether dealers are exclusive before treating STIHL as an open wholesale source."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.stihl.com/en/legal-notice",
+          "https://corporate.stihl.com/en/about-stihl/production-sales/stihl-germany"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "STIHL states its own plants. Authorized-dealer rules were not reviewed, so direct sale and a dealer program stay unknown."
+      }
     },
     {
       "id": "sup-020",
@@ -1195,7 +1695,31 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Inverters and storage need electrical-compliance review before a catalog leaf is attached."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.sma.de/en/company/about-sma",
+          "https://www.sma.de/information-for-apps/en-en-imprint.html"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "SMA states energy-system manufacture and sales subsidiaries. Installer and reseller terms were not reviewed."
+      }
     },
     {
       "id": "sup-021",
@@ -1252,7 +1776,31 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Confirm dealer eligibility before listing commercial kitchen equipment."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://portal.rational-online.com/fs4p/en/footernavigation/impressum/impressum.php",
+          "https://www.rational-online.com/media/investor-relations/modern-slavery/erklaerung-zum-modern-slavery-act-2025-englisch.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "RATIONAL states production of its cooking systems. Dealer eligibility was not confirmed."
+      }
     },
     {
       "id": "sup-022",
@@ -1307,7 +1855,32 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Confirm the distributor path for each country. The factory does not by itself offer an open wholesale account."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.knipex.com/imprint",
+          "https://www.knipex.com/company/about-us",
+          "https://www.knipex.com/company/knipex-group"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "KNIPEX states that it manufactures pliers in Wuppertal. A wholesale account was not stated. Manufacture alone is not direct B2B supply."
+      }
     },
     {
       "id": "sup-023",
@@ -1364,7 +1937,33 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Pet-food claims remain on the catalog approval list. Live animals are not part of this range."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.vitakraft.com/en/about-us",
+          "https://www.vitakraft.com/en/imprint",
+          "https://www.vitakraft.com/en/locations"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Vitakraft states pet-care manufacture and export. Trade-account terms were not stated."
+      }
     },
     {
       "b2bRequirements": {
@@ -1432,7 +2031,32 @@
       ],
       "openQuestions": [
         "The public site is a consumer shop. A trade account was not described."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.trigema.de/en/customer-service/legal/imprint/",
+          "https://www.trigema.de/en/unternehmen/ueber-uns/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "trigema states in-house production. The public shop is a consumer shop. A trade account was not described."
+      }
     },
     {
       "b2bRequirements": {
@@ -1502,12 +2126,44 @@
         "https://www.falke.com/us_en/about-us/company/",
         "https://www.falkeb2b.com/de/en/",
         "https://www.falkeb2b.com/de/en/page/privacy",
-        "https://www.falkeb2b.com/de/de/account/register"
+        "https://www.falkeb2b.com/de/de/account/register",
+        "https://www.falke.com/de_de/company/requirements-suppliers/"
       ],
       "openQuestions": [
-        "Does the portal expose stock and price, or only orders and PDF lookbooks?",
-        "ESPRIT is listed as a portal brand. Manufacturing ownership of that brand was not stated."
-      ]
+        "Do the B2B PDF catalogues include prices or stock, or only product descriptions?",
+        "The supplier-requirements EDI is inbound. Is there a separate outbound product feed?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.falke.com/de_de/service/imprint/",
+          "https://www.falke.com/us_en/about-us/company/",
+          "https://www.falkeb2b.com/de/en/",
+          "https://www.falkeb2b.com/de/en/page/privacy",
+          "https://www.falkeb2b.com/de/de/account/register",
+          "https://www.falke.com/de_de/company/requirements-suppliers/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The supplier-requirements page names FALKE Strumpffabrik GmbH and FALKE Slovakia, so the group has its own hosiery production. The B2B portal lets existing dealers order and download PDF product catalogues. EDI, Excel, and XML on that requirements page are inbound formats for FALKE's suppliers, not a reseller price or stock feed."
+      }
     },
     {
       "b2bRequirements": {
@@ -1575,7 +2231,32 @@
       ],
       "openQuestions": [
         "The cited pages describe a consumer shop and factory outlet. Wholesale terms were not stated."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.estella.de/impressum/",
+          "https://www.estella.de/ueber-uns/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "ESTELLA states bedding manufacture. The cited shop is a consumer shop. Wholesale terms were not stated."
+      }
     },
     {
       "b2bRequirements": {
@@ -1644,7 +2325,33 @@
       ],
       "openQuestions": [
         "The export contact does not by itself state a reseller file or minimum order."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.cawoe.de/en/imprint/",
+          "https://www.cawoe.de/en/aboutus/",
+          "https://www.cawoe.de/kontakt/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "CAWÖ states an integrated mill. An export contact is not a reviewed dealer program."
+      }
     },
     {
       "b2bRequirements": {
@@ -1718,7 +2425,35 @@
       ],
       "openQuestions": [
         "Confirm which products are made by the group and which are bought in as wholesale fabrics."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.jab.de/us/en",
+          "https://www.jab.de/us/en/content/company-history",
+          "https://www.jab.de/us/en/retailer/jab-anstoetz-group-showroom-bielefeld"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Company history states a wholesale fabric business and ready-made products made in Bielefeld. The headquarters showroom is described for interior-design experts and their customers. Which fabrics are bought in remains open, so distribution of other brands stays unknown."
+      }
     },
     {
       "b2bRequirements": {
@@ -1787,7 +2522,33 @@
       ],
       "openQuestions": [
         "Authorized retailer rules and a product file were not on the cited pages."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.birkenstock-group.com/de/en/legal-information/",
+          "https://www.birkenstock-group.com/de/en/our-brand/production-and-manufacturing/",
+          "https://www.eqs-news.com/news/corporate/birkenstock-takes-a-step-into-bordeaux/cb66931c-86bd-4f5b-a1a5-1e23953ec69d_en"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Birkenstock states its own production. Sales offices are not a reviewed reseller program."
+      }
     },
     {
       "b2bRequirements": {
@@ -1857,7 +2618,32 @@
       ],
       "openQuestions": [
         "The cited pages are a consumer shop and company profile. Trade terms were not stated."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.ricosta.de/Impressum/",
+          "https://www.ricosta.de/Unternehmen/Unternehmen/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "RICOSTA states its own shoe plants. Trade terms were not stated."
+      }
     },
     {
       "b2bRequirements": {
@@ -1926,7 +2712,31 @@
       ],
       "openQuestions": [
         "Whether backpacks are made in Gersthofen, or only designed there, was not stated on the cited pages."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.deuter.com/de-en/legal-notice/",
+          "https://pimcore.deuter.com/deuter-master/en/deuter"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "deuter states that it designs backpacks and sleeping bags and has a factory shop. The cited pages do not say the products are manufactured there, so manufacturer and direct B2B stay unknown. The earlier manufacturer type is not removed, and it is not repeated in the assessed roles."
+      }
     },
     {
       "b2bRequirements": {
@@ -1997,7 +2807,33 @@
       "openQuestions": [
         "Camera bags cover only a small part of photo equipment.",
         "A reseller data file was not found."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://de.ortlieb.com/en/policies/legal-notice",
+          "https://de.ortlieb.com/en/pages/about-us",
+          "https://de.ortlieb.com/en/pages/contact"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "ORTLIEB states manufacture in Heilsbronn and international distribution partners. Partner terms were not opened, so direct ordering by Buzzard stays unknown. A partner network is not itself a product feed."
+      }
     },
     {
       "b2bRequirements": {
@@ -2064,12 +2900,36 @@
       ],
       "openQuestions": [
         "Project luminaires are not a stocked wholesale catalog. A price file was not found."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.erco.com/en/about-erco/",
+          "https://www.erco.com/en_us/legal-company-info/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "ERCO states manufacture in Lüdenscheid and independent sales organisations in about 55 countries. Appointment rules were not stated, so direct B2B ordering stays unknown."
+      }
     },
     {
       "b2bRequirements": {
-        "status": "UNVERIFIED",
-        "detail": "No reseller registration steps were stated on the cited pages."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "TRILUX states project-specific manufacture and supply for professional project customers. A general reseller registration was not found."
       },
       "dropshipping": {
         "status": "UNVERIFIED",
@@ -2128,11 +2988,41 @@
       "sourceUrls": [
         "https://www.trilux.com/en/footer/legal-notice",
         "https://www.trilux.com/en/company/trilux/about-trilux/about-trilux",
-        "https://www.trilux.com/de/"
+        "https://www.trilux.com/de/",
+        "https://www.trilux.com/en/company/sustainability/circular-economy/production-processes",
+        "https://www.trilux.com/en/applications/architectural/architectural"
       ],
       "openQuestions": [
-        "A dealer login or product-data file was not found on the cited pages."
-      ]
+        "Is project supply open to a reseller, or only to a specified project customer?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.trilux.com/en/footer/legal-notice",
+          "https://www.trilux.com/en/company/trilux/about-trilux/about-trilux",
+          "https://www.trilux.com/de/",
+          "https://www.trilux.com/en/company/sustainability/circular-economy/production-processes",
+          "https://www.trilux.com/en/applications/architectural/architectural"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "TRILUX states plants in Arnsberg, Zaragoza, and Świdnik, and an in-house manufactory that produces project luminaires from a quantity of one for project developers, architects, and lighting planners. This is direct project supply. A stocked reseller price file was not found. BIM data sets are planning data, not a commercial feed."
+      }
     },
     {
       "b2bRequirements": {
@@ -2201,7 +3091,32 @@
       "openQuestions": [
         "The parent company holds participations. The selling entity for a given country was not selected.",
         "No reseller file was found."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.geberit.com/en/company",
+          "https://www.geberit.com/en/contacts",
+          "https://www.geberit.com/assets/downloads/other-documents/2026/geberit-ag-articles-of-incorporation-2026.pdf?v=1788340207"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Geberit states production plants and sanitary products. The selling path for a reseller was not stated."
+      }
     },
     {
       "b2bRequirements": {
@@ -2273,7 +3188,33 @@
       "openQuestions": [
         "Kitchen faucets overlap cat-24 only for fittings, not appliances.",
         "Wholesale terms were not stated."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.hansgrohe-group.com/en/imprint",
+          "https://www.hansgrohe.com/about-us/hansgrohe-group",
+          "https://www.hansgrohe-group.com/en/about-us/group/addresses-and-route-maps"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Hansgrohe states faucet and shower production. Wholesale terms were not stated. A spare-parts contact is not a reseller file."
+      }
     },
     {
       "b2bRequirements": {
@@ -2341,7 +3282,228 @@
       ],
       "openQuestions": [
         "Confirm whether the European range has an equivalent public file and whether prices are issued only to trade accounts."
-      ]
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.viega.com/en/meta/footer/imprint.html",
+          "https://www.viega.com/en/company.html",
+          "https://www.viega.com.au/content/dam/viegadm/download-assets/en_au/Viega-AU-K-2025-complete.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Viega states its own production and publishes a product catalogue PDF. The PDF is not a price list, stock feed, or proof that a reseller can order directly."
+      }
+    },
+    {
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The 2024 social report states B2B customers in skilled trades, industry, and services, plus B2C. B2B terms say products are ordered for an independent professional activity. The help page states that no separate dealer or reseller discount is offered."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI product feed for resellers was stated."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "VERIFIED",
+        "detail": "The social report lists a catalogue among the sales channels, and the help page says prices are printed in catalogues and shown in the online shop."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A machine-readable reseller price or stock file was not found."
+      },
+      "dealerProgram": {
+        "status": "NOT_AVAILABLE",
+        "detail": "The official help page states that Strauss does not offer special dealer or reseller discounts. Quantity prices apply to B2B and B2C customers alike."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The social report names logistics in Biebergemünd and Schlüchtern, subsidiaries in Europe and worldwide, and B2B delivery terms that name free shipping inside Europe above 150 euro excluding VAT, with non-EU countries excluded. A Buzzard lane was not agreed."
+      },
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "id": "sup-038",
+      "legalName": "Strauss Deutschland GmbH & Co. KG",
+      "tradingGroup": "Strauss",
+      "website": "https://www.strauss.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Frankfurter Straße 98-108, 63599 Biebergemünd, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-01",
+        "cat-08",
+        "cat-15"
+      ],
+      "productRanges": [
+        "Workwear, utility gear, and personal protective equipment. The social report also names customising of safety shoes at the CI Factory in Schlüchtern. The social report names the e.s.botanica collection."
+      ],
+      "brands": [
+        "Strauss"
+      ],
+      "contactUrl": "https://www.strauss.com/de/de/Rechtliches/Impressum",
+      "sourceUrls": [
+        "https://www.strauss.com/de/de/Rechtliches/Impressum",
+        "https://www.strauss.com/de/de/Rechtliches/AGB/B2B/B2B_Print",
+        "https://help.strauss.de/hc/de/articles/48741255449105-Welche-Preisvorteile-haben-B2B-und-B2C-Kunden-Wiederverk%C3%A4ufer-und-H%C3%A4ndler-bei-STRAUSS",
+        "https://cdn.strauss.com/de/assets/mf/images/Save/documents/0000007374.mobile.de/Sozialbericht_311456-2_639020711084476273.pdf?fileName=Social_Report_2024.pdf"
+      ],
+      "openQuestions": [
+        "Most manufacturing is at partner businesses. Which articles are made in the two CI factories?",
+        "The published catalogue prices are shop prices, not a confirmed reseller data file."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "false",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.strauss.com/de/de/Rechtliches/Impressum",
+          "https://www.strauss.com/de/de/Rechtliches/AGB/B2B/B2B_Print",
+          "https://help.strauss.de/hc/de/articles/48741255449105-Welche-Preisvorteile-haben-B2B-und-B2C-Kunden-Wiederverk%C3%A4ufer-und-H%C3%A4ndler-bei-STRAUSS",
+          "https://cdn.strauss.com/de/assets/mf/images/Save/documents/0000007374.mobile.de/Sozialbericht_311456-2_639020711084476273.pdf?fileName=Social_Report_2024.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Strauss states its own CI factories in Schlüchtern and Chattogram for small series and customised workwear, and says more than 90 percent of manufacturing is at partner businesses. It also sells directly to B2B customers through e-commerce and catalogues. It explicitly does not offer a separate reseller discount. No API, XML, CSV, or EDI product feed was stated."
+      }
+    },
+    {
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "mascot.de presents workwear to companies, shows prices excluding VAT, and states delivery with printing or embroidery."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI product feed for resellers was stated."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company site states more than 900 products and more than 41,000 article numbers, with prices excluding VAT. A separate reseller file was not linked."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A machine-readable reseller price or stock file was not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer-registration program was not described on the cited page."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The German company is in Flensburg. Own factories are stated in Vietnam and Laos. Shipping countries were not listed."
+      },
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "id": "sup-039",
+      "legalName": "Mascot International GmbH",
+      "tradingGroup": "MASCOT",
+      "website": "https://mascot.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Neustadt 10, 24939 Flensburg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-01",
+        "cat-08",
+        "cat-15"
+      ],
+      "productRanges": [
+        "Workwear and safety shoes for skilled trades, construction, industry, and logistics. The majority of products are stated to be made in the company's own factories in Vietnam and Laos."
+      ],
+      "brands": [
+        "MASCOT"
+      ],
+      "contactUrl": "https://mascot.de/",
+      "sourceUrls": [
+        "https://mascot.de/"
+      ],
+      "openQuestions": [
+        "The page says MASCOT is a Danish family company and names the German GmbH. The contracting entity for a given country was not separated.",
+        "A dealer login separate from the public shop was not found."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://mascot.de/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "mascot.de states own SA8000-certified factories in Vietnam and Laos and sells to business customers with net prices and logo finishing. A machine-readable feed and a separate dealer program were not stated."
+      }
     }
   ],
   "batches": [
@@ -2380,6 +3542,34 @@
         "cat-22",
         "cat-23"
       ]
+    },
+    {
+      "id": 3,
+      "date": "2026-12-02",
+      "added": [
+        "sup-038",
+        "sup-039"
+      ],
+      "focus": "Reassessed all earlier candidates for manufacturer and direct B2B roles. Added two workwear companies with both roles."
     }
-  ]
+  ],
+  "roleModel": {
+    "added": "2026-12-02",
+    "values": [
+      "true",
+      "false",
+      "unknown"
+    ],
+    "rule": "unknown means the official pages reviewed did not answer the question. It is not a negative finding.",
+    "dualRoleRule": "A dual-role supplier has isManufacturer true and isDirectB2BSupplier true.",
+    "dualRoleSupplierIds": [
+      "sup-001",
+      "sup-002",
+      "sup-025",
+      "sup-028",
+      "sup-034",
+      "sup-038",
+      "sup-039"
+    ]
+  }
 }

@@ -16,9 +16,9 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 37 |
+| Supplier candidates | 39 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 37 |
+| PARTIALLY_VERIFIED | 39 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
@@ -30,11 +30,18 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 Batch 2 added 14 candidates: apparel, home textiles, footwear, bags, lighting, and sanitary. The first 23 records were kept.
 
+The dual-role pass reassessed all 37 of those records and added Strauss and MASCOT. Seven companies are both a manufacturer and a direct B2B supplier: Würth, Hoffmann, FALKE, JAB ANSTOETZ, TRILUX, Strauss, and MASCOT. The other manufacturers stay unknown on direct B2B supply. No empty sourcing main was filled by this pass.
+
 ## Confirmed catalogs and portals
 
-- FALKE KGaA, `sup-025`: official B2B portal with dealer registration, ordering, order history, and PDF product catalogues. The catalogues describe colour, size, material, and care. They are not stated to be a price or stock feed. No API, XML, CSV, or EDI method is named.
+- FALKE KGaA, `sup-025`: official B2B portal with dealer registration, ordering, order history, and PDF product catalogues. The catalogues describe colour, size, material, and care. They are not stated to be a price or stock feed. EDI on the supplier-requirements page is for companies delivering to FALKE, not a reseller feed.
+- ALSO, `sup-007`: partner webshop. The protocol was not specified.
+- Würth, `sup-001`: online shop and e-procurement for trade and industry. The protocol was not named.
+- Hoffmann, `sup-002`: more than 120,000 catalogue items, including own GARANT and HOLEX products and more than 500 other brands. A data-file format was not stated.
+- Strauss, `sup-038`: catalogues and an online shop with B2B prices. The company states that it does not offer a separate reseller discount.
+- MASCOT, `sup-039`: company shop with net prices. A reseller file was not linked.
 - Viega, `sup-037`: a public 2025/2026 product catalogue PDF with article numbers. Prices, stock, and a data feed are not in that file.
-- No other candidate in either batch has a confirmed reseller price file or a named product-data protocol. ALSO, from batch 1, still only describes a partner webshop without a protocol.
+- No candidate has a confirmed API, XML, CSV, or EDI stock-and-price feed for resellers.
 
 ## Families researched
 

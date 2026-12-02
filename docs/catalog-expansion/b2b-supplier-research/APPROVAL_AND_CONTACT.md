@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 37 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an API, XML, CSV, or EDI feed on the pages reviewed.
+All 39 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -41,5 +41,7 @@ All 37 candidates need a person before Buzzard contacts them or treats them as a
 | sup-035 | Geberit AG | Sanitary products. The country selling entity and reseller file were not selected. |
 | sup-036 | Hansgrohe SE | Bathroom and kitchen fittings. Wholesale terms were not stated. |
 | sup-037 | Viega GmbH & Co. KG | A public product catalogue PDF exists. Trade prices and a live feed were not in it. |
+| sup-038 | Strauss Deutschland GmbH & Co. KG | Direct B2B shop and own factories are public. The company says it does not offer a separate reseller discount. |
+| sup-039 | Mascot International GmbH | Own factories and a company shop with net prices are public. A separate dealer file was not found. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

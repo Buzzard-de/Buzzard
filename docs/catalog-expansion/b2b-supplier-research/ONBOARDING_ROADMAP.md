@@ -13,6 +13,10 @@ These companies already describe business customers, and their ranges cover seve
 5. RAJA Group — packaging and business supplies.
 6. ALSO Holding AG and TD SYNNEX — IT products for resellers. ALSO describes a partner webshop and shop integration. The technical interface was not specified.
 
+## Dual-role manufacturers
+
+Seven candidates both manufacture and sell to business customers: Würth, Hoffmann, FALKE, JAB ANSTOETZ, TRILUX, Strauss, and MASCOT. Hoffmann also distributes other brands. Strauss states that it does not offer a separate reseller discount, so its direct shop is not a wholesale-account program. TRILUX's confirmed path is project manufacture, not a stocked price file. None of the seven has a confirmed reseller data feed. Ask that question before any integration. The other manufacturers in the registry were not classified as direct B2B suppliers, because their pages did not say they accept those orders.
+
 ## Batch 2 — one confirmed dealer portal
 
 FALKE KGaA is the only new candidate with a public dealer ordering portal and downloadable PDF product catalogues. Those catalogues are product descriptions. They are not a confirmed price or stock feed. Viega publishes a product catalogue PDF with article numbers and no prices. The other batch-2 manufacturers still need a person to ask whether a reseller file exists. Do not open the FALKE portal or any other account from this research.

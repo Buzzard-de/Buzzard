@@ -611,3 +611,39 @@ GitHub Actions has no workflow run for `1ab755b538b13ef621088712f16d4a5ce961e9bb
 ### Status
 
 Phase 1 and Phase 32 are not marked complete. Sales stayed closed. PR #519 was not merged and nothing was deployed. The 237 totals are unchanged: A 0, B 39, C 194, D 0, E 0, F 1, G 3.
+
+## Speech-lock stability check
+
+The two remaining full-suite failures were inspected and not patched into the tree. No test assertion was weakened, no timeout was raised, and `server/lib/buzzardNative/thinking/localProcessLock.js` still defaults to `/tmp/buzzard-heavy-process.lock`. The preserved database hash is unchanged.
+
+### Root cause
+
+`speakCatalog`, `recognizeNatural`, and `measureReasoning` all take that one lock. `withHeavyProcess` waits up to 180s, then returns `PROCESS_LOCK_TIMEOUT` without running the model.
+
+- `commandCatalog` “hears the first half of the catalog without rewriting it” has a 300s test budget. In the full suite the lock wait expired first, so `speakCatalog` returned no audio and `productVoice` was undefined. The assertion `toBe(false)` failed. Alone, with the lock free, it passed in 29.2s and again in 30.2s.
+- `councilSystem` “measures Turkish, German, and English reasoning without hiding failed checks” runs 21 local model calls. Its test budget is 180s, the same as one lock wait. In the full suite the runner killed it at 180s while the shared lock was still held elsewhere. Alone it passed in 48.4s and again in 40.4s.
+
+### Isolation attempt
+
+A private `BUZZARD_HEAVY_PROCESS_LOCK` was tried for these two files only. The default lock path was not edited.
+
+| Run | commandCatalog first half | councilSystem language measurement | Time (Europe/Berlin) |
+| --- | --- | --- | --- |
+| Each file alone | passed, 30.2s | passed, 40.4s | 19:23 |
+| Both together, a different lock file per file | passed, 134.9s | passed, 164.9s | 19:24 |
+| Both together, one side lock shared by the two files | passed, 29.6s | passed, 68.4s | 19:27 |
+
+Separate lock files let Piper and Llama run at the same time. The language measurement used 164.9s of its 180s budget. One shared side lock brought the pair back under the budgets when nothing else was heavy.
+
+The full suite with that side lock was started at 19:28 in a detached checkout of `3563a65e` that did not contain `buzzard.db`. It was stopped after the target measurement and two neighboring speech tests had already failed. There is no completed pass count for that run.
+
+- `councilSystem` measurement timed out at 180s.
+- `antaliaCommands` “hears the first Antalia commands” timed out at 120s.
+- `antaliaCommands` “rejects an unclear Antalia command” timed out at 120s.
+- `councilSystem` “runs Süleyman's task” timed out at 60s.
+
+Those Antalia tests had passed in the previous full suite, when every heavy job used the single lock. Moving these two files off that lock left Llama and Piper running beside the jobs that still hold `/tmp/buzzard-heavy-process.lock`, and the other speech tests no longer finished inside their existing budgets. The side-lock edit was reverted. No test file remains changed.
+
+### Result
+
+The full suite’s last completed result is still the 19:06–19:12 run: 2327 passed, 2 failed, 1 skipped, exit 1. Phase 1 and Phase 32 stay incomplete. The 237 totals stay A 0, B 39, C 194, D 0, E 0, F 1, G 3. Lint, type check, and build were not re-run, because no code change was kept. This report commit is not a green CI result for the two speech tests.

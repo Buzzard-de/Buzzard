@@ -646,7 +646,7 @@ Those Antalia tests had passed in the previous full suite, when every heavy job 
 
 ### Result
 
-The full suite’s last completed result is still the 19:06–19:12 run: 2327 passed, 2 failed, 1 skipped, exit 1. Phase 1 and Phase 32 stay incomplete. The 237 totals stay A 0, B 39, C 194, D 0, E 0, F 1, G 3. Lint, type check, and build were not re-run locally after the reverted lock trial, because no code change was kept.
+The 19:06–19:12 single-pool run remains 2327 passed, 2 failed, 1 skipped, exit 1. The later two-process run is recorded below and exits 0. Phase 1 and Phase 32 stay incomplete. The 237 totals stay A 0, B 39, C 194, D 0, E 0, F 1, G 3. Lint, type check, and build were not re-run locally after the reverted lock trial, because no code change was kept.
 
 ### CI for `3563a65e`
 
@@ -688,4 +688,6 @@ Phase 32 stays incomplete. This is a new two-process sequence. It does not chang
 
 `npm run lint` exit 0. `npx tsc --noEmit` exit 0. `npx next build` exit 0, 2073 static pages. Sales stayed closed. No deploy, no merge, and no live integration was enabled.
 
-The coordination code is `60c7709465c745fedba4d5feaaa50153659e877e`. The commit that names that code is `5403ec4601e2a19ebc7bd78b90c268626f4de43b`. Quality on `3563a65e` is not a result for this change. The quality workflow counts only when it succeeds on the commit that contains this paragraph.
+The coordination code is `60c7709465c745fedba4d5feaaa50153659e877e`. The branch head that contains this record is the commit that follows `6c3503659dbaaa425af5ea706871ebdda31ee05e`.
+
+Checked at 2 December 2026, 20:05 Europe/Berlin: GitHub Actions has no `quality` run for `60c77094`, `5403ec46`, or `6c3503659dbaaa425af5ea706871ebdda31ee05e`. The CI workflow is still active, and the last `quality` success on this branch remains run [46938547725](https://github.com/Buzzard-de/Buzzard/actions/runs/46938547725) on `3563a65e`. That run does not cover this change. `6c350365` has Cursor and Render check suites created at 20:00 Europe/Berlin, both still `queued` with no conclusion. Those are not the quality workflow, so this change is not claimed green.

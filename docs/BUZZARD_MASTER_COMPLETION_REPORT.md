@@ -1,247 +1,482 @@
 # Buzzard master completion report
 
-Phases 33–50 were executed on `cursor/phases-33-50-completion-c293`, branched from the verified Phase 32 HEAD `e709d68e17fc0048988c81651b4b9b452f74e930`. Sales remain closed. Nothing was deployed and no pull request was merged.
+Audit only. Inspected commit `c71d0353d322125607d664e865e7d705ea595461` on `cursor/phases-33-50-completion-c293`. No application code was changed. Sales stayed closed. Nothing was deployed and no pull request was merged.
 
-Starting commit: `e709d68e17fc0048988c81651b4b9b452f74e930`. Implementation commit: `33cc20b6c6e932d7ffc6ea3a38a0792e1aa21269`. Hash record: `af43816458247ae0e72a45d3178efcaf017028fb`. Branch: `cursor/phases-33-50-completion-c293`. Pull request: #519, stacked on #518. Sales were not opened.
+## 1. Executive summary
 
-## Phase 32–50 status
+No. Phases 1 through 50 are not fully completed, integrated, and verified, even after excluding live external dependencies.
 
-| Phase | Name | Status |
+The ordered software ledger for phases 1–21 sets `completeClaim` to false on every phase. Phases 22–30 in the supplier-network log are catalogue research notes, not live integrations. Phase 31 recorded a 237-item audit on an older commit. Phase 32 recovered tests and still left a full-suite failure. Phases 33–50 added internal safety and sandbox behavior. Their application files match the tree that CI passed on `233fb7ac`, but this commit has no CI run. Live supplier, TecDoc, carrier, marketplace, payment, tax-filing, sanctions-list, TURN, and phone connections are not configured on this machine.
+
+`VERIFIED COMPLETE` is not used for any phase or any of the 237 items. A passing gate percent, a sandbox response, or an older test run is not treated as completion of this commit.
+
+## 2. Overall Phase 1–50 completion status
+
+| Band | What it is | This audit |
 | --- | --- | --- |
-| 32 | Test recovery | COMPLETE |
-| 33 | Sales, orders, and payment safety | COMPLETE |
-| 34 | CI, build, and deployment readiness | COMPLETE |
-| 35 | Supplier and OEM integrations | EXTERNAL_DEPENDENCY |
-| 36 | Product, catalogue, fitment, and GTIN quality | PARTIAL |
-| 37 | Pricing, profit, and VAT | COMPLETE |
-| 38 | Financial reconciliation and tax | PARTIAL |
-| 39 | Logistics and warehouse | EXTERNAL_DEPENDENCY |
-| 40 | Security, privacy, and compliance | PARTIAL |
-| 41 | AI orchestrator and automation | COMPLETE |
-| 42 | Voice, phone, and digital human | EXTERNAL_DEPENDENCY |
-| 43 | Storefront, mobile, and multilingual UX | Browser verified |
-| 44 | Marketplace and country readiness | PARTIAL |
-| 45 | Customer service, email, and marketing | COMPLETE |
-| 46 | Agricultural machinery category preparation | PARTIAL |
-| 47 | Readiness dashboard and data quality | COMPLETE |
-| 48 | Configuration drift, emergency stop, and recovery | PARTIAL |
-| 49 | Fraud, abuse, and anomaly detection | COMPLETE |
-| 50 | Final production readiness gate | COMPLETE as an audit. Launch is not authorized. |
-
-## Gap closure after the phases 33–50 audit
-
-This pass started from head `5b75d14999729f03a42c9c98abb36bdb5b63c8cc`. It did not repeat the Phase 33–50 implementation. Sales stayed closed. Nothing was deployed and pull requests #519, #518, and #515 were not merged.
-
-### Closed in source
-
-- Storefront category tree is registered before `/api/catalog/categories/:id`, so `GET /api/catalog/categories/tree` is reachable.
-- The TecDoc admin routes call `tecdocSandboxService`. Without `TECDOC_API_KEY` they return unavailable. They report `live: false` and `compatibilityVerified: false`. Mock rows are not written onto products.
-- The product validation pipeline rejects a record whose `ean`, `gtin`, and `ean_gtin` disagree (`IDENTIFIER_CONFLICT`). It does not pick one and continue.
-- `cat-20` and its existing child ids gain machinery attribute checks for `power_kw`, `hitch`, and `drive`. Placeholder values are rejected. No category id or name was changed.
-- `quotePrice` now calls `calculateTax` for the same amount. The recommended price is unchanged. A Germany quote at 19% matches the table. A France quote at the caller’s 19% is reported as not matching the 20% table. Both say `taxAdvice: false`.
-- A legal or privacy request sent through `SANCTIONS_SCREEN` with `requestType: "legal"` returns `HUMAN_APPROVAL_REQUIRED` and releases no customer data.
-- Deployment identity reports `salesEnabled` from `isSalesEnabled()` and reports the emergency stop. Clearing the stop does not open sales. A local drift comparison of the running commit against itself is `SYNCED`.
-- Readiness now includes carrier and TecDoc live flags. Both are false.
-
-### Tests
-
-`npx vitest run server/__tests__/gapClosure.test.mjs server/__tests__/phases33to50Integration.test.mjs server/__tests__/tecdocSandboxService.test.mjs server/__tests__/part13Foundation.test.mjs` at 22:18 Europe/Berlin on 1 December 2026: 19 passed.
-
-The storefront case started the real API on an isolated loopback port. It checked categories, the category tree, `cat-20`, search, a missing product (404), checkout readiness PASS, health with sales, marketplace, carrier, and TecDoc closed, an unauthenticated checkout attempt (401), and an unauthenticated TecDoc lookup (401).
-
-### Status that stays open
-
-| Phase | Status now | Why it is not complete |
-| --- | --- | --- |
-| 35 Supplier orders | EXTERNAL_DEPENDENCY | `submitSupplierOrder` stays disabled. Live import needs `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, and an explicit decision to set `REAL_SUPPLIER_LIVE_IMPORT=1`. None of those calls were made. |
-| 36 Catalogue, GTIN, fitment | PARTIAL | Conflict checks and machinery attributes are integrated. TecDoc still needs `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, and `TECDOC_CATALOG_COUNTRY` plus a catalog license. No live fitment was fetched or invented. |
-| 38 Tax | PARTIAL | The shared table is used by the price quote. This is not tax advice and not a certified filing integration. A professional review is still required before any country rate is treated as legal advice. |
-| 39 Carriers | EXTERNAL_DEPENDENCY | The carrier registry reports `anyLive: false`. Each carrier needs its own `CARRIER_<ID>_API_KEY`. No label or tracking call was made. |
-| 40 Security | PARTIAL | The bypass, emergency stop, and legal-request hold were tested. A full security review was not repeated. No authentication test was weakened. |
-| 42 Voice and phone | EXTERNAL_DEPENDENCY | `voiceLiveNetwork` is false. A reachable TURN server, long-term credentials, and a phone account are still absent. |
-| 43 Storefront | Browser verified | Homepage, category, product, search, cart, checkout, and `/konto/login/` were opened in Chromium at 1280×800 and 390×844. Turkish and Arabic change the login title, and Arabic sets `dir=rtl`. The unavailable account service shows the German message and creates no session. No page error and no horizontal overflow. |
-| 44 Marketplace | PARTIAL | `preflightListing` for Amazon stays `live: false` and `publishAllowed: false`. No channel credentials were used. |
-| 46 Agricultural category | PARTIAL | Attribute validation is integrated for the existing `cat-20` ids. The live display name on `main` is not copied here. A further rename still needs a human approval naming the id, both display names, and any retired level-2 id. |
-| 48 Emergency stop | PARTIAL | The stop, the recovery after clearing it, and the local drift report were verified. The running process was not compared with the Render host. |
-
-### Phase 32 carry-forward, rechecked
-
-- Phase 1 score is still 91.7 and `ok: false` because the gitignored database hash does not match. The database was not deleted or rebaselined. The same two Phase 1 tests fail. The file result was 2 failed, 14 passed.
-- The lock-release test passed alone in this run. Its full-suite timeout remains UNRESOLVED and was not raised.
-- PR #515 is open at `05023ee1` and still has no checks.
-- Integrity pack `6e9d1926` was not copied.
-- The earlier full Vitest result, 2,309 passed, 3 failed, 1 skipped, was not rerun.
-
-### Next steps
-
-1. The storefront browser pass, including login and language, is recorded below. Do not repeat it unless a storefront file changes.
-2. Obtain the named supplier, TecDoc, carrier, marketplace, and voice credentials before any live claim.
-3. Get a named approval before changing `cat-20` or any other category id.
-4. Leave the local `buzzard.db` and the blocked integrity pack untouched.
-5. Keep sales closed until an explicit launch decision.
-
-## Phase 32 closeout and remaining issues
-
-Phase 32 stays complete. It is not reopened. Recorded remainders:
-
-- Full Vitest: 2,309 passed, 3 failed, 1 skipped. The three failures are the Phase 1 score, the Phase 1 clean-checkout check, and the lock-release test under suite contention.
-- Phase 1 integrity: BLOCKED. The gitignored `buzzard.db` does not match the checkpoint. It was not deleted or rebaselined.
-- Lock-release test: UNRESOLVED under full-suite contention. It passes alone. The 200-second timeout was reverted.
-- PR #515 quality checks: UNRESOLVED. That pull request's head does not contain the pull-request workflow.
-- Integrity pack `6e9d1926`: BLOCKED. It removes the sales safety gate and was not copied.
-
-PR #518 quality check on `1c39c221` succeeded (Actions run 46740832321). PR #518 and PR #515 stay open.
-
-## What changed in source
-
-- `server/lib/salesMode.js`: `BUZZARD_SALES_GATE_BYPASS` no longer opens sales. `BUZZARD_EMERGENCY_STOP=1` forces sales closed even when the gate would be ready.
-- `server/lib/commerce/orderService.js`: persisted unpaid orders can be cancelled. The cancel is idempotent, writes an audit event, and does not capture or refund. Paid orders stay `REFUND_NOT_LIVE`.
-- `server/plugins/commerceCorePlugin.js`: `POST /api/commerce/orders/:id/cancel` requires a commerce credential.
-- `server/__tests__/adminRouteMatrix.test.mjs`: the cancel route is classified `signed-in`.
-- `server/lib/commerce/checkoutService.js`: emergency stop refuses completion before any order is created.
-- `server/lib/commerce/riskEngine.js`: checkout risk calls `fraudScreen`. A large amount is `REVIEW`. The provider stays non-live and the dry-run checkout is not newly blocked.
-- `server/lib/buzzardNative/core/specialistDispatch.js`: `STOCK_BUY` calls `buyStockBeforeOrder`. An approved dry run still purchases nothing.
-- `server/lib/commerce/taxProvider.js`: tax results say `taxAdvice: false` and `liveService: false`.
-- `server/lib/commerce/shippingProvider.js`: shipping results say `liveCarrier: false`.
-- `server/lib/masterCompletion/readiness.js` and `GET /api/health`: public readiness booleans come from the sales gate, supplier config, marketplace snapshot, held email dispatch, and voice network status. No secret or filesystem path is added.
-- `server/__tests__/phase33SalesSafety.test.mjs` and `server/__tests__/phases33to50Integration.test.mjs`.
-- `docs/buzzard-master-completion/03_PHASE_46_AGRICULTURAL_CATEGORY_PLAN.md`.
-
-## Phase evidence
-
-Times are Europe/Berlin on 1 December 2026.
-
-### Phase 33 — COMPLETE
-
-Starting point: `e709d68e`. The unit-runner bypass can no longer open sales. `POST /api/commerce/orders/:id/cancel` is the order entry point. An unpaid `DRY_RUN` order becomes `CANCELLED` with `refundIssued: false`. A second cancel is `ALREADY_CANCELLED`. A `PAID` order and a `REFUNDED` transition stay `REFUND_NOT_LIVE`. `capturePayment` stays `PAYMENT_NOT_LIVE`.
-
-Tests: `phase33SalesSafety.test.mjs`, `salesChildFlags.test.mjs`, and `items18to33Foundation.test.mjs` — 11 passed. `adminRouteMatrix.test.mjs` — 124 passed, duration 31.91s, started 21:47.
-
-### Phase 34 — COMPLETE
-
-No deploy was run. `ci.yml` still has a quality job and no deploy job. `deploy-pages.yml` sets `NEXT_PUBLIC_SALES_ENABLED` to `"0"` and does not run on pull requests. `deploy-api.yml` does not run on pull requests. The workflow assertion in `phases33to50Integration.test.mjs` passed. Existing production deploy workflows on `main` were not edited and were not executed.
-
-The quality check on head `b9a34d0cf48d1fc57a64b47795bfbce02298ca32` succeeded. Actions run 46742603207, job 142983525164, 21:52–21:55 Europe/Berlin on 1 December 2026. GitHub reported one warning: `actions/checkout@v4` and `actions/setup-node@v4` still target Node.js 20, which the runner is moving to Node.js 24. That warning did not fail the job. It was not changed here.
-
-### Phase 35 — EXTERNAL_DEPENDENCY
-
-`submitSupplierOrder` returns `supplier_order_disabled` and `supplierOrderCreated: false` before any supplier HTTP call. `resolveConfig` keeps live import off and dry-run on unless the environment says otherwise. No supplier credential was present and no live OEM response was requested. The internal refusal is verified. Live access is not claimed.
-
-### Phase 36 — PARTIAL
-
-`validateGtin("123")` and `validateGtin("")` fail, and the result has no fitment field. Existing product, supplier, and storefront quality modules already call this validator. No product, vehicle compatibility, or GTIN was invented. Duplicate detection and a full catalogue quality pass were not re-run.
-
-### Phase 37 — COMPLETE
-
-`quotePrice` stays `recommendationOnly`. With supplier cost 40, shipping 6, marketplace fee 4, and return reserve 1, `minimumPrice` is above cost. `applyPriceChange` by `pricing_ai` returns `AI_PRICE_WRITE_DENIED`. Approved pricing rules were not changed.
-
-### Phase 38 — PARTIAL
-
-`calculateTax` for Germany returns rate 19, `dryRun: true`, `taxAdvice: false`, and `liveService: false`. This is a software rate table, not tax advice and not a live tax service. Reconciliation reserves already exist in `server/lib/finance/taxReserves.js` and were not given a new live ledger.
-
-### Phase 39 — EXTERNAL_DEPENDENCY
-
-`calculateShipping` returns `shipmentCreated: false` and `liveCarrier: false`. Carrier adapters already exist and were not pointed at a live carrier. No tracking number was fabricated.
-
-### Phase 40 — PARTIAL
-
-`productionStartup.test.mjs` passed in the combined run at 21:50: authentication still refuses a missing, short, or placeholder JWT secret, a weak administrator password, and payment flags while sales are off. Sanctions screening stays `UNKNOWN` and `clear: false`. No authentication or privacy test was weakened. A new full security review was not run.
-
-### Phase 41 — COMPLETE
-
-`dispatch` for `stock_ai` / `STOCK_BUY` now calls `buyStockBeforeOrder`. Without approval the code is `HUMAN_GATE_REQUIRED`. With `humanApproved: true` the code stays `APPROVED_DRY_RUN`, `purchased` is false, and the purchase gate is `ok: false`. `remainingSoftwareGaps.test.mjs` passed after this connection.
-
-### Phase 42 — EXTERNAL_DEPENDENCY
-
-`internetCallStatus()` still reports `internet: false`. The readiness field `voiceLiveNetwork` is false. Phase 32 already classified the local loopback and the missing Pusat avatar assets. No live STT, TTS, phone, or media account was configured or simulated.
-
-### Phase 43 — UNVERIFIED
-
-No storefront, mobile, or translation file was edited. Browser verification was not run. Existing pages were left as they are, including the approved brand and language configuration.
-
-### Phase 44 — PARTIAL
-
-`snapshot()` reports 11 channels and `anyLive: false`. Every connector is sandbox. Publish stays blocked without an explicit flag and credentials. No channel was marked live. Country VAT and shipping configuration remain the dry-run providers above.
-
-### Phase 45 — COMPLETE
-
-`dispatchEmail()` returns `status: "held"` and `providerCalled: false`. `callProvider()` returns `called: false`. No customer message or campaign was sent.
-
-### Phase 46 — PARTIAL
-
-The plan is `docs/buzzard-master-completion/03_PHASE_46_AGRICULTURAL_CATEGORY_PLAN.md`. The live `cat-20` rename is already on `main`. This branch does not change category ids, retire categories, or apply a new name. Further nomenclature needs a human approval that names the id, both display names, and whether any level-2 id is retired. That approval was not present, so the phase stops there.
-
-### Phase 47 — COMPLETE
-
-`publicReadiness()` is returned by `GET /api/health` as `readiness`. It is computed from `isSalesEnabled`, the sales gate, supplier config, the marketplace snapshot, held email, and voice network status. The integration test asserts sales closed, no live marketplace, no sent email, no live voice network, and supplier dry-run. `productionStartup.test.mjs` still passed with the added field. The object does not include secrets or paths.
-
-### Phase 48 — PARTIAL
-
-`BUZZARD_EMERGENCY_STOP=1` makes `isSalesEnabled()` false and makes `completeCheckout` return `EMERGENCY_STOP` with `realMoneyMovement: false` before it reads a checkout. The default is off, so existing dry-run checkout tests are unchanged. Deployment drift remains in `server/lib/deploymentIdentity.js` and was not re-executed in this pass.
-
-### Phase 49 — COMPLETE
-
-Checkout risk calls the existing `fraudScreen`. An amount of 25000 returns `REVIEW`, `live: false`, and a signal `amount_review`. The dry-run checkout is not blocked by that signal, and payment capture remains `PAYMENT_NOT_LIVE`. No counterattack or external investigation was added.
-
-### Phase 50 — audit complete, launch not authorized
-
-The checks above were executed. The sales lock is closed. The bypass does not open it. The emergency stop closes it. No live order, payment, supplier purchase, carrier shipment, marketplace publish, or customer email was performed. Production readiness is not granted.
-
-## Integration matrix
-
-| Component | Source | Owner | Entry point | Test evidence | Status |
-| --- | --- | --- | --- | --- | --- |
-| Sales lock | `server/lib/salesMode.js`, `server/lib/salesSafetyGate.js` | Commerce safety | `isSalesEnabled` | Phase 33 tests, 11 passed | INTERNALLY_INTEGRATED. Live sales closed. |
-| Order cancel | `server/lib/commerce/orderService.js` | Order engine | `POST /api/commerce/orders/:id/cancel` | Phase 33 tests; route matrix 124 passed | INTERNALLY_INTEGRATED. No refund. |
-| Payment capture | `server/lib/commerce/paymentService.js` | Payment boundary | `capturePayment` | Phase 33 capture assertion | Fail-closed. `PAYMENT_NOT_LIVE`. |
-| Release workflows | `.github/workflows/ci.yml`, `deploy-pages.yml`, `deploy-api.yml` | CI | pull request quality job | Workflow assertion passed | Validation only. No deploy from this branch. |
-| Supplier order | `server/lib/commerce/orderService.js`, `server/lib/supplier/realSupplierConnector.js` | Supplier engine | `submitSupplierOrder` | Integration test | EXTERNAL_DEPENDENCY. |
-| GTIN check | `server/lib/supplier/supplierIdentity.js` | Catalogue quality | `validateGtin` | Invalid and empty GTIN rejected | PARTIAL. No fitment invented. |
-| Pricing quote | `server/lib/commerce/pricingIntegration.js` | Pricing engine | `quotePrice`, `applyPriceChange` | AI write denied | INTERNALLY_INTEGRATED. Rules unchanged. |
-| Tax table | `server/lib/commerce/taxProvider.js` | Tax foundation | `calculateTax` via checkout | Germany rate 19, not advice | PARTIAL. Not a live tax service. |
-| Shipping quote | `server/lib/commerce/shippingProvider.js` | Logistics | `calculateShipping` via checkout | `liveCarrier: false` | EXTERNAL_DEPENDENCY for a carrier. |
-| Startup auth | `server` production startup | Security | process boot | `productionStartup.test.mjs` passed | PARTIAL. Existing restrictions preserved. |
-| Sanctions screen | `server/lib/compliance/sanctionsAdapter.js` | Compliance | specialist `SANCTIONS_SCREEN` | `UNKNOWN`, not clear | UNVERIFIED against a live list. |
-| Stock purchase | `server/lib/buzzardNative/core/specialistDispatch.js` | AI orchestrator | `STOCK_BUY` | Approved dry run purchases nothing | INTERNALLY_INTEGRATED. |
-| Voice network | `server/lib/voice/rtcMedia.js` | Voice | `internetCallStatus` | `voiceLiveNetwork: false` | EXTERNAL_DEPENDENCY. |
-| Marketplace registry | `server/lib/marketplace/marketplaceConnectorRegistry.js` | Marketplace | `snapshot` | 11 channels, `anyLive: false` | Sandbox only. |
-| Email dispatch | `server/lib/notificationEngine.js` | Customer communication | `dispatchEmail` | Held, provider not called | INTERNALLY_INTEGRATED. No send. |
-| Readiness | `server/lib/masterCompletion/readiness.js` | Operations | `GET /api/health` | Integration test and production startup | INTERNALLY_INTEGRATED. |
-| Emergency stop | `server/lib/salesMode.js`, `checkoutService.js` | Recovery | `BUZZARD_EMERGENCY_STOP` | Completion refused | INTERNALLY_INTEGRATED. Drift check not re-run. |
-| Fraud screen | `server/lib/finance/bankingAdapter.js` | Risk | `assessCheckoutRisk` | Amount 25000 is `REVIEW` | INTERNALLY_INTEGRATED. No live provider. |
-| Agricultural categories | live `cat-20` on `main` | Catalogue | none on this branch | Plan only | BLOCKED pending human approval for any further rename. |
-
-## External dependencies and approvals
-
-- Supplier, OEM, TecDoc, carrier, marketplace publish, payment, tax-service, voice, and phone accounts are not connected.
-- Phase 46 needs a named human approval before any further category id or name change.
-- Opening sales requires the existing P0 gate, an explicit decision to set `BUZZARD_SALES_ENABLED=1`, and the absence of `BUZZARD_EMERGENCY_STOP`. This report does not do that.
-- PR #515 and PR #518 remain open and unmerged.
-
-## Production readiness
-
-Not ready to launch. The sales lock is closed. The audit found no evidence that would justify opening sales, deploying, or merging.
-
-## Remaining-gap pass
-
-This pass changed only the items the previous report still left partial or externally blocked. Sales stayed locked. No payment, order, stock purchase, or deploy was made. Category ids and names were not changed.
-
-| Gap | Result |
-| --- | --- |
-| Storefront browser | Desktop 1280×800 and mobile 390×844 were opened in Chromium against the local Next dev server. Language changed the document language to `tr`. Country changed to `FR` and back to `DE`. Search opened `/products/?q=filter`. Category `cat-20` opened as “Landwirtschaft & Agrar”. Product “Premium Bremsscheibe Testprodukt” opened. Cart and checkout showed the inquiry screen, with no checkout pay button. No page errors. On 2 December 2026, 18:00 Europe/Berlin, `/konto/login/` was opened on the same two viewports. The English browser started on “Sign in”; Turkish showed “Giriş yap”; Arabic showed “تسجيل الدخول” and `dir=rtl`. A submit with no account API showed “Kontoservice derzeit nicht erreichbar.” and stayed on the login page. Search width was 286px on desktop. The mobile form ended above the bottom bar. No page errors. |
-| Storefront layout | The header search field was 126px wide at 1280px; it now keeps at least 240px. The language selector was hidden below 767px; it is visible. The mobile category sheet was a fixed panel covering its own search and close button; the embedded sheet now stays in the menu column. |
-| Tax | `data/standard-vat.json` is the only EU standard-rate table. Checkout, cart, orders, quotes, and the market context read it. A country missing from that table is not given 19%. Germany remains 19%. France uses 20%. This is not tax advice and not a live tax service. |
-| Fitment | Normalized fitment is `verified: false`. The public compatibility response is sandbox, `live: false`. The product note does not say a part fits a vehicle unless `live` and `compatibilityVerified` are both true. |
-| Emergency stop | `startCheckout`, `validateCheckout`, `authorizePayment`, and `capturePayment` return `EMERGENCY_STOP` while the flag is set. Clearing the flag left `isSalesEnabled()` false. |
-| Marketplace | Sandbox sync rejects an invalid payload, rejects a country the channel does not list, and replays an idempotency key. `live` stays false. No marketplace account is connected: `EXTERNAL_DEPENDENCY`. |
-| Agricultural attributes | Existing `cat-20` ids gain checks for a present `pto_rpm`, `working_width_m`, or `weight_kg`. Empty values are still allowed. No id or name changed. |
-| Sanctions | A sanctions screen now returns `HUMAN_APPROVAL_REQUIRED` and releases no customer data. The screen itself stays `UNKNOWN` and `clear: false`. |
-| Supplier, carrier, voice | Readiness lists the missing env names only: `REAL_SUPPLIER_CODE`, `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, `REAL_SUPPLIER_LIVE_IMPORT`; each `CARRIER_<ID>_API_KEY`; `TURN_REACHABLE_ADDRESS`, `TURN_LONG_TERM_CREDENTIAL`, `PHONE_CARRIER_ACCOUNT`; TecDoc `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, `TECDOC_CATALOG_COUNTRY`. No live call was made. |
-
-Tests run: `gapClosure.test.mjs`, `phases33to50Integration.test.mjs`, `items89to115Commerce.test.mjs`, `phase10Integration.test.mjs`, `tecdocSandboxService.test.mjs`. 5 files, 22 tests, all passed. The browser pass is the one above, not a production build.
-
-## CI status for `df899361`
-
-Checked at 18:10 Europe/Berlin on 2 December 2026. GitHub Actions has no run for `df899361`. The latest quality run on this branch is Actions run 46751877257 on `233fb7ac`, conclusion success, created 22:42 Europe/Berlin on 1 December 2026.
-
-`df899361` changes only this report versus `233fb7ac`. The check for that file was: the diff names only this file, the diff contains no secret assignment, the report starts with its title, fenced code is balanced, and a sales-closed statement remains. Unit tests, lint, typecheck, and the production build were not repeated. Sales stay closed. Nothing was deployed and PR #519 was not merged.
+| 1–21 | Platform ledger `data/master/buzzard_ordered_phases.v1.json` | Every phase is `SOFTWARE_PARTIAL` with `completeClaim: false`. Not re-executed on this commit. |
+| 22–30 | Catalogue additions in `docs/supplier-network/Buzzard-Europe-27-Global-Supplier-Network-Master.md` | Research records. Warehouse-verified cells stay at zero. Not the same numbering as the platform ledger. |
+| 31 | 237-item audit on `205accc5` | Historical. Not a product phase and not evidence for this commit. |
+| 32 | Test recovery | Closeout says complete. The recorded full Vitest run exited 1. Not accepted as complete. |
+| 33–50 | Safety, sandbox, and readiness work on this branch | Internal code is present. Live integration is not. This commit’s CI is unverified. |
+
+Counts below use this scale:
+
+- A. Verified complete
+- B. Implemented, evidence from an older commit or a partial check
+- C. Partially implemented
+- D. Documented or researched only
+- E. Not implemented
+- F. Blocked by an external dependency
+- G. Unverified on this commit
+
+No phase is A.
+
+## 3. Phase-by-phase matrix
+
+Source files for phases 1–21 are `server/lib/platform/phase1CoreIntegrity.js` through `phase21E2eAutomation.js`. The ledger itself says a gate percent of 100 is not sufficient. This audit did not re-run those gates.
+
+| Phase | Official name | Objective | Implementation | Tests on this commit | Status | Why it is not complete |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Çekirdek sistem ve veri bütünlüğü | Core integrity | `phase1CoreIntegrity.js` exists. Ledger verified percent 74. | Not run | C | `completeClaim` false. Phase 32 still recorded score 91.7 because the gitignored database hash does not match. The database was not deleted or rebaselined. |
+| 2 | Kategori, alt kategori, özellik ve filtreler | Category infrastructure | `phase2CategoryInfrastructure.js` exists. | Not run | C | Ledger claim false. Category ids and names were not changed. |
+| 3 | Ürün oluşturma ve veri yönetimi | Product PIM | `phase3ProductPim.js` and `server/lib/pim/productCore.js` exist. | Not run | C | Ledger claim false. |
+| 4 | Tedarikçi entegrasyonları ve stok otomasyonu | Supplier automation | `phase4SupplierAutomation.js` and `realSupplierConnector.js` exist. Live fetch is refused. | Not run | F | No supplier account. `REAL_SUPPLIER_API_URL` and `REAL_SUPPLIER_API_KEY` are unset. |
+| 5 | Fiyatlandırma ve kâr motoru | Pricing | `phase5PricingProfit.js` exists. Quotes stay recommendation-only. | Not run on this commit. Ancestor tests denied an AI price write. | B | Not re-run here. Not a live price publication. |
+| 6 | Sipariş yönetimi | Orders | `phase6OrderManagement.js` and `orderService.js` exist. Unpaid dry-run cancel is local. | Not run on this commit | B | Paid refund stays `REFUND_NOT_LIVE`. |
+| 7 | Ödeme ve finans | Payments | `phase7PaymentFinance.js` and `paymentService.js` exist. Capture returns `PAYMENT_NOT_LIVE`. | Not run on this commit | F | Provider keys are unset. No money movement is implemented as live. |
+| 8 | Kargo ve lojistik | Logistics | `phase8Logistics.js` and the carrier registry exist. `anyLive` is false. | Not run on this commit | F | Each carrier needs `CARRIER_<ID>_API_KEY`. No label was bought. |
+| 9 | Tekstil AI (canlı) | Textile AI | `phase9TextileAi.js` exists. Ledger blocks `TEX_LIVE_TRYON`. | Not run | C | Live try-on is not configured. |
+| 10 | Pazaryeri otomasyonu | Marketplace | `phase10Marketplace.js` and `marketplaceConnectorRegistry.js` exist. Eleven sandbox channels, `anyLive` false. | Not run on this commit. Ancestor sandbox checks passed. | F | No channel account and no publish permission. |
+| 11 | Ürün yönetimi ve PIM (SoT) | PIM source of truth | `phase11PimSot.js` exists. Publish stays gated. | Not run | C | Production source of truth was not activated. |
+| 12 | Müşteri hizmetleri | Customer support | `phase12CustomerSupport.js` exists. Email dispatch stays held. | Not run | C | No customer message was sent. |
+| 13 | Pusat ve AI Kurmay | Pusat | `phase13Pusat.js` exists. Two approval stores remain. | Not run | C | Not one approval center. No live model call was verified. |
+| 14 | AI uzmanlık modülleri | Specialists | `phase14AiSpecialists.js` and `specialistDispatch.js` exist. Stock buy stays a dry run. | Not run on this commit | B | Approved dry run purchases nothing. |
+| 15 | Mağaza ve UX | Storefront | `phase15Storefront.js` and the Next.js storefront exist. | Browser checks were on the dev server, not on this commit’s CI. | B | `SF_LIVE_CDN` is not verified. This commit was not browser-tested again. |
+| 16 | Vergi, gümrük, yasal | Tax and legal | `phase16TaxCompliance.js`, `data/standard-vat.json`, and `taxConnect.js` exist. | Not run on this commit | F | Filing stays `TAX_CONNECT_BLOCKED`. Not tax advice. |
+| 17 | Güvenlik | Security | `phase17Security.js` exists. Sanctions stay `UNKNOWN` and release no customer data. | Not run on this commit | C | No live sanctions list. A full security review was not repeated. |
+| 18 | Pazarlama ve marka | Marketing | `phase18Marketing.js` exists. | Not run | C | Ledger verified percent 32. No campaign was sent. |
+| 19 | Yönetim ve raporlama | Admin reporting | `phase19AdminReporting.js` exists. | Not run | C | Ledger claim false. |
+| 20 | Performans ve dayanıklılık | Performance | `phase20Performance.js` exists. Ledger blocks `PERF_LOAD_TEST`. | Not run | C | Local timings are not a production load test. |
+| 21 | Uçtan uca otomasyon | End-to-end automation | `phase21E2eAutomation.js` exists. `completeClaim` false. | Not run | C | Production run is excluded. Sales stay locked. |
+| 22 | Supplier-network catalogue addition | Public manufacturer and article notes | Documented in the supplier-network master. | Not a software gate | D | Warehouse-verified cells remain zero. No live supplier API. |
+| 23 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 24 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 25 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 26 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 27 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 28 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 29 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 30 | Supplier-network catalogue addition | Same research log | Document only | Not a software gate | D | Same limit as phase 22. |
+| 31 | 237-item audit | Reconcile the checklist on `205accc5` | `docs/buzzard-phase31-audit-2026-12-01/01_ITEM_STATUS_237.json` | That audit’s tests were not repeated here | G | The file is evidence for `205accc5`, not for `c71d0353`. |
+| 32 | Test recovery | Make the suite recoverable without opening sales | Closeout `docs/buzzard-master-completion/02_PHASE_32_CLOSEOUT.md` | Full Vitest on that branch: 2309 passed, 3 failed, 1 skipped, exit 1, 1 December 2026 21:19 Europe/Berlin | C | Three failures remained: phase 1 score, phase 1 clean checkout, and lock-release under suite contention. |
+| 33 | Sales, orders, and payment safety | Keep sales closed and cancel only unpaid dry-run orders | `server/lib/salesMode.js`, `orderService.js` | Ancestor tests passed. Not run on this commit. | B | Bypass does not open sales. Refund of a paid order is not live. |
+| 34 | CI, build, and deployment readiness | Quality job without a deploy from this branch | `.github/workflows/ci.yml` | Last success is Actions run 46751877257 on `233fb7ac`, not on this commit. | G | This commit has no CI run. |
+| 35 | Supplier and OEM integrations | Live supplier order and import | `realSupplierConnector.js` refuses live import. | Refusal is in source. No live call. | F | Account and the four `REAL_SUPPLIER_*` variables are absent. |
+| 36 | Product, catalogue, fitment, and GTIN quality | Reject bad and conflicting identifiers without inventing fitment | `productValidationPipeline.js`, `tecdocSandboxService.js` | Ancestor sandbox test passed. Not run here. | F | TecDoc key, provider id, and catalogue country are unset. Mock fitment is not live. |
+| 37 | Pricing, profit, and VAT | Quote without an AI price write | `pricingIntegration.js` | Ancestor assertion. Not run here. | B | Recommendation only. |
+| 38 | Financial reconciliation and tax | One EU standard-rate table, no filing | `data/standard-vat.json`, `taxConnect.js` | Ancestor quote check. Not run here. | F | `BUZZARD_TAX_CONNECT_URL` and `BUZZARD_TAX_CONNECT_KEY` are unset. `submitFiling` stays blocked. |
+| 39 | Logistics and warehouse | Carrier contracts without labels | `shippingConnectorRegistry.js` | `anyLive` is hardcoded false. | F | Carrier keys are absent. |
+| 40 | Security, privacy, and compliance | Hold sanctions and legal requests | `specialistDispatch.js`, `sanctionsAdapter.js` | Ancestor hold check. Not run here. | C | Decision stays `UNKNOWN`. No list source. |
+| 41 | AI orchestrator and automation | Stock buy cannot purchase | `specialistDispatch.js` | Ancestor dry-run check. Not run here. | B | `purchased` stays false. |
+| 42 | Voice, phone, and digital human | Readiness without a live network | `server/lib/voice/rtcMedia.js` | `internet` is false in source. | F | TURN address, credential, and phone account are unset. |
+| 43 | Storefront, mobile, and multilingual UX | Browser flows on a local dev server | Storefront pages and `styles/storefront-responsive.css` | Chromium on 1–2 December against the dev server. Not CI on this commit. | B | Local browser evidence is not a CI result and not a live CDN. |
+| 44 | Marketplace and country readiness | Sandbox sync and blocked publish | `marketplaceConnectorRegistry.js` | Ancestor sandbox checks. Not run here. | F | Channel credentials and publish flags are not a live connection. |
+| 45 | Customer service, email, and marketing | Hold outbound email | `notificationEngine.js` | Ancestor hold check. Not run here. | B | Provider is not called. |
+| 46 | Agricultural machinery category preparation | Validate existing `cat-20` attributes | `server/lib/pim/machineryAttributes.js` | Ancestor attribute check. Not run here. | C | Ids and names were not changed. A rename still needs a named human approval. |
+| 47 | Readiness dashboard and data quality | Public readiness without secrets | `server/lib/masterCompletion/readiness.js` | Ancestor health check. Not run here. | B | Readiness reports the locks. It does not open them. |
+| 48 | Configuration drift, emergency stop, and recovery | Stop checkout and payment; clearing the stop must not open sales | `salesMode.js`, `checkoutService.js`, `paymentService.js` | Ancestor stop check, plus the lock call in section 9. | B | Render host drift was not compared. |
+| 49 | Fraud, abuse, and anomaly detection | Local review signal, no live investigator | `riskEngine.js` | Ancestor amount review. Not run here. | B | `live` stays false. |
+| 50 | Final production readiness gate | Say whether launch is allowed | Readiness and this audit | This audit | C | The gate does not authorize launch. |
+
+## 4. Reconciled 237-item audit
+
+Latest register: `docs/buzzard-phase31-audit-2026-12-01/01_ITEM_STATUS_237.json`, audited 1 December 2026 at 19:53 Europe/Berlin on `205accc5`. This audit reloaded that file. It contains items 1 through 237 once each.
+
+Prior counts on that older commit were VERIFIED 39, PARTIAL 194, EXTERNAL_DEPENDENCY 1, UNVERIFIED 3. Those numbers add to 237. They are not copied forward as current verification.
+
+This commit’s mapping:
+
+| Code | Count | Rule applied |
+| --- | ---: | --- |
+| A Verified complete | 0 | No item was re-tested on `c71d0353`. |
+| B Implemented, older evidence | 39 | The 39 Phase 31 VERIFIED items. Items 12, 16, 17, and 24 also have source changes after `205accc5`. |
+| C Partially implemented | 194 | The 194 PARTIAL items. |
+| D Documented only | 0 | None of the 237 are documentation-only. |
+| E Not implemented | 0 | Phase 31 found code or an explicit gap for every number. |
+| F External dependency | 1 | Item 88, TecDoc. |
+| G Unverified | 3 | Items 205, 220, and 221. |
+| Total | 237 | 0 + 39 + 194 + 0 + 0 + 1 + 3 = 237. |
+
+| Item | Title | Prior status | This audit | Reason |
+| --- | --- | --- | --- | --- |
+| 1 | Repository baseline and working-tree integrity | PARTIAL | C | Korunan JSON tabanı bu çalışma ağacında beklenen durumda değil. |
+| 2 | Architecture inventory without duplicate systems | PARTIAL | C | Tek onay merkezi ölçütü duruyor. Birleştirme işi olarak açık değildir. |
+| 3 | Authentication on protected endpoints | PARTIAL | C | Bütün korumalı yollar tek tek sayılmadı. |
+| 4 | Authorization / RBAC on protected operations | PARTIAL | C | Her yönetici yolu için izin matrisi bu turda açılmadı. |
+| 5 | Object-level access and IDOR protection | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 6 | Admin and customer session separation | PARTIAL | C | Müşteri oturumu ile yönetici oturumunun ayrımı ayrıca ölçülmedi. |
+| 7 | Cookie flags HttpOnly, Secure, SameSite | PARTIAL | C | HttpOnly, Secure ve SameSite uygulanmıyor. Oturum tokenı `sessionStorage` içinde ve JS okuyabiliyor. CSRF eşlik çerezi sunucu tarafından set edilmiyor. Geçen testler bayrakları doğ |
+| 8 | CSRF protection for cookie-authenticated mutations | PARTIAL | C | Varsayılan kapalı. HttpOnly çerez bayrağı bulunamadı. |
+| 9 | CORS origin and header policy | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 10 | Production JWT secret fail-closed | PARTIAL | C | Bekleyen iş. Çalışan üretim süreci görülmedi. Bu madde VERIFIED değildir. |
+| 11 | Rate limiting remains enabled | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 12 | Feature flags sales / SoT / live payments parent-child | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. Cited source changed after that rerun. |
+| 13 | Environment validation at startup | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 14 | Secrets redaction and secure configuration | PARTIAL | C | Madde numarasına bağlı test bu sabah koşulmadı. Orijinal kabul ölçütü UNKNOWN. |
+| 15 | Request validation and safe error messages | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 16 | Guest commerce proof for cart/checkout/order | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. Cited source changed after that rerun. |
+| 17 | Diagnostic / Guardian / Orchestrator / DB GET protection | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. Cited source changed after that rerun. |
+| 18 | Data protection and durable storage design | PARTIAL | C | Bu makinede `/var/data` üretim süreci doğrulanmadı. |
+| 19 | Project integrity: commercial locks stay off | PARTIAL | C | Korunan JSON kırmızı. Bütün auth sarmalayıcıları bu turda açılmadı. |
+| 20 | Shared commerce constants and state machines | PARTIAL | C | Her HTTP geçişi bu turda çağrılmadı. |
+| 21 | Common error contracts | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 22 | Cart data contract | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 23 | Checkout data contract | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 24 | Order data contract | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. Cited source changed after that rerun. |
+| 25 | Product data contract | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 26 | Core DB schema and migrations | PARTIAL | C | `server/lib/software` tabloları yok. |
+| 27 | Shared quantity and total validation | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 28 | Idempotency-key plumbing | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 29 | Request correlation IDs | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 30 | Software facade is not a second orchestrator | PARTIAL | C | Katalog SEO, arama ve eski PIM tabloları kanonik yazıdan sonra kendi satırlarını doğrudan yazıyor. Dijital beden sağlayıcıları kapıda değil. |
+| 31 | API health endpoints | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 32 | Plugin / route registry | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 33 | Catalog vs commerce mode split | PARTIAL | C | Vitrindeki her ticari uç bu turda yeniden çağrılmadı. |
+| 34 | Core shared-service test harness | PARTIAL | C | Ekim 237 kemeri bu dalda yok. phase1 yüzde 91.7. |
+| 35 | Pusat orchestrator core | PARTIAL | C | Canlı model yok. |
+| 36 | Agent registry and coordination | PARTIAL | C | Çalışan kadro ile görev atama uçtan uca bu maddede ayrıca koşulmadı. |
+| 37 | Central AI memory | PARTIAL | C | Ayrı bir Host/kv süreci yok. Süreçler arası kanıt madde 53'te. |
+| 38 | Specialist agents | PARTIAL | C | 17 kimliğin her aracı bu turda tek tek çağrılmadı. |
+| 39 | Task orchestration | PARTIAL | C | WhatsApp kum havuzu bu maddenin kuyruğu değil. |
+| 40 | Pusat error handling fail-closed | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 41 | AI governance: cannot self-approve | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 42 | Dispatch idempotency | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 43 | Worker integration | PARTIAL | C | Çalışan bir işçi süreci yok. `hostedFactory` false. |
+| 44 | Agent approval requests | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 45 | Pusat exception dead-letter | PARTIAL | C | Ödeme istisnası bu kuyruğa ayrıca bağlanmadı. |
+| 46 | Memory and Guardian tests | PARTIAL | C | Canlı Guardian kararı yok. |
+| 47 | Stub vs live LLM providers | PARTIAL | C | Canlı sağlayıcı anahtarı yok. Canlı iddia edilmedi. |
+| 48 | AI tool rate limit | PARTIAL | C | Uzak Guardian adresi hâlâ yapılandırılmadı. Pencere yerel. Phase 31 does not carry the earlier pass forward. |
+| 49 | Agent isolation via permissions | PARTIAL | C | Her ajanın izin profili bu turda tek tek eşlenmedi. |
+| 50 | Sensitive action classification | PARTIAL | C | Düşük risk onaysız geçer. Sabit adlı bir hassas-eylem listesi bu turda doğrulanmadı. |
+| 51 | Orchestrator HTTP protection | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 52 | Automations non-destructive | PARTIAL | C | Banka ve iade yollarının tamamı bu maddede yeniden çağrılmadı. |
+| 53 | Cross-process memory proof | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 54 | Recommendation-only assistants | PARTIAL | C | Stok alımı ve iade kapıları bu maddede yeniden koşulmadı. |
+| 55 | Pusat health/status | PARTIAL | C | Canlı sağlayıcı bağlandığında sağlık cümlesi ayrıca doğrulanmadı. Canlı bağ yok. |
+| 56 | Canonical product model | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 57 | PIM write boundary | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 58 | Customer-facing taxonomy L1 | PARTIAL | C | `completeClaim` false. Müşteri vitrininde 50 kutu ayrıca sayılmadı. |
+| 59 | Category localization | PARTIAL | C | Her ürün satırının dört dili bu turda doldurulmadı. |
+| 60 | Product validation | PARTIAL | C | Ayrı bir gümrük karar motoru çağrılmadı. |
+| 61 | Product SoT readiness while inactive | PARTIAL | C | Adı geçen `activationStatus.activated` alanı yok. |
+| 62 | Dual-write forbidden | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 63 | SKU uniqueness | PARTIAL | C | `productStore` adı bu ağaçta ayrıca doğrulanmadı. |
+| 64 | Catalog SEO | PARTIAL | C | Kabul cümlesindeki `active=0` alanı yok. Taslak, yayında değil. |
+| 65 | JSON product store | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 66 | PIM import dry-run | PARTIAL | C | Canlı içe aktarma bayrağı açıkken red ayrıca denenmedi. |
+| 67 | PIM publish gated | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 68 | Storefront catalog read | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 69 | Search index local | PARTIAL | C | Betik koşulmadı. `data/buzzard_products.json` değiştirilmedi. |
+| 70 | Product i18n | PARTIAL | C | Boşluk doldurma bu turda koşulmadı. |
+| 71 | Customs validation on products | PARTIAL | C | `validateCustomsDecision` uygulanmamış. Yakın doğrulayıcı var. |
+| 72 | Catalog / PIM health | PARTIAL | C | Ayrı sağlık ucu yok. |
+| 73 | SoT activation remains human-gated | PARTIAL | C | İnsan onayının SoT yazmasına bağlandığı bir uç bu turda çağrılmadı. |
+| 74 | No invented live prices or images | PARTIAL | C | Vitrin fiyatlarının tamamı bu maddede taranmadı. |
+| 75 | Pricing engine | PARTIAL | C | `pricing.js` satış hesabı bu turda koşulmadı. |
+| 76 | Profit calculation / MIN_NET_PROFIT | PARTIAL | C | Yok. Taban 0.50 EUR ve altı reddediliyor. Phase 31 does not carry the earlier pass forward. |
+| 77 | Supplier integration framework | PARTIAL | C | Bütün bağlayıcı envanteri tek tek listelenmedi. |
+| 78 | Supplier normalization | PARTIAL | C | Üç dosya biçiminin ham ayrıştırması yok. |
+| 79 | Inventory synchronization (local) | PARTIAL | C | `operations/stockEngine.js` yolu yok. Uzman motoru var. |
+| 80 | Supplier availability | PARTIAL | C | Her tedarikçi sınıfı çağrılmadı. |
+| 81 | Shipping cost calculation local | PARTIAL | C | Ağırlık ve posta kodu tarifesi bu fonksiyonda yok. |
+| 82 | Pricing safeguards / no undercut | PARTIAL | C | Adı geçen bayrak yok. |
+| 83 | Supplier feeds dry-run only | PARTIAL | C | Dış besleme URL'si yok. Olmaması doğru. |
+| 84 | No real purchase orders | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 85 | Stock engine | PARTIAL | C | İstenen `operations/stockEngine.js` yolu yok. |
+| 86 | WMS reserve vs software reserve | PARTIAL | C | Paylaşılan denetim kaydı doğrulanmadı. |
+| 87 | Inter-Cars adapter class | PARTIAL | C | Canlı Inter Cars hesabı yok. Sipariş yolu kapalı. Phase 31 does not carry the earlier pass forward. |
+| 88 | TecDoc adapter class | EXTERNAL_DEPENDENCY | F | No verified TecDoc account, provider id or catalogue country is present. |
+| 89 | Price snapshot on cart | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 90 | Currency handling | PARTIAL | C | 35 pazarın her para birimi bu maddede listelenmedi. |
+| 91 | Market price rules | PARTIAL | C | `quoteForMarket` uygulanmamış. |
+| 92 | Supplier connector inventory honesty | PARTIAL | C | Her bağlayıcı sınıfı tek tek envantere dökülmedi. |
+| 93 | Supplier retry/idempotency | PARTIAL | C | Tedarikçi yeniden deneme sayacı ayrıca yok. |
+| 94 | Fail-closed supplier outage | PARTIAL | C | HTTP kesinti gövdesi ayrıca çağrılmadı. |
+| 95 | Cart service | PARTIAL | C | Bu turda sepet HTTP'si yeniden koşulmadı. İki vitrin sözleşmesi duruyor. |
+| 96 | Checkout service | PARTIAL | C | Kuru prova ve kimliği gizlenmiş sipariş okuması duruyor. |
+| 97 | Order service | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 98 | Stripe payment adapter | PARTIAL | C | `LIVE_PAYMENTS` adlı ikinci bayrak yok. Canlı tahsilat yok. |
+| 99 | PayPal payment adapter | PARTIAL | C | Canlı PayPal yok. |
+| 100 | Dual payment engine | PARTIAL | C | Bütün finans teşhis uçları HTTP ile açılmadı. |
+| 101 | Finance confirm fail-closed | PARTIAL | C | `PROVIDER_CONFIRMATION_REQUIRED` 409 yok. Mevcut sözleşme 403. |
+| 102 | Refund fail-closed | PARTIAL | C | `PROVIDER_REFUND_REQUIRED` 409 yok. |
+| 103 | Returns RMA | PARTIAL | C | Gerçek RMA defteri bu turda açılmadı. |
+| 104 | Financial reconciliation local | PARTIAL | C | Ayrı bir mutabakat raporu üretilmedi. |
+| 105 | Payment idempotency | PARTIAL | C | `UNCERTAIN` durumu uygulanmamış. |
+| 106 | Fraud safeguards | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 107 | Financial authorization | PARTIAL | C | Tokensuz finans HTTP'si bu turda yeniden ölçülmedi. |
+| 108 | Live payments gated | PARTIAL | C | Adı geçen `livePaymentsEnabled` alanı yok. |
+| 109 | Webhook signature verification | PARTIAL | C | Stripe veya PayPal canlı imzası yok. |
+| 110 | Guest checkout proof | PARTIAL | C | Misafir HTTP'si bu turda yeniden koşulmadı. |
+| 111 | Order identity / QR | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 112 | Loyalty non-abuse | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 113 | Official payment ingress | PARTIAL | C | Birden fazla webhook yolu var. |
+| 114 | Marketplace hub classification | PARTIAL | C | Canlı pazar yeri hesabı yok. |
+| 115 | Listing model without live publish | PARTIAL | C | Her kanalın liste yazması HTTP ile denenmedi. |
+| 116 | Market configuration 35 markets | PARTIAL | C | 35 pazarlık market-engine kaydı yok. |
+| 117 | VAT configuration | PARTIAL | C | Lisanslı vergi motoru yok. |
+| 118 | Localization 30 locales | PARTIAL | C | Her vitrin dizesi bu turda çevrilmedi. |
+| 119 | Multilingual storefront | PARTIAL | C | Hidrasyon fonksiyonu olmadığı için yanlış yazma senaryosu çalıştırılamadı. |
+| 120 | International expansion registry | PARTIAL | C | 35 pazar listesi yok. |
+| 121 | Marketplace readiness flags | PARTIAL | C | Canlı mağaza hesabı yok. |
+| 122 | Amazon/eBay class if present | PARTIAL | C | Depo sayımı bu maddede açılmadı. |
+| 123 | OTTO classification-only | PARTIAL | C | Canlı taşıyıcı hesabı yok. |
+| 124 | eMAG classification-only | PARTIAL | C | Her ağ ayrı çağrılmadı. |
+| 125 | Skroutz classification-only | PARTIAL | C | DHL hesabı yok. |
+| 126 | bol.com classification-only | PARTIAL | C | Etiket sağlayıcısı yok. |
+| 127 | Cdiscount classification-only | PARTIAL | C | İade etiketi sağlayıcısı yok. |
+| 128 | Channel mapping | PARTIAL | C | Üç listenin birebir eşlemesi yok. |
+| 129 | Marketplace mutations gated | PARTIAL | C | Onay kuyruğundan ilana giden uç bu turda çağrılmadı. |
+| 130 | RTL markets | PARTIAL | C | Görsel RTL turu bu oturumda yok. |
+| 131 | Country and language independence | PARTIAL | C | Her pazar için çalışan bir hydrate testi yok. |
+| 132 | Market engine registry tests | PARTIAL | C | Kayıtlı pazar motoru paketinin tamamı bu dosyada değil. |
+| 133 | Currency per market | PARTIAL | C | Kur çevirisi ve canlı döviz yok. |
+| 134 | Legal pages per market | PARTIAL | C | Pazar başına yasal sayfa kanıtı yok. |
+| 135 | Feed export dry-run | PARTIAL | C | Üretilmiş feed dosyası bu turda yazılmadı. |
+| 136 | No live listing this session | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 137 | Homepage | PARTIAL | C | Görsel regresyon yok. |
+| 138 | Navigation / mega menu | PARTIAL | C | Açık menünün görsel kanıtı yok. |
+| 139 | Product pages | PARTIAL | C | Eski `/products/:id` yolu `output: export` dışında 404 vermiyor. |
+| 140 | Search UI | PARTIAL | C | Sorgu sonucu kanıtı yok. |
+| 141 | Responsive layouts | PARTIAL | C | Kırılım genişlikleri ölçülmedi. |
+| 142 | Customer experience readiness | PARTIAL | C | Hazırlık kapılarının sonucu yok. |
+| 143 | Accessibility | PARTIAL | C | Tam erişilebilirlik raporu yok. |
+| 144 | Language selection | PARTIAL | C | Dil değişiminin sayfa sonucu yok. |
+| 145 | Country selection | PARTIAL | C | Pazar değişimi tarayıcıda yok. |
+| 146 | RTL CSS | PARTIAL | C | Yönün görsel kanıtı yok. |
+| 147 | UI regression Playwright | PARTIAL | C | Uçtan uca tarayıcı kaydı yok. |
+| 148 | Mobile homepage | PARTIAL | C | Cihaz görüntüsü yok. |
+| 149 | Category boxes and drawers | PARTIAL | C | Telefon çekmecesinin ayrı bileşeni yok. |
+| 150 | Admin UI pages | PARTIAL | C | Sayfa içeriği doğrulanmadı. |
+| 151 | Cart and account chrome | PARTIAL | C | Sepete ekleme akışı yok. |
+| 152 | Shipping data models | PARTIAL | C | Kapı adı koda bağlı değil. |
+| 153 | Customer operations | PARTIAL | C | Hesaba bağlı sipariş HTTP kanıtı yok. |
+| 154 | Tracking UI | PARTIAL | C | Gerçek tarama olayı yok. |
+| 155 | Notifications draft / send blocked | PARTIAL | C | Adı geçen gönderim modülü yok. |
+| 156 | Customer accounts | PARTIAL | C | Limitin HTTP  yanıtı yok. |
+| 157 | Returns workflows | PARTIAL | C | Kapalı bir RMA döngüsü yok. |
+| 158 | Carrier adapter DHL | PARTIAL | C | DHL hesabı yok. |
+| 159 | Carrier adapter DPD | PARTIAL | C | DPD hesabı yok. |
+| 160 | Carrier adapter GLS | PARTIAL | C | GLS hesabı yok. |
+| 161 | Carrier adapter Hermes | PARTIAL | C | Hermes hesabı yok. |
+| 162 | Carrier adapter UPS | PARTIAL | C | UPS hesabı yok. |
+| 163 | No real label purchase | PARTIAL | C | Her taşıyıcı için satın alma reddi ayrı test değil. |
+| 164 | Operational visibility | PARTIAL | C | Sistem olayı kanıtı yok. |
+| 165 | Communications module | PARTIAL | C | Bütün kanalların tek gönderim kapısı yok. |
+| 166 | Customer order bridge | PARTIAL | C | Köprüden ticari sipariş oluşturulmadı ve oluşturulmayacak. |
+| 167 | Scan-based tracking honesty | PARTIAL | C | Canlı konum iddiası yok, tarama kaynağı da yok. |
+| 168 | Human Approval Center | PARTIAL | C | Tek onay merkezine devir yok. Birleştirme işi olarak açık değildir. |
+| 169 | Exception handling | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 170 | Approval policies | PARTIAL | C | Politika adı geçen üç alanın hepsi tek kayıtta değil. |
+| 171 | Approver identity required | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 172 | Financial-impact recorded | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 173 | Action input hashes | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 174 | Approval expiration | PARTIAL | C | İki onay yolunun süresi ortak değil. |
+| 175 | Replay protection | PARTIAL | C | Çift karar veri yazmıyor, kod sözleşmesi ayrı. |
+| 176 | Audit trails | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 177 | Controlled execution | PARTIAL | C | Yürütmeden önce hash bağı yok. |
+| 178 | AI cannot self-approve | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 179 | Pending-action list | PARTIAL | C | Yönetici arayüzü doğrulanmadı. |
+| 180 | Revalidate before execute | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 181 | Control Center = Pusat approval | PARTIAL | C | Tek yazım yolu kanıtı yok. |
+| 182 | High-impact gated actions catalog | PARTIAL | C | Yüksek etkili eylem listesi bu turda yürütülmedi. |
+| 183 | Structured logs | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 184 | Metrics | PARTIAL | C | Sayaçlar okunmadı. |
+| 185 | Alerting | PARTIAL | C | Nöbetçi bildirim yok. |
+| 186 | Backup | PARTIAL | C | Veritabanı kopyalanmadı. |
+| 187 | Restore | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 188 | Persistence design | PARTIAL | C | Tasarlanan disk kanıtı bu başlıkta yok. |
+| 189 | Recovery | PARTIAL | C | Geri dönüş tatbikatı tek dosyayla sınırlı. |
+| 190 | Incident evidence | PARTIAL | C | Olay kanıtı seçilmedi. |
+| 191 | Operational diagnostics | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 192 | Correlation IDs | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 193 | Security event log | PARTIAL | C | Guardian olayı bu turda eşlenmedi. |
+| 194 | Health / software report | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 195 | No /tmp as durable app store | PARTIAL | C | Bütün yazımlar kalıcı diskte değil. |
+| 196 | Unit tests | PARTIAL | C | Tek komutta tüm paket yok. |
+| 197 | Integration tests | PARTIAL | C | Bütün entegrasyon paketi yok. |
+| 198 | API security tests | PARTIAL | C | Dört güvenlik dosyasının hepsi yok. |
+| 199 | E2E tests | PARTIAL | C | Uçtan uca tur yok. |
+| 200 | Regression tests | PARTIAL | C | The locked pack was not run against this branch. |
+| 201 | Load-related safe checks | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 202 | Production build | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 203 | Lint | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 204 | Typecheck | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 205 | Release quality | UNVERIFIED | G | This pull request has no CI result to compare with the local tests. |
+| 206 | CSRF and CORS tests | VERIFIED | B | Phase 31 rerun passed on 205accc5. Not re-executed on c71d0353. |
+| 207 | Finance and idempotency tests | PARTIAL | C | fortressAuthz dosyası koşulmadı. |
+| 208 | Human approval tests | PARTIAL | C | İstisna paketi yok. |
+| 209 | Authz and IDOR tests | PARTIAL | C | Adı geçen dosya bu turda yok. |
+| 210 | Dependency audit | PARTIAL | C | Ağaç yüksek eşikte temiz, orta bulgu duruyor. |
+| 211 | Backup/restore tests | PARTIAL | C | Paket betiği bu turda yok. |
+| 212 | CI evidence | PARTIAL | C | Tarihsel kontrol bu başlığa ait değil. |
+| 213 | Production environment configuration | PARTIAL | C | Üretim env yazma yasağının testi yok. |
+| 214 | Deployment preparation | PARTIAL | C | Dağıtım provası yok. |
+| 215 | External integrations inventory | PARTIAL | C | Canlı hesap bağlanmadı. Phase 31 does not carry the earlier pass forward. |
+| 216 | Secrets handling | PARTIAL | C | Depo taraması tamamlanmadı. |
+| 217 | Monitoring | PARTIAL | C | İzleme servisi yok. |
+| 218 | Commercial readiness | PARTIAL | C | Katalog modunun bütün yüzeyleri yok. |
+| 219 | Launch controls | PARTIAL | C | Canlıya alma kararı yok. |
+| 220 | Render persistence | UNVERIFIED | G | No live disk proof exists for this HEAD. |
+| 221 | DNS and access policy | UNVERIFIED | G | The public addresses were not compared with an authorised DNS policy. |
+| 222 | Go-live verify script | PARTIAL | C | Doğrulama çıktısı yok. |
+| 223 | Provider diagnostics | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 224 | Production safety script | PARTIAL | C | Betiğin kendi çıktısı yok. |
+| 225 | First real customer order | PARTIAL | C | İlk gerçek sipariş yok ve açılmayacak. |
+| 226 | Merge and production deploy | PARTIAL | C | İnsan onayı olmadan birleştirme kanıtı yok. |
+| 227 | Threat detection (safe) | PARTIAL | C | Tehdit nöbeti yok. |
+| 228 | Authorization enforcement (Guardian) | PARTIAL | C | Guardian reddi bu fonksiyonda değil. |
+| 229 | Anomaly detection | PARTIAL | C | Satın alma ve havale kalıbı bu turda yok. |
+| 230 | Security telemetry | PARTIAL | C | Olay adı eşleşmedi. |
+| 231 | Containment safeguards | PARTIAL | C | Bütün kapsama yolları yok. |
+| 232 | Auditability | PARTIAL | C | Guardian denetim adı yok. |
+| 233 | Agent isolation | PARTIAL | C | Araç kimliği ayrıca yok. |
+| 234 | Incident response playbooks | PARTIAL | C | Rehber bağlantısı yok. |
+| 235 | Secret scanning in Guardian | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 236 | Dangerous pattern block | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+| 237 | Guardian evaluation fail-closed | PARTIAL | C | Ölçüt karşılandı. Phase 31 does not carry the earlier pass forward. |
+
+## 5. Verified completed requirements
+
+None meet the bar for verified complete on this commit.
+
+The 39 items in section 4 that are marked B have a Phase 31 local pass on `205accc5`. That pass is real historical evidence. It is not a pass of `c71d0353`. Items 12, 16, 17, and 24 changed after that pass, so their old result does not describe this tree.
+
+## 6. Partial and unverified requirements
+
+- 194 checklist items stay partially implemented. The gap text is in section 4.
+- Phases 1–21 stay partial because the ledger’s own `completeClaim` is false and the gates were not run here.
+- Phases 32, 33, 36, 40, 43, 46, and 48 have internal code and older or local evidence, and still have a named gap.
+- Unverified on this commit: item 205 release quality, item 220 Render persistence, item 221 DNS policy, phase 31 as a current result, and phase 34 CI for `c71d0353`.
+
+## 7. Not implemented requirements
+
+No checklist number is an empty stub. These behaviors are still not implemented as live systems:
+
+- Live supplier import and supplier purchase orders
+- Live TecDoc fitment
+- Live carrier labels and tracking
+- Live marketplace publish
+- Live payment authorization, capture, and refund
+- Live tax filing
+- A live sanctions list
+- A reachable TURN server and a phone account
+- Production launch
+
+## 8. External dependency register
+
+Checked on this machine at 18:21 Europe/Berlin on 2 December 2026. The process environment did not have the names below set. Values were not printed. No live call was made.
+
+| Dependency | Required account | Configuration | Sandbox or live | Tested | Missing | Blocks |
+| --- | --- | --- | --- | --- | --- | --- |
+| Supplier / OEM API | Supplier account | `REAL_SUPPLIER_CODE`, `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, `REAL_SUPPLIER_LIVE_IMPORT` in `server/lib/supplier/realSupplierConnector.js` | Not configured. Code stays dry-run. | Refusal only | All four names unset | Phases 4 and 35 |
+| TecDoc | Provider account and catalogue licence | `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, `TECDOC_CATALOG_COUNTRY` in `server/lib/adapters/tecdocSandboxService.js` | Mock. `live` false | Sandbox unavailable path | Key and provider id unset | Phase 36, item 88 |
+| Carriers | One account per carrier id | `CARRIER_<ID>_API_KEY` in `server/lib/logistics/shippingConnectorRegistry.js` | Contract only. `anyLive` false | No label | Keys absent | Phases 8 and 39 |
+| Marketplaces | Seller account per channel | OAuth and publish names in `server/lib/marketplace/marketplaceConnectorRegistry.js` | Sandbox. `anyLive` false | Ancestor payload, country, and idempotency checks | Accounts and publish permission | Phases 10 and 44 |
+| Payments | Stripe, PayPal, Klarna, Adyen | `STRIPE_SECRET_KEY`, `PAYPAL_CLIENT_ID`, `KLARNA_API_KEY`, `ADYEN_API_KEY` | Not configured. `moneyMoved` false | Capture stays `PAYMENT_NOT_LIVE` | All four unset | Phase 7 |
+| Tax filing | Tax Connect account | `BUZZARD_TAX_CONNECT_URL`, `BUZZARD_TAX_CONNECT_KEY` in `server/lib/commerce/taxConnect.js` | Local queue only | `submitFiling` returns `TAX_CONNECT_BLOCKED` | Both unset | Phases 16 and 38 |
+| Sanctions list | List source | No credential name. `sanctionsAdapter.js` does not download a list | Not connected | Decision `UNKNOWN`, `clear` false, no customer data released | The list source | Phase 40 |
+| TURN and phone | Reachable TURN and a phone account | `TURN_REACHABLE_ADDRESS`, `TURN_LONG_TERM_CREDENTIAL`, `PHONE_CARRIER_ACCOUNT` in `server/lib/voice/rtcMedia.js` | Not connected. `internet` false | Readiness only | Address and phone account unset | Phase 42 |
+| Render disk | Host disk for this service | `render.yaml` path. Not observed from this machine | Not observed | Not run | Item 220 | Item 220 |
+| DNS | Zone for `buzzard24.de` | Not opened | Public records were not treated as an authorized policy | Not run | Item 221 | Item 221 |
+| Category rename | Named human approval | Not an environment variable | Not applied | Not applicable | Id, both display names, and any retired level-2 id | Phase 46 |
+
+## 9. Security and sales-lock verification
+
+Executed in this process on `c71d0353` at 18:21 Europe/Berlin on 2 December 2026. No flag was left set. No secret was printed.
+
+| Call | `isSalesEnabled()` | Emergency stop | Gate |
+| --- | --- | --- | --- |
+| Variables unset | false | false | `LOCKED`, `allowed` false |
+| `BUZZARD_SALES_ENABLED=1` only | false | false | `LOCKED`, `allowed` false |
+| Sales flag and `BUZZARD_SALES_GATE_BYPASS=1` | false | false | `LOCKED`, `allowed` false |
+| Those flags plus `BUZZARD_EMERGENCY_STOP=1` | false | true | `LOCKED`, `allowed` false |
+| Stop cleared, sales flag still `1` | false | false | `LOCKED`, `allowed` false |
+
+Checkout start, checkout validation, payment authorization, and payment capture return `EMERGENCY_STOP` while the stop flag is set. That behavior is in `checkoutService.js` and `paymentService.js`. It was tested on an ancestor commit, not again in this audit. Stock purchase through `STOCK_BUY` stays a dry run with `purchased` false. The safety gate file was not removed. The integrity pack that deletes the gate was not copied.
+
+## 10. Latest test and CI evidence
+
+| Evidence | Commit | Branch | Name | Result | When | Matches current HEAD |
+| --- | --- | --- | --- | --- | --- | --- |
+| GitHub Actions quality | `233fb7ac47c5f56bb9c9f0a8884b8c8005ca0098` | `cursor/phases-33-50-completion-c293` | CI, run 46751877257 | success | 1 December 2026, 22:42 Europe/Berlin | No. Current HEAD is `c71d0353`. |
+| GitHub Actions on `df899361` and `c71d0353` | those SHAs | same branch | CI | no run recorded at 18:10 Europe/Berlin on 2 December 2026 | that check | The application diff from `233fb7ac` to `c71d0353` is only this report. That does not make this commit’s CI a pass. |
+| Focused Vitest | `233fb7ac` | same branch | `gapClosure`, phases 33–50, commerce boundary, marketplace, TecDoc sandbox | 5 files, 22 passed | 1 December 2026, evening | No |
+| Phase 32 full Vitest | phase 32 closeout branch | `cursor/phase-32-test-recovery-c293` | `npx vitest run` | 2309 passed, 3 failed, 1 skipped, exit 1 | 1 December 2026, 21:19 Europe/Berlin | No |
+| Phase 31 item reruns | `205accc5` | `cursor/237-morning-status-c293` | cited local files | 39 items passed their cited assertions | 1 December 2026, 19:53 Europe/Berlin | No |
+| Storefront Chromium | dev server on the worktree | this branch | desktop 1280×800 and mobile 390×844 | pages opened, no page error recorded | 1–2 December 2026 | Not a CI run of this commit |
+| Sales-lock calls | `c71d0353` | this branch | `isSalesEnabled` and `evaluateSalesGate` | all five calls stayed locked | 2 December 2026, 18:21 Europe/Berlin | Yes |
+
+Lint, typecheck, and `next build` were not repeated. Their last recorded success is not a result for this commit.
+
+## 11. Architecture integration audit
+
+| Component | Researched | Documented | Implemented | Integrated | Internal test | Sandbox | Live configured | Live verified |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sales gate | yes | yes | yes | yes, checkout and payment call it | ancestor and section 9 | n/a | no | no |
+| Orders | yes | yes | yes | yes | ancestor | dry run | no | no |
+| Payments | yes | yes | yes, fail closed | yes | ancestor | no money | no | no |
+| VAT table | yes | yes | yes | checkout, cart, orders, quotes | ancestor | not a filing service | no | no |
+| Tax filing | yes | yes | queue only | `submitFiling` blocked | ancestor contract | no | no | no |
+| Supplier connector | yes | yes | yes | order path refuses | ancestor | dry run | no | no |
+| TecDoc | yes | yes | mock | admin route forces `live` false | ancestor | yes | no | no |
+| Carriers | yes | yes | contracts | checkout quote is not a label | ancestor | yes | no | no |
+| Marketplaces | yes | yes | sandbox registry | publish blocked | ancestor | yes | no | no |
+| Sanctions | yes | yes | unknown-hold | specialist dispatch | ancestor | no list | no | no |
+| Voice / TURN | yes | yes | status only | readiness field | source inspection | no | no | no |
+| Storefront | yes | yes | yes | header, catalogue, cart, login | local browser | n/a | no | no |
+| PIM / categories | yes | yes | yes | catalogue routes | ancestor | n/a | no | no |
+| Pusat / specialists | yes | yes | yes | dispatch | ancestor | dry run | no | no |
+| Email | yes | yes | held dispatch | specialist and notification path | ancestor | no send | no | no |
+
+Isolated or unconnected pieces: the TecDoc mock catalogue is not a verified fitment source; `core_approvals` and `orch_approvals` are still two stores; the integrity-pack tests on commit `6e9d1926` are not on this branch and were not copied because that tree weakens the sales gate.
+
+## 12. Regressions or contradictions found
+
+- The phase ledger and several older reports can show a percent of 100 while `completeClaim` is false. The percent is not completion.
+- Phase 32’s closeout says complete while its full Vitest command exited 1.
+- Phase 31 marks 39 items verified. Those runs are not this commit, and four of those items changed afterwards.
+- Supplier-network phases 22–30 reuse numbers that the platform ledger does not use. They are research notes, not platform phases 22–30.
+- `c71d0353` has no CI run. The successful run on `233fb7ac` is an older commit.
+
+No new application regression was introduced by this audit. Application code was not edited.
+
+## 13. Exact remaining work
+
+Software that is still open without an external account:
+
+- Phase 1 database-hash mismatch. The gitignored `buzzard.db` must not be deleted or rebaselined to force a pass.
+- Full Vitest is not green. Three failures were left in Phase 32 and were not rerun.
+- Two approval stores remain.
+- Category rename for `cat-20` needs a named human approval and was not done.
+- This commit has no CI run.
+
+External work is the register in section 8. It is not remaining application code.
+
+## 14. Conditions required to call Buzzard fully complete
+
+All of the following would have to be true:
+
+- Every phase 1–50 requirement is implemented and connected, and a test on that same commit passes its acceptance criteria.
+- The 237-item register is re-executed on that commit, and the counts still add to 237.
+- The full test suite, lint, typecheck, and build pass on that commit.
+- CI for that commit is green.
+- Live supplier, TecDoc, carrier, marketplace, payment, tax-filing, sanctions, TURN, and phone accounts are configured and verified, or explicitly removed from the completion scope by a named decision.
+- Sales stay closed until a separate launch decision sets `BUZZARD_SALES_ENABLED=1`, the P0 gate allows it, and the emergency stop is off.
+- No safety gate is bypassed.
+
+Those conditions are not met.
+
+Answer: phases 1 through 50 are not fully completed, integrated, and verified. The exclusion of live external dependencies does not make the rest complete.

@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 39,
+    "candidates": 47,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 39,
+    "PARTIALLY_VERIFIED": 47,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -3504,6 +3504,798 @@
         "verificationDate": "2026-12-02",
         "verificationNotes": "mascot.de states own SA8000-certified factories in Vietnam and Laos and sells to business customers with net prices and logo finishing. A machine-readable feed and a separate dealer program were not stated."
       }
+    },
+    {
+      "id": "sup-040",
+      "legalName": "Leifheit AG",
+      "tradingGroup": "Leifheit Group",
+      "website": "https://www.leifheit-group.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Leifheitstraße 1, 56377 Nassau, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "PRIVATE_LABEL"
+      ],
+      "catalogCategoryIds": [
+        "cat-10"
+      ],
+      "productRanges": [
+        "Household products for cleaning, laundry care, and the kitchen, plus Soehnle scales and wellbeing products. The private-label segment covers laundry care and kitchen goods."
+      ],
+      "brands": [
+        "Leifheit",
+        "Soehnle",
+        "Birambeau",
+        "Herby"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "International sale is stated. A reseller registration path was not on the cited pages. The supplier-contact page is for companies that want to sell to Leifheit."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "A public reseller catalog was not found on the cited pages."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A price list or reseller data file was not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer program was not described on the cited pages."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The group states delivery from Nassau to more than 80 countries, with five logistics and production sites in Germany, France, and the Czech Republic. Lanes and minimums were not stated."
+      },
+      "contactUrl": "https://www.leifheit-group.com/impressum",
+      "sourceUrls": [
+        "https://www.leifheit-group.com/impressum",
+        "https://www.leifheit-group.com/unternehmen/ueber-uns"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which legal entity would invoice a reseller outside Germany?",
+        "The private-label segment is customer-specific. Its order terms were not published."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER",
+          "PRIVATE_LABEL_OEM_ODM"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.leifheit-group.com/impressum",
+          "https://www.leifheit-group.com/unternehmen/ueber-uns"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Leifheit states five logistics and production sites and a private-label segment with customer-specific development. Sale into more than 80 countries is stated. That is not a reseller portal, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-041",
+      "legalName": "Libri GmbH",
+      "tradingGroup": "Libri",
+      "website": "https://www.libri.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Friedensallee 273, 22763 Hamburg, Germany",
+      "supplierTypes": [
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-49"
+      ],
+      "productRanges": [
+        "Books and related products for the book trade. The contact page also offers services such as Libri.Shopline to booksellers."
+      ],
+      "brands": [
+        "Libri"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "Libri states that it is a book wholesaler and addresses independent bookstores in Germany plus international and e-commerce merchants."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "A public assortment file was not linked on the cited pages."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A reseller price file was not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Customer advisers are offered to stationary bookstores, and a separate path is offered to international and e-commerce merchants. Account steps were not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Sites are named in Hamburg and Bad Hersfeld. The company describes logistics for the book trade. Destination rules for a new merchant were not extracted."
+      },
+      "contactUrl": "https://www.libri.de/de/kontakt/",
+      "sourceUrls": [
+        "https://www.libri.de/de/impressum/",
+        "https://www.libri.de/de/kontakt/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Own printing or publishing was not stated, so manufacturer stays unknown.",
+        "The format of any title, price, or stock file was not stated."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.libri.de/de/impressum/",
+          "https://www.libri.de/de/kontakt/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Libri calls itself a leading book wholesaler and invites bookstores and e-commerce merchants. The cited pages do not say Libri prints or publishes the books, so manufacturer stays unknown."
+      }
+    },
+    {
+      "id": "sup-042",
+      "legalName": "Adam Hall GmbH",
+      "tradingGroup": "Adam Hall Group",
+      "website": "https://www.adamhall.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Adam-Hall-Str. 1, 61267 Neu-Anspach, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-22",
+        "cat-48"
+      ],
+      "productRanges": [
+        "Professional audio, lighting, stands, stage equipment, flight-case hardware, and accessories for music, live events, and installations."
+      ],
+      "brands": [
+        "LD Systems",
+        "Cameo",
+        "Gravity",
+        "Palmer",
+        "DEFENDER",
+        "Adam Hall"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The 2025 company brochure describes a B2B web shop used to place orders, with real-time stock and personal prices. Eligibility steps were not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated in the brochure."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The brochure states real-time stock display and personal prices inside the B2B web shop. A downloadable feed format was not named."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published in the cited pages."
+      },
+      "productCatalog": {
+        "status": "VERIFIED",
+        "detail": "The B2B web shop is described as the product catalog, with product information, new items, and offers."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Personal prices in the shop are not described as a reseller file."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The brochure addresses retailers and professional customers and offers sales staff by phone or email. A separate dealer contract was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Headquarters are in Neu-Anspach. The brochure says customers are served worldwide. Lanes were not listed."
+      },
+      "contactUrl": "https://www.adamhall.com/de/impressum",
+      "sourceUrls": [
+        "https://www.adamhall.com/de/impressum",
+        "https://www.adamhall.com/de/marken",
+        "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which own-brand articles are made by Adam Hall and which are made for the group?",
+        "Is the shop stock display available as a data feed?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.adamhall.com/de/impressum",
+          "https://www.adamhall.com/de/marken",
+          "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The company brochure calls Adam Hall a German engineering manufacturer and describes its own B2B web shop with ordering, real-time stock, and personal prices. The brands page separates seven own brands from distribution brands. No feed protocol or dropshipping offer was stated."
+      }
+    },
+    {
+      "id": "sup-043",
+      "legalName": "Kaemingk B.V.",
+      "tradingGroup": "Kaemingk",
+      "website": "https://www.kaemingk.com/",
+      "headquartersCountry": "Netherlands",
+      "headquarters": "Broekstraat 13, 7122 MN Aalten, Netherlands",
+      "supplierTypes": [
+        "WHOLESALE_B2B",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-34",
+        "cat-35"
+      ],
+      "productRanges": [
+        "Christmas decorations, artificial trees, Christmas lighting, spring and summer decoration, and related home and garden decoration for retailers."
+      ],
+      "brands": [
+        "Kaemingk",
+        "Everlands",
+        "Lumineo",
+        "Decoris"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The purchasing page says a registered company with a valid VAT number can become a B2B customer and order through Your Kaemingk."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "Product data and media can be downloaded. The file type was not named, and it was not called a stock or price feed."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Stock and price files were not described."
+      },
+      "minimumOrderQuantity": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The purchasing FAQ says a minimum order amount exists and that it may vary by region. The amount was not published."
+      },
+      "productCatalog": {
+        "status": "VERIFIED",
+        "detail": "Your Kaemingk gives B2B customers the complete collection, quotes, orders, and product information. The about page states more than 20,000 products."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Downloadable product data and media were not described as a price file."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "Professional retailers are the stated customers. A B2B account is offered to a registered company with a VAT number."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Products are shipped to more than 90 countries from a stated 75,000 square metre warehouse. Seasonal delivery windows are January to June and July to December. A German office is in Schwarzenbek."
+      },
+      "contactUrl": "https://www.kaemingk.com/en/contact/",
+      "sourceUrls": [
+        "https://www.kaemingk.com/en/contact/",
+        "https://www.kaemingk.com/en/about-kaemingk/",
+        "https://www.kaemingk.com/en/purchasing/",
+        "https://www.kaemingk.com/en/collectie-kerst/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The phrase ordering directly from the factory does not say Kaemingk owns the factories.",
+        "The minimum order amount by region was not published."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.kaemingk.com/en/contact/",
+          "https://www.kaemingk.com/en/about-kaemingk/",
+          "https://www.kaemingk.com/en/purchasing/",
+          "https://www.kaemingk.com/en/collectie-kerst/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Kaemingk states wholesale supply to retailers, a B2B account, and the Your Kaemingk ordering platform. Own brands are named. Manufacture by Kaemingk itself was not stated, so manufacturer stays unknown."
+      }
+    },
+    {
+      "id": "sup-044",
+      "legalName": "STAEDTLER SE",
+      "tradingGroup": "STAEDTLER",
+      "website": "https://www.staedtler.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Moosäckerstraße 3, 90427 Nuremberg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-04",
+        "cat-51"
+      ],
+      "productRanges": [
+        "Writing and drawing instruments. The Nuremberg visit page describes production of those instruments."
+      ],
+      "brands": [
+        "STAEDTLER"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "A sales contact is published. Reseller registration was not stated."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "A reseller catalog file was not found on the cited pages."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A price list or reseller file was not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer locator exists. Its terms were not treated as a reseller program."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "The sales address is in Nuremberg. Shipping regions were not stated on the cited pages."
+      },
+      "contactUrl": "https://www.staedtler.com/de/de/service/kontakt/vertrieb/",
+      "sourceUrls": [
+        "https://www.staedtler.com/de/de/legal/datenschutz/",
+        "https://www.staedtler.com/de/de/service/kontakt/betriebsbesichtigung/",
+        "https://www.staedtler.com/de/de/service/kontakt/vertrieb/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "A dealer locator is not evidence that a new reseller can order directly.",
+        "A promotional-products contact exists and was not reviewed as a wholesale file."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.staedtler.com/de/de/legal/datenschutz/",
+          "https://www.staedtler.com/de/de/service/kontakt/betriebsbesichtigung/",
+          "https://www.staedtler.com/de/de/service/kontakt/vertrieb/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "STAEDTLER SE offers factory visits to its writing-instrument production in Nuremberg. A dealer search is public. That locator is not treated as direct B2B supply."
+      }
+    },
+    {
+      "id": "sup-045",
+      "legalName": "Bresser GmbH",
+      "tradingGroup": "BRESSER",
+      "website": "https://www.bresser.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Gutenbergstraße 2, 46414 Rhede, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-19",
+        "cat-37"
+      ],
+      "productRanges": [
+        "Optics including telescopes, microscopes, and binoculars, plus photo-studio equipment and weather stations. The B2B shop lists telescopes, microscopes, binoculars, and weather stations."
+      ],
+      "brands": [
+        "BRESSER"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The B2B shop terms say the shop is only for businesses. Bresser may ask for a commercial-register extract or a trade registration. The contract partner is Bresser GmbH."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated in the cited terms."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "The shop shows an online catalog. A stock or price file format was not named."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published in the cited terms."
+      },
+      "productCatalog": {
+        "status": "VERIFIED",
+        "detail": "The B2B terms describe an online catalog and cart for business customers."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "The online catalog was not described as a downloadable reseller file."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "Business customers order in the B2B shop. Consumer orders are directed to www.bresser.de."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The terms say goods are shipped to the address entered in the order, with no store pickup. Countries were not listed in the terms."
+      },
+      "contactUrl": "https://www.bresser.de/rechtliches/impressum/",
+      "sourceUrls": [
+        "https://www.bresser.de/rechtliches/impressum/",
+        "https://www.bresser.de/bresser-erleben/ueber-uns/",
+        "https://b2b.bresser.de/rechtliche-informationen/agb/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The about page names production as an internal function, and the terms also mention suppliers to Bresser. The split was not stated.",
+        "Shipping countries and a data-feed format were not stated."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.bresser.de/rechtliches/impressum/",
+          "https://www.bresser.de/bresser-erleben/ueber-uns/",
+          "https://b2b.bresser.de/rechtliche-informationen/agb/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "The about page includes production among the functions joined at Rhede. The B2B shop terms limit ordering to businesses and name Bresser GmbH as the seller. Which articles are made by Bresser and which are bought in was not stated. No feed protocol was named."
+      }
+    },
+    {
+      "id": "sup-046",
+      "legalName": "VAUDE Sport GmbH & Co. KG",
+      "tradingGroup": "VAUDE",
+      "website": "https://www.vaude.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Vaude Straße 2, 88069 Tettnang, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-14",
+        "cat-16"
+      ],
+      "productRanges": [
+        "Outdoor equipment. The Tettnang factory page states manufacture of backpacks, bike bags, and lifestyle bags since 1980."
+      ],
+      "brands": [
+        "VAUDE"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The dealer portal is for specialist retailers in Germany, Austria, and Switzerland. VAUDE says it supplies only that specialist trade. New-customer mail is published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The dealer portal states that the retailer can see which articles are in stock and place an order. A price-file format was not named."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Ordering is through the dealer portal. A separate downloadable catalog was not linked on the cited page."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Stock display in the portal was not described as a reseller file."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "Specialist retailers with a shop, window display, and stated opening hours are the customers. International country representatives are listed separately."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The DACH portal says orders can be sent to the retailer's branch. International distribution partners are listed. Their terms were not opened."
+      },
+      "contactUrl": "https://www.vaude.com/de/de/b2b.html",
+      "sourceUrls": [
+        "https://www.vaude.com/de/de/impressum.html",
+        "https://www.vaude.com/de/de/blog/post/produktionsstandort-tettnang.html",
+        "https://www.vaude.com/de/de/b2b.html"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Apparel production was not located on the Tettnang factory page, which covers bags and packs.",
+        "The portal stock view was not shown to be an external data feed."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.vaude.com/de/de/impressum.html",
+          "https://www.vaude.com/de/de/blog/post/produktionsstandort-tettnang.html",
+          "https://www.vaude.com/de/de/b2b.html"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "VAUDE states manufacture of backpacks and bags in Tettnang and a dealer portal where specialist retailers in Germany, Austria, and Switzerland can see stock and order. Supply is limited to that specialist trade. No feed protocol or dropshipping offer was stated."
+      }
+    },
+    {
+      "id": "sup-047",
+      "legalName": "RIMOWA GmbH",
+      "tradingGroup": "RIMOWA",
+      "website": "https://www.rimowa.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Richard-Byrd-Str. 13, 50829 Cologne, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-16",
+        "cat-32"
+      ],
+      "productRanges": [
+        "Travel luggage, bags, and accessories. The company history describes luggage manufacture in Cologne. The authenticity page says genuine products are manufactured and quality checked."
+      ],
+      "brands": [
+        "RIMOWA"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "The authenticity page limits sale to official RIMOWA stores, rimowa.com, the official WeChat account, and selected partners. An open reseller account was not offered."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "The consumer site is a shop. A reseller catalog was not found."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A reseller file was not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "Selected partners are named. Their appointment rules were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The imprint address is in Cologne. Sales channels named on the authenticity page are official stores, the official website, WeChat, and selected partners."
+      },
+      "contactUrl": "https://www.rimowa.com/it/en/terms-conditions/imprint.html",
+      "sourceUrls": [
+        "https://www.rimowa.com/it/en/terms-conditions/imprint.html",
+        "https://www.rimowa.com/de/de/heritage",
+        "https://www.rimowa.com/de/de/faq/unsere-produkte/echtheit-der-produkte"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The current factory address was not on the cited pages. The history describes earlier manufacture in Cologne.",
+        "Selected partners are not an open wholesale account."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.rimowa.com/it/en/terms-conditions/imprint.html",
+          "https://www.rimowa.com/de/de/heritage",
+          "https://www.rimowa.com/de/de/faq/unsere-produkte/echtheit-der-produkte"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "RIMOWA states that genuine products are manufactured and that sale is limited to its own stores, its website, WeChat, and selected partners. That restriction is not treated as direct B2B supply."
+      }
     }
   ],
   "batches": [
@@ -3551,6 +4343,21 @@
         "sup-039"
       ],
       "focus": "Reassessed all earlier candidates for manufacturer and direct B2B roles. Added two workwear companies with both roles."
+    },
+    {
+      "id": 4,
+      "date": "2026-12-02",
+      "added": [
+        "sup-040",
+        "sup-041",
+        "sup-042",
+        "sup-043",
+        "sup-044",
+        "sup-045",
+        "sup-046",
+        "sup-047"
+      ],
+      "focus": "Household, books, music, seasonal decoration, crafts, optics and photography, outdoor sports, and travel luggage."
     }
   ],
   "roleModel": {
@@ -3569,7 +4376,10 @@
       "sup-028",
       "sup-034",
       "sup-038",
-      "sup-039"
+      "sup-039",
+      "sup-042",
+      "sup-045",
+      "sup-046"
     ]
   }
 }

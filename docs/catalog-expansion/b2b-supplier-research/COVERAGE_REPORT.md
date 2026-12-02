@@ -16,21 +16,23 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 39 |
+| Supplier candidates | 47 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 39 |
+| PARTIALLY_VERIFIED | 47 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
-| Sourcing mains with at least one candidate | 41 of 57 |
-| Sourcing mains with no candidate | 16 |
+| Sourcing mains with at least one candidate | 49 of 57 |
+| Sourcing mains with no candidate | 8 |
 | Merchandising main left unmapped | 1 (`cat-41`) |
 
 `PARTIALLY_VERIFIED` means identity and the cited product scope are supported, while feed, stock, price, dropshipping, or minimum-order fields remain unanswered. No record is `VERIFIED` as a whole.
 
 Batch 2 added 14 candidates: apparel, home textiles, footwear, bags, lighting, and sanitary. The first 23 records were kept.
 
-The dual-role pass reassessed all 37 of those records and added Strauss and MASCOT. Seven companies are both a manufacturer and a direct B2B supplier: Würth, Hoffmann, FALKE, JAB ANSTOETZ, TRILUX, Strauss, and MASCOT. The other manufacturers stay unknown on direct B2B supply. No empty sourcing main was filled by this pass.
+The dual-role pass reassessed all 37 of those records and added Strauss and MASCOT. Seven companies from that pass are both a manufacturer and a direct B2B supplier: Würth, Hoffmann, FALKE, JAB ANSTOETZ, TRILUX, Strauss, and MASCOT.
+
+Batch 4 added eight candidates for previously empty or thin categories. Adam Hall, BRESSER, and VAUDE are new dual-role companies. Leifheit, STAEDTLER, and RIMOWA are manufacturers whose direct B2B path stays unknown. Libri and Kaemingk are direct B2B wholesalers whose own manufacture stays unknown.
 
 ## Confirmed catalogs and portals
 
@@ -41,6 +43,10 @@ The dual-role pass reassessed all 37 of those records and added Strauss and MASC
 - Strauss, `sup-038`: catalogues and an online shop with B2B prices. The company states that it does not offer a separate reseller discount.
 - MASCOT, `sup-039`: company shop with net prices. A reseller file was not linked.
 - Viega, `sup-037`: a public 2025/2026 product catalogue PDF with article numbers. Prices, stock, and a data feed are not in that file.
+- Adam Hall, `sup-042`: B2B web shop with real-time stock and personal prices. No protocol was named.
+- BRESSER, `sup-045`: business-only online shop. No feed protocol was named.
+- VAUDE, `sup-046`: dealer portal that shows which articles are in stock and accepts orders from specialist retailers in Germany, Austria, and Switzerland. No protocol was named.
+- Kaemingk, `sup-043`: B2B account and downloadable product data and media. The file type and prices were not stated. A minimum order exists and the amount varies by region.
 - No candidate has a confirmed API, XML, CSV, or EDI stock-and-price feed for resellers.
 
 ## Families researched
@@ -51,15 +57,15 @@ Batch 2 covered apparel, home textiles, footwear, bags and luggage, lighting, an
 
 ## Families with no supplier coverage yet
 
-Household goods, hobby, health, travel, seasonal goods, decoration, jewelry, pharmacy, beverages, music, books and media, gifts, crafts, pool and spa, luxury, and marine.
+Health, jewelry, pharmacy, beverages, gifts, pool and spa, luxury, and marine. Hobby is covered only for BRESSER observation optics. Sports apparel production was not located; VAUDE's cited factory page covers bags and packs.
 
 Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a wholesaler is listed.
 
 ## Next research batch
 
-1. Household goods and small kitchenware manufacturers.
-2. Sports apparel and travel luggage beyond backpacks.
-3. Book and music wholesalers.
-4. Photo equipment beyond camera bags, then crafts and pool equipment.
-5. Jewelry, health products, and marine equipment only inside the existing approval limits.
-6. Ask FALKE whether the portal download includes prices and stock before any integration work.
+1. Health products that are not medicines, gifts, and pool and spa equipment.
+2. Sports apparel with a stated factory, because VAUDE's cited factory page covers bags and packs.
+3. Hobby ranges beyond BRESSER observation optics.
+4. Marine equipment only inside the existing approval limits.
+5. Jewelry, pharmacy, beverages, and luxury stay behind `HUMAN_APPROVAL.md`.
+6. Ask Adam Hall, VAUDE, and BRESSER whether the portal stock view is available as a file before any integration work.

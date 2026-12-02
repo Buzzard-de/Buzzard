@@ -989,3 +989,219 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://mascot.de/
 - Sources: https://mascot.de/
 - Open questions: The page says MASCOT is a Danish family company and names the German GmbH. The contracting entity for a given country was not separated. A dealer login separate from the public shop was not found.
+
+## sup-040 — Leifheit AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER, PRIVATE_LABEL_OEM_ODM
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Leifheit states five logistics and production sites and a private-label segment with customer-specific development. Sale into more than 80 countries is stated. That is not a reseller portal, so direct B2B stays unknown.
+- Website: https://www.leifheit-group.com/
+- Headquarters: Leifheitstraße 1, 56377 Nassau, Germany
+- Country: Germany
+- Catalog mains: `cat-10`
+- Product range: Household products for cleaning, laundry care, and the kitchen, plus Soehnle scales and wellbeing products. The private-label segment covers laundry care and kitchen goods.
+- Brands named by the source: Leifheit, Soehnle, Birambeau, Herby
+- B2B requirements: `UNVERIFIED` — International sale is stated. A reseller registration path was not on the cited pages. The supplier-contact page is for companies that want to sell to Leifheit.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The group states delivery from Nassau to more than 80 countries, with five logistics and production sites in Germany, France, and the Czech Republic. Lanes and minimums were not stated.
+- Contact: https://www.leifheit-group.com/impressum
+- Sources: https://www.leifheit-group.com/impressum, https://www.leifheit-group.com/unternehmen/ueber-uns
+- Open questions: Which legal entity would invoice a reseller outside Germany? The private-label segment is customer-specific. Its order terms were not published.
+
+## sup-041 — Libri GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Libri calls itself a leading book wholesaler and invites bookstores and e-commerce merchants. The cited pages do not say Libri prints or publishes the books, so manufacturer stays unknown.
+- Website: https://www.libri.de/
+- Headquarters: Friedensallee 273, 22763 Hamburg, Germany
+- Country: Germany
+- Catalog mains: `cat-49`
+- Product range: Books and related products for the book trade. The contact page also offers services such as Libri.Shopline to booksellers.
+- Brands named by the source: Libri
+- B2B requirements: `VERIFIED` — Libri states that it is a book wholesaler and addresses independent bookstores in Germany plus international and e-commerce merchants.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Customer advisers are offered to stationary bookstores, and a separate path is offered to international and e-commerce merchants. Account steps were not opened.
+- Product catalog: `UNVERIFIED` — A public assortment file was not linked on the cited pages.
+- Reseller file: `UNVERIFIED` — A reseller price file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Sites are named in Hamburg and Bad Hersfeld. The company describes logistics for the book trade. Destination rules for a new merchant were not extracted.
+- Contact: https://www.libri.de/de/kontakt/
+- Sources: https://www.libri.de/de/impressum/, https://www.libri.de/de/kontakt/
+- Open questions: Own printing or publishing was not stated, so manufacturer stays unknown. The format of any title, price, or stock file was not stated.
+
+## sup-042 — Adam Hall GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The company brochure calls Adam Hall a German engineering manufacturer and describes its own B2B web shop with ordering, real-time stock, and personal prices. The brands page separates seven own brands from distribution brands. No feed protocol or dropshipping offer was stated.
+- Website: https://www.adamhall.com/
+- Headquarters: Adam-Hall-Str. 1, 61267 Neu-Anspach, Germany
+- Country: Germany
+- Catalog mains: `cat-22`, `cat-48`
+- Product range: Professional audio, lighting, stands, stage equipment, flight-case hardware, and accessories for music, live events, and installations.
+- Brands named by the source: LD Systems, Cameo, Gravity, Palmer, DEFENDER, Adam Hall
+- B2B requirements: `VERIFIED` — The 2025 company brochure describes a B2B web shop used to place orders, with real-time stock and personal prices. Eligibility steps were not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The brochure addresses retailers and professional customers and offers sales staff by phone or email. A separate dealer contract was not opened.
+- Product catalog: `VERIFIED` — The B2B web shop is described as the product catalog, with product information, new items, and offers.
+- Reseller file: `UNVERIFIED` — Personal prices in the shop are not described as a reseller file.
+- Dropshipping: `UNVERIFIED` — Not stated in the brochure.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `PARTIALLY_VERIFIED` — The brochure states real-time stock display and personal prices inside the B2B web shop. A downloadable feed format was not named.
+- Minimum order quantity: `UNVERIFIED` — Not published in the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Headquarters are in Neu-Anspach. The brochure says customers are served worldwide. Lanes were not listed.
+- Contact: https://www.adamhall.com/de/impressum
+- Sources: https://www.adamhall.com/de/impressum, https://www.adamhall.com/de/marken, https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf
+- Open questions: Which own-brand articles are made by Adam Hall and which are made for the group? Is the shop stock display available as a data feed?
+
+## sup-043 — Kaemingk B.V.
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Kaemingk states wholesale supply to retailers, a B2B account, and the Your Kaemingk ordering platform. Own brands are named. Manufacture by Kaemingk itself was not stated, so manufacturer stays unknown.
+- Website: https://www.kaemingk.com/
+- Headquarters: Broekstraat 13, 7122 MN Aalten, Netherlands
+- Country: Netherlands
+- Catalog mains: `cat-34`, `cat-35`
+- Product range: Christmas decorations, artificial trees, Christmas lighting, spring and summer decoration, and related home and garden decoration for retailers.
+- Brands named by the source: Kaemingk, Everlands, Lumineo, Decoris
+- B2B requirements: `VERIFIED` — The purchasing page says a registered company with a valid VAT number can become a B2B customer and order through Your Kaemingk.
+- Dealer or wholesale program: `VERIFIED` — Professional retailers are the stated customers. A B2B account is offered to a registered company with a VAT number.
+- Product catalog: `VERIFIED` — Your Kaemingk gives B2B customers the complete collection, quotes, orders, and product information. The about page states more than 20,000 products.
+- Reseller file: `UNVERIFIED` — Downloadable product data and media were not described as a price file.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — Product data and media can be downloaded. The file type was not named, and it was not called a stock or price feed.
+- Stock and price feed: `UNVERIFIED` — Stock and price files were not described.
+- Minimum order quantity: `PARTIALLY_VERIFIED` — The purchasing FAQ says a minimum order amount exists and that it may vary by region. The amount was not published.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Products are shipped to more than 90 countries from a stated 75,000 square metre warehouse. Seasonal delivery windows are January to June and July to December. A German office is in Schwarzenbek.
+- Contact: https://www.kaemingk.com/en/contact/
+- Sources: https://www.kaemingk.com/en/contact/, https://www.kaemingk.com/en/about-kaemingk/, https://www.kaemingk.com/en/purchasing/, https://www.kaemingk.com/en/collectie-kerst/
+- Open questions: The phrase ordering directly from the factory does not say Kaemingk owns the factories. The minimum order amount by region was not published.
+
+## sup-044 — STAEDTLER SE
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: STAEDTLER SE offers factory visits to its writing-instrument production in Nuremberg. A dealer search is public. That locator is not treated as direct B2B supply.
+- Website: https://www.staedtler.com/
+- Headquarters: Moosäckerstraße 3, 90427 Nuremberg, Germany
+- Country: Germany
+- Catalog mains: `cat-04`, `cat-51`
+- Product range: Writing and drawing instruments. The Nuremberg visit page describes production of those instruments.
+- Brands named by the source: STAEDTLER
+- B2B requirements: `UNVERIFIED` — A sales contact is published. Reseller registration was not stated.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer locator exists. Its terms were not treated as a reseller program.
+- Product catalog: `UNVERIFIED` — A reseller catalog file was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — The sales address is in Nuremberg. Shipping regions were not stated on the cited pages.
+- Contact: https://www.staedtler.com/de/de/service/kontakt/vertrieb/
+- Sources: https://www.staedtler.com/de/de/legal/datenschutz/, https://www.staedtler.com/de/de/service/kontakt/betriebsbesichtigung/, https://www.staedtler.com/de/de/service/kontakt/vertrieb/
+- Open questions: A dealer locator is not evidence that a new reseller can order directly. A promotional-products contact exists and was not reviewed as a wholesale file.
+
+## sup-045 — Bresser GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The about page includes production among the functions joined at Rhede. The B2B shop terms limit ordering to businesses and name Bresser GmbH as the seller. Which articles are made by Bresser and which are bought in was not stated. No feed protocol was named.
+- Website: https://www.bresser.de/
+- Headquarters: Gutenbergstraße 2, 46414 Rhede, Germany
+- Country: Germany
+- Catalog mains: `cat-19`, `cat-37`
+- Product range: Optics including telescopes, microscopes, and binoculars, plus photo-studio equipment and weather stations. The B2B shop lists telescopes, microscopes, binoculars, and weather stations.
+- Brands named by the source: BRESSER
+- B2B requirements: `VERIFIED` — The B2B shop terms say the shop is only for businesses. Bresser may ask for a commercial-register extract or a trade registration. The contract partner is Bresser GmbH.
+- Dealer or wholesale program: `VERIFIED` — Business customers order in the B2B shop. Consumer orders are directed to www.bresser.de.
+- Product catalog: `VERIFIED` — The B2B terms describe an online catalog and cart for business customers.
+- Reseller file: `UNVERIFIED` — The online catalog was not described as a downloadable reseller file.
+- Dropshipping: `UNVERIFIED` — Not stated in the cited terms.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — The shop shows an online catalog. A stock or price file format was not named.
+- Minimum order quantity: `UNVERIFIED` — Not published in the cited terms.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The terms say goods are shipped to the address entered in the order, with no store pickup. Countries were not listed in the terms.
+- Contact: https://www.bresser.de/rechtliches/impressum/
+- Sources: https://www.bresser.de/rechtliches/impressum/, https://www.bresser.de/bresser-erleben/ueber-uns/, https://b2b.bresser.de/rechtliche-informationen/agb/
+- Open questions: The about page names production as an internal function, and the terms also mention suppliers to Bresser. The split was not stated. Shipping countries and a data-feed format were not stated.
+
+## sup-046 — VAUDE Sport GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: VAUDE states manufacture of backpacks and bags in Tettnang and a dealer portal where specialist retailers in Germany, Austria, and Switzerland can see stock and order. Supply is limited to that specialist trade. No feed protocol or dropshipping offer was stated.
+- Website: https://www.vaude.com/
+- Headquarters: Vaude Straße 2, 88069 Tettnang, Germany
+- Country: Germany
+- Catalog mains: `cat-14`, `cat-16`
+- Product range: Outdoor equipment. The Tettnang factory page states manufacture of backpacks, bike bags, and lifestyle bags since 1980.
+- Brands named by the source: VAUDE
+- B2B requirements: `VERIFIED` — The dealer portal is for specialist retailers in Germany, Austria, and Switzerland. VAUDE says it supplies only that specialist trade. New-customer mail is published.
+- Dealer or wholesale program: `VERIFIED` — Specialist retailers with a shop, window display, and stated opening hours are the customers. International country representatives are listed separately.
+- Product catalog: `PARTIALLY_VERIFIED` — Ordering is through the dealer portal. A separate downloadable catalog was not linked on the cited page.
+- Reseller file: `UNVERIFIED` — Stock display in the portal was not described as a reseller file.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `PARTIALLY_VERIFIED` — The dealer portal states that the retailer can see which articles are in stock and place an order. A price-file format was not named.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The DACH portal says orders can be sent to the retailer's branch. International distribution partners are listed. Their terms were not opened.
+- Contact: https://www.vaude.com/de/de/b2b.html
+- Sources: https://www.vaude.com/de/de/impressum.html, https://www.vaude.com/de/de/blog/post/produktionsstandort-tettnang.html, https://www.vaude.com/de/de/b2b.html
+- Open questions: Apparel production was not located on the Tettnang factory page, which covers bags and packs. The portal stock view was not shown to be an external data feed.
+
+## sup-047 — RIMOWA GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: RIMOWA states that genuine products are manufactured and that sale is limited to its own stores, its website, WeChat, and selected partners. That restriction is not treated as direct B2B supply.
+- Website: https://www.rimowa.com/
+- Headquarters: Richard-Byrd-Str. 13, 50829 Cologne, Germany
+- Country: Germany
+- Catalog mains: `cat-16`, `cat-32`
+- Product range: Travel luggage, bags, and accessories. The company history describes luggage manufacture in Cologne. The authenticity page says genuine products are manufactured and quality checked.
+- Brands named by the source: RIMOWA
+- B2B requirements: `UNVERIFIED` — The authenticity page limits sale to official RIMOWA stores, rimowa.com, the official WeChat account, and selected partners. An open reseller account was not offered.
+- Dealer or wholesale program: `UNVERIFIED` — Selected partners are named. Their appointment rules were not published.
+- Product catalog: `UNVERIFIED` — The consumer site is a shop. A reseller catalog was not found.
+- Reseller file: `UNVERIFIED` — A reseller file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The imprint address is in Cologne. Sales channels named on the authenticity page are official stores, the official website, WeChat, and selected partners.
+- Contact: https://www.rimowa.com/it/en/terms-conditions/imprint.html
+- Sources: https://www.rimowa.com/it/en/terms-conditions/imprint.html, https://www.rimowa.com/de/de/heritage, https://www.rimowa.com/de/de/faq/unsere-produkte/echtheit-der-produkte
+- Open questions: The current factory address was not on the cited pages. The history describes earlier manufacture in Cologne. Selected partners are not an open wholesale account.

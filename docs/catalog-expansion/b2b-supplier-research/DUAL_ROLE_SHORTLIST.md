@@ -1,6 +1,6 @@
 # Dual-role shortlist
 
-Research date: 2 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. None is connected. None is `VERIFIED` as a whole record, because a reseller data feed, dropshipping, and a published minimum order were not confirmed.
+Research date: 2 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 4 added Adam Hall, BRESSER, and VAUDE. None is connected. None is `VERIFIED` as a whole record, because a reseller data feed, dropshipping, and a published minimum order were not confirmed.
 
 | Id | Company | What is confirmed | What is not confirmed |
 | --- | --- | --- | --- |
@@ -11,6 +11,9 @@ Research date: 2 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-034 | TRILUX GmbH & Co. KG | Own plants and project manufacture for professional customers, including single pieces. | A stocked reseller account and a price file. |
 | sup-038 | Strauss Deutschland GmbH & Co. KG | Own CI factories for small series and customised workwear, and direct B2B e-commerce and catalogues. | A separate reseller program. The company states that it does not offer one. Most volume is made by partner businesses. |
 | sup-039 | Mascot International GmbH | Own factories in Vietnam and Laos, and a company shop with net prices and logo finishing for business customers. | A dealer login and a reseller data file. |
+| sup-042 | Adam Hall GmbH | Own brands, stated manufacture, distribution of other brands, and a B2B web shop with real-time stock and personal prices. | A named data-feed protocol and which articles are made in-house. |
+| sup-045 | Bresser GmbH | Production is named as an internal function, and the B2B shop sells only to businesses. | Which articles are made by Bresser and which are bought in. A data feed. |
+| sup-046 | VAUDE Sport GmbH & Co. KG | Backpacks and bags made in Tettnang, and a dealer portal with stock display and ordering for specialist retailers in Germany, Austria, and Switzerland. | Apparel factory location. A data-feed protocol. The portal is not open to every business. |
 
 ## Not placed on this list
 

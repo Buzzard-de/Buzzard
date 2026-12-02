@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 39 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
+All 47 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -43,5 +43,13 @@ All 39 candidates need a person before Buzzard contacts them or treats them as a
 | sup-037 | Viega GmbH & Co. KG | A public product catalogue PDF exists. Trade prices and a live feed were not in it. |
 | sup-038 | Strauss Deutschland GmbH & Co. KG | Direct B2B shop and own factories are public. The company says it does not offer a separate reseller discount. |
 | sup-039 | Mascot International GmbH | Own factories and a company shop with net prices are public. A separate dealer file was not found. |
+| sup-040 | Leifheit AG | Production and private label are public. A reseller account was not found. |
+| sup-041 | Libri GmbH | Book wholesale for bookstores and e-commerce merchants is public. A title or price file was not found. |
+| sup-042 | Adam Hall GmbH | B2B shop with stock and personal prices is public. Do not open an account from this research. |
+| sup-043 | Kaemingk B.V. | B2B registration for VAT-registered companies is public. Do not create an account. |
+| sup-044 | STAEDTLER SE | Factory production is public. A dealer locator is not a reseller account. |
+| sup-045 | Bresser GmbH | Business-only shop terms are public. Do not register. |
+| sup-046 | VAUDE Sport GmbH & Co. KG | Dealer portal is limited to specialist retailers. Do not apply from this research. |
+| sup-047 | RIMOWA GmbH | Sale is limited to official stores, the official site, and selected partners. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

@@ -13,6 +13,10 @@ These companies already describe business customers, and their ranges cover seve
 5. RAJA Group — packaging and business supplies.
 6. ALSO Holding AG and TD SYNNEX — IT products for resellers. ALSO describes a partner webshop and shop integration. The technical interface was not specified.
 
+## Batch 2 — one confirmed dealer portal
+
+FALKE KGaA is the only new candidate with a public dealer ordering portal and downloadable PDF product catalogues. Those catalogues are product descriptions. They are not a confirmed price or stock feed. Viega publishes a product catalogue PDF with article numbers and no prices. The other batch-2 manufacturers still need a person to ask whether a reseller file exists. Do not open the FALKE portal or any other account from this research.
+
 ## Priority 2 — Manufacturers for core product families
 
 Use these when the catalog needs a brand owner rather than a wholesaler: Robert Bosch, MANN+HUMMEL, STIHL, KNIPEX, Kärcher, BSH Hausgeräte, Henkel, uvex, Vitakraft, HABA, SMA Solar Technology, RATIONAL, Eppendorf, and Smurfit Westrock.

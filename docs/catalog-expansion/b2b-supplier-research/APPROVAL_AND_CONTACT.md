@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 23 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. The pages reviewed do not publish dropshipping terms, a machine-readable feed specification, or a minimum order quantity.
+All 37 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an API, XML, CSV, or EDI feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -27,5 +27,19 @@ All 23 candidates need a person before Buzzard contacts them or treats them as a
 | sup-021 | RATIONAL AG | Commercial kitchen appliances. This is not a consumer food listing. |
 | sup-022 | KNIPEX-Werk C. Gustav Putsch KG | Professional pliers. Distribution terms were not reviewed. |
 | sup-023 | Vitakraft pet care GmbH & Co. KG | Pet food. Feed-law claims remain on the catalog approval list. |
+| sup-024 | Trigema W. Grupp KG | Consumer shop is public. Trade terms were not stated. |
+| sup-025 | FALKE KGaA | Dealer portal exists. Opening an account still needs commercial approval. Stock and price files were not shown. |
+| sup-026 | ESTELLA Ateliers – Die besondere Bettwäsche GmbH | Bedding manufacture is stated. Wholesale terms were not. |
+| sup-027 | CAWÖ TEXTIL GmbH & Co. KG | An export contact is published. Reseller terms were not. |
+| sup-028 | JAB JOSEF ANSTOETZ KG | Trade showroom is public. Account and file terms were not. |
+| sup-029 | Birkenstock Group B.V. & Co. KG | Manufacture is stated. Authorized-retailer rules were not. |
+| sup-030 | RICOSTA Schuhfabriken GmbH | Children's footwear manufacture is stated. Trade terms were not. |
+| sup-031 | Deuter Sport GmbH | Backpacks and sleeping bags are stated. Distribution terms were not. |
+| sup-032 | ORTLIEB Sportartikel GmbH | Distribution partners are mentioned. Partner terms were not opened. |
+| sup-033 | ERCO GmbH | Project lighting and partners in about 55 countries. A price file was not found. |
+| sup-034 | TRILUX GmbH & Co. KG | Professional lighting. A dealer file was not found. |
+| sup-035 | Geberit AG | Sanitary products. The country selling entity and reseller file were not selected. |
+| sup-036 | Hansgrohe SE | Bathroom and kitchen fittings. Wholesale terms were not stated. |
+| sup-037 | Viega GmbH & Co. KG | A public product catalogue PDF exists. Trade prices and a live feed were not in it. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

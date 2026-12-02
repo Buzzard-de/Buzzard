@@ -6,6 +6,7 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 
 | Catalog id | Family | Candidates |
 | --- | --- | --- |
+| cat-01 | Textiles and apparel | sup-024 trigema, sup-025 FALKE |
 | cat-02 | Cosmetics and personal care, hair only | sup-017 Henkel |
 | cat-03 | Cleaning | sup-004 Lyreco, sup-005 RAJA, sup-010 Kärcher, sup-017 Henkel |
 | cat-04 | Office, school, and stationery | sup-004 Lyreco, sup-005 RAJA |
@@ -14,25 +15,32 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-07 | Garden | sup-009 Bosch, sup-019 STIHL |
 | cat-08 | Workwear and safety | sup-002 Hoffmann, sup-004 Lyreco, sup-005 RAJA, sup-012 uvex |
 | cat-09 | Tools and workshop | sup-001 Würth, sup-002 Hoffmann, sup-009 Bosch, sup-022 KNIPEX |
-| cat-11 | Furniture, workplace only | sup-004 Lyreco, sup-005 RAJA |
+| cat-11 | Furniture | sup-004 Lyreco, sup-005 RAJA, sup-028 JAB ANSTOETZ |
 | cat-12 | Electronics | sup-006 TD SYNNEX, sup-007 ALSO |
 | cat-13 | Appliances | sup-009 Bosch, sup-010 Kärcher, sup-011 BSH |
 | cat-14 | Sport | sup-012 uvex |
+| cat-15 | Footwear | sup-029 BIRKENSTOCK, sup-030 RICOSTA |
+| cat-16 | Bags and luggage | sup-031 deuter, sup-032 ORTLIEB |
 | cat-17 | Baby, toys only | sup-016 HABA |
 | cat-18 | Toys and games | sup-016 HABA |
 | cat-20 | Agriculture | sup-008 BayWa, sup-019 STIHL |
 | cat-21 | Construction and DIY | sup-001 Würth, sup-008 BayWa, sup-017 Henkel |
-| cat-24 | Kitchen | sup-011 BSH, sup-021 RATIONAL |
+| cat-22 | Lighting | sup-033 ERCO, sup-034 TRILUX |
+| cat-23 | Sanitary and plumbing | sup-035 Geberit, sup-036 Hansgrohe, sup-037 Viega |
+| cat-24 | Kitchen | sup-011 BSH, sup-021 RATIONAL, sup-036 Hansgrohe |
 | cat-25 | Food | sup-008 BayWa, sup-013 METRO |
 | cat-26 | Pet food | sup-008 BayWa, sup-023 Vitakraft |
 | cat-28 | Industrial supplies | sup-001 Würth, sup-002 Hoffmann |
 | cat-29 | Packaging | sup-005 RAJA, sup-015 Smurfit Westrock |
 | cat-30 | Industrial supplies, duplicate live name | sup-001 Würth, sup-002 Hoffmann |
 | cat-31 | Smart home and security, building automation only | sup-009 Bosch |
+| cat-33 | Camping, sleeping bags only | sup-031 deuter |
 | cat-36 | Mobile and telecom | sup-006 TD SYNNEX |
+| cat-37 | Photo, camera bags only | sup-032 ORTLIEB |
 | cat-38 | Computers and IT | sup-006 TD SYNNEX, sup-007 ALSO |
 | cat-39 | Vehicles and mobility | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL |
 | cat-40 | Heating, climate, and energy | sup-008 BayWa, sup-009 Bosch, sup-020 SMA |
+| cat-42 | Home textiles | sup-026 ESTELLA, sup-027 CAWÖ, sup-028 JAB ANSTOETZ |
 | cat-44 | Personal care, hair only | sup-017 Henkel |
 | cat-47 | Children and school, play and education only | sup-016 HABA |
 | prop-cat-54 | Optical and eyewear, protective and leisure eyewear only | sup-012 uvex |
@@ -40,9 +48,9 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | prop-cat-57 | Printing, labels, and retail supplies | sup-004 Lyreco, sup-006 TD SYNNEX, sup-007 ALSO |
 | prop-cat-58 | Laboratory, non-medical | sup-018 Eppendorf |
 
-## No candidate in this batch
+## No candidate yet
 
-cat-01 textiles and apparel, cat-10 household goods, cat-15 shoes, cat-16 bags, cat-19 hobby, cat-22 lighting, cat-23 plumbing and sanitary, cat-27 health, cat-32 travel, cat-33 camping, cat-34 seasonal goods, cat-35 decoration, cat-37 photo and video, cat-42 home textiles, cat-43 jewelry, cat-45 pharmacy, cat-46 beverages, cat-48 music, cat-49 books and media, cat-50 gifts, cat-51 crafts, cat-52 pool and spa, cat-53 luxury, prop-cat-55 marine.
+cat-10 household goods, cat-19 hobby, cat-27 health, cat-32 travel, cat-34 seasonal goods, cat-35 decoration, cat-43 jewelry, cat-45 pharmacy, cat-46 beverages, cat-48 music, cat-49 books and media, cat-50 gifts, cat-51 crafts, cat-52 pool and spa, cat-53 luxury, prop-cat-55 marine.
 
 ## Brands and ranges
 

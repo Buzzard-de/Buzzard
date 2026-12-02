@@ -27,6 +27,8 @@ Allowed values match the catalog template: `MANUFACTURER`, `BRAND_OWNER`, `AUTHO
 
 Mappings point at main category ids in the proposal catalog. They do not mean every subcategory or level-4 variant is stocked. `cat-41` is merchandising and is not a sourcing category.
 
+Batch 2, also dated 2 December 2026, adds apparel, home textiles, footwear, bags, lighting, and sanitary manufacturers. Those new records include separate fields for a dealer program, a product catalog, and a reseller file. The first 23 records were not rewritten. A PDF catalog or an ordering portal is not treated as an API, XML, CSV, or EDI feed unless the source names that protocol.
+
 ## Safety
 
 No supplier account was opened. No credential, feed, or order was used. Sales stay closed. A later integration still needs commercial approval and a separate technical change.

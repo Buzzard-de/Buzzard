@@ -1,6 +1,6 @@
 # B2B supplier candidates
 
-Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. Dropshipping, feed protocol, and minimum order quantity stay unknown unless a status below says otherwise.
+Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. A status is recorded only when the cited page supports it.
 
 ## sup-001 — Adolf Würth GmbH & Co. KG
 
@@ -461,3 +461,325 @@ Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connec
 - Contact: https://www.vitakraft.com/en/imprint
 - Sources: https://www.vitakraft.com/en/about-us, https://www.vitakraft.com/en/imprint, https://www.vitakraft.com/en/locations
 - Open questions: Pet-food claims remain on the catalog approval list. Live animals are not part of this range.
+
+## sup-024 — Trigema W. Grupp KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.trigema.de/
+- Headquarters: Josef-Mayer-Str. 31-35, 72393 Burladingen, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-01`
+- Product range: Sports and leisurewear, and underwear, for women, men, and children. The company states that it carries out knitting, finishing, cutting, garment production, and customisation itself.
+- Brands named by the source: trigema
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Production is stated at Burladingen, Altshausen, and Rangendingen in Baden-Württemberg. Export terms were not stated.
+- Contact: https://www.trigema.de/en/customer-service/legal/imprint/
+- Sources: https://www.trigema.de/en/customer-service/legal/imprint/, https://www.trigema.de/en/unternehmen/ueber-uns/
+- Open questions: The public site is a consumer shop. A trade account was not described.
+
+## sup-025 — FALKE KGaA
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.falke.com/
+- Headquarters: Oststraße 5, 57392 Schmallenberg, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER, WHOLESALE_B2B
+- Catalog mains: `cat-01`
+- Product range: Premium legwear. The B2B portal also lists the brands FALKE, Burlington, and ESPRIT.
+- Brands named by the source: FALKE, Burlington, ESPRIT
+- B2B requirements: `VERIFIED` — Existing FALKE dealers register for the B2B portal with a customer number. The portal offers login, ordering, order history, and a download service.
+- Dealer or wholesale program: `VERIFIED` — The registration page is for existing FALKE dealers. A separate link is offered for companies that do not yet have a customer number. The terms of acceptance were not opened.
+- Product catalog: `VERIFIED` — The privacy notice states that product catalogues can be downloaded as PDFs and include colour, size, material, care, pictures, and descriptive texts.
+- Reseller file: `UNVERIFIED` — The PDF catalogues are product information. A price file or stock file format was not stated.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated. The download service named on the portal home page is not specified as a product feed.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — The company describes itself as internationally active from Schmallenberg. Shipping regions were not stated on the cited pages.
+- Contact: https://www.falkeb2b.com/de/en/
+- Sources: https://www.falke.com/de_de/service/imprint/, https://www.falke.com/us_en/about-us/company/, https://www.falkeb2b.com/de/en/, https://www.falkeb2b.com/de/en/page/privacy, https://www.falkeb2b.com/de/de/account/register
+- Open questions: Does the portal expose stock and price, or only orders and PDF lookbooks? ESPRIT is listed as a portal brand. Manufacturing ownership of that brand was not stated.
+
+## sup-026 — ESTELLA Ateliers – Die besondere Bettwäsche GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.estella.de/
+- Headquarters: Josef-Kühnl-Weg 1–3, 91413 Neustadt an der Aisch, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-42`
+- Product range: Bedding sets, fitted sheets, and other home textiles for sleep and living
+- Brands named by the source: ESTELLA
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Administration and logistics are stated to run from Neustadt an der Aisch. Shipping regions were not stated.
+- Contact: https://www.estella.de/impressum/
+- Sources: https://www.estella.de/impressum/, https://www.estella.de/ueber-uns/
+- Open questions: The cited pages describe a consumer shop and factory outlet. Wholesale terms were not stated.
+
+## sup-027 — CAWÖ TEXTIL GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.cawoe.de/
+- Headquarters: Brookweg 91, 48282 Emsdetten, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-42`
+- Product range: Terry towels and bathrobes
+- Brands named by the source: Cawö
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — More than 90 percent of products are stated to be made at the integrated mill in Emsdetten. An export telephone and email are published. Destination countries were not listed.
+- Contact: https://www.cawoe.de/en/imprint/
+- Sources: https://www.cawoe.de/en/imprint/, https://www.cawoe.de/en/aboutus/, https://www.cawoe.de/kontakt/
+- Open questions: The export contact does not by itself state a reseller file or minimum order.
+
+## sup-028 — JAB JOSEF ANSTOETZ KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.jab.de/
+- Headquarters: Potsdamer Straße 160, 33719 Bielefeld, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, WHOLESALE_B2B, BRAND_OWNER
+- Catalog mains: `cat-11`, `cat-42`
+- Product range: Decorative and upholstery fabrics, curtains, sun shading, carpets and rugs, wallpapers, and upholstered furniture
+- Brands named by the source: JAB ANSTOETZ, Chivasso, Carlucci, Gardisette
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The Bielefeld headquarters showroom is described for interior-design experts and their customers. Account rules were not stated.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The company history states ready-made curtains, panel curtains, roller blinds, and pleated blinds made in Bielefeld, and customers around the world. Lanes and minimums were not stated.
+- Contact: https://www.jab.de/us/en/retailer/jab-anstoetz-group-showroom-bielefeld
+- Sources: https://www.jab.de/us/en, https://www.jab.de/us/en/content/company-history, https://www.jab.de/us/en/retailer/jab-anstoetz-group-showroom-bielefeld
+- Open questions: Confirm which products are made by the group and which are bought in as wholesale fabrics.
+
+## sup-029 — Birkenstock Group B.V. & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.birkenstock-group.com/
+- Headquarters: Burg Ockenfels, 53545 Linz am Rhein, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-15`
+- Product range: Footwear. All footbeds are produced in Germany, and final assembly is stated to be in the EU.
+- Brands named by the source: BIRKENSTOCK
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — A company release dated 2 April 2026 lists sales offices in the United States, Canada, Brazil, Japan, South Korea, Denmark, Poland, Switzerland, Sweden, Spain, the United Kingdom, France, the Netherlands, Dubai, Singapore, India, China, and Australia. Reseller shipping terms were not stated.
+- Contact: https://www.birkenstock-group.com/de/en/legal-information/
+- Sources: https://www.birkenstock-group.com/de/en/legal-information/, https://www.birkenstock-group.com/de/en/our-brand/production-and-manufacturing/, https://www.eqs-news.com/news/corporate/birkenstock-takes-a-step-into-bordeaux/cb66931c-86bd-4f5b-a1a5-1e23953ec69d_en
+- Open questions: Authorized retailer rules and a product file were not on the cited pages.
+
+## sup-030 — RICOSTA Schuhfabriken GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.ricosta.de/
+- Headquarters: Dürrheimer Str. 43, 78166 Donaueschingen, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-15`
+- Product range: Children's shoes, developed in Donaueschingen and made mainly in the company's own plants
+- Brands named by the source: RICOSTA, PEPINO, QNUFFS
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Own production is stated in Germany, Romania, Hungary, and Croatia. Sales countries were not listed.
+- Contact: https://www.ricosta.de/Impressum/
+- Sources: https://www.ricosta.de/Impressum/, https://www.ricosta.de/Unternehmen/Unternehmen/
+- Open questions: The cited pages are a consumer shop and company profile. Trade terms were not stated.
+
+## sup-031 — Deuter Sport GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.deuter.com/
+- Headquarters: Daimlerstraße 23, 86368 Gersthofen, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-16`, `cat-33`
+- Product range: Technical backpacks and sleeping bags
+- Brands named by the source: deuter
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Headquarters and a factory shop in Gersthofen are stated. The company is part of Schwan-Stabilo. Shipping regions were not stated.
+- Contact: https://www.deuter.com/de-en/legal-notice/
+- Sources: https://www.deuter.com/de-en/legal-notice/, https://pimcore.deuter.com/deuter-master/en/deuter
+- Open questions: Whether backpacks are made in Gersthofen, or only designed there, was not stated on the cited pages.
+
+## sup-032 — ORTLIEB Sportartikel GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.ortlieb.com/
+- Headquarters: Rainstraße 6, 91560 Heilsbronn, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-16`, `cat-37`
+- Product range: Waterproof bags, backpacks, travel luggage, and camera bags. Waterproof products are manufactured in Heilsbronn.
+- Brands named by the source: ORTLIEB
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The contact page says international distribution partners are listed and that specialist dealers are trained for repairs. Partner terms were not opened.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Manufacture of waterproof products is in Heilsbronn. The company describes itself as globally active. Destination countries were not copied.
+- Contact: https://de.ortlieb.com/en/pages/contact
+- Sources: https://de.ortlieb.com/en/policies/legal-notice, https://de.ortlieb.com/en/pages/about-us, https://de.ortlieb.com/en/pages/contact
+- Open questions: Camera bags cover only a small part of photo equipment. A reseller data file was not found.
+
+## sup-033 — ERCO GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.erco.com/
+- Headquarters: Brockhauser Weg 80-82, 58507 Lüdenscheid, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-22`
+- Product range: LED luminaires for architectural lighting, developed and manufactured in Lüdenscheid, including project-specific versions
+- Brands named by the source: ERCO
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Independent sales and partner organisations in around 55 countries are stated. Appointment rules were not stated.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Production is in Lüdenscheid. Partner organisations in around 55 countries are stated.
+- Contact: https://www.erco.com/en/contact/germany/
+- Sources: https://www.erco.com/en/about-erco/, https://www.erco.com/en_us/legal-company-info/
+- Open questions: Project luminaires are not a stocked wholesale catalog. A price file was not found.
+
+## sup-034 — TRILUX GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.trilux.com/
+- Headquarters: Heidestraße 4, 59759 Arnsberg, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-22`
+- Product range: Professional lighting, including configurable LED systems for offices and other applications
+- Brands named by the source: TRILUX
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The company describes itself as a leading supplier in the European lighting market, with its head office in Arnsberg. Country-by-country shipping was not extracted.
+- Contact: https://www.trilux.com/en/footer/legal-notice
+- Sources: https://www.trilux.com/en/footer/legal-notice, https://www.trilux.com/en/company/trilux/about-trilux/about-trilux, https://www.trilux.com/de/
+- Open questions: A dealer login or product-data file was not found on the cited pages.
+
+## sup-035 — Geberit AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.geberit.com/
+- Headquarters: Schachenstrasse 77, 8645 Rapperswil-Jona, Switzerland
+- Country: Switzerland
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-23`
+- Product range: Sanitary technology and bathroom ceramics
+- Brands named by the source: Geberit
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `UNVERIFIED` — A public reseller catalog was not found on the cited pages.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The group states a strong local presence in most European countries, 26 production plants, and about 11,000 employees in over 50 countries.
+- Contact: https://www.geberit.com/en/contacts
+- Sources: https://www.geberit.com/en/company, https://www.geberit.com/en/contacts, https://www.geberit.com/assets/downloads/other-documents/2026/geberit-ag-articles-of-incorporation-2026.pdf?v=1788340207
+- Open questions: The parent company holds participations. The selling entity for a given country was not selected. No reseller file was found.
+
+## sup-036 — Hansgrohe SE
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.hansgrohe.com/
+- Headquarters: Klaus-Grohe-Straße 5-9, 77761 Schiltach, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER, BRAND_OWNER
+- Catalog mains: `cat-23`, `cat-24`
+- Product range: Faucets, showers, and shower systems for bathrooms and kitchens
+- Brands named by the source: hansgrohe, AXOR
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `PARTIALLY_VERIFIED` — A spare-parts contact site exists. It was not reviewed as a price or stock file.
+- Reseller file: `UNVERIFIED` — A price list or reseller data file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Headquarters are in Schiltach. Faucet and shower production and a logistics centre are stated in Offenburg. Sales countries were not listed.
+- Contact: https://www.hansgrohe-group.com/en/imprint
+- Sources: https://www.hansgrohe-group.com/en/imprint, https://www.hansgrohe.com/about-us/hansgrohe-group, https://www.hansgrohe-group.com/en/about-us/group/addresses-and-route-maps
+- Open questions: Kitchen faucets overlap cat-24 only for fittings, not appliances. Wholesale terms were not stated.
+
+## sup-037 — Viega GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Website: https://www.viega.com/
+- Headquarters: Viega Platz 1, 57439 Attendorn, Germany
+- Country: Germany
+- Supplier type: MANUFACTURER
+- Catalog mains: `cat-23`
+- Product range: Installation technology: pipeline systems, pre-wall systems, and drainage technology. The company states more than 17,000 products and systems.
+- Brands named by the source: Viega
+- B2B requirements: `UNVERIFIED` — No reseller registration steps were stated on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A wholesale or dealer program was not described on the cited pages.
+- Product catalog: `VERIFIED` — Viega publishes a 2025/2026 product catalogue PDF for Australia with article numbers for piping, pre-wall, and drainage products. It is a product guide, not a live price file.
+- Reseller file: `UNVERIFIED` — The cited PDF does not state prices, stock, or an EDI or CSV feed.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was stated.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Production is concentrated in five German facilities, with further production in the USA and India. Eleven locations are named.
+- Contact: https://www.viega.com/en/meta/footer/imprint.html
+- Sources: https://www.viega.com/en/meta/footer/imprint.html, https://www.viega.com/en/company.html, https://www.viega.com.au/content/dam/viegadm/download-assets/en_au/Viega-AU-K-2025-complete.pdf
+- Open questions: Confirm whether the European range has an equivalent public file and whether prices are issued only to trade accounts.

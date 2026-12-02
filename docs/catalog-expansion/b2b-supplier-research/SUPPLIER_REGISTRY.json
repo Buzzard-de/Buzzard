@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 47,
+    "candidates": 50,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 47,
+    "PARTIALLY_VERIFIED": 50,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -3618,58 +3618,65 @@
         "cat-49"
       ],
       "productRanges": [
-        "Books and related products for the book trade. The contact page also offers services such as Libri.Shopline to booksellers."
+        "Books, non-books, DVDs, CDs, calendars, and e-books for retailers. The catalog page states more than 10 million records."
       ],
       "brands": [
         "Libri"
       ],
       "b2bRequirements": {
         "status": "VERIFIED",
-        "detail": "Libri states that it is a book wholesaler and addresses independent bookstores in Germany plus international and e-commerce merchants."
+        "detail": "The terms say Libri sells as a wholesaler to retailers for resale to end customers. Before orders, the retailer needs an account, a credit line, and a security. Orders go through the customer's merchandise system, the customer portal, or Libri's electronic interfaces."
       },
       "dropshipping": {
-        "status": "UNVERIFIED",
-        "detail": "Not stated on the cited pages."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The terms define Direktversand: the retailer can give an end-customer address, and Libri then ships there instead of to the retailer's own address. A live shipment was not placed."
       },
       "feedAvailability": {
-        "status": "UNVERIFIED",
-        "methods": [],
-        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+        "status": "PARTIALLY_VERIFIED",
+        "methods": [
+          "XML",
+          "ONIX",
+          "TXT"
+        ],
+        "detail": "Libri documents Libri XML orders by FTP or web service, a daily ONIX catalog by FTP or web service, and an hourly Inventory Feed as a TXT file by FTP. Access uses retailer credentials. No file was downloaded."
       },
       "stockAndPriceFeed": {
-        "status": "UNVERIFIED",
-        "detail": "Not stated on the cited pages."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The Inventory Feed is described as a TXT file with EAN, selling price, purchase price, stock, and weight. The purchase price follows the fixed retail price or the recommended price on the day of warehouse withdrawal."
       },
       "minimumOrderQuantity": {
         "status": "UNVERIFIED",
         "detail": "Not published on the cited pages."
       },
       "productCatalog": {
-        "status": "UNVERIFIED",
-        "detail": "A public assortment file was not linked on the cited pages."
+        "status": "VERIFIED",
+        "detail": "Libri states an ONIX catalog of more than 10 million records, with daily updates, cover files, and availability notes."
       },
       "resellerFile": {
-        "status": "UNVERIFIED",
-        "detail": "A reseller price file was not found."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The Inventory Feed includes the retailer's purchase price. It is issued with personal credentials and was not downloaded."
       },
       "dealerProgram": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "Customer advisers are offered to stationary bookstores, and a separate path is offered to international and e-commerce merchants. Account steps were not opened."
+        "detail": "Retailers for resale are the customers. A signed trading relationship, account, credit line, and security come before ordering. E-book supply uses a separate Libri.Digital dealer agreement."
       },
       "shippingAndFulfillment": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "Sites are named in Hamburg and Bad Hersfeld. The company describes logistics for the book trade. Destination rules for a new merchant were not extracted."
+        "detail": "Default delivery is from Libri's warehouse to the retailer. Direktversand can use the end customer's address. Sites in Hamburg and Bad Hersfeld were already recorded. A full destination list was not extracted."
       },
       "contactUrl": "https://www.libri.de/de/kontakt/",
       "sourceUrls": [
         "https://www.libri.de/de/impressum/",
-        "https://www.libri.de/de/kontakt/"
+        "https://www.libri.de/de/kontakt/",
+        "https://www.libri.de/de/fuer-den-handel/ecommerce/produktdaten-fuer-den-online-auftritt/",
+        "https://www.libri.de/en/for-traders/ecommerce/from-articles-in-your-shop-to-orders-received-at-libri/",
+        "https://www.libri.de/de/download/70924/"
       ],
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
-        "Own printing or publishing was not stated, so manufacturer stays unknown.",
-        "The format of any title, price, or stock file was not stated."
+        "The Inventory Feed and ONIX files were documented, not downloaded.",
+        "A general minimum order value was not published. The credit line is not a minimum order."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -3681,20 +3688,23 @@
         "manufacturesOwnProducts": "unknown",
         "factoryDirectSales": "unknown",
         "ownsBrands": "true",
-        "distributesOtherBrands": "unknown",
-        "hasB2BPortal": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "true",
         "hasDealerProgram": "true",
-        "hasWholesaleCatalog": "unknown",
-        "hasResellerFile": "unknown",
-        "hasProductFeed": "unknown",
-        "productFeedType": "unknown",
-        "dropshipping": "not_confirmed",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "true",
+        "hasProductFeed": "true",
+        "productFeedType": "other",
+        "dropshipping": "confirmed",
         "evidenceSources": [
           "https://www.libri.de/de/impressum/",
-          "https://www.libri.de/de/kontakt/"
+          "https://www.libri.de/de/kontakt/",
+          "https://www.libri.de/de/fuer-den-handel/ecommerce/produktdaten-fuer-den-online-auftritt/",
+          "https://www.libri.de/en/for-traders/ecommerce/from-articles-in-your-shop-to-orders-received-at-libri/",
+          "https://www.libri.de/de/download/70924/"
         ],
         "verificationDate": "2026-12-02",
-        "verificationNotes": "Libri calls itself a leading book wholesaler and invites bookstores and e-commerce merchants. The cited pages do not say Libri prints or publishes the books, so manufacturer stays unknown."
+        "verificationNotes": "Libri's terms and trade pages document wholesale supply to retailers, a customer portal, ONIX catalog data, Libri XML ordering, and an hourly TXT inventory file with purchase price and stock. Direktversand to an end-customer address is defined. Libri does not state that it prints the books. No file was downloaded and no account was opened."
       }
     },
     {
@@ -3726,11 +3736,11 @@
       ],
       "b2bRequirements": {
         "status": "VERIFIED",
-        "detail": "The 2025 company brochure describes a B2B web shop used to place orders, with real-time stock and personal prices. Eligibility steps were not opened."
+        "detail": "The shop registration says the shop is only for business customers and asks for company data and a business licence. The general conditions apply only to entrepreneurs under section 14 of the German Civil Code. The pricing page says each B2B registration is checked."
       },
       "dropshipping": {
         "status": "UNVERIFIED",
-        "detail": "Not stated in the brochure."
+        "detail": "The German shop pages reviewed do not state dropshipping. Adam Hall North America, at a New Jersey address, publishes separate dropshipment rules. Those rules are not copied onto Adam Hall GmbH."
       },
       "feedAvailability": {
         "status": "UNVERIFIED",
@@ -3739,11 +3749,11 @@
       },
       "stockAndPriceFeed": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "The brochure states real-time stock display and personal prices inside the B2B web shop. A downloadable feed format was not named."
+        "detail": "The brochure states real-time stock and personal prices in the B2B shop. The pricing page says retail customers buy at their purchase price and receive a non-binding recommended retail price. No downloadable price or stock file format was named."
       },
       "minimumOrderQuantity": {
         "status": "UNVERIFIED",
-        "detail": "Not published in the cited pages."
+        "detail": "No German minimum order was published. Adam Hall North America states a 5,000 US dollar annual purchase volume for its dealers. That figure belongs to the North American terms."
       },
       "productCatalog": {
         "status": "VERIFIED",
@@ -3751,27 +3761,31 @@
       },
       "resellerFile": {
         "status": "UNVERIFIED",
-        "detail": "Personal prices in the shop are not described as a reseller file."
+        "detail": "Personal prices are shown in the shop. They were not described as a downloadable reseller file."
       },
       "dealerProgram": {
-        "status": "PARTIALLY_VERIFIED",
-        "detail": "The brochure addresses retailers and professional customers and offers sales staff by phone or email. A separate dealer contract was not opened."
+        "status": "VERIFIED",
+        "detail": "Registration is a four-step business application. Retail products are sold to retailers. Rental, installation, and industrial customers are registered B2B customers. International sales partners are named for customers outside the direct path."
       },
       "shippingAndFulfillment": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "Headquarters are in Neu-Anspach. The brochure says customers are served worldwide. Lanes were not listed."
+        "detail": "The general conditions price goods ex warehouse, and the customer bears transport unless otherwise agreed. New customers pay in advance for the first two deliveries. The North American shop has its own shipping rules."
       },
       "contactUrl": "https://www.adamhall.com/de/impressum",
       "sourceUrls": [
         "https://www.adamhall.com/de/impressum",
         "https://www.adamhall.com/de/marken",
-        "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf"
+        "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf",
+        "https://www.adamhall.com/shop/gi-en/register",
+        "https://www.adamhall.com/pl/blog/what-about-the-price-pricing-qa",
+        "https://www.adamhall.com/shop/en/information/general-conditions-of-sale",
+        "https://www.adamhall.com/shopus/service/shipping-delivery/"
       ],
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
-        "Which own-brand articles are made by Adam Hall and which are made for the group?",
-        "Is the shop stock display available as a data feed?"
+        "Which own-brand articles are made by Adam Hall GmbH and which are purchased?",
+        "The shop stock and price display was not shown to be an API, XML, CSV, or EDI feed."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -3796,10 +3810,14 @@
         "evidenceSources": [
           "https://www.adamhall.com/de/impressum",
           "https://www.adamhall.com/de/marken",
-          "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf"
+          "https://cdn-sb.adamhall.com/f/337012/x/3320044ac2/ahg_image_brochure_2025_web_lowres.pdf",
+          "https://www.adamhall.com/shop/gi-en/register",
+          "https://www.adamhall.com/pl/blog/what-about-the-price-pricing-qa",
+          "https://www.adamhall.com/shop/en/information/general-conditions-of-sale",
+          "https://www.adamhall.com/shopus/service/shipping-delivery/"
         ],
         "verificationDate": "2026-12-02",
-        "verificationNotes": "The company brochure calls Adam Hall a German engineering manufacturer and describes its own B2B web shop with ordering, real-time stock, and personal prices. The brands page separates seven own brands from distribution brands. No feed protocol or dropshipping offer was stated."
+        "verificationNotes": "Adam Hall GmbH publishes a business-only shop registration, general conditions limited to entrepreneurs, and a pricing explanation for retailer and direct professional customers. The conditions cover goods the company manufactures and goods it purchases. The brands page already separates own brands from distribution brands. No German data-feed protocol was named. The North American dropshipment rules are a different company's terms."
       }
     },
     {
@@ -3828,16 +3846,18 @@
       ],
       "b2bRequirements": {
         "status": "VERIFIED",
-        "detail": "The purchasing page says a registered company with a valid VAT number can become a B2B customer and order through Your Kaemingk."
+        "detail": "Kaemingk says it supplies only business customers who buy for commercial resale. A registered company with a valid VAT number can apply. Orders can be placed in a showroom, at a trade fair, or in the webshop or digital showroom."
       },
       "dropshipping": {
         "status": "UNVERIFIED",
         "detail": "Not stated on the cited pages."
       },
       "feedAvailability": {
-        "status": "UNVERIFIED",
-        "methods": [],
-        "detail": "Product data and media can be downloaded. The file type was not named, and it was not called a stock or price feed."
+        "status": "PARTIALLY_VERIFIED",
+        "methods": [
+          "other"
+        ],
+        "detail": "Your Kaemingk says article data that complies with GS1 and EDI standards can be downloaded from an order summary. A live order EDI connection or a stock API was not documented."
       },
       "stockAndPriceFeed": {
         "status": "UNVERIFIED",
@@ -3849,11 +3869,11 @@
       },
       "productCatalog": {
         "status": "VERIFIED",
-        "detail": "Your Kaemingk gives B2B customers the complete collection, quotes, orders, and product information. The about page states more than 20,000 products."
+        "detail": "Your Kaemingk gives registered customers the collection, quotes, orders, and product information. The about page states more than 20,000 products."
       },
       "resellerFile": {
         "status": "UNVERIFIED",
-        "detail": "Downloadable product data and media were not described as a price file."
+        "detail": "Downloadable article data and media were not described as a price file."
       },
       "dealerProgram": {
         "status": "VERIFIED",
@@ -3861,20 +3881,23 @@
       },
       "shippingAndFulfillment": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "Products are shipped to more than 90 countries from a stated 75,000 square metre warehouse. Seasonal delivery windows are January to June and July to December. A German office is in Schwarzenbek."
+        "detail": "Delivery follows seasonal windows: January to June for spring and summer, and July to December for autumn and Christmas. The about page states shipment to more than 90 countries. A German office is in Schwarzenbek."
       },
       "contactUrl": "https://www.kaemingk.com/en/contact/",
       "sourceUrls": [
         "https://www.kaemingk.com/en/contact/",
         "https://www.kaemingk.com/en/about-kaemingk/",
         "https://www.kaemingk.com/en/purchasing/",
-        "https://www.kaemingk.com/en/collectie-kerst/"
+        "https://www.kaemingk.com/en/collectie-kerst/",
+        "https://www.kaemingk.com/en/klant-worden/",
+        "https://www.kaemingk.com/en/statements/update-your-kaemingk/"
       ],
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
-        "The phrase ordering directly from the factory does not say Kaemingk owns the factories.",
-        "The minimum order amount by region was not published."
+        "The phrase ordering from the factory does not say Kaemingk owns the factories.",
+        "The minimum order amount by region was not published.",
+        "The article-data download was not shown to include stock or purchase prices."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -3892,17 +3915,19 @@
         "hasDealerProgram": "true",
         "hasWholesaleCatalog": "true",
         "hasResellerFile": "unknown",
-        "hasProductFeed": "unknown",
-        "productFeedType": "unknown",
+        "hasProductFeed": "true",
+        "productFeedType": "other",
         "dropshipping": "not_confirmed",
         "evidenceSources": [
           "https://www.kaemingk.com/en/contact/",
           "https://www.kaemingk.com/en/about-kaemingk/",
           "https://www.kaemingk.com/en/purchasing/",
-          "https://www.kaemingk.com/en/collectie-kerst/"
+          "https://www.kaemingk.com/en/collectie-kerst/",
+          "https://www.kaemingk.com/en/klant-worden/",
+          "https://www.kaemingk.com/en/statements/update-your-kaemingk/"
         ],
         "verificationDate": "2026-12-02",
-        "verificationNotes": "Kaemingk states wholesale supply to retailers, a B2B account, and the Your Kaemingk ordering platform. Own brands are named. Manufacture by Kaemingk itself was not stated, so manufacturer stays unknown."
+        "verificationNotes": "Kaemingk states exclusive supply to resale customers, a B2B application, and Your Kaemingk for quotes and orders. Article data can be downloaded and is described as GS1- and EDI-compatible. That is not a documented live stock or price feed. Own manufacture was still not stated."
       }
     },
     {
@@ -4059,19 +4084,21 @@
       },
       "shippingAndFulfillment": {
         "status": "PARTIALLY_VERIFIED",
-        "detail": "The terms say goods are shipped to the address entered in the order, with no store pickup. Countries were not listed in the terms."
+        "detail": "The dealer shipping page says shipping cost is calculated from conditions stored on the customer account after the order is reviewed. The payment method is the one stored on that account. The terms say shipment goes to the address entered in the order."
       },
       "contactUrl": "https://www.bresser.de/rechtliches/impressum/",
       "sourceUrls": [
         "https://www.bresser.de/rechtliches/impressum/",
         "https://www.bresser.de/bresser-erleben/ueber-uns/",
-        "https://b2b.bresser.de/rechtliche-informationen/agb/"
+        "https://b2b.bresser.de/rechtliche-informationen/agb/",
+        "https://b2b.bresser.de/service/zahlung-versand/"
       ],
       "researchDate": "2026-12-02",
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
-        "The about page names production as an internal function, and the terms also mention suppliers to Bresser. The split was not stated.",
-        "Shipping countries and a data-feed format were not stated."
+        "The about page names production, and the terms also mention suppliers to Bresser. The split was not stated.",
+        "A public product URL that showed an article number and a stock line later returned an error, so stock visibility stays unknown.",
+        "No API, XML, CSV, or EDI reseller feed was named."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -4095,10 +4122,11 @@
         "evidenceSources": [
           "https://www.bresser.de/rechtliches/impressum/",
           "https://www.bresser.de/bresser-erleben/ueber-uns/",
-          "https://b2b.bresser.de/rechtliche-informationen/agb/"
+          "https://b2b.bresser.de/rechtliche-informationen/agb/",
+          "https://b2b.bresser.de/service/zahlung-versand/"
         ],
         "verificationDate": "2026-12-02",
-        "verificationNotes": "The about page includes production among the functions joined at Rhede. The B2B shop terms limit ordering to businesses and name Bresser GmbH as the seller. Which articles are made by Bresser and which are bought in was not stated. No feed protocol was named."
+        "verificationNotes": "The B2B terms limit the shop to businesses and name Bresser GmbH as the seller. Dealer shipping and payment are taken from the customer account after the order is checked. Production is named as an internal function, and the share made by Bresser was not stated. No feed protocol was named."
       }
     },
     {
@@ -4170,7 +4198,8 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "Apparel production was not located on the Tettnang factory page, which covers bags and packs.",
-        "The portal stock view was not shown to be an external data feed."
+        "The portal stock view was not shown to be an external data feed.",
+        "A separate portal address did not return readable account terms in this pass."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -4197,7 +4226,7 @@
           "https://www.vaude.com/de/de/b2b.html"
         ],
         "verificationDate": "2026-12-02",
-        "verificationNotes": "VAUDE states manufacture of backpacks and bags in Tettnang and a dealer portal where specialist retailers in Germany, Austria, and Switzerland can see stock and order. Supply is limited to that specialist trade. No feed protocol or dropshipping offer was stated."
+        "verificationNotes": "VAUDE states manufacture of backpacks and bags in Tettnang and a dealer portal where specialist retailers in Germany, Austria, and Switzerland can see stock and order. Supply is limited to that specialist trade. No current API, XML, CSV, or EDI protocol, reseller price file, or dropshipping offer was stated."
       }
     },
     {
@@ -4296,6 +4325,306 @@
         "verificationDate": "2026-12-02",
         "verificationNotes": "RIMOWA states that genuine products are manufactured and that sale is limited to its own stores, its website, WeChat, and selected partners. That restriction is not treated as direct B2B supply."
       }
+    },
+    {
+      "id": "sup-048",
+      "legalName": "Beurer GmbH",
+      "tradingGroup": "Beurer",
+      "website": "https://www.beurer.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Söflinger Straße 218, 89077 Ulm, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-27"
+      ],
+      "productRanges": [
+        "Health and wellbeing products, including scales, heat pads, and beauty devices. The company also states medical devices. Those medical-device lines are not cleared for pharmacy or medical fulfilment."
+      ],
+      "brands": [
+        "Beurer"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The B2B conditions apply only to entrepreneurs and name Beurer GmbH as the seller. The company page says it supplies stationary and online retail, and also pharmacies and medical-supply shops."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "Product data for retail is mentioned. No API, XML, CSV, or EDI format was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "A price list is mentioned in the B2B conditions. Its format and a stock file were not published."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "The consumer shop lists more than 500 products. A reseller catalog file was not linked."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "The B2B conditions say a price list can override the conditions. The file itself was not published."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Supply to specialist and online retail is stated. A self-service dealer registration was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The B2B conditions set the place of performance at the seller's office and allow shipment to another place under an agreed Incoterm. Countries were not listed."
+      },
+      "contactUrl": "https://www.beurer.com/de/impressum",
+      "sourceUrls": [
+        "https://www.beurer.com/de/impressum",
+        "https://www.beurer.com/de/fakten/",
+        "https://www.beurer.com/de/agb-b2b/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Medical devices in the range need a separate approval and are not part of this candidate's usable scope.",
+        "The consumer shop is operated by Beurer Europe GmbH, a different company at the same address.",
+        "The format of the product data and price list was not stated."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.beurer.com/de/impressum",
+          "https://www.beurer.com/de/fakten/",
+          "https://www.beurer.com/de/agb-b2b/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Beurer GmbH states five own plants and B2B conditions for entrepreneurs. It also says it supplies retail. The conditions cover goods it makes and goods it buys, so distribution of other brands stays unknown. Part of the range is stated to be medical devices. No feed protocol was named."
+      }
+    },
+    {
+      "id": "sup-049",
+      "legalName": "SPECK Pumpen Verkaufsgesellschaft GmbH",
+      "tradingGroup": "SPECK",
+      "website": "https://www.speck-pumps.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Hauptstraße 3, 91233 Neunkirchen am Sand, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-40",
+        "cat-52"
+      ],
+      "productRanges": [
+        "Pool pumps, filters, counter-current units, and pool controls under the BADU brand, plus building-services pumps. The wholesaler pages say common series are made in Germany."
+      ],
+      "brands": [
+        "SPECK",
+        "BADU"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The wholesaler pages invite a company to contact regional sales, discuss which products fit its range, and agree conditions. A public self-service account was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "PARTIALLY_VERIFIED",
+        "methods": [
+          "other"
+        ],
+        "detail": "The building-services page says product data and images are provided through Open Datacheck in common formats, and catalogs through an OXOMI e-paper portal. The format names and a stock or price field were not stated."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Seasonal availability is described. A stock or price file was not described."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Catalogs, brochures, dimension drawings, and spare-parts lists are offered in a download area and through OXOMI. A live ordering catalog was not opened."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Open Datacheck product data was not described as a price file."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "Wholesalers are asked to contact sales to become a partner. Training for wholesaler teams is offered."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The pages say common series are made in Germany and planned around the season. Destinations and lanes were not listed."
+      },
+      "contactUrl": "https://www.speck-pumps.com/meta/impressum",
+      "sourceUrls": [
+        "https://www.speck-pumps.com/meta/impressum",
+        "https://www.speck-pumps.com/anwendungen/schwimmbadtechnik-privat/fuer-schwimmbadbauer",
+        "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The sales company is the named legal entity. The plant address was not separated from the Neunkirchen office.",
+        "Open Datacheck formats were not named, and prices were not included in the description."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "true",
+        "productFeedType": "other",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.speck-pumps.com/meta/impressum",
+          "https://www.speck-pumps.com/anwendungen/schwimmbadtechnik-privat/fuer-schwimmbadbauer",
+          "https://www.speck-pumps.com/anwendungen/haustechnik/fuer-grosshaendler"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "SPECK tells wholesalers that it manufactures common series in Germany and that a sales contact agrees the trading conditions. Pool products are listed under BADU. Product data is offered through Open Datacheck, without a named stock or price feed."
+      }
+    },
+    {
+      "id": "sup-050",
+      "legalName": "Ritzenhoff Cristal GmbH",
+      "tradingGroup": "Ritzenhoff",
+      "website": "https://www.ritzenhoff.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Sametwiesen 2, 34431 Marsberg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-50",
+        "prop-cat-56"
+      ],
+      "productRanges": [
+        "Glass made in Marsberg, including the Ritzenhoff Professional trade collection and custom glasses for the beverage and glass industry. The profile also shows Maxwell & Williams products."
+      ],
+      "brands": [
+        "Ritzenhoff",
+        "Ritzenhoff Professional",
+        "Maxwell & Williams"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The profile says Ritzenhoff supplies beverage and glass-industry customers from design through production, finishing, storage, and delivery. A self-service reseller account was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The Marsberg showroom presents the Ritzenhoff Professional collection for customers and business partners. A downloadable reseller catalog was not linked."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A price file was not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Ritzenhoff Professional is described as the specialist-trade brand. Appointment rules were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The profile says four production lines in the Sauerland and warehouse space of more than 43,000 pallet places, with shipment worldwide. Lanes were not listed."
+      },
+      "contactUrl": "https://www.ritzenhoff.de/impressum/",
+      "sourceUrls": [
+        "https://www.ritzenhoff.com/unternehmen/profil/",
+        "https://www.ritzenhoff.de/impressum/"
+      ],
+      "researchDate": "2026-12-02",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The consumer site names Ritzenhoff Digital GmbH as its operator and Ritzenhoff Cristal GmbH as the manufacturer. Their contract roles were not separated beyond that.",
+        "A reseller portal, price file, and minimum order were not published."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.ritzenhoff.com/unternehmen/profil/",
+          "https://www.ritzenhoff.de/impressum/"
+        ],
+        "verificationDate": "2026-12-02",
+        "verificationNotes": "Ritzenhoff states glass manufacture in Marsberg and a full service for beverage and glass-industry customers, from design to delivery. The showroom presents the trade brand and Maxwell & Williams. No ordering portal or data feed was published."
+      }
     }
   ],
   "batches": [
@@ -4358,6 +4687,16 @@
         "sup-047"
       ],
       "focus": "Household, books, music, seasonal decoration, crafts, optics and photography, outdoor sports, and travel luggage."
+    },
+    {
+      "id": 5,
+      "date": "2026-12-02",
+      "added": [
+        "sup-048",
+        "sup-049",
+        "sup-050"
+      ],
+      "focus": "Commercial evidence for Libri, Adam Hall, Kaemingk, BRESSER, and VAUDE, plus wellness, pool equipment, and gifts."
     }
   ],
   "roleModel": {
@@ -4379,7 +4718,10 @@
       "sup-039",
       "sup-042",
       "sup-045",
-      "sup-046"
+      "sup-046",
+      "sup-048",
+      "sup-049",
+      "sup-050"
     ]
   }
 }

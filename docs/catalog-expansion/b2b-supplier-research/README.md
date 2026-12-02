@@ -12,5 +12,6 @@ Proposal research only. No supplier is connected.
 - `DUAL_ROLE_SHORTLIST.md` — companies that both manufacture and sell direct to businesses
 - `BATCH_3_REPORT.md` — dual-role pass
 - `BATCH_4_REPORT.md` — household, books, music, decoration, crafts, optics, outdoor, and luggage
+- `BATCH_5_REPORT.md` — commercial evidence and wellness, pool, and gifts
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

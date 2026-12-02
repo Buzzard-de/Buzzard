@@ -1,6 +1,6 @@
 # Manufacturer and direct B2B classification
 
-Reassessment date: 2 December 2026 (Europe/Berlin). Batch 4 added eight candidates and did not rewrite the earlier 39. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
+Reassessment date: 2 December 2026 (Europe/Berlin). Batch 5 deepened five existing records and added three candidates. It did not rewrite the earlier ids. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
 
 | Id | Company | Roles | Manufacturer | Direct B2B | Other brands | Portal | Dealer program | Catalog | Reseller file | Feed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,14 +44,17 @@ Reassessment date: 2 December 2026 (Europe/Berlin). Batch 4 added eight candidat
 | sup-038 | Strauss Deutschland GmbH & Co. KG | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | false | true | unknown | unknown |
 | sup-039 | Mascot International GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | unknown | true | unknown | unknown |
 | sup-040 | Leifheit AG | MANUFACTURER, BRAND_OWNER, PRIVATE_LABEL_OEM_ODM | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| sup-041 | Libri GmbH | DIRECT_B2B_SUPPLIER, WHOLESALER | unknown | true | unknown | unknown | true | unknown | unknown | unknown |
+| sup-041 | Libri GmbH | DIRECT_B2B_SUPPLIER, WHOLESALER | unknown | true | true | true | true | true | true | true |
 | sup-042 | Adam Hall GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | true | true | true | true | true | true | unknown | unknown |
-| sup-043 | Kaemingk B.V. | DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | unknown | true | unknown | true | true | true | unknown | unknown |
+| sup-043 | Kaemingk B.V. | DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | unknown | true | unknown | true | true | true | unknown | true |
 | sup-044 | STAEDTLER SE | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | sup-045 | Bresser GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | true | unknown | unknown |
 | sup-046 | VAUDE Sport GmbH & Co. KG | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | unknown | unknown | unknown |
 | sup-047 | RIMOWA GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-048 | Beurer GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | unknown | unknown | unknown |
+| sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | true | unknown | true |
+| sup-050 | Ritzenhoff Cristal GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
 
 ## How to read the table
 
-A manufacturer that only shows a factory, and does not show who can buy, stays `unknown` for direct B2B. A wholesaler that does not state its own factory stays `unknown` for manufacturer. A dealer locator or a consumer shop is not recorded as direct B2B supply.
+A manufacturer that only shows a factory, and does not show who can buy, stays `unknown` for direct B2B. A wholesaler that does not state its own factory stays `unknown` for manufacturer. A dealer locator or a consumer shop is not recorded as direct B2B supply. A documented file is not an integration until a person approves access.

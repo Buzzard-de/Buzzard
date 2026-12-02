@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 47 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
+All 50 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -51,5 +51,8 @@ All 47 candidates need a person before Buzzard contacts them or treats them as a
 | sup-045 | Bresser GmbH | Business-only shop terms are public. Do not register. |
 | sup-046 | VAUDE Sport GmbH & Co. KG | Dealer portal is limited to specialist retailers. Do not apply from this research. |
 | sup-047 | RIMOWA GmbH | Sale is limited to official stores, the official site, and selected partners. |
+| sup-048 | Beurer GmbH | B2B conditions and retail supply are public. Medical-device lines need separate approval. Do not open an account. |
+| sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | Wholesaler contact and product data are public. Do not request conditions from this research. |
+| sup-050 | Ritzenhoff Cristal GmbH | Manufacture and industry supply are public. A reseller account was not found. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

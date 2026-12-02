@@ -16,14 +16,14 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 47 |
+| Supplier candidates | 50 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 47 |
+| PARTIALLY_VERIFIED | 50 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
-| Sourcing mains with at least one candidate | 49 of 57 |
-| Sourcing mains with no candidate | 8 |
+| Sourcing mains with at least one candidate | 52 of 57 |
+| Sourcing mains with no candidate | 5 |
 | Merchandising main left unmapped | 1 (`cat-41`) |
 
 `PARTIALLY_VERIFIED` means identity and the cited product scope are supported, while feed, stock, price, dropshipping, or minimum-order fields remain unanswered. No record is `VERIFIED` as a whole.
@@ -47,7 +47,10 @@ Batch 4 added eight candidates for previously empty or thin categories. Adam Hal
 - BRESSER, `sup-045`: business-only online shop. No feed protocol was named.
 - VAUDE, `sup-046`: dealer portal that shows which articles are in stock and accepts orders from specialist retailers in Germany, Austria, and Switzerland. No protocol was named.
 - Kaemingk, `sup-043`: B2B account and downloadable product data and media. The file type and prices were not stated. A minimum order exists and the amount varies by region.
-- No candidate has a confirmed API, XML, CSV, or EDI stock-and-price feed for resellers.
+- Libri documents an hourly TXT Inventory Feed with EAN, selling price, purchase price, stock, and weight, plus ONIX catalog data and Libri XML ordering. The files were not downloaded.
+- Kaemingk documents GS1- and EDI-compatible article data from an order summary. Stock and price fields were not named.
+- SPECK documents product data through Open Datacheck. The format names and prices were not stated.
+- No candidate is connected to a feed.
 
 ## Families researched
 
@@ -57,15 +60,15 @@ Batch 2 covered apparel, home textiles, footwear, bags and luggage, lighting, an
 
 ## Families with no supplier coverage yet
 
-Health, jewelry, pharmacy, beverages, gifts, pool and spa, luxury, and marine. Hobby is covered only for BRESSER observation optics. Sports apparel production was not located; VAUDE's cited factory page covers bags and packs.
+Jewelry, pharmacy, beverages, luxury, and marine. Flowers inside gifts still have no candidate. Beurer's medical-device lines are outside the usable health scope. Hobby is covered only for BRESSER observation optics. Sports apparel production was not located; VAUDE's cited factory page covers bags and packs.
 
 Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a wholesaler is listed.
 
 ## Next research batch
 
-1. Health products that are not medicines, gifts, and pool and spa equipment.
-2. Sports apparel with a stated factory, because VAUDE's cited factory page covers bags and packs.
+1. Flowers inside gifts, and pool equipment beyond pumps, filters, and counter-current units.
+2. Sports apparel with a stated factory.
 3. Hobby ranges beyond BRESSER observation optics.
 4. Marine equipment only inside the existing approval limits.
 5. Jewelry, pharmacy, beverages, and luxury stay behind `HUMAN_APPROVAL.md`.
-6. Ask Adam Hall, VAUDE, and BRESSER whether the portal stock view is available as a file before any integration work.
+6. A person can later review Libri's documented ONIX and Inventory Feed terms. No file is connected.

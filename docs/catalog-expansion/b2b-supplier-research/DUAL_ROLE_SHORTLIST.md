@@ -1,6 +1,6 @@
 # Dual-role shortlist
 
-Research date: 2 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 4 added Adam Hall, BRESSER, and VAUDE. None is connected. None is `VERIFIED` as a whole record, because a reseller data feed, dropshipping, and a published minimum order were not confirmed.
+Research date: 2 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 5 added Beurer, SPECK, and Ritzenhoff. None is connected. None is `VERIFIED` as a whole record.
 
 | Id | Company | What is confirmed | What is not confirmed |
 | --- | --- | --- | --- |
@@ -14,6 +14,9 @@ Research date: 2 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-042 | Adam Hall GmbH | Own brands, stated manufacture, distribution of other brands, and a B2B web shop with real-time stock and personal prices. | A named data-feed protocol and which articles are made in-house. |
 | sup-045 | Bresser GmbH | Production is named as an internal function, and the B2B shop sells only to businesses. | Which articles are made by Bresser and which are bought in. A data feed. |
 | sup-046 | VAUDE Sport GmbH & Co. KG | Backpacks and bags made in Tettnang, and a dealer portal with stock display and ordering for specialist retailers in Germany, Austria, and Switzerland. | Apparel factory location. A data-feed protocol. The portal is not open to every business. |
+| sup-048 | Beurer GmbH | Five own plants, and B2B conditions for entrepreneurs plus stated supply to retail. | A data-feed format. Medical-device lines need separate approval. |
+| sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | Manufacture in Germany stated to wholesalers, and sales contacts who agree trading conditions. | A named price file. The plant address separate from the sales office. |
+| sup-050 | Ritzenhoff Cristal GmbH | Glass manufacture in Marsberg and supply to beverage and glass-industry customers, including the trade collection. | A reseller portal and a price file. |
 
 ## Not placed on this list
 

@@ -239,3 +239,9 @@ This pass changed only the items the previous report still left partial or exter
 | Supplier, carrier, voice | Readiness lists the missing env names only: `REAL_SUPPLIER_CODE`, `REAL_SUPPLIER_API_URL`, `REAL_SUPPLIER_API_KEY`, `REAL_SUPPLIER_LIVE_IMPORT`; each `CARRIER_<ID>_API_KEY`; `TURN_REACHABLE_ADDRESS`, `TURN_LONG_TERM_CREDENTIAL`, `PHONE_CARRIER_ACCOUNT`; TecDoc `TECDOC_API_KEY`, `TECDOC_PROVIDER_ID`, `TECDOC_CATALOG_COUNTRY`. No live call was made. |
 
 Tests run: `gapClosure.test.mjs`, `phases33to50Integration.test.mjs`, `items89to115Commerce.test.mjs`, `phase10Integration.test.mjs`, `tecdocSandboxService.test.mjs`. 5 files, 22 tests, all passed. The browser pass is the one above, not a production build.
+
+## CI status for `df899361`
+
+Checked at 18:10 Europe/Berlin on 2 December 2026. GitHub Actions has no run for `df899361`. The latest quality run on this branch is Actions run 46751877257 on `233fb7ac`, conclusion success, created 22:42 Europe/Berlin on 1 December 2026.
+
+`df899361` changes only this report versus `233fb7ac`. The check for that file was: the diff names only this file, the diff contains no secret assignment, the report starts with its title, fenced code is balanced, and a sales-closed statement remains. Unit tests, lint, typecheck, and the production build were not repeated. Sales stay closed. Nothing was deployed and PR #519 was not merged.

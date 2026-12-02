@@ -19,7 +19,7 @@ Starting commit: `e709d68e17fc0048988c81651b4b9b452f74e930`. Implementation comm
 | 40 | Security, privacy, and compliance | PARTIAL |
 | 41 | AI orchestrator and automation | COMPLETE |
 | 42 | Voice, phone, and digital human | EXTERNAL_DEPENDENCY |
-| 43 | Storefront, mobile, and multilingual UX | PARTIAL |
+| 43 | Storefront, mobile, and multilingual UX | Browser verified |
 | 44 | Marketplace and country readiness | PARTIAL |
 | 45 | Customer service, email, and marketing | COMPLETE |
 | 46 | Agricultural machinery category preparation | PARTIAL |
@@ -59,7 +59,7 @@ The storefront case started the real API on an isolated loopback port. It checke
 | 39 Carriers | EXTERNAL_DEPENDENCY | The carrier registry reports `anyLive: false`. Each carrier needs its own `CARRIER_<ID>_API_KEY`. No label or tracking call was made. |
 | 40 Security | PARTIAL | The bypass, emergency stop, and legal-request hold were tested. A full security review was not repeated. No authentication test was weakened. |
 | 42 Voice and phone | EXTERNAL_DEPENDENCY | `voiceLiveNetwork` is false. A reachable TURN server, long-term credentials, and a phone account are still absent. |
-| 43 Storefront | PARTIAL | The catalogue, search, category, checkout, and health routes were exercised on the isolated API. Page files and a responsive stylesheet exist. A browser pass of homepage, mobile layout, and translation gaps was not run. |
+| 43 Storefront | Browser verified | Homepage, category, product, search, cart, checkout, and `/konto/login/` were opened in Chromium at 1280×800 and 390×844. Turkish and Arabic change the login title, and Arabic sets `dir=rtl`. The unavailable account service shows the German message and creates no session. No page error and no horizontal overflow. |
 | 44 Marketplace | PARTIAL | `preflightListing` for Amazon stays `live: false` and `publishAllowed: false`. No channel credentials were used. |
 | 46 Agricultural category | PARTIAL | Attribute validation is integrated for the existing `cat-20` ids. The live display name on `main` is not copied here. A further rename still needs a human approval naming the id, both display names, and any retired level-2 id. |
 | 48 Emergency stop | PARTIAL | The stop, the recovery after clearing it, and the local drift report were verified. The running process was not compared with the Render host. |
@@ -74,7 +74,7 @@ The storefront case started the real API on an isolated loopback port. It checke
 
 ### Next steps
 
-1. Run a browser pass of the homepage, category, product, cart, login, language, and mobile layouts.
+1. The storefront browser pass, including login and language, is recorded below. Do not repeat it unless a storefront file changes.
 2. Obtain the named supplier, TecDoc, carrier, marketplace, and voice credentials before any live claim.
 3. Get a named approval before changing `cat-20` or any other category id.
 4. Leave the local `buzzard.db` and the blocked integrity pack untouched.
@@ -228,7 +228,7 @@ This pass changed only the items the previous report still left partial or exter
 
 | Gap | Result |
 | --- | --- |
-| Storefront browser | Desktop 1280×800 and mobile 390×844 were opened in Chromium against the local Next dev server. Language changed the document language to `tr`. Country changed to `FR` and back to `DE`. Search opened `/products/?q=filter`. Category `cat-20` opened as “Landwirtschaft & Agrar”. Product “Premium Bremsscheibe Testprodukt” opened. Cart and checkout showed the inquiry screen, with no checkout pay button. No page errors. |
+| Storefront browser | Desktop 1280×800 and mobile 390×844 were opened in Chromium against the local Next dev server. Language changed the document language to `tr`. Country changed to `FR` and back to `DE`. Search opened `/products/?q=filter`. Category `cat-20` opened as “Landwirtschaft & Agrar”. Product “Premium Bremsscheibe Testprodukt” opened. Cart and checkout showed the inquiry screen, with no checkout pay button. No page errors. On 2 December 2026, 18:00 Europe/Berlin, `/konto/login/` was opened on the same two viewports. The English browser started on “Sign in”; Turkish showed “Giriş yap”; Arabic showed “تسجيل الدخول” and `dir=rtl`. A submit with no account API showed “Kontoservice derzeit nicht erreichbar.” and stayed on the login page. Search width was 286px on desktop. The mobile form ended above the bottom bar. No page errors. |
 | Storefront layout | The header search field was 126px wide at 1280px; it now keeps at least 240px. The language selector was hidden below 767px; it is visible. The mobile category sheet was a fixed panel covering its own search and close button; the embedded sheet now stays in the menu column. |
 | Tax | `data/standard-vat.json` is the only EU standard-rate table. Checkout, cart, orders, quotes, and the market context read it. A country missing from that table is not given 19%. Germany remains 19%. France uses 20%. This is not tax advice and not a live tax service. |
 | Fitment | Normalized fitment is `verified: false`. The public compatibility response is sandbox, `live: false`. The product note does not say a part fits a vehicle unless `live` and `compatibilityVerified` are both true. |

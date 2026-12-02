@@ -480,3 +480,52 @@ All of the following would have to be true:
 Those conditions are not met.
 
 Answer: phases 1 through 50 are not fully completed, integrated, and verified. The exclusion of live external dependencies does not make the rest complete.
+
+## Controlled completion after the audit
+
+Baseline preserved: `dee1e47e`, this branch, PR #519 unmerged, sales closed, `server/data/buzzard.db` not deleted or rebaselined. The 237 item ids were not renumbered.
+
+### Phase 32 recorded failures
+
+The three failures in the 1 December 2026 full run (2309 passed, 3 failed, 1 skipped) are:
+
+| Test | Class | Action |
+| --- | --- | --- |
+| `phase1CoreIntegrity` “reaches 100% on software-completable checks” | Environment. `buzzard.db` is `PRESENT_AND_HASH_MISMATCH`. The other six protected files are then `UNEXPECTEDLY_MISSING`. Score stays 91.7. | Not changed. The database was not deleted and the baseline was not rewritten. |
+| `phase1CoreIntegrity` “classifies a clean checkout as absent runtime data” | Same environment cause. `data.ok` is false. | Not changed. |
+| `councilCompletion` “releases the heavy process lock after each local job” | Concurrency. The test waited on the shared `/tmp` lock held by other workers and hit the 15s runner limit. Alone it returned in 2ms. | The test now uses `BUZZARD_HEAVY_PROCESS_LOCK` for its own file and still requires both jobs to return and the file to be gone. The shared lock path is unchanged when that variable is unset. |
+
+### Tests on 2 December 2026
+
+| Command | Result | Time (Europe/Berlin) |
+| --- | --- | --- |
+| `npx vitest run server/__tests__/councilCompletion.test.mjs -t "releases the heavy process lock"` | 1 passed, 7 skipped | 18:37 |
+| `npx vitest run server/__tests__/phase1CoreIntegrity.test.mjs` | 2 failed, 6 passed | 18:37 |
+| `npx vitest run` | 2322 passed, 7 failed, 1 skipped, 1 worker `onTaskUpdate` timeout, exit 1, 422.82s | 18:37–18:44 |
+| `npx vitest run server/__tests__/staffCompletion.test.mjs -t "keeps seventeen"` after the assertion update | 1 passed, 3 skipped | 18:45 |
+| `npx vitest run server/__tests__/councilFloor.test.mjs` | 1 passed | 18:45 |
+
+The full-suite failures were the two phase 1 checks, three `councilLive` cases (one Whisper transcript missed `ankara|pusat|fiyat`, two runner timeouts), `councilFloor` audio length 10 instead of 11, and `staffCompletion` duty cards. `councilFloor` passed alone, so that full-suite miss is contention. `councilLive` was not given a longer timeout. The staff failure was real and isolated: `tuncay_bey` returns `HUMAN_APPROVAL_REQUIRED` with `dataReleased: false` and `customerDataReleased: false`. The duty test now requires that hold and still requires `MODEL_NOT_CONFIGURED` and no model-started action for every member.
+
+This commit has no CI run. The full suite above is local evidence, not a GitHub Actions result.
+
+### Phase progress
+
+| Phase | Acceptance | Work in this pass | Tests | Remaining | Status |
+| --- | --- | --- | --- | --- | --- |
+| 32 | Full Vitest green without weakening the sales gate | Lock release isolated. Phase 1 database left untouched. | Full suite exit 1 | Two phase 1 failures while `buzzard.db` differs from the checkpoint. Council speech timeouts remain suite contention. | Not complete |
+| 1 | Protected runtime files absent or hash-matched, score 100, sales locked | Confirmed the scorer. No database edit. | 2 failed, 6 passed | `buzzard.db` hash mismatch | Blocked by the local database. Not an external account. |
+| 2–31 | See the audit matrix | Not re-implemented | Not re-run as phase gates | Prior partial and research gaps | Unchanged from the audit |
+| 33–50 | See the audit matrix | Sanctions duty assertion aligned with the existing hold. No sales path opened. | Staff duty test passed | Live accounts in section 8 | Not complete |
+
+### 237-item totals
+
+Unchanged, because this pass did not re-execute the 237 cited tests: A 0, B 39, C 194, D 0, E 0, F 1, G 3. Total 237.
+
+### Still required for software completion
+
+- A clean or hash-matched protected-data checkout without deleting or rewriting `buzzard.db` from this agent.
+- A full Vitest run with no assertion failures and no council timeout.
+- CI on the same commit as the code.
+- The external accounts in section 8, or a named decision that removes them from the completion scope.
+- Sales remain closed until a separate launch decision.

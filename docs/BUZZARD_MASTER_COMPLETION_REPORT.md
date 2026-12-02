@@ -606,7 +606,7 @@ Run in the detached checkout of `1ab755b5`:
 
 ### CI
 
-GitHub Actions has no workflow run for `1ab755b538b13ef621088712f16d4a5ce961e9bb`. This recovery does not change product code, so that SHA remains the code under test. A report-only commit after this section is not a CI result for `1ab755b5`.
+GitHub Actions has no workflow run for `1ab755b538b13ef621088712f16d4a5ce961e9bb`. This recovery does not change product code, so that SHA remains the code under test. The following report commit, `3563a65e`, later received the quality run recorded below.
 
 ### Status
 
@@ -646,4 +646,8 @@ Those Antalia tests had passed in the previous full suite, when every heavy job 
 
 ### Result
 
-The full suite’s last completed result is still the 19:06–19:12 run: 2327 passed, 2 failed, 1 skipped, exit 1. Phase 1 and Phase 32 stay incomplete. The 237 totals stay A 0, B 39, C 194, D 0, E 0, F 1, G 3. Lint, type check, and build were not re-run, because no code change was kept. This report commit is not a green CI result for the two speech tests.
+The full suite’s last completed result is still the 19:06–19:12 run: 2327 passed, 2 failed, 1 skipped, exit 1. Phase 1 and Phase 32 stay incomplete. The 237 totals stay A 0, B 39, C 194, D 0, E 0, F 1, G 3. Lint, type check, and build were not re-run locally after the reverted lock trial, because no code change was kept.
+
+### CI for `3563a65e`
+
+The `quality` check on `3563a65edb281ac7d75b5dbcf696eb6ce40d718c` completed successfully. Run [46938547725](https://github.com/Buzzard-de/Buzzard/actions/runs/46938547725), job `143666534034`, 2 December 2026, 19:19–19:21 Europe/Berlin. The only annotation is a Node.js 20 deprecation warning on `actions/checkout` and `actions/setup-node`. The job runs `npm run test:unit:ci`, which is the named foundation, idempotency, council, commerce, and locale files. It does not run the full Vitest suite, so it does not clear the two speech-lock failures. `73721c19` has no check run.

@@ -529,3 +529,85 @@ Unchanged, because this pass did not re-execute the 237 cited tests: A 0, B 39, 
 - CI on the same commit as the code.
 - The external accounts in section 8, or a named decision that removes them from the completion scope.
 - Sales remain closed until a separate launch decision.
+
+## Safe test-environment recovery
+
+No source file, test assertion, sales gate, or database byte was changed. `server/data/buzzard.db` was not deleted, overwritten, migrated, or rebaselined. Its size stayed 1,753,088 bytes and its SHA-256 stayed `82f2075caeee158ccbf2425bee93191787b6e26bb66bed0f76baf86375245892` after every command below.
+
+### Database mismatch
+
+| | Value |
+| --- | --- |
+| Expected SHA-256 | `42224f804208319768768672e43b90b3d240284d26e91c713beea554bafa497e` |
+| Expected size | 1,761,280 bytes |
+| Expected file time | 17 November 2026, 17:52 Europe/Berlin |
+| Baseline source | `artifacts/buzzard-security-admin-final-sprint-checkpoint-2026-11-18/baseline-hashes.json` |
+| Baseline taken | 18 November 2026, 06:43 Europe/Berlin (`2026-11-18T05:43:03.831Z`) |
+| Baseline note | Recorded on `cursor/dev-list-51-remainder-c293` at `fdc3132c`, from `/tmp/buzzard-final-sprint` |
+| Actual SHA-256 | `82f2075caeee158ccbf2425bee93191787b6e26bb66bed0f76baf86375245892` |
+| Actual size | 1,753,088 bytes |
+| Actual location | gitignored `server/data/buzzard.db` in this worktree only |
+
+The checkpoint is a historical snapshot. The file now in this worktree is a later local database. Nothing in this pass shows that the file is corrupt. The expected hash was not edited. The clean-checkout contract is a different path: all seven protected files absent. A present database with a different hash is a legitimate local state, and the scorer correctly refuses it.
+
+### Six protected files
+
+`admin-sessions.json`, `admin-users.json`, `audit-log.json`, `automation-events.json`, `customers.json`, and `security-log.json` are absent from `server/data`. They are not tracked. `server/data/` is gitignored. No second copy was found in this worktree. They are reported `UNEXPECTEDLY_MISSING` only because `buzzard.db` is present: the checker treats a partial set as unexplained. They were not recreated.
+
+### Isolated checkout
+
+A detached worktree of `1ab755b5` was created at `/home/ubuntu/buzzard-worktrees/phase1-clean-verify-c293`. It received no copy of `buzzard.db`. Local, gitignored speech models, `tools/`, and `assets/voice-reference/pusat-suleyman-reference.m4a` were linked read-only. That reference file’s SHA-256 is the constant already in `personalVoice.test.mjs`: `62cd01b2e78e7758eb89861712913718959f8f2801d830b615e4bc69cde4a1f0`.
+
+### Phase 1
+
+| Checkout | Result | Time (Europe/Berlin) |
+| --- | --- | --- |
+| Preserved worktree, database left in place | 2 failed, 6 passed. Score 91.7. | 19:06 |
+| Detached checkout, no database | 8 passed | 18:52 |
+
+The preserved worktree is not a clean checkout, so those two failures are the check working. The detached checkout satisfies the clean-checkout assertions without a manufactured score. Phase 1 is not marked complete: `completeClaim` stays false because `LIVE_API_3001_SECURITY` remains blocked.
+
+### Phase 32 and the full suite
+
+Individual results in the detached checkout:
+
+| Test | Result | Class |
+| --- | --- | --- |
+| `councilCompletion` lock release | passed | Code path holds when the test uses its own lock file |
+| `staffCompletion` seventeen duty cards | passed | Sanctions hold remains `HUMAN_APPROVAL_REQUIRED` |
+| `councilFloor` seventeen-member floor | passed | Needs the local speech models |
+| `councilLive` all 6 tests | 6 passed, 172.55s | Passed without a longer timeout |
+| `councilSystem` language measurement | passed alone in 48.4s | Full-suite failure is the 180s runner timeout while other workers hold the speech lock |
+| `antaliaCommands` first commands | passed alone in 50.7s | Same lock contention in the earlier full suite |
+| `personalVoice` approved reference | passed after the gitignored reference was linked | Missing local asset, not a code defect |
+| `personalVoice` orchestrator on Antalia | passed alone in 1.8s | Timed out at 60s only while other speech tests held the lock |
+| `commandCatalog` first half | passed alone in 29.2s | In the full suite `speakCatalog` returned no audio because the shared lock timed out |
+
+Final full Vitest, detached checkout, reference linked, 2 December 2026, 19:06–19:12 Europe/Berlin:
+
+`npx vitest run` — 2327 passed, 2 failed, 1 skipped, 1 worker `onTaskUpdate` timeout, exit 1, 380.06s.
+
+The two failures:
+
+- `commandCatalog.test.mjs` “hears the first half of the catalog without rewriting it”. Concurrency. `productVoice` was undefined because catalog speech did not return audio under the shared lock. Alone: passed. Timeout was not raised.
+- `councilSystem.test.mjs` “measures Turkish, German, and English reasoning without hiding failed checks”. Concurrency. Runner timeout 180s. Alone: passed in 48.4s. Timeout was not raised.
+
+Phase 1’s two tests passed inside this full suite. Phase 32 is not complete while the full suite exits 1.
+
+### Lint, type check, and build
+
+Run in the detached checkout of `1ab755b5`:
+
+| Command | Result |
+| --- | --- |
+| `npm run lint` | No ESLint warnings or errors. Exit 0. |
+| `npx tsc --noEmit` | Exit 0. |
+| `npx next build` | Exit 0. Compiled and exported 2073 pages. `npm run build` was not used, so taxonomy artifacts were not republished. |
+
+### CI
+
+GitHub Actions has no workflow run for `1ab755b538b13ef621088712f16d4a5ce961e9bb`. This recovery does not change product code, so that SHA remains the code under test. A report-only commit after this section is not a CI result for `1ab755b5`.
+
+### Status
+
+Phase 1 and Phase 32 are not marked complete. Sales stayed closed. PR #519 was not merged and nothing was deployed. The 237 totals are unchanged: A 0, B 39, C 194, D 0, E 0, F 1, G 3.

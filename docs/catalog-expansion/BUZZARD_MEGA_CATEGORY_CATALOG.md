@@ -1,0 +1,7872 @@
+# Buzzard mega category catalog
+
+Proposal only. `data/buzzard_categories.json` is the compatibility baseline and is not modified by this catalog.
+
+YES means the live node is present and is not a placeholder. PARTIAL means the live id exists, but the node is a generic placeholder, a copied template, a merchandising slot, or a parent that still needs product-oriented children. NO means the node is proposed and is not in the live tree. A name in this catalog is not an implemented attribute schema, filter, or supplier feed. Every node is `integrationReadiness: NOT_READY`.
+
+Existing `cat-*` ids, slugs, German live labels, and parent links are preserved. Proposed ids use the `prop-` prefix and `idStatus: PROPOSED_NOT_LIVE`. English, German, and Turkish labels on proposed nodes are display names. Existing nodes keep the live label; this catalog does not translate or rename them.
+
+Supplier mapping is the unassigned template in the JSON catalog. No brand, country, credential, feed, or order is invented.
+
+Companion files: `EXISTING_VS_MISSING.json`, `HUMAN_APPROVAL.md`, `IMPLEMENTATION_ROADMAP.md`, `ID_MAPPING_PLAN.md`.
+
+Nodes: 7849. YES 464. PARTIAL 1403. NO 5982.
+
+| Level | Nodes | YES | PARTIAL | NO |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 58 | 52 | 1 | 5 |
+| 2 | 368 | 54 | 291 | 23 |
+| 3 | 2725 | 358 | 1111 | 1256 |
+| 4 | 4698 | 0 | 0 | 4698 |
+
+The outline below is one line per node. The machine-readable record, including filters, implementation location, and the supplier template, is `BUZZARD_MEGA_CATEGORY_CATALOG.json`.
+
+- YES `cat-01` Textil
+  - YES `cat-01-01` Damenbekleidung
+    - YES `cat-01-01-01` Elbise
+      - NO `prop-cat-01-01-01-01` Elbise — regular fit
+      - NO `prop-cat-01-01-01-02` Elbise — extended size
+      - NO `prop-cat-01-01-01-03` Elbise — work-weight fabric
+    - YES `cat-01-01-02` Bluz
+      - NO `prop-cat-01-01-02-01` Bluz — regular fit
+      - NO `prop-cat-01-01-02-02` Bluz — extended size
+      - NO `prop-cat-01-01-02-03` Bluz — work-weight fabric
+    - YES `cat-01-01-03` Gömlek
+      - NO `prop-cat-01-01-03-01` Gömlek — regular fit
+      - NO `prop-cat-01-01-03-02` Gömlek — extended size
+      - NO `prop-cat-01-01-03-03` Gömlek — work-weight fabric
+    - YES `cat-01-01-04` T Shirt
+      - NO `prop-cat-01-01-04-01` T Shirt — regular fit
+      - NO `prop-cat-01-01-04-02` T Shirt — extended size
+      - NO `prop-cat-01-01-04-03` T Shirt — work-weight fabric
+    - YES `cat-01-01-05` Kazak & Triko
+      - NO `prop-cat-01-01-05-01` Kazak & Triko — regular fit
+      - NO `prop-cat-01-01-05-02` Kazak & Triko — extended size
+      - NO `prop-cat-01-01-05-03` Kazak & Triko — work-weight fabric
+    - YES `cat-01-01-06` Strickjacke
+      - NO `prop-cat-01-01-06-01` Strickjacke — regular fit
+      - NO `prop-cat-01-01-06-02` Strickjacke — extended size
+      - NO `prop-cat-01-01-06-03` Strickjacke — work-weight fabric
+    - YES `cat-01-01-07` Sweatshirt
+      - NO `prop-cat-01-01-07-01` Sweatshirt — regular fit
+      - NO `prop-cat-01-01-07-02` Sweatshirt — extended size
+      - NO `prop-cat-01-01-07-03` Sweatshirt — work-weight fabric
+    - YES `cat-01-01-08` Pantolon
+      - NO `prop-cat-01-01-08-01` Pantolon — regular fit
+      - NO `prop-cat-01-01-08-02` Pantolon — extended size
+      - NO `prop-cat-01-01-08-03` Pantolon — work-weight fabric
+    - YES `cat-01-01-09` Jean
+      - NO `prop-cat-01-01-09-01` Jean — regular fit
+      - NO `prop-cat-01-01-09-02` Jean — extended size
+      - NO `prop-cat-01-01-09-03` Jean — work-weight fabric
+    - YES `cat-01-01-10` Etek
+      - NO `prop-cat-01-01-10-01` Etek — regular fit
+      - NO `prop-cat-01-01-10-02` Etek — extended size
+      - NO `prop-cat-01-01-10-03` Etek — work-weight fabric
+    - YES `cat-01-01-11` Shorts
+      - NO `prop-cat-01-01-11-01` Shorts — regular fit
+      - NO `prop-cat-01-01-11-02` Shorts — extended size
+      - NO `prop-cat-01-01-11-03` Shorts — work-weight fabric
+    - YES `cat-01-01-12` Ceket
+      - NO `prop-cat-01-01-12-01` Ceket — regular fit
+      - NO `prop-cat-01-01-12-02` Ceket — extended size
+      - NO `prop-cat-01-01-12-03` Ceket — work-weight fabric
+    - YES `cat-01-01-13` Mont & Kaban
+      - NO `prop-cat-01-01-13-01` Mont & Kaban — regular fit
+      - NO `prop-cat-01-01-13-02` Mont & Kaban — extended size
+      - NO `prop-cat-01-01-13-03` Mont & Kaban — work-weight fabric
+    - YES `cat-01-01-14` Set & Kombin
+      - NO `prop-cat-01-01-14-01` Set & Kombin — regular fit
+      - NO `prop-cat-01-01-14-02` Set & Kombin — extended size
+      - NO `prop-cat-01-01-14-03` Set & Kombin — work-weight fabric
+  - YES `cat-01-02` Herrenbekleidung
+    - YES `cat-01-02-01` T Shirt
+      - NO `prop-cat-01-02-01-01` T Shirt — regular fit
+      - NO `prop-cat-01-02-01-02` T Shirt — extended size
+      - NO `prop-cat-01-02-01-03` T Shirt — work-weight fabric
+    - YES `cat-01-02-02` Polo
+      - NO `prop-cat-01-02-02-01` Polo — regular fit
+      - NO `prop-cat-01-02-02-02` Polo — extended size
+      - NO `prop-cat-01-02-02-03` Polo — work-weight fabric
+    - YES `cat-01-02-03` Gömlek
+      - NO `prop-cat-01-02-03-01` Gömlek — regular fit
+      - NO `prop-cat-01-02-03-02` Gömlek — extended size
+      - NO `prop-cat-01-02-03-03` Gömlek — work-weight fabric
+    - YES `cat-01-02-04` Kazak & Triko
+      - NO `prop-cat-01-02-04-01` Kazak & Triko — regular fit
+      - NO `prop-cat-01-02-04-02` Kazak & Triko — extended size
+      - NO `prop-cat-01-02-04-03` Kazak & Triko — work-weight fabric
+    - YES `cat-01-02-05` Strickjacke
+      - NO `prop-cat-01-02-05-01` Strickjacke — regular fit
+      - NO `prop-cat-01-02-05-02` Strickjacke — extended size
+      - NO `prop-cat-01-02-05-03` Strickjacke — work-weight fabric
+    - YES `cat-01-02-06` Sweatshirt
+      - NO `prop-cat-01-02-06-01` Sweatshirt — regular fit
+      - NO `prop-cat-01-02-06-02` Sweatshirt — extended size
+      - NO `prop-cat-01-02-06-03` Sweatshirt — work-weight fabric
+    - YES `cat-01-02-07` Pantolon
+      - NO `prop-cat-01-02-07-01` Pantolon — regular fit
+      - NO `prop-cat-01-02-07-02` Pantolon — extended size
+      - NO `prop-cat-01-02-07-03` Pantolon — work-weight fabric
+    - YES `cat-01-02-08` Jean
+      - NO `prop-cat-01-02-08-01` Jean — regular fit
+      - NO `prop-cat-01-02-08-02` Jean — extended size
+      - NO `prop-cat-01-02-08-03` Jean — work-weight fabric
+    - YES `cat-01-02-09` Keten Pantolon
+      - NO `prop-cat-01-02-09-01` Keten Pantolon — regular fit
+      - NO `prop-cat-01-02-09-02` Keten Pantolon — extended size
+      - NO `prop-cat-01-02-09-03` Keten Pantolon — work-weight fabric
+    - YES `cat-01-02-10` Shorts
+      - NO `prop-cat-01-02-10-01` Shorts — regular fit
+      - NO `prop-cat-01-02-10-02` Shorts — extended size
+      - NO `prop-cat-01-02-10-03` Shorts — work-weight fabric
+    - YES `cat-01-02-11` Set Elbise
+      - NO `prop-cat-01-02-11-01` Set Elbise — regular fit
+      - NO `prop-cat-01-02-11-02` Set Elbise — extended size
+      - NO `prop-cat-01-02-11-03` Set Elbise — work-weight fabric
+    - YES `cat-01-02-12` Ceket
+      - NO `prop-cat-01-02-12-01` Ceket — regular fit
+      - NO `prop-cat-01-02-12-02` Ceket — extended size
+      - NO `prop-cat-01-02-12-03` Ceket — work-weight fabric
+    - YES `cat-01-02-13` Mont & Kaban
+      - NO `prop-cat-01-02-13-01` Mont & Kaban — regular fit
+      - NO `prop-cat-01-02-13-02` Mont & Kaban — extended size
+      - NO `prop-cat-01-02-13-03` Mont & Kaban — work-weight fabric
+    - YES `cat-01-02-14` Jogginganzug
+      - NO `prop-cat-01-02-14-01` Jogginganzug — regular fit
+      - NO `prop-cat-01-02-14-02` Jogginganzug — extended size
+      - NO `prop-cat-01-02-14-03` Jogginganzug — work-weight fabric
+    - YES `cat-01-02-15` Sport Bekleidung
+      - NO `prop-cat-01-02-15-01` Sport Bekleidung — regular fit
+      - NO `prop-cat-01-02-15-02` Sport Bekleidung — extended size
+      - NO `prop-cat-01-02-15-03` Sport Bekleidung — work-weight fabric
+  - YES `cat-01-03` Kinderbekleidung
+    - YES `cat-01-03-01` T Shirt
+      - NO `prop-cat-01-03-01-01` T Shirt — regular fit
+      - NO `prop-cat-01-03-01-02` T Shirt — extended size
+      - NO `prop-cat-01-03-01-03` T Shirt — work-weight fabric
+    - YES `cat-01-03-02` Kazak
+      - NO `prop-cat-01-03-02-01` Kazak — regular fit
+      - NO `prop-cat-01-03-02-02` Kazak — extended size
+      - NO `prop-cat-01-03-02-03` Kazak — work-weight fabric
+    - YES `cat-01-03-03` Sweatshirt
+      - NO `prop-cat-01-03-03-01` Sweatshirt — regular fit
+      - NO `prop-cat-01-03-03-02` Sweatshirt — extended size
+      - NO `prop-cat-01-03-03-03` Sweatshirt — work-weight fabric
+    - YES `cat-01-03-04` Pantolon
+      - NO `prop-cat-01-03-04-01` Pantolon — regular fit
+      - NO `prop-cat-01-03-04-02` Pantolon — extended size
+      - NO `prop-cat-01-03-04-03` Pantolon — work-weight fabric
+    - YES `cat-01-03-05` Jean
+      - NO `prop-cat-01-03-05-01` Jean — regular fit
+      - NO `prop-cat-01-03-05-02` Jean — extended size
+      - NO `prop-cat-01-03-05-03` Jean — work-weight fabric
+    - YES `cat-01-03-06` Shorts
+      - NO `prop-cat-01-03-06-01` Shorts — regular fit
+      - NO `prop-cat-01-03-06-02` Shorts — extended size
+      - NO `prop-cat-01-03-06-03` Shorts — work-weight fabric
+    - YES `cat-01-03-07` Elbise & Etek
+      - NO `prop-cat-01-03-07-01` Elbise & Etek — regular fit
+      - NO `prop-cat-01-03-07-02` Elbise & Etek — extended size
+      - NO `prop-cat-01-03-07-03` Elbise & Etek — work-weight fabric
+    - YES `cat-01-03-08` Mont & Kaban
+      - NO `prop-cat-01-03-08-01` Mont & Kaban — regular fit
+      - NO `prop-cat-01-03-08-02` Mont & Kaban — extended size
+      - NO `prop-cat-01-03-08-03` Mont & Kaban — work-weight fabric
+    - YES `cat-01-03-09` Pijama
+      - NO `prop-cat-01-03-09-01` Pijama — regular fit
+      - NO `prop-cat-01-03-09-02` Pijama — extended size
+      - NO `prop-cat-01-03-09-03` Pijama — work-weight fabric
+    - YES `cat-01-03-10` Schule Bekleidung
+      - NO `prop-cat-01-03-10-01` Schule Bekleidung — regular fit
+      - NO `prop-cat-01-03-10-02` Schule Bekleidung — extended size
+      - NO `prop-cat-01-03-10-03` Schule Bekleidung — work-weight fabric
+  - YES `cat-01-04` Babybekleidung
+    - YES `cat-01-04-01` Body
+      - NO `prop-cat-01-04-01-01` Body — regular fit
+      - NO `prop-cat-01-04-01-02` Body — extended size
+      - NO `prop-cat-01-04-01-03` Body — work-weight fabric
+    - YES `cat-01-04-02` Tulum
+      - NO `prop-cat-01-04-02-01` Tulum — regular fit
+      - NO `prop-cat-01-04-02-02` Tulum — extended size
+      - NO `prop-cat-01-04-02-03` Tulum — work-weight fabric
+    - YES `cat-01-04-03` Wickelbody
+      - NO `prop-cat-01-04-03-01` Wickelbody — regular fit
+      - NO `prop-cat-01-04-03-02` Wickelbody — extended size
+      - NO `prop-cat-01-04-03-03` Wickelbody — work-weight fabric
+    - YES `cat-01-04-04` Pijama
+      - NO `prop-cat-01-04-04-01` Pijama — regular fit
+      - NO `prop-cat-01-04-04-02` Pijama — extended size
+      - NO `prop-cat-01-04-04-03` Pijama — work-weight fabric
+    - YES `cat-01-04-05` Baby Pantolonu
+      - NO `prop-cat-01-04-05-01` Baby Pantolonu — regular fit
+      - NO `prop-cat-01-04-05-02` Baby Pantolonu — extended size
+      - NO `prop-cat-01-04-05-03` Baby Pantolonu — work-weight fabric
+    - YES `cat-01-04-06` Baby Kazak
+      - NO `prop-cat-01-04-06-01` Baby Kazak — regular fit
+      - NO `prop-cat-01-04-06-02` Baby Kazak — extended size
+      - NO `prop-cat-01-04-06-03` Baby Kazak — work-weight fabric
+    - YES `cat-01-04-07` Baby Elbisesi
+      - NO `prop-cat-01-04-07-01` Baby Elbisesi — regular fit
+      - NO `prop-cat-01-04-07-02` Baby Elbisesi — extended size
+      - NO `prop-cat-01-04-07-03` Baby Elbisesi — work-weight fabric
+    - YES `cat-01-04-08` Baby Mont
+      - NO `prop-cat-01-04-08-01` Baby Mont — regular fit
+      - NO `prop-cat-01-04-08-02` Baby Mont — extended size
+      - NO `prop-cat-01-04-08-03` Baby Mont — work-weight fabric
+  - YES `cat-01-05` Unterwäsche
+    - YES `cat-01-05-01` BH
+      - NO `prop-cat-01-05-01-01` BH — regular fit
+      - NO `prop-cat-01-05-01-02` BH — extended size
+      - NO `prop-cat-01-05-01-03` BH — work-weight fabric
+    - YES `cat-01-05-02` Slip
+      - NO `prop-cat-01-05-02-01` Slip — regular fit
+      - NO `prop-cat-01-05-02-02` Slip — extended size
+      - NO `prop-cat-01-05-02-03` Slip — work-weight fabric
+    - YES `cat-01-05-03` Boxer
+      - NO `prop-cat-01-05-03-01` Boxer — regular fit
+      - NO `prop-cat-01-05-03-02` Boxer — extended size
+      - NO `prop-cat-01-05-03-03` Boxer — work-weight fabric
+    - YES `cat-01-05-04` Atlet
+      - NO `prop-cat-01-05-04-01` Atlet — regular fit
+      - NO `prop-cat-01-05-04-02` Atlet — extended size
+      - NO `prop-cat-01-05-04-03` Atlet — work-weight fabric
+    - YES `cat-01-05-05` Thermo-Unterwäsche
+      - NO `prop-cat-01-05-05-01` Thermo-Unterwäsche — regular fit
+      - NO `prop-cat-01-05-05-02` Thermo-Unterwäsche — extended size
+      - NO `prop-cat-01-05-05-03` Thermo-Unterwäsche — work-weight fabric
+    - YES `cat-01-05-06` Kinder Innen Bekleidung
+      - NO `prop-cat-01-05-06-01` Kinder Innen Bekleidung — regular fit
+      - NO `prop-cat-01-05-06-02` Kinder Innen Bekleidung — extended size
+      - NO `prop-cat-01-05-06-03` Kinder Innen Bekleidung — work-weight fabric
+  - PARTIAL `cat-01-06` Haushaltstextilien
+    - PARTIAL `cat-01-06-01` Standart
+    - PARTIAL `cat-01-06-02` Premium
+    - PARTIAL `cat-01-06-03` Setler
+    - PARTIAL `cat-01-06-04` Zubehör
+    - NO `prop-cat-01-06-01` Bed sheets
+      - NO `prop-cat-01-06-01-01` Bed sheets — regular fit
+      - NO `prop-cat-01-06-01-02` Bed sheets — extended size
+      - NO `prop-cat-01-06-01-03` Bed sheets — work-weight fabric
+    - NO `prop-cat-01-06-02` Duvet covers
+      - NO `prop-cat-01-06-02-01` Duvet covers — regular fit
+      - NO `prop-cat-01-06-02-02` Duvet covers — extended size
+      - NO `prop-cat-01-06-02-03` Duvet covers — work-weight fabric
+    - NO `prop-cat-01-06-03` Pillowcases
+      - NO `prop-cat-01-06-03-01` Pillowcases — regular fit
+      - NO `prop-cat-01-06-03-02` Pillowcases — extended size
+      - NO `prop-cat-01-06-03-03` Pillowcases — work-weight fabric
+    - NO `prop-cat-01-06-04` Table linen
+      - NO `prop-cat-01-06-04-01` Table linen — regular fit
+      - NO `prop-cat-01-06-04-02` Table linen — extended size
+      - NO `prop-cat-01-06-04-03` Table linen — work-weight fabric
+  - PARTIAL `cat-01-07` Socken
+    - PARTIAL `cat-01-07-01` Standart
+    - PARTIAL `cat-01-07-02` Premium
+    - PARTIAL `cat-01-07-03` Setler
+    - PARTIAL `cat-01-07-04` Zubehör
+    - NO `prop-cat-01-07-01` Dress socks
+      - NO `prop-cat-01-07-01-01` Dress socks — regular fit
+      - NO `prop-cat-01-07-01-02` Dress socks — extended size
+      - NO `prop-cat-01-07-01-03` Dress socks — work-weight fabric
+    - NO `prop-cat-01-07-02` Sports socks
+      - NO `prop-cat-01-07-02-01` Sports socks — regular fit
+      - NO `prop-cat-01-07-02-02` Sports socks — extended size
+      - NO `prop-cat-01-07-02-03` Sports socks — work-weight fabric
+    - NO `prop-cat-01-07-03` Thermal socks
+      - NO `prop-cat-01-07-03-01` Thermal socks — regular fit
+      - NO `prop-cat-01-07-03-02` Thermal socks — extended size
+      - NO `prop-cat-01-07-03-03` Thermal socks — work-weight fabric
+    - NO `prop-cat-01-07-04` Work socks
+      - NO `prop-cat-01-07-04-01` Work socks — regular fit
+      - NO `prop-cat-01-07-04-02` Work socks — extended size
+      - NO `prop-cat-01-07-04-03` Work socks — work-weight fabric
+  - PARTIAL `cat-01-08` Taschen & Accessoires
+    - PARTIAL `cat-01-08-01` Standart
+    - PARTIAL `cat-01-08-02` Premium
+    - PARTIAL `cat-01-08-03` Setler
+    - PARTIAL `cat-01-08-04` Zubehör
+    - NO `prop-cat-01-08-01` Belts
+      - NO `prop-cat-01-08-01-01` Belts — regular fit
+      - NO `prop-cat-01-08-01-02` Belts — extended size
+      - NO `prop-cat-01-08-01-03` Belts — work-weight fabric
+    - NO `prop-cat-01-08-02` Scarves
+      - NO `prop-cat-01-08-02-01` Scarves — regular fit
+      - NO `prop-cat-01-08-02-02` Scarves — extended size
+      - NO `prop-cat-01-08-02-03` Scarves — work-weight fabric
+    - NO `prop-cat-01-08-03` Hats
+      - NO `prop-cat-01-08-03-01` Hats — regular fit
+      - NO `prop-cat-01-08-03-02` Hats — extended size
+      - NO `prop-cat-01-08-03-03` Hats — work-weight fabric
+    - NO `prop-cat-01-08-04` Gloves
+      - NO `prop-cat-01-08-04-01` Gloves — regular fit
+      - NO `prop-cat-01-08-04-02` Gloves — extended size
+      - NO `prop-cat-01-08-04-03` Gloves — work-weight fabric
+  - PARTIAL `cat-01-09` Arbeits- & Outdoor-Textilien
+    - PARTIAL `cat-01-09-01` Standart
+    - PARTIAL `cat-01-09-02` Premium
+    - PARTIAL `cat-01-09-03` Setler
+    - PARTIAL `cat-01-09-04` Zubehör
+    - NO `prop-cat-01-09-01` Work trousers
+      - NO `prop-cat-01-09-01-01` Work trousers — regular fit
+      - NO `prop-cat-01-09-01-02` Work trousers — extended size
+      - NO `prop-cat-01-09-01-03` Work trousers — work-weight fabric
+    - NO `prop-cat-01-09-02` High-visibility vests
+      - NO `prop-cat-01-09-02-01` High-visibility vests — regular fit
+      - NO `prop-cat-01-09-02-02` High-visibility vests — extended size
+      - NO `prop-cat-01-09-02-03` High-visibility vests — work-weight fabric
+    - NO `prop-cat-01-09-03` Outdoor shells
+      - NO `prop-cat-01-09-03-01` Outdoor shells — regular fit
+      - NO `prop-cat-01-09-03-02` Outdoor shells — extended size
+      - NO `prop-cat-01-09-03-03` Outdoor shells — work-weight fabric
+    - NO `prop-cat-01-09-04` Fleece layers
+      - NO `prop-cat-01-09-04-01` Fleece layers — regular fit
+      - NO `prop-cat-01-09-04-02` Fleece layers — extended size
+      - NO `prop-cat-01-09-04-03` Fleece layers — work-weight fabric
+- YES `cat-02` Kosmetik & Körperpflege
+  - PARTIAL `cat-02-01` Hautpflege
+    - PARTIAL `cat-02-01-01` Standart
+    - PARTIAL `cat-02-01-02` Premium
+    - PARTIAL `cat-02-01-03` Setler
+    - PARTIAL `cat-02-01-04` Zubehör
+    - NO `prop-cat-02-01-01` Face cleansers
+      - NO `prop-cat-02-01-01-01` Face cleansers — retail unit
+      - NO `prop-cat-02-01-01-02` Face cleansers — salon size
+      - NO `prop-cat-02-01-01-03` Face cleansers — refill
+    - NO `prop-cat-02-01-02` Face moisturizers
+      - NO `prop-cat-02-01-02-01` Face moisturizers — retail unit
+      - NO `prop-cat-02-01-02-02` Face moisturizers — salon size
+      - NO `prop-cat-02-01-02-03` Face moisturizers — refill
+    - NO `prop-cat-02-01-03` Face serums
+      - NO `prop-cat-02-01-03-01` Face serums — retail unit
+      - NO `prop-cat-02-01-03-02` Face serums — salon size
+      - NO `prop-cat-02-01-03-03` Face serums — refill
+    - NO `prop-cat-02-01-04` Sunscreen
+      - NO `prop-cat-02-01-04-01` Sunscreen — retail unit
+      - NO `prop-cat-02-01-04-02` Sunscreen — salon size
+      - NO `prop-cat-02-01-04-03` Sunscreen — refill
+  - YES `cat-02-02` Haarpflege
+    - YES `cat-02-02-01` Shampoo
+      - NO `prop-cat-02-02-01-01` Shampoo — retail unit
+      - NO `prop-cat-02-02-01-02` Shampoo — salon size
+      - NO `prop-cat-02-02-01-03` Shampoo — refill
+    - YES `cat-02-02-02` Haar Kremi
+      - NO `prop-cat-02-02-02-01` Haar Kremi — retail unit
+      - NO `prop-cat-02-02-02-02` Haar Kremi — salon size
+      - NO `prop-cat-02-02-02-03` Haar Kremi — refill
+    - YES `cat-02-02-03` Haar Maskesi
+      - NO `prop-cat-02-02-03-01` Haar Maskesi — retail unit
+      - NO `prop-cat-02-02-03-02` Haar Maskesi — salon size
+      - NO `prop-cat-02-02-03-03` Haar Maskesi — refill
+    - YES `cat-02-02-04` Haar Serumu
+      - NO `prop-cat-02-02-04-01` Haar Serumu — retail unit
+      - NO `prop-cat-02-02-04-02` Haar Serumu — salon size
+      - NO `prop-cat-02-02-04-03` Haar Serumu — refill
+    - YES `cat-02-02-05` Haar Öl
+      - NO `prop-cat-02-02-05-01` Haar Öl — retail unit
+      - NO `prop-cat-02-02-05-02` Haar Öl — salon size
+      - NO `prop-cat-02-02-05-03` Haar Öl — refill
+    - YES `cat-02-02-06` Sekillendirici
+      - NO `prop-cat-02-02-06-01` Sekillendirici — retail unit
+      - NO `prop-cat-02-02-06-02` Sekillendirici — salon size
+      - NO `prop-cat-02-02-06-03` Sekillendirici — refill
+  - YES `cat-02-03` Make-up
+    - YES `cat-02-03-01` Foundation
+      - NO `prop-cat-02-03-01-01` Foundation — retail unit
+      - NO `prop-cat-02-03-01-02` Foundation — salon size
+      - NO `prop-cat-02-03-01-03` Foundation — refill
+    - YES `cat-02-03-02` Concealer
+      - NO `prop-cat-02-03-02-01` Concealer — retail unit
+      - NO `prop-cat-02-03-02-02` Concealer — salon size
+      - NO `prop-cat-02-03-02-03` Concealer — refill
+    - YES `cat-02-03-03` Pudra
+      - NO `prop-cat-02-03-03-01` Pudra — retail unit
+      - NO `prop-cat-02-03-03-02` Pudra — salon size
+      - NO `prop-cat-02-03-03-03` Pudra — refill
+    - YES `cat-02-03-04` Rouge
+      - NO `prop-cat-02-03-04-01` Rouge — retail unit
+      - NO `prop-cat-02-03-04-02` Rouge — salon size
+      - NO `prop-cat-02-03-04-03` Rouge — refill
+    - YES `cat-02-03-05` Maskara
+      - NO `prop-cat-02-03-05-01` Maskara — retail unit
+      - NO `prop-cat-02-03-05-02` Maskara — salon size
+      - NO `prop-cat-02-03-05-03` Maskara — refill
+    - YES `cat-02-03-06` Eyeliner
+      - NO `prop-cat-02-03-06-01` Eyeliner — retail unit
+      - NO `prop-cat-02-03-06-02` Eyeliner — salon size
+      - NO `prop-cat-02-03-06-03` Eyeliner — refill
+    - YES `cat-02-03-07` Far
+      - NO `prop-cat-02-03-07-01` Far — retail unit
+      - NO `prop-cat-02-03-07-02` Far — salon size
+      - NO `prop-cat-02-03-07-03` Far — refill
+    - YES `cat-02-03-08` Ruj
+      - NO `prop-cat-02-03-08-01` Ruj — retail unit
+      - NO `prop-cat-02-03-08-02` Ruj — salon size
+      - NO `prop-cat-02-03-08-03` Ruj — refill
+  - YES `cat-02-04` Parfüm
+    - YES `cat-02-04-01` Damenduft
+      - NO `prop-cat-02-04-01-01` Damenduft — retail unit
+      - NO `prop-cat-02-04-01-02` Damenduft — salon size
+      - NO `prop-cat-02-04-01-03` Damenduft — refill
+    - YES `cat-02-04-02` Herrenduft
+      - NO `prop-cat-02-04-02-01` Herrenduft — retail unit
+      - NO `prop-cat-02-04-02-02` Herrenduft — salon size
+      - NO `prop-cat-02-04-02-03` Herrenduft — refill
+    - YES `cat-02-04-03` Unisex-Duft
+      - NO `prop-cat-02-04-03-01` Unisex-Duft — retail unit
+      - NO `prop-cat-02-04-03-02` Unisex-Duft — salon size
+      - NO `prop-cat-02-04-03-03` Unisex-Duft — refill
+    - YES `cat-02-04-04` EDP
+      - NO `prop-cat-02-04-04-01` EDP — retail unit
+      - NO `prop-cat-02-04-04-02` EDP — salon size
+      - NO `prop-cat-02-04-04-03` EDP — refill
+    - YES `cat-02-04-05` EDT
+      - NO `prop-cat-02-04-05-01` EDT — retail unit
+      - NO `prop-cat-02-04-05-02` EDT — salon size
+      - NO `prop-cat-02-04-05-03` EDT — refill
+    - YES `cat-02-04-06` Körperspray
+      - NO `prop-cat-02-04-06-01` Körperspray — retail unit
+      - NO `prop-cat-02-04-06-02` Körperspray — salon size
+      - NO `prop-cat-02-04-06-03` Körperspray — refill
+  - YES `cat-02-05` Mund- & Zahnpflege
+    - YES `cat-02-05-01` Zahnpasta
+      - NO `prop-cat-02-05-01-01` Zahnpasta — retail unit
+      - NO `prop-cat-02-05-01-02` Zahnpasta — salon size
+      - NO `prop-cat-02-05-01-03` Zahnpasta — refill
+    - YES `cat-02-05-02` Zahnbürste
+      - NO `prop-cat-02-05-02-01` Zahnbürste — retail unit
+      - NO `prop-cat-02-05-02-02` Zahnbürste — salon size
+      - NO `prop-cat-02-05-02-03` Zahnbürste — refill
+    - YES `cat-02-05-03` Mundspülung
+      - NO `prop-cat-02-05-03-01` Mundspülung — retail unit
+      - NO `prop-cat-02-05-03-02` Mundspülung — salon size
+      - NO `prop-cat-02-05-03-03` Mundspülung — refill
+    - YES `cat-02-05-04` Zahnseide
+      - NO `prop-cat-02-05-04-01` Zahnseide — retail unit
+      - NO `prop-cat-02-05-04-02` Zahnseide — salon size
+      - NO `prop-cat-02-05-04-03` Zahnseide — refill
+    - YES `cat-02-05-05` Zahnaufhellung
+      - NO `prop-cat-02-05-05-01` Zahnaufhellung — retail unit
+      - NO `prop-cat-02-05-05-02` Zahnaufhellung — salon size
+      - NO `prop-cat-02-05-05-03` Zahnaufhellung — refill
+  - PARTIAL `cat-02-06` Körperpflege
+    - PARTIAL `cat-02-06-01` Standart
+    - PARTIAL `cat-02-06-02` Premium
+    - PARTIAL `cat-02-06-03` Setler
+    - PARTIAL `cat-02-06-04` Zubehör
+    - NO `prop-cat-02-06-01` Body wash
+      - NO `prop-cat-02-06-01-01` Body wash — retail unit
+      - NO `prop-cat-02-06-01-02` Body wash — salon size
+      - NO `prop-cat-02-06-01-03` Body wash — refill
+    - NO `prop-cat-02-06-02` Body lotion
+      - NO `prop-cat-02-06-02-01` Body lotion — retail unit
+      - NO `prop-cat-02-06-02-02` Body lotion — salon size
+      - NO `prop-cat-02-06-02-03` Body lotion — refill
+    - NO `prop-cat-02-06-03` Hand cream
+      - NO `prop-cat-02-06-03-01` Hand cream — retail unit
+      - NO `prop-cat-02-06-03-02` Hand cream — salon size
+      - NO `prop-cat-02-06-03-03` Hand cream — refill
+    - NO `prop-cat-02-06-04` Bath additives
+      - NO `prop-cat-02-06-04-01` Bath additives — retail unit
+      - NO `prop-cat-02-06-04-02` Bath additives — salon size
+      - NO `prop-cat-02-06-04-03` Bath additives — refill
+  - PARTIAL `cat-02-07` Rasur & Herrenpflege
+    - PARTIAL `cat-02-07-01` Standart
+    - PARTIAL `cat-02-07-02` Premium
+    - PARTIAL `cat-02-07-03` Setler
+    - PARTIAL `cat-02-07-04` Zubehör
+    - NO `prop-cat-02-07-01` Razors
+      - NO `prop-cat-02-07-01-01` Razors — retail unit
+      - NO `prop-cat-02-07-01-02` Razors — salon size
+      - NO `prop-cat-02-07-01-03` Razors — refill
+    - NO `prop-cat-02-07-02` Shaving cream
+      - NO `prop-cat-02-07-02-01` Shaving cream — retail unit
+      - NO `prop-cat-02-07-02-02` Shaving cream — salon size
+      - NO `prop-cat-02-07-02-03` Shaving cream — refill
+    - NO `prop-cat-02-07-03` Aftershave
+      - NO `prop-cat-02-07-03-01` Aftershave — retail unit
+      - NO `prop-cat-02-07-03-02` Aftershave — salon size
+      - NO `prop-cat-02-07-03-03` Aftershave — refill
+    - NO `prop-cat-02-07-04` Beard care
+      - NO `prop-cat-02-07-04-01` Beard care — retail unit
+      - NO `prop-cat-02-07-04-02` Beard care — salon size
+      - NO `prop-cat-02-07-04-03` Beard care — refill
+  - PARTIAL `cat-02-08` Persönliche Hygiene
+    - PARTIAL `cat-02-08-01` Standart
+    - PARTIAL `cat-02-08-02` Premium
+    - PARTIAL `cat-02-08-03` Setler
+    - PARTIAL `cat-02-08-04` Zubehör
+    - NO `prop-cat-02-08-01` Deodorant
+      - NO `prop-cat-02-08-01-01` Deodorant — retail unit
+      - NO `prop-cat-02-08-01-02` Deodorant — salon size
+      - NO `prop-cat-02-08-01-03` Deodorant — refill
+    - NO `prop-cat-02-08-02` Sanitary pads
+      - NO `prop-cat-02-08-02-01` Sanitary pads — retail unit
+      - NO `prop-cat-02-08-02-02` Sanitary pads — salon size
+      - NO `prop-cat-02-08-02-03` Sanitary pads — refill
+    - NO `prop-cat-02-08-03` Soap
+      - NO `prop-cat-02-08-03-01` Soap — retail unit
+      - NO `prop-cat-02-08-03-02` Soap — salon size
+      - NO `prop-cat-02-08-03-03` Soap — refill
+    - NO `prop-cat-02-08-04` Cotton pads
+      - NO `prop-cat-02-08-04-01` Cotton pads — retail unit
+      - NO `prop-cat-02-08-04-02` Cotton pads — salon size
+      - NO `prop-cat-02-08-04-03` Cotton pads — refill
+- YES `cat-03` Reinigung & Hauspflege
+  - PARTIAL `cat-03-01` Wäsche Reinigung
+    - PARTIAL `cat-03-01-01` Standart
+    - PARTIAL `cat-03-01-02` Premium
+    - PARTIAL `cat-03-01-03` Setler
+    - PARTIAL `cat-03-01-04` Zubehör
+    - NO `prop-cat-03-01-01` Laundry detergent
+      - NO `prop-cat-03-01-01-01` Laundry detergent — ready to use
+      - NO `prop-cat-03-01-01-02` Laundry detergent — concentrate
+      - NO `prop-cat-03-01-01-03` Laundry detergent — closed-loop canister
+    - NO `prop-cat-03-01-02` Fabric softener
+      - NO `prop-cat-03-01-02-01` Fabric softener — ready to use
+      - NO `prop-cat-03-01-02-02` Fabric softener — concentrate
+      - NO `prop-cat-03-01-02-03` Fabric softener — closed-loop canister
+    - NO `prop-cat-03-01-03` Stain remover
+      - NO `prop-cat-03-01-03-01` Stain remover — ready to use
+      - NO `prop-cat-03-01-03-02` Stain remover — concentrate
+      - NO `prop-cat-03-01-03-03` Stain remover — closed-loop canister
+    - NO `prop-cat-03-01-04` Laundry bleach
+      - NO `prop-cat-03-01-04-01` Laundry bleach — ready to use
+      - NO `prop-cat-03-01-04-02` Laundry bleach — concentrate
+      - NO `prop-cat-03-01-04-03` Laundry bleach — closed-loop canister
+  - PARTIAL `cat-03-02` Geschirr Reinigung
+    - PARTIAL `cat-03-02-01` Standart
+    - PARTIAL `cat-03-02-02` Premium
+    - PARTIAL `cat-03-02-03` Setler
+    - PARTIAL `cat-03-02-04` Zubehör
+    - NO `prop-cat-03-02-01` Dishwashing liquid
+      - NO `prop-cat-03-02-01-01` Dishwashing liquid — ready to use
+      - NO `prop-cat-03-02-01-02` Dishwashing liquid — concentrate
+      - NO `prop-cat-03-02-01-03` Dishwashing liquid — closed-loop canister
+    - NO `prop-cat-03-02-02` Dishwasher tablets
+      - NO `prop-cat-03-02-02-01` Dishwasher tablets — ready to use
+      - NO `prop-cat-03-02-02-02` Dishwasher tablets — concentrate
+      - NO `prop-cat-03-02-02-03` Dishwasher tablets — closed-loop canister
+    - NO `prop-cat-03-02-03` Rinse aid
+      - NO `prop-cat-03-02-03-01` Rinse aid — ready to use
+      - NO `prop-cat-03-02-03-02` Rinse aid — concentrate
+      - NO `prop-cat-03-02-03-03` Rinse aid — closed-loop canister
+    - NO `prop-cat-03-02-04` Dishwasher salt
+      - NO `prop-cat-03-02-04-01` Dishwasher salt — ready to use
+      - NO `prop-cat-03-02-04-02` Dishwasher salt — concentrate
+      - NO `prop-cat-03-02-04-03` Dishwasher salt — closed-loop canister
+  - PARTIAL `cat-03-03` Haushalt Reinigung
+    - PARTIAL `cat-03-03-01` Standart
+    - PARTIAL `cat-03-03-02` Premium
+    - PARTIAL `cat-03-03-03` Setler
+    - PARTIAL `cat-03-03-04` Zubehör
+    - NO `prop-cat-03-03-01` All-purpose cleaner
+      - NO `prop-cat-03-03-01-01` All-purpose cleaner — ready to use
+      - NO `prop-cat-03-03-01-02` All-purpose cleaner — concentrate
+      - NO `prop-cat-03-03-01-03` All-purpose cleaner — closed-loop canister
+    - NO `prop-cat-03-03-02` Floor cleaner
+      - NO `prop-cat-03-03-02-01` Floor cleaner — ready to use
+      - NO `prop-cat-03-03-02-02` Floor cleaner — concentrate
+      - NO `prop-cat-03-03-02-03` Floor cleaner — closed-loop canister
+    - NO `prop-cat-03-03-03` Glass cleaner
+      - NO `prop-cat-03-03-03-01` Glass cleaner — ready to use
+      - NO `prop-cat-03-03-03-02` Glass cleaner — concentrate
+      - NO `prop-cat-03-03-03-03` Glass cleaner — closed-loop canister
+    - NO `prop-cat-03-03-04` Furniture polish
+      - NO `prop-cat-03-03-04-01` Furniture polish — ready to use
+      - NO `prop-cat-03-03-04-02` Furniture polish — concentrate
+      - NO `prop-cat-03-03-04-03` Furniture polish — closed-loop canister
+  - PARTIAL `cat-03-04` Küche Reinigung
+    - PARTIAL `cat-03-04-01` Standart
+    - PARTIAL `cat-03-04-02` Premium
+    - PARTIAL `cat-03-04-03` Setler
+    - PARTIAL `cat-03-04-04` Zubehör
+    - NO `prop-cat-03-04-01` Degreaser
+      - NO `prop-cat-03-04-01-01` Degreaser — ready to use
+      - NO `prop-cat-03-04-01-02` Degreaser — concentrate
+      - NO `prop-cat-03-04-01-03` Degreaser — closed-loop canister
+    - NO `prop-cat-03-04-02` Oven cleaner
+      - NO `prop-cat-03-04-02-01` Oven cleaner — ready to use
+      - NO `prop-cat-03-04-02-02` Oven cleaner — concentrate
+      - NO `prop-cat-03-04-02-03` Oven cleaner — closed-loop canister
+    - NO `prop-cat-03-04-03` Sink cleaner
+      - NO `prop-cat-03-04-03-01` Sink cleaner — ready to use
+      - NO `prop-cat-03-04-03-02` Sink cleaner — concentrate
+      - NO `prop-cat-03-04-03-03` Sink cleaner — closed-loop canister
+    - NO `prop-cat-03-04-04` Kitchen disinfectant
+      - NO `prop-cat-03-04-04-01` Kitchen disinfectant — ready to use
+      - NO `prop-cat-03-04-04-02` Kitchen disinfectant — concentrate
+      - NO `prop-cat-03-04-04-03` Kitchen disinfectant — closed-loop canister
+  - PARTIAL `cat-03-05` Bad & WC
+    - PARTIAL `cat-03-05-01` Standart
+    - PARTIAL `cat-03-05-02` Premium
+    - PARTIAL `cat-03-05-03` Setler
+    - PARTIAL `cat-03-05-04` Zubehör
+    - NO `prop-cat-03-05-01` Toilet cleaner
+      - NO `prop-cat-03-05-01-01` Toilet cleaner — ready to use
+      - NO `prop-cat-03-05-01-02` Toilet cleaner — concentrate
+      - NO `prop-cat-03-05-01-03` Toilet cleaner — closed-loop canister
+    - NO `prop-cat-03-05-02` Limescale remover
+      - NO `prop-cat-03-05-02-01` Limescale remover — ready to use
+      - NO `prop-cat-03-05-02-02` Limescale remover — concentrate
+      - NO `prop-cat-03-05-02-03` Limescale remover — closed-loop canister
+    - NO `prop-cat-03-05-03` Bathroom disinfectant
+      - NO `prop-cat-03-05-03-01` Bathroom disinfectant — ready to use
+      - NO `prop-cat-03-05-03-02` Bathroom disinfectant — concentrate
+      - NO `prop-cat-03-05-03-03` Bathroom disinfectant — closed-loop canister
+    - NO `prop-cat-03-05-04` Drain cleaner
+      - NO `prop-cat-03-05-04-01` Drain cleaner — ready to use
+      - NO `prop-cat-03-05-04-02` Drain cleaner — concentrate
+      - NO `prop-cat-03-05-04-03` Drain cleaner — closed-loop canister
+  - PARTIAL `cat-03-06` Professionell Reinigung
+    - PARTIAL `cat-03-06-01` Standart
+    - PARTIAL `cat-03-06-02` Premium
+    - PARTIAL `cat-03-06-03` Setler
+    - PARTIAL `cat-03-06-04` Zubehör
+    - NO `prop-cat-03-06-01` Floor scrubber chemical
+      - NO `prop-cat-03-06-01-01` Floor scrubber chemical — ready to use
+      - NO `prop-cat-03-06-01-02` Floor scrubber chemical — concentrate
+      - NO `prop-cat-03-06-01-03` Floor scrubber chemical — closed-loop canister
+    - NO `prop-cat-03-06-02` Industrial degreaser
+      - NO `prop-cat-03-06-02-01` Industrial degreaser — ready to use
+      - NO `prop-cat-03-06-02-02` Industrial degreaser — concentrate
+      - NO `prop-cat-03-06-02-03` Industrial degreaser — closed-loop canister
+    - NO `prop-cat-03-06-03` Sanitary cleaner
+      - NO `prop-cat-03-06-03-01` Sanitary cleaner — ready to use
+      - NO `prop-cat-03-06-03-02` Sanitary cleaner — concentrate
+      - NO `prop-cat-03-06-03-03` Sanitary cleaner — closed-loop canister
+    - NO `prop-cat-03-06-04` Dosing system
+      - NO `prop-cat-03-06-04-01` Dosing system — ready to use
+      - NO `prop-cat-03-06-04-02` Dosing system — concentrate
+      - NO `prop-cat-03-06-04-03` Dosing system — closed-loop canister
+  - PARTIAL `cat-03-07` Papier Produkte
+    - PARTIAL `cat-03-07-01` Standart
+    - PARTIAL `cat-03-07-02` Premium
+    - PARTIAL `cat-03-07-03` Setler
+    - PARTIAL `cat-03-07-04` Zubehör
+    - NO `prop-cat-03-07-01` Toilet paper
+      - NO `prop-cat-03-07-01-01` Toilet paper — ready to use
+      - NO `prop-cat-03-07-01-02` Toilet paper — concentrate
+      - NO `prop-cat-03-07-01-03` Toilet paper — closed-loop canister
+    - NO `prop-cat-03-07-02` Paper towels
+      - NO `prop-cat-03-07-02-01` Paper towels — ready to use
+      - NO `prop-cat-03-07-02-02` Paper towels — concentrate
+      - NO `prop-cat-03-07-02-03` Paper towels — closed-loop canister
+    - NO `prop-cat-03-07-03` Facial tissues
+      - NO `prop-cat-03-07-03-01` Facial tissues — ready to use
+      - NO `prop-cat-03-07-03-02` Facial tissues — concentrate
+      - NO `prop-cat-03-07-03-03` Facial tissues — closed-loop canister
+    - NO `prop-cat-03-07-04` Napkins
+      - NO `prop-cat-03-07-04-01` Napkins — ready to use
+      - NO `prop-cat-03-07-04-02` Napkins — concentrate
+      - NO `prop-cat-03-07-04-03` Napkins — closed-loop canister
+  - PARTIAL `cat-03-08` Reinigung Ausrüstung
+    - PARTIAL `cat-03-08-01` Standart
+    - PARTIAL `cat-03-08-02` Premium
+    - PARTIAL `cat-03-08-03` Setler
+    - PARTIAL `cat-03-08-04` Zubehör
+    - NO `prop-cat-03-08-01` Mops
+      - NO `prop-cat-03-08-01-01` Mops — ready to use
+      - NO `prop-cat-03-08-01-02` Mops — concentrate
+      - NO `prop-cat-03-08-01-03` Mops — closed-loop canister
+    - NO `prop-cat-03-08-02` Buckets
+      - NO `prop-cat-03-08-02-01` Buckets — ready to use
+      - NO `prop-cat-03-08-02-02` Buckets — concentrate
+      - NO `prop-cat-03-08-02-03` Buckets — closed-loop canister
+    - NO `prop-cat-03-08-03` Brooms
+      - NO `prop-cat-03-08-03-01` Brooms — ready to use
+      - NO `prop-cat-03-08-03-02` Brooms — concentrate
+      - NO `prop-cat-03-08-03-03` Brooms — closed-loop canister
+    - NO `prop-cat-03-08-04` Microfiber cloths
+      - NO `prop-cat-03-08-04-01` Microfiber cloths — ready to use
+      - NO `prop-cat-03-08-04-02` Microfiber cloths — concentrate
+      - NO `prop-cat-03-08-04-03` Microfiber cloths — closed-loop canister
+- YES `cat-04` Büro, Schule & Schreibwaren
+  - PARTIAL `cat-04-01` Schule Materialien
+    - PARTIAL `cat-04-01-01` Standart
+    - PARTIAL `cat-04-01-02` Premium
+    - PARTIAL `cat-04-01-03` Setler
+    - PARTIAL `cat-04-01-04` Zubehör
+    - NO `prop-cat-04-01-01` Exercise books
+      - NO `prop-cat-04-01-01-01` Exercise books — single item
+      - NO `prop-cat-04-01-01-02` Exercise books — classroom pack
+      - NO `prop-cat-04-01-01-03` Exercise books — bulk carton
+    - NO `prop-cat-04-01-02` Pens
+      - NO `prop-cat-04-01-02-01` Pens — single item
+      - NO `prop-cat-04-01-02-02` Pens — classroom pack
+      - NO `prop-cat-04-01-02-03` Pens — bulk carton
+    - NO `prop-cat-04-01-03` Pencils
+      - NO `prop-cat-04-01-03-01` Pencils — single item
+      - NO `prop-cat-04-01-03-02` Pencils — classroom pack
+      - NO `prop-cat-04-01-03-03` Pencils — bulk carton
+    - NO `prop-cat-04-01-04` Rulers
+      - NO `prop-cat-04-01-04-01` Rulers — single item
+      - NO `prop-cat-04-01-04-02` Rulers — classroom pack
+      - NO `prop-cat-04-01-04-03` Rulers — bulk carton
+  - PARTIAL `cat-04-02` Schreibwaren
+    - PARTIAL `cat-04-02-01` Standart
+    - PARTIAL `cat-04-02-02` Premium
+    - PARTIAL `cat-04-02-03` Setler
+    - PARTIAL `cat-04-02-04` Zubehör
+    - NO `prop-cat-04-02-01` Notebooks
+      - NO `prop-cat-04-02-01-01` Notebooks — single item
+      - NO `prop-cat-04-02-01-02` Notebooks — classroom pack
+      - NO `prop-cat-04-02-01-03` Notebooks — bulk carton
+    - NO `prop-cat-04-02-02` Markers
+      - NO `prop-cat-04-02-02-01` Markers — single item
+      - NO `prop-cat-04-02-02-02` Markers — classroom pack
+      - NO `prop-cat-04-02-02-03` Markers — bulk carton
+    - NO `prop-cat-04-02-03` Sticky notes
+      - NO `prop-cat-04-02-03-01` Sticky notes — single item
+      - NO `prop-cat-04-02-03-02` Sticky notes — classroom pack
+      - NO `prop-cat-04-02-03-03` Sticky notes — bulk carton
+    - NO `prop-cat-04-02-04` Staplers
+      - NO `prop-cat-04-02-04-01` Staplers — single item
+      - NO `prop-cat-04-02-04-02` Staplers — classroom pack
+      - NO `prop-cat-04-02-04-03` Staplers — bulk carton
+  - PARTIAL `cat-04-03` Büro Materialien
+    - PARTIAL `cat-04-03-01` Standart
+    - PARTIAL `cat-04-03-02` Premium
+    - PARTIAL `cat-04-03-03` Setler
+    - PARTIAL `cat-04-03-04` Zubehör
+    - NO `prop-cat-04-03-01` Copy paper
+      - NO `prop-cat-04-03-01-01` Copy paper — single item
+      - NO `prop-cat-04-03-01-02` Copy paper — classroom pack
+      - NO `prop-cat-04-03-01-03` Copy paper — bulk carton
+    - NO `prop-cat-04-03-02` Folders
+      - NO `prop-cat-04-03-02-01` Folders — single item
+      - NO `prop-cat-04-03-02-02` Folders — classroom pack
+      - NO `prop-cat-04-03-02-03` Folders — bulk carton
+    - NO `prop-cat-04-03-03` Envelopes
+      - NO `prop-cat-04-03-03-01` Envelopes — single item
+      - NO `prop-cat-04-03-03-02` Envelopes — classroom pack
+      - NO `prop-cat-04-03-03-03` Envelopes — bulk carton
+    - NO `prop-cat-04-03-04` Desk organizers
+      - NO `prop-cat-04-03-04-01` Desk organizers — single item
+      - NO `prop-cat-04-03-04-02` Desk organizers — classroom pack
+      - NO `prop-cat-04-03-04-03` Desk organizers — bulk carton
+  - PARTIAL `cat-04-04` Kunst & Hobby Materialien
+    - PARTIAL `cat-04-04-01` Standart
+    - PARTIAL `cat-04-04-02` Premium
+    - PARTIAL `cat-04-04-03` Setler
+    - PARTIAL `cat-04-04-04` Zubehör
+    - NO `prop-cat-04-04-01` Acrylic paint
+      - NO `prop-cat-04-04-01-01` Acrylic paint — single item
+      - NO `prop-cat-04-04-01-02` Acrylic paint — classroom pack
+      - NO `prop-cat-04-04-01-03` Acrylic paint — bulk carton
+    - NO `prop-cat-04-04-02` Drawing paper
+      - NO `prop-cat-04-04-02-01` Drawing paper — single item
+      - NO `prop-cat-04-04-02-02` Drawing paper — classroom pack
+      - NO `prop-cat-04-04-02-03` Drawing paper — bulk carton
+    - NO `prop-cat-04-04-03` Brushes
+      - NO `prop-cat-04-04-03-01` Brushes — single item
+      - NO `prop-cat-04-04-03-02` Brushes — classroom pack
+      - NO `prop-cat-04-04-03-03` Brushes — bulk carton
+    - NO `prop-cat-04-04-04` Craft glue
+      - NO `prop-cat-04-04-04-01` Craft glue — single item
+      - NO `prop-cat-04-04-04-02` Craft glue — classroom pack
+      - NO `prop-cat-04-04-04-03` Craft glue — bulk carton
+  - PARTIAL `cat-04-05` Tasche & Stift Boxen
+    - PARTIAL `cat-04-05-01` Standart
+    - PARTIAL `cat-04-05-02` Premium
+    - PARTIAL `cat-04-05-03` Setler
+    - PARTIAL `cat-04-05-04` Zubehör
+    - NO `prop-cat-04-05-01` School backpacks
+      - NO `prop-cat-04-05-01-01` School backpacks — single item
+      - NO `prop-cat-04-05-01-02` School backpacks — classroom pack
+      - NO `prop-cat-04-05-01-03` School backpacks — bulk carton
+    - NO `prop-cat-04-05-02` Pencil cases
+      - NO `prop-cat-04-05-02-01` Pencil cases — single item
+      - NO `prop-cat-04-05-02-02` Pencil cases — classroom pack
+      - NO `prop-cat-04-05-02-03` Pencil cases — bulk carton
+    - NO `prop-cat-04-05-03` Lunch bags
+      - NO `prop-cat-04-05-03-01` Lunch bags — single item
+      - NO `prop-cat-04-05-03-02` Lunch bags — classroom pack
+      - NO `prop-cat-04-05-03-03` Lunch bags — bulk carton
+    - NO `prop-cat-04-05-04` Laptop sleeves
+      - NO `prop-cat-04-05-04-01` Laptop sleeves — single item
+      - NO `prop-cat-04-05-04-02` Laptop sleeves — classroom pack
+      - NO `prop-cat-04-05-04-03` Laptop sleeves — bulk carton
+  - PARTIAL `cat-04-06` Schultüte & Schule Anfang
+    - PARTIAL `cat-04-06-01` Standart
+    - PARTIAL `cat-04-06-02` Premium
+    - PARTIAL `cat-04-06-03` Setler
+    - PARTIAL `cat-04-06-04` Zubehör
+    - NO `prop-cat-04-06-01` School cones
+      - NO `prop-cat-04-06-01-01` School cones — single item
+      - NO `prop-cat-04-06-01-02` School cones — classroom pack
+      - NO `prop-cat-04-06-01-03` School cones — bulk carton
+    - NO `prop-cat-04-06-02` Cone filling
+      - NO `prop-cat-04-06-02-01` Cone filling — single item
+      - NO `prop-cat-04-06-02-02` Cone filling — classroom pack
+      - NO `prop-cat-04-06-02-03` Cone filling — bulk carton
+    - NO `prop-cat-04-06-03` Name labels
+      - NO `prop-cat-04-06-03-01` Name labels — single item
+      - NO `prop-cat-04-06-03-02` Name labels — classroom pack
+      - NO `prop-cat-04-06-03-03` Name labels — bulk carton
+    - NO `prop-cat-04-06-04` Starter stationery
+      - NO `prop-cat-04-06-04-01` Starter stationery — single item
+      - NO `prop-cat-04-06-04-02` Starter stationery — classroom pack
+      - NO `prop-cat-04-06-04-03` Starter stationery — bulk carton
+- YES `cat-05` Automotive & Kfz
+  - YES `cat-05-01` Motoröle & Flüssigkeiten
+    - YES `cat-05-01-01` Motoröl
+      - NO `prop-cat-05-01-01-01` Motoröl — service part
+      - NO `prop-cat-05-01-01-02` Motoröl — wear-part kit
+      - NO `prop-cat-05-01-01-03` Motoröl — workshop pack
+    - YES `cat-05-01-02` Sanz Man Yag
+      - NO `prop-cat-05-01-02-01` Sanz Man Yag — service part
+      - NO `prop-cat-05-01-02-02` Sanz Man Yag — wear-part kit
+      - NO `prop-cat-05-01-02-03` Sanz Man Yag — workshop pack
+    - YES `cat-05-01-03` Bremse Hidroligi
+      - NO `prop-cat-05-01-03-01` Bremse Hidroligi — service part
+      - NO `prop-cat-05-01-03-02` Bremse Hidroligi — wear-part kit
+      - NO `prop-cat-05-01-03-03` Bremse Hidroligi — workshop pack
+    - YES `cat-05-01-04` Antifriz
+      - NO `prop-cat-05-01-04-01` Antifriz — service part
+      - NO `prop-cat-05-01-04-02` Antifriz — wear-part kit
+      - NO `prop-cat-05-01-04-03` Antifriz — workshop pack
+    - YES `cat-05-01-05` Scheibenwasser
+      - NO `prop-cat-05-01-05-01` Scheibenwasser — service part
+      - NO `prop-cat-05-01-05-02` Scheibenwasser — wear-part kit
+      - NO `prop-cat-05-01-05-03` Scheibenwasser — workshop pack
+    - YES `cat-05-01-06` AdBlue
+      - NO `prop-cat-05-01-06-01` AdBlue — service part
+      - NO `prop-cat-05-01-06-02` AdBlue — wear-part kit
+      - NO `prop-cat-05-01-06-03` AdBlue — workshop pack
+  - YES `cat-05-02` Filter
+    - YES `cat-05-02-01` Yag Filtresi
+      - NO `prop-cat-05-02-01-01` Yag Filtresi — service part
+      - NO `prop-cat-05-02-01-02` Yag Filtresi — wear-part kit
+      - NO `prop-cat-05-02-01-03` Yag Filtresi — workshop pack
+    - YES `cat-05-02-02` Hava Filtresi
+      - NO `prop-cat-05-02-02-01` Hava Filtresi — service part
+      - NO `prop-cat-05-02-02-02` Hava Filtresi — wear-part kit
+      - NO `prop-cat-05-02-02-03` Hava Filtresi — workshop pack
+    - YES `cat-05-02-03` Yak T Filtresi
+      - NO `prop-cat-05-02-03-01` Yak T Filtresi — service part
+      - NO `prop-cat-05-02-03-02` Yak T Filtresi — wear-part kit
+      - NO `prop-cat-05-02-03-03` Yak T Filtresi — workshop pack
+    - YES `cat-05-02-04` Polen Filtresi
+      - NO `prop-cat-05-02-04-01` Polen Filtresi — service part
+      - NO `prop-cat-05-02-04-02` Polen Filtresi — wear-part kit
+      - NO `prop-cat-05-02-04-03` Polen Filtresi — workshop pack
+    - YES `cat-05-02-05` Sanz Man Filtresi
+      - NO `prop-cat-05-02-05-01` Sanz Man Filtresi — service part
+      - NO `prop-cat-05-02-05-02` Sanz Man Filtresi — wear-part kit
+      - NO `prop-cat-05-02-05-03` Sanz Man Filtresi — workshop pack
+  - YES `cat-05-03` Bremssystem
+    - YES `cat-05-03-01` Bremsbelag
+      - NO `prop-cat-05-03-01-01` Bremsbelag — service part
+      - NO `prop-cat-05-03-01-02` Bremsbelag — wear-part kit
+      - NO `prop-cat-05-03-01-03` Bremsbelag — workshop pack
+    - YES `cat-05-03-02` Bremse Diski
+      - NO `prop-cat-05-03-02-01` Bremse Diski — service part
+      - NO `prop-cat-05-03-02-02` Bremse Diski — wear-part kit
+      - NO `prop-cat-05-03-02-03` Bremse Diski — workshop pack
+    - YES `cat-05-03-03` Bremse Tamburu
+      - NO `prop-cat-05-03-03-01` Bremse Tamburu — service part
+      - NO `prop-cat-05-03-03-02` Bremse Tamburu — wear-part kit
+      - NO `prop-cat-05-03-03-03` Bremse Tamburu — workshop pack
+    - YES `cat-05-03-04` Bremse Kaliperi
+      - NO `prop-cat-05-03-04-01` Bremse Kaliperi — service part
+      - NO `prop-cat-05-03-04-02` Bremse Kaliperi — wear-part kit
+      - NO `prop-cat-05-03-04-03` Bremse Kaliperi — workshop pack
+    - YES `cat-05-03-05` Bremse Hortumu
+      - NO `prop-cat-05-03-05-01` Bremse Hortumu — service part
+      - NO `prop-cat-05-03-05-02` Bremse Hortumu — wear-part kit
+      - NO `prop-cat-05-03-05-03` Bremse Hortumu — workshop pack
+    - YES `cat-05-03-06` Bremse Sensörü
+      - NO `prop-cat-05-03-06-01` Bremse Sensörü — service part
+      - NO `prop-cat-05-03-06-02` Bremse Sensörü — wear-part kit
+      - NO `prop-cat-05-03-06-03` Bremse Sensörü — workshop pack
+  - YES `cat-05-04` Batterie & Elektrik
+    - YES `cat-05-04-01` Batterie
+      - NO `prop-cat-05-04-01-01` Batterie — service part
+      - NO `prop-cat-05-04-01-02` Batterie — wear-part kit
+      - NO `prop-cat-05-04-01-03` Batterie — workshop pack
+    - YES `cat-05-04-02` Batterie Sarj Cihaz
+      - NO `prop-cat-05-04-02-01` Batterie Sarj Cihaz — service part
+      - NO `prop-cat-05-04-02-02` Batterie Sarj Cihaz — wear-part kit
+      - NO `prop-cat-05-04-02-03` Batterie Sarj Cihaz — workshop pack
+    - YES `cat-05-04-03` Mars Motoru
+      - NO `prop-cat-05-04-03-01` Mars Motoru — service part
+      - NO `prop-cat-05-04-03-02` Mars Motoru — wear-part kit
+      - NO `prop-cat-05-04-03-03` Mars Motoru — workshop pack
+    - YES `cat-05-04-04` Alternatör
+      - NO `prop-cat-05-04-04-01` Alternatör — service part
+      - NO `prop-cat-05-04-04-02` Alternatör — wear-part kit
+      - NO `prop-cat-05-04-04-03` Alternatör — workshop pack
+    - YES `cat-05-04-05` Sicherung
+      - NO `prop-cat-05-04-05-01` Sicherung — service part
+      - NO `prop-cat-05-04-05-02` Sicherung — wear-part kit
+      - NO `prop-cat-05-04-05-03` Sicherung — workshop pack
+    - YES `cat-05-04-06` Röle
+      - NO `prop-cat-05-04-06-01` Röle — service part
+      - NO `prop-cat-05-04-06-02` Röle — wear-part kit
+      - NO `prop-cat-05-04-06-03` Röle — workshop pack
+  - YES `cat-05-05` Reifen & Felgen
+    - YES `cat-05-05-01` Yaz Lastigi
+      - NO `prop-cat-05-05-01-01` Yaz Lastigi — service part
+      - NO `prop-cat-05-05-01-02` Yaz Lastigi — wear-part kit
+      - NO `prop-cat-05-05-01-03` Yaz Lastigi — workshop pack
+    - YES `cat-05-05-02` K S Lastigi
+      - NO `prop-cat-05-05-02-01` K S Lastigi — service part
+      - NO `prop-cat-05-05-02-02` K S Lastigi — wear-part kit
+      - NO `prop-cat-05-05-02-03` K S Lastigi — workshop pack
+    - YES `cat-05-05-03` Dört Saison Reifen
+      - NO `prop-cat-05-05-03-01` Dört Saison Reifen — service part
+      - NO `prop-cat-05-05-03-02` Dört Saison Reifen — wear-part kit
+      - NO `prop-cat-05-05-03-03` Dört Saison Reifen — workshop pack
+    - YES `cat-05-05-04` Celik Jant
+      - NO `prop-cat-05-05-04-01` Celik Jant — service part
+      - NO `prop-cat-05-05-04-02` Celik Jant — wear-part kit
+      - NO `prop-cat-05-05-04-03` Celik Jant — workshop pack
+    - YES `cat-05-05-05` Alüminyum Felge
+      - NO `prop-cat-05-05-05-01` Alüminyum Felge — service part
+      - NO `prop-cat-05-05-05-02` Alüminyum Felge — wear-part kit
+      - NO `prop-cat-05-05-05-03` Alüminyum Felge — workshop pack
+    - YES `cat-05-05-06` Reifen Zubehör
+      - NO `prop-cat-05-05-06-01` Reifen Zubehör — service part
+      - NO `prop-cat-05-05-06-02` Reifen Zubehör — wear-part kit
+      - NO `prop-cat-05-05-06-03` Reifen Zubehör — workshop pack
+  - YES `cat-05-06` Beleuchtung
+    - YES `cat-05-06-01` Far
+      - NO `prop-cat-05-06-01-01` Far — service part
+      - NO `prop-cat-05-06-01-02` Far — wear-part kit
+      - NO `prop-cat-05-06-01-03` Far — workshop pack
+    - YES `cat-05-06-02` Stop Lambas
+      - NO `prop-cat-05-06-02-01` Stop Lambas — service part
+      - NO `prop-cat-05-06-02-02` Stop Lambas — wear-part kit
+      - NO `prop-cat-05-06-02-03` Stop Lambas — workshop pack
+    - YES `cat-05-06-03` Sinyal
+      - NO `prop-cat-05-06-03-01` Sinyal — service part
+      - NO `prop-cat-05-06-03-02` Sinyal — wear-part kit
+      - NO `prop-cat-05-06-03-03` Sinyal — workshop pack
+    - YES `cat-05-06-04` Sis Far
+      - NO `prop-cat-05-06-04-01` Sis Far — service part
+      - NO `prop-cat-05-06-04-02` Sis Far — wear-part kit
+      - NO `prop-cat-05-06-04-03` Sis Far — workshop pack
+    - YES `cat-05-06-05` LED Ampul
+      - NO `prop-cat-05-06-05-01` LED Ampul — service part
+      - NO `prop-cat-05-06-05-02` LED Ampul — wear-part kit
+      - NO `prop-cat-05-06-05-03` LED Ampul — workshop pack
+    - YES `cat-05-06-06` Xenon
+      - NO `prop-cat-05-06-06-01` Xenon — service part
+      - NO `prop-cat-05-06-06-02` Xenon — wear-part kit
+      - NO `prop-cat-05-06-06-03` Xenon — workshop pack
+  - PARTIAL `cat-05-07` Scheibenwischer & Glasprodukte
+    - PARTIAL `cat-05-07-01` Standart
+    - PARTIAL `cat-05-07-02` Premium
+    - PARTIAL `cat-05-07-03` Setler
+    - PARTIAL `cat-05-07-04` Zubehör
+    - NO `prop-cat-05-07-01` Wiper blades
+      - NO `prop-cat-05-07-01-01` Wiper blades — service part
+      - NO `prop-cat-05-07-01-02` Wiper blades — wear-part kit
+      - NO `prop-cat-05-07-01-03` Wiper blades — workshop pack
+    - NO `prop-cat-05-07-02` Wiper arms
+      - NO `prop-cat-05-07-02-01` Wiper arms — service part
+      - NO `prop-cat-05-07-02-02` Wiper arms — wear-part kit
+      - NO `prop-cat-05-07-02-03` Wiper arms — workshop pack
+    - NO `prop-cat-05-07-03` Washer jets
+      - NO `prop-cat-05-07-03-01` Washer jets — service part
+      - NO `prop-cat-05-07-03-02` Washer jets — wear-part kit
+      - NO `prop-cat-05-07-03-03` Washer jets — workshop pack
+    - NO `prop-cat-05-07-04` Washer pumps
+      - NO `prop-cat-05-07-04-01` Washer pumps — service part
+      - NO `prop-cat-05-07-04-02` Washer pumps — wear-part kit
+      - NO `prop-cat-05-07-04-03` Washer pumps — workshop pack
+  - PARTIAL `cat-05-08` Fahrzeugpflege & Reinigung
+    - PARTIAL `cat-05-08-01` Standart
+    - PARTIAL `cat-05-08-02` Premium
+    - PARTIAL `cat-05-08-03` Setler
+    - PARTIAL `cat-05-08-04` Zubehör
+    - NO `prop-cat-05-08-01` Car shampoo
+      - NO `prop-cat-05-08-01-01` Car shampoo — service part
+      - NO `prop-cat-05-08-01-02` Car shampoo — wear-part kit
+      - NO `prop-cat-05-08-01-03` Car shampoo — workshop pack
+    - NO `prop-cat-05-08-02` Polish
+      - NO `prop-cat-05-08-02-01` Polish — service part
+      - NO `prop-cat-05-08-02-02` Polish — wear-part kit
+      - NO `prop-cat-05-08-02-03` Polish — workshop pack
+    - NO `prop-cat-05-08-03` Interior cleaner
+      - NO `prop-cat-05-08-03-01` Interior cleaner — service part
+      - NO `prop-cat-05-08-03-02` Interior cleaner — wear-part kit
+      - NO `prop-cat-05-08-03-03` Interior cleaner — workshop pack
+    - NO `prop-cat-05-08-04` Wheel cleaner
+      - NO `prop-cat-05-08-04-01` Wheel cleaner — service part
+      - NO `prop-cat-05-08-04-02` Wheel cleaner — wear-part kit
+      - NO `prop-cat-05-08-04-03` Wheel cleaner — workshop pack
+  - PARTIAL `cat-05-09` Innenraum-Zubehör
+    - PARTIAL `cat-05-09-01` Standart
+    - PARTIAL `cat-05-09-02` Premium
+    - PARTIAL `cat-05-09-03` Setler
+    - PARTIAL `cat-05-09-04` Zubehör
+    - NO `prop-cat-05-09-01` Floor mats
+      - NO `prop-cat-05-09-01-01` Floor mats — service part
+      - NO `prop-cat-05-09-01-02` Floor mats — wear-part kit
+      - NO `prop-cat-05-09-01-03` Floor mats — workshop pack
+    - NO `prop-cat-05-09-02` Seat covers
+      - NO `prop-cat-05-09-02-01` Seat covers — service part
+      - NO `prop-cat-05-09-02-02` Seat covers — wear-part kit
+      - NO `prop-cat-05-09-02-03` Seat covers — workshop pack
+    - NO `prop-cat-05-09-03` Organizers
+      - NO `prop-cat-05-09-03-01` Organizers — service part
+      - NO `prop-cat-05-09-03-02` Organizers — wear-part kit
+      - NO `prop-cat-05-09-03-03` Organizers — workshop pack
+    - NO `prop-cat-05-09-04` Steering covers
+      - NO `prop-cat-05-09-04-01` Steering covers — service part
+      - NO `prop-cat-05-09-04-02` Steering covers — wear-part kit
+      - NO `prop-cat-05-09-04-03` Steering covers — workshop pack
+  - PARTIAL `cat-05-10` Außenzubehör
+    - PARTIAL `cat-05-10-01` Standart
+    - PARTIAL `cat-05-10-02` Premium
+    - PARTIAL `cat-05-10-03` Setler
+    - PARTIAL `cat-05-10-04` Zubehör
+    - NO `prop-cat-05-10-01` Mud flaps
+      - NO `prop-cat-05-10-01-01` Mud flaps — service part
+      - NO `prop-cat-05-10-01-02` Mud flaps — wear-part kit
+      - NO `prop-cat-05-10-01-03` Mud flaps — workshop pack
+    - NO `prop-cat-05-10-02` Roof bars
+      - NO `prop-cat-05-10-02-01` Roof bars — service part
+      - NO `prop-cat-05-10-02-02` Roof bars — wear-part kit
+      - NO `prop-cat-05-10-02-03` Roof bars — workshop pack
+    - NO `prop-cat-05-10-03` Tow equipment
+      - NO `prop-cat-05-10-03-01` Tow equipment — service part
+      - NO `prop-cat-05-10-03-02` Tow equipment — wear-part kit
+      - NO `prop-cat-05-10-03-03` Tow equipment — workshop pack
+    - NO `prop-cat-05-10-04` Mirror covers
+      - NO `prop-cat-05-10-04-01` Mirror covers — service part
+      - NO `prop-cat-05-10-04-02` Mirror covers — wear-part kit
+      - NO `prop-cat-05-10-04-03` Mirror covers — workshop pack
+  - PARTIAL `cat-05-11` Ersatzteile
+    - PARTIAL `cat-05-11-01` Standart
+    - PARTIAL `cat-05-11-02` Premium
+    - PARTIAL `cat-05-11-03` Setler
+    - PARTIAL `cat-05-11-04` Zubehör
+    - NO `prop-cat-05-11-01` Suspension parts
+      - NO `prop-cat-05-11-01-01` Suspension parts — service part
+      - NO `prop-cat-05-11-01-02` Suspension parts — wear-part kit
+      - NO `prop-cat-05-11-01-03` Suspension parts — workshop pack
+    - NO `prop-cat-05-11-02` Cooling parts
+      - NO `prop-cat-05-11-02-01` Cooling parts — service part
+      - NO `prop-cat-05-11-02-02` Cooling parts — wear-part kit
+      - NO `prop-cat-05-11-02-03` Cooling parts — workshop pack
+    - NO `prop-cat-05-11-03` Exhaust parts
+      - NO `prop-cat-05-11-03-01` Exhaust parts — service part
+      - NO `prop-cat-05-11-03-02` Exhaust parts — wear-part kit
+      - NO `prop-cat-05-11-03-03` Exhaust parts — workshop pack
+    - NO `prop-cat-05-11-04` Body fasteners
+      - NO `prop-cat-05-11-04-01` Body fasteners — service part
+      - NO `prop-cat-05-11-04-02` Body fasteners — wear-part kit
+      - NO `prop-cat-05-11-04-03` Body fasteners — workshop pack
+  - PARTIAL `cat-05-12` Garagen- & Serviceausrüstung
+    - PARTIAL `cat-05-12-01` Standart
+    - PARTIAL `cat-05-12-02` Premium
+    - PARTIAL `cat-05-12-03` Setler
+    - PARTIAL `cat-05-12-04` Zubehör
+    - NO `prop-cat-05-12-01` Jacks
+      - NO `prop-cat-05-12-01-01` Jacks — service part
+      - NO `prop-cat-05-12-01-02` Jacks — wear-part kit
+      - NO `prop-cat-05-12-01-03` Jacks — workshop pack
+    - NO `prop-cat-05-12-02` Diagnostics tools
+      - NO `prop-cat-05-12-02-01` Diagnostics tools — service part
+      - NO `prop-cat-05-12-02-02` Diagnostics tools — wear-part kit
+      - NO `prop-cat-05-12-02-03` Diagnostics tools — workshop pack
+    - NO `prop-cat-05-12-03` Workshop creepers
+      - NO `prop-cat-05-12-03-01` Workshop creepers — service part
+      - NO `prop-cat-05-12-03-02` Workshop creepers — wear-part kit
+      - NO `prop-cat-05-12-03-03` Workshop creepers — workshop pack
+    - NO `prop-cat-05-12-04` Fluid drains
+      - NO `prop-cat-05-12-04-01` Fluid drains — service part
+      - NO `prop-cat-05-12-04-02` Fluid drains — wear-part kit
+      - NO `prop-cat-05-12-04-03` Fluid drains — workshop pack
+- YES `cat-06` Haustier & Tierpflege
+  - PARTIAL `cat-06-01` Katze
+    - YES `cat-06-01-01` Trocken Futter
+    - YES `cat-06-01-02` Nassfutter
+    - YES `cat-06-01-03` Spielzeug
+    - YES `cat-06-01-04` Pflege
+    - PARTIAL `cat-06-01-05` Zubehör
+    - NO `prop-cat-06-01-01` Cat dry food
+      - NO `prop-cat-06-01-01-01` Cat dry food — single unit
+      - NO `prop-cat-06-01-01-02` Cat dry food — breed-size split
+      - NO `prop-cat-06-01-01-03` Cat dry food — case pack
+    - NO `prop-cat-06-01-02` Cat wet food
+      - NO `prop-cat-06-01-02-01` Cat wet food — single unit
+      - NO `prop-cat-06-01-02-02` Cat wet food — breed-size split
+      - NO `prop-cat-06-01-02-03` Cat wet food — case pack
+    - NO `prop-cat-06-01-03` Cat litter
+      - NO `prop-cat-06-01-03-01` Cat litter — single unit
+      - NO `prop-cat-06-01-03-02` Cat litter — breed-size split
+      - NO `prop-cat-06-01-03-03` Cat litter — case pack
+    - NO `prop-cat-06-01-04` Cat trees
+      - NO `prop-cat-06-01-04-01` Cat trees — single unit
+      - NO `prop-cat-06-01-04-02` Cat trees — breed-size split
+      - NO `prop-cat-06-01-04-03` Cat trees — case pack
+  - PARTIAL `cat-06-02` Hund
+    - YES `cat-06-02-01` Trocken Futter
+    - YES `cat-06-02-02` Nassfutter
+    - YES `cat-06-02-03` Spielzeug
+    - YES `cat-06-02-04` Pflege
+    - PARTIAL `cat-06-02-05` Zubehör
+    - NO `prop-cat-06-02-01` Dog dry food
+      - NO `prop-cat-06-02-01-01` Dog dry food — single unit
+      - NO `prop-cat-06-02-01-02` Dog dry food — breed-size split
+      - NO `prop-cat-06-02-01-03` Dog dry food — case pack
+    - NO `prop-cat-06-02-02` Dog wet food
+      - NO `prop-cat-06-02-02-01` Dog wet food — single unit
+      - NO `prop-cat-06-02-02-02` Dog wet food — breed-size split
+      - NO `prop-cat-06-02-02-03` Dog wet food — case pack
+    - NO `prop-cat-06-02-03` Leashes
+      - NO `prop-cat-06-02-03-01` Leashes — single unit
+      - NO `prop-cat-06-02-03-02` Leashes — breed-size split
+      - NO `prop-cat-06-02-03-03` Leashes — case pack
+    - NO `prop-cat-06-02-04` Dog beds
+      - NO `prop-cat-06-02-04-01` Dog beds — single unit
+      - NO `prop-cat-06-02-04-02` Dog beds — breed-size split
+      - NO `prop-cat-06-02-04-03` Dog beds — case pack
+  - PARTIAL `cat-06-03` Vogel
+    - YES `cat-06-03-01` Trocken Futter
+    - YES `cat-06-03-02` Nassfutter
+    - YES `cat-06-03-03` Spielzeug
+    - YES `cat-06-03-04` Pflege
+    - PARTIAL `cat-06-03-05` Zubehör
+    - NO `prop-cat-06-03-01` Bird seed
+      - NO `prop-cat-06-03-01-01` Bird seed — single unit
+      - NO `prop-cat-06-03-01-02` Bird seed — breed-size split
+      - NO `prop-cat-06-03-01-03` Bird seed — case pack
+    - NO `prop-cat-06-03-02` Cages
+      - NO `prop-cat-06-03-02-01` Cages — single unit
+      - NO `prop-cat-06-03-02-02` Cages — breed-size split
+      - NO `prop-cat-06-03-02-03` Cages — case pack
+    - NO `prop-cat-06-03-03` Perches
+      - NO `prop-cat-06-03-03-01` Perches — single unit
+      - NO `prop-cat-06-03-03-02` Perches — breed-size split
+      - NO `prop-cat-06-03-03-03` Perches — case pack
+    - NO `prop-cat-06-03-04` Cage liners
+      - NO `prop-cat-06-03-04-01` Cage liners — single unit
+      - NO `prop-cat-06-03-04-02` Cage liners — breed-size split
+      - NO `prop-cat-06-03-04-03` Cage liners — case pack
+  - PARTIAL `cat-06-04` Fisch & Aquarium
+    - YES `cat-06-04-01` Trocken Futter
+    - YES `cat-06-04-02` Nassfutter
+    - YES `cat-06-04-03` Spielzeug
+    - YES `cat-06-04-04` Pflege
+    - PARTIAL `cat-06-04-05` Zubehör
+    - NO `prop-cat-06-04-01` Fish food
+      - NO `prop-cat-06-04-01-01` Fish food — single unit
+      - NO `prop-cat-06-04-01-02` Fish food — breed-size split
+      - NO `prop-cat-06-04-01-03` Fish food — case pack
+    - NO `prop-cat-06-04-02` Aquarium filters
+      - NO `prop-cat-06-04-02-01` Aquarium filters — single unit
+      - NO `prop-cat-06-04-02-02` Aquarium filters — breed-size split
+      - NO `prop-cat-06-04-02-03` Aquarium filters — case pack
+    - NO `prop-cat-06-04-03` Aquarium heaters
+      - NO `prop-cat-06-04-03-01` Aquarium heaters — single unit
+      - NO `prop-cat-06-04-03-02` Aquarium heaters — breed-size split
+      - NO `prop-cat-06-04-03-03` Aquarium heaters — case pack
+    - NO `prop-cat-06-04-04` Substrate
+      - NO `prop-cat-06-04-04-01` Substrate — single unit
+      - NO `prop-cat-06-04-04-02` Substrate — breed-size split
+      - NO `prop-cat-06-04-04-03` Substrate — case pack
+  - PARTIAL `cat-06-05` Nagetiere
+    - YES `cat-06-05-01` Trocken Futter
+    - YES `cat-06-05-02` Nassfutter
+    - YES `cat-06-05-03` Spielzeug
+    - YES `cat-06-05-04` Pflege
+    - PARTIAL `cat-06-05-05` Zubehör
+    - NO `prop-cat-06-05-01` Rodent food
+      - NO `prop-cat-06-05-01-01` Rodent food — single unit
+      - NO `prop-cat-06-05-01-02` Rodent food — breed-size split
+      - NO `prop-cat-06-05-01-03` Rodent food — case pack
+    - NO `prop-cat-06-05-02` Cages and runs
+      - NO `prop-cat-06-05-02-01` Cages and runs — single unit
+      - NO `prop-cat-06-05-02-02` Cages and runs — breed-size split
+      - NO `prop-cat-06-05-02-03` Cages and runs — case pack
+    - NO `prop-cat-06-05-03` Bedding
+      - NO `prop-cat-06-05-03-01` Bedding — single unit
+      - NO `prop-cat-06-05-03-02` Bedding — breed-size split
+      - NO `prop-cat-06-05-03-03` Bedding — case pack
+    - NO `prop-cat-06-05-04` Water bottles
+      - NO `prop-cat-06-05-04-01` Water bottles — single unit
+      - NO `prop-cat-06-05-04-02` Water bottles — breed-size split
+      - NO `prop-cat-06-05-04-03` Water bottles — case pack
+  - PARTIAL `cat-06-06` Haustier Futter
+    - YES `cat-06-06-01` Trocken Futter
+    - YES `cat-06-06-02` Nassfutter
+    - YES `cat-06-06-03` Spielzeug
+    - YES `cat-06-06-04` Pflege
+    - PARTIAL `cat-06-06-05` Zubehör
+    - NO `prop-cat-06-06-01` Complete dry diets
+      - NO `prop-cat-06-06-01-01` Complete dry diets — single unit
+      - NO `prop-cat-06-06-01-02` Complete dry diets — breed-size split
+      - NO `prop-cat-06-06-01-03` Complete dry diets — case pack
+    - NO `prop-cat-06-06-02` Complete wet diets
+      - NO `prop-cat-06-06-02-01` Complete wet diets — single unit
+      - NO `prop-cat-06-06-02-02` Complete wet diets — breed-size split
+      - NO `prop-cat-06-06-02-03` Complete wet diets — case pack
+    - NO `prop-cat-06-06-03` Veterinary diets
+      - NO `prop-cat-06-06-03-01` Veterinary diets — single unit
+      - NO `prop-cat-06-06-03-02` Veterinary diets — breed-size split
+      - NO `prop-cat-06-06-03-03` Veterinary diets — case pack
+    - NO `prop-cat-06-06-04` Milk replacers
+      - NO `prop-cat-06-06-04-01` Milk replacers — single unit
+      - NO `prop-cat-06-06-04-02` Milk replacers — breed-size split
+      - NO `prop-cat-06-06-04-03` Milk replacers — case pack
+  - PARTIAL `cat-06-07` Leckerlis & Snacks
+    - YES `cat-06-07-01` Trocken Futter
+    - YES `cat-06-07-02` Nassfutter
+    - YES `cat-06-07-03` Spielzeug
+    - YES `cat-06-07-04` Pflege
+    - PARTIAL `cat-06-07-05` Zubehör
+    - NO `prop-cat-06-07-01` Training treats
+      - NO `prop-cat-06-07-01-01` Training treats — single unit
+      - NO `prop-cat-06-07-01-02` Training treats — breed-size split
+      - NO `prop-cat-06-07-01-03` Training treats — case pack
+    - NO `prop-cat-06-07-02` Dental chews
+      - NO `prop-cat-06-07-02-01` Dental chews — single unit
+      - NO `prop-cat-06-07-02-02` Dental chews — breed-size split
+      - NO `prop-cat-06-07-02-03` Dental chews — case pack
+    - NO `prop-cat-06-07-03` Freeze-dried treats
+      - NO `prop-cat-06-07-03-01` Freeze-dried treats — single unit
+      - NO `prop-cat-06-07-03-02` Freeze-dried treats — breed-size split
+      - NO `prop-cat-06-07-03-03` Freeze-dried treats — case pack
+    - NO `prop-cat-06-07-04` Cat treats
+      - NO `prop-cat-06-07-04-01` Cat treats — single unit
+      - NO `prop-cat-06-07-04-02` Cat treats — breed-size split
+      - NO `prop-cat-06-07-04-03` Cat treats — case pack
+  - PARTIAL `cat-06-08` Spielzeug
+    - YES `cat-06-08-01` Trocken Futter
+    - YES `cat-06-08-02` Nassfutter
+    - YES `cat-06-08-03` Spielzeug
+    - YES `cat-06-08-04` Pflege
+    - PARTIAL `cat-06-08-05` Zubehör
+    - NO `prop-cat-06-08-01` Chew toys
+      - NO `prop-cat-06-08-01-01` Chew toys — single unit
+      - NO `prop-cat-06-08-01-02` Chew toys — breed-size split
+      - NO `prop-cat-06-08-01-03` Chew toys — case pack
+    - NO `prop-cat-06-08-02` Balls
+      - NO `prop-cat-06-08-02-01` Balls — single unit
+      - NO `prop-cat-06-08-02-02` Balls — breed-size split
+      - NO `prop-cat-06-08-02-03` Balls — case pack
+    - NO `prop-cat-06-08-03` Puzzle feeders
+      - NO `prop-cat-06-08-03-01` Puzzle feeders — single unit
+      - NO `prop-cat-06-08-03-02` Puzzle feeders — breed-size split
+      - NO `prop-cat-06-08-03-03` Puzzle feeders — case pack
+    - NO `prop-cat-06-08-04` Cat wands
+      - NO `prop-cat-06-08-04-01` Cat wands — single unit
+      - NO `prop-cat-06-08-04-02` Cat wands — breed-size split
+      - NO `prop-cat-06-08-04-03` Cat wands — case pack
+  - PARTIAL `cat-06-09` Betten & Transport
+    - YES `cat-06-09-01` Trocken Futter
+    - YES `cat-06-09-02` Nassfutter
+    - YES `cat-06-09-03` Spielzeug
+    - YES `cat-06-09-04` Pflege
+    - PARTIAL `cat-06-09-05` Zubehör
+    - NO `prop-cat-06-09-01` Pet beds
+      - NO `prop-cat-06-09-01-01` Pet beds — single unit
+      - NO `prop-cat-06-09-01-02` Pet beds — breed-size split
+      - NO `prop-cat-06-09-01-03` Pet beds — case pack
+    - NO `prop-cat-06-09-02` Carriers
+      - NO `prop-cat-06-09-02-01` Carriers — single unit
+      - NO `prop-cat-06-09-02-02` Carriers — breed-size split
+      - NO `prop-cat-06-09-02-03` Carriers — case pack
+    - NO `prop-cat-06-09-03` Crates
+      - NO `prop-cat-06-09-03-01` Crates — single unit
+      - NO `prop-cat-06-09-03-02` Crates — breed-size split
+      - NO `prop-cat-06-09-03-03` Crates — case pack
+    - NO `prop-cat-06-09-04` Travel bowls
+      - NO `prop-cat-06-09-04-01` Travel bowls — single unit
+      - NO `prop-cat-06-09-04-02` Travel bowls — breed-size split
+      - NO `prop-cat-06-09-04-03` Travel bowls — case pack
+  - PARTIAL `cat-06-10` Pflege & Hygiene
+    - YES `cat-06-10-01` Trocken Futter
+    - YES `cat-06-10-02` Nassfutter
+    - YES `cat-06-10-03` Spielzeug
+    - YES `cat-06-10-04` Pflege
+    - PARTIAL `cat-06-10-05` Zubehör
+    - NO `prop-cat-06-10-01` Shampoo
+      - NO `prop-cat-06-10-01-01` Shampoo — single unit
+      - NO `prop-cat-06-10-01-02` Shampoo — breed-size split
+      - NO `prop-cat-06-10-01-03` Shampoo — case pack
+    - NO `prop-cat-06-10-02` Brushes
+      - NO `prop-cat-06-10-02-01` Brushes — single unit
+      - NO `prop-cat-06-10-02-02` Brushes — breed-size split
+      - NO `prop-cat-06-10-02-03` Brushes — case pack
+    - NO `prop-cat-06-10-03` Waste bags
+      - NO `prop-cat-06-10-03-01` Waste bags — single unit
+      - NO `prop-cat-06-10-03-02` Waste bags — breed-size split
+      - NO `prop-cat-06-10-03-03` Waste bags — case pack
+    - NO `prop-cat-06-10-04` Paw care
+      - NO `prop-cat-06-10-04-01` Paw care — single unit
+      - NO `prop-cat-06-10-04-02` Paw care — breed-size split
+      - NO `prop-cat-06-10-04-03` Paw care — case pack
+- YES `cat-07` Garten & Gartenbau
+  - YES `cat-07-01` Garten Werkzeuge
+    - YES `cat-07-01-01` Budama Makas
+      - NO `prop-cat-07-01-01-01` Budama Makas — hand tool
+      - NO `prop-cat-07-01-01-02` Budama Makas — seasonal consumable
+      - NO `prop-cat-07-01-01-03` Budama Makas — professional set
+    - YES `cat-07-01-02` Capa
+      - NO `prop-cat-07-01-02-01` Capa — hand tool
+      - NO `prop-cat-07-01-02-02` Capa — seasonal consumable
+      - NO `prop-cat-07-01-02-03` Capa — professional set
+    - YES `cat-07-01-03` Kürek
+      - NO `prop-cat-07-01-03-01` Kürek — hand tool
+      - NO `prop-cat-07-01-03-02` Kürek — seasonal consumable
+      - NO `prop-cat-07-01-03-03` Kürek — professional set
+    - YES `cat-07-01-04` T Rm K
+      - NO `prop-cat-07-01-04-01` T Rm K — hand tool
+      - NO `prop-cat-07-01-04-02` T Rm K — seasonal consumable
+      - NO `prop-cat-07-01-04-03` T Rm K — professional set
+    - YES `cat-07-01-05` Garten Testeresi
+      - NO `prop-cat-07-01-05-01` Garten Testeresi — hand tool
+      - NO `prop-cat-07-01-05-02` Garten Testeresi — seasonal consumable
+      - NO `prop-cat-07-01-05-03` Garten Testeresi — professional set
+    - YES `cat-07-01-06` Hand Alet Seti
+      - NO `prop-cat-07-01-06-01` Hand Alet Seti — hand tool
+      - NO `prop-cat-07-01-06-02` Hand Alet Seti — seasonal consumable
+      - NO `prop-cat-07-01-06-03` Hand Alet Seti — professional set
+  - YES `cat-07-02` Bewässerung & Wasser Lagerung
+    - YES `cat-07-02-01` Garten Hortumu
+      - NO `prop-cat-07-02-01-01` Garten Hortumu — hand tool
+      - NO `prop-cat-07-02-01-02` Garten Hortumu — seasonal consumable
+      - NO `prop-cat-07-02-01-03` Garten Hortumu — professional set
+    - YES `cat-07-02-02` Sulama Tabancas
+      - NO `prop-cat-07-02-02-01` Sulama Tabancas — hand tool
+      - NO `prop-cat-07-02-02-02` Sulama Tabancas — seasonal consumable
+      - NO `prop-cat-07-02-02-03` Sulama Tabancas — professional set
+    - YES `cat-07-02-03` Damla Bewässerung
+      - NO `prop-cat-07-02-03-01` Damla Bewässerung — hand tool
+      - NO `prop-cat-07-02-03-02` Damla Bewässerung — seasonal consumable
+      - NO `prop-cat-07-02-03-03` Damla Bewässerung — professional set
+    - YES `cat-07-02-04` Sprinkler
+      - NO `prop-cat-07-02-04-01` Sprinkler — hand tool
+      - NO `prop-cat-07-02-04-02` Sprinkler — seasonal consumable
+      - NO `prop-cat-07-02-04-03` Sprinkler — professional set
+    - YES `cat-07-02-05` Wasser Tank
+      - NO `prop-cat-07-02-05-01` Wasser Tank — hand tool
+      - NO `prop-cat-07-02-05-02` Wasser Tank — seasonal consumable
+      - NO `prop-cat-07-02-05-03` Wasser Tank — professional set
+    - YES `cat-07-02-06` Pumpe
+      - NO `prop-cat-07-02-06-01` Pumpe — hand tool
+      - NO `prop-cat-07-02-06-02` Pumpe — seasonal consumable
+      - NO `prop-cat-07-02-06-03` Pumpe — professional set
+  - YES `cat-07-03` IBC Tanks & Zubehör
+    - YES `cat-07-03-01` IBC 1000L
+      - NO `prop-cat-07-03-01-01` IBC 1000L — hand tool
+      - NO `prop-cat-07-03-01-02` IBC 1000L — seasonal consumable
+      - NO `prop-cat-07-03-01-03` IBC 1000L — professional set
+    - YES `cat-07-03-02` IBC Hahn
+      - NO `prop-cat-07-03-02-01` IBC Hahn — hand tool
+      - NO `prop-cat-07-03-02-02` IBC Hahn — seasonal consumable
+      - NO `prop-cat-07-03-02-03` IBC Hahn — professional set
+    - YES `cat-07-03-03` IBC Ventil
+      - NO `prop-cat-07-03-03-01` IBC Ventil — hand tool
+      - NO `prop-cat-07-03-03-02` IBC Ventil — seasonal consumable
+      - NO `prop-cat-07-03-03-03` IBC Ventil — professional set
+    - YES `cat-07-03-04` IBC Adapter
+      - NO `prop-cat-07-03-04-01` IBC Adapter — hand tool
+      - NO `prop-cat-07-03-04-02` IBC Adapter — seasonal consumable
+      - NO `prop-cat-07-03-04-03` IBC Adapter — professional set
+    - YES `cat-07-03-05` IBC Filtre
+      - NO `prop-cat-07-03-05-01` IBC Filtre — hand tool
+      - NO `prop-cat-07-03-05-02` IBC Filtre — seasonal consumable
+      - NO `prop-cat-07-03-05-03` IBC Filtre — professional set
+    - YES `cat-07-03-06` IBC Kapak
+      - NO `prop-cat-07-03-06-01` IBC Kapak — hand tool
+      - NO `prop-cat-07-03-06-02` IBC Kapak — seasonal consumable
+      - NO `prop-cat-07-03-06-03` IBC Kapak — professional set
+    - YES `cat-07-03-07` IBC Käfig
+      - NO `prop-cat-07-03-07-01` IBC Käfig — hand tool
+      - NO `prop-cat-07-03-07-02` IBC Käfig — seasonal consumable
+      - NO `prop-cat-07-03-07-03` IBC Käfig — professional set
+    - YES `cat-07-03-08` IBC Palette
+      - NO `prop-cat-07-03-08-01` IBC Palette — hand tool
+      - NO `prop-cat-07-03-08-02` IBC Palette — seasonal consumable
+      - NO `prop-cat-07-03-08-03` IBC Palette — professional set
+  - YES `cat-07-04` Regen Wasser Sammlung
+    - YES `cat-07-04-01` Regen Varili
+      - NO `prop-cat-07-04-01-01` Regen Varili — hand tool
+      - NO `prop-cat-07-04-01-02` Regen Varili — seasonal consumable
+      - NO `prop-cat-07-04-01-03` Regen Varili — professional set
+    - YES `cat-07-04-02` Yagmur Suyu Tank
+      - NO `prop-cat-07-04-02-01` Yagmur Suyu Tank — hand tool
+      - NO `prop-cat-07-04-02-02` Yagmur Suyu Tank — seasonal consumable
+      - NO `prop-cat-07-04-02-03` Yagmur Suyu Tank — professional set
+    - YES `cat-07-04-03` Rinne Seti
+      - NO `prop-cat-07-04-03-01` Rinne Seti — hand tool
+      - NO `prop-cat-07-04-03-02` Rinne Seti — seasonal consumable
+      - NO `prop-cat-07-04-03-03` Rinne Seti — professional set
+    - YES `cat-07-04-04` Regen Filtresi
+      - NO `prop-cat-07-04-04-01` Regen Filtresi — hand tool
+      - NO `prop-cat-07-04-04-02` Regen Filtresi — seasonal consumable
+      - NO `prop-cat-07-04-04-03` Regen Filtresi — professional set
+    - YES `cat-07-04-05` Sammlung Kiti
+      - NO `prop-cat-07-04-05-01` Sammlung Kiti — hand tool
+      - NO `prop-cat-07-04-05-02` Sammlung Kiti — seasonal consumable
+      - NO `prop-cat-07-04-05-03` Sammlung Kiti — professional set
+  - PARTIAL `cat-07-05` Gewächshäuser
+    - PARTIAL `cat-07-05-01` Standart
+    - PARTIAL `cat-07-05-02` Professionell
+    - PARTIAL `cat-07-05-03` Set
+    - PARTIAL `cat-07-05-04` Zubehör
+    - NO `prop-cat-07-05-01` Hobby greenhouses
+      - NO `prop-cat-07-05-01-01` Hobby greenhouses — hand tool
+      - NO `prop-cat-07-05-01-02` Hobby greenhouses — seasonal consumable
+      - NO `prop-cat-07-05-01-03` Hobby greenhouses — professional set
+    - NO `prop-cat-07-05-02` Raised beds
+      - NO `prop-cat-07-05-02-01` Raised beds — hand tool
+      - NO `prop-cat-07-05-02-02` Raised beds — seasonal consumable
+      - NO `prop-cat-07-05-02-03` Raised beds — professional set
+    - NO `prop-cat-07-05-03` Greenhouse film
+      - NO `prop-cat-07-05-03-01` Greenhouse film — hand tool
+      - NO `prop-cat-07-05-03-02` Greenhouse film — seasonal consumable
+      - NO `prop-cat-07-05-03-03` Greenhouse film — professional set
+    - NO `prop-cat-07-05-04` Ventilation kits
+      - NO `prop-cat-07-05-04-01` Ventilation kits — hand tool
+      - NO `prop-cat-07-05-04-02` Ventilation kits — seasonal consumable
+      - NO `prop-cat-07-05-04-03` Ventilation kits — professional set
+  - PARTIAL `cat-07-06` Samen & Anbau
+    - PARTIAL `cat-07-06-01` Standart
+    - PARTIAL `cat-07-06-02` Professionell
+    - PARTIAL `cat-07-06-03` Set
+    - PARTIAL `cat-07-06-04` Zubehör
+    - NO `prop-cat-07-06-01` Vegetable seed
+      - NO `prop-cat-07-06-01-01` Vegetable seed — hand tool
+      - NO `prop-cat-07-06-01-02` Vegetable seed — seasonal consumable
+      - NO `prop-cat-07-06-01-03` Vegetable seed — professional set
+    - NO `prop-cat-07-06-02` Flower seed
+      - NO `prop-cat-07-06-02-01` Flower seed — hand tool
+      - NO `prop-cat-07-06-02-02` Flower seed — seasonal consumable
+      - NO `prop-cat-07-06-02-03` Flower seed — professional set
+    - NO `prop-cat-07-06-03` Seed trays
+      - NO `prop-cat-07-06-03-01` Seed trays — hand tool
+      - NO `prop-cat-07-06-03-02` Seed trays — seasonal consumable
+      - NO `prop-cat-07-06-03-03` Seed trays — professional set
+    - NO `prop-cat-07-06-04` Growing medium
+      - NO `prop-cat-07-06-04-01` Growing medium — hand tool
+      - NO `prop-cat-07-06-04-02` Growing medium — seasonal consumable
+      - NO `prop-cat-07-06-04-03` Growing medium — professional set
+  - PARTIAL `cat-07-07` Topf & Nähen
+    - PARTIAL `cat-07-07-01` Standart
+    - PARTIAL `cat-07-07-02` Professionell
+    - PARTIAL `cat-07-07-03` Set
+    - PARTIAL `cat-07-07-04` Zubehör
+    - NO `prop-cat-07-07-01` Planters
+      - NO `prop-cat-07-07-01-01` Planters — hand tool
+      - NO `prop-cat-07-07-01-02` Planters — seasonal consumable
+      - NO `prop-cat-07-07-01-03` Planters — professional set
+    - NO `prop-cat-07-07-02` Hanging baskets
+      - NO `prop-cat-07-07-02-01` Hanging baskets — hand tool
+      - NO `prop-cat-07-07-02-02` Hanging baskets — seasonal consumable
+      - NO `prop-cat-07-07-02-03` Hanging baskets — professional set
+    - NO `prop-cat-07-07-03` Saucers
+      - NO `prop-cat-07-07-03-01` Saucers — hand tool
+      - NO `prop-cat-07-07-03-02` Saucers — seasonal consumable
+      - NO `prop-cat-07-07-03-03` Saucers — professional set
+    - NO `prop-cat-07-07-04` Plant labels
+      - NO `prop-cat-07-07-04-01` Plant labels — hand tool
+      - NO `prop-cat-07-07-04-02` Plant labels — seasonal consumable
+      - NO `prop-cat-07-07-04-03` Plant labels — professional set
+  - PARTIAL `cat-07-08` Garten Möbel
+    - PARTIAL `cat-07-08-01` Standart
+    - PARTIAL `cat-07-08-02` Professionell
+    - PARTIAL `cat-07-08-03` Set
+    - PARTIAL `cat-07-08-04` Zubehör
+    - NO `prop-cat-07-08-01` Garden chairs
+      - NO `prop-cat-07-08-01-01` Garden chairs — hand tool
+      - NO `prop-cat-07-08-01-02` Garden chairs — seasonal consumable
+      - NO `prop-cat-07-08-01-03` Garden chairs — professional set
+    - NO `prop-cat-07-08-02` Garden tables
+      - NO `prop-cat-07-08-02-01` Garden tables — hand tool
+      - NO `prop-cat-07-08-02-02` Garden tables — seasonal consumable
+      - NO `prop-cat-07-08-02-03` Garden tables — professional set
+    - NO `prop-cat-07-08-03` Sun loungers
+      - NO `prop-cat-07-08-03-01` Sun loungers — hand tool
+      - NO `prop-cat-07-08-03-02` Sun loungers — seasonal consumable
+      - NO `prop-cat-07-08-03-03` Sun loungers — professional set
+    - NO `prop-cat-07-08-04` Cushions
+      - NO `prop-cat-07-08-04-01` Cushions — hand tool
+      - NO `prop-cat-07-08-04-02` Cushions — seasonal consumable
+      - NO `prop-cat-07-08-04-03` Cushions — professional set
+  - PARTIAL `cat-07-09` Grill & Grill
+    - PARTIAL `cat-07-09-01` Standart
+    - PARTIAL `cat-07-09-02` Professionell
+    - PARTIAL `cat-07-09-03` Set
+    - PARTIAL `cat-07-09-04` Zubehör
+    - NO `prop-cat-07-09-01` Charcoal grills
+      - NO `prop-cat-07-09-01-01` Charcoal grills — hand tool
+      - NO `prop-cat-07-09-01-02` Charcoal grills — seasonal consumable
+      - NO `prop-cat-07-09-01-03` Charcoal grills — professional set
+    - NO `prop-cat-07-09-02` Gas grills
+      - NO `prop-cat-07-09-02-01` Gas grills — hand tool
+      - NO `prop-cat-07-09-02-02` Gas grills — seasonal consumable
+      - NO `prop-cat-07-09-02-03` Gas grills — professional set
+    - NO `prop-cat-07-09-03` Grill tools
+      - NO `prop-cat-07-09-03-01` Grill tools — hand tool
+      - NO `prop-cat-07-09-03-02` Grill tools — seasonal consumable
+      - NO `prop-cat-07-09-03-03` Grill tools — professional set
+    - NO `prop-cat-07-09-04` Fire starters
+      - NO `prop-cat-07-09-04-01` Fire starters — hand tool
+      - NO `prop-cat-07-09-04-02` Fire starters — seasonal consumable
+      - NO `prop-cat-07-09-04-03` Fire starters — professional set
+  - PARTIAL `cat-07-10` Pflanze Pflege
+    - PARTIAL `cat-07-10-01` Standart
+    - PARTIAL `cat-07-10-02` Professionell
+    - PARTIAL `cat-07-10-03` Set
+    - PARTIAL `cat-07-10-04` Zubehör
+    - NO `prop-cat-07-10-01` Fertilizer
+      - NO `prop-cat-07-10-01-01` Fertilizer — hand tool
+      - NO `prop-cat-07-10-01-02` Fertilizer — seasonal consumable
+      - NO `prop-cat-07-10-01-03` Fertilizer — professional set
+    - NO `prop-cat-07-10-02` Plant protection
+      - NO `prop-cat-07-10-02-01` Plant protection — hand tool
+      - NO `prop-cat-07-10-02-02` Plant protection — seasonal consumable
+      - NO `prop-cat-07-10-02-03` Plant protection — professional set
+    - NO `prop-cat-07-10-03` Pruning shears
+      - NO `prop-cat-07-10-03-01` Pruning shears — hand tool
+      - NO `prop-cat-07-10-03-02` Pruning shears — seasonal consumable
+      - NO `prop-cat-07-10-03-03` Pruning shears — professional set
+    - NO `prop-cat-07-10-04` Watering cans
+      - NO `prop-cat-07-10-04-01` Watering cans — hand tool
+      - NO `prop-cat-07-10-04-02` Watering cans — seasonal consumable
+      - NO `prop-cat-07-10-04-03` Watering cans — professional set
+- YES `cat-08` Arbeitskleidung & Arbeitsschutz
+  - YES `cat-08-01` Arbeit Schuhe
+    - YES `cat-08-01-01` S1
+      - NO `prop-cat-08-01-01-01` S1 — certified model
+      - NO `prop-cat-08-01-01-02` S1 — spare part
+      - NO `prop-cat-08-01-01-03` S1 — size run
+    - YES `cat-08-01-02` S1P
+      - NO `prop-cat-08-01-02-01` S1P — certified model
+      - NO `prop-cat-08-01-02-02` S1P — spare part
+      - NO `prop-cat-08-01-02-03` S1P — size run
+    - YES `cat-08-01-03` S2
+      - NO `prop-cat-08-01-03-01` S2 — certified model
+      - NO `prop-cat-08-01-03-02` S2 — spare part
+      - NO `prop-cat-08-01-03-03` S2 — size run
+    - YES `cat-08-01-04` S3
+      - NO `prop-cat-08-01-04-01` S3 — certified model
+      - NO `prop-cat-08-01-04-02` S3 — spare part
+      - NO `prop-cat-08-01-04-03` S3 — size run
+    - YES `cat-08-01-05` SRC
+      - NO `prop-cat-08-01-05-01` SRC — certified model
+      - NO `prop-cat-08-01-05-02` SRC — spare part
+      - NO `prop-cat-08-01-05-03` SRC — size run
+    - YES `cat-08-01-06` Celik Burun
+      - NO `prop-cat-08-01-06-01` Celik Burun — certified model
+      - NO `prop-cat-08-01-06-02` Celik Burun — spare part
+      - NO `prop-cat-08-01-06-03` Celik Burun — size run
+  - PARTIAL `cat-08-02` Arbeit Kleider
+    - PARTIAL `cat-08-02-01` Standart
+    - PARTIAL `cat-08-02-02` Premium
+    - PARTIAL `cat-08-02-03` Setler
+    - PARTIAL `cat-08-02-04` Zubehör
+    - NO `prop-cat-08-02-01` Work jackets
+      - NO `prop-cat-08-02-01-01` Work jackets — certified model
+      - NO `prop-cat-08-02-01-02` Work jackets — spare part
+      - NO `prop-cat-08-02-01-03` Work jackets — size run
+    - NO `prop-cat-08-02-02` Work trousers
+      - NO `prop-cat-08-02-02-01` Work trousers — certified model
+      - NO `prop-cat-08-02-02-02` Work trousers — spare part
+      - NO `prop-cat-08-02-02-03` Work trousers — size run
+    - NO `prop-cat-08-02-03` Coveralls
+      - NO `prop-cat-08-02-03-01` Coveralls — certified model
+      - NO `prop-cat-08-02-03-02` Coveralls — spare part
+      - NO `prop-cat-08-02-03-03` Coveralls — size run
+    - NO `prop-cat-08-02-04` Work shirts
+      - NO `prop-cat-08-02-04-01` Work shirts — certified model
+      - NO `prop-cat-08-02-04-02` Work shirts — spare part
+      - NO `prop-cat-08-02-04-03` Work shirts — size run
+  - PARTIAL `cat-08-03` Reflektierend Kleidung
+    - PARTIAL `cat-08-03-01` Standart
+    - PARTIAL `cat-08-03-02` Premium
+    - PARTIAL `cat-08-03-03` Setler
+    - PARTIAL `cat-08-03-04` Zubehör
+    - NO `prop-cat-08-03-01` Warning vests
+      - NO `prop-cat-08-03-01-01` Warning vests — certified model
+      - NO `prop-cat-08-03-01-02` Warning vests — spare part
+      - NO `prop-cat-08-03-01-03` Warning vests — size run
+    - NO `prop-cat-08-03-02` High-visibility jackets
+      - NO `prop-cat-08-03-02-01` High-visibility jackets — certified model
+      - NO `prop-cat-08-03-02-02` High-visibility jackets — spare part
+      - NO `prop-cat-08-03-02-03` High-visibility jackets — size run
+    - NO `prop-cat-08-03-03` High-visibility trousers
+      - NO `prop-cat-08-03-03-01` High-visibility trousers — certified model
+      - NO `prop-cat-08-03-03-02` High-visibility trousers — spare part
+      - NO `prop-cat-08-03-03-03` High-visibility trousers — size run
+    - NO `prop-cat-08-03-04` Reflective bands
+      - NO `prop-cat-08-03-04-01` Reflective bands — certified model
+      - NO `prop-cat-08-03-04-02` Reflective bands — spare part
+      - NO `prop-cat-08-03-04-03` Reflective bands — size run
+  - PARTIAL `cat-08-04` Handschuhe
+    - PARTIAL `cat-08-04-01` Standart
+    - PARTIAL `cat-08-04-02` Premium
+    - PARTIAL `cat-08-04-03` Setler
+    - PARTIAL `cat-08-04-04` Zubehör
+    - NO `prop-cat-08-04-01` Cut-resistant gloves
+      - NO `prop-cat-08-04-01-01` Cut-resistant gloves — certified model
+      - NO `prop-cat-08-04-01-02` Cut-resistant gloves — spare part
+      - NO `prop-cat-08-04-01-03` Cut-resistant gloves — size run
+    - NO `prop-cat-08-04-02` Chemical gloves
+      - NO `prop-cat-08-04-02-01` Chemical gloves — certified model
+      - NO `prop-cat-08-04-02-02` Chemical gloves — spare part
+      - NO `prop-cat-08-04-02-03` Chemical gloves — size run
+    - NO `prop-cat-08-04-03` Thermal gloves
+      - NO `prop-cat-08-04-03-01` Thermal gloves — certified model
+      - NO `prop-cat-08-04-03-02` Thermal gloves — spare part
+      - NO `prop-cat-08-04-03-03` Thermal gloves — size run
+    - NO `prop-cat-08-04-04` Disposable gloves
+      - NO `prop-cat-08-04-04-01` Disposable gloves — certified model
+      - NO `prop-cat-08-04-04-02` Disposable gloves — spare part
+      - NO `prop-cat-08-04-04-03` Disposable gloves — size run
+  - PARTIAL `cat-08-05` Schutzhelm & Kopf Schutz
+    - PARTIAL `cat-08-05-01` Standart
+    - PARTIAL `cat-08-05-02` Premium
+    - PARTIAL `cat-08-05-03` Setler
+    - PARTIAL `cat-08-05-04` Zubehör
+    - NO `prop-cat-08-05-01` Safety helmets
+      - NO `prop-cat-08-05-01-01` Safety helmets — certified model
+      - NO `prop-cat-08-05-01-02` Safety helmets — spare part
+      - NO `prop-cat-08-05-01-03` Safety helmets — size run
+    - NO `prop-cat-08-05-02` Bump caps
+      - NO `prop-cat-08-05-02-01` Bump caps — certified model
+      - NO `prop-cat-08-05-02-02` Bump caps — spare part
+      - NO `prop-cat-08-05-02-03` Bump caps — size run
+    - NO `prop-cat-08-05-03` Chin straps
+      - NO `prop-cat-08-05-03-01` Chin straps — certified model
+      - NO `prop-cat-08-05-03-02` Chin straps — spare part
+      - NO `prop-cat-08-05-03-03` Chin straps — size run
+    - NO `prop-cat-08-05-04` Helmet lamps
+      - NO `prop-cat-08-05-04-01` Helmet lamps — certified model
+      - NO `prop-cat-08-05-04-02` Helmet lamps — spare part
+      - NO `prop-cat-08-05-04-03` Helmet lamps — size run
+  - PARTIAL `cat-08-06` Auge Schutz
+    - PARTIAL `cat-08-06-01` Standart
+    - PARTIAL `cat-08-06-02` Premium
+    - PARTIAL `cat-08-06-03` Setler
+    - PARTIAL `cat-08-06-04` Zubehör
+    - NO `prop-cat-08-06-01` Safety glasses
+      - NO `prop-cat-08-06-01-01` Safety glasses — certified model
+      - NO `prop-cat-08-06-01-02` Safety glasses — spare part
+      - NO `prop-cat-08-06-01-03` Safety glasses — size run
+    - NO `prop-cat-08-06-02` Goggles
+      - NO `prop-cat-08-06-02-01` Goggles — certified model
+      - NO `prop-cat-08-06-02-02` Goggles — spare part
+      - NO `prop-cat-08-06-02-03` Goggles — size run
+    - NO `prop-cat-08-06-03` Face shields
+      - NO `prop-cat-08-06-03-01` Face shields — certified model
+      - NO `prop-cat-08-06-03-02` Face shields — spare part
+      - NO `prop-cat-08-06-03-03` Face shields — size run
+    - NO `prop-cat-08-06-04` Replacement lenses
+      - NO `prop-cat-08-06-04-01` Replacement lenses — certified model
+      - NO `prop-cat-08-06-04-02` Replacement lenses — spare part
+      - NO `prop-cat-08-06-04-03` Replacement lenses — size run
+  - PARTIAL `cat-08-07` Ohr Schutz
+    - PARTIAL `cat-08-07-01` Standart
+    - PARTIAL `cat-08-07-02` Premium
+    - PARTIAL `cat-08-07-03` Setler
+    - PARTIAL `cat-08-07-04` Zubehör
+    - NO `prop-cat-08-07-01` Ear muffs
+      - NO `prop-cat-08-07-01-01` Ear muffs — certified model
+      - NO `prop-cat-08-07-01-02` Ear muffs — spare part
+      - NO `prop-cat-08-07-01-03` Ear muffs — size run
+    - NO `prop-cat-08-07-02` Ear plugs
+      - NO `prop-cat-08-07-02-01` Ear plugs — certified model
+      - NO `prop-cat-08-07-02-02` Ear plugs — spare part
+      - NO `prop-cat-08-07-02-03` Ear plugs — size run
+    - NO `prop-cat-08-07-03` Helmet-mounted muffs
+      - NO `prop-cat-08-07-03-01` Helmet-mounted muffs — certified model
+      - NO `prop-cat-08-07-03-02` Helmet-mounted muffs — spare part
+      - NO `prop-cat-08-07-03-03` Helmet-mounted muffs — size run
+    - NO `prop-cat-08-07-04` Hygiene kits
+      - NO `prop-cat-08-07-04-01` Hygiene kits — certified model
+      - NO `prop-cat-08-07-04-02` Hygiene kits — spare part
+      - NO `prop-cat-08-07-04-03` Hygiene kits — size run
+  - PARTIAL `cat-08-08` Atmung Schutz
+    - PARTIAL `cat-08-08-01` Standart
+    - PARTIAL `cat-08-08-02` Premium
+    - PARTIAL `cat-08-08-03` Setler
+    - PARTIAL `cat-08-08-04` Zubehör
+    - NO `prop-cat-08-08-01` FFP masks
+      - NO `prop-cat-08-08-01-01` FFP masks — certified model
+      - NO `prop-cat-08-08-01-02` FFP masks — spare part
+      - NO `prop-cat-08-08-01-03` FFP masks — size run
+    - NO `prop-cat-08-08-02` Half masks
+      - NO `prop-cat-08-08-02-01` Half masks — certified model
+      - NO `prop-cat-08-08-02-02` Half masks — spare part
+      - NO `prop-cat-08-08-02-03` Half masks — size run
+    - NO `prop-cat-08-08-03` Filters
+      - NO `prop-cat-08-08-03-01` Filters — certified model
+      - NO `prop-cat-08-08-03-02` Filters — spare part
+      - NO `prop-cat-08-08-03-03` Filters — size run
+    - NO `prop-cat-08-08-04` Disposable respirators
+      - NO `prop-cat-08-08-04-01` Disposable respirators — certified model
+      - NO `prop-cat-08-08-04-02` Disposable respirators — spare part
+      - NO `prop-cat-08-08-04-03` Disposable respirators — size run
+  - PARTIAL `cat-08-09` Knie Schutz
+    - PARTIAL `cat-08-09-01` Standart
+    - PARTIAL `cat-08-09-02` Premium
+    - PARTIAL `cat-08-09-03` Setler
+    - PARTIAL `cat-08-09-04` Zubehör
+    - NO `prop-cat-08-09-01` Knee pads
+      - NO `prop-cat-08-09-01-01` Knee pads — certified model
+      - NO `prop-cat-08-09-01-02` Knee pads — spare part
+      - NO `prop-cat-08-09-01-03` Knee pads — size run
+    - NO `prop-cat-08-09-02` Knee inserts
+      - NO `prop-cat-08-09-02-01` Knee inserts — certified model
+      - NO `prop-cat-08-09-02-02` Knee inserts — spare part
+      - NO `prop-cat-08-09-02-03` Knee inserts — size run
+    - NO `prop-cat-08-09-03` Gel pads
+      - NO `prop-cat-08-09-03-01` Gel pads — certified model
+      - NO `prop-cat-08-09-03-02` Gel pads — spare part
+      - NO `prop-cat-08-09-03-03` Gel pads — size run
+    - NO `prop-cat-08-09-04` Trouser knee pockets
+      - NO `prop-cat-08-09-04-01` Trouser knee pockets — certified model
+      - NO `prop-cat-08-09-04-02` Trouser knee pockets — spare part
+      - NO `prop-cat-08-09-04-03` Trouser knee pockets — size run
+  - PARTIAL `cat-08-10` Arbeit Sicherheit Zubehör
+    - PARTIAL `cat-08-10-01` Standart
+    - PARTIAL `cat-08-10-02` Premium
+    - PARTIAL `cat-08-10-03` Setler
+    - PARTIAL `cat-08-10-04` Zubehör
+    - NO `prop-cat-08-10-01` Lanyards
+      - NO `prop-cat-08-10-01-01` Lanyards — certified model
+      - NO `prop-cat-08-10-01-02` Lanyards — spare part
+      - NO `prop-cat-08-10-01-03` Lanyards — size run
+    - NO `prop-cat-08-10-02` Harnesses
+      - NO `prop-cat-08-10-02-01` Harnesses — certified model
+      - NO `prop-cat-08-10-02-02` Harnesses — spare part
+      - NO `prop-cat-08-10-02-03` Harnesses — size run
+    - NO `prop-cat-08-10-03` Lockout tags
+      - NO `prop-cat-08-10-03-01` Lockout tags — certified model
+      - NO `prop-cat-08-10-03-02` Lockout tags — spare part
+      - NO `prop-cat-08-10-03-03` Lockout tags — size run
+    - NO `prop-cat-08-10-04` First-aid pouches
+      - NO `prop-cat-08-10-04-01` First-aid pouches — certified model
+      - NO `prop-cat-08-10-04-02` First-aid pouches — spare part
+      - NO `prop-cat-08-10-04-03` First-aid pouches — size run
+- YES `cat-09` Werkzeuge & Werkstatt
+  - YES `cat-09-01` Hand Werkzeuge
+    - YES `cat-09-01-01` Tornavida
+      - NO `prop-cat-09-01-01-01` Tornavida — bare tool
+      - NO `prop-cat-09-01-01-02` Tornavida — kit with case
+      - NO `prop-cat-09-01-01-03` Tornavida — consumable pack
+    - YES `cat-09-01-02` Pense
+      - NO `prop-cat-09-01-02-01` Pense — bare tool
+      - NO `prop-cat-09-01-02-02` Pense — kit with case
+      - NO `prop-cat-09-01-02-03` Pense — consumable pack
+    - YES `cat-09-01-03` Schlüssel
+      - NO `prop-cat-09-01-03-01` Schlüssel — bare tool
+      - NO `prop-cat-09-01-03-02` Schlüssel — kit with case
+      - NO `prop-cat-09-01-03-03` Schlüssel — consumable pack
+    - YES `cat-09-01-04` Lokma
+      - NO `prop-cat-09-01-04-01` Lokma — bare tool
+      - NO `prop-cat-09-01-04-02` Lokma — kit with case
+      - NO `prop-cat-09-01-04-03` Lokma — consumable pack
+    - YES `cat-09-01-05` Cekic
+      - NO `prop-cat-09-01-05-01` Cekic — bare tool
+      - NO `prop-cat-09-01-05-02` Cekic — kit with case
+      - NO `prop-cat-09-01-05-03` Cekic — consumable pack
+    - YES `cat-09-01-06` Maket B Cag
+      - NO `prop-cat-09-01-06-01` Maket B Cag — bare tool
+      - NO `prop-cat-09-01-06-02` Maket B Cag — kit with case
+      - NO `prop-cat-09-01-06-03` Maket B Cag — consumable pack
+  - YES `cat-09-02` Elektrisch Hand Werkzeuge
+    - YES `cat-09-02-01` Matkap
+      - NO `prop-cat-09-02-01-01` Matkap — bare tool
+      - NO `prop-cat-09-02-01-02` Matkap — kit with case
+      - NO `prop-cat-09-02-01-03` Matkap — consumable pack
+    - YES `cat-09-02-02` Darbeli Matkap
+      - NO `prop-cat-09-02-02-01` Darbeli Matkap — bare tool
+      - NO `prop-cat-09-02-02-02` Darbeli Matkap — kit with case
+      - NO `prop-cat-09-02-02-03` Darbeli Matkap — consumable pack
+    - YES `cat-09-02-03` Taslama
+      - NO `prop-cat-09-02-03-01` Taslama — bare tool
+      - NO `prop-cat-09-02-03-02` Taslama — kit with case
+      - NO `prop-cat-09-02-03-03` Taslama — consumable pack
+    - YES `cat-09-02-04` Dekupaj
+      - NO `prop-cat-09-02-04-01` Dekupaj — bare tool
+      - NO `prop-cat-09-02-04-02` Dekupaj — kit with case
+      - NO `prop-cat-09-02-04-03` Dekupaj — consumable pack
+    - YES `cat-09-02-05` Daire Testere
+      - NO `prop-cat-09-02-05-01` Daire Testere — bare tool
+      - NO `prop-cat-09-02-05-02` Daire Testere — kit with case
+      - NO `prop-cat-09-02-05-03` Daire Testere — consumable pack
+    - YES `cat-09-02-06` Z Mpara
+      - NO `prop-cat-09-02-06-01` Z Mpara — bare tool
+      - NO `prop-cat-09-02-06-02` Z Mpara — kit with case
+      - NO `prop-cat-09-02-06-03` Z Mpara — consumable pack
+  - YES `cat-09-03` Akku- Werkzeuge
+    - YES `cat-09-03-01` Akku- Matkap
+      - NO `prop-cat-09-03-01-01` Akku- Matkap — bare tool
+      - NO `prop-cat-09-03-01-02` Akku- Matkap — kit with case
+      - NO `prop-cat-09-03-01-03` Akku- Matkap — consumable pack
+    - YES `cat-09-03-02` Akku- Vidalama
+      - NO `prop-cat-09-03-02-01` Akku- Vidalama — bare tool
+      - NO `prop-cat-09-03-02-02` Akku- Vidalama — kit with case
+      - NO `prop-cat-09-03-02-03` Akku- Vidalama — consumable pack
+    - YES `cat-09-03-03` Akülü Taslama
+      - NO `prop-cat-09-03-03-01` Akülü Taslama — bare tool
+      - NO `prop-cat-09-03-03-02` Akülü Taslama — kit with case
+      - NO `prop-cat-09-03-03-03` Akülü Taslama — consumable pack
+    - YES `cat-09-03-04` Akku- Testere
+      - NO `prop-cat-09-03-04-01` Akku- Testere — bare tool
+      - NO `prop-cat-09-03-04-02` Akku- Testere — kit with case
+      - NO `prop-cat-09-03-04-03` Akku- Testere — consumable pack
+    - YES `cat-09-03-05` Batterie & Laden
+      - NO `prop-cat-09-03-05-01` Batterie & Laden — bare tool
+      - NO `prop-cat-09-03-05-02` Batterie & Laden — kit with case
+      - NO `prop-cat-09-03-05-03` Batterie & Laden — consumable pack
+  - YES `cat-09-04` Messung Werkzeuge
+    - YES `cat-09-04-01` Metre
+      - NO `prop-cat-09-04-01-01` Metre — bare tool
+      - NO `prop-cat-09-04-01-02` Metre — kit with case
+      - NO `prop-cat-09-04-01-03` Metre — consumable pack
+    - YES `cat-09-04-02` Lazer Metre
+      - NO `prop-cat-09-04-02-01` Lazer Metre — bare tool
+      - NO `prop-cat-09-04-02-02` Lazer Metre — kit with case
+      - NO `prop-cat-09-04-02-03` Lazer Metre — consumable pack
+    - YES `cat-09-04-03` Wasser Terazisi
+      - NO `prop-cat-09-04-03-01` Wasser Terazisi — bare tool
+      - NO `prop-cat-09-04-03-02` Wasser Terazisi — kit with case
+      - NO `prop-cat-09-04-03-03` Wasser Terazisi — consumable pack
+    - YES `cat-09-04-04` Kumpas
+      - NO `prop-cat-09-04-04-01` Kumpas — bare tool
+      - NO `prop-cat-09-04-04-02` Kumpas — kit with case
+      - NO `prop-cat-09-04-04-03` Kumpas — consumable pack
+    - YES `cat-09-04-05` Multimetre
+      - NO `prop-cat-09-04-05-01` Multimetre — bare tool
+      - NO `prop-cat-09-04-05-02` Multimetre — kit with case
+      - NO `prop-cat-09-04-05-03` Multimetre — consumable pack
+  - PARTIAL `cat-09-05` Schneiden & Bohren
+    - PARTIAL `cat-09-05-01` Standart
+    - PARTIAL `cat-09-05-02` Premium
+    - PARTIAL `cat-09-05-03` Setler
+    - PARTIAL `cat-09-05-04` Zubehör
+    - NO `prop-cat-09-05-01` Drill bits
+      - NO `prop-cat-09-05-01-01` Drill bits — bare tool
+      - NO `prop-cat-09-05-01-02` Drill bits — kit with case
+      - NO `prop-cat-09-05-01-03` Drill bits — consumable pack
+    - NO `prop-cat-09-05-02` Cutting discs
+      - NO `prop-cat-09-05-02-01` Cutting discs — bare tool
+      - NO `prop-cat-09-05-02-02` Cutting discs — kit with case
+      - NO `prop-cat-09-05-02-03` Cutting discs — consumable pack
+    - NO `prop-cat-09-05-03` Hole saws
+      - NO `prop-cat-09-05-03-01` Hole saws — bare tool
+      - NO `prop-cat-09-05-03-02` Hole saws — kit with case
+      - NO `prop-cat-09-05-03-03` Hole saws — consumable pack
+    - NO `prop-cat-09-05-04` Saw blades
+      - NO `prop-cat-09-05-04-01` Saw blades — bare tool
+      - NO `prop-cat-09-05-04-02` Saw blades — kit with case
+      - NO `prop-cat-09-05-04-03` Saw blades — consumable pack
+  - YES `cat-09-06` Anschluss Komponenten
+    - YES `cat-09-06-01` Vida
+      - NO `prop-cat-09-06-01-01` Vida — bare tool
+      - NO `prop-cat-09-06-01-02` Vida — kit with case
+      - NO `prop-cat-09-06-01-03` Vida — consumable pack
+    - YES `cat-09-06-02` Somun
+      - NO `prop-cat-09-06-02-01` Somun — bare tool
+      - NO `prop-cat-09-06-02-02` Somun — kit with case
+      - NO `prop-cat-09-06-02-03` Somun — consumable pack
+    - YES `cat-09-06-03` C Vata
+      - NO `prop-cat-09-06-03-01` C Vata — bare tool
+      - NO `prop-cat-09-06-03-02` C Vata — kit with case
+      - NO `prop-cat-09-06-03-03` C Vata — consumable pack
+    - YES `cat-09-06-04` Dübel
+      - NO `prop-cat-09-06-04-01` Dübel — bare tool
+      - NO `prop-cat-09-06-04-02` Dübel — kit with case
+      - NO `prop-cat-09-06-04-03` Dübel — consumable pack
+    - YES `cat-09-06-05` Pul
+      - NO `prop-cat-09-06-05-01` Pul — bare tool
+      - NO `prop-cat-09-06-05-02` Pul — kit with case
+      - NO `prop-cat-09-06-05-03` Pul — consumable pack
+    - YES `cat-09-06-06` Rondela
+      - NO `prop-cat-09-06-06-01` Rondela — bare tool
+      - NO `prop-cat-09-06-06-02` Rondela — kit with case
+      - NO `prop-cat-09-06-06-03` Rondela — consumable pack
+  - PARTIAL `cat-09-07` Eisenwaren
+    - PARTIAL `cat-09-07-01` Standart
+    - PARTIAL `cat-09-07-02` Premium
+    - PARTIAL `cat-09-07-03` Setler
+    - PARTIAL `cat-09-07-04` Zubehör
+    - NO `prop-cat-09-07-01` Hinges
+      - NO `prop-cat-09-07-01-01` Hinges — bare tool
+      - NO `prop-cat-09-07-01-02` Hinges — kit with case
+      - NO `prop-cat-09-07-01-03` Hinges — consumable pack
+    - NO `prop-cat-09-07-02` Locks
+      - NO `prop-cat-09-07-02-01` Locks — bare tool
+      - NO `prop-cat-09-07-02-02` Locks — kit with case
+      - NO `prop-cat-09-07-02-03` Locks — consumable pack
+    - NO `prop-cat-09-07-03` Cabinet hardware
+      - NO `prop-cat-09-07-03-01` Cabinet hardware — bare tool
+      - NO `prop-cat-09-07-03-02` Cabinet hardware — kit with case
+      - NO `prop-cat-09-07-03-03` Cabinet hardware — consumable pack
+    - NO `prop-cat-09-07-04` Door closers
+      - NO `prop-cat-09-07-04-01` Door closers — bare tool
+      - NO `prop-cat-09-07-04-02` Door closers — kit with case
+      - NO `prop-cat-09-07-04-03` Door closers — consumable pack
+  - PARTIAL `cat-09-08` Werkstatt Ausrüstung
+    - PARTIAL `cat-09-08-01` Standart
+    - PARTIAL `cat-09-08-02` Premium
+    - PARTIAL `cat-09-08-03` Setler
+    - PARTIAL `cat-09-08-04` Zubehör
+    - NO `prop-cat-09-08-01` Workbenches
+      - NO `prop-cat-09-08-01-01` Workbenches — bare tool
+      - NO `prop-cat-09-08-01-02` Workbenches — kit with case
+      - NO `prop-cat-09-08-01-03` Workbenches — consumable pack
+    - NO `prop-cat-09-08-02` Vises
+      - NO `prop-cat-09-08-02-01` Vises — bare tool
+      - NO `prop-cat-09-08-02-02` Vises — kit with case
+      - NO `prop-cat-09-08-02-03` Vises — consumable pack
+    - NO `prop-cat-09-08-03` Tool cabinets
+      - NO `prop-cat-09-08-03-01` Tool cabinets — bare tool
+      - NO `prop-cat-09-08-03-02` Tool cabinets — kit with case
+      - NO `prop-cat-09-08-03-03` Tool cabinets — consumable pack
+    - NO `prop-cat-09-08-04` Parts bins
+      - NO `prop-cat-09-08-04-01` Parts bins — bare tool
+      - NO `prop-cat-09-08-04-02` Parts bins — kit with case
+      - NO `prop-cat-09-08-04-03` Parts bins — consumable pack
+- YES `cat-10` Haus & Haushalt
+  - PARTIAL `cat-10-01` Küche
+    - PARTIAL `cat-10-01-01` Alltag
+    - PARTIAL `cat-10-01-02` Premium
+    - PARTIAL `cat-10-01-03` Set
+    - PARTIAL `cat-10-01-04` Zubehör
+    - PARTIAL `cat-10-01-05` Organizer
+    - NO `prop-cat-10-01-01` Food storage
+      - NO `prop-cat-10-01-01-01` Food storage — everyday
+      - NO `prop-cat-10-01-01-02` Food storage — storage module
+      - NO `prop-cat-10-01-01-03` Food storage — spare component
+    - NO `prop-cat-10-01-02` Kitchen textiles
+      - NO `prop-cat-10-01-02-01` Kitchen textiles — everyday
+      - NO `prop-cat-10-01-02-02` Kitchen textiles — storage module
+      - NO `prop-cat-10-01-02-03` Kitchen textiles — spare component
+    - NO `prop-cat-10-01-03` Waste bins
+      - NO `prop-cat-10-01-03-01` Waste bins — everyday
+      - NO `prop-cat-10-01-03-02` Waste bins — storage module
+      - NO `prop-cat-10-01-03-03` Waste bins — spare component
+    - NO `prop-cat-10-01-04` Sink accessories
+      - NO `prop-cat-10-01-04-01` Sink accessories — everyday
+      - NO `prop-cat-10-01-04-02` Sink accessories — storage module
+      - NO `prop-cat-10-01-04-03` Sink accessories — spare component
+  - PARTIAL `cat-10-02` Bad
+    - PARTIAL `cat-10-02-01` Alltag
+    - PARTIAL `cat-10-02-02` Premium
+    - PARTIAL `cat-10-02-03` Set
+    - PARTIAL `cat-10-02-04` Zubehör
+    - PARTIAL `cat-10-02-05` Organizer
+    - NO `prop-cat-10-02-01` Shower curtains
+      - NO `prop-cat-10-02-01-01` Shower curtains — everyday
+      - NO `prop-cat-10-02-01-02` Shower curtains — storage module
+      - NO `prop-cat-10-02-01-03` Shower curtains — spare component
+    - NO `prop-cat-10-02-02` Bath mats
+      - NO `prop-cat-10-02-02-01` Bath mats — everyday
+      - NO `prop-cat-10-02-02-02` Bath mats — storage module
+      - NO `prop-cat-10-02-02-03` Bath mats — spare component
+    - NO `prop-cat-10-02-03` Soap dispensers
+      - NO `prop-cat-10-02-03-01` Soap dispensers — everyday
+      - NO `prop-cat-10-02-03-02` Soap dispensers — storage module
+      - NO `prop-cat-10-02-03-03` Soap dispensers — spare component
+    - NO `prop-cat-10-02-04` Toilet brushes
+      - NO `prop-cat-10-02-04-01` Toilet brushes — everyday
+      - NO `prop-cat-10-02-04-02` Toilet brushes — storage module
+      - NO `prop-cat-10-02-04-03` Toilet brushes — spare component
+  - PARTIAL `cat-10-03` Bett Zimmer
+    - PARTIAL `cat-10-03-01` Alltag
+    - PARTIAL `cat-10-03-02` Premium
+    - PARTIAL `cat-10-03-03` Set
+    - PARTIAL `cat-10-03-04` Zubehör
+    - PARTIAL `cat-10-03-05` Organizer
+    - NO `prop-cat-10-03-01` Mattress protectors
+      - NO `prop-cat-10-03-01-01` Mattress protectors — everyday
+      - NO `prop-cat-10-03-01-02` Mattress protectors — storage module
+      - NO `prop-cat-10-03-01-03` Mattress protectors — spare component
+    - NO `prop-cat-10-03-02` Pillows
+      - NO `prop-cat-10-03-02-01` Pillows — everyday
+      - NO `prop-cat-10-03-02-02` Pillows — storage module
+      - NO `prop-cat-10-03-02-03` Pillows — spare component
+    - NO `prop-cat-10-03-03` Blankets
+      - NO `prop-cat-10-03-03-01` Blankets — everyday
+      - NO `prop-cat-10-03-03-02` Blankets — storage module
+      - NO `prop-cat-10-03-03-03` Blankets — spare component
+    - NO `prop-cat-10-03-04` Wardrobe organizers
+      - NO `prop-cat-10-03-04-01` Wardrobe organizers — everyday
+      - NO `prop-cat-10-03-04-02` Wardrobe organizers — storage module
+      - NO `prop-cat-10-03-04-03` Wardrobe organizers — spare component
+  - PARTIAL `cat-10-04` Wohnzimmer
+    - PARTIAL `cat-10-04-01` Alltag
+    - PARTIAL `cat-10-04-02` Premium
+    - PARTIAL `cat-10-04-03` Set
+    - PARTIAL `cat-10-04-04` Zubehör
+    - PARTIAL `cat-10-04-05` Organizer
+    - NO `prop-cat-10-04-01` Throws
+      - NO `prop-cat-10-04-01-01` Throws — everyday
+      - NO `prop-cat-10-04-01-02` Throws — storage module
+      - NO `prop-cat-10-04-01-03` Throws — spare component
+    - NO `prop-cat-10-04-02` Cushions
+      - NO `prop-cat-10-04-02-01` Cushions — everyday
+      - NO `prop-cat-10-04-02-02` Cushions — storage module
+      - NO `prop-cat-10-04-02-03` Cushions — spare component
+    - NO `prop-cat-10-04-03` Rugs
+      - NO `prop-cat-10-04-03-01` Rugs — everyday
+      - NO `prop-cat-10-04-03-02` Rugs — storage module
+      - NO `prop-cat-10-04-03-03` Rugs — spare component
+    - NO `prop-cat-10-04-04` Curtain rods
+      - NO `prop-cat-10-04-04-01` Curtain rods — everyday
+      - NO `prop-cat-10-04-04-02` Curtain rods — storage module
+      - NO `prop-cat-10-04-04-03` Curtain rods — spare component
+  - PARTIAL `cat-10-05` Lagerung
+    - PARTIAL `cat-10-05-01` Alltag
+    - PARTIAL `cat-10-05-02` Premium
+    - PARTIAL `cat-10-05-03` Set
+    - PARTIAL `cat-10-05-04` Zubehör
+    - PARTIAL `cat-10-05-05` Organizer
+    - NO `prop-cat-10-05-01` Storage boxes
+      - NO `prop-cat-10-05-01-01` Storage boxes — everyday
+      - NO `prop-cat-10-05-01-02` Storage boxes — storage module
+      - NO `prop-cat-10-05-01-03` Storage boxes — spare component
+    - NO `prop-cat-10-05-02` Shelving
+      - NO `prop-cat-10-05-02-01` Shelving — everyday
+      - NO `prop-cat-10-05-02-02` Shelving — storage module
+      - NO `prop-cat-10-05-02-03` Shelving — spare component
+    - NO `prop-cat-10-05-03` Vacuum bags
+      - NO `prop-cat-10-05-03-01` Vacuum bags — everyday
+      - NO `prop-cat-10-05-03-02` Vacuum bags — storage module
+      - NO `prop-cat-10-05-03-03` Vacuum bags — spare component
+    - NO `prop-cat-10-05-04` Under-bed boxes
+      - NO `prop-cat-10-05-04-01` Under-bed boxes — everyday
+      - NO `prop-cat-10-05-04-02` Under-bed boxes — storage module
+      - NO `prop-cat-10-05-04-03` Under-bed boxes — spare component
+  - PARTIAL `cat-10-06` Haushalt Organisation
+    - PARTIAL `cat-10-06-01` Alltag
+    - PARTIAL `cat-10-06-02` Premium
+    - PARTIAL `cat-10-06-03` Set
+    - PARTIAL `cat-10-06-04` Zubehör
+    - PARTIAL `cat-10-06-05` Organizer
+    - NO `prop-cat-10-06-01` Hooks
+      - NO `prop-cat-10-06-01-01` Hooks — everyday
+      - NO `prop-cat-10-06-01-02` Hooks — storage module
+      - NO `prop-cat-10-06-01-03` Hooks — spare component
+    - NO `prop-cat-10-06-02` Drawer dividers
+      - NO `prop-cat-10-06-02-01` Drawer dividers — everyday
+      - NO `prop-cat-10-06-02-02` Drawer dividers — storage module
+      - NO `prop-cat-10-06-02-03` Drawer dividers — spare component
+    - NO `prop-cat-10-06-03` Label holders
+      - NO `prop-cat-10-06-03-01` Label holders — everyday
+      - NO `prop-cat-10-06-03-02` Label holders — storage module
+      - NO `prop-cat-10-06-03-03` Label holders — spare component
+    - NO `prop-cat-10-06-04` Cable trays
+      - NO `prop-cat-10-06-04-01` Cable trays — everyday
+      - NO `prop-cat-10-06-04-02` Cable trays — storage module
+      - NO `prop-cat-10-06-04-03` Cable trays — spare component
+  - PARTIAL `cat-10-07` Haushalt Zubehör
+    - PARTIAL `cat-10-07-01` Alltag
+    - PARTIAL `cat-10-07-02` Premium
+    - PARTIAL `cat-10-07-03` Set
+    - PARTIAL `cat-10-07-04` Zubehör
+    - PARTIAL `cat-10-07-05` Organizer
+    - NO `prop-cat-10-07-01` Door stops
+      - NO `prop-cat-10-07-01-01` Door stops — everyday
+      - NO `prop-cat-10-07-01-02` Door stops — storage module
+      - NO `prop-cat-10-07-01-03` Door stops — spare component
+    - NO `prop-cat-10-07-02` Adhesive hooks
+      - NO `prop-cat-10-07-02-01` Adhesive hooks — everyday
+      - NO `prop-cat-10-07-02-02` Adhesive hooks — storage module
+      - NO `prop-cat-10-07-02-03` Adhesive hooks — spare component
+    - NO `prop-cat-10-07-03` Furniture pads
+      - NO `prop-cat-10-07-03-01` Furniture pads — everyday
+      - NO `prop-cat-10-07-03-02` Furniture pads — storage module
+      - NO `prop-cat-10-07-03-03` Furniture pads — spare component
+    - NO `prop-cat-10-07-04` Extension cords
+      - NO `prop-cat-10-07-04-01` Extension cords — everyday
+      - NO `prop-cat-10-07-04-02` Extension cords — storage module
+      - NO `prop-cat-10-07-04-03` Extension cords — spare component
+  - PARTIAL `cat-10-08` Haushalt Sicherheit
+    - PARTIAL `cat-10-08-01` Alltag
+    - PARTIAL `cat-10-08-02` Premium
+    - PARTIAL `cat-10-08-03` Set
+    - PARTIAL `cat-10-08-04` Zubehör
+    - PARTIAL `cat-10-08-05` Organizer
+    - NO `prop-cat-10-08-01` Smoke alarms
+      - NO `prop-cat-10-08-01-01` Smoke alarms — everyday
+      - NO `prop-cat-10-08-01-02` Smoke alarms — storage module
+      - NO `prop-cat-10-08-01-03` Smoke alarms — spare component
+    - NO `prop-cat-10-08-02` Carbon monoxide alarms
+      - NO `prop-cat-10-08-02-01` Carbon monoxide alarms — everyday
+      - NO `prop-cat-10-08-02-02` Carbon monoxide alarms — storage module
+      - NO `prop-cat-10-08-02-03` Carbon monoxide alarms — spare component
+    - NO `prop-cat-10-08-03` Door viewers
+      - NO `prop-cat-10-08-03-01` Door viewers — everyday
+      - NO `prop-cat-10-08-03-02` Door viewers — storage module
+      - NO `prop-cat-10-08-03-03` Door viewers — spare component
+    - NO `prop-cat-10-08-04` Child safety locks
+      - NO `prop-cat-10-08-04-01` Child safety locks — everyday
+      - NO `prop-cat-10-08-04-02` Child safety locks — storage module
+      - NO `prop-cat-10-08-04-03` Child safety locks — spare component
+- YES `cat-11` Möbel & Wohnen
+  - PARTIAL `cat-11-01` Wohnzimmer Möbel
+    - PARTIAL `cat-11-01-01` Standart
+    - PARTIAL `cat-11-01-02` Premium
+    - PARTIAL `cat-11-01-03` Setler
+    - PARTIAL `cat-11-01-04` Zubehör
+    - NO `prop-cat-11-01-01` Sofas
+      - NO `prop-cat-11-01-01-01` Sofas — flat pack
+      - NO `prop-cat-11-01-01-02` Sofas — cover or spare
+      - NO `prop-cat-11-01-01-03` Sofas — contract grade
+    - NO `prop-cat-11-01-02` Coffee tables
+      - NO `prop-cat-11-01-02-01` Coffee tables — flat pack
+      - NO `prop-cat-11-01-02-02` Coffee tables — cover or spare
+      - NO `prop-cat-11-01-02-03` Coffee tables — contract grade
+    - NO `prop-cat-11-01-03` TV units
+      - NO `prop-cat-11-01-03-01` TV units — flat pack
+      - NO `prop-cat-11-01-03-02` TV units — cover or spare
+      - NO `prop-cat-11-01-03-03` TV units — contract grade
+    - NO `prop-cat-11-01-04` Sideboards
+      - NO `prop-cat-11-01-04-01` Sideboards — flat pack
+      - NO `prop-cat-11-01-04-02` Sideboards — cover or spare
+      - NO `prop-cat-11-01-04-03` Sideboards — contract grade
+  - PARTIAL `cat-11-02` Bett Zimmer Möbel
+    - PARTIAL `cat-11-02-01` Standart
+    - PARTIAL `cat-11-02-02` Premium
+    - PARTIAL `cat-11-02-03` Setler
+    - PARTIAL `cat-11-02-04` Zubehör
+    - NO `prop-cat-11-02-01` Beds
+      - NO `prop-cat-11-02-01-01` Beds — flat pack
+      - NO `prop-cat-11-02-01-02` Beds — cover or spare
+      - NO `prop-cat-11-02-01-03` Beds — contract grade
+    - NO `prop-cat-11-02-02` Wardrobes
+      - NO `prop-cat-11-02-02-01` Wardrobes — flat pack
+      - NO `prop-cat-11-02-02-02` Wardrobes — cover or spare
+      - NO `prop-cat-11-02-02-03` Wardrobes — contract grade
+    - NO `prop-cat-11-02-03` Nightstands
+      - NO `prop-cat-11-02-03-01` Nightstands — flat pack
+      - NO `prop-cat-11-02-03-02` Nightstands — cover or spare
+      - NO `prop-cat-11-02-03-03` Nightstands — contract grade
+    - NO `prop-cat-11-02-04` Dressers
+      - NO `prop-cat-11-02-04-01` Dressers — flat pack
+      - NO `prop-cat-11-02-04-02` Dressers — cover or spare
+      - NO `prop-cat-11-02-04-03` Dressers — contract grade
+  - PARTIAL `cat-11-03` Büro Möbel
+    - PARTIAL `cat-11-03-01` Standart
+    - PARTIAL `cat-11-03-02` Premium
+    - PARTIAL `cat-11-03-03` Setler
+    - PARTIAL `cat-11-03-04` Zubehör
+    - NO `prop-cat-11-03-01` Office desks
+      - NO `prop-cat-11-03-01-01` Office desks — flat pack
+      - NO `prop-cat-11-03-01-02` Office desks — cover or spare
+      - NO `prop-cat-11-03-01-03` Office desks — contract grade
+    - NO `prop-cat-11-03-02` Office chairs
+      - NO `prop-cat-11-03-02-01` Office chairs — flat pack
+      - NO `prop-cat-11-03-02-02` Office chairs — cover or spare
+      - NO `prop-cat-11-03-02-03` Office chairs — contract grade
+    - NO `prop-cat-11-03-03` Meeting tables
+      - NO `prop-cat-11-03-03-01` Meeting tables — flat pack
+      - NO `prop-cat-11-03-03-02` Meeting tables — cover or spare
+      - NO `prop-cat-11-03-03-03` Meeting tables — contract grade
+    - NO `prop-cat-11-03-04` Pedestals
+      - NO `prop-cat-11-03-04-01` Pedestals — flat pack
+      - NO `prop-cat-11-03-04-02` Pedestals — cover or spare
+      - NO `prop-cat-11-03-04-03` Pedestals — contract grade
+  - PARTIAL `cat-11-04` Garten Möbel
+    - PARTIAL `cat-11-04-01` Standart
+    - PARTIAL `cat-11-04-02` Premium
+    - PARTIAL `cat-11-04-03` Setler
+    - PARTIAL `cat-11-04-04` Zubehör
+    - NO `prop-cat-11-04-01` Outdoor dining sets
+      - NO `prop-cat-11-04-01-01` Outdoor dining sets — flat pack
+      - NO `prop-cat-11-04-01-02` Outdoor dining sets — cover or spare
+      - NO `prop-cat-11-04-01-03` Outdoor dining sets — contract grade
+    - NO `prop-cat-11-04-02` Outdoor lounges
+      - NO `prop-cat-11-04-02-01` Outdoor lounges — flat pack
+      - NO `prop-cat-11-04-02-02` Outdoor lounges — cover or spare
+      - NO `prop-cat-11-04-02-03` Outdoor lounges — contract grade
+    - NO `prop-cat-11-04-03` Parasols
+      - NO `prop-cat-11-04-03-01` Parasols — flat pack
+      - NO `prop-cat-11-04-03-02` Parasols — cover or spare
+      - NO `prop-cat-11-04-03-03` Parasols — contract grade
+    - NO `prop-cat-11-04-04` Protective covers
+      - NO `prop-cat-11-04-04-01` Protective covers — flat pack
+      - NO `prop-cat-11-04-04-02` Protective covers — cover or spare
+      - NO `prop-cat-11-04-04-03` Protective covers — contract grade
+  - PARTIAL `cat-11-05` Kinder Möbel
+    - PARTIAL `cat-11-05-01` Standart
+    - PARTIAL `cat-11-05-02` Premium
+    - PARTIAL `cat-11-05-03` Setler
+    - PARTIAL `cat-11-05-04` Zubehör
+    - NO `prop-cat-11-05-01` Children beds
+      - NO `prop-cat-11-05-01-01` Children beds — flat pack
+      - NO `prop-cat-11-05-01-02` Children beds — cover or spare
+      - NO `prop-cat-11-05-01-03` Children beds — contract grade
+    - NO `prop-cat-11-05-02` Changing tables
+      - NO `prop-cat-11-05-02-01` Changing tables — flat pack
+      - NO `prop-cat-11-05-02-02` Changing tables — cover or spare
+      - NO `prop-cat-11-05-02-03` Changing tables — contract grade
+    - NO `prop-cat-11-05-03` Study desks
+      - NO `prop-cat-11-05-03-01` Study desks — flat pack
+      - NO `prop-cat-11-05-03-02` Study desks — cover or spare
+      - NO `prop-cat-11-05-03-03` Study desks — contract grade
+    - NO `prop-cat-11-05-04` Toy storage
+      - NO `prop-cat-11-05-04-01` Toy storage — flat pack
+      - NO `prop-cat-11-05-04-02` Toy storage — cover or spare
+      - NO `prop-cat-11-05-04-03` Toy storage — contract grade
+  - PARTIAL `cat-11-06` Regal & Schrank
+    - PARTIAL `cat-11-06-01` Standart
+    - PARTIAL `cat-11-06-02` Premium
+    - PARTIAL `cat-11-06-03` Setler
+    - PARTIAL `cat-11-06-04` Zubehör
+    - NO `prop-cat-11-06-01` Bookcases
+      - NO `prop-cat-11-06-01-01` Bookcases — flat pack
+      - NO `prop-cat-11-06-01-02` Bookcases — cover or spare
+      - NO `prop-cat-11-06-01-03` Bookcases — contract grade
+    - NO `prop-cat-11-06-02` Wall shelves
+      - NO `prop-cat-11-06-02-01` Wall shelves — flat pack
+      - NO `prop-cat-11-06-02-02` Wall shelves — cover or spare
+      - NO `prop-cat-11-06-02-03` Wall shelves — contract grade
+    - NO `prop-cat-11-06-03` Cabinets
+      - NO `prop-cat-11-06-03-01` Cabinets — flat pack
+      - NO `prop-cat-11-06-03-02` Cabinets — cover or spare
+      - NO `prop-cat-11-06-03-03` Cabinets — contract grade
+    - NO `prop-cat-11-06-04` Shelf supports
+      - NO `prop-cat-11-06-04-01` Shelf supports — flat pack
+      - NO `prop-cat-11-06-04-02` Shelf supports — cover or spare
+      - NO `prop-cat-11-06-04-03` Shelf supports — contract grade
+  - PARTIAL `cat-11-07` Tisch & Stuhl
+    - PARTIAL `cat-11-07-01` Standart
+    - PARTIAL `cat-11-07-02` Premium
+    - PARTIAL `cat-11-07-03` Setler
+    - PARTIAL `cat-11-07-04` Zubehör
+    - NO `prop-cat-11-07-01` Dining tables
+      - NO `prop-cat-11-07-01-01` Dining tables — flat pack
+      - NO `prop-cat-11-07-01-02` Dining tables — cover or spare
+      - NO `prop-cat-11-07-01-03` Dining tables — contract grade
+    - NO `prop-cat-11-07-02` Dining chairs
+      - NO `prop-cat-11-07-02-01` Dining chairs — flat pack
+      - NO `prop-cat-11-07-02-02` Dining chairs — cover or spare
+      - NO `prop-cat-11-07-02-03` Dining chairs — contract grade
+    - NO `prop-cat-11-07-03` Bar stools
+      - NO `prop-cat-11-07-03-01` Bar stools — flat pack
+      - NO `prop-cat-11-07-03-02` Bar stools — cover or spare
+      - NO `prop-cat-11-07-03-03` Bar stools — contract grade
+    - NO `prop-cat-11-07-04` Table extensions
+      - NO `prop-cat-11-07-04-01` Table extensions — flat pack
+      - NO `prop-cat-11-07-04-02` Table extensions — cover or spare
+      - NO `prop-cat-11-07-04-03` Table extensions — contract grade
+- YES `cat-12` Elektronik & Unterhaltungselektronik
+  - YES `cat-12-01` Telefon Zubehör
+    - YES `cat-12-01-01` Telefon K L F
+      - NO `prop-cat-12-01-01-01` Telefon K L F — device
+      - NO `prop-cat-12-01-01-02` Telefon K L F — cable or mount
+      - NO `prop-cat-12-01-01-03` Telefon K L F — spare accessory
+    - YES `cat-12-01-02` Ekran Koruyucu
+      - NO `prop-cat-12-01-02-01` Ekran Koruyucu — device
+      - NO `prop-cat-12-01-02-02` Ekran Koruyucu — cable or mount
+      - NO `prop-cat-12-01-02-03` Ekran Koruyucu — spare accessory
+    - YES `cat-12-01-03` Telefon Tutucu
+      - NO `prop-cat-12-01-03-01` Telefon Tutucu — device
+      - NO `prop-cat-12-01-03-02` Telefon Tutucu — cable or mount
+      - NO `prop-cat-12-01-03-03` Telefon Tutucu — spare accessory
+    - YES `cat-12-01-04` Kabel
+      - NO `prop-cat-12-01-04-01` Kabel — device
+      - NO `prop-cat-12-01-04-02` Kabel — cable or mount
+      - NO `prop-cat-12-01-04-03` Kabel — spare accessory
+    - YES `cat-12-01-05` Laden Adaptörü
+      - NO `prop-cat-12-01-05-01` Laden Adaptörü — device
+      - NO `prop-cat-12-01-05-02` Laden Adaptörü — cable or mount
+      - NO `prop-cat-12-01-05-03` Laden Adaptörü — spare accessory
+  - PARTIAL `cat-12-02` Computer Zubehör
+    - PARTIAL `cat-12-02-01` Standart
+    - PARTIAL `cat-12-02-02` Pro
+    - PARTIAL `cat-12-02-03` Set
+    - PARTIAL `cat-12-02-04` Zubehör
+    - NO `prop-cat-12-02-01` Laptop stands
+      - NO `prop-cat-12-02-01-01` Laptop stands — device
+      - NO `prop-cat-12-02-01-02` Laptop stands — cable or mount
+      - NO `prop-cat-12-02-01-03` Laptop stands — spare accessory
+    - NO `prop-cat-12-02-02` Docking stations
+      - NO `prop-cat-12-02-02-01` Docking stations — device
+      - NO `prop-cat-12-02-02-02` Docking stations — cable or mount
+      - NO `prop-cat-12-02-02-03` Docking stations — spare accessory
+    - NO `prop-cat-12-02-03` Mice
+      - NO `prop-cat-12-02-03-01` Mice — device
+      - NO `prop-cat-12-02-03-02` Mice — cable or mount
+      - NO `prop-cat-12-02-03-03` Mice — spare accessory
+    - NO `prop-cat-12-02-04` Keyboards
+      - NO `prop-cat-12-02-04-01` Keyboards — device
+      - NO `prop-cat-12-02-04-02` Keyboards — cable or mount
+      - NO `prop-cat-12-02-04-03` Keyboards — spare accessory
+  - YES `cat-12-03` Kabel & Adapter
+    - YES `cat-12-03-01` USB-C
+      - NO `prop-cat-12-03-01-01` USB-C — device
+      - NO `prop-cat-12-03-01-02` USB-C — cable or mount
+      - NO `prop-cat-12-03-01-03` USB-C — spare accessory
+    - YES `cat-12-03-02` HDMI
+      - NO `prop-cat-12-03-02-01` HDMI — device
+      - NO `prop-cat-12-03-02-02` HDMI — cable or mount
+      - NO `prop-cat-12-03-02-03` HDMI — spare accessory
+    - YES `cat-12-03-03` DisplayPort
+      - NO `prop-cat-12-03-03-01` DisplayPort — device
+      - NO `prop-cat-12-03-03-02` DisplayPort — cable or mount
+      - NO `prop-cat-12-03-03-03` DisplayPort — spare accessory
+    - YES `cat-12-03-04` Ethernet
+      - NO `prop-cat-12-03-04-01` Ethernet — device
+      - NO `prop-cat-12-03-04-02` Ethernet — cable or mount
+      - NO `prop-cat-12-03-04-03` Ethernet — spare accessory
+    - YES `cat-12-03-05` Laden Adaptörü
+      - NO `prop-cat-12-03-05-01` Laden Adaptörü — device
+      - NO `prop-cat-12-03-05-02` Laden Adaptörü — cable or mount
+      - NO `prop-cat-12-03-05-03` Laden Adaptörü — spare accessory
+  - YES `cat-12-04` Laden Produkte
+    - YES `cat-12-04-01` Duvar Sarj
+      - NO `prop-cat-12-04-01-01` Duvar Sarj — device
+      - NO `prop-cat-12-04-01-02` Duvar Sarj — cable or mount
+      - NO `prop-cat-12-04-01-03` Duvar Sarj — spare accessory
+    - YES `cat-12-04-02` Fahrzeug Sarj
+      - NO `prop-cat-12-04-02-01` Fahrzeug Sarj — device
+      - NO `prop-cat-12-04-02-02` Fahrzeug Sarj — cable or mount
+      - NO `prop-cat-12-04-02-03` Fahrzeug Sarj — spare accessory
+    - YES `cat-12-04-03` Kablosuz Laden
+      - NO `prop-cat-12-04-03-01` Kablosuz Laden — device
+      - NO `prop-cat-12-04-03-02` Kablosuz Laden — cable or mount
+      - NO `prop-cat-12-04-03-03` Kablosuz Laden — spare accessory
+    - YES `cat-12-04-04` Powerbank
+      - NO `prop-cat-12-04-04-01` Powerbank — device
+      - NO `prop-cat-12-04-04-02` Powerbank — cable or mount
+      - NO `prop-cat-12-04-04-03` Powerbank — spare accessory
+  - PARTIAL `cat-12-05` Ton Systeme
+    - PARTIAL `cat-12-05-01` Standart
+    - PARTIAL `cat-12-05-02` Pro
+    - PARTIAL `cat-12-05-03` Set
+    - PARTIAL `cat-12-05-04` Zubehör
+    - NO `prop-cat-12-05-01` Speakers
+      - NO `prop-cat-12-05-01-01` Speakers — device
+      - NO `prop-cat-12-05-01-02` Speakers — cable or mount
+      - NO `prop-cat-12-05-01-03` Speakers — spare accessory
+    - NO `prop-cat-12-05-02` Soundbars
+      - NO `prop-cat-12-05-02-01` Soundbars — device
+      - NO `prop-cat-12-05-02-02` Soundbars — cable or mount
+      - NO `prop-cat-12-05-02-03` Soundbars — spare accessory
+    - NO `prop-cat-12-05-03` Headphones
+      - NO `prop-cat-12-05-03-01` Headphones — device
+      - NO `prop-cat-12-05-03-02` Headphones — cable or mount
+      - NO `prop-cat-12-05-03-03` Headphones — spare accessory
+    - NO `prop-cat-12-05-04` Audio cables
+      - NO `prop-cat-12-05-04-01` Audio cables — device
+      - NO `prop-cat-12-05-04-02` Audio cables — cable or mount
+      - NO `prop-cat-12-05-04-03` Audio cables — spare accessory
+  - YES `cat-12-06` Smart Home
+    - YES `cat-12-06-01` Smart Steckdose
+      - NO `prop-cat-12-06-01-01` Smart Steckdose — device
+      - NO `prop-cat-12-06-01-02` Smart Steckdose — cable or mount
+      - NO `prop-cat-12-06-01-03` Smart Steckdose — spare accessory
+    - YES `cat-12-06-02` Smart Ampul
+      - NO `prop-cat-12-06-02-01` Smart Ampul — device
+      - NO `prop-cat-12-06-02-02` Smart Ampul — cable or mount
+      - NO `prop-cat-12-06-02-03` Smart Ampul — spare accessory
+    - YES `cat-12-06-03` Sensör
+      - NO `prop-cat-12-06-03-01` Sensör — device
+      - NO `prop-cat-12-06-03-02` Sensör — cable or mount
+      - NO `prop-cat-12-06-03-03` Sensör — spare accessory
+    - YES `cat-12-06-04` Smart Hub
+      - NO `prop-cat-12-06-04-01` Smart Hub — device
+      - NO `prop-cat-12-06-04-02` Smart Hub — cable or mount
+      - NO `prop-cat-12-06-04-03` Smart Hub — spare accessory
+  - YES `cat-12-07` Sicherheit Kameras
+    - YES `cat-12-07-01` Innen Raum Kamera
+      - NO `prop-cat-12-07-01-01` Innen Raum Kamera — device
+      - NO `prop-cat-12-07-01-02` Innen Raum Kamera — cable or mount
+      - NO `prop-cat-12-07-01-03` Innen Raum Kamera — spare accessory
+    - YES `cat-12-07-02` Außen Raum Kamera
+      - NO `prop-cat-12-07-02-01` Außen Raum Kamera — device
+      - NO `prop-cat-12-07-02-02` Außen Raum Kamera — cable or mount
+      - NO `prop-cat-12-07-02-03` Außen Raum Kamera — spare accessory
+    - YES `cat-12-07-03` Wi-Fi Kamera
+      - NO `prop-cat-12-07-03-01` Wi-Fi Kamera — device
+      - NO `prop-cat-12-07-03-02` Wi-Fi Kamera — cable or mount
+      - NO `prop-cat-12-07-03-03` Wi-Fi Kamera — spare accessory
+    - YES `cat-12-07-04` NVR
+      - NO `prop-cat-12-07-04-01` NVR — device
+      - NO `prop-cat-12-07-04-02` NVR — cable or mount
+      - NO `prop-cat-12-07-04-03` NVR — spare accessory
+    - YES `cat-12-07-05` Kamera Zubehör
+      - NO `prop-cat-12-07-05-01` Kamera Zubehör — device
+      - NO `prop-cat-12-07-05-02` Kamera Zubehör — cable or mount
+      - NO `prop-cat-12-07-05-03` Kamera Zubehör — spare accessory
+  - PARTIAL `cat-12-08` Elektronik Zubehör
+    - PARTIAL `cat-12-08-01` Standart
+    - PARTIAL `cat-12-08-02` Pro
+    - PARTIAL `cat-12-08-03` Set
+    - PARTIAL `cat-12-08-04` Zubehör
+    - NO `prop-cat-12-08-01` Remote controls
+      - NO `prop-cat-12-08-01-01` Remote controls — device
+      - NO `prop-cat-12-08-01-02` Remote controls — cable or mount
+      - NO `prop-cat-12-08-01-03` Remote controls — spare accessory
+    - NO `prop-cat-12-08-02` Batteries
+      - NO `prop-cat-12-08-02-01` Batteries — device
+      - NO `prop-cat-12-08-02-02` Batteries — cable or mount
+      - NO `prop-cat-12-08-02-03` Batteries — spare accessory
+    - NO `prop-cat-12-08-03` Screen cleaners
+      - NO `prop-cat-12-08-03-01` Screen cleaners — device
+      - NO `prop-cat-12-08-03-02` Screen cleaners — cable or mount
+      - NO `prop-cat-12-08-03-03` Screen cleaners — spare accessory
+    - NO `prop-cat-12-08-04` Device mounts
+      - NO `prop-cat-12-08-04-01` Device mounts — device
+      - NO `prop-cat-12-08-04-02` Device mounts — cable or mount
+      - NO `prop-cat-12-08-04-03` Device mounts — spare accessory
+- YES `cat-13` Haushaltsgeräte
+  - PARTIAL `cat-13-01` Küche Werkzeuge
+    - PARTIAL `cat-13-01-01` Alltag
+    - PARTIAL `cat-13-01-02` Premium
+    - PARTIAL `cat-13-01-03` Set
+    - PARTIAL `cat-13-01-04` Zubehör
+    - PARTIAL `cat-13-01-05` Organizer
+    - NO `prop-cat-13-01-01` Hand blenders
+      - NO `prop-cat-13-01-01-01` Hand blenders — countertop unit
+      - NO `prop-cat-13-01-01-02` Hand blenders — filter or spare
+      - NO `prop-cat-13-01-01-03` Hand blenders — commercial duty
+    - NO `prop-cat-13-01-02` Kettles
+      - NO `prop-cat-13-01-02-01` Kettles — countertop unit
+      - NO `prop-cat-13-01-02-02` Kettles — filter or spare
+      - NO `prop-cat-13-01-02-03` Kettles — commercial duty
+    - NO `prop-cat-13-01-03` Toasters
+      - NO `prop-cat-13-01-03-01` Toasters — countertop unit
+      - NO `prop-cat-13-01-03-02` Toasters — filter or spare
+      - NO `prop-cat-13-01-03-03` Toasters — commercial duty
+    - NO `prop-cat-13-01-04` Food processors
+      - NO `prop-cat-13-01-04-01` Food processors — countertop unit
+      - NO `prop-cat-13-01-04-02` Food processors — filter or spare
+      - NO `prop-cat-13-01-04-03` Food processors — commercial duty
+  - PARTIAL `cat-13-02` Kaffee & Getränk
+    - PARTIAL `cat-13-02-01` Alltag
+    - PARTIAL `cat-13-02-02` Premium
+    - PARTIAL `cat-13-02-03` Set
+    - PARTIAL `cat-13-02-04` Zubehör
+    - PARTIAL `cat-13-02-05` Organizer
+    - NO `prop-cat-13-02-01` Coffee machines
+      - NO `prop-cat-13-02-01-01` Coffee machines — countertop unit
+      - NO `prop-cat-13-02-01-02` Coffee machines — filter or spare
+      - NO `prop-cat-13-02-01-03` Coffee machines — commercial duty
+    - NO `prop-cat-13-02-02` Filter coffee makers
+      - NO `prop-cat-13-02-02-01` Filter coffee makers — countertop unit
+      - NO `prop-cat-13-02-02-02` Filter coffee makers — filter or spare
+      - NO `prop-cat-13-02-02-03` Filter coffee makers — commercial duty
+    - NO `prop-cat-13-02-03` Milk frothers
+      - NO `prop-cat-13-02-03-01` Milk frothers — countertop unit
+      - NO `prop-cat-13-02-03-02` Milk frothers — filter or spare
+      - NO `prop-cat-13-02-03-03` Milk frothers — commercial duty
+    - NO `prop-cat-13-02-04` Coffee filters
+      - NO `prop-cat-13-02-04-01` Coffee filters — countertop unit
+      - NO `prop-cat-13-02-04-02` Coffee filters — filter or spare
+      - NO `prop-cat-13-02-04-03` Coffee filters — commercial duty
+  - PARTIAL `cat-13-03` Reinigung Werkzeuge
+    - PARTIAL `cat-13-03-01` Alltag
+    - PARTIAL `cat-13-03-02` Premium
+    - PARTIAL `cat-13-03-03` Set
+    - PARTIAL `cat-13-03-04` Zubehör
+    - PARTIAL `cat-13-03-05` Organizer
+    - NO `prop-cat-13-03-01` Vacuum cleaners
+      - NO `prop-cat-13-03-01-01` Vacuum cleaners — countertop unit
+      - NO `prop-cat-13-03-01-02` Vacuum cleaners — filter or spare
+      - NO `prop-cat-13-03-01-03` Vacuum cleaners — commercial duty
+    - NO `prop-cat-13-03-02` Steam cleaners
+      - NO `prop-cat-13-03-02-01` Steam cleaners — countertop unit
+      - NO `prop-cat-13-03-02-02` Steam cleaners — filter or spare
+      - NO `prop-cat-13-03-02-03` Steam cleaners — commercial duty
+    - NO `prop-cat-13-03-03` Robot vacuums
+      - NO `prop-cat-13-03-03-01` Robot vacuums — countertop unit
+      - NO `prop-cat-13-03-03-02` Robot vacuums — filter or spare
+      - NO `prop-cat-13-03-03-03` Robot vacuums — commercial duty
+    - NO `prop-cat-13-03-04` Vacuum bags
+      - NO `prop-cat-13-03-04-01` Vacuum bags — countertop unit
+      - NO `prop-cat-13-03-04-02` Vacuum bags — filter or spare
+      - NO `prop-cat-13-03-04-03` Vacuum bags — commercial duty
+  - PARTIAL `cat-13-04` Persönliche Pflege Werkzeuge
+    - PARTIAL `cat-13-04-01` Alltag
+    - PARTIAL `cat-13-04-02` Premium
+    - PARTIAL `cat-13-04-03` Set
+    - PARTIAL `cat-13-04-04` Zubehör
+    - PARTIAL `cat-13-04-05` Organizer
+    - NO `prop-cat-13-04-01` Hair dryers
+      - NO `prop-cat-13-04-01-01` Hair dryers — countertop unit
+      - NO `prop-cat-13-04-01-02` Hair dryers — filter or spare
+      - NO `prop-cat-13-04-01-03` Hair dryers — commercial duty
+    - NO `prop-cat-13-04-02` Hair straighteners
+      - NO `prop-cat-13-04-02-01` Hair straighteners — countertop unit
+      - NO `prop-cat-13-04-02-02` Hair straighteners — filter or spare
+      - NO `prop-cat-13-04-02-03` Hair straighteners — commercial duty
+    - NO `prop-cat-13-04-03` Shavers
+      - NO `prop-cat-13-04-03-01` Shavers — countertop unit
+      - NO `prop-cat-13-04-03-02` Shavers — filter or spare
+      - NO `prop-cat-13-04-03-03` Shavers — commercial duty
+    - NO `prop-cat-13-04-04` Trimmers
+      - NO `prop-cat-13-04-04-01` Trimmers — countertop unit
+      - NO `prop-cat-13-04-04-02` Trimmers — filter or spare
+      - NO `prop-cat-13-04-04-03` Trimmers — commercial duty
+  - PARTIAL `cat-13-05` Heizung & Kühlung
+    - PARTIAL `cat-13-05-01` Alltag
+    - PARTIAL `cat-13-05-02` Premium
+    - PARTIAL `cat-13-05-03` Set
+    - PARTIAL `cat-13-05-04` Zubehör
+    - PARTIAL `cat-13-05-05` Organizer
+    - NO `prop-cat-13-05-01` Fan heaters
+      - NO `prop-cat-13-05-01-01` Fan heaters — countertop unit
+      - NO `prop-cat-13-05-01-02` Fan heaters — filter or spare
+      - NO `prop-cat-13-05-01-03` Fan heaters — commercial duty
+    - NO `prop-cat-13-05-02` Oil radiators
+      - NO `prop-cat-13-05-02-01` Oil radiators — countertop unit
+      - NO `prop-cat-13-05-02-02` Oil radiators — filter or spare
+      - NO `prop-cat-13-05-02-03` Oil radiators — commercial duty
+    - NO `prop-cat-13-05-03` Tower fans
+      - NO `prop-cat-13-05-03-01` Tower fans — countertop unit
+      - NO `prop-cat-13-05-03-02` Tower fans — filter or spare
+      - NO `prop-cat-13-05-03-03` Tower fans — commercial duty
+    - NO `prop-cat-13-05-04` Dehumidifiers
+      - NO `prop-cat-13-05-04-01` Dehumidifiers — countertop unit
+      - NO `prop-cat-13-05-04-02` Dehumidifiers — filter or spare
+      - NO `prop-cat-13-05-04-03` Dehumidifiers — commercial duty
+  - PARTIAL `cat-13-06` Klein Haushalt Werkzeuge
+    - PARTIAL `cat-13-06-01` Alltag
+    - PARTIAL `cat-13-06-02` Premium
+    - PARTIAL `cat-13-06-03` Set
+    - PARTIAL `cat-13-06-04` Zubehör
+    - PARTIAL `cat-13-06-05` Organizer
+    - NO `prop-cat-13-06-01` Irons
+      - NO `prop-cat-13-06-01-01` Irons — countertop unit
+      - NO `prop-cat-13-06-01-02` Irons — filter or spare
+      - NO `prop-cat-13-06-01-03` Irons — commercial duty
+    - NO `prop-cat-13-06-02` Garment steamers
+      - NO `prop-cat-13-06-02-01` Garment steamers — countertop unit
+      - NO `prop-cat-13-06-02-02` Garment steamers — filter or spare
+      - NO `prop-cat-13-06-02-03` Garment steamers — commercial duty
+    - NO `prop-cat-13-06-03` Sewing machines
+      - NO `prop-cat-13-06-03-01` Sewing machines — countertop unit
+      - NO `prop-cat-13-06-03-02` Sewing machines — filter or spare
+      - NO `prop-cat-13-06-03-03` Sewing machines — commercial duty
+    - NO `prop-cat-13-06-04` Lint removers
+      - NO `prop-cat-13-06-04-01` Lint removers — countertop unit
+      - NO `prop-cat-13-06-04-02` Lint removers — filter or spare
+      - NO `prop-cat-13-06-04-03` Lint removers — commercial duty
+- YES `cat-14` Sport & Outdoor
+  - YES `cat-14-01` Fitness
+    - YES `cat-14-01-01` Damb L
+      - NO `prop-cat-14-01-01-01` Damb L — beginner spec
+      - NO `prop-cat-14-01-01-02` Damb L — performance spec
+      - NO `prop-cat-14-01-01-03` Damb L — spare or wear part
+    - YES `cat-14-01-02` Kettlebell
+      - NO `prop-cat-14-01-02-01` Kettlebell — beginner spec
+      - NO `prop-cat-14-01-02-02` Kettlebell — performance spec
+      - NO `prop-cat-14-01-02-03` Kettlebell — spare or wear part
+    - YES `cat-14-01-03` Direnc Band
+      - NO `prop-cat-14-01-03-01` Direnc Band — beginner spec
+      - NO `prop-cat-14-01-03-02` Direnc Band — performance spec
+      - NO `prop-cat-14-01-03-03` Direnc Band — spare or wear part
+    - YES `cat-14-01-04` Yoga Mat
+      - NO `prop-cat-14-01-04-01` Yoga Mat — beginner spec
+      - NO `prop-cat-14-01-04-02` Yoga Mat — performance spec
+      - NO `prop-cat-14-01-04-03` Yoga Mat — spare or wear part
+    - YES `cat-14-01-05` Fitness Aleti
+      - NO `prop-cat-14-01-05-01` Fitness Aleti — beginner spec
+      - NO `prop-cat-14-01-05-02` Fitness Aleti — performance spec
+      - NO `prop-cat-14-01-05-03` Fitness Aleti — spare or wear part
+  - YES `cat-14-02` Laufen
+    - YES `cat-14-02-01` Laufen Schuhe
+      - NO `prop-cat-14-02-01-01` Laufen Schuhe — beginner spec
+      - NO `prop-cat-14-02-01-02` Laufen Schuhe — performance spec
+      - NO `prop-cat-14-02-01-03` Laufen Schuhe — spare or wear part
+    - YES `cat-14-02-02` Kosu Tisörtü
+      - NO `prop-cat-14-02-02-01` Kosu Tisörtü — beginner spec
+      - NO `prop-cat-14-02-02-02` Kosu Tisörtü — performance spec
+      - NO `prop-cat-14-02-02-03` Kosu Tisörtü — spare or wear part
+    - YES `cat-14-02-03` Kosu Sortu
+      - NO `prop-cat-14-02-03-01` Kosu Sortu — beginner spec
+      - NO `prop-cat-14-02-03-02` Kosu Sortu — performance spec
+      - NO `prop-cat-14-02-03-03` Kosu Sortu — spare or wear part
+    - YES `cat-14-02-04` Kosu Tayt
+      - NO `prop-cat-14-02-04-01` Kosu Tayt — beginner spec
+      - NO `prop-cat-14-02-04-02` Kosu Tayt — performance spec
+      - NO `prop-cat-14-02-04-03` Kosu Tayt — spare or wear part
+    - YES `cat-14-02-05` Kosu Corab
+      - NO `prop-cat-14-02-05-01` Kosu Corab — beginner spec
+      - NO `prop-cat-14-02-05-02` Kosu Corab — performance spec
+      - NO `prop-cat-14-02-05-03` Kosu Corab — spare or wear part
+    - YES `cat-14-02-06` Hydration
+      - NO `prop-cat-14-02-06-01` Hydration — beginner spec
+      - NO `prop-cat-14-02-06-02` Hydration — performance spec
+      - NO `prop-cat-14-02-06-03` Hydration — spare or wear part
+  - PARTIAL `cat-14-03` Fahrrad
+    - YES `cat-14-03-01` Baslang C
+    - YES `cat-14-03-02` Performans
+    - PARTIAL `cat-14-03-03` Professionell
+    - PARTIAL `cat-14-03-04` Set
+    - PARTIAL `cat-14-03-05` Zubehör
+    - NO `prop-cat-14-03-01` Footballs
+      - NO `prop-cat-14-03-01-01` Footballs — beginner spec
+      - NO `prop-cat-14-03-01-02` Footballs — performance spec
+      - NO `prop-cat-14-03-01-03` Footballs — spare or wear part
+    - NO `prop-cat-14-03-02` Goals
+      - NO `prop-cat-14-03-02-01` Goals — beginner spec
+      - NO `prop-cat-14-03-02-02` Goals — performance spec
+      - NO `prop-cat-14-03-02-03` Goals — spare or wear part
+    - NO `prop-cat-14-03-03` Shin guards
+      - NO `prop-cat-14-03-03-01` Shin guards — beginner spec
+      - NO `prop-cat-14-03-03-02` Shin guards — performance spec
+      - NO `prop-cat-14-03-03-03` Shin guards — spare or wear part
+    - NO `prop-cat-14-03-04` Goalkeeper gloves
+      - NO `prop-cat-14-03-04-01` Goalkeeper gloves — beginner spec
+      - NO `prop-cat-14-03-04-02` Goalkeeper gloves — performance spec
+      - NO `prop-cat-14-03-04-03` Goalkeeper gloves — spare or wear part
+  - YES `cat-14-04` Fahrrad Bekleidung & Ausrüstung
+    - YES `cat-14-04-01` Bisiklet Formas
+      - NO `prop-cat-14-04-01-01` Bisiklet Formas — beginner spec
+      - NO `prop-cat-14-04-01-02` Bisiklet Formas — performance spec
+      - NO `prop-cat-14-04-01-03` Bisiklet Formas — spare or wear part
+    - YES `cat-14-04-02` Bisiklet Sortu
+      - NO `prop-cat-14-04-02-01` Bisiklet Sortu — beginner spec
+      - NO `prop-cat-14-04-02-02` Bisiklet Sortu — performance spec
+      - NO `prop-cat-14-04-02-03` Bisiklet Sortu — spare or wear part
+    - YES `cat-14-04-03` Fahrrad Schuhe
+      - NO `prop-cat-14-04-03-01` Fahrrad Schuhe — beginner spec
+      - NO `prop-cat-14-04-03-02` Fahrrad Schuhe — performance spec
+      - NO `prop-cat-14-04-03-03` Fahrrad Schuhe — spare or wear part
+    - YES `cat-14-04-04` Kask
+      - NO `prop-cat-14-04-04-01` Kask — beginner spec
+      - NO `prop-cat-14-04-04-02` Kask — performance spec
+      - NO `prop-cat-14-04-04-03` Kask — spare or wear part
+    - YES `cat-14-04-05` Handschuhe
+      - NO `prop-cat-14-04-05-01` Handschuhe — beginner spec
+      - NO `prop-cat-14-04-05-02` Handschuhe — performance spec
+      - NO `prop-cat-14-04-05-03` Handschuhe — spare or wear part
+    - YES `cat-14-04-06` Hydration
+      - NO `prop-cat-14-04-06-01` Hydration — beginner spec
+      - NO `prop-cat-14-04-06-02` Hydration — performance spec
+      - NO `prop-cat-14-04-06-03` Hydration — spare or wear part
+  - YES `cat-14-05` Camping
+    - YES `cat-14-05-01` Cad R
+      - NO `prop-cat-14-05-01-01` Cad R — beginner spec
+      - NO `prop-cat-14-05-01-02` Cad R — performance spec
+      - NO `prop-cat-14-05-01-03` Cad R — spare or wear part
+    - YES `cat-14-05-02` Schlaf Tulumu
+      - NO `prop-cat-14-05-02-01` Schlaf Tulumu — beginner spec
+      - NO `prop-cat-14-05-02-02` Schlaf Tulumu — performance spec
+      - NO `prop-cat-14-05-02-03` Schlaf Tulumu — spare or wear part
+    - YES `cat-14-05-03` Camping Sandalyesi
+      - NO `prop-cat-14-05-03-01` Camping Sandalyesi — beginner spec
+      - NO `prop-cat-14-05-03-02` Camping Sandalyesi — performance spec
+      - NO `prop-cat-14-05-03-03` Camping Sandalyesi — spare or wear part
+    - YES `cat-14-05-04` Camping Masas
+      - NO `prop-cat-14-05-04-01` Camping Masas — beginner spec
+      - NO `prop-cat-14-05-04-02` Camping Masas — performance spec
+      - NO `prop-cat-14-05-04-03` Camping Masas — spare or wear part
+    - YES `cat-14-05-05` Camping Ocag
+      - NO `prop-cat-14-05-05-01` Camping Ocag — beginner spec
+      - NO `prop-cat-14-05-05-02` Camping Ocag — performance spec
+      - NO `prop-cat-14-05-05-03` Camping Ocag — spare or wear part
+    - YES `cat-14-05-06` Mat
+      - NO `prop-cat-14-05-06-01` Mat — beginner spec
+      - NO `prop-cat-14-05-06-02` Mat — performance spec
+      - NO `prop-cat-14-05-06-03` Mat — spare or wear part
+  - YES `cat-14-06` Wandern
+    - YES `cat-14-06-01` Trekking Schuhe
+      - NO `prop-cat-14-06-01-01` Trekking Schuhe — beginner spec
+      - NO `prop-cat-14-06-01-02` Trekking Schuhe — performance spec
+      - NO `prop-cat-14-06-01-03` Trekking Schuhe — spare or wear part
+    - YES `cat-14-06-02` Trekking Pantolonu
+      - NO `prop-cat-14-06-02-01` Trekking Pantolonu — beginner spec
+      - NO `prop-cat-14-06-02-02` Trekking Pantolonu — performance spec
+      - NO `prop-cat-14-06-02-03` Trekking Pantolonu — spare or wear part
+    - YES `cat-14-06-03` Outdoor Mont
+      - NO `prop-cat-14-06-03-01` Outdoor Mont — beginner spec
+      - NO `prop-cat-14-06-03-02` Outdoor Mont — performance spec
+      - NO `prop-cat-14-06-03-03` Outdoor Mont — spare or wear part
+    - YES `cat-14-06-04` S Rt Cantas
+      - NO `prop-cat-14-06-04-01` S Rt Cantas — beginner spec
+      - NO `prop-cat-14-06-04-02` S Rt Cantas — performance spec
+      - NO `prop-cat-14-06-04-03` S Rt Cantas — spare or wear part
+    - YES `cat-14-06-05` Baton
+      - NO `prop-cat-14-06-05-01` Baton — beginner spec
+      - NO `prop-cat-14-06-05-02` Baton — performance spec
+      - NO `prop-cat-14-06-05-03` Baton — spare or wear part
+  - PARTIAL `cat-14-07` Outdoor Bekleidung
+    - YES `cat-14-07-01` Baslang C
+    - YES `cat-14-07-02` Performans
+    - PARTIAL `cat-14-07-03` Professionell
+    - PARTIAL `cat-14-07-04` Set
+    - PARTIAL `cat-14-07-05` Zubehör
+    - NO `prop-cat-14-07-01` Tennis rackets
+      - NO `prop-cat-14-07-01-01` Tennis rackets — beginner spec
+      - NO `prop-cat-14-07-01-02` Tennis rackets — performance spec
+      - NO `prop-cat-14-07-01-03` Tennis rackets — spare or wear part
+    - NO `prop-cat-14-07-02` Tennis balls
+      - NO `prop-cat-14-07-02-01` Tennis balls — beginner spec
+      - NO `prop-cat-14-07-02-02` Tennis balls — performance spec
+      - NO `prop-cat-14-07-02-03` Tennis balls — spare or wear part
+    - NO `prop-cat-14-07-03` Grip tape
+      - NO `prop-cat-14-07-03-01` Grip tape — beginner spec
+      - NO `prop-cat-14-07-03-02` Grip tape — performance spec
+      - NO `prop-cat-14-07-03-03` Grip tape — spare or wear part
+    - NO `prop-cat-14-07-04` Racket bags
+      - NO `prop-cat-14-07-04-01` Racket bags — beginner spec
+      - NO `prop-cat-14-07-04-02` Racket bags — performance spec
+      - NO `prop-cat-14-07-04-03` Racket bags — spare or wear part
+  - PARTIAL `cat-14-08` Sport Taschen
+    - YES `cat-14-08-01` Baslang C
+    - YES `cat-14-08-02` Performans
+    - PARTIAL `cat-14-08-03` Professionell
+    - PARTIAL `cat-14-08-04` Set
+    - PARTIAL `cat-14-08-05` Zubehör
+    - NO `prop-cat-14-08-01` Basketballs
+      - NO `prop-cat-14-08-01-01` Basketballs — beginner spec
+      - NO `prop-cat-14-08-01-02` Basketballs — performance spec
+      - NO `prop-cat-14-08-01-03` Basketballs — spare or wear part
+    - NO `prop-cat-14-08-02` Pumps
+      - NO `prop-cat-14-08-02-01` Pumps — beginner spec
+      - NO `prop-cat-14-08-02-02` Pumps — performance spec
+      - NO `prop-cat-14-08-02-03` Pumps — spare or wear part
+    - NO `prop-cat-14-08-03` Nets
+      - NO `prop-cat-14-08-03-01` Nets — beginner spec
+      - NO `prop-cat-14-08-03-02` Nets — performance spec
+      - NO `prop-cat-14-08-03-03` Nets — spare or wear part
+    - NO `prop-cat-14-08-04` Training cones
+      - NO `prop-cat-14-08-04-01` Training cones — beginner spec
+      - NO `prop-cat-14-08-04-02` Training cones — performance spec
+      - NO `prop-cat-14-08-04-03` Training cones — spare or wear part
+  - YES `cat-14-09` Hydration
+    - YES `cat-14-09-01` Matara
+      - NO `prop-cat-14-09-01-01` Matara — beginner spec
+      - NO `prop-cat-14-09-01-02` Matara — performance spec
+      - NO `prop-cat-14-09-01-03` Matara — spare or wear part
+    - YES `cat-14-09-02` Hidrasyon Cantas
+      - NO `prop-cat-14-09-02-01` Hidrasyon Cantas — beginner spec
+      - NO `prop-cat-14-09-02-02` Hidrasyon Cantas — performance spec
+      - NO `prop-cat-14-09-02-03` Hidrasyon Cantas — spare or wear part
+    - YES `cat-14-09-03` Termos
+      - NO `prop-cat-14-09-03-01` Termos — beginner spec
+      - NO `prop-cat-14-09-03-02` Termos — performance spec
+      - NO `prop-cat-14-09-03-03` Termos — spare or wear part
+    - YES `cat-14-09-04` Wasser Filtresi
+      - NO `prop-cat-14-09-04-01` Wasser Filtresi — beginner spec
+      - NO `prop-cat-14-09-04-02` Wasser Filtresi — performance spec
+      - NO `prop-cat-14-09-04-03` Wasser Filtresi — spare or wear part
+  - PARTIAL `cat-14-10` Set Sportarten
+    - YES `cat-14-10-01` Baslang C
+    - YES `cat-14-10-02` Performans
+    - PARTIAL `cat-14-10-03` Professionell
+    - PARTIAL `cat-14-10-04` Set
+    - PARTIAL `cat-14-10-05` Zubehör
+    - NO `prop-cat-14-10-01` Swimming goggles
+      - NO `prop-cat-14-10-01-01` Swimming goggles — beginner spec
+      - NO `prop-cat-14-10-01-02` Swimming goggles — performance spec
+      - NO `prop-cat-14-10-01-03` Swimming goggles — spare or wear part
+    - NO `prop-cat-14-10-02` Swim caps
+      - NO `prop-cat-14-10-02-01` Swim caps — beginner spec
+      - NO `prop-cat-14-10-02-02` Swim caps — performance spec
+      - NO `prop-cat-14-10-02-03` Swim caps — spare or wear part
+    - NO `prop-cat-14-10-03` Kickboards
+      - NO `prop-cat-14-10-03-01` Kickboards — beginner spec
+      - NO `prop-cat-14-10-03-02` Kickboards — performance spec
+      - NO `prop-cat-14-10-03-03` Kickboards — spare or wear part
+    - NO `prop-cat-14-10-04` Pool noodles
+      - NO `prop-cat-14-10-04-01` Pool noodles — beginner spec
+      - NO `prop-cat-14-10-04-02` Pool noodles — performance spec
+      - NO `prop-cat-14-10-04-03` Pool noodles — spare or wear part
+- YES `cat-15` Schuhe
+  - PARTIAL `cat-15-01` Damen Schuhe
+    - PARTIAL `cat-15-01-01` Standart
+    - PARTIAL `cat-15-01-02` Premium
+    - PARTIAL `cat-15-01-03` Setler
+    - PARTIAL `cat-15-01-04` Zubehör
+    - NO `prop-cat-15-01-01` Pumps
+      - NO `prop-cat-15-01-01-01` Pumps — street sole
+      - NO `prop-cat-15-01-01-02` Pumps — wide fit
+      - NO `prop-cat-15-01-01-03` Pumps — seasonal upper
+    - NO `prop-cat-15-01-02` Flats
+      - NO `prop-cat-15-01-02-01` Flats — street sole
+      - NO `prop-cat-15-01-02-02` Flats — wide fit
+      - NO `prop-cat-15-01-02-03` Flats — seasonal upper
+    - NO `prop-cat-15-01-03` Ankle boots
+      - NO `prop-cat-15-01-03-01` Ankle boots — street sole
+      - NO `prop-cat-15-01-03-02` Ankle boots — wide fit
+      - NO `prop-cat-15-01-03-03` Ankle boots — seasonal upper
+    - NO `prop-cat-15-01-04` Sneakers
+      - NO `prop-cat-15-01-04-01` Sneakers — street sole
+      - NO `prop-cat-15-01-04-02` Sneakers — wide fit
+      - NO `prop-cat-15-01-04-03` Sneakers — seasonal upper
+  - PARTIAL `cat-15-02` Herren Schuhe
+    - PARTIAL `cat-15-02-01` Standart
+    - PARTIAL `cat-15-02-02` Premium
+    - PARTIAL `cat-15-02-03` Setler
+    - PARTIAL `cat-15-02-04` Zubehör
+    - NO `prop-cat-15-02-01` Oxford shoes
+      - NO `prop-cat-15-02-01-01` Oxford shoes — street sole
+      - NO `prop-cat-15-02-01-02` Oxford shoes — wide fit
+      - NO `prop-cat-15-02-01-03` Oxford shoes — seasonal upper
+    - NO `prop-cat-15-02-02` Loafers
+      - NO `prop-cat-15-02-02-01` Loafers — street sole
+      - NO `prop-cat-15-02-02-02` Loafers — wide fit
+      - NO `prop-cat-15-02-02-03` Loafers — seasonal upper
+    - NO `prop-cat-15-02-03` Boots
+      - NO `prop-cat-15-02-03-01` Boots — street sole
+      - NO `prop-cat-15-02-03-02` Boots — wide fit
+      - NO `prop-cat-15-02-03-03` Boots — seasonal upper
+    - NO `prop-cat-15-02-04` Sneakers
+      - NO `prop-cat-15-02-04-01` Sneakers — street sole
+      - NO `prop-cat-15-02-04-02` Sneakers — wide fit
+      - NO `prop-cat-15-02-04-03` Sneakers — seasonal upper
+  - PARTIAL `cat-15-03` Kinder Schuhe
+    - PARTIAL `cat-15-03-01` Standart
+    - PARTIAL `cat-15-03-02` Premium
+    - PARTIAL `cat-15-03-03` Setler
+    - PARTIAL `cat-15-03-04` Zubehör
+    - NO `prop-cat-15-03-01` School shoes
+      - NO `prop-cat-15-03-01-01` School shoes — street sole
+      - NO `prop-cat-15-03-01-02` School shoes — wide fit
+      - NO `prop-cat-15-03-01-03` School shoes — seasonal upper
+    - NO `prop-cat-15-03-02` Velcro sneakers
+      - NO `prop-cat-15-03-02-01` Velcro sneakers — street sole
+      - NO `prop-cat-15-03-02-02` Velcro sneakers — wide fit
+      - NO `prop-cat-15-03-02-03` Velcro sneakers — seasonal upper
+    - NO `prop-cat-15-03-03` Rain boots
+      - NO `prop-cat-15-03-03-01` Rain boots — street sole
+      - NO `prop-cat-15-03-03-02` Rain boots — wide fit
+      - NO `prop-cat-15-03-03-03` Rain boots — seasonal upper
+    - NO `prop-cat-15-03-04` Sandals
+      - NO `prop-cat-15-03-04-01` Sandals — street sole
+      - NO `prop-cat-15-03-04-02` Sandals — wide fit
+      - NO `prop-cat-15-03-04-03` Sandals — seasonal upper
+  - YES `cat-15-04` Sport Schuhe
+    - YES `cat-15-04-01` Fitness
+      - NO `prop-cat-15-04-01-01` Fitness — street sole
+      - NO `prop-cat-15-04-01-02` Fitness — wide fit
+      - NO `prop-cat-15-04-01-03` Fitness — seasonal upper
+    - YES `cat-15-04-02` Laufen
+      - NO `prop-cat-15-04-02-01` Laufen — street sole
+      - NO `prop-cat-15-04-02-02` Laufen — wide fit
+      - NO `prop-cat-15-04-02-03` Laufen — seasonal upper
+    - YES `cat-15-04-03` Futbol
+      - NO `prop-cat-15-04-03-01` Futbol — street sole
+      - NO `prop-cat-15-04-03-02` Futbol — wide fit
+      - NO `prop-cat-15-04-03-03` Futbol — seasonal upper
+    - YES `cat-15-04-04` Basketbol
+      - NO `prop-cat-15-04-04-01` Basketbol — street sole
+      - NO `prop-cat-15-04-04-02` Basketbol — wide fit
+      - NO `prop-cat-15-04-04-03` Basketbol — seasonal upper
+    - YES `cat-15-04-05` Tenis
+      - NO `prop-cat-15-04-05-01` Tenis — street sole
+      - NO `prop-cat-15-04-05-02` Tenis — wide fit
+      - NO `prop-cat-15-04-05-03` Tenis — seasonal upper
+  - YES `cat-15-05` Laufen Schuhe
+    - YES `cat-15-05-01` Alltag Laufen
+      - NO `prop-cat-15-05-01-01` Alltag Laufen — street sole
+      - NO `prop-cat-15-05-01-02` Alltag Laufen — wide fit
+      - NO `prop-cat-15-05-01-03` Alltag Laufen — seasonal upper
+    - YES `cat-15-05-02` Yol Kosusu
+      - NO `prop-cat-15-05-02-01` Yol Kosusu — street sole
+      - NO `prop-cat-15-05-02-02` Yol Kosusu — wide fit
+      - NO `prop-cat-15-05-02-03` Yol Kosusu — seasonal upper
+    - YES `cat-15-05-03` Trail
+      - NO `prop-cat-15-05-03-01` Trail — street sole
+      - NO `prop-cat-15-05-03-02` Trail — wide fit
+      - NO `prop-cat-15-05-03-03` Trail — seasonal upper
+    - YES `cat-15-05-04` Yar S
+      - NO `prop-cat-15-05-04-01` Yar S — street sole
+      - NO `prop-cat-15-05-04-02` Yar S — wide fit
+      - NO `prop-cat-15-05-04-03` Yar S — seasonal upper
+    - YES `cat-15-05-05` Stabilite
+      - NO `prop-cat-15-05-05-01` Stabilite — street sole
+      - NO `prop-cat-15-05-05-02` Stabilite — wide fit
+      - NO `prop-cat-15-05-05-03` Stabilite — seasonal upper
+  - PARTIAL `cat-15-06` Arbeit Schuhe
+    - PARTIAL `cat-15-06-01` Standart
+    - PARTIAL `cat-15-06-02` Premium
+    - PARTIAL `cat-15-06-03` Setler
+    - PARTIAL `cat-15-06-04` Zubehör
+    - NO `prop-cat-15-06-01` Safety shoes S1
+      - NO `prop-cat-15-06-01-01` Safety shoes S1 — street sole
+      - NO `prop-cat-15-06-01-02` Safety shoes S1 — wide fit
+      - NO `prop-cat-15-06-01-03` Safety shoes S1 — seasonal upper
+    - NO `prop-cat-15-06-02` Safety shoes S3
+      - NO `prop-cat-15-06-02-01` Safety shoes S3 — street sole
+      - NO `prop-cat-15-06-02-02` Safety shoes S3 — wide fit
+      - NO `prop-cat-15-06-02-03` Safety shoes S3 — seasonal upper
+    - NO `prop-cat-15-06-03` Safety boots
+      - NO `prop-cat-15-06-03-01` Safety boots — street sole
+      - NO `prop-cat-15-06-03-02` Safety boots — wide fit
+      - NO `prop-cat-15-06-03-03` Safety boots — seasonal upper
+    - NO `prop-cat-15-06-04` Insoles
+      - NO `prop-cat-15-06-04-01` Insoles — street sole
+      - NO `prop-cat-15-06-04-02` Insoles — wide fit
+      - NO `prop-cat-15-06-04-03` Insoles — seasonal upper
+  - PARTIAL `cat-15-07` Outdoor Schuhe
+    - PARTIAL `cat-15-07-01` Standart
+    - PARTIAL `cat-15-07-02` Premium
+    - PARTIAL `cat-15-07-03` Setler
+    - PARTIAL `cat-15-07-04` Zubehör
+    - NO `prop-cat-15-07-01` Hiking shoes
+      - NO `prop-cat-15-07-01-01` Hiking shoes — street sole
+      - NO `prop-cat-15-07-01-02` Hiking shoes — wide fit
+      - NO `prop-cat-15-07-01-03` Hiking shoes — seasonal upper
+    - NO `prop-cat-15-07-02` Trail shoes
+      - NO `prop-cat-15-07-02-01` Trail shoes — street sole
+      - NO `prop-cat-15-07-02-02` Trail shoes — wide fit
+      - NO `prop-cat-15-07-02-03` Trail shoes — seasonal upper
+    - NO `prop-cat-15-07-03` Winter boots
+      - NO `prop-cat-15-07-03-01` Winter boots — street sole
+      - NO `prop-cat-15-07-03-02` Winter boots — wide fit
+      - NO `prop-cat-15-07-03-03` Winter boots — seasonal upper
+    - NO `prop-cat-15-07-04` Gaiters
+      - NO `prop-cat-15-07-04-01` Gaiters — street sole
+      - NO `prop-cat-15-07-04-02` Gaiters — wide fit
+      - NO `prop-cat-15-07-04-03` Gaiters — seasonal upper
+  - PARTIAL `cat-15-08` Hausschuhe & Sandale
+    - PARTIAL `cat-15-08-01` Standart
+    - PARTIAL `cat-15-08-02` Premium
+    - PARTIAL `cat-15-08-03` Setler
+    - PARTIAL `cat-15-08-04` Zubehör
+    - NO `prop-cat-15-08-01` House slippers
+      - NO `prop-cat-15-08-01-01` House slippers — street sole
+      - NO `prop-cat-15-08-01-02` House slippers — wide fit
+      - NO `prop-cat-15-08-01-03` House slippers — seasonal upper
+    - NO `prop-cat-15-08-02` Slides
+      - NO `prop-cat-15-08-02-01` Slides — street sole
+      - NO `prop-cat-15-08-02-02` Slides — wide fit
+      - NO `prop-cat-15-08-02-03` Slides — seasonal upper
+    - NO `prop-cat-15-08-03` Sandals
+      - NO `prop-cat-15-08-03-01` Sandals — street sole
+      - NO `prop-cat-15-08-03-02` Sandals — wide fit
+      - NO `prop-cat-15-08-03-03` Sandals — seasonal upper
+    - NO `prop-cat-15-08-04` Shower shoes
+      - NO `prop-cat-15-08-04-01` Shower shoes — street sole
+      - NO `prop-cat-15-08-04-02` Shower shoes — wide fit
+      - NO `prop-cat-15-08-04-03` Shower shoes — seasonal upper
+- YES `cat-16` Taschen, Koffer & Accessoires
+  - PARTIAL `cat-16-01` Alltag Taschen
+    - PARTIAL `cat-16-01-01` Standart
+    - PARTIAL `cat-16-01-02` Premium
+    - PARTIAL `cat-16-01-03` Setler
+    - PARTIAL `cat-16-01-04` Zubehör
+    - NO `prop-cat-16-01-01` Tote bags
+      - NO `prop-cat-16-01-01-01` Tote bags — everyday carry
+      - NO `prop-cat-16-01-01-02` Tote bags — travel size
+      - NO `prop-cat-16-01-01-03` Tote bags — hardware spare
+    - NO `prop-cat-16-01-02` Crossbody bags
+      - NO `prop-cat-16-01-02-01` Crossbody bags — everyday carry
+      - NO `prop-cat-16-01-02-02` Crossbody bags — travel size
+      - NO `prop-cat-16-01-02-03` Crossbody bags — hardware spare
+    - NO `prop-cat-16-01-03` Shoulder bags
+      - NO `prop-cat-16-01-03-01` Shoulder bags — everyday carry
+      - NO `prop-cat-16-01-03-02` Shoulder bags — travel size
+      - NO `prop-cat-16-01-03-03` Shoulder bags — hardware spare
+    - NO `prop-cat-16-01-04` Clutches
+      - NO `prop-cat-16-01-04-01` Clutches — everyday carry
+      - NO `prop-cat-16-01-04-02` Clutches — travel size
+      - NO `prop-cat-16-01-04-03` Clutches — hardware spare
+  - PARTIAL `cat-16-02` Rücken Taschen
+    - PARTIAL `cat-16-02-01` Standart
+    - PARTIAL `cat-16-02-02` Premium
+    - PARTIAL `cat-16-02-03` Setler
+    - PARTIAL `cat-16-02-04` Zubehör
+    - NO `prop-cat-16-02-01` Daypacks
+      - NO `prop-cat-16-02-01-01` Daypacks — everyday carry
+      - NO `prop-cat-16-02-01-02` Daypacks — travel size
+      - NO `prop-cat-16-02-01-03` Daypacks — hardware spare
+    - NO `prop-cat-16-02-02` Laptop backpacks
+      - NO `prop-cat-16-02-02-01` Laptop backpacks — everyday carry
+      - NO `prop-cat-16-02-02-02` Laptop backpacks — travel size
+      - NO `prop-cat-16-02-02-03` Laptop backpacks — hardware spare
+    - NO `prop-cat-16-02-03` Hydration packs
+      - NO `prop-cat-16-02-03-01` Hydration packs — everyday carry
+      - NO `prop-cat-16-02-03-02` Hydration packs — travel size
+      - NO `prop-cat-16-02-03-03` Hydration packs — hardware spare
+    - NO `prop-cat-16-02-04` Chest straps
+      - NO `prop-cat-16-02-04-01` Chest straps — everyday carry
+      - NO `prop-cat-16-02-04-02` Chest straps — travel size
+      - NO `prop-cat-16-02-04-03` Chest straps — hardware spare
+  - YES `cat-16-03` Reise Taschen
+    - YES `cat-16-03-01` Duffle
+      - NO `prop-cat-16-03-01-01` Duffle — everyday carry
+      - NO `prop-cat-16-03-01-02` Duffle — travel size
+      - NO `prop-cat-16-03-01-03` Duffle — hardware spare
+    - YES `cat-16-03-02` S Rt Cantas
+      - NO `prop-cat-16-03-02-01` S Rt Cantas — everyday carry
+      - NO `prop-cat-16-03-02-02` S Rt Cantas — travel size
+      - NO `prop-cat-16-03-02-03` S Rt Cantas — hardware spare
+    - PARTIAL `cat-16-03-03` Organizer
+    - YES `cat-16-03-04` Laptop Cantas
+      - NO `prop-cat-16-03-04-01` Laptop Cantas — everyday carry
+      - NO `prop-cat-16-03-04-02` Laptop Cantas — travel size
+      - NO `prop-cat-16-03-04-03` Laptop Cantas — hardware spare
+  - PARTIAL `cat-16-04` Geldbörse
+    - PARTIAL `cat-16-04-01` Standart
+    - PARTIAL `cat-16-04-02` Premium
+    - PARTIAL `cat-16-04-03` Setler
+    - PARTIAL `cat-16-04-04` Zubehör
+    - NO `prop-cat-16-04-01` Bifold wallets
+      - NO `prop-cat-16-04-01-01` Bifold wallets — everyday carry
+      - NO `prop-cat-16-04-01-02` Bifold wallets — travel size
+      - NO `prop-cat-16-04-01-03` Bifold wallets — hardware spare
+    - NO `prop-cat-16-04-02` Card holders
+      - NO `prop-cat-16-04-02-01` Card holders — everyday carry
+      - NO `prop-cat-16-04-02-02` Card holders — travel size
+      - NO `prop-cat-16-04-02-03` Card holders — hardware spare
+    - NO `prop-cat-16-04-03` Coin purses
+      - NO `prop-cat-16-04-03-01` Coin purses — everyday carry
+      - NO `prop-cat-16-04-03-02` Coin purses — travel size
+      - NO `prop-cat-16-04-03-03` Coin purses — hardware spare
+    - NO `prop-cat-16-04-04` Travel wallets
+      - NO `prop-cat-16-04-04-01` Travel wallets — everyday carry
+      - NO `prop-cat-16-04-04-02` Travel wallets — travel size
+      - NO `prop-cat-16-04-04-03` Travel wallets — hardware spare
+  - YES `cat-16-05` Koffer
+    - YES `cat-16-05-01` Kabin
+      - NO `prop-cat-16-05-01-01` Kabin — everyday carry
+      - NO `prop-cat-16-05-01-02` Kabin — travel size
+      - NO `prop-cat-16-05-01-03` Kabin — hardware spare
+    - YES `cat-16-05-02` Orta Boy
+      - NO `prop-cat-16-05-02-01` Orta Boy — everyday carry
+      - NO `prop-cat-16-05-02-02` Orta Boy — travel size
+      - NO `prop-cat-16-05-02-03` Orta Boy — hardware spare
+    - YES `cat-16-05-03` Büyük Boy
+      - NO `prop-cat-16-05-03-01` Büyük Boy — everyday carry
+      - NO `prop-cat-16-05-03-02` Büyük Boy — travel size
+      - NO `prop-cat-16-05-03-03` Büyük Boy — hardware spare
+    - PARTIAL `cat-16-05-04` Set
+  - PARTIAL `cat-16-06` Gürtel
+    - PARTIAL `cat-16-06-01` Standart
+    - PARTIAL `cat-16-06-02` Premium
+    - PARTIAL `cat-16-06-03` Setler
+    - PARTIAL `cat-16-06-04` Zubehör
+    - NO `prop-cat-16-06-01` Leather belts
+      - NO `prop-cat-16-06-01-01` Leather belts — everyday carry
+      - NO `prop-cat-16-06-01-02` Leather belts — travel size
+      - NO `prop-cat-16-06-01-03` Leather belts — hardware spare
+    - NO `prop-cat-16-06-02` Fabric belts
+      - NO `prop-cat-16-06-02-01` Fabric belts — everyday carry
+      - NO `prop-cat-16-06-02-02` Fabric belts — travel size
+      - NO `prop-cat-16-06-02-03` Fabric belts — hardware spare
+    - NO `prop-cat-16-06-03` Work belts
+      - NO `prop-cat-16-06-03-01` Work belts — everyday carry
+      - NO `prop-cat-16-06-03-02` Work belts — travel size
+      - NO `prop-cat-16-06-03-03` Work belts — hardware spare
+    - NO `prop-cat-16-06-04` Buckles
+      - NO `prop-cat-16-06-04-01` Buckles — everyday carry
+      - NO `prop-cat-16-06-04-02` Buckles — travel size
+      - NO `prop-cat-16-06-04-03` Buckles — hardware spare
+  - PARTIAL `cat-16-07` Hut & Mütze
+    - PARTIAL `cat-16-07-01` Standart
+    - PARTIAL `cat-16-07-02` Premium
+    - PARTIAL `cat-16-07-03` Setler
+    - PARTIAL `cat-16-07-04` Zubehör
+    - NO `prop-cat-16-07-01` Caps
+      - NO `prop-cat-16-07-01-01` Caps — everyday carry
+      - NO `prop-cat-16-07-01-02` Caps — travel size
+      - NO `prop-cat-16-07-01-03` Caps — hardware spare
+    - NO `prop-cat-16-07-02` Beanies
+      - NO `prop-cat-16-07-02-01` Beanies — everyday carry
+      - NO `prop-cat-16-07-02-02` Beanies — travel size
+      - NO `prop-cat-16-07-02-03` Beanies — hardware spare
+    - NO `prop-cat-16-07-03` Sun hats
+      - NO `prop-cat-16-07-03-01` Sun hats — everyday carry
+      - NO `prop-cat-16-07-03-02` Sun hats — travel size
+      - NO `prop-cat-16-07-03-03` Sun hats — hardware spare
+    - NO `prop-cat-16-07-04` Winter hats
+      - NO `prop-cat-16-07-04-01` Winter hats — everyday carry
+      - NO `prop-cat-16-07-04-02` Winter hats — travel size
+      - NO `prop-cat-16-07-04-03` Winter hats — hardware spare
+  - PARTIAL `cat-16-08` Regenschirm
+    - PARTIAL `cat-16-08-01` Standart
+    - PARTIAL `cat-16-08-02` Premium
+    - PARTIAL `cat-16-08-03` Setler
+    - PARTIAL `cat-16-08-04` Zubehör
+    - NO `prop-cat-16-08-01` Folding umbrellas
+      - NO `prop-cat-16-08-01-01` Folding umbrellas — everyday carry
+      - NO `prop-cat-16-08-01-02` Folding umbrellas — travel size
+      - NO `prop-cat-16-08-01-03` Folding umbrellas — hardware spare
+    - NO `prop-cat-16-08-02` Stick umbrellas
+      - NO `prop-cat-16-08-02-01` Stick umbrellas — everyday carry
+      - NO `prop-cat-16-08-02-02` Stick umbrellas — travel size
+      - NO `prop-cat-16-08-02-03` Stick umbrellas — hardware spare
+    - NO `prop-cat-16-08-03` Windproof umbrellas
+      - NO `prop-cat-16-08-03-01` Windproof umbrellas — everyday carry
+      - NO `prop-cat-16-08-03-02` Windproof umbrellas — travel size
+      - NO `prop-cat-16-08-03-03` Windproof umbrellas — hardware spare
+    - NO `prop-cat-16-08-04` Umbrella cases
+      - NO `prop-cat-16-08-04-01` Umbrella cases — everyday carry
+      - NO `prop-cat-16-08-04-02` Umbrella cases — travel size
+      - NO `prop-cat-16-08-04-03` Umbrella cases — hardware spare
+- YES `cat-17` Baby & Kinderzimmer
+  - YES `cat-17-01` Babybekleidung
+    - YES `cat-17-01-01` Body
+      - NO `prop-cat-17-01-01-01` Body — newborn
+      - NO `prop-cat-17-01-01-02` Body — infant
+      - NO `prop-cat-17-01-01-03` Body — spare part
+    - YES `cat-17-01-02` Tulum
+      - NO `prop-cat-17-01-02-01` Tulum — newborn
+      - NO `prop-cat-17-01-02-02` Tulum — infant
+      - NO `prop-cat-17-01-02-03` Tulum — spare part
+    - YES `cat-17-01-03` Wickelbody
+      - NO `prop-cat-17-01-03-01` Wickelbody — newborn
+      - NO `prop-cat-17-01-03-02` Wickelbody — infant
+      - NO `prop-cat-17-01-03-03` Wickelbody — spare part
+    - YES `cat-17-01-04` Pijama
+      - NO `prop-cat-17-01-04-01` Pijama — newborn
+      - NO `prop-cat-17-01-04-02` Pijama — infant
+      - NO `prop-cat-17-01-04-03` Pijama — spare part
+    - YES `cat-17-01-05` Baby Pantolonu
+      - NO `prop-cat-17-01-05-01` Baby Pantolonu — newborn
+      - NO `prop-cat-17-01-05-02` Baby Pantolonu — infant
+      - NO `prop-cat-17-01-05-03` Baby Pantolonu — spare part
+    - YES `cat-17-01-06` Baby Kazak
+      - NO `prop-cat-17-01-06-01` Baby Kazak — newborn
+      - NO `prop-cat-17-01-06-02` Baby Kazak — infant
+      - NO `prop-cat-17-01-06-03` Baby Kazak — spare part
+    - YES `cat-17-01-07` Baby Elbisesi
+      - NO `prop-cat-17-01-07-01` Baby Elbisesi — newborn
+      - NO `prop-cat-17-01-07-02` Baby Elbisesi — infant
+      - NO `prop-cat-17-01-07-03` Baby Elbisesi — spare part
+    - YES `cat-17-01-08` Baby Mont
+      - NO `prop-cat-17-01-08-01` Baby Mont — newborn
+      - NO `prop-cat-17-01-08-02` Baby Mont — infant
+      - NO `prop-cat-17-01-08-03` Baby Mont — spare part
+  - PARTIAL `cat-17-02` Baby Pflege
+    - PARTIAL `cat-17-02-01` Standart
+    - PARTIAL `cat-17-02-02` Premium
+    - PARTIAL `cat-17-02-03` Setler
+    - PARTIAL `cat-17-02-04` Zubehör
+    - NO `prop-cat-17-02-01` Baby wash
+      - NO `prop-cat-17-02-01-01` Baby wash — newborn
+      - NO `prop-cat-17-02-01-02` Baby wash — infant
+      - NO `prop-cat-17-02-01-03` Baby wash — spare part
+    - NO `prop-cat-17-02-02` Diaper cream
+      - NO `prop-cat-17-02-02-01` Diaper cream — newborn
+      - NO `prop-cat-17-02-02-02` Diaper cream — infant
+      - NO `prop-cat-17-02-02-03` Diaper cream — spare part
+    - NO `prop-cat-17-02-03` Baby oil
+      - NO `prop-cat-17-02-03-01` Baby oil — newborn
+      - NO `prop-cat-17-02-03-02` Baby oil — infant
+      - NO `prop-cat-17-02-03-03` Baby oil — spare part
+    - NO `prop-cat-17-02-04` Cotton wool
+      - NO `prop-cat-17-02-04-01` Cotton wool — newborn
+      - NO `prop-cat-17-02-04-02` Cotton wool — infant
+      - NO `prop-cat-17-02-04-03` Cotton wool — spare part
+  - PARTIAL `cat-17-03` Ernährung
+    - PARTIAL `cat-17-03-01` Standart
+    - PARTIAL `cat-17-03-02` Premium
+    - PARTIAL `cat-17-03-03` Setler
+    - PARTIAL `cat-17-03-04` Zubehör
+    - NO `prop-cat-17-03-01` Bottles
+      - NO `prop-cat-17-03-01-01` Bottles — newborn
+      - NO `prop-cat-17-03-01-02` Bottles — infant
+      - NO `prop-cat-17-03-01-03` Bottles — spare part
+    - NO `prop-cat-17-03-02` Teats
+      - NO `prop-cat-17-03-02-01` Teats — newborn
+      - NO `prop-cat-17-03-02-02` Teats — infant
+      - NO `prop-cat-17-03-02-03` Teats — spare part
+    - NO `prop-cat-17-03-03` Sterilizers
+      - NO `prop-cat-17-03-03-01` Sterilizers — newborn
+      - NO `prop-cat-17-03-03-02` Sterilizers — infant
+      - NO `prop-cat-17-03-03-03` Sterilizers — spare part
+    - NO `prop-cat-17-03-04` Bibs
+      - NO `prop-cat-17-03-04-01` Bibs — newborn
+      - NO `prop-cat-17-03-04-02` Bibs — infant
+      - NO `prop-cat-17-03-04-03` Bibs — spare part
+  - PARTIAL `cat-17-04` Baby Zimmer
+    - PARTIAL `cat-17-04-01` Standart
+    - PARTIAL `cat-17-04-02` Premium
+    - PARTIAL `cat-17-04-03` Setler
+    - PARTIAL `cat-17-04-04` Zubehör
+    - NO `prop-cat-17-04-01` Cribs
+      - NO `prop-cat-17-04-01-01` Cribs — newborn
+      - NO `prop-cat-17-04-01-02` Cribs — infant
+      - NO `prop-cat-17-04-01-03` Cribs — spare part
+    - NO `prop-cat-17-04-02` Mattresses
+      - NO `prop-cat-17-04-02-01` Mattresses — newborn
+      - NO `prop-cat-17-04-02-02` Mattresses — infant
+      - NO `prop-cat-17-04-02-03` Mattresses — spare part
+    - NO `prop-cat-17-04-03` Mobiles
+      - NO `prop-cat-17-04-03-01` Mobiles — newborn
+      - NO `prop-cat-17-04-03-02` Mobiles — infant
+      - NO `prop-cat-17-04-03-03` Mobiles — spare part
+    - NO `prop-cat-17-04-04` Night lights
+      - NO `prop-cat-17-04-04-01` Night lights — newborn
+      - NO `prop-cat-17-04-04-02` Night lights — infant
+      - NO `prop-cat-17-04-04-03` Night lights — spare part
+  - PARTIAL `cat-17-05` Spielzeug
+    - PARTIAL `cat-17-05-01` Standart
+    - PARTIAL `cat-17-05-02` Premium
+    - PARTIAL `cat-17-05-03` Setler
+    - PARTIAL `cat-17-05-04` Zubehör
+    - NO `prop-cat-17-05-01` Rattles
+      - NO `prop-cat-17-05-01-01` Rattles — newborn
+      - NO `prop-cat-17-05-01-02` Rattles — infant
+      - NO `prop-cat-17-05-01-03` Rattles — spare part
+    - NO `prop-cat-17-05-02` Teethers
+      - NO `prop-cat-17-05-02-01` Teethers — newborn
+      - NO `prop-cat-17-05-02-02` Teethers — infant
+      - NO `prop-cat-17-05-02-03` Teethers — spare part
+    - NO `prop-cat-17-05-03` Soft books
+      - NO `prop-cat-17-05-03-01` Soft books — newborn
+      - NO `prop-cat-17-05-03-02` Soft books — infant
+      - NO `prop-cat-17-05-03-03` Soft books — spare part
+    - NO `prop-cat-17-05-04` Activity gyms
+      - NO `prop-cat-17-05-04-01` Activity gyms — newborn
+      - NO `prop-cat-17-05-04-02` Activity gyms — infant
+      - NO `prop-cat-17-05-04-03` Activity gyms — spare part
+  - PARTIAL `cat-17-06` Baby Wagen & Transport
+    - PARTIAL `cat-17-06-01` Standart
+    - PARTIAL `cat-17-06-02` Premium
+    - PARTIAL `cat-17-06-03` Setler
+    - PARTIAL `cat-17-06-04` Zubehör
+    - NO `prop-cat-17-06-01` Strollers
+      - NO `prop-cat-17-06-01-01` Strollers — newborn
+      - NO `prop-cat-17-06-01-02` Strollers — infant
+      - NO `prop-cat-17-06-01-03` Strollers — spare part
+    - NO `prop-cat-17-06-02` Car seats
+      - NO `prop-cat-17-06-02-01` Car seats — newborn
+      - NO `prop-cat-17-06-02-02` Car seats — infant
+      - NO `prop-cat-17-06-02-03` Car seats — spare part
+    - NO `prop-cat-17-06-03` Carriers
+      - NO `prop-cat-17-06-03-01` Carriers — newborn
+      - NO `prop-cat-17-06-03-02` Carriers — infant
+      - NO `prop-cat-17-06-03-03` Carriers — spare part
+    - NO `prop-cat-17-06-04` Rain covers
+      - NO `prop-cat-17-06-04-01` Rain covers — newborn
+      - NO `prop-cat-17-06-04-02` Rain covers — infant
+      - NO `prop-cat-17-06-04-03` Rain covers — spare part
+  - PARTIAL `cat-17-07` Sicherheit
+    - PARTIAL `cat-17-07-01` Standart
+    - PARTIAL `cat-17-07-02` Premium
+    - PARTIAL `cat-17-07-03` Setler
+    - PARTIAL `cat-17-07-04` Zubehör
+    - NO `prop-cat-17-07-01` Baby monitors
+      - NO `prop-cat-17-07-01-01` Baby monitors — newborn
+      - NO `prop-cat-17-07-01-02` Baby monitors — infant
+      - NO `prop-cat-17-07-01-03` Baby monitors — spare part
+    - NO `prop-cat-17-07-02` Safety gates
+      - NO `prop-cat-17-07-02-01` Safety gates — newborn
+      - NO `prop-cat-17-07-02-02` Safety gates — infant
+      - NO `prop-cat-17-07-02-03` Safety gates — spare part
+    - NO `prop-cat-17-07-03` Corner guards
+      - NO `prop-cat-17-07-03-01` Corner guards — newborn
+      - NO `prop-cat-17-07-03-02` Corner guards — infant
+      - NO `prop-cat-17-07-03-03` Corner guards — spare part
+    - NO `prop-cat-17-07-04` Socket covers
+      - NO `prop-cat-17-07-04-01` Socket covers — newborn
+      - NO `prop-cat-17-07-04-02` Socket covers — infant
+      - NO `prop-cat-17-07-04-03` Socket covers — spare part
+  - PARTIAL `cat-17-08` Mutter Produkte
+    - PARTIAL `cat-17-08-01` Standart
+    - PARTIAL `cat-17-08-02` Premium
+    - PARTIAL `cat-17-08-03` Setler
+    - PARTIAL `cat-17-08-04` Zubehör
+    - NO `prop-cat-17-08-01` Nursing pads
+      - NO `prop-cat-17-08-01-01` Nursing pads — newborn
+      - NO `prop-cat-17-08-01-02` Nursing pads — infant
+      - NO `prop-cat-17-08-01-03` Nursing pads — spare part
+    - NO `prop-cat-17-08-02` Breast pumps
+      - NO `prop-cat-17-08-02-01` Breast pumps — newborn
+      - NO `prop-cat-17-08-02-02` Breast pumps — infant
+      - NO `prop-cat-17-08-02-03` Breast pumps — spare part
+    - NO `prop-cat-17-08-03` Maternity belts
+      - NO `prop-cat-17-08-03-01` Maternity belts — newborn
+      - NO `prop-cat-17-08-03-02` Maternity belts — infant
+      - NO `prop-cat-17-08-03-03` Maternity belts — spare part
+    - NO `prop-cat-17-08-04` Nursing pillows
+      - NO `prop-cat-17-08-04-01` Nursing pillows — newborn
+      - NO `prop-cat-17-08-04-02` Nursing pillows — infant
+      - NO `prop-cat-17-08-04-03` Nursing pillows — spare part
+- YES `cat-18` Spielzeug & Spiele
+  - PARTIAL `cat-18-01` Lern Spielzeug
+    - PARTIAL `cat-18-01-01` Standart
+    - PARTIAL `cat-18-01-02` Premium
+    - PARTIAL `cat-18-01-03` Setler
+    - PARTIAL `cat-18-01-04` Zubehör
+    - NO `prop-cat-18-01-01` Building blocks
+      - NO `prop-cat-18-01-01-01` Building blocks — age 0 to 3
+      - NO `prop-cat-18-01-01-02` Building blocks — age 3 to 6
+      - NO `prop-cat-18-01-01-03` Building blocks — age 6 and up
+    - NO `prop-cat-18-01-02` Shape sorters
+      - NO `prop-cat-18-01-02-01` Shape sorters — age 0 to 3
+      - NO `prop-cat-18-01-02-02` Shape sorters — age 3 to 6
+      - NO `prop-cat-18-01-02-03` Shape sorters — age 6 and up
+    - NO `prop-cat-18-01-03` Learning tablets
+      - NO `prop-cat-18-01-03-01` Learning tablets — age 0 to 3
+      - NO `prop-cat-18-01-03-02` Learning tablets — age 3 to 6
+      - NO `prop-cat-18-01-03-03` Learning tablets — age 6 and up
+    - NO `prop-cat-18-01-04` Counting sets
+      - NO `prop-cat-18-01-04-01` Counting sets — age 0 to 3
+      - NO `prop-cat-18-01-04-02` Counting sets — age 3 to 6
+      - NO `prop-cat-18-01-04-03` Counting sets — age 6 and up
+  - PARTIAL `cat-18-02` Baby Spielzeug
+    - PARTIAL `cat-18-02-01` Standart
+    - PARTIAL `cat-18-02-02` Premium
+    - PARTIAL `cat-18-02-03` Setler
+    - PARTIAL `cat-18-02-04` Zubehör
+    - NO `prop-cat-18-02-01` Soft toys
+      - NO `prop-cat-18-02-01-01` Soft toys — age 0 to 3
+      - NO `prop-cat-18-02-01-02` Soft toys — age 3 to 6
+      - NO `prop-cat-18-02-01-03` Soft toys — age 6 and up
+    - NO `prop-cat-18-02-02` Musical toys
+      - NO `prop-cat-18-02-02-01` Musical toys — age 0 to 3
+      - NO `prop-cat-18-02-02-02` Musical toys — age 3 to 6
+      - NO `prop-cat-18-02-02-03` Musical toys — age 6 and up
+    - NO `prop-cat-18-02-03` Bath toys
+      - NO `prop-cat-18-02-03-01` Bath toys — age 0 to 3
+      - NO `prop-cat-18-02-03-02` Bath toys — age 3 to 6
+      - NO `prop-cat-18-02-03-03` Bath toys — age 6 and up
+    - NO `prop-cat-18-02-04` Push toys
+      - NO `prop-cat-18-02-04-01` Push toys — age 0 to 3
+      - NO `prop-cat-18-02-04-02` Push toys — age 3 to 6
+      - NO `prop-cat-18-02-04-03` Push toys — age 6 and up
+  - PARTIAL `cat-18-03` Fahrzeug & Fernsteuer Spielzeug
+    - PARTIAL `cat-18-03-01` Standart
+    - PARTIAL `cat-18-03-02` Premium
+    - PARTIAL `cat-18-03-03` Setler
+    - PARTIAL `cat-18-03-04` Zubehör
+    - NO `prop-cat-18-03-01` Die-cast cars
+      - NO `prop-cat-18-03-01-01` Die-cast cars — age 0 to 3
+      - NO `prop-cat-18-03-01-02` Die-cast cars — age 3 to 6
+      - NO `prop-cat-18-03-01-03` Die-cast cars — age 6 and up
+    - NO `prop-cat-18-03-02` Remote cars
+      - NO `prop-cat-18-03-02-01` Remote cars — age 0 to 3
+      - NO `prop-cat-18-03-02-02` Remote cars — age 3 to 6
+      - NO `prop-cat-18-03-02-03` Remote cars — age 6 and up
+    - NO `prop-cat-18-03-03` Train sets
+      - NO `prop-cat-18-03-03-01` Train sets — age 0 to 3
+      - NO `prop-cat-18-03-03-02` Train sets — age 3 to 6
+      - NO `prop-cat-18-03-03-03` Train sets — age 6 and up
+    - NO `prop-cat-18-03-04` Tracks
+      - NO `prop-cat-18-03-04-01` Tracks — age 0 to 3
+      - NO `prop-cat-18-03-04-02` Tracks — age 3 to 6
+      - NO `prop-cat-18-03-04-03` Tracks — age 6 and up
+  - PARTIAL `cat-18-04` Puzzle
+    - PARTIAL `cat-18-04-01` Standart
+    - PARTIAL `cat-18-04-02` Premium
+    - PARTIAL `cat-18-04-03` Setler
+    - PARTIAL `cat-18-04-04` Zubehör
+    - NO `prop-cat-18-04-01` Jigsaw puzzles
+      - NO `prop-cat-18-04-01-01` Jigsaw puzzles — age 0 to 3
+      - NO `prop-cat-18-04-01-02` Jigsaw puzzles — age 3 to 6
+      - NO `prop-cat-18-04-01-03` Jigsaw puzzles — age 6 and up
+    - NO `prop-cat-18-04-02` Floor puzzles
+      - NO `prop-cat-18-04-02-01` Floor puzzles — age 0 to 3
+      - NO `prop-cat-18-04-02-02` Floor puzzles — age 3 to 6
+      - NO `prop-cat-18-04-02-03` Floor puzzles — age 6 and up
+    - NO `prop-cat-18-04-03` 3D puzzles
+      - NO `prop-cat-18-04-03-01` 3D puzzles — age 0 to 3
+      - NO `prop-cat-18-04-03-02` 3D puzzles — age 3 to 6
+      - NO `prop-cat-18-04-03-03` 3D puzzles — age 6 and up
+    - NO `prop-cat-18-04-04` Puzzle mats
+      - NO `prop-cat-18-04-04-01` Puzzle mats — age 0 to 3
+      - NO `prop-cat-18-04-04-02` Puzzle mats — age 3 to 6
+      - NO `prop-cat-18-04-04-03` Puzzle mats — age 6 and up
+  - PARTIAL `cat-18-05` Box Spiele
+    - PARTIAL `cat-18-05-01` Standart
+    - PARTIAL `cat-18-05-02` Premium
+    - PARTIAL `cat-18-05-03` Setler
+    - PARTIAL `cat-18-05-04` Zubehör
+    - NO `prop-cat-18-05-01` Board games
+      - NO `prop-cat-18-05-01-01` Board games — age 0 to 3
+      - NO `prop-cat-18-05-01-02` Board games — age 3 to 6
+      - NO `prop-cat-18-05-01-03` Board games — age 6 and up
+    - NO `prop-cat-18-05-02` Card games
+      - NO `prop-cat-18-05-02-01` Card games — age 0 to 3
+      - NO `prop-cat-18-05-02-02` Card games — age 3 to 6
+      - NO `prop-cat-18-05-02-03` Card games — age 6 and up
+    - NO `prop-cat-18-05-03` Dice games
+      - NO `prop-cat-18-05-03-01` Dice games — age 0 to 3
+      - NO `prop-cat-18-05-03-02` Dice games — age 3 to 6
+      - NO `prop-cat-18-05-03-03` Dice games — age 6 and up
+    - NO `prop-cat-18-05-04` Travel games
+      - NO `prop-cat-18-05-04-01` Travel games — age 0 to 3
+      - NO `prop-cat-18-05-04-02` Travel games — age 3 to 6
+      - NO `prop-cat-18-05-04-03` Travel games — age 6 and up
+  - PARTIAL `cat-18-06` Außen Raum Spielzeug
+    - PARTIAL `cat-18-06-01` Standart
+    - PARTIAL `cat-18-06-02` Premium
+    - PARTIAL `cat-18-06-03` Setler
+    - PARTIAL `cat-18-06-04` Zubehör
+    - NO `prop-cat-18-06-01` Ride-ons
+      - NO `prop-cat-18-06-01-01` Ride-ons — age 0 to 3
+      - NO `prop-cat-18-06-01-02` Ride-ons — age 3 to 6
+      - NO `prop-cat-18-06-01-03` Ride-ons — age 6 and up
+    - NO `prop-cat-18-06-02` Sand toys
+      - NO `prop-cat-18-06-02-01` Sand toys — age 0 to 3
+      - NO `prop-cat-18-06-02-02` Sand toys — age 3 to 6
+      - NO `prop-cat-18-06-02-03` Sand toys — age 6 and up
+    - NO `prop-cat-18-06-03` Balls
+      - NO `prop-cat-18-06-03-01` Balls — age 0 to 3
+      - NO `prop-cat-18-06-03-02` Balls — age 3 to 6
+      - NO `prop-cat-18-06-03-03` Balls — age 6 and up
+    - NO `prop-cat-18-06-04` Water tables
+      - NO `prop-cat-18-06-04-01` Water tables — age 0 to 3
+      - NO `prop-cat-18-06-04-02` Water tables — age 3 to 6
+      - NO `prop-cat-18-06-04-03` Water tables — age 6 and up
+  - PARTIAL `cat-18-07` Party & Feier
+    - PARTIAL `cat-18-07-01` Standart
+    - PARTIAL `cat-18-07-02` Premium
+    - PARTIAL `cat-18-07-03` Setler
+    - PARTIAL `cat-18-07-04` Zubehör
+    - NO `prop-cat-18-07-01` Party hats
+      - NO `prop-cat-18-07-01-01` Party hats — age 0 to 3
+      - NO `prop-cat-18-07-01-02` Party hats — age 3 to 6
+      - NO `prop-cat-18-07-01-03` Party hats — age 6 and up
+    - NO `prop-cat-18-07-02` Balloons
+      - NO `prop-cat-18-07-02-01` Balloons — age 0 to 3
+      - NO `prop-cat-18-07-02-02` Balloons — age 3 to 6
+      - NO `prop-cat-18-07-02-03` Balloons — age 6 and up
+    - NO `prop-cat-18-07-03` Tableware
+      - NO `prop-cat-18-07-03-01` Tableware — age 0 to 3
+      - NO `prop-cat-18-07-03-02` Tableware — age 3 to 6
+      - NO `prop-cat-18-07-03-03` Tableware — age 6 and up
+    - NO `prop-cat-18-07-04` Gift bags
+      - NO `prop-cat-18-07-04-01` Gift bags — age 0 to 3
+      - NO `prop-cat-18-07-04-02` Gift bags — age 3 to 6
+      - NO `prop-cat-18-07-04-03` Gift bags — age 6 and up
+- YES `cat-19` Hobby & Freizeit
+  - PARTIAL `cat-19-01` Hand Künste
+    - PARTIAL `cat-19-01-01` Standart
+    - PARTIAL `cat-19-01-02` Premium
+    - PARTIAL `cat-19-01-03` Setler
+    - PARTIAL `cat-19-01-04` Zubehör
+    - NO `prop-cat-19-01-01` Yarn
+      - NO `prop-cat-19-01-01-01` Yarn — starter kit
+      - NO `prop-cat-19-01-01-02` Yarn — refill material
+      - NO `prop-cat-19-01-01-03` Yarn — tool for the hobby
+    - NO `prop-cat-19-01-02` Embroidery floss
+      - NO `prop-cat-19-01-02-01` Embroidery floss — starter kit
+      - NO `prop-cat-19-01-02-02` Embroidery floss — refill material
+      - NO `prop-cat-19-01-02-03` Embroidery floss — tool for the hobby
+    - NO `prop-cat-19-01-03` Needles
+      - NO `prop-cat-19-01-03-01` Needles — starter kit
+      - NO `prop-cat-19-01-03-02` Needles — refill material
+      - NO `prop-cat-19-01-03-03` Needles — tool for the hobby
+    - NO `prop-cat-19-01-04` Fabric
+      - NO `prop-cat-19-01-04-01` Fabric — starter kit
+      - NO `prop-cat-19-01-04-02` Fabric — refill material
+      - NO `prop-cat-19-01-04-03` Fabric — tool for the hobby
+  - PARTIAL `cat-19-02` Modellbau
+    - PARTIAL `cat-19-02-01` Standart
+    - PARTIAL `cat-19-02-02` Premium
+    - PARTIAL `cat-19-02-03` Setler
+    - PARTIAL `cat-19-02-04` Zubehör
+    - NO `prop-cat-19-02-01` Model kits
+      - NO `prop-cat-19-02-01-01` Model kits — starter kit
+      - NO `prop-cat-19-02-01-02` Model kits — refill material
+      - NO `prop-cat-19-02-01-03` Model kits — tool for the hobby
+    - NO `prop-cat-19-02-02` Model paint
+      - NO `prop-cat-19-02-02-01` Model paint — starter kit
+      - NO `prop-cat-19-02-02-02` Model paint — refill material
+      - NO `prop-cat-19-02-02-03` Model paint — tool for the hobby
+    - NO `prop-cat-19-02-03` Adhesives
+      - NO `prop-cat-19-02-03-01` Adhesives — starter kit
+      - NO `prop-cat-19-02-03-02` Adhesives — refill material
+      - NO `prop-cat-19-02-03-03` Adhesives — tool for the hobby
+    - NO `prop-cat-19-02-04` Display cases
+      - NO `prop-cat-19-02-04-01` Display cases — starter kit
+      - NO `prop-cat-19-02-04-02` Display cases — refill material
+      - NO `prop-cat-19-02-04-03` Display cases — tool for the hobby
+  - PARTIAL `cat-19-03` Kollektion
+    - PARTIAL `cat-19-03-01` Standart
+    - PARTIAL `cat-19-03-02` Premium
+    - PARTIAL `cat-19-03-03` Setler
+    - PARTIAL `cat-19-03-04` Zubehör
+    - NO `prop-cat-19-03-01` Albums
+      - NO `prop-cat-19-03-01-01` Albums — starter kit
+      - NO `prop-cat-19-03-01-02` Albums — refill material
+      - NO `prop-cat-19-03-01-03` Albums — tool for the hobby
+    - NO `prop-cat-19-03-02` Sleeves
+      - NO `prop-cat-19-03-02-01` Sleeves — starter kit
+      - NO `prop-cat-19-03-02-02` Sleeves — refill material
+      - NO `prop-cat-19-03-02-03` Sleeves — tool for the hobby
+    - NO `prop-cat-19-03-03` Storage boxes
+      - NO `prop-cat-19-03-03-01` Storage boxes — starter kit
+      - NO `prop-cat-19-03-03-02` Storage boxes — refill material
+      - NO `prop-cat-19-03-03-03` Storage boxes — tool for the hobby
+    - NO `prop-cat-19-03-04` Magnifiers
+      - NO `prop-cat-19-03-04-01` Magnifiers — starter kit
+      - NO `prop-cat-19-03-04-02` Magnifiers — refill material
+      - NO `prop-cat-19-03-04-03` Magnifiers — tool for the hobby
+  - PARTIAL `cat-19-04` Musik Zubehör
+    - PARTIAL `cat-19-04-01` Standart
+    - PARTIAL `cat-19-04-02` Premium
+    - PARTIAL `cat-19-04-03` Setler
+    - PARTIAL `cat-19-04-04` Zubehör
+    - NO `prop-cat-19-04-01` Instrument stands
+      - NO `prop-cat-19-04-01-01` Instrument stands — starter kit
+      - NO `prop-cat-19-04-01-02` Instrument stands — refill material
+      - NO `prop-cat-19-04-01-03` Instrument stands — tool for the hobby
+    - NO `prop-cat-19-04-02` Tuners
+      - NO `prop-cat-19-04-02-01` Tuners — starter kit
+      - NO `prop-cat-19-04-02-02` Tuners — refill material
+      - NO `prop-cat-19-04-02-03` Tuners — tool for the hobby
+    - NO `prop-cat-19-04-03` Picks
+      - NO `prop-cat-19-04-03-01` Picks — starter kit
+      - NO `prop-cat-19-04-03-02` Picks — refill material
+      - NO `prop-cat-19-04-03-03` Picks — tool for the hobby
+    - NO `prop-cat-19-04-04` Music stands
+      - NO `prop-cat-19-04-04-01` Music stands — starter kit
+      - NO `prop-cat-19-04-04-02` Music stands — refill material
+      - NO `prop-cat-19-04-04-03` Music stands — tool for the hobby
+  - PARTIAL `cat-19-05` Puzzle
+    - PARTIAL `cat-19-05-01` Standart
+    - PARTIAL `cat-19-05-02` Premium
+    - PARTIAL `cat-19-05-03` Setler
+    - PARTIAL `cat-19-05-04` Zubehör
+    - NO `prop-cat-19-05-01` Adult jigsaws
+      - NO `prop-cat-19-05-01-01` Adult jigsaws — starter kit
+      - NO `prop-cat-19-05-01-02` Adult jigsaws — refill material
+      - NO `prop-cat-19-05-01-03` Adult jigsaws — tool for the hobby
+    - NO `prop-cat-19-05-02` Wooden puzzles
+      - NO `prop-cat-19-05-02-01` Wooden puzzles — starter kit
+      - NO `prop-cat-19-05-02-02` Wooden puzzles — refill material
+      - NO `prop-cat-19-05-02-03` Wooden puzzles — tool for the hobby
+    - NO `prop-cat-19-05-03` Puzzle glue
+      - NO `prop-cat-19-05-03-01` Puzzle glue — starter kit
+      - NO `prop-cat-19-05-03-02` Puzzle glue — refill material
+      - NO `prop-cat-19-05-03-03` Puzzle glue — tool for the hobby
+    - NO `prop-cat-19-05-04` Puzzle boards
+      - NO `prop-cat-19-05-04-01` Puzzle boards — starter kit
+      - NO `prop-cat-19-05-04-02` Puzzle boards — refill material
+      - NO `prop-cat-19-05-04-03` Puzzle boards — tool for the hobby
+  - PARTIAL `cat-19-06` Tisch Spiele
+    - PARTIAL `cat-19-06-01` Standart
+    - PARTIAL `cat-19-06-02` Premium
+    - PARTIAL `cat-19-06-03` Setler
+    - PARTIAL `cat-19-06-04` Zubehör
+    - NO `prop-cat-19-06-01` Strategy games
+      - NO `prop-cat-19-06-01-01` Strategy games — starter kit
+      - NO `prop-cat-19-06-01-02` Strategy games — refill material
+      - NO `prop-cat-19-06-01-03` Strategy games — tool for the hobby
+    - NO `prop-cat-19-06-02` Family games
+      - NO `prop-cat-19-06-02-01` Family games — starter kit
+      - NO `prop-cat-19-06-02-02` Family games — refill material
+      - NO `prop-cat-19-06-02-03` Family games — tool for the hobby
+    - NO `prop-cat-19-06-03` Chess sets
+      - NO `prop-cat-19-06-03-01` Chess sets — starter kit
+      - NO `prop-cat-19-06-03-02` Chess sets — refill material
+      - NO `prop-cat-19-06-03-03` Chess sets — tool for the hobby
+    - NO `prop-cat-19-06-04` Playing cards
+      - NO `prop-cat-19-06-04-01` Playing cards — starter kit
+      - NO `prop-cat-19-06-04-02` Playing cards — refill material
+      - NO `prop-cat-19-06-04-03` Playing cards — tool for the hobby
+  - PARTIAL `cat-19-07` Kendin Bau
+    - PARTIAL `cat-19-07-01` Standart
+    - PARTIAL `cat-19-07-02` Premium
+    - PARTIAL `cat-19-07-03` Setler
+    - PARTIAL `cat-19-07-04` Zubehör
+    - NO `prop-cat-19-07-01` Hand tools for craft
+      - NO `prop-cat-19-07-01-01` Hand tools for craft — starter kit
+      - NO `prop-cat-19-07-01-02` Hand tools for craft — refill material
+      - NO `prop-cat-19-07-01-03` Hand tools for craft — tool for the hobby
+    - NO `prop-cat-19-07-02` Measuring tools
+      - NO `prop-cat-19-07-02-01` Measuring tools — starter kit
+      - NO `prop-cat-19-07-02-02` Measuring tools — refill material
+      - NO `prop-cat-19-07-02-03` Measuring tools — tool for the hobby
+    - NO `prop-cat-19-07-03` Fasteners
+      - NO `prop-cat-19-07-03-01` Fasteners — starter kit
+      - NO `prop-cat-19-07-03-02` Fasteners — refill material
+      - NO `prop-cat-19-07-03-03` Fasteners — tool for the hobby
+    - NO `prop-cat-19-07-04` Safety gear
+      - NO `prop-cat-19-07-04-01` Safety gear — starter kit
+      - NO `prop-cat-19-07-04-02` Safety gear — refill material
+      - NO `prop-cat-19-07-04-03` Safety gear — tool for the hobby
+- YES `cat-20` Landwirtschaft & Agrar
+  - PARTIAL `cat-20-01` Stall Ausrüstung
+    - PARTIAL `cat-20-01-01` Alltag
+    - PARTIAL `cat-20-01-02` Premium
+    - PARTIAL `cat-20-01-03` Set
+    - PARTIAL `cat-20-01-04` Zubehör
+    - PARTIAL `cat-20-01-05` Organizer
+    - NO `prop-cat-20-01-01` Stable forks
+      - NO `prop-cat-20-01-01-01` Stable forks — yard equipment
+      - NO `prop-cat-20-01-01-02` Stable forks — spare part
+      - NO `prop-cat-20-01-01-03` Stable forks — consumable
+    - NO `prop-cat-20-01-02` Wheelbarrows
+      - NO `prop-cat-20-01-02-01` Wheelbarrows — yard equipment
+      - NO `prop-cat-20-01-02-02` Wheelbarrows — spare part
+      - NO `prop-cat-20-01-02-03` Wheelbarrows — consumable
+    - NO `prop-cat-20-01-03` Salt licks holders
+      - NO `prop-cat-20-01-03-01` Salt licks holders — yard equipment
+      - NO `prop-cat-20-01-03-02` Salt licks holders — spare part
+      - NO `prop-cat-20-01-03-03` Salt licks holders — consumable
+    - NO `prop-cat-20-01-04` Stable mats
+      - NO `prop-cat-20-01-04-01` Stable mats — yard equipment
+      - NO `prop-cat-20-01-04-02` Stable mats — spare part
+      - NO `prop-cat-20-01-04-03` Stable mats — consumable
+  - PARTIAL `cat-20-02` Farm Ausrüstung
+    - PARTIAL `cat-20-02-01` Alltag
+    - PARTIAL `cat-20-02-02` Premium
+    - PARTIAL `cat-20-02-03` Set
+    - PARTIAL `cat-20-02-04` Zubehör
+    - PARTIAL `cat-20-02-05` Organizer
+    - NO `prop-cat-20-02-01` Feed carts
+      - NO `prop-cat-20-02-01-01` Feed carts — yard equipment
+      - NO `prop-cat-20-02-01-02` Feed carts — spare part
+      - NO `prop-cat-20-02-01-03` Feed carts — consumable
+    - NO `prop-cat-20-02-02` Gates
+      - NO `prop-cat-20-02-02-01` Gates — yard equipment
+      - NO `prop-cat-20-02-02-02` Gates — spare part
+      - NO `prop-cat-20-02-02-03` Gates — consumable
+    - NO `prop-cat-20-02-03` Twine
+      - NO `prop-cat-20-02-03-01` Twine — yard equipment
+      - NO `prop-cat-20-02-03-02` Twine — spare part
+      - NO `prop-cat-20-02-03-03` Twine — consumable
+    - NO `prop-cat-20-02-04` Tarpaulins
+      - NO `prop-cat-20-02-04-01` Tarpaulins — yard equipment
+      - NO `prop-cat-20-02-04-02` Tarpaulins — spare part
+      - NO `prop-cat-20-02-04-03` Tarpaulins — consumable
+  - PARTIAL `cat-20-03` Tier Tränken
+    - PARTIAL `cat-20-03-01` Alltag
+    - PARTIAL `cat-20-03-02` Premium
+    - PARTIAL `cat-20-03-03` Set
+    - PARTIAL `cat-20-03-04` Zubehör
+    - PARTIAL `cat-20-03-05` Organizer
+    - NO `prop-cat-20-03-01` Float valves
+      - NO `prop-cat-20-03-01-01` Float valves — yard equipment
+      - NO `prop-cat-20-03-01-02` Float valves — spare part
+      - NO `prop-cat-20-03-01-03` Float valves — consumable
+    - NO `prop-cat-20-03-02` Troughs
+      - NO `prop-cat-20-03-02-01` Troughs — yard equipment
+      - NO `prop-cat-20-03-02-02` Troughs — spare part
+      - NO `prop-cat-20-03-02-03` Troughs — consumable
+    - NO `prop-cat-20-03-03` Nipple drinkers
+      - NO `prop-cat-20-03-03-01` Nipple drinkers — yard equipment
+      - NO `prop-cat-20-03-03-02` Nipple drinkers — spare part
+      - NO `prop-cat-20-03-03-03` Nipple drinkers — consumable
+    - NO `prop-cat-20-03-04` Heated drinkers
+      - NO `prop-cat-20-03-04-01` Heated drinkers — yard equipment
+      - NO `prop-cat-20-03-04-02` Heated drinkers — spare part
+      - NO `prop-cat-20-03-04-03` Heated drinkers — consumable
+  - PARTIAL `cat-20-04` Futterstellen
+    - PARTIAL `cat-20-04-01` Alltag
+    - PARTIAL `cat-20-04-02` Premium
+    - PARTIAL `cat-20-04-03` Set
+    - PARTIAL `cat-20-04-04` Zubehör
+    - PARTIAL `cat-20-04-05` Organizer
+    - NO `prop-cat-20-04-01` Hay racks
+      - NO `prop-cat-20-04-01-01` Hay racks — yard equipment
+      - NO `prop-cat-20-04-01-02` Hay racks — spare part
+      - NO `prop-cat-20-04-01-03` Hay racks — consumable
+    - NO `prop-cat-20-04-02` Feed bins
+      - NO `prop-cat-20-04-02-01` Feed bins — yard equipment
+      - NO `prop-cat-20-04-02-02` Feed bins — spare part
+      - NO `prop-cat-20-04-02-03` Feed bins — consumable
+    - NO `prop-cat-20-04-03` Poultry feeders
+      - NO `prop-cat-20-04-03-01` Poultry feeders — yard equipment
+      - NO `prop-cat-20-04-03-02` Poultry feeders — spare part
+      - NO `prop-cat-20-04-03-03` Poultry feeders — consumable
+    - NO `prop-cat-20-04-04` Creep feeders
+      - NO `prop-cat-20-04-04-01` Creep feeders — yard equipment
+      - NO `prop-cat-20-04-04-02` Creep feeders — spare part
+      - NO `prop-cat-20-04-04-03` Creep feeders — consumable
+  - PARTIAL `cat-20-05` Zaun & Käfig
+    - PARTIAL `cat-20-05-01` Alltag
+    - PARTIAL `cat-20-05-02` Premium
+    - PARTIAL `cat-20-05-03` Set
+    - PARTIAL `cat-20-05-04` Zubehör
+    - PARTIAL `cat-20-05-05` Organizer
+    - NO `prop-cat-20-05-01` Wire mesh
+      - NO `prop-cat-20-05-01-01` Wire mesh — yard equipment
+      - NO `prop-cat-20-05-01-02` Wire mesh — spare part
+      - NO `prop-cat-20-05-01-03` Wire mesh — consumable
+    - NO `prop-cat-20-05-02` Fence posts
+      - NO `prop-cat-20-05-02-01` Fence posts — yard equipment
+      - NO `prop-cat-20-05-02-02` Fence posts — spare part
+      - NO `prop-cat-20-05-02-03` Fence posts — consumable
+    - NO `prop-cat-20-05-03` Electric fence
+      - NO `prop-cat-20-05-03-01` Electric fence — yard equipment
+      - NO `prop-cat-20-05-03-02` Electric fence — spare part
+      - NO `prop-cat-20-05-03-03` Electric fence — consumable
+    - NO `prop-cat-20-05-04` Cage clips
+      - NO `prop-cat-20-05-04-01` Cage clips — yard equipment
+      - NO `prop-cat-20-05-04-02` Cage clips — spare part
+      - NO `prop-cat-20-05-04-03` Cage clips — consumable
+  - PARTIAL `cat-20-06` Tier Pflege Ausrüstung
+    - PARTIAL `cat-20-06-01` Alltag
+    - PARTIAL `cat-20-06-02` Premium
+    - PARTIAL `cat-20-06-03` Set
+    - PARTIAL `cat-20-06-04` Zubehör
+    - PARTIAL `cat-20-06-05` Organizer
+    - NO `prop-cat-20-06-01` Hoof tools
+      - NO `prop-cat-20-06-01-01` Hoof tools — yard equipment
+      - NO `prop-cat-20-06-01-02` Hoof tools — spare part
+      - NO `prop-cat-20-06-01-03` Hoof tools — consumable
+    - NO `prop-cat-20-06-02` Grooming brushes
+      - NO `prop-cat-20-06-02-01` Grooming brushes — yard equipment
+      - NO `prop-cat-20-06-02-02` Grooming brushes — spare part
+      - NO `prop-cat-20-06-02-03` Grooming brushes — consumable
+    - NO `prop-cat-20-06-03` Halters
+      - NO `prop-cat-20-06-03-01` Halters — yard equipment
+      - NO `prop-cat-20-06-03-02` Halters — spare part
+      - NO `prop-cat-20-06-03-03` Halters — consumable
+    - NO `prop-cat-20-06-04` Fly spray
+      - NO `prop-cat-20-06-04-01` Fly spray — yard equipment
+      - NO `prop-cat-20-06-04-02` Fly spray — spare part
+      - NO `prop-cat-20-06-04-03` Fly spray — consumable
+- YES `cat-21` Heimwerken, Bau & Konstruktion
+  - PARTIAL `cat-21-01` Bau Materialien
+    - PARTIAL `cat-21-01-01` Standart
+    - PARTIAL `cat-21-01-02` Premium
+    - PARTIAL `cat-21-01-03` Setler
+    - PARTIAL `cat-21-01-04` Zubehör
+    - NO `prop-cat-21-01-01` Cement
+      - NO `prop-cat-21-01-01-01` Cement — trade pack
+      - NO `prop-cat-21-01-01-02` Cement — interior use
+      - NO `prop-cat-21-01-01-03` Cement — exterior use
+    - NO `prop-cat-21-01-02` Mortar
+      - NO `prop-cat-21-01-02-01` Mortar — trade pack
+      - NO `prop-cat-21-01-02-02` Mortar — interior use
+      - NO `prop-cat-21-01-02-03` Mortar — exterior use
+    - NO `prop-cat-21-01-03` Plasterboard
+      - NO `prop-cat-21-01-03-01` Plasterboard — trade pack
+      - NO `prop-cat-21-01-03-02` Plasterboard — interior use
+      - NO `prop-cat-21-01-03-03` Plasterboard — exterior use
+    - NO `prop-cat-21-01-04` Bricks
+      - NO `prop-cat-21-01-04-01` Bricks — trade pack
+      - NO `prop-cat-21-01-04-02` Bricks — interior use
+      - NO `prop-cat-21-01-04-03` Bricks — exterior use
+  - PARTIAL `cat-21-02` Isolierung
+    - PARTIAL `cat-21-02-01` Standart
+    - PARTIAL `cat-21-02-02` Premium
+    - PARTIAL `cat-21-02-03` Setler
+    - PARTIAL `cat-21-02-04` Zubehör
+    - NO `prop-cat-21-02-01` Mineral wool
+      - NO `prop-cat-21-02-01-01` Mineral wool — trade pack
+      - NO `prop-cat-21-02-01-02` Mineral wool — interior use
+      - NO `prop-cat-21-02-01-03` Mineral wool — exterior use
+    - NO `prop-cat-21-02-02` Insulation boards
+      - NO `prop-cat-21-02-02-01` Insulation boards — trade pack
+      - NO `prop-cat-21-02-02-02` Insulation boards — interior use
+      - NO `prop-cat-21-02-02-03` Insulation boards — exterior use
+    - NO `prop-cat-21-02-03` Vapor barrier
+      - NO `prop-cat-21-02-03-01` Vapor barrier — trade pack
+      - NO `prop-cat-21-02-03-02` Vapor barrier — interior use
+      - NO `prop-cat-21-02-03-03` Vapor barrier — exterior use
+    - NO `prop-cat-21-02-04` Sealing tape
+      - NO `prop-cat-21-02-04-01` Sealing tape — trade pack
+      - NO `prop-cat-21-02-04-02` Sealing tape — interior use
+      - NO `prop-cat-21-02-04-03` Sealing tape — exterior use
+  - PARTIAL `cat-21-03` Farbe & Putz
+    - PARTIAL `cat-21-03-01` Standart
+    - PARTIAL `cat-21-03-02` Premium
+    - PARTIAL `cat-21-03-03` Setler
+    - PARTIAL `cat-21-03-04` Zubehör
+    - NO `prop-cat-21-03-01` Interior paint
+      - NO `prop-cat-21-03-01-01` Interior paint — trade pack
+      - NO `prop-cat-21-03-01-02` Interior paint — interior use
+      - NO `prop-cat-21-03-01-03` Interior paint — exterior use
+    - NO `prop-cat-21-03-02` Exterior paint
+      - NO `prop-cat-21-03-02-01` Exterior paint — trade pack
+      - NO `prop-cat-21-03-02-02` Exterior paint — interior use
+      - NO `prop-cat-21-03-02-03` Exterior paint — exterior use
+    - NO `prop-cat-21-03-03` Primers
+      - NO `prop-cat-21-03-03-01` Primers — trade pack
+      - NO `prop-cat-21-03-03-02` Primers — interior use
+      - NO `prop-cat-21-03-03-03` Primers — exterior use
+    - NO `prop-cat-21-03-04` Fillers
+      - NO `prop-cat-21-03-04-01` Fillers — trade pack
+      - NO `prop-cat-21-03-04-02` Fillers — interior use
+      - NO `prop-cat-21-03-04-03` Fillers — exterior use
+  - PARTIAL `cat-21-04` Klebstoffe
+    - PARTIAL `cat-21-04-01` Standart
+    - PARTIAL `cat-21-04-02` Premium
+    - PARTIAL `cat-21-04-03` Setler
+    - PARTIAL `cat-21-04-04` Zubehör
+    - NO `prop-cat-21-04-01` Construction adhesive
+      - NO `prop-cat-21-04-01-01` Construction adhesive — trade pack
+      - NO `prop-cat-21-04-01-02` Construction adhesive — interior use
+      - NO `prop-cat-21-04-01-03` Construction adhesive — exterior use
+    - NO `prop-cat-21-04-02` Tile adhesive
+      - NO `prop-cat-21-04-02-01` Tile adhesive — trade pack
+      - NO `prop-cat-21-04-02-02` Tile adhesive — interior use
+      - NO `prop-cat-21-04-02-03` Tile adhesive — exterior use
+    - NO `prop-cat-21-04-03` Wood glue
+      - NO `prop-cat-21-04-03-01` Wood glue — trade pack
+      - NO `prop-cat-21-04-03-02` Wood glue — interior use
+      - NO `prop-cat-21-04-03-03` Wood glue — exterior use
+    - NO `prop-cat-21-04-04` Sealant
+      - NO `prop-cat-21-04-04-01` Sealant — trade pack
+      - NO `prop-cat-21-04-04-02` Sealant — interior use
+      - NO `prop-cat-21-04-04-03` Sealant — exterior use
+  - PARTIAL `cat-21-05` Dach & Rinne
+    - PARTIAL `cat-21-05-01` Standart
+    - PARTIAL `cat-21-05-02` Premium
+    - PARTIAL `cat-21-05-03` Setler
+    - PARTIAL `cat-21-05-04` Zubehör
+    - NO `prop-cat-21-05-01` Roof tiles
+      - NO `prop-cat-21-05-01-01` Roof tiles — trade pack
+      - NO `prop-cat-21-05-01-02` Roof tiles — interior use
+      - NO `prop-cat-21-05-01-03` Roof tiles — exterior use
+    - NO `prop-cat-21-05-02` Gutters
+      - NO `prop-cat-21-05-02-01` Gutters — trade pack
+      - NO `prop-cat-21-05-02-02` Gutters — interior use
+      - NO `prop-cat-21-05-02-03` Gutters — exterior use
+    - NO `prop-cat-21-05-03` Downpipes
+      - NO `prop-cat-21-05-03-01` Downpipes — trade pack
+      - NO `prop-cat-21-05-03-02` Downpipes — interior use
+      - NO `prop-cat-21-05-03-03` Downpipes — exterior use
+    - NO `prop-cat-21-05-04` Flashing
+      - NO `prop-cat-21-05-04-01` Flashing — trade pack
+      - NO `prop-cat-21-05-04-02` Flashing — interior use
+      - NO `prop-cat-21-05-04-03` Flashing — exterior use
+  - PARTIAL `cat-21-06` Tür & Fenster Zubehör
+    - PARTIAL `cat-21-06-01` Standart
+    - PARTIAL `cat-21-06-02` Premium
+    - PARTIAL `cat-21-06-03` Setler
+    - PARTIAL `cat-21-06-04` Zubehör
+    - NO `prop-cat-21-06-01` Door handles
+      - NO `prop-cat-21-06-01-01` Door handles — trade pack
+      - NO `prop-cat-21-06-01-02` Door handles — interior use
+      - NO `prop-cat-21-06-01-03` Door handles — exterior use
+    - NO `prop-cat-21-06-02` Hinges
+      - NO `prop-cat-21-06-02-01` Hinges — trade pack
+      - NO `prop-cat-21-06-02-02` Hinges — interior use
+      - NO `prop-cat-21-06-02-03` Hinges — exterior use
+    - NO `prop-cat-21-06-03` Window seals
+      - NO `prop-cat-21-06-03-01` Window seals — trade pack
+      - NO `prop-cat-21-06-03-02` Window seals — interior use
+      - NO `prop-cat-21-06-03-03` Window seals — exterior use
+    - NO `prop-cat-21-06-04` Locks
+      - NO `prop-cat-21-06-04-01` Locks — trade pack
+      - NO `prop-cat-21-06-04-02` Locks — interior use
+      - NO `prop-cat-21-06-04-03` Locks — exterior use
+  - PARTIAL `cat-21-07` Montage Produkte
+    - PARTIAL `cat-21-07-01` Standart
+    - PARTIAL `cat-21-07-02` Premium
+    - PARTIAL `cat-21-07-03` Setler
+    - PARTIAL `cat-21-07-04` Zubehör
+    - NO `prop-cat-21-07-01` Anchors
+      - NO `prop-cat-21-07-01-01` Anchors — trade pack
+      - NO `prop-cat-21-07-01-02` Anchors — interior use
+      - NO `prop-cat-21-07-01-03` Anchors — exterior use
+    - NO `prop-cat-21-07-02` Screws
+      - NO `prop-cat-21-07-02-01` Screws — trade pack
+      - NO `prop-cat-21-07-02-02` Screws — interior use
+      - NO `prop-cat-21-07-02-03` Screws — exterior use
+    - NO `prop-cat-21-07-03` Brackets
+      - NO `prop-cat-21-07-03-01` Brackets — trade pack
+      - NO `prop-cat-21-07-03-02` Brackets — interior use
+      - NO `prop-cat-21-07-03-03` Brackets — exterior use
+    - NO `prop-cat-21-07-04` Assembly kits
+      - NO `prop-cat-21-07-04-01` Assembly kits — trade pack
+      - NO `prop-cat-21-07-04-02` Assembly kits — interior use
+      - NO `prop-cat-21-07-04-03` Assembly kits — exterior use
+- YES `cat-22` Beleuchtung & Lampen
+  - YES `cat-22-01` LED Beleuchtung
+    - YES `cat-22-01-01` LED Ampul
+      - NO `prop-cat-22-01-01-01` LED Ampul — indoor
+      - NO `prop-cat-22-01-01-02` LED Ampul — outdoor rated
+      - NO `prop-cat-22-01-01-03` LED Ampul — install spare
+    - YES `cat-22-01-02` LED Panel
+      - NO `prop-cat-22-01-02-01` LED Panel — indoor
+      - NO `prop-cat-22-01-02-02` LED Panel — outdoor rated
+      - NO `prop-cat-22-01-02-03` LED Panel — install spare
+    - YES `cat-22-01-03` Led Serit
+      - NO `prop-cat-22-01-03-01` Led Serit — indoor
+      - NO `prop-cat-22-01-03-02` Led Serit — outdoor rated
+      - NO `prop-cat-22-01-03-03` Led Serit — install spare
+    - YES `cat-22-01-04` Spot
+      - NO `prop-cat-22-01-04-01` Spot — indoor
+      - NO `prop-cat-22-01-04-02` Spot — outdoor rated
+      - NO `prop-cat-22-01-04-03` Spot — install spare
+    - YES `cat-22-01-05` Projektör
+      - NO `prop-cat-22-01-05-01` Projektör — indoor
+      - NO `prop-cat-22-01-05-02` Projektör — outdoor rated
+      - NO `prop-cat-22-01-05-03` Projektör — install spare
+  - YES `cat-22-02` Glühbirnen
+    - YES `cat-22-02-01` LED
+      - NO `prop-cat-22-02-01-01` LED — indoor
+      - NO `prop-cat-22-02-01-02` LED — outdoor rated
+      - NO `prop-cat-22-02-01-03` LED — install spare
+    - YES `cat-22-02-02` Halojen
+      - NO `prop-cat-22-02-02-01` Halojen — indoor
+      - NO `prop-cat-22-02-02-02` Halojen — outdoor rated
+      - NO `prop-cat-22-02-02-03` Halojen — install spare
+    - YES `cat-22-02-03` E27
+      - NO `prop-cat-22-02-03-01` E27 — indoor
+      - NO `prop-cat-22-02-03-02` E27 — outdoor rated
+      - NO `prop-cat-22-02-03-03` E27 — install spare
+    - YES `cat-22-02-04` E14
+      - NO `prop-cat-22-02-04-01` E14 — indoor
+      - NO `prop-cat-22-02-04-02` E14 — outdoor rated
+      - NO `prop-cat-22-02-04-03` E14 — install spare
+    - YES `cat-22-02-05` GU10
+      - NO `prop-cat-22-02-05-01` GU10 — indoor
+      - NO `prop-cat-22-02-05-02` GU10 — outdoor rated
+      - NO `prop-cat-22-02-05-03` GU10 — install spare
+    - YES `cat-22-02-06` Smart Ampul
+      - NO `prop-cat-22-02-06-01` Smart Ampul — indoor
+      - NO `prop-cat-22-02-06-02` Smart Ampul — outdoor rated
+      - NO `prop-cat-22-02-06-03` Smart Ampul — install spare
+  - PARTIAL `cat-22-03` Steckdose & Schlüssel
+    - PARTIAL `cat-22-03-01` Standart
+    - PARTIAL `cat-22-03-02` Premium
+    - PARTIAL `cat-22-03-03` Setler
+    - PARTIAL `cat-22-03-04` Zubehör
+    - NO `prop-cat-22-03-01` Wall sockets
+      - NO `prop-cat-22-03-01-01` Wall sockets — indoor
+      - NO `prop-cat-22-03-01-02` Wall sockets — outdoor rated
+      - NO `prop-cat-22-03-01-03` Wall sockets — install spare
+    - NO `prop-cat-22-03-02` Light switches
+      - NO `prop-cat-22-03-02-01` Light switches — indoor
+      - NO `prop-cat-22-03-02-02` Light switches — outdoor rated
+      - NO `prop-cat-22-03-02-03` Light switches — install spare
+    - NO `prop-cat-22-03-03` Junction boxes
+      - NO `prop-cat-22-03-03-01` Junction boxes — indoor
+      - NO `prop-cat-22-03-03-02` Junction boxes — outdoor rated
+      - NO `prop-cat-22-03-03-03` Junction boxes — install spare
+    - NO `prop-cat-22-03-04` Surface trunking
+      - NO `prop-cat-22-03-04-01` Surface trunking — indoor
+      - NO `prop-cat-22-03-04-02` Surface trunking — outdoor rated
+      - NO `prop-cat-22-03-04-03` Surface trunking — install spare
+  - YES `cat-22-04` Kabel
+    - YES `cat-22-04-01` Elektrik Kablosu
+      - NO `prop-cat-22-04-01-01` Elektrik Kablosu — indoor
+      - NO `prop-cat-22-04-01-02` Elektrik Kablosu — outdoor rated
+      - NO `prop-cat-22-04-01-03` Elektrik Kablosu — install spare
+    - YES `cat-22-04-02` Kablo Makaras
+      - NO `prop-cat-22-04-02-01` Kablo Makaras — indoor
+      - NO `prop-cat-22-04-02-02` Kablo Makaras — outdoor rated
+      - NO `prop-cat-22-04-02-03` Kablo Makaras — install spare
+    - YES `cat-22-04-03` Data Kablosu
+      - NO `prop-cat-22-04-03-01` Data Kablosu — indoor
+      - NO `prop-cat-22-04-03-02` Data Kablosu — outdoor rated
+      - NO `prop-cat-22-04-03-03` Data Kablosu — install spare
+    - YES `cat-22-04-04` Hoparlör Kablosu
+      - NO `prop-cat-22-04-04-01` Hoparlör Kablosu — indoor
+      - NO `prop-cat-22-04-04-02` Hoparlör Kablosu — outdoor rated
+      - NO `prop-cat-22-04-04-03` Hoparlör Kablosu — install spare
+  - YES `cat-22-05` Verlängerung Kabel
+    - YES `cat-22-05-01` 3'lü
+      - NO `prop-cat-22-05-01-01` 3'lü — indoor
+      - NO `prop-cat-22-05-01-02` 3'lü — outdoor rated
+      - NO `prop-cat-22-05-01-03` 3'lü — install spare
+    - YES `cat-22-05-02` 5'li
+      - NO `prop-cat-22-05-02-01` 5'li — indoor
+      - NO `prop-cat-22-05-02-02` 5'li — outdoor rated
+      - NO `prop-cat-22-05-02-03` 5'li — install spare
+    - YES `cat-22-05-03` 10'lu
+      - NO `prop-cat-22-05-03-01` 10'lu — indoor
+      - NO `prop-cat-22-05-03-02` 10'lu — outdoor rated
+      - NO `prop-cat-22-05-03-03` 10'lu — install spare
+    - YES `cat-22-05-04` Makara
+      - NO `prop-cat-22-05-04-01` Makara — indoor
+      - NO `prop-cat-22-05-04-02` Makara — outdoor rated
+      - NO `prop-cat-22-05-04-03` Makara — install spare
+    - YES `cat-22-05-05` Garten
+      - NO `prop-cat-22-05-05-01` Garten — indoor
+      - NO `prop-cat-22-05-05-02` Garten — outdoor rated
+      - NO `prop-cat-22-05-05-03` Garten — install spare
+  - PARTIAL `cat-22-06` Sicherung & Schutz
+    - PARTIAL `cat-22-06-01` Standart
+    - PARTIAL `cat-22-06-02` Premium
+    - PARTIAL `cat-22-06-03` Setler
+    - PARTIAL `cat-22-06-04` Zubehör
+    - NO `prop-cat-22-06-01` Circuit breakers
+      - NO `prop-cat-22-06-01-01` Circuit breakers — indoor
+      - NO `prop-cat-22-06-01-02` Circuit breakers — outdoor rated
+      - NO `prop-cat-22-06-01-03` Circuit breakers — install spare
+    - NO `prop-cat-22-06-02` RCDs
+      - NO `prop-cat-22-06-02-01` RCDs — indoor
+      - NO `prop-cat-22-06-02-02` RCDs — outdoor rated
+      - NO `prop-cat-22-06-02-03` RCDs — install spare
+    - NO `prop-cat-22-06-03` Fuse links
+      - NO `prop-cat-22-06-03-01` Fuse links — indoor
+      - NO `prop-cat-22-06-03-02` Fuse links — outdoor rated
+      - NO `prop-cat-22-06-03-03` Fuse links — install spare
+    - NO `prop-cat-22-06-04` Distribution boards
+      - NO `prop-cat-22-06-04-01` Distribution boards — indoor
+      - NO `prop-cat-22-06-04-02` Distribution boards — outdoor rated
+      - NO `prop-cat-22-06-04-03` Distribution boards — install spare
+  - PARTIAL `cat-22-07` Außen Raum Beleuchtung
+    - PARTIAL `cat-22-07-01` Standart
+    - PARTIAL `cat-22-07-02` Premium
+    - PARTIAL `cat-22-07-03` Setler
+    - PARTIAL `cat-22-07-04` Zubehör
+    - NO `prop-cat-22-07-01` Floodlights
+      - NO `prop-cat-22-07-01-01` Floodlights — indoor
+      - NO `prop-cat-22-07-01-02` Floodlights — outdoor rated
+      - NO `prop-cat-22-07-01-03` Floodlights — install spare
+    - NO `prop-cat-22-07-02` Bollard lights
+      - NO `prop-cat-22-07-02-01` Bollard lights — indoor
+      - NO `prop-cat-22-07-02-02` Bollard lights — outdoor rated
+      - NO `prop-cat-22-07-02-03` Bollard lights — install spare
+    - NO `prop-cat-22-07-03` Garden spikes
+      - NO `prop-cat-22-07-03-01` Garden spikes — indoor
+      - NO `prop-cat-22-07-03-02` Garden spikes — outdoor rated
+      - NO `prop-cat-22-07-03-03` Garden spikes — install spare
+    - NO `prop-cat-22-07-04` Outdoor wall lights
+      - NO `prop-cat-22-07-04-01` Outdoor wall lights — indoor
+      - NO `prop-cat-22-07-04-02` Outdoor wall lights — outdoor rated
+      - NO `prop-cat-22-07-04-03` Outdoor wall lights — install spare
+- YES `cat-23` Wasser, Heizung & Sanitär
+  - PARTIAL `cat-23-01` Wasser Tanks
+    - PARTIAL `cat-23-01-01` Standart
+    - PARTIAL `cat-23-01-02` Premium
+    - PARTIAL `cat-23-01-03` Setler
+    - PARTIAL `cat-23-01-04` Zubehör
+    - NO `prop-cat-23-01-01` Storage tanks
+      - NO `prop-cat-23-01-01-01` Storage tanks — domestic bore
+      - NO `prop-cat-23-01-01-02` Storage tanks — spare seal kit
+      - NO `prop-cat-23-01-01-03` Storage tanks — professional valve
+    - NO `prop-cat-23-01-02` Tank fittings
+      - NO `prop-cat-23-01-02-01` Tank fittings — domestic bore
+      - NO `prop-cat-23-01-02-02` Tank fittings — spare seal kit
+      - NO `prop-cat-23-01-02-03` Tank fittings — professional valve
+    - NO `prop-cat-23-01-03` Level indicators
+      - NO `prop-cat-23-01-03-01` Level indicators — domestic bore
+      - NO `prop-cat-23-01-03-02` Level indicators — spare seal kit
+      - NO `prop-cat-23-01-03-03` Level indicators — professional valve
+    - NO `prop-cat-23-01-04` Tank covers
+      - NO `prop-cat-23-01-04-01` Tank covers — domestic bore
+      - NO `prop-cat-23-01-04-02` Tank covers — spare seal kit
+      - NO `prop-cat-23-01-04-03` Tank covers — professional valve
+  - PARTIAL `cat-23-02` Pumpe
+    - PARTIAL `cat-23-02-01` Standart
+    - PARTIAL `cat-23-02-02` Premium
+    - PARTIAL `cat-23-02-03` Setler
+    - PARTIAL `cat-23-02-04` Zubehör
+    - NO `prop-cat-23-02-01` Domestic pumps
+      - NO `prop-cat-23-02-01-01` Domestic pumps — domestic bore
+      - NO `prop-cat-23-02-01-02` Domestic pumps — spare seal kit
+      - NO `prop-cat-23-02-01-03` Domestic pumps — professional valve
+    - NO `prop-cat-23-02-02` Submersible pumps
+      - NO `prop-cat-23-02-02-01` Submersible pumps — domestic bore
+      - NO `prop-cat-23-02-02-02` Submersible pumps — spare seal kit
+      - NO `prop-cat-23-02-02-03` Submersible pumps — professional valve
+    - NO `prop-cat-23-02-03` Circulation pumps
+      - NO `prop-cat-23-02-03-01` Circulation pumps — domestic bore
+      - NO `prop-cat-23-02-03-02` Circulation pumps — spare seal kit
+      - NO `prop-cat-23-02-03-03` Circulation pumps — professional valve
+    - NO `prop-cat-23-02-04` Pump seals
+      - NO `prop-cat-23-02-04-01` Pump seals — domestic bore
+      - NO `prop-cat-23-02-04-02` Pump seals — spare seal kit
+      - NO `prop-cat-23-02-04-03` Pump seals — professional valve
+  - PARTIAL `cat-23-03` Hahn & Ventil
+    - PARTIAL `cat-23-03-01` Standart
+    - PARTIAL `cat-23-03-02` Premium
+    - PARTIAL `cat-23-03-03` Setler
+    - PARTIAL `cat-23-03-04` Zubehör
+    - NO `prop-cat-23-03-01` Basin taps
+      - NO `prop-cat-23-03-01-01` Basin taps — domestic bore
+      - NO `prop-cat-23-03-01-02` Basin taps — spare seal kit
+      - NO `prop-cat-23-03-01-03` Basin taps — professional valve
+    - NO `prop-cat-23-03-02` Kitchen taps
+      - NO `prop-cat-23-03-02-01` Kitchen taps — domestic bore
+      - NO `prop-cat-23-03-02-02` Kitchen taps — spare seal kit
+      - NO `prop-cat-23-03-02-03` Kitchen taps — professional valve
+    - NO `prop-cat-23-03-03` Valves
+      - NO `prop-cat-23-03-03-01` Valves — domestic bore
+      - NO `prop-cat-23-03-03-02` Valves — spare seal kit
+      - NO `prop-cat-23-03-03-03` Valves — professional valve
+    - NO `prop-cat-23-03-04` Check valves
+      - NO `prop-cat-23-03-04-01` Check valves — domestic bore
+      - NO `prop-cat-23-03-04-02` Check valves — spare seal kit
+      - NO `prop-cat-23-03-04-03` Check valves — professional valve
+  - PARTIAL `cat-23-04` Rohr & Anschluss
+    - PARTIAL `cat-23-04-01` Standart
+    - PARTIAL `cat-23-04-02` Premium
+    - PARTIAL `cat-23-04-03` Setler
+    - PARTIAL `cat-23-04-04` Zubehör
+    - NO `prop-cat-23-04-01` Pipes
+      - NO `prop-cat-23-04-01-01` Pipes — domestic bore
+      - NO `prop-cat-23-04-01-02` Pipes — spare seal kit
+      - NO `prop-cat-23-04-01-03` Pipes — professional valve
+    - NO `prop-cat-23-04-02` Fittings
+      - NO `prop-cat-23-04-02-01` Fittings — domestic bore
+      - NO `prop-cat-23-04-02-02` Fittings — spare seal kit
+      - NO `prop-cat-23-04-02-03` Fittings — professional valve
+    - NO `prop-cat-23-04-03` Pipe insulation
+      - NO `prop-cat-23-04-03-01` Pipe insulation — domestic bore
+      - NO `prop-cat-23-04-03-02` Pipe insulation — spare seal kit
+      - NO `prop-cat-23-04-03-03` Pipe insulation — professional valve
+    - NO `prop-cat-23-04-04` Pipe clips
+      - NO `prop-cat-23-04-04-01` Pipe clips — domestic bore
+      - NO `prop-cat-23-04-04-02` Pipe clips — spare seal kit
+      - NO `prop-cat-23-04-04-03` Pipe clips — professional valve
+  - YES `cat-23-05` Filter
+    - YES `cat-23-05-01` Yag Filtresi
+      - NO `prop-cat-23-05-01-01` Yag Filtresi — domestic bore
+      - NO `prop-cat-23-05-01-02` Yag Filtresi — spare seal kit
+      - NO `prop-cat-23-05-01-03` Yag Filtresi — professional valve
+    - YES `cat-23-05-02` Hava Filtresi
+      - NO `prop-cat-23-05-02-01` Hava Filtresi — domestic bore
+      - NO `prop-cat-23-05-02-02` Hava Filtresi — spare seal kit
+      - NO `prop-cat-23-05-02-03` Hava Filtresi — professional valve
+    - YES `cat-23-05-03` Yak T Filtresi
+      - NO `prop-cat-23-05-03-01` Yak T Filtresi — domestic bore
+      - NO `prop-cat-23-05-03-02` Yak T Filtresi — spare seal kit
+      - NO `prop-cat-23-05-03-03` Yak T Filtresi — professional valve
+    - YES `cat-23-05-04` Polen Filtresi
+      - NO `prop-cat-23-05-04-01` Polen Filtresi — domestic bore
+      - NO `prop-cat-23-05-04-02` Polen Filtresi — spare seal kit
+      - NO `prop-cat-23-05-04-03` Polen Filtresi — professional valve
+    - YES `cat-23-05-05` Sanz Man Filtresi
+      - NO `prop-cat-23-05-05-01` Sanz Man Filtresi — domestic bore
+      - NO `prop-cat-23-05-05-02` Sanz Man Filtresi — spare seal kit
+      - NO `prop-cat-23-05-05-03` Sanz Man Filtresi — professional valve
+  - PARTIAL `cat-23-06` Garten Bewässerung
+    - PARTIAL `cat-23-06-01` Standart
+    - PARTIAL `cat-23-06-02` Premium
+    - PARTIAL `cat-23-06-03` Setler
+    - PARTIAL `cat-23-06-04` Zubehör
+    - NO `prop-cat-23-06-01` Garden hose
+      - NO `prop-cat-23-06-01-01` Garden hose — domestic bore
+      - NO `prop-cat-23-06-01-02` Garden hose — spare seal kit
+      - NO `prop-cat-23-06-01-03` Garden hose — professional valve
+    - NO `prop-cat-23-06-02` Drippers
+      - NO `prop-cat-23-06-02-01` Drippers — domestic bore
+      - NO `prop-cat-23-06-02-02` Drippers — spare seal kit
+      - NO `prop-cat-23-06-02-03` Drippers — professional valve
+    - NO `prop-cat-23-06-03` Timers
+      - NO `prop-cat-23-06-03-01` Timers — domestic bore
+      - NO `prop-cat-23-06-03-02` Timers — spare seal kit
+      - NO `prop-cat-23-06-03-03` Timers — professional valve
+    - NO `prop-cat-23-06-04` Hose connectors
+      - NO `prop-cat-23-06-04-01` Hose connectors — domestic bore
+      - NO `prop-cat-23-06-04-02` Hose connectors — spare seal kit
+      - NO `prop-cat-23-06-04-03` Hose connectors — professional valve
+  - PARTIAL `cat-23-07` Heizung Ausrüstung
+    - PARTIAL `cat-23-07-01` Standart
+    - PARTIAL `cat-23-07-02` Premium
+    - PARTIAL `cat-23-07-03` Setler
+    - PARTIAL `cat-23-07-04` Zubehör
+    - NO `prop-cat-23-07-01` Radiators
+      - NO `prop-cat-23-07-01-01` Radiators — domestic bore
+      - NO `prop-cat-23-07-01-02` Radiators — spare seal kit
+      - NO `prop-cat-23-07-01-03` Radiators — professional valve
+    - NO `prop-cat-23-07-02` Thermostatic valves
+      - NO `prop-cat-23-07-02-01` Thermostatic valves — domestic bore
+      - NO `prop-cat-23-07-02-02` Thermostatic valves — spare seal kit
+      - NO `prop-cat-23-07-02-03` Thermostatic valves — professional valve
+    - NO `prop-cat-23-07-03` Manifolds
+      - NO `prop-cat-23-07-03-01` Manifolds — domestic bore
+      - NO `prop-cat-23-07-03-02` Manifolds — spare seal kit
+      - NO `prop-cat-23-07-03-03` Manifolds — professional valve
+    - NO `prop-cat-23-07-04` Expansion vessels
+      - NO `prop-cat-23-07-04-01` Expansion vessels — domestic bore
+      - NO `prop-cat-23-07-04-02` Expansion vessels — spare seal kit
+      - NO `prop-cat-23-07-04-03` Expansion vessels — professional valve
+- YES `cat-24` Küche & Kochen
+  - YES `cat-24-01` Topf & Pfannen
+    - YES `cat-24-01-01` Topf
+      - NO `prop-cat-24-01-01-01` Topf — home kitchen
+      - NO `prop-cat-24-01-01-02` Topf — service kitchen
+      - NO `prop-cat-24-01-01-03` Topf — spare part
+    - YES `cat-24-01-02` Tava
+      - NO `prop-cat-24-01-02-01` Tava — home kitchen
+      - NO `prop-cat-24-01-02-02` Tava — service kitchen
+      - NO `prop-cat-24-01-02-03` Tava — spare part
+    - YES `cat-24-01-03` Sahan
+      - NO `prop-cat-24-01-03-01` Sahan — home kitchen
+      - NO `prop-cat-24-01-03-02` Sahan — service kitchen
+      - NO `prop-cat-24-01-03-03` Sahan — spare part
+    - YES `cat-24-01-04` Düdüklü
+      - NO `prop-cat-24-01-04-01` Düdüklü — home kitchen
+      - NO `prop-cat-24-01-04-02` Düdüklü — service kitchen
+      - NO `prop-cat-24-01-04-03` Düdüklü — spare part
+    - YES `cat-24-01-05` Wok
+      - NO `prop-cat-24-01-05-01` Wok — home kitchen
+      - NO `prop-cat-24-01-05-02` Wok — service kitchen
+      - NO `prop-cat-24-01-05-03` Wok — spare part
+  - PARTIAL `cat-24-02` Kochen Utensilien
+    - PARTIAL `cat-24-02-01` Standart
+    - PARTIAL `cat-24-02-02` Premium
+    - PARTIAL `cat-24-02-03` Setler
+    - PARTIAL `cat-24-02-04` Zubehör
+    - NO `prop-cat-24-02-01` Spatulas
+      - NO `prop-cat-24-02-01-01` Spatulas — home kitchen
+      - NO `prop-cat-24-02-01-02` Spatulas — service kitchen
+      - NO `prop-cat-24-02-01-03` Spatulas — spare part
+    - NO `prop-cat-24-02-02` Ladles
+      - NO `prop-cat-24-02-02-01` Ladles — home kitchen
+      - NO `prop-cat-24-02-02-02` Ladles — service kitchen
+      - NO `prop-cat-24-02-02-03` Ladles — spare part
+    - NO `prop-cat-24-02-03` Whisks
+      - NO `prop-cat-24-02-03-01` Whisks — home kitchen
+      - NO `prop-cat-24-02-03-02` Whisks — service kitchen
+      - NO `prop-cat-24-02-03-03` Whisks — spare part
+    - NO `prop-cat-24-02-04` Tongs
+      - NO `prop-cat-24-02-04-01` Tongs — home kitchen
+      - NO `prop-cat-24-02-04-02` Tongs — service kitchen
+      - NO `prop-cat-24-02-04-03` Tongs — spare part
+  - PARTIAL `cat-24-03` Aufbewahrung Behälter
+    - PARTIAL `cat-24-03-01` Standart
+    - PARTIAL `cat-24-03-02` Premium
+    - PARTIAL `cat-24-03-03` Setler
+    - PARTIAL `cat-24-03-04` Zubehör
+    - NO `prop-cat-24-03-01` Glass containers
+      - NO `prop-cat-24-03-01-01` Glass containers — home kitchen
+      - NO `prop-cat-24-03-01-02` Glass containers — service kitchen
+      - NO `prop-cat-24-03-01-03` Glass containers — spare part
+    - NO `prop-cat-24-03-02` Plastic containers
+      - NO `prop-cat-24-03-02-01` Plastic containers — home kitchen
+      - NO `prop-cat-24-03-02-02` Plastic containers — service kitchen
+      - NO `prop-cat-24-03-02-03` Plastic containers — spare part
+    - NO `prop-cat-24-03-03` Lids
+      - NO `prop-cat-24-03-03-01` Lids — home kitchen
+      - NO `prop-cat-24-03-03-02` Lids — service kitchen
+      - NO `prop-cat-24-03-03-03` Lids — spare part
+    - NO `prop-cat-24-03-04` Canisters
+      - NO `prop-cat-24-03-04-01` Canisters — home kitchen
+      - NO `prop-cat-24-03-04-02` Canisters — service kitchen
+      - NO `prop-cat-24-03-04-03` Canisters — spare part
+  - YES `cat-24-04` Küche Utensilien
+    - YES `cat-24-04-01` Rende
+      - NO `prop-cat-24-04-01-01` Rende — home kitchen
+      - NO `prop-cat-24-04-01-02` Rende — service kitchen
+      - NO `prop-cat-24-04-01-03` Rende — spare part
+    - YES `cat-24-04-02` Soyacak
+      - NO `prop-cat-24-04-02-01` Soyacak — home kitchen
+      - NO `prop-cat-24-04-02-02` Soyacak — service kitchen
+      - NO `prop-cat-24-04-02-03` Soyacak — spare part
+    - YES `cat-24-04-03` Dogray C
+      - NO `prop-cat-24-04-03-01` Dogray C — home kitchen
+      - NO `prop-cat-24-04-03-02` Dogray C — service kitchen
+      - NO `prop-cat-24-04-03-03` Dogray C — spare part
+    - YES `cat-24-04-04` Ölcü Kab
+      - NO `prop-cat-24-04-04-01` Ölcü Kab — home kitchen
+      - NO `prop-cat-24-04-04-02` Ölcü Kab — service kitchen
+      - NO `prop-cat-24-04-04-03` Ölcü Kab — spare part
+    - YES `cat-24-04-05` Süzgeç
+      - NO `prop-cat-24-04-05-01` Süzgeç — home kitchen
+      - NO `prop-cat-24-04-05-02` Süzgeç — service kitchen
+      - NO `prop-cat-24-04-05-03` Süzgeç — spare part
+  - YES `cat-24-05` Messer
+    - YES `cat-24-05-01` Sef B Cag
+      - NO `prop-cat-24-05-01-01` Sef B Cag — home kitchen
+      - NO `prop-cat-24-05-01-02` Sef B Cag — service kitchen
+      - NO `prop-cat-24-05-01-03` Sef B Cag — spare part
+    - YES `cat-24-05-02` Ekmek B Cag
+      - NO `prop-cat-24-05-02-01` Ekmek B Cag — home kitchen
+      - NO `prop-cat-24-05-02-02` Ekmek B Cag — service kitchen
+      - NO `prop-cat-24-05-02-03` Ekmek B Cag — spare part
+    - YES `cat-24-05-03` Sebze B Cag
+      - NO `prop-cat-24-05-03-01` Sebze B Cag — home kitchen
+      - NO `prop-cat-24-05-03-02` Sebze B Cag — service kitchen
+      - NO `prop-cat-24-05-03-03` Sebze B Cag — spare part
+    - YES `cat-24-05-04` B Cak Seti
+      - NO `prop-cat-24-05-04-01` B Cak Seti — home kitchen
+      - NO `prop-cat-24-05-04-02` B Cak Seti — service kitchen
+      - NO `prop-cat-24-05-04-03` B Cak Seti — spare part
+  - PARTIAL `cat-24-06` Tisch Service
+    - PARTIAL `cat-24-06-01` Standart
+    - PARTIAL `cat-24-06-02` Premium
+    - PARTIAL `cat-24-06-03` Setler
+    - PARTIAL `cat-24-06-04` Zubehör
+    - NO `prop-cat-24-06-01` Plates
+      - NO `prop-cat-24-06-01-01` Plates — home kitchen
+      - NO `prop-cat-24-06-01-02` Plates — service kitchen
+      - NO `prop-cat-24-06-01-03` Plates — spare part
+    - NO `prop-cat-24-06-02` Bowls
+      - NO `prop-cat-24-06-02-01` Bowls — home kitchen
+      - NO `prop-cat-24-06-02-02` Bowls — service kitchen
+      - NO `prop-cat-24-06-02-03` Bowls — spare part
+    - NO `prop-cat-24-06-03` Cutlery
+      - NO `prop-cat-24-06-03-01` Cutlery — home kitchen
+      - NO `prop-cat-24-06-03-02` Cutlery — service kitchen
+      - NO `prop-cat-24-06-03-03` Cutlery — spare part
+    - NO `prop-cat-24-06-04` Serving trays
+      - NO `prop-cat-24-06-04-01` Serving trays — home kitchen
+      - NO `prop-cat-24-06-04-02` Serving trays — service kitchen
+      - NO `prop-cat-24-06-04-03` Serving trays — spare part
+  - PARTIAL `cat-24-07` Kaffee & Tee Zubehör
+    - PARTIAL `cat-24-07-01` Standart
+    - PARTIAL `cat-24-07-02` Premium
+    - PARTIAL `cat-24-07-03` Setler
+    - PARTIAL `cat-24-07-04` Zubehör
+    - NO `prop-cat-24-07-01` French presses
+      - NO `prop-cat-24-07-01-01` French presses — home kitchen
+      - NO `prop-cat-24-07-01-02` French presses — service kitchen
+      - NO `prop-cat-24-07-01-03` French presses — spare part
+    - NO `prop-cat-24-07-02` Tea pots
+      - NO `prop-cat-24-07-02-01` Tea pots — home kitchen
+      - NO `prop-cat-24-07-02-02` Tea pots — service kitchen
+      - NO `prop-cat-24-07-02-03` Tea pots — spare part
+    - NO `prop-cat-24-07-03` Coffee filters
+      - NO `prop-cat-24-07-03-01` Coffee filters — home kitchen
+      - NO `prop-cat-24-07-03-02` Coffee filters — service kitchen
+      - NO `prop-cat-24-07-03-03` Coffee filters — spare part
+    - NO `prop-cat-24-07-04` Milk jugs
+      - NO `prop-cat-24-07-04-01` Milk jugs — home kitchen
+      - NO `prop-cat-24-07-04-02` Milk jugs — service kitchen
+      - NO `prop-cat-24-07-04-03` Milk jugs — spare part
+- YES `cat-25` Lebensmittel & Supermarkt
+  - PARTIAL `cat-25-01` Basis Lebensmittel
+    - PARTIAL `cat-25-01-01` Standart
+    - PARTIAL `cat-25-01-02` Premium
+    - PARTIAL `cat-25-01-03` Setler
+    - PARTIAL `cat-25-01-04` Zubehör
+    - NO `prop-cat-25-01-01` Rice
+      - NO `prop-cat-25-01-01-01` Rice — ambient grocery
+      - NO `prop-cat-25-01-01-02` Rice — case pack
+      - NO `prop-cat-25-01-01-03` Rice — private-label unit
+    - NO `prop-cat-25-01-02` Pasta
+      - NO `prop-cat-25-01-02-01` Pasta — ambient grocery
+      - NO `prop-cat-25-01-02-02` Pasta — case pack
+      - NO `prop-cat-25-01-02-03` Pasta — private-label unit
+    - NO `prop-cat-25-01-03` Flour
+      - NO `prop-cat-25-01-03-01` Flour — ambient grocery
+      - NO `prop-cat-25-01-03-02` Flour — case pack
+      - NO `prop-cat-25-01-03-03` Flour — private-label unit
+    - NO `prop-cat-25-01-04` Cooking oil
+      - NO `prop-cat-25-01-04-01` Cooking oil — ambient grocery
+      - NO `prop-cat-25-01-04-02` Cooking oil — case pack
+      - NO `prop-cat-25-01-04-03` Cooking oil — private-label unit
+  - PARTIAL `cat-25-02` Snacks
+    - PARTIAL `cat-25-02-01` Standart
+    - PARTIAL `cat-25-02-02` Premium
+    - PARTIAL `cat-25-02-03` Setler
+    - PARTIAL `cat-25-02-04` Zubehör
+    - NO `prop-cat-25-02-01` Nuts
+      - NO `prop-cat-25-02-01-01` Nuts — ambient grocery
+      - NO `prop-cat-25-02-01-02` Nuts — case pack
+      - NO `prop-cat-25-02-01-03` Nuts — private-label unit
+    - NO `prop-cat-25-02-02` Chips
+      - NO `prop-cat-25-02-02-01` Chips — ambient grocery
+      - NO `prop-cat-25-02-02-02` Chips — case pack
+      - NO `prop-cat-25-02-02-03` Chips — private-label unit
+    - NO `prop-cat-25-02-03` Biscuits
+      - NO `prop-cat-25-02-03-01` Biscuits — ambient grocery
+      - NO `prop-cat-25-02-03-02` Biscuits — case pack
+      - NO `prop-cat-25-02-03-03` Biscuits — private-label unit
+    - NO `prop-cat-25-02-04` Chocolate bars
+      - NO `prop-cat-25-02-04-01` Chocolate bars — ambient grocery
+      - NO `prop-cat-25-02-04-02` Chocolate bars — case pack
+      - NO `prop-cat-25-02-04-03` Chocolate bars — private-label unit
+  - PARTIAL `cat-25-03` Getränk
+    - PARTIAL `cat-25-03-01` Standart
+    - PARTIAL `cat-25-03-02` Premium
+    - PARTIAL `cat-25-03-03` Setler
+    - PARTIAL `cat-25-03-04` Zubehör
+    - NO `prop-cat-25-03-01` Still water
+      - NO `prop-cat-25-03-01-01` Still water — ambient grocery
+      - NO `prop-cat-25-03-01-02` Still water — case pack
+      - NO `prop-cat-25-03-01-03` Still water — private-label unit
+    - NO `prop-cat-25-03-02` Sparkling water
+      - NO `prop-cat-25-03-02-01` Sparkling water — ambient grocery
+      - NO `prop-cat-25-03-02-02` Sparkling water — case pack
+      - NO `prop-cat-25-03-02-03` Sparkling water — private-label unit
+    - NO `prop-cat-25-03-03` Juices
+      - NO `prop-cat-25-03-03-01` Juices — ambient grocery
+      - NO `prop-cat-25-03-03-02` Juices — case pack
+      - NO `prop-cat-25-03-03-03` Juices — private-label unit
+    - NO `prop-cat-25-03-04` Soft drinks
+      - NO `prop-cat-25-03-04-01` Soft drinks — ambient grocery
+      - NO `prop-cat-25-03-04-02` Soft drinks — case pack
+      - NO `prop-cat-25-03-04-03` Soft drinks — private-label unit
+  - PARTIAL `cat-25-04` Kaffee & Tee
+    - PARTIAL `cat-25-04-01` Standart
+    - PARTIAL `cat-25-04-02` Premium
+    - PARTIAL `cat-25-04-03` Setler
+    - PARTIAL `cat-25-04-04` Zubehör
+    - NO `prop-cat-25-04-01` Ground coffee
+      - NO `prop-cat-25-04-01-01` Ground coffee — ambient grocery
+      - NO `prop-cat-25-04-01-02` Ground coffee — case pack
+      - NO `prop-cat-25-04-01-03` Ground coffee — private-label unit
+    - NO `prop-cat-25-04-02` Coffee beans
+      - NO `prop-cat-25-04-02-01` Coffee beans — ambient grocery
+      - NO `prop-cat-25-04-02-02` Coffee beans — case pack
+      - NO `prop-cat-25-04-02-03` Coffee beans — private-label unit
+    - NO `prop-cat-25-04-03` Black tea
+      - NO `prop-cat-25-04-03-01` Black tea — ambient grocery
+      - NO `prop-cat-25-04-03-02` Black tea — case pack
+      - NO `prop-cat-25-04-03-03` Black tea — private-label unit
+    - NO `prop-cat-25-04-04` Herbal tea
+      - NO `prop-cat-25-04-04-01` Herbal tea — ambient grocery
+      - NO `prop-cat-25-04-04-02` Herbal tea — case pack
+      - NO `prop-cat-25-04-04-03` Herbal tea — private-label unit
+  - PARTIAL `cat-25-05` Trocken Lebensmittel
+    - PARTIAL `cat-25-05-01` Standart
+    - PARTIAL `cat-25-05-02` Premium
+    - PARTIAL `cat-25-05-03` Setler
+    - PARTIAL `cat-25-05-04` Zubehör
+    - NO `prop-cat-25-05-01` Lentils
+      - NO `prop-cat-25-05-01-01` Lentils — ambient grocery
+      - NO `prop-cat-25-05-01-02` Lentils — case pack
+      - NO `prop-cat-25-05-01-03` Lentils — private-label unit
+    - NO `prop-cat-25-05-02` Beans
+      - NO `prop-cat-25-05-02-01` Beans — ambient grocery
+      - NO `prop-cat-25-05-02-02` Beans — case pack
+      - NO `prop-cat-25-05-02-03` Beans — private-label unit
+    - NO `prop-cat-25-05-03` Dried fruit
+      - NO `prop-cat-25-05-03-01` Dried fruit — ambient grocery
+      - NO `prop-cat-25-05-03-02` Dried fruit — case pack
+      - NO `prop-cat-25-05-03-03` Dried fruit — private-label unit
+    - NO `prop-cat-25-05-04` Grains
+      - NO `prop-cat-25-05-04-01` Grains — ambient grocery
+      - NO `prop-cat-25-05-04-02` Grains — case pack
+      - NO `prop-cat-25-05-04-03` Grains — private-label unit
+  - PARTIAL `cat-25-06` Konserve
+    - PARTIAL `cat-25-06-01` Standart
+    - PARTIAL `cat-25-06-02` Premium
+    - PARTIAL `cat-25-06-03` Setler
+    - PARTIAL `cat-25-06-04` Zubehör
+    - NO `prop-cat-25-06-01` Canned vegetables
+      - NO `prop-cat-25-06-01-01` Canned vegetables — ambient grocery
+      - NO `prop-cat-25-06-01-02` Canned vegetables — case pack
+      - NO `prop-cat-25-06-01-03` Canned vegetables — private-label unit
+    - NO `prop-cat-25-06-02` Canned fish
+      - NO `prop-cat-25-06-02-01` Canned fish — ambient grocery
+      - NO `prop-cat-25-06-02-02` Canned fish — case pack
+      - NO `prop-cat-25-06-02-03` Canned fish — private-label unit
+    - NO `prop-cat-25-06-03` Tomato products
+      - NO `prop-cat-25-06-03-01` Tomato products — ambient grocery
+      - NO `prop-cat-25-06-03-02` Tomato products — case pack
+      - NO `prop-cat-25-06-03-03` Tomato products — private-label unit
+    - NO `prop-cat-25-06-04` Ready meals
+      - NO `prop-cat-25-06-04-01` Ready meals — ambient grocery
+      - NO `prop-cat-25-06-04-02` Ready meals — case pack
+      - NO `prop-cat-25-06-04-03` Ready meals — private-label unit
+  - PARTIAL `cat-25-07` Pack Lebensmittel
+    - PARTIAL `cat-25-07-01` Standart
+    - PARTIAL `cat-25-07-02` Premium
+    - PARTIAL `cat-25-07-03` Setler
+    - PARTIAL `cat-25-07-04` Zubehör
+    - NO `prop-cat-25-07-01` Breakfast cereal
+      - NO `prop-cat-25-07-01-01` Breakfast cereal — ambient grocery
+      - NO `prop-cat-25-07-01-02` Breakfast cereal — case pack
+      - NO `prop-cat-25-07-01-03` Breakfast cereal — private-label unit
+    - NO `prop-cat-25-07-02` Spreads
+      - NO `prop-cat-25-07-02-01` Spreads — ambient grocery
+      - NO `prop-cat-25-07-02-02` Spreads — case pack
+      - NO `prop-cat-25-07-02-03` Spreads — private-label unit
+    - NO `prop-cat-25-07-03` Sauces
+      - NO `prop-cat-25-07-03-01` Sauces — ambient grocery
+      - NO `prop-cat-25-07-03-02` Sauces — case pack
+      - NO `prop-cat-25-07-03-03` Sauces — private-label unit
+    - NO `prop-cat-25-07-04` Baking mixes
+      - NO `prop-cat-25-07-04-01` Baking mixes — ambient grocery
+      - NO `prop-cat-25-07-04-02` Baking mixes — case pack
+      - NO `prop-cat-25-07-04-03` Baking mixes — private-label unit
+- YES `cat-26` Tierfutter
+  - PARTIAL `cat-26-01` Katze Futter
+    - PARTIAL `cat-26-01-01` Alltag
+    - PARTIAL `cat-26-01-02` Premium
+    - PARTIAL `cat-26-01-03` Set
+    - PARTIAL `cat-26-01-04` Zubehör
+    - PARTIAL `cat-26-01-05` Organizer
+    - NO `prop-cat-26-01-01` Adult cat dry food
+      - NO `prop-cat-26-01-01-01` Adult cat dry food — adult maintenance
+      - NO `prop-cat-26-01-01-02` Adult cat dry food — life-stage recipe
+      - NO `prop-cat-26-01-01-03` Adult cat dry food — case pack
+    - NO `prop-cat-26-01-02` Kitten food
+      - NO `prop-cat-26-01-02-01` Kitten food — adult maintenance
+      - NO `prop-cat-26-01-02-02` Kitten food — life-stage recipe
+      - NO `prop-cat-26-01-02-03` Kitten food — case pack
+    - NO `prop-cat-26-01-03` Cat pouches
+      - NO `prop-cat-26-01-03-01` Cat pouches — adult maintenance
+      - NO `prop-cat-26-01-03-02` Cat pouches — life-stage recipe
+      - NO `prop-cat-26-01-03-03` Cat pouches — case pack
+    - NO `prop-cat-26-01-04` Hairball diets
+      - NO `prop-cat-26-01-04-01` Hairball diets — adult maintenance
+      - NO `prop-cat-26-01-04-02` Hairball diets — life-stage recipe
+      - NO `prop-cat-26-01-04-03` Hairball diets — case pack
+  - PARTIAL `cat-26-02` Hund Futter
+    - PARTIAL `cat-26-02-01` Alltag
+    - PARTIAL `cat-26-02-02` Premium
+    - PARTIAL `cat-26-02-03` Set
+    - PARTIAL `cat-26-02-04` Zubehör
+    - PARTIAL `cat-26-02-05` Organizer
+    - NO `prop-cat-26-02-01` Adult dog dry food
+      - NO `prop-cat-26-02-01-01` Adult dog dry food — adult maintenance
+      - NO `prop-cat-26-02-01-02` Adult dog dry food — life-stage recipe
+      - NO `prop-cat-26-02-01-03` Adult dog dry food — case pack
+    - NO `prop-cat-26-02-02` Puppy food
+      - NO `prop-cat-26-02-02-01` Puppy food — adult maintenance
+      - NO `prop-cat-26-02-02-02` Puppy food — life-stage recipe
+      - NO `prop-cat-26-02-02-03` Puppy food — case pack
+    - NO `prop-cat-26-02-03` Dog wet trays
+      - NO `prop-cat-26-02-03-01` Dog wet trays — adult maintenance
+      - NO `prop-cat-26-02-03-02` Dog wet trays — life-stage recipe
+      - NO `prop-cat-26-02-03-03` Dog wet trays — case pack
+    - NO `prop-cat-26-02-04` Senior dog food
+      - NO `prop-cat-26-02-04-01` Senior dog food — adult maintenance
+      - NO `prop-cat-26-02-04-02` Senior dog food — life-stage recipe
+      - NO `prop-cat-26-02-04-03` Senior dog food — case pack
+  - PARTIAL `cat-26-03` Vogel Futter
+    - PARTIAL `cat-26-03-01` Alltag
+    - PARTIAL `cat-26-03-02` Premium
+    - PARTIAL `cat-26-03-03` Set
+    - PARTIAL `cat-26-03-04` Zubehör
+    - PARTIAL `cat-26-03-05` Organizer
+    - NO `prop-cat-26-03-01` Seed mixes
+      - NO `prop-cat-26-03-01-01` Seed mixes — adult maintenance
+      - NO `prop-cat-26-03-01-02` Seed mixes — life-stage recipe
+      - NO `prop-cat-26-03-01-03` Seed mixes — case pack
+    - NO `prop-cat-26-03-02` Pellets
+      - NO `prop-cat-26-03-02-01` Pellets — adult maintenance
+      - NO `prop-cat-26-03-02-02` Pellets — life-stage recipe
+      - NO `prop-cat-26-03-02-03` Pellets — case pack
+    - NO `prop-cat-26-03-03` Treat sticks
+      - NO `prop-cat-26-03-03-01` Treat sticks — adult maintenance
+      - NO `prop-cat-26-03-03-02` Treat sticks — life-stage recipe
+      - NO `prop-cat-26-03-03-03` Treat sticks — case pack
+    - NO `prop-cat-26-03-04` Mineral blocks
+      - NO `prop-cat-26-03-04-01` Mineral blocks — adult maintenance
+      - NO `prop-cat-26-03-04-02` Mineral blocks — life-stage recipe
+      - NO `prop-cat-26-03-04-03` Mineral blocks — case pack
+  - PARTIAL `cat-26-04` Fisch Futter
+    - PARTIAL `cat-26-04-01` Alltag
+    - PARTIAL `cat-26-04-02` Premium
+    - PARTIAL `cat-26-04-03` Set
+    - PARTIAL `cat-26-04-04` Zubehör
+    - PARTIAL `cat-26-04-05` Organizer
+    - NO `prop-cat-26-04-01` Flake food
+      - NO `prop-cat-26-04-01-01` Flake food — adult maintenance
+      - NO `prop-cat-26-04-01-02` Flake food — life-stage recipe
+      - NO `prop-cat-26-04-01-03` Flake food — case pack
+    - NO `prop-cat-26-04-02` Granules
+      - NO `prop-cat-26-04-02-01` Granules — adult maintenance
+      - NO `prop-cat-26-04-02-02` Granules — life-stage recipe
+      - NO `prop-cat-26-04-02-03` Granules — case pack
+    - NO `prop-cat-26-04-03` Frozen-alternative packs
+      - NO `prop-cat-26-04-03-01` Frozen-alternative packs — adult maintenance
+      - NO `prop-cat-26-04-03-02` Frozen-alternative packs — life-stage recipe
+      - NO `prop-cat-26-04-03-03` Frozen-alternative packs — case pack
+    - NO `prop-cat-26-04-04` Holiday feeders
+      - NO `prop-cat-26-04-04-01` Holiday feeders — adult maintenance
+      - NO `prop-cat-26-04-04-02` Holiday feeders — life-stage recipe
+      - NO `prop-cat-26-04-04-03` Holiday feeders — case pack
+  - PARTIAL `cat-26-05` Nagetier Futter
+    - PARTIAL `cat-26-05-01` Alltag
+    - PARTIAL `cat-26-05-02` Premium
+    - PARTIAL `cat-26-05-03` Set
+    - PARTIAL `cat-26-05-04` Zubehör
+    - PARTIAL `cat-26-05-05` Organizer
+    - NO `prop-cat-26-05-01` Hamster mixes
+      - NO `prop-cat-26-05-01-01` Hamster mixes — adult maintenance
+      - NO `prop-cat-26-05-01-02` Hamster mixes — life-stage recipe
+      - NO `prop-cat-26-05-01-03` Hamster mixes — case pack
+    - NO `prop-cat-26-05-02` Rabbit pellets
+      - NO `prop-cat-26-05-02-01` Rabbit pellets — adult maintenance
+      - NO `prop-cat-26-05-02-02` Rabbit pellets — life-stage recipe
+      - NO `prop-cat-26-05-02-03` Rabbit pellets — case pack
+    - NO `prop-cat-26-05-03` Hay
+      - NO `prop-cat-26-05-03-01` Hay — adult maintenance
+      - NO `prop-cat-26-05-03-02` Hay — life-stage recipe
+      - NO `prop-cat-26-05-03-03` Hay — case pack
+    - NO `prop-cat-26-05-04` Vitamin drops
+      - NO `prop-cat-26-05-04-01` Vitamin drops — adult maintenance
+      - NO `prop-cat-26-05-04-02` Vitamin drops — life-stage recipe
+      - NO `prop-cat-26-05-04-03` Vitamin drops — case pack
+  - PARTIAL `cat-26-06` Sonder Ernährung
+    - PARTIAL `cat-26-06-01` Alltag
+    - PARTIAL `cat-26-06-02` Premium
+    - PARTIAL `cat-26-06-03` Set
+    - PARTIAL `cat-26-06-04` Zubehör
+    - PARTIAL `cat-26-06-05` Organizer
+    - NO `prop-cat-26-06-01` Weight-control diets
+      - NO `prop-cat-26-06-01-01` Weight-control diets — adult maintenance
+      - NO `prop-cat-26-06-01-02` Weight-control diets — life-stage recipe
+      - NO `prop-cat-26-06-01-03` Weight-control diets — case pack
+    - NO `prop-cat-26-06-02` Sensitive digestion
+      - NO `prop-cat-26-06-02-01` Sensitive digestion — adult maintenance
+      - NO `prop-cat-26-06-02-02` Sensitive digestion — life-stage recipe
+      - NO `prop-cat-26-06-02-03` Sensitive digestion — case pack
+    - NO `prop-cat-26-06-03` Renal support diets
+      - NO `prop-cat-26-06-03-01` Renal support diets — adult maintenance
+      - NO `prop-cat-26-06-03-02` Renal support diets — life-stage recipe
+      - NO `prop-cat-26-06-03-03` Renal support diets — case pack
+    - NO `prop-cat-26-06-04` Recovery diets
+      - NO `prop-cat-26-06-04-01` Recovery diets — adult maintenance
+      - NO `prop-cat-26-06-04-02` Recovery diets — life-stage recipe
+      - NO `prop-cat-26-06-04-03` Recovery diets — case pack
+- YES `cat-27` Gesundheit & Wellness
+  - PARTIAL `cat-27-01` Fitness & Wellness
+    - PARTIAL `cat-27-01-01` Standart
+    - PARTIAL `cat-27-01-02` Premium
+    - PARTIAL `cat-27-01-03` Setler
+    - PARTIAL `cat-27-01-04` Zubehör
+    - NO `prop-cat-27-01-01` Yoga mats
+      - NO `prop-cat-27-01-01-01` Yoga mats — home use
+      - NO `prop-cat-27-01-01-02` Yoga mats — clinic-adjacent non-invasive
+      - NO `prop-cat-27-01-01-03` Yoga mats — spare cover
+    - NO `prop-cat-27-01-02` Resistance bands
+      - NO `prop-cat-27-01-02-01` Resistance bands — home use
+      - NO `prop-cat-27-01-02-02` Resistance bands — clinic-adjacent non-invasive
+      - NO `prop-cat-27-01-02-03` Resistance bands — spare cover
+    - NO `prop-cat-27-01-03` Foam rollers
+      - NO `prop-cat-27-01-03-01` Foam rollers — home use
+      - NO `prop-cat-27-01-03-02` Foam rollers — clinic-adjacent non-invasive
+      - NO `prop-cat-27-01-03-03` Foam rollers — spare cover
+    - NO `prop-cat-27-01-04` Massage balls
+      - NO `prop-cat-27-01-04-01` Massage balls — home use
+      - NO `prop-cat-27-01-04-02` Massage balls — clinic-adjacent non-invasive
+      - NO `prop-cat-27-01-04-03` Massage balls — spare cover
+  - PARTIAL `cat-27-02` Massage Produkte
+    - PARTIAL `cat-27-02-01` Standart
+    - PARTIAL `cat-27-02-02` Premium
+    - PARTIAL `cat-27-02-03` Setler
+    - PARTIAL `cat-27-02-04` Zubehör
+    - NO `prop-cat-27-02-01` Massage guns
+      - NO `prop-cat-27-02-01-01` Massage guns — home use
+      - NO `prop-cat-27-02-01-02` Massage guns — clinic-adjacent non-invasive
+      - NO `prop-cat-27-02-01-03` Massage guns — spare cover
+    - NO `prop-cat-27-02-02` Massage oils
+      - NO `prop-cat-27-02-02-01` Massage oils — home use
+      - NO `prop-cat-27-02-02-02` Massage oils — clinic-adjacent non-invasive
+      - NO `prop-cat-27-02-02-03` Massage oils — spare cover
+    - NO `prop-cat-27-02-03` Foot massagers
+      - NO `prop-cat-27-02-03-01` Foot massagers — home use
+      - NO `prop-cat-27-02-03-02` Foot massagers — clinic-adjacent non-invasive
+      - NO `prop-cat-27-02-03-03` Foot massagers — spare cover
+    - NO `prop-cat-27-02-04` Heat pads
+      - NO `prop-cat-27-02-04-01` Heat pads — home use
+      - NO `prop-cat-27-02-04-02` Heat pads — clinic-adjacent non-invasive
+      - NO `prop-cat-27-02-04-03` Heat pads — spare cover
+  - PARTIAL `cat-27-03` Schlaf & Entspannung
+    - PARTIAL `cat-27-03-01` Standart
+    - PARTIAL `cat-27-03-02` Premium
+    - PARTIAL `cat-27-03-03` Setler
+    - PARTIAL `cat-27-03-04` Zubehör
+    - NO `prop-cat-27-03-01` Sleep masks
+      - NO `prop-cat-27-03-01-01` Sleep masks — home use
+      - NO `prop-cat-27-03-01-02` Sleep masks — clinic-adjacent non-invasive
+      - NO `prop-cat-27-03-01-03` Sleep masks — spare cover
+    - NO `prop-cat-27-03-02` Ear plugs for sleep
+      - NO `prop-cat-27-03-02-01` Ear plugs for sleep — home use
+      - NO `prop-cat-27-03-02-02` Ear plugs for sleep — clinic-adjacent non-invasive
+      - NO `prop-cat-27-03-02-03` Ear plugs for sleep — spare cover
+    - NO `prop-cat-27-03-03` Weighted blankets
+      - NO `prop-cat-27-03-03-01` Weighted blankets — home use
+      - NO `prop-cat-27-03-03-02` Weighted blankets — clinic-adjacent non-invasive
+      - NO `prop-cat-27-03-03-03` Weighted blankets — spare cover
+    - NO `prop-cat-27-03-04` White-noise devices
+      - NO `prop-cat-27-03-04-01` White-noise devices — home use
+      - NO `prop-cat-27-03-04-02` White-noise devices — clinic-adjacent non-invasive
+      - NO `prop-cat-27-03-04-03` White-noise devices — spare cover
+  - PARTIAL `cat-27-04` Persönliche Pflege Zubehör
+    - PARTIAL `cat-27-04-01` Standart
+    - PARTIAL `cat-27-04-02` Premium
+    - PARTIAL `cat-27-04-03` Setler
+    - PARTIAL `cat-27-04-04` Zubehör
+    - NO `prop-cat-27-04-01` Nail care
+      - NO `prop-cat-27-04-01-01` Nail care — home use
+      - NO `prop-cat-27-04-01-02` Nail care — clinic-adjacent non-invasive
+      - NO `prop-cat-27-04-01-03` Nail care — spare cover
+    - NO `prop-cat-27-04-02` Tweezers
+      - NO `prop-cat-27-04-02-01` Tweezers — home use
+      - NO `prop-cat-27-04-02-02` Tweezers — clinic-adjacent non-invasive
+      - NO `prop-cat-27-04-02-03` Tweezers — spare cover
+    - NO `prop-cat-27-04-03` Mirrors
+      - NO `prop-cat-27-04-03-01` Mirrors — home use
+      - NO `prop-cat-27-04-03-02` Mirrors — clinic-adjacent non-invasive
+      - NO `prop-cat-27-04-03-03` Mirrors — spare cover
+    - NO `prop-cat-27-04-04` Travel kits
+      - NO `prop-cat-27-04-04-01` Travel kits — home use
+      - NO `prop-cat-27-04-04-02` Travel kits — clinic-adjacent non-invasive
+      - NO `prop-cat-27-04-04-03` Travel kits — spare cover
+  - PARTIAL `cat-27-05` Zuhause Pflege Produkte
+    - PARTIAL `cat-27-05-01` Standart
+    - PARTIAL `cat-27-05-02` Premium
+    - PARTIAL `cat-27-05-03` Setler
+    - PARTIAL `cat-27-05-04` Zubehör
+    - NO `prop-cat-27-05-01` Thermometers
+      - NO `prop-cat-27-05-01-01` Thermometers — home use
+      - NO `prop-cat-27-05-01-02` Thermometers — clinic-adjacent non-invasive
+      - NO `prop-cat-27-05-01-03` Thermometers — spare cover
+    - NO `prop-cat-27-05-02` Hot water bottles
+      - NO `prop-cat-27-05-02-01` Hot water bottles — home use
+      - NO `prop-cat-27-05-02-02` Hot water bottles — clinic-adjacent non-invasive
+      - NO `prop-cat-27-05-02-03` Hot water bottles — spare cover
+    - NO `prop-cat-27-05-03` Support bandages
+      - NO `prop-cat-27-05-03-01` Support bandages — home use
+      - NO `prop-cat-27-05-03-02` Support bandages — clinic-adjacent non-invasive
+      - NO `prop-cat-27-05-03-03` Support bandages — spare cover
+    - NO `prop-cat-27-05-04` Pill organizers
+      - NO `prop-cat-27-05-04-01` Pill organizers — home use
+      - NO `prop-cat-27-05-04-02` Pill organizers — clinic-adjacent non-invasive
+      - NO `prop-cat-27-05-04-03` Pill organizers — spare cover
+- YES `cat-28` Industrie & Gewerbebedarf
+  - PARTIAL `cat-28-01` Büro Möbel
+    - PARTIAL `cat-28-01-01` Standart
+    - PARTIAL `cat-28-01-02` Professionell
+    - PARTIAL `cat-28-01-03` Set
+    - PARTIAL `cat-28-01-04` Zubehör
+    - NO `prop-cat-28-01-01` Task chairs
+      - NO `prop-cat-28-01-01-01` Task chairs — office consumable
+      - NO `prop-cat-28-01-01-02` Task chairs — case pack
+      - NO `prop-cat-28-01-01-03` Task chairs — facility spare
+    - NO `prop-cat-28-01-02` Reception desks
+      - NO `prop-cat-28-01-02-01` Reception desks — office consumable
+      - NO `prop-cat-28-01-02-02` Reception desks — case pack
+      - NO `prop-cat-28-01-02-03` Reception desks — facility spare
+    - NO `prop-cat-28-01-03` Filing cabinets
+      - NO `prop-cat-28-01-03-01` Filing cabinets — office consumable
+      - NO `prop-cat-28-01-03-02` Filing cabinets — case pack
+      - NO `prop-cat-28-01-03-03` Filing cabinets — facility spare
+    - NO `prop-cat-28-01-04` Monitor arms
+      - NO `prop-cat-28-01-04-01` Monitor arms — office consumable
+      - NO `prop-cat-28-01-04-02` Monitor arms — case pack
+      - NO `prop-cat-28-01-04-03` Monitor arms — facility spare
+  - PARTIAL `cat-28-02` Büro Schreibwaren
+    - PARTIAL `cat-28-02-01` Standart
+    - PARTIAL `cat-28-02-02` Professionell
+    - PARTIAL `cat-28-02-03` Set
+    - PARTIAL `cat-28-02-04` Zubehör
+    - NO `prop-cat-28-02-01` Copy paper
+      - NO `prop-cat-28-02-01-01` Copy paper — office consumable
+      - NO `prop-cat-28-02-01-02` Copy paper — case pack
+      - NO `prop-cat-28-02-01-03` Copy paper — facility spare
+    - NO `prop-cat-28-02-02` Binders
+      - NO `prop-cat-28-02-02-01` Binders — office consumable
+      - NO `prop-cat-28-02-02-02` Binders — case pack
+      - NO `prop-cat-28-02-02-03` Binders — facility spare
+    - NO `prop-cat-28-02-03` Labels
+      - NO `prop-cat-28-02-03-01` Labels — office consumable
+      - NO `prop-cat-28-02-03-02` Labels — case pack
+      - NO `prop-cat-28-02-03-03` Labels — facility spare
+    - NO `prop-cat-28-02-04` Stamps
+      - NO `prop-cat-28-02-04-01` Stamps — office consumable
+      - NO `prop-cat-28-02-04-02` Stamps — case pack
+      - NO `prop-cat-28-02-04-03` Stamps — facility spare
+  - PARTIAL `cat-28-03` Drucker Verbrauch
+    - PARTIAL `cat-28-03-01` Standart
+    - PARTIAL `cat-28-03-02` Professionell
+    - PARTIAL `cat-28-03-03` Set
+    - PARTIAL `cat-28-03-04` Zubehör
+    - NO `prop-cat-28-03-01` Toner cartridges
+      - NO `prop-cat-28-03-01-01` Toner cartridges — office consumable
+      - NO `prop-cat-28-03-01-02` Toner cartridges — case pack
+      - NO `prop-cat-28-03-01-03` Toner cartridges — facility spare
+    - NO `prop-cat-28-03-02` Ink cartridges
+      - NO `prop-cat-28-03-02-01` Ink cartridges — office consumable
+      - NO `prop-cat-28-03-02-02` Ink cartridges — case pack
+      - NO `prop-cat-28-03-02-03` Ink cartridges — facility spare
+    - NO `prop-cat-28-03-03` Drums
+      - NO `prop-cat-28-03-03-01` Drums — office consumable
+      - NO `prop-cat-28-03-03-02` Drums — case pack
+      - NO `prop-cat-28-03-03-03` Drums — facility spare
+    - NO `prop-cat-28-03-04` Printer paper
+      - NO `prop-cat-28-03-04-01` Printer paper — office consumable
+      - NO `prop-cat-28-03-04-02` Printer paper — case pack
+      - NO `prop-cat-28-03-04-03` Printer paper — facility spare
+  - PARTIAL `cat-28-04` Verpackung
+    - PARTIAL `cat-28-04-01` Standart
+    - PARTIAL `cat-28-04-02` Professionell
+    - PARTIAL `cat-28-04-03` Set
+    - PARTIAL `cat-28-04-04` Zubehör
+    - NO `prop-cat-28-04-01` Shipping boxes
+      - NO `prop-cat-28-04-01-01` Shipping boxes — office consumable
+      - NO `prop-cat-28-04-01-02` Shipping boxes — case pack
+      - NO `prop-cat-28-04-01-03` Shipping boxes — facility spare
+    - NO `prop-cat-28-04-02` Mailers
+      - NO `prop-cat-28-04-02-01` Mailers — office consumable
+      - NO `prop-cat-28-04-02-02` Mailers — case pack
+      - NO `prop-cat-28-04-02-03` Mailers — facility spare
+    - NO `prop-cat-28-04-03` Tape
+      - NO `prop-cat-28-04-03-01` Tape — office consumable
+      - NO `prop-cat-28-04-03-02` Tape — case pack
+      - NO `prop-cat-28-04-03-03` Tape — facility spare
+    - NO `prop-cat-28-04-04` Void fill
+      - NO `prop-cat-28-04-04-01` Void fill — office consumable
+      - NO `prop-cat-28-04-04-02` Void fill — case pack
+      - NO `prop-cat-28-04-04-03` Void fill — facility spare
+  - PARTIAL `cat-28-05` Etikettierung
+    - PARTIAL `cat-28-05-01` Standart
+    - PARTIAL `cat-28-05-02` Professionell
+    - PARTIAL `cat-28-05-03` Set
+    - PARTIAL `cat-28-05-04` Zubehör
+    - NO `prop-cat-28-05-01` Thermal labels
+      - NO `prop-cat-28-05-01-01` Thermal labels — office consumable
+      - NO `prop-cat-28-05-01-02` Thermal labels — case pack
+      - NO `prop-cat-28-05-01-03` Thermal labels — facility spare
+    - NO `prop-cat-28-05-02` Price labels
+      - NO `prop-cat-28-05-02-01` Price labels — office consumable
+      - NO `prop-cat-28-05-02-02` Price labels — case pack
+      - NO `prop-cat-28-05-02-03` Price labels — facility spare
+    - NO `prop-cat-28-05-03` Label printers
+      - NO `prop-cat-28-05-03-01` Label printers — office consumable
+      - NO `prop-cat-28-05-03-02` Label printers — case pack
+      - NO `prop-cat-28-05-03-03` Label printers — facility spare
+    - NO `prop-cat-28-05-04` Hand labelers
+      - NO `prop-cat-28-05-04-01` Hand labelers — office consumable
+      - NO `prop-cat-28-05-04-02` Hand labelers — case pack
+      - NO `prop-cat-28-05-04-03` Hand labelers — facility spare
+  - PARTIAL `cat-28-06` Lager Organisation
+    - PARTIAL `cat-28-06-01` Standart
+    - PARTIAL `cat-28-06-02` Professionell
+    - PARTIAL `cat-28-06-03` Set
+    - PARTIAL `cat-28-06-04` Zubehör
+    - NO `prop-cat-28-06-01` Shelf bins
+      - NO `prop-cat-28-06-01-01` Shelf bins — office consumable
+      - NO `prop-cat-28-06-01-02` Shelf bins — case pack
+      - NO `prop-cat-28-06-01-03` Shelf bins — facility spare
+    - NO `prop-cat-28-06-02` Pallet racking parts
+      - NO `prop-cat-28-06-02-01` Pallet racking parts — office consumable
+      - NO `prop-cat-28-06-02-02` Pallet racking parts — case pack
+      - NO `prop-cat-28-06-02-03` Pallet racking parts — facility spare
+    - NO `prop-cat-28-06-03` Barcode labels
+      - NO `prop-cat-28-06-03-01` Barcode labels — office consumable
+      - NO `prop-cat-28-06-03-02` Barcode labels — case pack
+      - NO `prop-cat-28-06-03-03` Barcode labels — facility spare
+    - NO `prop-cat-28-06-04` Safety tape
+      - NO `prop-cat-28-06-04-01` Safety tape — office consumable
+      - NO `prop-cat-28-06-04-02` Safety tape — case pack
+      - NO `prop-cat-28-06-04-03` Safety tape — facility spare
+  - PARTIAL `cat-28-07` POS & Shop Ausrüstung
+    - PARTIAL `cat-28-07-01` Standart
+    - PARTIAL `cat-28-07-02` Professionell
+    - PARTIAL `cat-28-07-03` Set
+    - PARTIAL `cat-28-07-04` Zubehör
+    - NO `prop-cat-28-07-01` Cash drawers
+      - NO `prop-cat-28-07-01-01` Cash drawers — office consumable
+      - NO `prop-cat-28-07-01-02` Cash drawers — case pack
+      - NO `prop-cat-28-07-01-03` Cash drawers — facility spare
+    - NO `prop-cat-28-07-02` Receipt rolls
+      - NO `prop-cat-28-07-02-01` Receipt rolls — office consumable
+      - NO `prop-cat-28-07-02-02` Receipt rolls — case pack
+      - NO `prop-cat-28-07-02-03` Receipt rolls — facility spare
+    - NO `prop-cat-28-07-03` Barcode scanners
+      - NO `prop-cat-28-07-03-01` Barcode scanners — office consumable
+      - NO `prop-cat-28-07-03-02` Barcode scanners — case pack
+      - NO `prop-cat-28-07-03-03` Barcode scanners — facility spare
+    - NO `prop-cat-28-07-04` Customer displays
+      - NO `prop-cat-28-07-04-01` Customer displays — office consumable
+      - NO `prop-cat-28-07-04-02` Customer displays — case pack
+      - NO `prop-cat-28-07-04-03` Customer displays — facility spare
+- YES `cat-29` Verpackung & Versand
+  - PARTIAL `cat-29-01` Karton Boxen
+    - PARTIAL `cat-29-01-01` Standart
+    - PARTIAL `cat-29-01-02` Premium
+    - PARTIAL `cat-29-01-03` Setler
+    - PARTIAL `cat-29-01-04` Zubehör
+    - NO `prop-cat-29-01-01` Single-wall cartons
+      - NO `prop-cat-29-01-01-01` Single-wall cartons — single parcel
+      - NO `prop-cat-29-01-01-02` Single-wall cartons — case pack
+      - NO `prop-cat-29-01-01-03` Single-wall cartons — pallet quantity
+    - NO `prop-cat-29-01-02` Double-wall cartons
+      - NO `prop-cat-29-01-02-01` Double-wall cartons — single parcel
+      - NO `prop-cat-29-01-02-02` Double-wall cartons — case pack
+      - NO `prop-cat-29-01-02-03` Double-wall cartons — pallet quantity
+    - NO `prop-cat-29-01-03` Postal boxes
+      - NO `prop-cat-29-01-03-01` Postal boxes — single parcel
+      - NO `prop-cat-29-01-03-02` Postal boxes — case pack
+      - NO `prop-cat-29-01-03-03` Postal boxes — pallet quantity
+    - NO `prop-cat-29-01-04` Archive boxes
+      - NO `prop-cat-29-01-04-01` Archive boxes — single parcel
+      - NO `prop-cat-29-01-04-02` Archive boxes — case pack
+      - NO `prop-cat-29-01-04-03` Archive boxes — pallet quantity
+  - PARTIAL `cat-29-02` Versand Beutel
+    - PARTIAL `cat-29-02-01` Standart
+    - PARTIAL `cat-29-02-02` Premium
+    - PARTIAL `cat-29-02-03` Setler
+    - PARTIAL `cat-29-02-04` Zubehör
+    - NO `prop-cat-29-02-01` Poly mailers
+      - NO `prop-cat-29-02-01-01` Poly mailers — single parcel
+      - NO `prop-cat-29-02-01-02` Poly mailers — case pack
+      - NO `prop-cat-29-02-01-03` Poly mailers — pallet quantity
+    - NO `prop-cat-29-02-02` Padded mailers
+      - NO `prop-cat-29-02-02-01` Padded mailers — single parcel
+      - NO `prop-cat-29-02-02-02` Padded mailers — case pack
+      - NO `prop-cat-29-02-02-03` Padded mailers — pallet quantity
+    - NO `prop-cat-29-02-03` Courier bags
+      - NO `prop-cat-29-02-03-01` Courier bags — single parcel
+      - NO `prop-cat-29-02-03-02` Courier bags — case pack
+      - NO `prop-cat-29-02-03-03` Courier bags — pallet quantity
+    - NO `prop-cat-29-02-04` Compostable mailers
+      - NO `prop-cat-29-02-04-01` Compostable mailers — single parcel
+      - NO `prop-cat-29-02-04-02` Compostable mailers — case pack
+      - NO `prop-cat-29-02-04-03` Compostable mailers — pallet quantity
+  - PARTIAL `cat-29-03` Luftpolster Verpackung
+    - PARTIAL `cat-29-03-01` Standart
+    - PARTIAL `cat-29-03-02` Premium
+    - PARTIAL `cat-29-03-03` Setler
+    - PARTIAL `cat-29-03-04` Zubehör
+    - NO `prop-cat-29-03-01` Bubble wrap
+      - NO `prop-cat-29-03-01-01` Bubble wrap — single parcel
+      - NO `prop-cat-29-03-01-02` Bubble wrap — case pack
+      - NO `prop-cat-29-03-01-03` Bubble wrap — pallet quantity
+    - NO `prop-cat-29-03-02` Bubble bags
+      - NO `prop-cat-29-03-02-01` Bubble bags — single parcel
+      - NO `prop-cat-29-03-02-02` Bubble bags — case pack
+      - NO `prop-cat-29-03-02-03` Bubble bags — pallet quantity
+    - NO `prop-cat-29-03-03` Foam rolls
+      - NO `prop-cat-29-03-03-01` Foam rolls — single parcel
+      - NO `prop-cat-29-03-03-02` Foam rolls — case pack
+      - NO `prop-cat-29-03-03-03` Foam rolls — pallet quantity
+    - NO `prop-cat-29-03-04` Edge protectors
+      - NO `prop-cat-29-03-04-01` Edge protectors — single parcel
+      - NO `prop-cat-29-03-04-02` Edge protectors — case pack
+      - NO `prop-cat-29-03-04-03` Edge protectors — pallet quantity
+  - PARTIAL `cat-29-04` Band
+    - PARTIAL `cat-29-04-01` Standart
+    - PARTIAL `cat-29-04-02` Premium
+    - PARTIAL `cat-29-04-03` Setler
+    - PARTIAL `cat-29-04-04` Zubehör
+    - NO `prop-cat-29-04-01` Packing tape
+      - NO `prop-cat-29-04-01-01` Packing tape — single parcel
+      - NO `prop-cat-29-04-01-02` Packing tape — case pack
+      - NO `prop-cat-29-04-01-03` Packing tape — pallet quantity
+    - NO `prop-cat-29-04-02` Fragile tape
+      - NO `prop-cat-29-04-02-01` Fragile tape — single parcel
+      - NO `prop-cat-29-04-02-02` Fragile tape — case pack
+      - NO `prop-cat-29-04-02-03` Fragile tape — pallet quantity
+    - NO `prop-cat-29-04-03` Paper tape
+      - NO `prop-cat-29-04-03-01` Paper tape — single parcel
+      - NO `prop-cat-29-04-03-02` Paper tape — case pack
+      - NO `prop-cat-29-04-03-03` Paper tape — pallet quantity
+    - NO `prop-cat-29-04-04` Tape dispensers
+      - NO `prop-cat-29-04-04-01` Tape dispensers — single parcel
+      - NO `prop-cat-29-04-04-02` Tape dispensers — case pack
+      - NO `prop-cat-29-04-04-03` Tape dispensers — pallet quantity
+  - PARTIAL `cat-29-05` Etiketten
+    - PARTIAL `cat-29-05-01` Standart
+    - PARTIAL `cat-29-05-02` Premium
+    - PARTIAL `cat-29-05-03` Setler
+    - PARTIAL `cat-29-05-04` Zubehör
+    - NO `prop-cat-29-05-01` Shipping labels
+      - NO `prop-cat-29-05-01-01` Shipping labels — single parcel
+      - NO `prop-cat-29-05-01-02` Shipping labels — case pack
+      - NO `prop-cat-29-05-01-03` Shipping labels — pallet quantity
+    - NO `prop-cat-29-05-02` Warning labels
+      - NO `prop-cat-29-05-02-01` Warning labels — single parcel
+      - NO `prop-cat-29-05-02-02` Warning labels — case pack
+      - NO `prop-cat-29-05-02-03` Warning labels — pallet quantity
+    - NO `prop-cat-29-05-03` Address labels
+      - NO `prop-cat-29-05-03-01` Address labels — single parcel
+      - NO `prop-cat-29-05-03-02` Address labels — case pack
+      - NO `prop-cat-29-05-03-03` Address labels — pallet quantity
+    - NO `prop-cat-29-05-04` Label rolls
+      - NO `prop-cat-29-05-04-01` Label rolls — single parcel
+      - NO `prop-cat-29-05-04-02` Label rolls — case pack
+      - NO `prop-cat-29-05-04-03` Label rolls — pallet quantity
+  - PARTIAL `cat-29-06` Füllung Materialien
+    - PARTIAL `cat-29-06-01` Standart
+    - PARTIAL `cat-29-06-02` Premium
+    - PARTIAL `cat-29-06-03` Setler
+    - PARTIAL `cat-29-06-04` Zubehör
+    - NO `prop-cat-29-06-01` Packing paper
+      - NO `prop-cat-29-06-01-01` Packing paper — single parcel
+      - NO `prop-cat-29-06-01-02` Packing paper — case pack
+      - NO `prop-cat-29-06-01-03` Packing paper — pallet quantity
+    - NO `prop-cat-29-06-02` Kraft paper
+      - NO `prop-cat-29-06-02-01` Kraft paper — single parcel
+      - NO `prop-cat-29-06-02-02` Kraft paper — case pack
+      - NO `prop-cat-29-06-02-03` Kraft paper — pallet quantity
+    - NO `prop-cat-29-06-03` Air pillows
+      - NO `prop-cat-29-06-03-01` Air pillows — single parcel
+      - NO `prop-cat-29-06-03-02` Air pillows — case pack
+      - NO `prop-cat-29-06-03-03` Air pillows — pallet quantity
+    - NO `prop-cat-29-06-04` Wood wool
+      - NO `prop-cat-29-06-04-01` Wood wool — single parcel
+      - NO `prop-cat-29-06-04-02` Wood wool — case pack
+      - NO `prop-cat-29-06-04-03` Wood wool — pallet quantity
+  - PARTIAL `cat-29-07` Palette & Stretch
+    - PARTIAL `cat-29-07-01` Standart
+    - PARTIAL `cat-29-07-02` Premium
+    - PARTIAL `cat-29-07-03` Setler
+    - PARTIAL `cat-29-07-04` Zubehör
+    - NO `prop-cat-29-07-01` Pallets
+      - NO `prop-cat-29-07-01-01` Pallets — single parcel
+      - NO `prop-cat-29-07-01-02` Pallets — case pack
+      - NO `prop-cat-29-07-01-03` Pallets — pallet quantity
+    - NO `prop-cat-29-07-02` Stretch film
+      - NO `prop-cat-29-07-02-01` Stretch film — single parcel
+      - NO `prop-cat-29-07-02-02` Stretch film — case pack
+      - NO `prop-cat-29-07-02-03` Stretch film — pallet quantity
+    - NO `prop-cat-29-07-03` Strapping
+      - NO `prop-cat-29-07-03-01` Strapping — single parcel
+      - NO `prop-cat-29-07-03-02` Strapping — case pack
+      - NO `prop-cat-29-07-03-03` Strapping — pallet quantity
+    - NO `prop-cat-29-07-04` Corner boards
+      - NO `prop-cat-29-07-04-01` Corner boards — single parcel
+      - NO `prop-cat-29-07-04-02` Corner boards — case pack
+      - NO `prop-cat-29-07-04-03` Corner boards — pallet quantity
+- YES `cat-30` Industrie & Gewerbebedarf
+  - PARTIAL `cat-30-01` Lager Ausrüstung
+    - PARTIAL `cat-30-01-01` Standart
+    - PARTIAL `cat-30-01-02` Premium
+    - PARTIAL `cat-30-01-03` Setler
+    - PARTIAL `cat-30-01-04` Zubehör
+    - NO `prop-cat-30-01-01` Pallet trucks
+      - NO `prop-cat-30-01-01-01` Pallet trucks — mobile equipment
+      - NO `prop-cat-30-01-01-02` Pallet trucks — stationary equipment
+      - NO `prop-cat-30-01-01-03` Pallet trucks — wear spare
+    - NO `prop-cat-30-01-02` Platform trolleys
+      - NO `prop-cat-30-01-02-01` Platform trolleys — mobile equipment
+      - NO `prop-cat-30-01-02-02` Platform trolleys — stationary equipment
+      - NO `prop-cat-30-01-02-03` Platform trolleys — wear spare
+    - NO `prop-cat-30-01-03` Shelf units
+      - NO `prop-cat-30-01-03-01` Shelf units — mobile equipment
+      - NO `prop-cat-30-01-03-02` Shelf units — stationary equipment
+      - NO `prop-cat-30-01-03-03` Shelf units — wear spare
+    - NO `prop-cat-30-01-04` Ladder trucks
+      - NO `prop-cat-30-01-04-01` Ladder trucks — mobile equipment
+      - NO `prop-cat-30-01-04-02` Ladder trucks — stationary equipment
+      - NO `prop-cat-30-01-04-03` Ladder trucks — wear spare
+  - PARTIAL `cat-30-02` Transport Ausrüstung
+    - PARTIAL `cat-30-02-01` Standart
+    - PARTIAL `cat-30-02-02` Premium
+    - PARTIAL `cat-30-02-03` Setler
+    - PARTIAL `cat-30-02-04` Zubehör
+    - NO `prop-cat-30-02-01` Sack trucks
+      - NO `prop-cat-30-02-01-01` Sack trucks — mobile equipment
+      - NO `prop-cat-30-02-01-02` Sack trucks — stationary equipment
+      - NO `prop-cat-30-02-01-03` Sack trucks — wear spare
+    - NO `prop-cat-30-02-02` Dollies
+      - NO `prop-cat-30-02-02-01` Dollies — mobile equipment
+      - NO `prop-cat-30-02-02-02` Dollies — stationary equipment
+      - NO `prop-cat-30-02-02-03` Dollies — wear spare
+    - NO `prop-cat-30-02-03` Straps
+      - NO `prop-cat-30-02-03-01` Straps — mobile equipment
+      - NO `prop-cat-30-02-03-02` Straps — stationary equipment
+      - NO `prop-cat-30-02-03-03` Straps — wear spare
+    - NO `prop-cat-30-02-04` Moving blankets
+      - NO `prop-cat-30-02-04-01` Moving blankets — mobile equipment
+      - NO `prop-cat-30-02-04-02` Moving blankets — stationary equipment
+      - NO `prop-cat-30-02-04-03` Moving blankets — wear spare
+  - PARTIAL `cat-30-03` Werkstatt Ausrüstung
+    - PARTIAL `cat-30-03-01` Standart
+    - PARTIAL `cat-30-03-02` Premium
+    - PARTIAL `cat-30-03-03` Setler
+    - PARTIAL `cat-30-03-04` Zubehör
+    - NO `prop-cat-30-03-01` Work lights
+      - NO `prop-cat-30-03-01-01` Work lights — mobile equipment
+      - NO `prop-cat-30-03-01-02` Work lights — stationary equipment
+      - NO `prop-cat-30-03-01-03` Work lights — wear spare
+    - NO `prop-cat-30-03-02` Tool chests
+      - NO `prop-cat-30-03-02-01` Tool chests — mobile equipment
+      - NO `prop-cat-30-03-02-02` Tool chests — stationary equipment
+      - NO `prop-cat-30-03-02-03` Tool chests — wear spare
+    - NO `prop-cat-30-03-03` Parts washers
+      - NO `prop-cat-30-03-03-01` Parts washers — mobile equipment
+      - NO `prop-cat-30-03-03-02` Parts washers — stationary equipment
+      - NO `prop-cat-30-03-03-03` Parts washers — wear spare
+    - NO `prop-cat-30-03-04` Floor marking
+      - NO `prop-cat-30-03-04-01` Floor marking — mobile equipment
+      - NO `prop-cat-30-03-04-02` Floor marking — stationary equipment
+      - NO `prop-cat-30-03-04-03` Floor marking — wear spare
+  - PARTIAL `cat-30-04` Kompressoren
+    - PARTIAL `cat-30-04-01` Standart
+    - PARTIAL `cat-30-04-02` Premium
+    - PARTIAL `cat-30-04-03` Setler
+    - PARTIAL `cat-30-04-04` Zubehör
+    - NO `prop-cat-30-04-01` Piston compressors
+      - NO `prop-cat-30-04-01-01` Piston compressors — mobile equipment
+      - NO `prop-cat-30-04-01-02` Piston compressors — stationary equipment
+      - NO `prop-cat-30-04-01-03` Piston compressors — wear spare
+    - NO `prop-cat-30-04-02` Silent compressors
+      - NO `prop-cat-30-04-02-01` Silent compressors — mobile equipment
+      - NO `prop-cat-30-04-02-02` Silent compressors — stationary equipment
+      - NO `prop-cat-30-04-02-03` Silent compressors — wear spare
+    - NO `prop-cat-30-04-03` Air hoses
+      - NO `prop-cat-30-04-03-01` Air hoses — mobile equipment
+      - NO `prop-cat-30-04-03-02` Air hoses — stationary equipment
+      - NO `prop-cat-30-04-03-03` Air hoses — wear spare
+    - NO `prop-cat-30-04-04` Air fittings
+      - NO `prop-cat-30-04-04-01` Air fittings — mobile equipment
+      - NO `prop-cat-30-04-04-02` Air fittings — stationary equipment
+      - NO `prop-cat-30-04-04-03` Air fittings — wear spare
+  - PARTIAL `cat-30-05` Generatoren
+    - PARTIAL `cat-30-05-01` Standart
+    - PARTIAL `cat-30-05-02` Premium
+    - PARTIAL `cat-30-05-03` Setler
+    - PARTIAL `cat-30-05-04` Zubehör
+    - NO `prop-cat-30-05-01` Inverter generators
+      - NO `prop-cat-30-05-01-01` Inverter generators — mobile equipment
+      - NO `prop-cat-30-05-01-02` Inverter generators — stationary equipment
+      - NO `prop-cat-30-05-01-03` Inverter generators — wear spare
+    - NO `prop-cat-30-05-02` Open-frame generators
+      - NO `prop-cat-30-05-02-01` Open-frame generators — mobile equipment
+      - NO `prop-cat-30-05-02-02` Open-frame generators — stationary equipment
+      - NO `prop-cat-30-05-02-03` Open-frame generators — wear spare
+    - NO `prop-cat-30-05-03` Extension leads
+      - NO `prop-cat-30-05-03-01` Extension leads — mobile equipment
+      - NO `prop-cat-30-05-03-02` Extension leads — stationary equipment
+      - NO `prop-cat-30-05-03-03` Extension leads — wear spare
+    - NO `prop-cat-30-05-04` Service kits
+      - NO `prop-cat-30-05-04-01` Service kits — mobile equipment
+      - NO `prop-cat-30-05-04-02` Service kits — stationary equipment
+      - NO `prop-cat-30-05-04-03` Service kits — wear spare
+  - PARTIAL `cat-30-06` Maschine Zubehör
+    - PARTIAL `cat-30-06-01` Standart
+    - PARTIAL `cat-30-06-02` Premium
+    - PARTIAL `cat-30-06-03` Setler
+    - PARTIAL `cat-30-06-04` Zubehör
+    - NO `prop-cat-30-06-01` Saw blades
+      - NO `prop-cat-30-06-01-01` Saw blades — mobile equipment
+      - NO `prop-cat-30-06-01-02` Saw blades — stationary equipment
+      - NO `prop-cat-30-06-01-03` Saw blades — wear spare
+    - NO `prop-cat-30-06-02` Grinding wheels
+      - NO `prop-cat-30-06-02-01` Grinding wheels — mobile equipment
+      - NO `prop-cat-30-06-02-02` Grinding wheels — stationary equipment
+      - NO `prop-cat-30-06-02-03` Grinding wheels — wear spare
+    - NO `prop-cat-30-06-03` Collets
+      - NO `prop-cat-30-06-03-01` Collets — mobile equipment
+      - NO `prop-cat-30-06-03-02` Collets — stationary equipment
+      - NO `prop-cat-30-06-03-03` Collets — wear spare
+    - NO `prop-cat-30-06-04` Machine guards
+      - NO `prop-cat-30-06-04-01` Machine guards — mobile equipment
+      - NO `prop-cat-30-06-04-02` Machine guards — stationary equipment
+      - NO `prop-cat-30-06-04-03` Machine guards — wear spare
+- YES `cat-31` Smart Home & Sicherheit
+  - YES `cat-31-01` Sicherheit Kameras
+    - YES `cat-31-01-01` Innen Raum Kamera
+      - NO `prop-cat-31-01-01-01` Innen Raum Kamera — indoor device
+      - NO `prop-cat-31-01-01-02` Innen Raum Kamera — outdoor device
+      - NO `prop-cat-31-01-01-03` Innen Raum Kamera — mount or spare
+    - YES `cat-31-01-02` Außen Raum Kamera
+      - NO `prop-cat-31-01-02-01` Außen Raum Kamera — indoor device
+      - NO `prop-cat-31-01-02-02` Außen Raum Kamera — outdoor device
+      - NO `prop-cat-31-01-02-03` Außen Raum Kamera — mount or spare
+    - YES `cat-31-01-03` Wi-Fi Kamera
+      - NO `prop-cat-31-01-03-01` Wi-Fi Kamera — indoor device
+      - NO `prop-cat-31-01-03-02` Wi-Fi Kamera — outdoor device
+      - NO `prop-cat-31-01-03-03` Wi-Fi Kamera — mount or spare
+    - YES `cat-31-01-04` NVR
+      - NO `prop-cat-31-01-04-01` NVR — indoor device
+      - NO `prop-cat-31-01-04-02` NVR — outdoor device
+      - NO `prop-cat-31-01-04-03` NVR — mount or spare
+    - YES `cat-31-01-05` Kamera Zubehör
+      - NO `prop-cat-31-01-05-01` Kamera Zubehör — indoor device
+      - NO `prop-cat-31-01-05-02` Kamera Zubehör — outdoor device
+      - NO `prop-cat-31-01-05-03` Kamera Zubehör — mount or spare
+  - PARTIAL `cat-31-02` Alarm Systeme
+    - PARTIAL `cat-31-02-01` Standart
+    - PARTIAL `cat-31-02-02` Premium
+    - PARTIAL `cat-31-02-03` Setler
+    - PARTIAL `cat-31-02-04` Zubehör
+    - NO `prop-cat-31-02-01` Control panels
+      - NO `prop-cat-31-02-01-01` Control panels — indoor device
+      - NO `prop-cat-31-02-01-02` Control panels — outdoor device
+      - NO `prop-cat-31-02-01-03` Control panels — mount or spare
+    - NO `prop-cat-31-02-02` Sirens
+      - NO `prop-cat-31-02-02-01` Sirens — indoor device
+      - NO `prop-cat-31-02-02-02` Sirens — outdoor device
+      - NO `prop-cat-31-02-02-03` Sirens — mount or spare
+    - NO `prop-cat-31-02-03` Door contacts
+      - NO `prop-cat-31-02-03-01` Door contacts — indoor device
+      - NO `prop-cat-31-02-03-02` Door contacts — outdoor device
+      - NO `prop-cat-31-02-03-03` Door contacts — mount or spare
+    - NO `prop-cat-31-02-04` Keypads
+      - NO `prop-cat-31-02-04-01` Keypads — indoor device
+      - NO `prop-cat-31-02-04-02` Keypads — outdoor device
+      - NO `prop-cat-31-02-04-03` Keypads — mount or spare
+  - PARTIAL `cat-31-03` Sensoren
+    - PARTIAL `cat-31-03-01` Standart
+    - PARTIAL `cat-31-03-02` Premium
+    - PARTIAL `cat-31-03-03` Setler
+    - PARTIAL `cat-31-03-04` Zubehör
+    - NO `prop-cat-31-03-01` Motion sensors
+      - NO `prop-cat-31-03-01-01` Motion sensors — indoor device
+      - NO `prop-cat-31-03-01-02` Motion sensors — outdoor device
+      - NO `prop-cat-31-03-01-03` Motion sensors — mount or spare
+    - NO `prop-cat-31-03-02` Door sensors
+      - NO `prop-cat-31-03-02-01` Door sensors — indoor device
+      - NO `prop-cat-31-03-02-02` Door sensors — outdoor device
+      - NO `prop-cat-31-03-02-03` Door sensors — mount or spare
+    - NO `prop-cat-31-03-03` Smoke sensors
+      - NO `prop-cat-31-03-03-01` Smoke sensors — indoor device
+      - NO `prop-cat-31-03-03-02` Smoke sensors — outdoor device
+      - NO `prop-cat-31-03-03-03` Smoke sensors — mount or spare
+    - NO `prop-cat-31-03-04` Water leak sensors
+      - NO `prop-cat-31-03-04-01` Water leak sensors — indoor device
+      - NO `prop-cat-31-03-04-02` Water leak sensors — outdoor device
+      - NO `prop-cat-31-03-04-03` Water leak sensors — mount or spare
+  - PARTIAL `cat-31-04` Tür Sicherheit
+    - PARTIAL `cat-31-04-01` Standart
+    - PARTIAL `cat-31-04-02` Premium
+    - PARTIAL `cat-31-04-03` Setler
+    - PARTIAL `cat-31-04-04` Zubehör
+    - NO `prop-cat-31-04-01` Door locks
+      - NO `prop-cat-31-04-01-01` Door locks — indoor device
+      - NO `prop-cat-31-04-01-02` Door locks — outdoor device
+      - NO `prop-cat-31-04-01-03` Door locks — mount or spare
+    - NO `prop-cat-31-04-02` Strike plates
+      - NO `prop-cat-31-04-02-01` Strike plates — indoor device
+      - NO `prop-cat-31-04-02-02` Strike plates — outdoor device
+      - NO `prop-cat-31-04-02-03` Strike plates — mount or spare
+    - NO `prop-cat-31-04-03` Door chains
+      - NO `prop-cat-31-04-03-01` Door chains — indoor device
+      - NO `prop-cat-31-04-03-02` Door chains — outdoor device
+      - NO `prop-cat-31-04-03-03` Door chains — mount or spare
+    - NO `prop-cat-31-04-04` Reinforcers
+      - NO `prop-cat-31-04-04-01` Reinforcers — indoor device
+      - NO `prop-cat-31-04-04-02` Reinforcers — outdoor device
+      - NO `prop-cat-31-04-04-03` Reinforcers — mount or spare
+  - PARTIAL `cat-31-05` Kasse & Schloss
+    - PARTIAL `cat-31-05-01` Standart
+    - PARTIAL `cat-31-05-02` Premium
+    - PARTIAL `cat-31-05-03` Setler
+    - PARTIAL `cat-31-05-04` Zubehör
+    - NO `prop-cat-31-05-01` Safes
+      - NO `prop-cat-31-05-01-01` Safes — indoor device
+      - NO `prop-cat-31-05-01-02` Safes — outdoor device
+      - NO `prop-cat-31-05-01-03` Safes — mount or spare
+    - NO `prop-cat-31-05-02` Cash boxes
+      - NO `prop-cat-31-05-02-01` Cash boxes — indoor device
+      - NO `prop-cat-31-05-02-02` Cash boxes — outdoor device
+      - NO `prop-cat-31-05-02-03` Cash boxes — mount or spare
+    - NO `prop-cat-31-05-03` Padlocks
+      - NO `prop-cat-31-05-03-01` Padlocks — indoor device
+      - NO `prop-cat-31-05-03-02` Padlocks — outdoor device
+      - NO `prop-cat-31-05-03-03` Padlocks — mount or spare
+    - NO `prop-cat-31-05-04` Key cabinets
+      - NO `prop-cat-31-05-04-01` Key cabinets — indoor device
+      - NO `prop-cat-31-05-04-02` Key cabinets — outdoor device
+      - NO `prop-cat-31-05-04-03` Key cabinets — mount or spare
+  - PARTIAL `cat-31-06` Sicherheit Zubehör
+    - PARTIAL `cat-31-06-01` Standart
+    - PARTIAL `cat-31-06-02` Premium
+    - PARTIAL `cat-31-06-03` Setler
+    - PARTIAL `cat-31-06-04` Zubehör
+    - NO `prop-cat-31-06-01` Warning signs
+      - NO `prop-cat-31-06-01-01` Warning signs — indoor device
+      - NO `prop-cat-31-06-01-02` Warning signs — outdoor device
+      - NO `prop-cat-31-06-01-03` Warning signs — mount or spare
+    - NO `prop-cat-31-06-02` Dummy cameras
+      - NO `prop-cat-31-06-02-01` Dummy cameras — indoor device
+      - NO `prop-cat-31-06-02-02` Dummy cameras — outdoor device
+      - NO `prop-cat-31-06-02-03` Dummy cameras — mount or spare
+    - NO `prop-cat-31-06-03` Cable conduits
+      - NO `prop-cat-31-06-03-01` Cable conduits — indoor device
+      - NO `prop-cat-31-06-03-02` Cable conduits — outdoor device
+      - NO `prop-cat-31-06-03-03` Cable conduits — mount or spare
+    - NO `prop-cat-31-06-04` Mounting brackets
+      - NO `prop-cat-31-06-04-01` Mounting brackets — indoor device
+      - NO `prop-cat-31-06-04-02` Mounting brackets — outdoor device
+      - NO `prop-cat-31-06-04-03` Mounting brackets — mount or spare
+- YES `cat-32` Reisen & Mobilität
+  - PARTIAL `cat-32-01` Koffer
+    - PARTIAL `cat-32-01-01` Standart
+    - PARTIAL `cat-32-01-02` Premium
+    - PARTIAL `cat-32-01-03` Setler
+    - PARTIAL `cat-32-01-04` Zubehör
+    - NO `prop-cat-32-01-01` Cabin cases
+      - NO `prop-cat-32-01-01-01` Cabin cases — cabin size
+      - NO `prop-cat-32-01-01-02` Cabin cases — checked size
+      - NO `prop-cat-32-01-01-03` Cabin cases — spare component
+    - NO `prop-cat-32-01-02` Medium cases
+      - NO `prop-cat-32-01-02-01` Medium cases — cabin size
+      - NO `prop-cat-32-01-02-02` Medium cases — checked size
+      - NO `prop-cat-32-01-02-03` Medium cases — spare component
+    - NO `prop-cat-32-01-03` Large cases
+      - NO `prop-cat-32-01-03-01` Large cases — cabin size
+      - NO `prop-cat-32-01-03-02` Large cases — checked size
+      - NO `prop-cat-32-01-03-03` Large cases — spare component
+    - NO `prop-cat-32-01-04` Replacement wheels
+      - NO `prop-cat-32-01-04-01` Replacement wheels — cabin size
+      - NO `prop-cat-32-01-04-02` Replacement wheels — checked size
+      - NO `prop-cat-32-01-04-03` Replacement wheels — spare component
+  - YES `cat-32-02` Reise Taschen
+    - YES `cat-32-02-01` Duffle
+      - NO `prop-cat-32-02-01-01` Duffle — cabin size
+      - NO `prop-cat-32-02-01-02` Duffle — checked size
+      - NO `prop-cat-32-02-01-03` Duffle — spare component
+    - YES `cat-32-02-02` S Rt Cantas
+      - NO `prop-cat-32-02-02-01` S Rt Cantas — cabin size
+      - NO `prop-cat-32-02-02-02` S Rt Cantas — checked size
+      - NO `prop-cat-32-02-02-03` S Rt Cantas — spare component
+    - PARTIAL `cat-32-02-03` Organizer
+    - YES `cat-32-02-04` Laptop Cantas
+      - NO `prop-cat-32-02-04-01` Laptop Cantas — cabin size
+      - NO `prop-cat-32-02-04-02` Laptop Cantas — checked size
+      - NO `prop-cat-32-02-04-03` Laptop Cantas — spare component
+  - PARTIAL `cat-32-03` Reise Zubehör
+    - PARTIAL `cat-32-03-01` Standart
+    - PARTIAL `cat-32-03-02` Premium
+    - PARTIAL `cat-32-03-03` Setler
+    - PARTIAL `cat-32-03-04` Zubehör
+    - NO `prop-cat-32-03-01` Packing cubes
+      - NO `prop-cat-32-03-01-01` Packing cubes — cabin size
+      - NO `prop-cat-32-03-01-02` Packing cubes — checked size
+      - NO `prop-cat-32-03-01-03` Packing cubes — spare component
+    - NO `prop-cat-32-03-02` Luggage tags
+      - NO `prop-cat-32-03-02-01` Luggage tags — cabin size
+      - NO `prop-cat-32-03-02-02` Luggage tags — checked size
+      - NO `prop-cat-32-03-02-03` Luggage tags — spare component
+    - NO `prop-cat-32-03-03` Travel bottles
+      - NO `prop-cat-32-03-03-01` Travel bottles — cabin size
+      - NO `prop-cat-32-03-03-02` Travel bottles — checked size
+      - NO `prop-cat-32-03-03-03` Travel bottles — spare component
+    - NO `prop-cat-32-03-04` Adapters
+      - NO `prop-cat-32-03-04-01` Adapters — cabin size
+      - NO `prop-cat-32-03-04-02` Adapters — checked size
+      - NO `prop-cat-32-03-04-03` Adapters — spare component
+  - PARTIAL `cat-32-04` Nacken Kissen
+    - PARTIAL `cat-32-04-01` Standart
+    - PARTIAL `cat-32-04-02` Premium
+    - PARTIAL `cat-32-04-03` Setler
+    - PARTIAL `cat-32-04-04` Zubehör
+    - NO `prop-cat-32-04-01` Memory-foam pillows
+      - NO `prop-cat-32-04-01-01` Memory-foam pillows — cabin size
+      - NO `prop-cat-32-04-01-02` Memory-foam pillows — checked size
+      - NO `prop-cat-32-04-01-03` Memory-foam pillows — spare component
+    - NO `prop-cat-32-04-02` Inflatable pillows
+      - NO `prop-cat-32-04-02-01` Inflatable pillows — cabin size
+      - NO `prop-cat-32-04-02-02` Inflatable pillows — checked size
+      - NO `prop-cat-32-04-02-03` Inflatable pillows — spare component
+    - NO `prop-cat-32-04-03` Pillow covers
+      - NO `prop-cat-32-04-03-01` Pillow covers — cabin size
+      - NO `prop-cat-32-04-03-02` Pillow covers — checked size
+      - NO `prop-cat-32-04-03-03` Pillow covers — spare component
+    - NO `prop-cat-32-04-04` Kids travel pillows
+      - NO `prop-cat-32-04-04-01` Kids travel pillows — cabin size
+      - NO `prop-cat-32-04-04-02` Kids travel pillows — checked size
+      - NO `prop-cat-32-04-04-03` Kids travel pillows — spare component
+  - PARTIAL `cat-32-05` Reisepass & Dokumente Zubehör
+    - PARTIAL `cat-32-05-01` Standart
+    - PARTIAL `cat-32-05-02` Premium
+    - PARTIAL `cat-32-05-03` Setler
+    - PARTIAL `cat-32-05-04` Zubehör
+    - NO `prop-cat-32-05-01` Passport covers
+      - NO `prop-cat-32-05-01-01` Passport covers — cabin size
+      - NO `prop-cat-32-05-01-02` Passport covers — checked size
+      - NO `prop-cat-32-05-01-03` Passport covers — spare component
+    - NO `prop-cat-32-05-02` Document wallets
+      - NO `prop-cat-32-05-02-01` Document wallets — cabin size
+      - NO `prop-cat-32-05-02-02` Document wallets — checked size
+      - NO `prop-cat-32-05-02-03` Document wallets — spare component
+    - NO `prop-cat-32-05-03` RFID sleeves
+      - NO `prop-cat-32-05-03-01` RFID sleeves — cabin size
+      - NO `prop-cat-32-05-03-02` RFID sleeves — checked size
+      - NO `prop-cat-32-05-03-03` RFID sleeves — spare component
+    - NO `prop-cat-32-05-04` Luggage locks
+      - NO `prop-cat-32-05-04-01` Luggage locks — cabin size
+      - NO `prop-cat-32-05-04-02` Luggage locks — checked size
+      - NO `prop-cat-32-05-04-03` Luggage locks — spare component
+  - PARTIAL `cat-32-06` Fahrzeug Innen Reise
+    - PARTIAL `cat-32-06-01` Standart
+    - PARTIAL `cat-32-06-02` Premium
+    - PARTIAL `cat-32-06-03` Setler
+    - PARTIAL `cat-32-06-04` Zubehör
+    - NO `prop-cat-32-06-01` Seat organizers
+      - NO `prop-cat-32-06-01-01` Seat organizers — cabin size
+      - NO `prop-cat-32-06-01-02` Seat organizers — checked size
+      - NO `prop-cat-32-06-01-03` Seat organizers — spare component
+    - NO `prop-cat-32-06-02` Tablet holders
+      - NO `prop-cat-32-06-02-01` Tablet holders — cabin size
+      - NO `prop-cat-32-06-02-02` Tablet holders — checked size
+      - NO `prop-cat-32-06-02-03` Tablet holders — spare component
+    - NO `prop-cat-32-06-03` Back-seat hooks
+      - NO `prop-cat-32-06-03-01` Back-seat hooks — cabin size
+      - NO `prop-cat-32-06-03-02` Back-seat hooks — checked size
+      - NO `prop-cat-32-06-03-03` Back-seat hooks — spare component
+    - NO `prop-cat-32-06-04` Cooler bags
+      - NO `prop-cat-32-06-04-01` Cooler bags — cabin size
+      - NO `prop-cat-32-06-04-02` Cooler bags — checked size
+      - NO `prop-cat-32-06-04-03` Cooler bags — spare component
+- YES `cat-33` Outdoor, Camping & Abenteuer
+  - PARTIAL `cat-33-01` Camping Ausrüstung
+    - PARTIAL `cat-33-01-01` Standart
+    - PARTIAL `cat-33-01-02` Professionell
+    - PARTIAL `cat-33-01-03` Set
+    - PARTIAL `cat-33-01-04` Zubehör
+    - NO `prop-cat-33-01-01` Tents
+      - NO `prop-cat-33-01-01-01` Tents — fair-weather
+      - NO `prop-cat-33-01-01-02` Tents — three-season
+      - NO `prop-cat-33-01-01-03` Tents — spare or fuel
+    - NO `prop-cat-33-01-02` Sleeping bags
+      - NO `prop-cat-33-01-02-01` Sleeping bags — fair-weather
+      - NO `prop-cat-33-01-02-02` Sleeping bags — three-season
+      - NO `prop-cat-33-01-02-03` Sleeping bags — spare or fuel
+    - NO `prop-cat-33-01-03` Sleeping mats
+      - NO `prop-cat-33-01-03-01` Sleeping mats — fair-weather
+      - NO `prop-cat-33-01-03-02` Sleeping mats — three-season
+      - NO `prop-cat-33-01-03-03` Sleeping mats — spare or fuel
+    - NO `prop-cat-33-01-04` Camp furniture
+      - NO `prop-cat-33-01-04-01` Camp furniture — fair-weather
+      - NO `prop-cat-33-01-04-02` Camp furniture — three-season
+      - NO `prop-cat-33-01-04-03` Camp furniture — spare or fuel
+  - PARTIAL `cat-33-02` Wohnmobil Zubehör
+    - PARTIAL `cat-33-02-01` Standart
+    - PARTIAL `cat-33-02-02` Professionell
+    - PARTIAL `cat-33-02-03` Set
+    - PARTIAL `cat-33-02-04` Zubehör
+    - NO `prop-cat-33-02-01` Levelling ramps
+      - NO `prop-cat-33-02-01-01` Levelling ramps — fair-weather
+      - NO `prop-cat-33-02-01-02` Levelling ramps — three-season
+      - NO `prop-cat-33-02-01-03` Levelling ramps — spare or fuel
+    - NO `prop-cat-33-02-02` Water fillers
+      - NO `prop-cat-33-02-02-01` Water fillers — fair-weather
+      - NO `prop-cat-33-02-02-02` Water fillers — three-season
+      - NO `prop-cat-33-02-02-03` Water fillers — spare or fuel
+    - NO `prop-cat-33-02-03` Awning parts
+      - NO `prop-cat-33-02-03-01` Awning parts — fair-weather
+      - NO `prop-cat-33-02-03-02` Awning parts — three-season
+      - NO `prop-cat-33-02-03-03` Awning parts — spare or fuel
+    - NO `prop-cat-33-02-04` Wheel chocks
+      - NO `prop-cat-33-02-04-01` Wheel chocks — fair-weather
+      - NO `prop-cat-33-02-04-02` Wheel chocks — three-season
+      - NO `prop-cat-33-02-04-03` Wheel chocks — spare or fuel
+  - PARTIAL `cat-33-03` Picknick
+    - PARTIAL `cat-33-03-01` Standart
+    - PARTIAL `cat-33-03-02` Professionell
+    - PARTIAL `cat-33-03-03` Set
+    - PARTIAL `cat-33-03-04` Zubehör
+    - NO `prop-cat-33-03-01` Picnic blankets
+      - NO `prop-cat-33-03-01-01` Picnic blankets — fair-weather
+      - NO `prop-cat-33-03-01-02` Picnic blankets — three-season
+      - NO `prop-cat-33-03-01-03` Picnic blankets — spare or fuel
+    - NO `prop-cat-33-03-02` Cooler boxes
+      - NO `prop-cat-33-03-02-01` Cooler boxes — fair-weather
+      - NO `prop-cat-33-03-02-02` Cooler boxes — three-season
+      - NO `prop-cat-33-03-02-03` Cooler boxes — spare or fuel
+    - NO `prop-cat-33-03-03` Picnic baskets
+      - NO `prop-cat-33-03-03-01` Picnic baskets — fair-weather
+      - NO `prop-cat-33-03-03-02` Picnic baskets — three-season
+      - NO `prop-cat-33-03-03-03` Picnic baskets — spare or fuel
+    - NO `prop-cat-33-03-04` Cutlery sets
+      - NO `prop-cat-33-03-04-01` Cutlery sets — fair-weather
+      - NO `prop-cat-33-03-04-02` Cutlery sets — three-season
+      - NO `prop-cat-33-03-04-03` Cutlery sets — spare or fuel
+  - PARTIAL `cat-33-04` Angeln
+    - PARTIAL `cat-33-04-01` Standart
+    - PARTIAL `cat-33-04-02` Professionell
+    - PARTIAL `cat-33-04-03` Set
+    - PARTIAL `cat-33-04-04` Zubehör
+    - NO `prop-cat-33-04-01` Rods
+      - NO `prop-cat-33-04-01-01` Rods — fair-weather
+      - NO `prop-cat-33-04-01-02` Rods — three-season
+      - NO `prop-cat-33-04-01-03` Rods — spare or fuel
+    - NO `prop-cat-33-04-02` Reels
+      - NO `prop-cat-33-04-02-01` Reels — fair-weather
+      - NO `prop-cat-33-04-02-02` Reels — three-season
+      - NO `prop-cat-33-04-02-03` Reels — spare or fuel
+    - NO `prop-cat-33-04-03` Line
+      - NO `prop-cat-33-04-03-01` Line — fair-weather
+      - NO `prop-cat-33-04-03-02` Line — three-season
+      - NO `prop-cat-33-04-03-03` Line — spare or fuel
+    - NO `prop-cat-33-04-04` Tackle boxes
+      - NO `prop-cat-33-04-04-01` Tackle boxes — fair-weather
+      - NO `prop-cat-33-04-04-02` Tackle boxes — three-season
+      - NO `prop-cat-33-04-04-03` Tackle boxes — spare or fuel
+  - PARTIAL `cat-33-05` Outdoor Kochen
+    - PARTIAL `cat-33-05-01` Standart
+    - PARTIAL `cat-33-05-02` Professionell
+    - PARTIAL `cat-33-05-03` Set
+    - PARTIAL `cat-33-05-04` Zubehör
+    - NO `prop-cat-33-05-01` Camp stoves
+      - NO `prop-cat-33-05-01-01` Camp stoves — fair-weather
+      - NO `prop-cat-33-05-01-02` Camp stoves — three-season
+      - NO `prop-cat-33-05-01-03` Camp stoves — spare or fuel
+    - NO `prop-cat-33-05-02` Fuel canisters
+      - NO `prop-cat-33-05-02-01` Fuel canisters — fair-weather
+      - NO `prop-cat-33-05-02-02` Fuel canisters — three-season
+      - NO `prop-cat-33-05-02-03` Fuel canisters — spare or fuel
+    - NO `prop-cat-33-05-03` Cooksets
+      - NO `prop-cat-33-05-03-01` Cooksets — fair-weather
+      - NO `prop-cat-33-05-03-02` Cooksets — three-season
+      - NO `prop-cat-33-05-03-03` Cooksets — spare or fuel
+    - NO `prop-cat-33-05-04` Utensils
+      - NO `prop-cat-33-05-04-01` Utensils — fair-weather
+      - NO `prop-cat-33-05-04-02` Utensils — three-season
+      - NO `prop-cat-33-05-04-03` Utensils — spare or fuel
+  - PARTIAL `cat-33-06` Laterne & Licht
+    - PARTIAL `cat-33-06-01` Standart
+    - PARTIAL `cat-33-06-02` Professionell
+    - PARTIAL `cat-33-06-03` Set
+    - PARTIAL `cat-33-06-04` Zubehör
+    - NO `prop-cat-33-06-01` Headlamps
+      - NO `prop-cat-33-06-01-01` Headlamps — fair-weather
+      - NO `prop-cat-33-06-01-02` Headlamps — three-season
+      - NO `prop-cat-33-06-01-03` Headlamps — spare or fuel
+    - NO `prop-cat-33-06-02` Lanterns
+      - NO `prop-cat-33-06-02-01` Lanterns — fair-weather
+      - NO `prop-cat-33-06-02-02` Lanterns — three-season
+      - NO `prop-cat-33-06-02-03` Lanterns — spare or fuel
+    - NO `prop-cat-33-06-03` Flashlights
+      - NO `prop-cat-33-06-03-01` Flashlights — fair-weather
+      - NO `prop-cat-33-06-03-02` Flashlights — three-season
+      - NO `prop-cat-33-06-03-03` Flashlights — spare or fuel
+    - NO `prop-cat-33-06-04` Spare batteries
+      - NO `prop-cat-33-06-04-01` Spare batteries — fair-weather
+      - NO `prop-cat-33-06-04-02` Spare batteries — three-season
+      - NO `prop-cat-33-06-04-03` Spare batteries — spare or fuel
+- YES `cat-34` Saisonale & Festtagsartikel
+  - PARTIAL `cat-34-01` Weihnachten & Neujahr
+    - PARTIAL `cat-34-01-01` Standart
+    - PARTIAL `cat-34-01-02` Premium
+    - PARTIAL `cat-34-01-03` Setler
+    - PARTIAL `cat-34-01-04` Zubehör
+    - NO `prop-cat-34-01-01` Tree decorations
+      - NO `prop-cat-34-01-01-01` Tree decorations — tabletop
+      - NO `prop-cat-34-01-01-02` Tree decorations — room decoration
+      - NO `prop-cat-34-01-01-03` Tree decorations — replacement set
+    - NO `prop-cat-34-01-02` String lights
+      - NO `prop-cat-34-01-02-01` String lights — tabletop
+      - NO `prop-cat-34-01-02-02` String lights — room decoration
+      - NO `prop-cat-34-01-02-03` String lights — replacement set
+    - NO `prop-cat-34-01-03` Advent items
+      - NO `prop-cat-34-01-03-01` Advent items — tabletop
+      - NO `prop-cat-34-01-03-02` Advent items — room decoration
+      - NO `prop-cat-34-01-03-03` Advent items — replacement set
+    - NO `prop-cat-34-01-04` Gift wrap
+      - NO `prop-cat-34-01-04-01` Gift wrap — tabletop
+      - NO `prop-cat-34-01-04-02` Gift wrap — room decoration
+      - NO `prop-cat-34-01-04-03` Gift wrap — replacement set
+  - PARTIAL `cat-34-02` Geburt Tag
+    - PARTIAL `cat-34-02-01` Standart
+    - PARTIAL `cat-34-02-02` Premium
+    - PARTIAL `cat-34-02-03` Setler
+    - PARTIAL `cat-34-02-04` Zubehör
+    - NO `prop-cat-34-02-01` Balloons
+      - NO `prop-cat-34-02-01-01` Balloons — tabletop
+      - NO `prop-cat-34-02-01-02` Balloons — room decoration
+      - NO `prop-cat-34-02-01-03` Balloons — replacement set
+    - NO `prop-cat-34-02-02` Candles
+      - NO `prop-cat-34-02-02-01` Candles — tabletop
+      - NO `prop-cat-34-02-02-02` Candles — room decoration
+      - NO `prop-cat-34-02-02-03` Candles — replacement set
+    - NO `prop-cat-34-02-03` Banners
+      - NO `prop-cat-34-02-03-01` Banners — tabletop
+      - NO `prop-cat-34-02-03-02` Banners — room decoration
+      - NO `prop-cat-34-02-03-03` Banners — replacement set
+    - NO `prop-cat-34-02-04` Table covers
+      - NO `prop-cat-34-02-04-01` Table covers — tabletop
+      - NO `prop-cat-34-02-04-02` Table covers — room decoration
+      - NO `prop-cat-34-02-04-03` Table covers — replacement set
+  - PARTIAL `cat-34-03` Hochzeit & Verlobung
+    - PARTIAL `cat-34-03-01` Standart
+    - PARTIAL `cat-34-03-02` Premium
+    - PARTIAL `cat-34-03-03` Setler
+    - PARTIAL `cat-34-03-04` Zubehör
+    - NO `prop-cat-34-03-01` Chair covers
+      - NO `prop-cat-34-03-01-01` Chair covers — tabletop
+      - NO `prop-cat-34-03-01-02` Chair covers — room decoration
+      - NO `prop-cat-34-03-01-03` Chair covers — replacement set
+    - NO `prop-cat-34-03-02` Table runners
+      - NO `prop-cat-34-03-02-01` Table runners — tabletop
+      - NO `prop-cat-34-03-02-02` Table runners — room decoration
+      - NO `prop-cat-34-03-02-03` Table runners — replacement set
+    - NO `prop-cat-34-03-03` Guest books
+      - NO `prop-cat-34-03-03-01` Guest books — tabletop
+      - NO `prop-cat-34-03-03-02` Guest books — room decoration
+      - NO `prop-cat-34-03-03-03` Guest books — replacement set
+    - NO `prop-cat-34-03-04` Confetti
+      - NO `prop-cat-34-03-04-01` Confetti — tabletop
+      - NO `prop-cat-34-03-04-02` Confetti — room decoration
+      - NO `prop-cat-34-03-04-03` Confetti — replacement set
+  - PARTIAL `cat-34-04` Party Materialien
+    - PARTIAL `cat-34-04-01` Standart
+    - PARTIAL `cat-34-04-02` Premium
+    - PARTIAL `cat-34-04-03` Setler
+    - PARTIAL `cat-34-04-04` Zubehör
+    - NO `prop-cat-34-04-01` Paper plates
+      - NO `prop-cat-34-04-01-01` Paper plates — tabletop
+      - NO `prop-cat-34-04-01-02` Paper plates — room decoration
+      - NO `prop-cat-34-04-01-03` Paper plates — replacement set
+    - NO `prop-cat-34-04-02` Cups
+      - NO `prop-cat-34-04-02-01` Cups — tabletop
+      - NO `prop-cat-34-04-02-02` Cups — room decoration
+      - NO `prop-cat-34-04-02-03` Cups — replacement set
+    - NO `prop-cat-34-04-03` Straws
+      - NO `prop-cat-34-04-03-01` Straws — tabletop
+      - NO `prop-cat-34-04-03-02` Straws — room decoration
+      - NO `prop-cat-34-04-03-03` Straws — replacement set
+    - NO `prop-cat-34-04-04` Table skirts
+      - NO `prop-cat-34-04-04-01` Table skirts — tabletop
+      - NO `prop-cat-34-04-04-02` Table skirts — room decoration
+      - NO `prop-cat-34-04-04-03` Table skirts — replacement set
+  - PARTIAL `cat-34-05` Dekoration
+    - PARTIAL `cat-34-05-01` Standart
+    - PARTIAL `cat-34-05-02` Premium
+    - PARTIAL `cat-34-05-03` Setler
+    - PARTIAL `cat-34-05-04` Zubehör
+    - NO `prop-cat-34-05-01` Garlands
+      - NO `prop-cat-34-05-01-01` Garlands — tabletop
+      - NO `prop-cat-34-05-01-02` Garlands — room decoration
+      - NO `prop-cat-34-05-01-03` Garlands — replacement set
+    - NO `prop-cat-34-05-02` Centerpieces
+      - NO `prop-cat-34-05-02-01` Centerpieces — tabletop
+      - NO `prop-cat-34-05-02-02` Centerpieces — room decoration
+      - NO `prop-cat-34-05-02-03` Centerpieces — replacement set
+    - NO `prop-cat-34-05-03` Photo props
+      - NO `prop-cat-34-05-03-01` Photo props — tabletop
+      - NO `prop-cat-34-05-03-02` Photo props — room decoration
+      - NO `prop-cat-34-05-03-03` Photo props — replacement set
+    - NO `prop-cat-34-05-04` Hanging decorations
+      - NO `prop-cat-34-05-04-01` Hanging decorations — tabletop
+      - NO `prop-cat-34-05-04-02` Hanging decorations — room decoration
+      - NO `prop-cat-34-05-04-03` Hanging decorations — replacement set
+  - PARTIAL `cat-34-06` Balkon & Garten Saison
+    - PARTIAL `cat-34-06-01` Standart
+    - PARTIAL `cat-34-06-02` Premium
+    - PARTIAL `cat-34-06-03` Setler
+    - PARTIAL `cat-34-06-04` Zubehör
+    - NO `prop-cat-34-06-01` Planters
+      - NO `prop-cat-34-06-01-01` Planters — tabletop
+      - NO `prop-cat-34-06-01-02` Planters — room decoration
+      - NO `prop-cat-34-06-01-03` Planters — replacement set
+    - NO `prop-cat-34-06-02` Outdoor cushions
+      - NO `prop-cat-34-06-02-01` Outdoor cushions — tabletop
+      - NO `prop-cat-34-06-02-02` Outdoor cushions — room decoration
+      - NO `prop-cat-34-06-02-03` Outdoor cushions — replacement set
+    - NO `prop-cat-34-06-03` Lanterns
+      - NO `prop-cat-34-06-03-01` Lanterns — tabletop
+      - NO `prop-cat-34-06-03-02` Lanterns — room decoration
+      - NO `prop-cat-34-06-03-03` Lanterns — replacement set
+    - NO `prop-cat-34-06-04` Covers
+      - NO `prop-cat-34-06-04-01` Covers — tabletop
+      - NO `prop-cat-34-06-04-02` Covers — room decoration
+      - NO `prop-cat-34-06-04-03` Covers — replacement set
+- YES `cat-35` Wohndekoration
+  - PARTIAL `cat-35-01` Wand Dekor
+    - PARTIAL `cat-35-01-01` Standart
+    - PARTIAL `cat-35-01-02` Premium
+    - PARTIAL `cat-35-01-03` Setler
+    - PARTIAL `cat-35-01-04` Zubehör
+    - NO `prop-cat-35-01-01` Wall art
+      - NO `prop-cat-35-01-01-01` Wall art — wall mounted
+      - NO `prop-cat-35-01-01-02` Wall art — freestanding
+      - NO `prop-cat-35-01-01-03` Wall art — spare shade or frame
+    - NO `prop-cat-35-01-02` Wall clocks
+      - NO `prop-cat-35-01-02-01` Wall clocks — wall mounted
+      - NO `prop-cat-35-01-02-02` Wall clocks — freestanding
+      - NO `prop-cat-35-01-02-03` Wall clocks — spare shade or frame
+    - NO `prop-cat-35-01-03` Wall shelves
+      - NO `prop-cat-35-01-03-01` Wall shelves — wall mounted
+      - NO `prop-cat-35-01-03-02` Wall shelves — freestanding
+      - NO `prop-cat-35-01-03-03` Wall shelves — spare shade or frame
+    - NO `prop-cat-35-01-04` Mirrors
+      - NO `prop-cat-35-01-04-01` Mirrors — wall mounted
+      - NO `prop-cat-35-01-04-02` Mirrors — freestanding
+      - NO `prop-cat-35-01-04-03` Mirrors — spare shade or frame
+  - PARTIAL `cat-35-02` Kerze & Duft
+    - PARTIAL `cat-35-02-01` Standart
+    - PARTIAL `cat-35-02-02` Premium
+    - PARTIAL `cat-35-02-03` Setler
+    - PARTIAL `cat-35-02-04` Zubehör
+    - NO `prop-cat-35-02-01` Candles
+      - NO `prop-cat-35-02-01-01` Candles — wall mounted
+      - NO `prop-cat-35-02-01-02` Candles — freestanding
+      - NO `prop-cat-35-02-01-03` Candles — spare shade or frame
+    - NO `prop-cat-35-02-02` Candle holders
+      - NO `prop-cat-35-02-02-01` Candle holders — wall mounted
+      - NO `prop-cat-35-02-02-02` Candle holders — freestanding
+      - NO `prop-cat-35-02-02-03` Candle holders — spare shade or frame
+    - NO `prop-cat-35-02-03` Reed diffusers
+      - NO `prop-cat-35-02-03-01` Reed diffusers — wall mounted
+      - NO `prop-cat-35-02-03-02` Reed diffusers — freestanding
+      - NO `prop-cat-35-02-03-03` Reed diffusers — spare shade or frame
+    - NO `prop-cat-35-02-04` Scented sachets
+      - NO `prop-cat-35-02-04-01` Scented sachets — wall mounted
+      - NO `prop-cat-35-02-04-02` Scented sachets — freestanding
+      - NO `prop-cat-35-02-04-03` Scented sachets — spare shade or frame
+  - PARTIAL `cat-35-03` Spiegel
+    - PARTIAL `cat-35-03-01` Standart
+    - PARTIAL `cat-35-03-02` Premium
+    - PARTIAL `cat-35-03-03` Setler
+    - PARTIAL `cat-35-03-04` Zubehör
+    - NO `prop-cat-35-03-01` Wall mirrors
+      - NO `prop-cat-35-03-01-01` Wall mirrors — wall mounted
+      - NO `prop-cat-35-03-01-02` Wall mirrors — freestanding
+      - NO `prop-cat-35-03-01-03` Wall mirrors — spare shade or frame
+    - NO `prop-cat-35-03-02` Floor mirrors
+      - NO `prop-cat-35-03-02-01` Floor mirrors — wall mounted
+      - NO `prop-cat-35-03-02-02` Floor mirrors — freestanding
+      - NO `prop-cat-35-03-02-03` Floor mirrors — spare shade or frame
+    - NO `prop-cat-35-03-03` Mirror frames
+      - NO `prop-cat-35-03-03-01` Mirror frames — wall mounted
+      - NO `prop-cat-35-03-03-02` Mirror frames — freestanding
+      - NO `prop-cat-35-03-03-03` Mirror frames — spare shade or frame
+    - NO `prop-cat-35-03-04` Mirror hardware
+      - NO `prop-cat-35-03-04-01` Mirror hardware — wall mounted
+      - NO `prop-cat-35-03-04-02` Mirror hardware — freestanding
+      - NO `prop-cat-35-03-04-03` Mirror hardware — spare shade or frame
+  - PARTIAL `cat-35-04` Rahmen
+    - PARTIAL `cat-35-04-01` Standart
+    - PARTIAL `cat-35-04-02` Premium
+    - PARTIAL `cat-35-04-03` Setler
+    - PARTIAL `cat-35-04-04` Zubehör
+    - NO `prop-cat-35-04-01` Photo frames
+      - NO `prop-cat-35-04-01-01` Photo frames — wall mounted
+      - NO `prop-cat-35-04-01-02` Photo frames — freestanding
+      - NO `prop-cat-35-04-01-03` Photo frames — spare shade or frame
+    - NO `prop-cat-35-04-02` Poster frames
+      - NO `prop-cat-35-04-02-01` Poster frames — wall mounted
+      - NO `prop-cat-35-04-02-02` Poster frames — freestanding
+      - NO `prop-cat-35-04-02-03` Poster frames — spare shade or frame
+    - NO `prop-cat-35-04-03` Collage frames
+      - NO `prop-cat-35-04-03-01` Collage frames — wall mounted
+      - NO `prop-cat-35-04-03-02` Collage frames — freestanding
+      - NO `prop-cat-35-04-03-03` Collage frames — spare shade or frame
+    - NO `prop-cat-35-04-04` Frame mats
+      - NO `prop-cat-35-04-04-01` Frame mats — wall mounted
+      - NO `prop-cat-35-04-04-02` Frame mats — freestanding
+      - NO `prop-cat-35-04-04-03` Frame mats — spare shade or frame
+  - PARTIAL `cat-35-05` Dekorativ Zubehör
+    - PARTIAL `cat-35-05-01` Standart
+    - PARTIAL `cat-35-05-02` Premium
+    - PARTIAL `cat-35-05-03` Setler
+    - PARTIAL `cat-35-05-04` Zubehör
+    - NO `prop-cat-35-05-01` Vases
+      - NO `prop-cat-35-05-01-01` Vases — wall mounted
+      - NO `prop-cat-35-05-01-02` Vases — freestanding
+      - NO `prop-cat-35-05-01-03` Vases — spare shade or frame
+    - NO `prop-cat-35-05-02` Ornaments
+      - NO `prop-cat-35-05-02-01` Ornaments — wall mounted
+      - NO `prop-cat-35-05-02-02` Ornaments — freestanding
+      - NO `prop-cat-35-05-02-03` Ornaments — spare shade or frame
+    - NO `prop-cat-35-05-03` Trays
+      - NO `prop-cat-35-05-03-01` Trays — wall mounted
+      - NO `prop-cat-35-05-03-02` Trays — freestanding
+      - NO `prop-cat-35-05-03-03` Trays — spare shade or frame
+    - NO `prop-cat-35-05-04` Bookends
+      - NO `prop-cat-35-05-04-01` Bookends — wall mounted
+      - NO `prop-cat-35-05-04-02` Bookends — freestanding
+      - NO `prop-cat-35-05-04-03` Bookends — spare shade or frame
+  - PARTIAL `cat-35-06` Saison Dekor
+    - PARTIAL `cat-35-06-01` Standart
+    - PARTIAL `cat-35-06-02` Premium
+    - PARTIAL `cat-35-06-03` Setler
+    - PARTIAL `cat-35-06-04` Zubehör
+    - NO `prop-cat-35-06-01` Spring decor
+      - NO `prop-cat-35-06-01-01` Spring decor — wall mounted
+      - NO `prop-cat-35-06-01-02` Spring decor — freestanding
+      - NO `prop-cat-35-06-01-03` Spring decor — spare shade or frame
+    - NO `prop-cat-35-06-02` Autumn decor
+      - NO `prop-cat-35-06-02-01` Autumn decor — wall mounted
+      - NO `prop-cat-35-06-02-02` Autumn decor — freestanding
+      - NO `prop-cat-35-06-02-03` Autumn decor — spare shade or frame
+    - NO `prop-cat-35-06-03` Winter decor
+      - NO `prop-cat-35-06-03-01` Winter decor — wall mounted
+      - NO `prop-cat-35-06-03-02` Winter decor — freestanding
+      - NO `prop-cat-35-06-03-03` Winter decor — spare shade or frame
+    - NO `prop-cat-35-06-04` Summer decor
+      - NO `prop-cat-35-06-04-01` Summer decor — wall mounted
+      - NO `prop-cat-35-06-04-02` Summer decor — freestanding
+      - NO `prop-cat-35-06-04-03` Summer decor — spare shade or frame
+- YES `cat-36` Mobil & Telekommunikation
+  - PARTIAL `cat-36-01` Smart Uhr
+    - PARTIAL `cat-36-01-01` Standart
+    - PARTIAL `cat-36-01-02` Pro
+    - PARTIAL `cat-36-01-03` Set
+    - PARTIAL `cat-36-01-04` Zubehör
+    - NO `prop-cat-36-01-01` Fitness watches
+      - NO `prop-cat-36-01-01-01` Fitness watches — consumer device
+      - NO `prop-cat-36-01-01-02` Fitness watches — rugged or work
+      - NO `prop-cat-36-01-01-03` Fitness watches — spare cable or strap
+    - NO `prop-cat-36-01-02` GPS watches
+      - NO `prop-cat-36-01-02-01` GPS watches — consumer device
+      - NO `prop-cat-36-01-02-02` GPS watches — rugged or work
+      - NO `prop-cat-36-01-02-03` GPS watches — spare cable or strap
+    - NO `prop-cat-36-01-03` Watch straps
+      - NO `prop-cat-36-01-03-01` Watch straps — consumer device
+      - NO `prop-cat-36-01-03-02` Watch straps — rugged or work
+      - NO `prop-cat-36-01-03-03` Watch straps — spare cable or strap
+    - NO `prop-cat-36-01-04` Charging docks
+      - NO `prop-cat-36-01-04-01` Charging docks — consumer device
+      - NO `prop-cat-36-01-04-02` Charging docks — rugged or work
+      - NO `prop-cat-36-01-04-03` Charging docks — spare cable or strap
+  - PARTIAL `cat-36-02` Kopfhörer
+    - PARTIAL `cat-36-02-01` Standart
+    - PARTIAL `cat-36-02-02` Pro
+    - PARTIAL `cat-36-02-03` Set
+    - PARTIAL `cat-36-02-04` Zubehör
+    - NO `prop-cat-36-02-01` In-ear headphones
+      - NO `prop-cat-36-02-01-01` In-ear headphones — consumer device
+      - NO `prop-cat-36-02-01-02` In-ear headphones — rugged or work
+      - NO `prop-cat-36-02-01-03` In-ear headphones — spare cable or strap
+    - NO `prop-cat-36-02-02` Over-ear headphones
+      - NO `prop-cat-36-02-02-01` Over-ear headphones — consumer device
+      - NO `prop-cat-36-02-02-02` Over-ear headphones — rugged or work
+      - NO `prop-cat-36-02-02-03` Over-ear headphones — spare cable or strap
+    - NO `prop-cat-36-02-03` Sports earbuds
+      - NO `prop-cat-36-02-03-01` Sports earbuds — consumer device
+      - NO `prop-cat-36-02-03-02` Sports earbuds — rugged or work
+      - NO `prop-cat-36-02-03-03` Sports earbuds — spare cable or strap
+    - NO `prop-cat-36-02-04` Replacement tips
+      - NO `prop-cat-36-02-04-01` Replacement tips — consumer device
+      - NO `prop-cat-36-02-04-02` Replacement tips — rugged or work
+      - NO `prop-cat-36-02-04-03` Replacement tips — spare cable or strap
+  - PARTIAL `cat-36-03` Powerbank
+    - PARTIAL `cat-36-03-01` Standart
+    - PARTIAL `cat-36-03-02` Pro
+    - PARTIAL `cat-36-03-03` Set
+    - PARTIAL `cat-36-03-04` Zubehör
+    - NO `prop-cat-36-03-01` Compact power banks
+      - NO `prop-cat-36-03-01-01` Compact power banks — consumer device
+      - NO `prop-cat-36-03-01-02` Compact power banks — rugged or work
+      - NO `prop-cat-36-03-01-03` Compact power banks — spare cable or strap
+    - NO `prop-cat-36-03-02` High-capacity power banks
+      - NO `prop-cat-36-03-02-01` High-capacity power banks — consumer device
+      - NO `prop-cat-36-03-02-02` High-capacity power banks — rugged or work
+      - NO `prop-cat-36-03-02-03` High-capacity power banks — spare cable or strap
+    - NO `prop-cat-36-03-03` Solar power banks
+      - NO `prop-cat-36-03-03-01` Solar power banks — consumer device
+      - NO `prop-cat-36-03-03-02` Solar power banks — rugged or work
+      - NO `prop-cat-36-03-03-03` Solar power banks — spare cable or strap
+    - NO `prop-cat-36-03-04` Power bank cables
+      - NO `prop-cat-36-03-04-01` Power bank cables — consumer device
+      - NO `prop-cat-36-03-04-02` Power bank cables — rugged or work
+      - NO `prop-cat-36-03-04-03` Power bank cables — spare cable or strap
+  - PARTIAL `cat-36-04` Telefon Hüllen
+    - PARTIAL `cat-36-04-01` Standart
+    - PARTIAL `cat-36-04-02` Pro
+    - PARTIAL `cat-36-04-03` Set
+    - PARTIAL `cat-36-04-04` Zubehör
+    - NO `prop-cat-36-04-01` Clear cases
+      - NO `prop-cat-36-04-01-01` Clear cases — consumer device
+      - NO `prop-cat-36-04-01-02` Clear cases — rugged or work
+      - NO `prop-cat-36-04-01-03` Clear cases — spare cable or strap
+    - NO `prop-cat-36-04-02` Rugged cases
+      - NO `prop-cat-36-04-02-01` Rugged cases — consumer device
+      - NO `prop-cat-36-04-02-02` Rugged cases — rugged or work
+      - NO `prop-cat-36-04-02-03` Rugged cases — spare cable or strap
+    - NO `prop-cat-36-04-03` Wallet cases
+      - NO `prop-cat-36-04-03-01` Wallet cases — consumer device
+      - NO `prop-cat-36-04-03-02` Wallet cases — rugged or work
+      - NO `prop-cat-36-04-03-03` Wallet cases — spare cable or strap
+    - NO `prop-cat-36-04-04` Screen protectors
+      - NO `prop-cat-36-04-04-01` Screen protectors — consumer device
+      - NO `prop-cat-36-04-04-02` Screen protectors — rugged or work
+      - NO `prop-cat-36-04-04-03` Screen protectors — spare cable or strap
+  - PARTIAL `cat-36-05` Tablet Zubehör
+    - PARTIAL `cat-36-05-01` Standart
+    - PARTIAL `cat-36-05-02` Pro
+    - PARTIAL `cat-36-05-03` Set
+    - PARTIAL `cat-36-05-04` Zubehör
+    - NO `prop-cat-36-05-01` Tablet cases
+      - NO `prop-cat-36-05-01-01` Tablet cases — consumer device
+      - NO `prop-cat-36-05-01-02` Tablet cases — rugged or work
+      - NO `prop-cat-36-05-01-03` Tablet cases — spare cable or strap
+    - NO `prop-cat-36-05-02` Stylus pens
+      - NO `prop-cat-36-05-02-01` Stylus pens — consumer device
+      - NO `prop-cat-36-05-02-02` Stylus pens — rugged or work
+      - NO `prop-cat-36-05-02-03` Stylus pens — spare cable or strap
+    - NO `prop-cat-36-05-03` Tablet stands
+      - NO `prop-cat-36-05-03-01` Tablet stands — consumer device
+      - NO `prop-cat-36-05-03-02` Tablet stands — rugged or work
+      - NO `prop-cat-36-05-03-03` Tablet stands — spare cable or strap
+    - NO `prop-cat-36-05-04` Keyboard covers
+      - NO `prop-cat-36-05-04-01` Keyboard covers — consumer device
+      - NO `prop-cat-36-05-04-02` Keyboard covers — rugged or work
+      - NO `prop-cat-36-05-04-03` Keyboard covers — spare cable or strap
+  - PARTIAL `cat-36-06` Mobil Laden
+    - PARTIAL `cat-36-06-01` Standart
+    - PARTIAL `cat-36-06-02` Pro
+    - PARTIAL `cat-36-06-03` Set
+    - PARTIAL `cat-36-06-04` Zubehör
+    - NO `prop-cat-36-06-01` Wall chargers
+      - NO `prop-cat-36-06-01-01` Wall chargers — consumer device
+      - NO `prop-cat-36-06-01-02` Wall chargers — rugged or work
+      - NO `prop-cat-36-06-01-03` Wall chargers — spare cable or strap
+    - NO `prop-cat-36-06-02` Car chargers
+      - NO `prop-cat-36-06-02-01` Car chargers — consumer device
+      - NO `prop-cat-36-06-02-02` Car chargers — rugged or work
+      - NO `prop-cat-36-06-02-03` Car chargers — spare cable or strap
+    - NO `prop-cat-36-06-03` Wireless chargers
+      - NO `prop-cat-36-06-03-01` Wireless chargers — consumer device
+      - NO `prop-cat-36-06-03-02` Wireless chargers — rugged or work
+      - NO `prop-cat-36-06-03-03` Wireless chargers — spare cable or strap
+    - NO `prop-cat-36-06-04` Charging cables
+      - NO `prop-cat-36-06-04-01` Charging cables — consumer device
+      - NO `prop-cat-36-06-04-02` Charging cables — rugged or work
+      - NO `prop-cat-36-06-04-03` Charging cables — spare cable or strap
+- YES `cat-37` Foto & Video
+  - PARTIAL `cat-37-01` Kamera Zubehör
+    - PARTIAL `cat-37-01-01` Standart
+    - PARTIAL `cat-37-01-02` Premium
+    - PARTIAL `cat-37-01-03` Setler
+    - PARTIAL `cat-37-01-04` Zubehör
+    - NO `prop-cat-37-01-01` Camera bags
+      - NO `prop-cat-37-01-01-01` Camera bags — creator kit
+      - NO `prop-cat-37-01-01-02` Camera bags — spare plate or cable
+      - NO `prop-cat-37-01-01-03` Camera bags — studio pack
+    - NO `prop-cat-37-01-02` Lens caps
+      - NO `prop-cat-37-01-02-01` Lens caps — creator kit
+      - NO `prop-cat-37-01-02-02` Lens caps — spare plate or cable
+      - NO `prop-cat-37-01-02-03` Lens caps — studio pack
+    - NO `prop-cat-37-01-03` Memory card cases
+      - NO `prop-cat-37-01-03-01` Memory card cases — creator kit
+      - NO `prop-cat-37-01-03-02` Memory card cases — spare plate or cable
+      - NO `prop-cat-37-01-03-03` Memory card cases — studio pack
+    - NO `prop-cat-37-01-04` Cleaning kits
+      - NO `prop-cat-37-01-04-01` Cleaning kits — creator kit
+      - NO `prop-cat-37-01-04-02` Cleaning kits — spare plate or cable
+      - NO `prop-cat-37-01-04-03` Cleaning kits — studio pack
+  - PARTIAL `cat-37-02` Stativ
+    - PARTIAL `cat-37-02-01` Standart
+    - PARTIAL `cat-37-02-02` Premium
+    - PARTIAL `cat-37-02-03` Setler
+    - PARTIAL `cat-37-02-04` Zubehör
+    - NO `prop-cat-37-02-01` Travel tripods
+      - NO `prop-cat-37-02-01-01` Travel tripods — creator kit
+      - NO `prop-cat-37-02-01-02` Travel tripods — spare plate or cable
+      - NO `prop-cat-37-02-01-03` Travel tripods — studio pack
+    - NO `prop-cat-37-02-02` Video tripods
+      - NO `prop-cat-37-02-02-01` Video tripods — creator kit
+      - NO `prop-cat-37-02-02-02` Video tripods — spare plate or cable
+      - NO `prop-cat-37-02-02-03` Video tripods — studio pack
+    - NO `prop-cat-37-02-03` Monopods
+      - NO `prop-cat-37-02-03-01` Monopods — creator kit
+      - NO `prop-cat-37-02-03-02` Monopods — spare plate or cable
+      - NO `prop-cat-37-02-03-03` Monopods — studio pack
+    - NO `prop-cat-37-02-04` Tripod heads
+      - NO `prop-cat-37-02-04-01` Tripod heads — creator kit
+      - NO `prop-cat-37-02-04-02` Tripod heads — spare plate or cable
+      - NO `prop-cat-37-02-04-03` Tripod heads — studio pack
+  - PARTIAL `cat-37-03` Licht
+    - PARTIAL `cat-37-03-01` Standart
+    - PARTIAL `cat-37-03-02` Premium
+    - PARTIAL `cat-37-03-03` Setler
+    - PARTIAL `cat-37-03-04` Zubehör
+    - NO `prop-cat-37-03-01` LED panels
+      - NO `prop-cat-37-03-01-01` LED panels — creator kit
+      - NO `prop-cat-37-03-01-02` LED panels — spare plate or cable
+      - NO `prop-cat-37-03-01-03` LED panels — studio pack
+    - NO `prop-cat-37-03-02` Ring lights
+      - NO `prop-cat-37-03-02-01` Ring lights — creator kit
+      - NO `prop-cat-37-03-02-02` Ring lights — spare plate or cable
+      - NO `prop-cat-37-03-02-03` Ring lights — studio pack
+    - NO `prop-cat-37-03-03` Light stands
+      - NO `prop-cat-37-03-03-01` Light stands — creator kit
+      - NO `prop-cat-37-03-03-02` Light stands — spare plate or cable
+      - NO `prop-cat-37-03-03-03` Light stands — studio pack
+    - NO `prop-cat-37-03-04` Softboxes
+      - NO `prop-cat-37-03-04-01` Softboxes — creator kit
+      - NO `prop-cat-37-03-04-02` Softboxes — spare plate or cable
+      - NO `prop-cat-37-03-04-03` Softboxes — studio pack
+  - PARTIAL `cat-37-04` Mikrofon
+    - PARTIAL `cat-37-04-01` Standart
+    - PARTIAL `cat-37-04-02` Premium
+    - PARTIAL `cat-37-04-03` Setler
+    - PARTIAL `cat-37-04-04` Zubehör
+    - NO `prop-cat-37-04-01` Lavalier microphones
+      - NO `prop-cat-37-04-01-01` Lavalier microphones — creator kit
+      - NO `prop-cat-37-04-01-02` Lavalier microphones — spare plate or cable
+      - NO `prop-cat-37-04-01-03` Lavalier microphones — studio pack
+    - NO `prop-cat-37-04-02` Shotgun microphones
+      - NO `prop-cat-37-04-02-01` Shotgun microphones — creator kit
+      - NO `prop-cat-37-04-02-02` Shotgun microphones — spare plate or cable
+      - NO `prop-cat-37-04-02-03` Shotgun microphones — studio pack
+    - NO `prop-cat-37-04-03` USB microphones
+      - NO `prop-cat-37-04-03-01` USB microphones — creator kit
+      - NO `prop-cat-37-04-03-02` USB microphones — spare plate or cable
+      - NO `prop-cat-37-04-03-03` USB microphones — studio pack
+    - NO `prop-cat-37-04-04` Windscreens
+      - NO `prop-cat-37-04-04-01` Windscreens — creator kit
+      - NO `prop-cat-37-04-04-02` Windscreens — spare plate or cable
+      - NO `prop-cat-37-04-04-03` Windscreens — studio pack
+  - PARTIAL `cat-37-05` Lagerung Karten
+    - PARTIAL `cat-37-05-01` Standart
+    - PARTIAL `cat-37-05-02` Premium
+    - PARTIAL `cat-37-05-03` Setler
+    - PARTIAL `cat-37-05-04` Zubehör
+    - NO `prop-cat-37-05-01` SD cards
+      - NO `prop-cat-37-05-01-01` SD cards — creator kit
+      - NO `prop-cat-37-05-01-02` SD cards — spare plate or cable
+      - NO `prop-cat-37-05-01-03` SD cards — studio pack
+    - NO `prop-cat-37-05-02` microSD cards
+      - NO `prop-cat-37-05-02-01` microSD cards — creator kit
+      - NO `prop-cat-37-05-02-02` microSD cards — spare plate or cable
+      - NO `prop-cat-37-05-02-03` microSD cards — studio pack
+    - NO `prop-cat-37-05-03` Card readers
+      - NO `prop-cat-37-05-03-01` Card readers — creator kit
+      - NO `prop-cat-37-05-03-02` Card readers — spare plate or cable
+      - NO `prop-cat-37-05-03-03` Card readers — studio pack
+    - NO `prop-cat-37-05-04` CFexpress cards
+      - NO `prop-cat-37-05-04-01` CFexpress cards — creator kit
+      - NO `prop-cat-37-05-04-02` CFexpress cards — spare plate or cable
+      - NO `prop-cat-37-05-04-03` CFexpress cards — studio pack
+  - PARTIAL `cat-37-06` Studio Zubehör
+    - PARTIAL `cat-37-06-01` Standart
+    - PARTIAL `cat-37-06-02` Premium
+    - PARTIAL `cat-37-06-03` Setler
+    - PARTIAL `cat-37-06-04` Zubehör
+    - NO `prop-cat-37-06-01` Backdrops
+      - NO `prop-cat-37-06-01-01` Backdrops — creator kit
+      - NO `prop-cat-37-06-01-02` Backdrops — spare plate or cable
+      - NO `prop-cat-37-06-01-03` Backdrops — studio pack
+    - NO `prop-cat-37-06-02` Clamps
+      - NO `prop-cat-37-06-02-01` Clamps — creator kit
+      - NO `prop-cat-37-06-02-02` Clamps — spare plate or cable
+      - NO `prop-cat-37-06-02-03` Clamps — studio pack
+    - NO `prop-cat-37-06-03` Reflectors
+      - NO `prop-cat-37-06-03-01` Reflectors — creator kit
+      - NO `prop-cat-37-06-03-02` Reflectors — spare plate or cable
+      - NO `prop-cat-37-06-03-03` Reflectors — studio pack
+    - NO `prop-cat-37-06-04` Boom arms
+      - NO `prop-cat-37-06-04-01` Boom arms — creator kit
+      - NO `prop-cat-37-06-04-02` Boom arms — spare plate or cable
+      - NO `prop-cat-37-06-04-03` Boom arms — studio pack
+- YES `cat-38` Computer & IT
+  - PARTIAL `cat-38-01` Laptop Zubehör
+    - PARTIAL `cat-38-01-01` Standart
+    - PARTIAL `cat-38-01-02` Premium
+    - PARTIAL `cat-38-01-03` Setler
+    - PARTIAL `cat-38-01-04` Zubehör
+    - NO `prop-cat-38-01-01` Laptop sleeves
+      - NO `prop-cat-38-01-01-01` Laptop sleeves — desk setup
+      - NO `prop-cat-38-01-01-02` Laptop sleeves — spare cable
+      - NO `prop-cat-38-01-01-03` Laptop sleeves — peripheral only
+    - NO `prop-cat-38-01-02` Cooling pads
+      - NO `prop-cat-38-01-02-01` Cooling pads — desk setup
+      - NO `prop-cat-38-01-02-02` Cooling pads — spare cable
+      - NO `prop-cat-38-01-02-03` Cooling pads — peripheral only
+    - NO `prop-cat-38-01-03` Privacy screens
+      - NO `prop-cat-38-01-03-01` Privacy screens — desk setup
+      - NO `prop-cat-38-01-03-02` Privacy screens — spare cable
+      - NO `prop-cat-38-01-03-03` Privacy screens — peripheral only
+    - NO `prop-cat-38-01-04` Laptop locks
+      - NO `prop-cat-38-01-04-01` Laptop locks — desk setup
+      - NO `prop-cat-38-01-04-02` Laptop locks — spare cable
+      - NO `prop-cat-38-01-04-03` Laptop locks — peripheral only
+  - PARTIAL `cat-38-02` Tastatur & Maus
+    - PARTIAL `cat-38-02-01` Standart
+    - PARTIAL `cat-38-02-02` Premium
+    - PARTIAL `cat-38-02-03` Setler
+    - PARTIAL `cat-38-02-04` Zubehör
+    - NO `prop-cat-38-02-01` Full-size keyboards
+      - NO `prop-cat-38-02-01-01` Full-size keyboards — desk setup
+      - NO `prop-cat-38-02-01-02` Full-size keyboards — spare cable
+      - NO `prop-cat-38-02-01-03` Full-size keyboards — peripheral only
+    - NO `prop-cat-38-02-02` Compact keyboards
+      - NO `prop-cat-38-02-02-01` Compact keyboards — desk setup
+      - NO `prop-cat-38-02-02-02` Compact keyboards — spare cable
+      - NO `prop-cat-38-02-02-03` Compact keyboards — peripheral only
+    - NO `prop-cat-38-02-03` Mice
+      - NO `prop-cat-38-02-03-01` Mice — desk setup
+      - NO `prop-cat-38-02-03-02` Mice — spare cable
+      - NO `prop-cat-38-02-03-03` Mice — peripheral only
+    - NO `prop-cat-38-02-04` Mouse pads
+      - NO `prop-cat-38-02-04-01` Mouse pads — desk setup
+      - NO `prop-cat-38-02-04-02` Mouse pads — spare cable
+      - NO `prop-cat-38-02-04-03` Mouse pads — peripheral only
+  - PARTIAL `cat-38-03` Monitor Zubehör
+    - PARTIAL `cat-38-03-01` Standart
+    - PARTIAL `cat-38-03-02` Premium
+    - PARTIAL `cat-38-03-03` Setler
+    - PARTIAL `cat-38-03-04` Zubehör
+    - NO `prop-cat-38-03-01` Monitor arms
+      - NO `prop-cat-38-03-01-01` Monitor arms — desk setup
+      - NO `prop-cat-38-03-01-02` Monitor arms — spare cable
+      - NO `prop-cat-38-03-01-03` Monitor arms — peripheral only
+    - NO `prop-cat-38-03-02` Monitor stands
+      - NO `prop-cat-38-03-02-01` Monitor stands — desk setup
+      - NO `prop-cat-38-03-02-02` Monitor stands — spare cable
+      - NO `prop-cat-38-03-02-03` Monitor stands — peripheral only
+    - NO `prop-cat-38-03-03` Cables
+      - NO `prop-cat-38-03-03-01` Cables — desk setup
+      - NO `prop-cat-38-03-03-02` Cables — spare cable
+      - NO `prop-cat-38-03-03-03` Cables — peripheral only
+    - NO `prop-cat-38-03-04` Calibration tools
+      - NO `prop-cat-38-03-04-01` Calibration tools — desk setup
+      - NO `prop-cat-38-03-04-02` Calibration tools — spare cable
+      - NO `prop-cat-38-03-04-03` Calibration tools — peripheral only
+  - PARTIAL `cat-38-04` Gaming Zubehör
+    - PARTIAL `cat-38-04-01` Standart
+    - PARTIAL `cat-38-04-02` Premium
+    - PARTIAL `cat-38-04-03` Setler
+    - PARTIAL `cat-38-04-04` Zubehör
+    - NO `prop-cat-38-04-01` Controllers
+      - NO `prop-cat-38-04-01-01` Controllers — desk setup
+      - NO `prop-cat-38-04-01-02` Controllers — spare cable
+      - NO `prop-cat-38-04-01-03` Controllers — peripheral only
+    - NO `prop-cat-38-04-02` Headsets
+      - NO `prop-cat-38-04-02-01` Headsets — desk setup
+      - NO `prop-cat-38-04-02-02` Headsets — spare cable
+      - NO `prop-cat-38-04-02-03` Headsets — peripheral only
+    - NO `prop-cat-38-04-03` Mouse bungees
+      - NO `prop-cat-38-04-03-01` Mouse bungees — desk setup
+      - NO `prop-cat-38-04-03-02` Mouse bungees — spare cable
+      - NO `prop-cat-38-04-03-03` Mouse bungees — peripheral only
+    - NO `prop-cat-38-04-04` Chair mats
+      - NO `prop-cat-38-04-04-01` Chair mats — desk setup
+      - NO `prop-cat-38-04-04-02` Chair mats — spare cable
+      - NO `prop-cat-38-04-04-03` Chair mats — peripheral only
+  - PARTIAL `cat-38-05` Webcam
+    - PARTIAL `cat-38-05-01` Standart
+    - PARTIAL `cat-38-05-02` Premium
+    - PARTIAL `cat-38-05-03` Setler
+    - PARTIAL `cat-38-05-04` Zubehör
+    - NO `prop-cat-38-05-01` Full HD webcams
+      - NO `prop-cat-38-05-01-01` Full HD webcams — desk setup
+      - NO `prop-cat-38-05-01-02` Full HD webcams — spare cable
+      - NO `prop-cat-38-05-01-03` Full HD webcams — peripheral only
+    - NO `prop-cat-38-05-02` 4K webcams
+      - NO `prop-cat-38-05-02-01` 4K webcams — desk setup
+      - NO `prop-cat-38-05-02-02` 4K webcams — spare cable
+      - NO `prop-cat-38-05-02-03` 4K webcams — peripheral only
+    - NO `prop-cat-38-05-03` Privacy covers
+      - NO `prop-cat-38-05-03-01` Privacy covers — desk setup
+      - NO `prop-cat-38-05-03-02` Privacy covers — spare cable
+      - NO `prop-cat-38-05-03-03` Privacy covers — peripheral only
+    - NO `prop-cat-38-05-04` Tripod mounts
+      - NO `prop-cat-38-05-04-01` Tripod mounts — desk setup
+      - NO `prop-cat-38-05-04-02` Tripod mounts — spare cable
+      - NO `prop-cat-38-05-04-03` Tripod mounts — peripheral only
+  - PARTIAL `cat-38-06` USB Zubehör
+    - PARTIAL `cat-38-06-01` Standart
+    - PARTIAL `cat-38-06-02` Premium
+    - PARTIAL `cat-38-06-03` Setler
+    - PARTIAL `cat-38-06-04` Zubehör
+    - NO `prop-cat-38-06-01` USB hubs
+      - NO `prop-cat-38-06-01-01` USB hubs — desk setup
+      - NO `prop-cat-38-06-01-02` USB hubs — spare cable
+      - NO `prop-cat-38-06-01-03` USB hubs — peripheral only
+    - NO `prop-cat-38-06-02` USB flash drives
+      - NO `prop-cat-38-06-02-01` USB flash drives — desk setup
+      - NO `prop-cat-38-06-02-02` USB flash drives — spare cable
+      - NO `prop-cat-38-06-02-03` USB flash drives — peripheral only
+    - NO `prop-cat-38-06-03` USB cables
+      - NO `prop-cat-38-06-03-01` USB cables — desk setup
+      - NO `prop-cat-38-06-03-02` USB cables — spare cable
+      - NO `prop-cat-38-06-03-03` USB cables — peripheral only
+    - NO `prop-cat-38-06-04` Card adapters
+      - NO `prop-cat-38-06-04-01` Card adapters — desk setup
+      - NO `prop-cat-38-06-04-02` Card adapters — spare cable
+      - NO `prop-cat-38-06-04-03` Card adapters — peripheral only
+- YES `cat-39` Fahrzeug & Mobilität
+  - PARTIAL `cat-39-01` Fahrrad Zubehör
+    - PARTIAL `cat-39-01-01` Standart
+    - PARTIAL `cat-39-01-02` Premium
+    - PARTIAL `cat-39-01-03` Setler
+    - PARTIAL `cat-39-01-04` Zubehör
+    - NO `prop-cat-39-01-01` Lights
+      - NO `prop-cat-39-01-01-01` Lights — city use
+      - NO `prop-cat-39-01-01-02` Lights — spare wear part
+      - NO `prop-cat-39-01-01-03` Lights — mounting hardware
+    - NO `prop-cat-39-01-02` Locks
+      - NO `prop-cat-39-01-02-01` Locks — city use
+      - NO `prop-cat-39-01-02-02` Locks — spare wear part
+      - NO `prop-cat-39-01-02-03` Locks — mounting hardware
+    - NO `prop-cat-39-01-03` Pumps
+      - NO `prop-cat-39-01-03-01` Pumps — city use
+      - NO `prop-cat-39-01-03-02` Pumps — spare wear part
+      - NO `prop-cat-39-01-03-03` Pumps — mounting hardware
+    - NO `prop-cat-39-01-04` Saddles
+      - NO `prop-cat-39-01-04-01` Saddles — city use
+      - NO `prop-cat-39-01-04-02` Saddles — spare wear part
+      - NO `prop-cat-39-01-04-03` Saddles — mounting hardware
+  - PARTIAL `cat-39-02` E-Scooter Zubehör
+    - PARTIAL `cat-39-02-01` Standart
+    - PARTIAL `cat-39-02-02` Premium
+    - PARTIAL `cat-39-02-03` Setler
+    - PARTIAL `cat-39-02-04` Zubehör
+    - NO `prop-cat-39-02-01` Tires
+      - NO `prop-cat-39-02-01-01` Tires — city use
+      - NO `prop-cat-39-02-01-02` Tires — spare wear part
+      - NO `prop-cat-39-02-01-03` Tires — mounting hardware
+    - NO `prop-cat-39-02-02` Brake parts
+      - NO `prop-cat-39-02-02-01` Brake parts — city use
+      - NO `prop-cat-39-02-02-02` Brake parts — spare wear part
+      - NO `prop-cat-39-02-02-03` Brake parts — mounting hardware
+    - NO `prop-cat-39-02-03` Chargers
+      - NO `prop-cat-39-02-03-01` Chargers — city use
+      - NO `prop-cat-39-02-03-02` Chargers — spare wear part
+      - NO `prop-cat-39-02-03-03` Chargers — mounting hardware
+    - NO `prop-cat-39-02-04` Locks
+      - NO `prop-cat-39-02-04-01` Locks — city use
+      - NO `prop-cat-39-02-04-02` Locks — spare wear part
+      - NO `prop-cat-39-02-04-03` Locks — mounting hardware
+  - PARTIAL `cat-39-03` Motorrad Zubehör
+    - PARTIAL `cat-39-03-01` Standart
+    - PARTIAL `cat-39-03-02` Premium
+    - PARTIAL `cat-39-03-03` Setler
+    - PARTIAL `cat-39-03-04` Zubehör
+    - NO `prop-cat-39-03-01` Helmets
+      - NO `prop-cat-39-03-01-01` Helmets — city use
+      - NO `prop-cat-39-03-01-02` Helmets — spare wear part
+      - NO `prop-cat-39-03-01-03` Helmets — mounting hardware
+    - NO `prop-cat-39-03-02` Gloves
+      - NO `prop-cat-39-03-02-01` Gloves — city use
+      - NO `prop-cat-39-03-02-02` Gloves — spare wear part
+      - NO `prop-cat-39-03-02-03` Gloves — mounting hardware
+    - NO `prop-cat-39-03-03` Covers
+      - NO `prop-cat-39-03-03-01` Covers — city use
+      - NO `prop-cat-39-03-03-02` Covers — spare wear part
+      - NO `prop-cat-39-03-03-03` Covers — mounting hardware
+    - NO `prop-cat-39-03-04` Phone mounts
+      - NO `prop-cat-39-03-04-01` Phone mounts — city use
+      - NO `prop-cat-39-03-04-02` Phone mounts — spare wear part
+      - NO `prop-cat-39-03-04-03` Phone mounts — mounting hardware
+  - PARTIAL `cat-39-04` Transport Systeme
+    - PARTIAL `cat-39-04-01` Standart
+    - PARTIAL `cat-39-04-02` Premium
+    - PARTIAL `cat-39-04-03` Setler
+    - PARTIAL `cat-39-04-04` Zubehör
+    - NO `prop-cat-39-04-01` Roof boxes
+      - NO `prop-cat-39-04-01-01` Roof boxes — city use
+      - NO `prop-cat-39-04-01-02` Roof boxes — spare wear part
+      - NO `prop-cat-39-04-01-03` Roof boxes — mounting hardware
+    - NO `prop-cat-39-04-02` Bike carriers
+      - NO `prop-cat-39-04-02-01` Bike carriers — city use
+      - NO `prop-cat-39-04-02-02` Bike carriers — spare wear part
+      - NO `prop-cat-39-04-02-03` Bike carriers — mounting hardware
+    - NO `prop-cat-39-04-03` Roof bars
+      - NO `prop-cat-39-04-03-01` Roof bars — city use
+      - NO `prop-cat-39-04-03-02` Roof bars — spare wear part
+      - NO `prop-cat-39-04-03-03` Roof bars — mounting hardware
+    - NO `prop-cat-39-04-04` Straps
+      - NO `prop-cat-39-04-04-01` Straps — city use
+      - NO `prop-cat-39-04-04-02` Straps — spare wear part
+      - NO `prop-cat-39-04-04-03` Straps — mounting hardware
+  - PARTIAL `cat-39-05` Fahrzeug Innen Elektronik
+    - PARTIAL `cat-39-05-01` Standart
+    - PARTIAL `cat-39-05-02` Premium
+    - PARTIAL `cat-39-05-03` Setler
+    - PARTIAL `cat-39-05-04` Zubehör
+    - NO `prop-cat-39-05-01` Phone holders
+      - NO `prop-cat-39-05-01-01` Phone holders — city use
+      - NO `prop-cat-39-05-01-02` Phone holders — spare wear part
+      - NO `prop-cat-39-05-01-03` Phone holders — mounting hardware
+    - NO `prop-cat-39-05-02` Chargers
+      - NO `prop-cat-39-05-02-01` Chargers — city use
+      - NO `prop-cat-39-05-02-02` Chargers — spare wear part
+      - NO `prop-cat-39-05-02-03` Chargers — mounting hardware
+    - NO `prop-cat-39-05-03` FM transmitters
+      - NO `prop-cat-39-05-03-01` FM transmitters — city use
+      - NO `prop-cat-39-05-03-02` FM transmitters — spare wear part
+      - NO `prop-cat-39-05-03-03` FM transmitters — mounting hardware
+    - NO `prop-cat-39-05-04` Dash cameras
+      - NO `prop-cat-39-05-04-01` Dash cameras — city use
+      - NO `prop-cat-39-05-04-02` Dash cameras — spare wear part
+      - NO `prop-cat-39-05-04-03` Dash cameras — mounting hardware
+- YES `cat-40` Heizung, Klima & Energie
+  - YES `cat-40-01` Solar Panels
+    - YES `cat-40-01-01` Monokristal
+      - NO `prop-cat-40-01-01-01` Monokristal — portable
+      - NO `prop-cat-40-01-01-02` Monokristal — fixed installation part
+      - NO `prop-cat-40-01-01-03` Monokristal — connector spare
+    - YES `cat-40-01-02` Polikristal
+      - NO `prop-cat-40-01-02-01` Polikristal — portable
+      - NO `prop-cat-40-01-02-02` Polikristal — fixed installation part
+      - NO `prop-cat-40-01-02-03` Polikristal — connector spare
+    - YES `cat-40-01-03` Katlanabilir
+      - NO `prop-cat-40-01-03-01` Katlanabilir — portable
+      - NO `prop-cat-40-01-03-02` Katlanabilir — fixed installation part
+      - NO `prop-cat-40-01-03-03` Katlanabilir — connector spare
+    - YES `cat-40-01-04` Balkon Solar
+      - NO `prop-cat-40-01-04-01` Balkon Solar — portable
+      - NO `prop-cat-40-01-04-02` Balkon Solar — fixed installation part
+      - NO `prop-cat-40-01-04-03` Balkon Solar — connector spare
+  - PARTIAL `cat-40-02` Solar Laden
+    - PARTIAL `cat-40-02-01` Standart
+    - PARTIAL `cat-40-02-02` Premium
+    - PARTIAL `cat-40-02-03` Setler
+    - PARTIAL `cat-40-02-04` Zubehör
+    - NO `prop-cat-40-02-01` Solar chargers
+      - NO `prop-cat-40-02-01-01` Solar chargers — portable
+      - NO `prop-cat-40-02-01-02` Solar chargers — fixed installation part
+      - NO `prop-cat-40-02-01-03` Solar chargers — connector spare
+    - NO `prop-cat-40-02-02` Charge controllers
+      - NO `prop-cat-40-02-02-01` Charge controllers — portable
+      - NO `prop-cat-40-02-02-02` Charge controllers — fixed installation part
+      - NO `prop-cat-40-02-02-03` Charge controllers — connector spare
+    - NO `prop-cat-40-02-03` MC4 cables
+      - NO `prop-cat-40-02-03-01` MC4 cables — portable
+      - NO `prop-cat-40-02-03-02` MC4 cables — fixed installation part
+      - NO `prop-cat-40-02-03-03` MC4 cables — connector spare
+    - NO `prop-cat-40-02-04` Solar connectors
+      - NO `prop-cat-40-02-04-01` Solar connectors — portable
+      - NO `prop-cat-40-02-04-02` Solar connectors — fixed installation part
+      - NO `prop-cat-40-02-04-03` Solar connectors — connector spare
+  - YES `cat-40-03` Power Station
+    - YES `cat-40-03-01` Camping
+      - NO `prop-cat-40-03-01-01` Camping — portable
+      - NO `prop-cat-40-03-01-02` Camping — fixed installation part
+      - NO `prop-cat-40-03-01-03` Camping — connector spare
+    - YES `cat-40-03-02` Haushalt Ersatz
+      - NO `prop-cat-40-03-02-01` Haushalt Ersatz — portable
+      - NO `prop-cat-40-03-02-02` Haushalt Ersatz — fixed installation part
+      - NO `prop-cat-40-03-02-03` Haushalt Ersatz — connector spare
+    - YES `cat-40-03-03` Mini
+      - NO `prop-cat-40-03-03-01` Mini — portable
+      - NO `prop-cat-40-03-03-02` Mini — fixed installation part
+      - NO `prop-cat-40-03-03-03` Mini — connector spare
+    - YES `cat-40-03-04` Büyük Kapasiteli
+      - NO `prop-cat-40-03-04-01` Büyük Kapasiteli — portable
+      - NO `prop-cat-40-03-04-02` Büyük Kapasiteli — fixed installation part
+      - NO `prop-cat-40-03-04-03` Büyük Kapasiteli — connector spare
+  - PARTIAL `cat-40-04` Batterien
+    - PARTIAL `cat-40-04-01` Standart
+    - PARTIAL `cat-40-04-02` Premium
+    - PARTIAL `cat-40-04-03` Setler
+    - PARTIAL `cat-40-04-04` Zubehör
+    - NO `prop-cat-40-04-01` LiFePO4 batteries
+      - NO `prop-cat-40-04-01-01` LiFePO4 batteries — portable
+      - NO `prop-cat-40-04-01-02` LiFePO4 batteries — fixed installation part
+      - NO `prop-cat-40-04-01-03` LiFePO4 batteries — connector spare
+    - NO `prop-cat-40-04-02` Lead-acid batteries
+      - NO `prop-cat-40-04-02-01` Lead-acid batteries — portable
+      - NO `prop-cat-40-04-02-02` Lead-acid batteries — fixed installation part
+      - NO `prop-cat-40-04-02-03` Lead-acid batteries — connector spare
+    - NO `prop-cat-40-04-03` Battery monitors
+      - NO `prop-cat-40-04-03-01` Battery monitors — portable
+      - NO `prop-cat-40-04-03-02` Battery monitors — fixed installation part
+      - NO `prop-cat-40-04-03-03` Battery monitors — connector spare
+    - NO `prop-cat-40-04-04` Battery cables
+      - NO `prop-cat-40-04-04-01` Battery cables — portable
+      - NO `prop-cat-40-04-04-02` Battery cables — fixed installation part
+      - NO `prop-cat-40-04-04-03` Battery cables — connector spare
+  - YES `cat-40-05` Wechselrichter
+    - YES `cat-40-05-01` Off-Grid
+      - NO `prop-cat-40-05-01-01` Off-Grid — portable
+      - NO `prop-cat-40-05-01-02` Off-Grid — fixed installation part
+      - NO `prop-cat-40-05-01-03` Off-Grid — connector spare
+    - YES `cat-40-05-02` On-Grid
+      - NO `prop-cat-40-05-02-01` On-Grid — portable
+      - NO `prop-cat-40-05-02-02` On-Grid — fixed installation part
+      - NO `prop-cat-40-05-02-03` On-Grid — connector spare
+    - YES `cat-40-05-03` Hybrid
+      - NO `prop-cat-40-05-03-01` Hybrid — portable
+      - NO `prop-cat-40-05-03-02` Hybrid — fixed installation part
+      - NO `prop-cat-40-05-03-03` Hybrid — connector spare
+    - YES `cat-40-05-04` Solar Inverter
+      - NO `prop-cat-40-05-04-01` Solar Inverter — portable
+      - NO `prop-cat-40-05-04-02` Solar Inverter — fixed installation part
+      - NO `prop-cat-40-05-04-03` Solar Inverter — connector spare
+  - PARTIAL `cat-40-06` Camping-Energie
+    - PARTIAL `cat-40-06-01` Standart
+    - PARTIAL `cat-40-06-02` Premium
+    - PARTIAL `cat-40-06-03` Setler
+    - PARTIAL `cat-40-06-04` Zubehör
+    - NO `prop-cat-40-06-01` Folding panels
+      - NO `prop-cat-40-06-01-01` Folding panels — portable
+      - NO `prop-cat-40-06-01-02` Folding panels — fixed installation part
+      - NO `prop-cat-40-06-01-03` Folding panels — connector spare
+    - NO `prop-cat-40-06-02` Camp power stations
+      - NO `prop-cat-40-06-02-01` Camp power stations — portable
+      - NO `prop-cat-40-06-02-02` Camp power stations — fixed installation part
+      - NO `prop-cat-40-06-02-03` Camp power stations — connector spare
+    - NO `prop-cat-40-06-03` 12V accessories
+      - NO `prop-cat-40-06-03-01` 12V accessories — portable
+      - NO `prop-cat-40-06-03-02` 12V accessories — fixed installation part
+      - NO `prop-cat-40-06-03-03` 12V accessories — connector spare
+    - NO `prop-cat-40-06-04` Carry cases
+      - NO `prop-cat-40-06-04-01` Carry cases — portable
+      - NO `prop-cat-40-06-04-02` Carry cases — fixed installation part
+      - NO `prop-cat-40-06-04-03` Carry cases — connector spare
+  - PARTIAL `cat-40-07` Energie-Zubehör
+    - PARTIAL `cat-40-07-01` Standart
+    - PARTIAL `cat-40-07-02` Premium
+    - PARTIAL `cat-40-07-03` Setler
+    - PARTIAL `cat-40-07-04` Zubehör
+    - NO `prop-cat-40-07-01` MC4 tools
+      - NO `prop-cat-40-07-01-01` MC4 tools — portable
+      - NO `prop-cat-40-07-01-02` MC4 tools — fixed installation part
+      - NO `prop-cat-40-07-01-03` MC4 tools — connector spare
+    - NO `prop-cat-40-07-02` Fuses
+      - NO `prop-cat-40-07-02-01` Fuses — portable
+      - NO `prop-cat-40-07-02-02` Fuses — fixed installation part
+      - NO `prop-cat-40-07-02-03` Fuses — connector spare
+    - NO `prop-cat-40-07-03` Cable glands
+      - NO `prop-cat-40-07-03-01` Cable glands — portable
+      - NO `prop-cat-40-07-03-02` Cable glands — fixed installation part
+      - NO `prop-cat-40-07-03-03` Cable glands — connector spare
+    - NO `prop-cat-40-07-04` Mounting rails
+      - NO `prop-cat-40-07-04-01` Mounting rails — portable
+      - NO `prop-cat-40-07-04-02` Mounting rails — fixed installation part
+      - NO `prop-cat-40-07-04-03` Mounting rails — connector spare
+- PARTIAL `cat-41` Allgemeine Produkte & Marktplatz
+  - PARTIAL `cat-41-01` Neuheiten
+    - PARTIAL `cat-41-01-01` Standart
+    - PARTIAL `cat-41-01-02` Premium
+    - PARTIAL `cat-41-01-03` Setler
+    - PARTIAL `cat-41-01-04` Zubehör
+    - NO `prop-cat-41-01-01` Seven-day arrival slot
+      - NO `prop-cat-41-01-01-01` Seven-day arrival slot — single unit
+      - NO `prop-cat-41-01-01-02` Seven-day arrival slot — case pack
+      - NO `prop-cat-41-01-01-03` Seven-day arrival slot — spare or refill
+    - NO `prop-cat-41-01-02` Thirty-day arrival slot
+      - NO `prop-cat-41-01-02-01` Thirty-day arrival slot — single unit
+      - NO `prop-cat-41-01-02-02` Thirty-day arrival slot — case pack
+      - NO `prop-cat-41-01-02-03` Thirty-day arrival slot — spare or refill
+    - NO `prop-cat-41-01-03` Category launch slot
+      - NO `prop-cat-41-01-03-01` Category launch slot — single unit
+      - NO `prop-cat-41-01-03-02` Category launch slot — case pack
+      - NO `prop-cat-41-01-03-03` Category launch slot — spare or refill
+    - NO `prop-cat-41-01-04` Supplier launch slot
+      - NO `prop-cat-41-01-04-01` Supplier launch slot — single unit
+      - NO `prop-cat-41-01-04-02` Supplier launch slot — case pack
+      - NO `prop-cat-41-01-04-03` Supplier launch slot — spare or refill
+  - PARTIAL `cat-41-02` Bestseller
+    - PARTIAL `cat-41-02-01` Standart
+    - PARTIAL `cat-41-02-02` Premium
+    - PARTIAL `cat-41-02-03` Setler
+    - PARTIAL `cat-41-02-04` Zubehör
+    - NO `prop-cat-41-02-01` Unit-sales rank
+      - NO `prop-cat-41-02-01-01` Unit-sales rank — single unit
+      - NO `prop-cat-41-02-01-02` Unit-sales rank — case pack
+      - NO `prop-cat-41-02-01-03` Unit-sales rank — spare or refill
+    - NO `prop-cat-41-02-02` Revenue rank
+      - NO `prop-cat-41-02-02-01` Revenue rank — single unit
+      - NO `prop-cat-41-02-02-02` Revenue rank — case pack
+      - NO `prop-cat-41-02-02-03` Revenue rank — spare or refill
+    - NO `prop-cat-41-02-03` Repeat-purchase rank
+      - NO `prop-cat-41-02-03-01` Repeat-purchase rank — single unit
+      - NO `prop-cat-41-02-03-02` Repeat-purchase rank — case pack
+      - NO `prop-cat-41-02-03-03` Repeat-purchase rank — spare or refill
+    - NO `prop-cat-41-02-04` Region rank
+      - NO `prop-cat-41-02-04-01` Region rank — single unit
+      - NO `prop-cat-41-02-04-02` Region rank — case pack
+      - NO `prop-cat-41-02-04-03` Region rank — spare or refill
+  - PARTIAL `cat-41-03` Angebotsprodukte
+    - PARTIAL `cat-41-03-01` Standart
+    - PARTIAL `cat-41-03-02` Premium
+    - PARTIAL `cat-41-03-03` Setler
+    - PARTIAL `cat-41-03-04` Zubehör
+    - NO `prop-cat-41-03-01` Price-drop slot
+      - NO `prop-cat-41-03-01-01` Price-drop slot — single unit
+      - NO `prop-cat-41-03-01-02` Price-drop slot — case pack
+      - NO `prop-cat-41-03-01-03` Price-drop slot — spare or refill
+    - NO `prop-cat-41-03-02` Bundle slot
+      - NO `prop-cat-41-03-02-01` Bundle slot — single unit
+      - NO `prop-cat-41-03-02-02` Bundle slot — case pack
+      - NO `prop-cat-41-03-02-03` Bundle slot — spare or refill
+    - NO `prop-cat-41-03-03` Clearance slot
+      - NO `prop-cat-41-03-03-01` Clearance slot — single unit
+      - NO `prop-cat-41-03-03-02` Clearance slot — case pack
+      - NO `prop-cat-41-03-03-03` Clearance slot — spare or refill
+    - NO `prop-cat-41-03-04` Coupon slot
+      - NO `prop-cat-41-03-04-01` Coupon slot — single unit
+      - NO `prop-cat-41-03-04-02` Coupon slot — case pack
+      - NO `prop-cat-41-03-04-03` Coupon slot — spare or refill
+  - PARTIAL `cat-41-04` Saisonprodukte
+    - PARTIAL `cat-41-04-01` Standart
+    - PARTIAL `cat-41-04-02` Premium
+    - PARTIAL `cat-41-04-03` Setler
+    - PARTIAL `cat-41-04-04` Zubehör
+    - NO `prop-cat-41-04-01` Spring slot
+      - NO `prop-cat-41-04-01-01` Spring slot — single unit
+      - NO `prop-cat-41-04-01-02` Spring slot — case pack
+      - NO `prop-cat-41-04-01-03` Spring slot — spare or refill
+    - NO `prop-cat-41-04-02` Summer slot
+      - NO `prop-cat-41-04-02-01` Summer slot — single unit
+      - NO `prop-cat-41-04-02-02` Summer slot — case pack
+      - NO `prop-cat-41-04-02-03` Summer slot — spare or refill
+    - NO `prop-cat-41-04-03` Autumn slot
+      - NO `prop-cat-41-04-03-01` Autumn slot — single unit
+      - NO `prop-cat-41-04-03-02` Autumn slot — case pack
+      - NO `prop-cat-41-04-03-03` Autumn slot — spare or refill
+    - NO `prop-cat-41-04-04` Winter slot
+      - NO `prop-cat-41-04-04-01` Winter slot — single unit
+      - NO `prop-cat-41-04-04-02` Winter slot — case pack
+      - NO `prop-cat-41-04-04-03` Winter slot — spare or refill
+  - PARTIAL `cat-41-05` Outlet
+    - PARTIAL `cat-41-05-01` Standart
+    - PARTIAL `cat-41-05-02` Premium
+    - PARTIAL `cat-41-05-03` Setler
+    - PARTIAL `cat-41-05-04` Zubehör
+    - NO `prop-cat-41-05-01` Open-box slot
+      - NO `prop-cat-41-05-01-01` Open-box slot — single unit
+      - NO `prop-cat-41-05-01-02` Open-box slot — case pack
+      - NO `prop-cat-41-05-01-03` Open-box slot — spare or refill
+    - NO `prop-cat-41-05-02` Overstock slot
+      - NO `prop-cat-41-05-02-01` Overstock slot — single unit
+      - NO `prop-cat-41-05-02-02` Overstock slot — case pack
+      - NO `prop-cat-41-05-02-03` Overstock slot — spare or refill
+    - NO `prop-cat-41-05-03` Last-season slot
+      - NO `prop-cat-41-05-03-01` Last-season slot — single unit
+      - NO `prop-cat-41-05-03-02` Last-season slot — case pack
+      - NO `prop-cat-41-05-03-03` Last-season slot — spare or refill
+    - NO `prop-cat-41-05-04` Display stock slot
+      - NO `prop-cat-41-05-04-01` Display stock slot — single unit
+      - NO `prop-cat-41-05-04-02` Display stock slot — case pack
+      - NO `prop-cat-41-05-04-03` Display stock slot — spare or refill
+  - PARTIAL `cat-41-06` Markenkollektionen
+    - PARTIAL `cat-41-06-01` Standart
+    - PARTIAL `cat-41-06-02` Premium
+    - PARTIAL `cat-41-06-03` Setler
+    - PARTIAL `cat-41-06-04` Zubehör
+    - NO `prop-cat-41-06-01` Brand A-slot
+      - NO `prop-cat-41-06-01-01` Brand A-slot — single unit
+      - NO `prop-cat-41-06-01-02` Brand A-slot — case pack
+      - NO `prop-cat-41-06-01-03` Brand A-slot — spare or refill
+    - NO `prop-cat-41-06-02` Brand B-slot
+      - NO `prop-cat-41-06-02-01` Brand B-slot — single unit
+      - NO `prop-cat-41-06-02-02` Brand B-slot — case pack
+      - NO `prop-cat-41-06-02-03` Brand B-slot — spare or refill
+    - NO `prop-cat-41-06-03` Brand C-slot
+      - NO `prop-cat-41-06-03-01` Brand C-slot — single unit
+      - NO `prop-cat-41-06-03-02` Brand C-slot — case pack
+      - NO `prop-cat-41-06-03-03` Brand C-slot — spare or refill
+    - NO `prop-cat-41-06-04` House-brand slot
+      - NO `prop-cat-41-06-04-01` House-brand slot — single unit
+      - NO `prop-cat-41-06-04-02` House-brand slot — case pack
+      - NO `prop-cat-41-06-04-03` House-brand slot — spare or refill
+  - PARTIAL `cat-41-07` Geschäftskunden-Sonderprodukte
+    - PARTIAL `cat-41-07-01` Standart
+    - PARTIAL `cat-41-07-02` Premium
+    - PARTIAL `cat-41-07-03` Setler
+    - PARTIAL `cat-41-07-04` Zubehör
+    - NO `prop-cat-41-07-01` Contract assortment
+      - NO `prop-cat-41-07-01-01` Contract assortment — single unit
+      - NO `prop-cat-41-07-01-02` Contract assortment — case pack
+      - NO `prop-cat-41-07-01-03` Contract assortment — spare or refill
+    - NO `prop-cat-41-07-02` Tender lot
+      - NO `prop-cat-41-07-02-01` Tender lot — single unit
+      - NO `prop-cat-41-07-02-02` Tender lot — case pack
+      - NO `prop-cat-41-07-02-03` Tender lot — spare or refill
+    - NO `prop-cat-41-07-03` Employee shop slot
+      - NO `prop-cat-41-07-03-01` Employee shop slot — single unit
+      - NO `prop-cat-41-07-03-02` Employee shop slot — case pack
+      - NO `prop-cat-41-07-03-03` Employee shop slot — spare or refill
+    - NO `prop-cat-41-07-04` Project kit slot
+      - NO `prop-cat-41-07-04-01` Project kit slot — single unit
+      - NO `prop-cat-41-07-04-02` Project kit slot — case pack
+      - NO `prop-cat-41-07-04-03` Project kit slot — spare or refill
+- YES `cat-42` Heimtextilien
+  - PARTIAL `cat-42-01` Bettwäsche
+    - PARTIAL `cat-42-01-01` Standard
+    - PARTIAL `cat-42-01-02` Premium
+    - PARTIAL `cat-42-01-03` Sets & Sparpakete
+    - NO `prop-cat-42-01-01` Duvet covers
+      - NO `prop-cat-42-01-01-01` Duvet covers — single piece
+      - NO `prop-cat-42-01-01-02` Duvet covers — coordinated set
+      - NO `prop-cat-42-01-01-03` Duvet covers — contract width
+    - NO `prop-cat-42-01-02` Fitted sheets
+      - NO `prop-cat-42-01-02-01` Fitted sheets — single piece
+      - NO `prop-cat-42-01-02-02` Fitted sheets — coordinated set
+      - NO `prop-cat-42-01-02-03` Fitted sheets — contract width
+    - NO `prop-cat-42-01-03` Pillowcases
+      - NO `prop-cat-42-01-03-01` Pillowcases — single piece
+      - NO `prop-cat-42-01-03-02` Pillowcases — coordinated set
+      - NO `prop-cat-42-01-03-03` Pillowcases — contract width
+    - NO `prop-cat-42-01-04` Bedspreads
+      - NO `prop-cat-42-01-04-01` Bedspreads — single piece
+      - NO `prop-cat-42-01-04-02` Bedspreads — coordinated set
+      - NO `prop-cat-42-01-04-03` Bedspreads — contract width
+  - PARTIAL `cat-42-02` Handtücher & Badtextilien
+    - PARTIAL `cat-42-02-01` Standard
+    - PARTIAL `cat-42-02-02` Premium
+    - PARTIAL `cat-42-02-03` Sets & Sparpakete
+    - NO `prop-cat-42-02-01` Bath towels
+      - NO `prop-cat-42-02-01-01` Bath towels — single piece
+      - NO `prop-cat-42-02-01-02` Bath towels — coordinated set
+      - NO `prop-cat-42-02-01-03` Bath towels — contract width
+    - NO `prop-cat-42-02-02` Hand towels
+      - NO `prop-cat-42-02-02-01` Hand towels — single piece
+      - NO `prop-cat-42-02-02-02` Hand towels — coordinated set
+      - NO `prop-cat-42-02-02-03` Hand towels — contract width
+    - NO `prop-cat-42-02-03` Bath mats
+      - NO `prop-cat-42-02-03-01` Bath mats — single piece
+      - NO `prop-cat-42-02-03-02` Bath mats — coordinated set
+      - NO `prop-cat-42-02-03-03` Bath mats — contract width
+    - NO `prop-cat-42-02-04` Beach towels
+      - NO `prop-cat-42-02-04-01` Beach towels — single piece
+      - NO `prop-cat-42-02-04-02` Beach towels — coordinated set
+      - NO `prop-cat-42-02-04-03` Beach towels — contract width
+  - PARTIAL `cat-42-03` Gardinen & Vorhänge
+    - PARTIAL `cat-42-03-01` Standard
+    - PARTIAL `cat-42-03-02` Premium
+    - PARTIAL `cat-42-03-03` Sets & Sparpakete
+    - NO `prop-cat-42-03-01` Ready curtains
+      - NO `prop-cat-42-03-01-01` Ready curtains — single piece
+      - NO `prop-cat-42-03-01-02` Ready curtains — coordinated set
+      - NO `prop-cat-42-03-01-03` Ready curtains — contract width
+    - NO `prop-cat-42-03-02` Sheer curtains
+      - NO `prop-cat-42-03-02-01` Sheer curtains — single piece
+      - NO `prop-cat-42-03-02-02` Sheer curtains — coordinated set
+      - NO `prop-cat-42-03-02-03` Sheer curtains — contract width
+    - NO `prop-cat-42-03-03` Blackout curtains
+      - NO `prop-cat-42-03-03-01` Blackout curtains — single piece
+      - NO `prop-cat-42-03-03-02` Blackout curtains — coordinated set
+      - NO `prop-cat-42-03-03-03` Blackout curtains — contract width
+    - NO `prop-cat-42-03-04` Curtain hooks
+      - NO `prop-cat-42-03-04-01` Curtain hooks — single piece
+      - NO `prop-cat-42-03-04-02` Curtain hooks — coordinated set
+      - NO `prop-cat-42-03-04-03` Curtain hooks — contract width
+  - PARTIAL `cat-42-04` Teppiche & Läufer
+    - PARTIAL `cat-42-04-01` Standard
+    - PARTIAL `cat-42-04-02` Premium
+    - PARTIAL `cat-42-04-03` Sets & Sparpakete
+    - NO `prop-cat-42-04-01` Area rugs
+      - NO `prop-cat-42-04-01-01` Area rugs — single piece
+      - NO `prop-cat-42-04-01-02` Area rugs — coordinated set
+      - NO `prop-cat-42-04-01-03` Area rugs — contract width
+    - NO `prop-cat-42-04-02` Runners
+      - NO `prop-cat-42-04-02-01` Runners — single piece
+      - NO `prop-cat-42-04-02-02` Runners — coordinated set
+      - NO `prop-cat-42-04-02-03` Runners — contract width
+    - NO `prop-cat-42-04-03` Door mats
+      - NO `prop-cat-42-04-03-01` Door mats — single piece
+      - NO `prop-cat-42-04-03-02` Door mats — coordinated set
+      - NO `prop-cat-42-04-03-03` Door mats — contract width
+    - NO `prop-cat-42-04-04` Rug pads
+      - NO `prop-cat-42-04-04-01` Rug pads — single piece
+      - NO `prop-cat-42-04-04-02` Rug pads — coordinated set
+      - NO `prop-cat-42-04-04-03` Rug pads — contract width
+- YES `cat-43` Schmuck & Uhren
+  - PARTIAL `cat-43-01` Uhren
+    - PARTIAL `cat-43-01-01` Standard
+    - PARTIAL `cat-43-01-02` Premium
+    - PARTIAL `cat-43-01-03` Sets & Sparpakete
+    - NO `prop-cat-43-01-01` Wristwatches
+      - NO `prop-cat-43-01-01-01` Wristwatches — precious-metal color
+      - NO `prop-cat-43-01-01-02` Wristwatches — fashion metal
+      - NO `prop-cat-43-01-01-03` Wristwatches — gift box
+    - NO `prop-cat-43-01-02` Watch straps
+      - NO `prop-cat-43-01-02-01` Watch straps — precious-metal color
+      - NO `prop-cat-43-01-02-02` Watch straps — fashion metal
+      - NO `prop-cat-43-01-02-03` Watch straps — gift box
+    - NO `prop-cat-43-01-03` Watch tools
+      - NO `prop-cat-43-01-03-01` Watch tools — precious-metal color
+      - NO `prop-cat-43-01-03-02` Watch tools — fashion metal
+      - NO `prop-cat-43-01-03-03` Watch tools — gift box
+    - NO `prop-cat-43-01-04` Watch boxes
+      - NO `prop-cat-43-01-04-01` Watch boxes — precious-metal color
+      - NO `prop-cat-43-01-04-02` Watch boxes — fashion metal
+      - NO `prop-cat-43-01-04-03` Watch boxes — gift box
+  - PARTIAL `cat-43-02` Ringe
+    - PARTIAL `cat-43-02-01` Standard
+    - PARTIAL `cat-43-02-02` Premium
+    - PARTIAL `cat-43-02-03` Sets & Sparpakete
+    - NO `prop-cat-43-02-01` Bands
+      - NO `prop-cat-43-02-01-01` Bands — precious-metal color
+      - NO `prop-cat-43-02-01-02` Bands — fashion metal
+      - NO `prop-cat-43-02-01-03` Bands — gift box
+    - NO `prop-cat-43-02-02` Signet rings
+      - NO `prop-cat-43-02-02-01` Signet rings — precious-metal color
+      - NO `prop-cat-43-02-02-02` Signet rings — fashion metal
+      - NO `prop-cat-43-02-02-03` Signet rings — gift box
+    - NO `prop-cat-43-02-03` Fashion rings
+      - NO `prop-cat-43-02-03-01` Fashion rings — precious-metal color
+      - NO `prop-cat-43-02-03-02` Fashion rings — fashion metal
+      - NO `prop-cat-43-02-03-03` Fashion rings — gift box
+    - NO `prop-cat-43-02-04` Ring sizers
+      - NO `prop-cat-43-02-04-01` Ring sizers — precious-metal color
+      - NO `prop-cat-43-02-04-02` Ring sizers — fashion metal
+      - NO `prop-cat-43-02-04-03` Ring sizers — gift box
+  - PARTIAL `cat-43-03` Ketten & Anhänger
+    - PARTIAL `cat-43-03-01` Standard
+    - PARTIAL `cat-43-03-02` Premium
+    - PARTIAL `cat-43-03-03` Sets & Sparpakete
+    - NO `prop-cat-43-03-01` Chain necklaces
+      - NO `prop-cat-43-03-01-01` Chain necklaces — precious-metal color
+      - NO `prop-cat-43-03-01-02` Chain necklaces — fashion metal
+      - NO `prop-cat-43-03-01-03` Chain necklaces — gift box
+    - NO `prop-cat-43-03-02` Pendants
+      - NO `prop-cat-43-03-02-01` Pendants — precious-metal color
+      - NO `prop-cat-43-03-02-02` Pendants — fashion metal
+      - NO `prop-cat-43-03-02-03` Pendants — gift box
+    - NO `prop-cat-43-03-03` Chokers
+      - NO `prop-cat-43-03-03-01` Chokers — precious-metal color
+      - NO `prop-cat-43-03-03-02` Chokers — fashion metal
+      - NO `prop-cat-43-03-03-03` Chokers — gift box
+    - NO `prop-cat-43-03-04` Chain extenders
+      - NO `prop-cat-43-03-04-01` Chain extenders — precious-metal color
+      - NO `prop-cat-43-03-04-02` Chain extenders — fashion metal
+      - NO `prop-cat-43-03-04-03` Chain extenders — gift box
+  - PARTIAL `cat-43-04` Ohrschmuck
+    - PARTIAL `cat-43-04-01` Standard
+    - PARTIAL `cat-43-04-02` Premium
+    - PARTIAL `cat-43-04-03` Sets & Sparpakete
+    - NO `prop-cat-43-04-01` Stud earrings
+      - NO `prop-cat-43-04-01-01` Stud earrings — precious-metal color
+      - NO `prop-cat-43-04-01-02` Stud earrings — fashion metal
+      - NO `prop-cat-43-04-01-03` Stud earrings — gift box
+    - NO `prop-cat-43-04-02` Hoop earrings
+      - NO `prop-cat-43-04-02-01` Hoop earrings — precious-metal color
+      - NO `prop-cat-43-04-02-02` Hoop earrings — fashion metal
+      - NO `prop-cat-43-04-02-03` Hoop earrings — gift box
+    - NO `prop-cat-43-04-03` Drop earrings
+      - NO `prop-cat-43-04-03-01` Drop earrings — precious-metal color
+      - NO `prop-cat-43-04-03-02` Drop earrings — fashion metal
+      - NO `prop-cat-43-04-03-03` Drop earrings — gift box
+    - NO `prop-cat-43-04-04` Earring backs
+      - NO `prop-cat-43-04-04-01` Earring backs — precious-metal color
+      - NO `prop-cat-43-04-04-02` Earring backs — fashion metal
+      - NO `prop-cat-43-04-04-03` Earring backs — gift box
+- YES `cat-44` Körperpflege
+  - PARTIAL `cat-44-01` Haarpflege
+    - PARTIAL `cat-44-01-01` Standard
+    - PARTIAL `cat-44-01-02` Premium
+    - PARTIAL `cat-44-01-03` Sets & Sparpakete
+    - NO `prop-cat-44-01-01` Shampoo
+      - NO `prop-cat-44-01-01-01` Shampoo — retail unit
+      - NO `prop-cat-44-01-01-02` Shampoo — family pack
+      - NO `prop-cat-44-01-01-03` Shampoo — refill
+    - NO `prop-cat-44-01-02` Conditioner
+      - NO `prop-cat-44-01-02-01` Conditioner — retail unit
+      - NO `prop-cat-44-01-02-02` Conditioner — family pack
+      - NO `prop-cat-44-01-02-03` Conditioner — refill
+    - NO `prop-cat-44-01-03` Hair masks
+      - NO `prop-cat-44-01-03-01` Hair masks — retail unit
+      - NO `prop-cat-44-01-03-02` Hair masks — family pack
+      - NO `prop-cat-44-01-03-03` Hair masks — refill
+    - NO `prop-cat-44-01-04` Hair oil
+      - NO `prop-cat-44-01-04-01` Hair oil — retail unit
+      - NO `prop-cat-44-01-04-02` Hair oil — family pack
+      - NO `prop-cat-44-01-04-03` Hair oil — refill
+  - PARTIAL `cat-44-02` Zahnpflege
+    - PARTIAL `cat-44-02-01` Standard
+    - PARTIAL `cat-44-02-02` Premium
+    - PARTIAL `cat-44-02-03` Sets & Sparpakete
+    - NO `prop-cat-44-02-01` Toothpaste
+      - NO `prop-cat-44-02-01-01` Toothpaste — retail unit
+      - NO `prop-cat-44-02-01-02` Toothpaste — family pack
+      - NO `prop-cat-44-02-01-03` Toothpaste — refill
+    - NO `prop-cat-44-02-02` Toothbrushes
+      - NO `prop-cat-44-02-02-01` Toothbrushes — retail unit
+      - NO `prop-cat-44-02-02-02` Toothbrushes — family pack
+      - NO `prop-cat-44-02-02-03` Toothbrushes — refill
+    - NO `prop-cat-44-02-03` Mouthwash
+      - NO `prop-cat-44-02-03-01` Mouthwash — retail unit
+      - NO `prop-cat-44-02-03-02` Mouthwash — family pack
+      - NO `prop-cat-44-02-03-03` Mouthwash — refill
+    - NO `prop-cat-44-02-04` Interdental brushes
+      - NO `prop-cat-44-02-04-01` Interdental brushes — retail unit
+      - NO `prop-cat-44-02-04-02` Interdental brushes — family pack
+      - NO `prop-cat-44-02-04-03` Interdental brushes — refill
+  - PARTIAL `cat-44-03` Rasur & Enthaarung
+    - PARTIAL `cat-44-03-01` Standard
+    - PARTIAL `cat-44-03-02` Premium
+    - PARTIAL `cat-44-03-03` Sets & Sparpakete
+    - NO `prop-cat-44-03-01` Cartridge razors
+      - NO `prop-cat-44-03-01-01` Cartridge razors — retail unit
+      - NO `prop-cat-44-03-01-02` Cartridge razors — family pack
+      - NO `prop-cat-44-03-01-03` Cartridge razors — refill
+    - NO `prop-cat-44-03-02` Shaving gel
+      - NO `prop-cat-44-03-02-01` Shaving gel — retail unit
+      - NO `prop-cat-44-03-02-02` Shaving gel — family pack
+      - NO `prop-cat-44-03-02-03` Shaving gel — refill
+    - NO `prop-cat-44-03-03` Hair removal cream
+      - NO `prop-cat-44-03-03-01` Hair removal cream — retail unit
+      - NO `prop-cat-44-03-03-02` Hair removal cream — family pack
+      - NO `prop-cat-44-03-03-03` Hair removal cream — refill
+    - NO `prop-cat-44-03-04` Wax strips
+      - NO `prop-cat-44-03-04-01` Wax strips — retail unit
+      - NO `prop-cat-44-03-04-02` Wax strips — family pack
+      - NO `prop-cat-44-03-04-03` Wax strips — refill
+  - PARTIAL `cat-44-04` Deodorants & Körperhygiene
+    - PARTIAL `cat-44-04-01` Standard
+    - PARTIAL `cat-44-04-02` Premium
+    - PARTIAL `cat-44-04-03` Sets & Sparpakete
+    - NO `prop-cat-44-04-01` Roll-on deodorant
+      - NO `prop-cat-44-04-01-01` Roll-on deodorant — retail unit
+      - NO `prop-cat-44-04-01-02` Roll-on deodorant — family pack
+      - NO `prop-cat-44-04-01-03` Roll-on deodorant — refill
+    - NO `prop-cat-44-04-02` Deodorant spray
+      - NO `prop-cat-44-04-02-01` Deodorant spray — retail unit
+      - NO `prop-cat-44-04-02-02` Deodorant spray — family pack
+      - NO `prop-cat-44-04-02-03` Deodorant spray — refill
+    - NO `prop-cat-44-04-03` Intimate wash
+      - NO `prop-cat-44-04-03-01` Intimate wash — retail unit
+      - NO `prop-cat-44-04-03-02` Intimate wash — family pack
+      - NO `prop-cat-44-04-03-03` Intimate wash — refill
+    - NO `prop-cat-44-04-04` Body wipes
+      - NO `prop-cat-44-04-04-01` Body wipes — retail unit
+      - NO `prop-cat-44-04-04-02` Body wipes — family pack
+      - NO `prop-cat-44-04-04-03` Body wipes — refill
+- YES `cat-45` Apotheke & Medizinprodukte
+  - PARTIAL `cat-45-01` Medizinprodukte
+    - PARTIAL `cat-45-01-01` Standard
+    - PARTIAL `cat-45-01-02` Premium
+    - PARTIAL `cat-45-01-03` Sets & Sparpakete
+    - NO `prop-cat-45-01-01` Blood pressure monitors
+      - NO `prop-cat-45-01-01-01` Blood pressure monitors — consumer pack
+      - NO `prop-cat-45-01-01-02` Blood pressure monitors — professional pack
+      - NO `prop-cat-45-01-01-03` Blood pressure monitors — refill where lawful
+    - NO `prop-cat-45-01-02` Thermometers
+      - NO `prop-cat-45-01-02-01` Thermometers — consumer pack
+      - NO `prop-cat-45-01-02-02` Thermometers — professional pack
+      - NO `prop-cat-45-01-02-03` Thermometers — refill where lawful
+    - NO `prop-cat-45-01-03` Pulse oximeters
+      - NO `prop-cat-45-01-03-01` Pulse oximeters — consumer pack
+      - NO `prop-cat-45-01-03-02` Pulse oximeters — professional pack
+      - NO `prop-cat-45-01-03-03` Pulse oximeters — refill where lawful
+    - NO `prop-cat-45-01-04` Compression stockings
+      - NO `prop-cat-45-01-04-01` Compression stockings — consumer pack
+      - NO `prop-cat-45-01-04-02` Compression stockings — professional pack
+      - NO `prop-cat-45-01-04-03` Compression stockings — refill where lawful
+  - PARTIAL `cat-45-02` Erste Hilfe
+    - PARTIAL `cat-45-02-01` Standard
+    - PARTIAL `cat-45-02-02` Premium
+    - PARTIAL `cat-45-02-03` Sets & Sparpakete
+    - NO `prop-cat-45-02-01` First-aid kits
+      - NO `prop-cat-45-02-01-01` First-aid kits — consumer pack
+      - NO `prop-cat-45-02-01-02` First-aid kits — professional pack
+      - NO `prop-cat-45-02-01-03` First-aid kits — refill where lawful
+    - NO `prop-cat-45-02-02` Plasters
+      - NO `prop-cat-45-02-02-01` Plasters — consumer pack
+      - NO `prop-cat-45-02-02-02` Plasters — professional pack
+      - NO `prop-cat-45-02-02-03` Plasters — refill where lawful
+    - NO `prop-cat-45-02-03` Bandages
+      - NO `prop-cat-45-02-03-01` Bandages — consumer pack
+      - NO `prop-cat-45-02-03-02` Bandages — professional pack
+      - NO `prop-cat-45-02-03-03` Bandages — refill where lawful
+    - NO `prop-cat-45-02-04` Antiseptic wipes
+      - NO `prop-cat-45-02-04-01` Antiseptic wipes — consumer pack
+      - NO `prop-cat-45-02-04-02` Antiseptic wipes — professional pack
+      - NO `prop-cat-45-02-04-03` Antiseptic wipes — refill where lawful
+  - PARTIAL `cat-45-03` Nahrungsergänzung
+    - PARTIAL `cat-45-03-01` Standard
+    - PARTIAL `cat-45-03-02` Premium
+    - PARTIAL `cat-45-03-03` Sets & Sparpakete
+    - NO `prop-cat-45-03-01` Vitamins
+      - NO `prop-cat-45-03-01-01` Vitamins — consumer pack
+      - NO `prop-cat-45-03-01-02` Vitamins — professional pack
+      - NO `prop-cat-45-03-01-03` Vitamins — refill where lawful
+    - NO `prop-cat-45-03-02` Minerals
+      - NO `prop-cat-45-03-02-01` Minerals — consumer pack
+      - NO `prop-cat-45-03-02-02` Minerals — professional pack
+      - NO `prop-cat-45-03-02-03` Minerals — refill where lawful
+    - NO `prop-cat-45-03-03` Omega oils
+      - NO `prop-cat-45-03-03-01` Omega oils — consumer pack
+      - NO `prop-cat-45-03-03-02` Omega oils — professional pack
+      - NO `prop-cat-45-03-03-03` Omega oils — refill where lawful
+    - NO `prop-cat-45-03-04` Protein powders
+      - NO `prop-cat-45-03-04-01` Protein powders — consumer pack
+      - NO `prop-cat-45-03-04-02` Protein powders — professional pack
+      - NO `prop-cat-45-03-04-03` Protein powders — refill where lawful
+  - PARTIAL `cat-45-04` Pflegehilfsmittel
+    - PARTIAL `cat-45-04-01` Standard
+    - PARTIAL `cat-45-04-02` Premium
+    - PARTIAL `cat-45-04-03` Sets & Sparpakete
+    - NO `prop-cat-45-04-01` Incontinence pads
+      - NO `prop-cat-45-04-01-01` Incontinence pads — consumer pack
+      - NO `prop-cat-45-04-01-02` Incontinence pads — professional pack
+      - NO `prop-cat-45-04-01-03` Incontinence pads — refill where lawful
+    - NO `prop-cat-45-04-02` Bed pads
+      - NO `prop-cat-45-04-02-01` Bed pads — consumer pack
+      - NO `prop-cat-45-04-02-02` Bed pads — professional pack
+      - NO `prop-cat-45-04-02-03` Bed pads — refill where lawful
+    - NO `prop-cat-45-04-03` Grab bars
+      - NO `prop-cat-45-04-03-01` Grab bars — consumer pack
+      - NO `prop-cat-45-04-03-02` Grab bars — professional pack
+      - NO `prop-cat-45-04-03-03` Grab bars — refill where lawful
+    - NO `prop-cat-45-04-04` Shower seats
+      - NO `prop-cat-45-04-04-01` Shower seats — consumer pack
+      - NO `prop-cat-45-04-04-02` Shower seats — professional pack
+      - NO `prop-cat-45-04-04-03` Shower seats — refill where lawful
+- YES `cat-46` Getränke
+  - PARTIAL `cat-46-01` Wasser
+    - PARTIAL `cat-46-01-01` Standard
+    - PARTIAL `cat-46-01-02` Premium
+    - PARTIAL `cat-46-01-03` Sets & Sparpakete
+    - NO `prop-cat-46-01-01` Still water
+      - NO `prop-cat-46-01-01-01` Still water — single serve
+      - NO `prop-cat-46-01-01-02` Still water — multipack
+      - NO `prop-cat-46-01-01-03` Still water — case for resale
+    - NO `prop-cat-46-01-02` Sparkling water
+      - NO `prop-cat-46-01-02-01` Sparkling water — single serve
+      - NO `prop-cat-46-01-02-02` Sparkling water — multipack
+      - NO `prop-cat-46-01-02-03` Sparkling water — case for resale
+    - NO `prop-cat-46-01-03` Flavored water
+      - NO `prop-cat-46-01-03-01` Flavored water — single serve
+      - NO `prop-cat-46-01-03-02` Flavored water — multipack
+      - NO `prop-cat-46-01-03-03` Flavored water — case for resale
+    - NO `prop-cat-46-01-04` Glass bottles
+      - NO `prop-cat-46-01-04-01` Glass bottles — single serve
+      - NO `prop-cat-46-01-04-02` Glass bottles — multipack
+      - NO `prop-cat-46-01-04-03` Glass bottles — case for resale
+  - PARTIAL `cat-46-02` Säfte & Softdrinks
+    - PARTIAL `cat-46-02-01` Standard
+    - PARTIAL `cat-46-02-02` Premium
+    - PARTIAL `cat-46-02-03` Sets & Sparpakete
+    - NO `prop-cat-46-02-01` Fruit juice
+      - NO `prop-cat-46-02-01-01` Fruit juice — single serve
+      - NO `prop-cat-46-02-01-02` Fruit juice — multipack
+      - NO `prop-cat-46-02-01-03` Fruit juice — case for resale
+    - NO `prop-cat-46-02-02` Nectar
+      - NO `prop-cat-46-02-02-01` Nectar — single serve
+      - NO `prop-cat-46-02-02-02` Nectar — multipack
+      - NO `prop-cat-46-02-02-03` Nectar — case for resale
+    - NO `prop-cat-46-02-03` Carbonated soft drinks
+      - NO `prop-cat-46-02-03-01` Carbonated soft drinks — single serve
+      - NO `prop-cat-46-02-03-02` Carbonated soft drinks — multipack
+      - NO `prop-cat-46-02-03-03` Carbonated soft drinks — case for resale
+    - NO `prop-cat-46-02-04` Iced tea
+      - NO `prop-cat-46-02-04-01` Iced tea — single serve
+      - NO `prop-cat-46-02-04-02` Iced tea — multipack
+      - NO `prop-cat-46-02-04-03` Iced tea — case for resale
+  - PARTIAL `cat-46-03` Kaffee & Tee
+    - PARTIAL `cat-46-03-01` Standard
+    - PARTIAL `cat-46-03-02` Premium
+    - PARTIAL `cat-46-03-03` Sets & Sparpakete
+    - NO `prop-cat-46-03-01` Roast coffee
+      - NO `prop-cat-46-03-01-01` Roast coffee — single serve
+      - NO `prop-cat-46-03-01-02` Roast coffee — multipack
+      - NO `prop-cat-46-03-01-03` Roast coffee — case for resale
+    - NO `prop-cat-46-03-02` Instant coffee
+      - NO `prop-cat-46-03-02-01` Instant coffee — single serve
+      - NO `prop-cat-46-03-02-02` Instant coffee — multipack
+      - NO `prop-cat-46-03-02-03` Instant coffee — case for resale
+    - NO `prop-cat-46-03-03` Loose tea
+      - NO `prop-cat-46-03-03-01` Loose tea — single serve
+      - NO `prop-cat-46-03-03-02` Loose tea — multipack
+      - NO `prop-cat-46-03-03-03` Loose tea — case for resale
+    - NO `prop-cat-46-03-04` Tea bags
+      - NO `prop-cat-46-03-04-01` Tea bags — single serve
+      - NO `prop-cat-46-03-04-02` Tea bags — multipack
+      - NO `prop-cat-46-03-04-03` Tea bags — case for resale
+  - PARTIAL `cat-46-04` Wein & Spirituosen
+    - PARTIAL `cat-46-04-01` Standard
+    - PARTIAL `cat-46-04-02` Premium
+    - PARTIAL `cat-46-04-03` Sets & Sparpakete
+    - NO `prop-cat-46-04-01` Wine
+      - NO `prop-cat-46-04-01-01` Wine — single serve
+      - NO `prop-cat-46-04-01-02` Wine — multipack
+      - NO `prop-cat-46-04-01-03` Wine — case for resale
+    - NO `prop-cat-46-04-02` Beer
+      - NO `prop-cat-46-04-02-01` Beer — single serve
+      - NO `prop-cat-46-04-02-02` Beer — multipack
+      - NO `prop-cat-46-04-02-03` Beer — case for resale
+    - NO `prop-cat-46-04-03` Spirits
+      - NO `prop-cat-46-04-03-01` Spirits — single serve
+      - NO `prop-cat-46-04-03-02` Spirits — multipack
+      - NO `prop-cat-46-04-03-03` Spirits — case for resale
+    - NO `prop-cat-46-04-04` Alcohol-free alternatives
+      - NO `prop-cat-46-04-04-01` Alcohol-free alternatives — single serve
+      - NO `prop-cat-46-04-04-02` Alcohol-free alternatives — multipack
+      - NO `prop-cat-46-04-04-03` Alcohol-free alternatives — case for resale
+- YES `cat-47` Kinder & Schule
+  - PARTIAL `cat-47-01` Schulbedarf
+    - PARTIAL `cat-47-01-01` Standard
+    - PARTIAL `cat-47-01-02` Premium
+    - PARTIAL `cat-47-01-03` Sets & Sparpakete
+    - NO `prop-cat-47-01-01` Exercise books
+      - NO `prop-cat-47-01-01-01` Exercise books — single pupil
+      - NO `prop-cat-47-01-01-02` Exercise books — class set
+      - NO `prop-cat-47-01-01-03` Exercise books — spare
+    - NO `prop-cat-47-01-02` Geometry sets
+      - NO `prop-cat-47-01-02-01` Geometry sets — single pupil
+      - NO `prop-cat-47-01-02-02` Geometry sets — class set
+      - NO `prop-cat-47-01-02-03` Geometry sets — spare
+    - NO `prop-cat-47-01-03` Pencil cases
+      - NO `prop-cat-47-01-03-01` Pencil cases — single pupil
+      - NO `prop-cat-47-01-03-02` Pencil cases — class set
+      - NO `prop-cat-47-01-03-03` Pencil cases — spare
+    - NO `prop-cat-47-01-04` Art pads
+      - NO `prop-cat-47-01-04-01` Art pads — single pupil
+      - NO `prop-cat-47-01-04-02` Art pads — class set
+      - NO `prop-cat-47-01-04-03` Art pads — spare
+  - PARTIAL `cat-47-02` Lernspiele
+    - PARTIAL `cat-47-02-01` Standard
+    - PARTIAL `cat-47-02-02` Premium
+    - PARTIAL `cat-47-02-03` Sets & Sparpakete
+    - NO `prop-cat-47-02-01` Flash cards
+      - NO `prop-cat-47-02-01-01` Flash cards — single pupil
+      - NO `prop-cat-47-02-01-02` Flash cards — class set
+      - NO `prop-cat-47-02-01-03` Flash cards — spare
+    - NO `prop-cat-47-02-02` Math games
+      - NO `prop-cat-47-02-02-01` Math games — single pupil
+      - NO `prop-cat-47-02-02-02` Math games — class set
+      - NO `prop-cat-47-02-02-03` Math games — spare
+    - NO `prop-cat-47-02-03` Reading games
+      - NO `prop-cat-47-02-03-01` Reading games — single pupil
+      - NO `prop-cat-47-02-03-02` Reading games — class set
+      - NO `prop-cat-47-02-03-03` Reading games — spare
+    - NO `prop-cat-47-02-04` Science kits
+      - NO `prop-cat-47-02-04-01` Science kits — single pupil
+      - NO `prop-cat-47-02-04-02` Science kits — class set
+      - NO `prop-cat-47-02-04-03` Science kits — spare
+  - PARTIAL `cat-47-03` Schulrucksäcke
+    - PARTIAL `cat-47-03-01` Standard
+    - PARTIAL `cat-47-03-02` Premium
+    - PARTIAL `cat-47-03-03` Sets & Sparpakete
+    - NO `prop-cat-47-03-01` Primary backpacks
+      - NO `prop-cat-47-03-01-01` Primary backpacks — single pupil
+      - NO `prop-cat-47-03-01-02` Primary backpacks — class set
+      - NO `prop-cat-47-03-01-03` Primary backpacks — spare
+    - NO `prop-cat-47-03-02` Secondary backpacks
+      - NO `prop-cat-47-03-02-01` Secondary backpacks — single pupil
+      - NO `prop-cat-47-03-02-02` Secondary backpacks — class set
+      - NO `prop-cat-47-03-02-03` Secondary backpacks — spare
+    - NO `prop-cat-47-03-03` Lunch boxes
+      - NO `prop-cat-47-03-03-01` Lunch boxes — single pupil
+      - NO `prop-cat-47-03-03-02` Lunch boxes — class set
+      - NO `prop-cat-47-03-03-03` Lunch boxes — spare
+    - NO `prop-cat-47-03-04` Rain covers
+      - NO `prop-cat-47-03-04-01` Rain covers — single pupil
+      - NO `prop-cat-47-03-04-02` Rain covers — class set
+      - NO `prop-cat-47-03-04-03` Rain covers — spare
+  - PARTIAL `cat-47-04` Kinderaccessoires
+    - PARTIAL `cat-47-04-01` Standard
+    - PARTIAL `cat-47-04-02` Premium
+    - PARTIAL `cat-47-04-03` Sets & Sparpakete
+    - NO `prop-cat-47-04-01` Water bottles
+      - NO `prop-cat-47-04-01-01` Water bottles — single pupil
+      - NO `prop-cat-47-04-01-02` Water bottles — class set
+      - NO `prop-cat-47-04-01-03` Water bottles — spare
+    - NO `prop-cat-47-04-02` Hair accessories
+      - NO `prop-cat-47-04-02-01` Hair accessories — single pupil
+      - NO `prop-cat-47-04-02-02` Hair accessories — class set
+      - NO `prop-cat-47-04-02-03` Hair accessories — spare
+    - NO `prop-cat-47-04-03` Name labels
+      - NO `prop-cat-47-04-03-01` Name labels — single pupil
+      - NO `prop-cat-47-04-03-02` Name labels — class set
+      - NO `prop-cat-47-04-03-03` Name labels — spare
+    - NO `prop-cat-47-04-04` Umbrellas
+      - NO `prop-cat-47-04-04-01` Umbrellas — single pupil
+      - NO `prop-cat-47-04-04-02` Umbrellas — class set
+      - NO `prop-cat-47-04-04-03` Umbrellas — spare
+- YES `cat-48` Musik & Musikinstrumente
+  - PARTIAL `cat-48-01` Gitarren & Bässe
+    - PARTIAL `cat-48-01-01` Standard
+    - PARTIAL `cat-48-01-02` Premium
+    - PARTIAL `cat-48-01-03` Sets & Sparpakete
+    - NO `prop-cat-48-01-01` Acoustic guitars
+      - NO `prop-cat-48-01-01-01` Acoustic guitars — instrument
+      - NO `prop-cat-48-01-01-02` Acoustic guitars — spare string or head
+      - NO `prop-cat-48-01-01-03` Acoustic guitars — stand or bag
+    - NO `prop-cat-48-01-02` Electric guitars
+      - NO `prop-cat-48-01-02-01` Electric guitars — instrument
+      - NO `prop-cat-48-01-02-02` Electric guitars — spare string or head
+      - NO `prop-cat-48-01-02-03` Electric guitars — stand or bag
+    - NO `prop-cat-48-01-03` Bass guitars
+      - NO `prop-cat-48-01-03-01` Bass guitars — instrument
+      - NO `prop-cat-48-01-03-02` Bass guitars — spare string or head
+      - NO `prop-cat-48-01-03-03` Bass guitars — stand or bag
+    - NO `prop-cat-48-01-04` Strings
+      - NO `prop-cat-48-01-04-01` Strings — instrument
+      - NO `prop-cat-48-01-04-02` Strings — spare string or head
+      - NO `prop-cat-48-01-04-03` Strings — stand or bag
+  - PARTIAL `cat-48-02` Tasteninstrumente
+    - PARTIAL `cat-48-02-01` Standard
+    - PARTIAL `cat-48-02-02` Premium
+    - PARTIAL `cat-48-02-03` Sets & Sparpakete
+    - NO `prop-cat-48-02-01` Digital pianos
+      - NO `prop-cat-48-02-01-01` Digital pianos — instrument
+      - NO `prop-cat-48-02-01-02` Digital pianos — spare string or head
+      - NO `prop-cat-48-02-01-03` Digital pianos — stand or bag
+    - NO `prop-cat-48-02-02` Keyboards
+      - NO `prop-cat-48-02-02-01` Keyboards — instrument
+      - NO `prop-cat-48-02-02-02` Keyboards — spare string or head
+      - NO `prop-cat-48-02-02-03` Keyboards — stand or bag
+    - NO `prop-cat-48-02-03` MIDI controllers
+      - NO `prop-cat-48-02-03-01` MIDI controllers — instrument
+      - NO `prop-cat-48-02-03-02` MIDI controllers — spare string or head
+      - NO `prop-cat-48-02-03-03` MIDI controllers — stand or bag
+    - NO `prop-cat-48-02-04` Sustain pedals
+      - NO `prop-cat-48-02-04-01` Sustain pedals — instrument
+      - NO `prop-cat-48-02-04-02` Sustain pedals — spare string or head
+      - NO `prop-cat-48-02-04-03` Sustain pedals — stand or bag
+  - PARTIAL `cat-48-03` Schlagzeug & Percussion
+    - PARTIAL `cat-48-03-01` Standard
+    - PARTIAL `cat-48-03-02` Premium
+    - PARTIAL `cat-48-03-03` Sets & Sparpakete
+    - NO `prop-cat-48-03-01` Drum kits
+      - NO `prop-cat-48-03-01-01` Drum kits — instrument
+      - NO `prop-cat-48-03-01-02` Drum kits — spare string or head
+      - NO `prop-cat-48-03-01-03` Drum kits — stand or bag
+    - NO `prop-cat-48-03-02` Cymbals
+      - NO `prop-cat-48-03-02-01` Cymbals — instrument
+      - NO `prop-cat-48-03-02-02` Cymbals — spare string or head
+      - NO `prop-cat-48-03-02-03` Cymbals — stand or bag
+    - NO `prop-cat-48-03-03` Drumsticks
+      - NO `prop-cat-48-03-03-01` Drumsticks — instrument
+      - NO `prop-cat-48-03-03-02` Drumsticks — spare string or head
+      - NO `prop-cat-48-03-03-03` Drumsticks — stand or bag
+    - NO `prop-cat-48-03-04` Practice pads
+      - NO `prop-cat-48-03-04-01` Practice pads — instrument
+      - NO `prop-cat-48-03-04-02` Practice pads — spare string or head
+      - NO `prop-cat-48-03-04-03` Practice pads — stand or bag
+  - PARTIAL `cat-48-04` Musikzubehör
+    - PARTIAL `cat-48-04-01` Standard
+    - PARTIAL `cat-48-04-02` Premium
+    - PARTIAL `cat-48-04-03` Sets & Sparpakete
+    - NO `prop-cat-48-04-01` Tuners
+      - NO `prop-cat-48-04-01-01` Tuners — instrument
+      - NO `prop-cat-48-04-01-02` Tuners — spare string or head
+      - NO `prop-cat-48-04-01-03` Tuners — stand or bag
+    - NO `prop-cat-48-04-02` Stands
+      - NO `prop-cat-48-04-02-01` Stands — instrument
+      - NO `prop-cat-48-04-02-02` Stands — spare string or head
+      - NO `prop-cat-48-04-02-03` Stands — stand or bag
+    - NO `prop-cat-48-04-03` Cases
+      - NO `prop-cat-48-04-03-01` Cases — instrument
+      - NO `prop-cat-48-04-03-02` Cases — spare string or head
+      - NO `prop-cat-48-04-03-03` Cases — stand or bag
+    - NO `prop-cat-48-04-04` Cables
+      - NO `prop-cat-48-04-04-01` Cables — instrument
+      - NO `prop-cat-48-04-04-02` Cables — spare string or head
+      - NO `prop-cat-48-04-04-03` Cables — stand or bag
+- YES `cat-49` Bücher, Medien & Unterhaltung
+  - PARTIAL `cat-49-01` Bücher
+    - PARTIAL `cat-49-01-01` Standard
+    - PARTIAL `cat-49-01-02` Premium
+    - PARTIAL `cat-49-01-03` Sets & Sparpakete
+    - NO `prop-cat-49-01-01` Fiction
+      - NO `prop-cat-49-01-01-01` Fiction — physical edition
+      - NO `prop-cat-49-01-01-02` Fiction — gift edition
+      - NO `prop-cat-49-01-01-03` Fiction — accessory
+    - NO `prop-cat-49-01-02` Non-fiction
+      - NO `prop-cat-49-01-02-01` Non-fiction — physical edition
+      - NO `prop-cat-49-01-02-02` Non-fiction — gift edition
+      - NO `prop-cat-49-01-02-03` Non-fiction — accessory
+    - NO `prop-cat-49-01-03` Children books
+      - NO `prop-cat-49-01-03-01` Children books — physical edition
+      - NO `prop-cat-49-01-03-02` Children books — gift edition
+      - NO `prop-cat-49-01-03-03` Children books — accessory
+    - NO `prop-cat-49-01-04` Reference books
+      - NO `prop-cat-49-01-04-01` Reference books — physical edition
+      - NO `prop-cat-49-01-04-02` Reference books — gift edition
+      - NO `prop-cat-49-01-04-03` Reference books — accessory
+  - PARTIAL `cat-49-02` Filme & Serien
+    - PARTIAL `cat-49-02-01` Standard
+    - PARTIAL `cat-49-02-02` Premium
+    - PARTIAL `cat-49-02-03` Sets & Sparpakete
+    - NO `prop-cat-49-02-01` DVD
+      - NO `prop-cat-49-02-01-01` DVD — physical edition
+      - NO `prop-cat-49-02-01-02` DVD — gift edition
+      - NO `prop-cat-49-02-01-03` DVD — accessory
+    - NO `prop-cat-49-02-02` Blu-ray
+      - NO `prop-cat-49-02-02-01` Blu-ray — physical edition
+      - NO `prop-cat-49-02-02-02` Blu-ray — gift edition
+      - NO `prop-cat-49-02-02-03` Blu-ray — accessory
+    - NO `prop-cat-49-02-03` Box sets
+      - NO `prop-cat-49-02-03-01` Box sets — physical edition
+      - NO `prop-cat-49-02-03-02` Box sets — gift edition
+      - NO `prop-cat-49-02-03-03` Box sets — accessory
+    - NO `prop-cat-49-02-04` Disc cases
+      - NO `prop-cat-49-02-04-01` Disc cases — physical edition
+      - NO `prop-cat-49-02-04-02` Disc cases — gift edition
+      - NO `prop-cat-49-02-04-03` Disc cases — accessory
+  - PARTIAL `cat-49-03` Musik & Games
+    - PARTIAL `cat-49-03-01` Standard
+    - PARTIAL `cat-49-03-02` Premium
+    - PARTIAL `cat-49-03-03` Sets & Sparpakete
+    - NO `prop-cat-49-03-01` CDs
+      - NO `prop-cat-49-03-01-01` CDs — physical edition
+      - NO `prop-cat-49-03-01-02` CDs — gift edition
+      - NO `prop-cat-49-03-01-03` CDs — accessory
+    - NO `prop-cat-49-03-02` Vinyl
+      - NO `prop-cat-49-03-02-01` Vinyl — physical edition
+      - NO `prop-cat-49-03-02-02` Vinyl — gift edition
+      - NO `prop-cat-49-03-02-03` Vinyl — accessory
+    - NO `prop-cat-49-03-03` Console games
+      - NO `prop-cat-49-03-03-01` Console games — physical edition
+      - NO `prop-cat-49-03-03-02` Console games — gift edition
+      - NO `prop-cat-49-03-03-03` Console games — accessory
+    - NO `prop-cat-49-03-04` PC games
+      - NO `prop-cat-49-03-04-01` PC games — physical edition
+      - NO `prop-cat-49-03-04-02` PC games — gift edition
+      - NO `prop-cat-49-03-04-03` PC games — accessory
+  - PARTIAL `cat-49-04` Zeitschriften & Medien
+    - PARTIAL `cat-49-04-01` Standard
+    - PARTIAL `cat-49-04-02` Premium
+    - PARTIAL `cat-49-04-03` Sets & Sparpakete
+    - NO `prop-cat-49-04-01` Magazines
+      - NO `prop-cat-49-04-01-01` Magazines — physical edition
+      - NO `prop-cat-49-04-01-02` Magazines — gift edition
+      - NO `prop-cat-49-04-01-03` Magazines — accessory
+    - NO `prop-cat-49-04-02` Newspapers
+      - NO `prop-cat-49-04-02-01` Newspapers — physical edition
+      - NO `prop-cat-49-04-02-02` Newspapers — gift edition
+      - NO `prop-cat-49-04-02-03` Newspapers — accessory
+    - NO `prop-cat-49-04-03` Calendars
+      - NO `prop-cat-49-04-03-01` Calendars — physical edition
+      - NO `prop-cat-49-04-03-02` Calendars — gift edition
+      - NO `prop-cat-49-04-03-03` Calendars — accessory
+    - NO `prop-cat-49-04-04` Maps
+      - NO `prop-cat-49-04-04-01` Maps — physical edition
+      - NO `prop-cat-49-04-04-02` Maps — gift edition
+      - NO `prop-cat-49-04-04-03` Maps — accessory
+- YES `cat-50` Geschenke, Blumen & Anlässe
+  - PARTIAL `cat-50-01` Geschenke
+    - PARTIAL `cat-50-01-01` Standard
+    - PARTIAL `cat-50-01-02` Premium
+    - PARTIAL `cat-50-01-03` Sets & Sparpakete
+    - NO `prop-cat-50-01-01` Gift sets
+      - NO `prop-cat-50-01-01-01` Gift sets — ready gift
+      - NO `prop-cat-50-01-01-02` Gift sets — fresh or living
+      - NO `prop-cat-50-01-01-03` Gift sets — wrapping supply
+    - NO `prop-cat-50-01-02` Gadgets
+      - NO `prop-cat-50-01-02-01` Gadgets — ready gift
+      - NO `prop-cat-50-01-02-02` Gadgets — fresh or living
+      - NO `prop-cat-50-01-02-03` Gadgets — wrapping supply
+    - NO `prop-cat-50-01-03` Gift boxes
+      - NO `prop-cat-50-01-03-01` Gift boxes — ready gift
+      - NO `prop-cat-50-01-03-02` Gift boxes — fresh or living
+      - NO `prop-cat-50-01-03-03` Gift boxes — wrapping supply
+    - NO `prop-cat-50-01-04` Greeting cards
+      - NO `prop-cat-50-01-04-01` Greeting cards — ready gift
+      - NO `prop-cat-50-01-04-02` Greeting cards — fresh or living
+      - NO `prop-cat-50-01-04-03` Greeting cards — wrapping supply
+  - PARTIAL `cat-50-02` Blumen & Pflanzen
+    - PARTIAL `cat-50-02-01` Standard
+    - PARTIAL `cat-50-02-02` Premium
+    - PARTIAL `cat-50-02-03` Sets & Sparpakete
+    - NO `prop-cat-50-02-01` Cut flowers
+      - NO `prop-cat-50-02-01-01` Cut flowers — ready gift
+      - NO `prop-cat-50-02-01-02` Cut flowers — fresh or living
+      - NO `prop-cat-50-02-01-03` Cut flowers — wrapping supply
+    - NO `prop-cat-50-02-02` Pot plants
+      - NO `prop-cat-50-02-02-01` Pot plants — ready gift
+      - NO `prop-cat-50-02-02-02` Pot plants — fresh or living
+      - NO `prop-cat-50-02-02-03` Pot plants — wrapping supply
+    - NO `prop-cat-50-02-03` Dried flowers
+      - NO `prop-cat-50-02-03-01` Dried flowers — ready gift
+      - NO `prop-cat-50-02-03-02` Dried flowers — fresh or living
+      - NO `prop-cat-50-02-03-03` Dried flowers — wrapping supply
+    - NO `prop-cat-50-02-04` Plant food
+      - NO `prop-cat-50-02-04-01` Plant food — ready gift
+      - NO `prop-cat-50-02-04-02` Plant food — fresh or living
+      - NO `prop-cat-50-02-04-03` Plant food — wrapping supply
+  - PARTIAL `cat-50-03` Anlässe & Feiern
+    - PARTIAL `cat-50-03-01` Standard
+    - PARTIAL `cat-50-03-02` Premium
+    - PARTIAL `cat-50-03-03` Sets & Sparpakete
+    - NO `prop-cat-50-03-01` Wedding favors
+      - NO `prop-cat-50-03-01-01` Wedding favors — ready gift
+      - NO `prop-cat-50-03-01-02` Wedding favors — fresh or living
+      - NO `prop-cat-50-03-01-03` Wedding favors — wrapping supply
+    - NO `prop-cat-50-03-02` Birthday kits
+      - NO `prop-cat-50-03-02-01` Birthday kits — ready gift
+      - NO `prop-cat-50-03-02-02` Birthday kits — fresh or living
+      - NO `prop-cat-50-03-02-03` Birthday kits — wrapping supply
+    - NO `prop-cat-50-03-03` Condolence items
+      - NO `prop-cat-50-03-03-01` Condolence items — ready gift
+      - NO `prop-cat-50-03-03-02` Condolence items — fresh or living
+      - NO `prop-cat-50-03-03-03` Condolence items — wrapping supply
+    - NO `prop-cat-50-03-04` Celebration banners
+      - NO `prop-cat-50-03-04-01` Celebration banners — ready gift
+      - NO `prop-cat-50-03-04-02` Celebration banners — fresh or living
+      - NO `prop-cat-50-03-04-03` Celebration banners — wrapping supply
+  - PARTIAL `cat-50-04` Gutscheine & Sets
+    - PARTIAL `cat-50-04-01` Standard
+    - PARTIAL `cat-50-04-02` Premium
+    - PARTIAL `cat-50-04-03` Sets & Sparpakete
+    - NO `prop-cat-50-04-01` Gift cards
+      - NO `prop-cat-50-04-01-01` Gift cards — ready gift
+      - NO `prop-cat-50-04-01-02` Gift cards — fresh or living
+      - NO `prop-cat-50-04-01-03` Gift cards — wrapping supply
+    - NO `prop-cat-50-04-02` Experience vouchers
+      - NO `prop-cat-50-04-02-01` Experience vouchers — ready gift
+      - NO `prop-cat-50-04-02-02` Experience vouchers — fresh or living
+      - NO `prop-cat-50-04-02-03` Experience vouchers — wrapping supply
+    - NO `prop-cat-50-04-03` Wrapping sets
+      - NO `prop-cat-50-04-03-01` Wrapping sets — ready gift
+      - NO `prop-cat-50-04-03-02` Wrapping sets — fresh or living
+      - NO `prop-cat-50-04-03-03` Wrapping sets — wrapping supply
+    - NO `prop-cat-50-04-04` Ribbons
+      - NO `prop-cat-50-04-04-01` Ribbons — ready gift
+      - NO `prop-cat-50-04-04-02` Ribbons — fresh or living
+      - NO `prop-cat-50-04-04-03` Ribbons — wrapping supply
+- YES `cat-51` Kunsthandwerk, Nähen & DIY
+  - PARTIAL `cat-51-01` Nähen & Stricken
+    - PARTIAL `cat-51-01-01` Standard
+    - PARTIAL `cat-51-01-02` Premium
+    - PARTIAL `cat-51-01-03` Sets & Sparpakete
+    - NO `prop-cat-51-01-01` Sewing machines
+      - NO `prop-cat-51-01-01-01` Sewing machines — tool
+      - NO `prop-cat-51-01-01-02` Sewing machines — material pack
+      - NO `prop-cat-51-01-01-03` Sewing machines — project kit
+    - NO `prop-cat-51-01-02` Fabric
+      - NO `prop-cat-51-01-02-01` Fabric — tool
+      - NO `prop-cat-51-01-02-02` Fabric — material pack
+      - NO `prop-cat-51-01-02-03` Fabric — project kit
+    - NO `prop-cat-51-01-03` Thread
+      - NO `prop-cat-51-01-03-01` Thread — tool
+      - NO `prop-cat-51-01-03-02` Thread — material pack
+      - NO `prop-cat-51-01-03-03` Thread — project kit
+    - NO `prop-cat-51-01-04` Knitting needles
+      - NO `prop-cat-51-01-04-01` Knitting needles — tool
+      - NO `prop-cat-51-01-04-02` Knitting needles — material pack
+      - NO `prop-cat-51-01-04-03` Knitting needles — project kit
+  - PARTIAL `cat-51-02` Basteln & Hobby
+    - PARTIAL `cat-51-02-01` Standard
+    - PARTIAL `cat-51-02-02` Premium
+    - PARTIAL `cat-51-02-03` Sets & Sparpakete
+    - NO `prop-cat-51-02-01` Paper craft
+      - NO `prop-cat-51-02-01-01` Paper craft — tool
+      - NO `prop-cat-51-02-01-02` Paper craft — material pack
+      - NO `prop-cat-51-02-01-03` Paper craft — project kit
+    - NO `prop-cat-51-02-02` Modeling clay
+      - NO `prop-cat-51-02-02-01` Modeling clay — tool
+      - NO `prop-cat-51-02-02-02` Modeling clay — material pack
+      - NO `prop-cat-51-02-02-03` Modeling clay — project kit
+    - NO `prop-cat-51-02-03` Beads
+      - NO `prop-cat-51-02-03-01` Beads — tool
+      - NO `prop-cat-51-02-03-02` Beads — material pack
+      - NO `prop-cat-51-02-03-03` Beads — project kit
+    - NO `prop-cat-51-02-04` Craft knives
+      - NO `prop-cat-51-02-04-01` Craft knives — tool
+      - NO `prop-cat-51-02-04-02` Craft knives — material pack
+      - NO `prop-cat-51-02-04-03` Craft knives — project kit
+  - PARTIAL `cat-51-03` DIY-Werkzeug
+    - PARTIAL `cat-51-03-01` Standard
+    - PARTIAL `cat-51-03-02` Premium
+    - PARTIAL `cat-51-03-03` Sets & Sparpakete
+    - NO `prop-cat-51-03-01` Hot glue guns
+      - NO `prop-cat-51-03-01-01` Hot glue guns — tool
+      - NO `prop-cat-51-03-01-02` Hot glue guns — material pack
+      - NO `prop-cat-51-03-01-03` Hot glue guns — project kit
+    - NO `prop-cat-51-03-02` Cutting mats
+      - NO `prop-cat-51-03-02-01` Cutting mats — tool
+      - NO `prop-cat-51-03-02-02` Cutting mats — material pack
+      - NO `prop-cat-51-03-02-03` Cutting mats — project kit
+    - NO `prop-cat-51-03-03` Measuring tapes
+      - NO `prop-cat-51-03-03-01` Measuring tapes — tool
+      - NO `prop-cat-51-03-03-02` Measuring tapes — material pack
+      - NO `prop-cat-51-03-03-03` Measuring tapes — project kit
+    - NO `prop-cat-51-03-04` Clamps
+      - NO `prop-cat-51-03-04-01` Clamps — tool
+      - NO `prop-cat-51-03-04-02` Clamps — material pack
+      - NO `prop-cat-51-03-04-03` Clamps — project kit
+  - PARTIAL `cat-51-04` Kreativ-Sets
+    - PARTIAL `cat-51-04-01` Standard
+    - PARTIAL `cat-51-04-02` Premium
+    - PARTIAL `cat-51-04-03` Sets & Sparpakete
+    - NO `prop-cat-51-04-01` Paint-by-number
+      - NO `prop-cat-51-04-01-01` Paint-by-number — tool
+      - NO `prop-cat-51-04-01-02` Paint-by-number — material pack
+      - NO `prop-cat-51-04-01-03` Paint-by-number — project kit
+    - NO `prop-cat-51-04-02` Model kits
+      - NO `prop-cat-51-04-02-01` Model kits — tool
+      - NO `prop-cat-51-04-02-02` Model kits — material pack
+      - NO `prop-cat-51-04-02-03` Model kits — project kit
+    - NO `prop-cat-51-04-03` Jewelry kits
+      - NO `prop-cat-51-04-03-01` Jewelry kits — tool
+      - NO `prop-cat-51-04-03-02` Jewelry kits — material pack
+      - NO `prop-cat-51-04-03-03` Jewelry kits — project kit
+    - NO `prop-cat-51-04-04` Candle kits
+      - NO `prop-cat-51-04-04-01` Candle kits — tool
+      - NO `prop-cat-51-04-04-02` Candle kits — material pack
+      - NO `prop-cat-51-04-04-03` Candle kits — project kit
+- YES `cat-52` Pool, Spa & Wellness-Ausstattung
+  - PARTIAL `cat-52-01` Pool & Schwimmbad
+    - PARTIAL `cat-52-01-01` Standard
+    - PARTIAL `cat-52-01-02` Premium
+    - PARTIAL `cat-52-01-03` Sets & Sparpakete
+    - NO `prop-cat-52-01-01` Above-ground pools
+      - NO `prop-cat-52-01-01-01` Above-ground pools — above-ground
+      - NO `prop-cat-52-01-01-02` Above-ground pools — in-ground part
+      - NO `prop-cat-52-01-01-03` Above-ground pools — chemical or spare
+    - NO `prop-cat-52-01-02` Pool pumps
+      - NO `prop-cat-52-01-02-01` Pool pumps — above-ground
+      - NO `prop-cat-52-01-02-02` Pool pumps — in-ground part
+      - NO `prop-cat-52-01-02-03` Pool pumps — chemical or spare
+    - NO `prop-cat-52-01-03` Pool filters
+      - NO `prop-cat-52-01-03-01` Pool filters — above-ground
+      - NO `prop-cat-52-01-03-02` Pool filters — in-ground part
+      - NO `prop-cat-52-01-03-03` Pool filters — chemical or spare
+    - NO `prop-cat-52-01-04` Pool ladders
+      - NO `prop-cat-52-01-04-01` Pool ladders — above-ground
+      - NO `prop-cat-52-01-04-02` Pool ladders — in-ground part
+      - NO `prop-cat-52-01-04-03` Pool ladders — chemical or spare
+  - PARTIAL `cat-52-02` Spa & Sauna
+    - PARTIAL `cat-52-02-01` Standard
+    - PARTIAL `cat-52-02-02` Premium
+    - PARTIAL `cat-52-02-03` Sets & Sparpakete
+    - NO `prop-cat-52-02-01` Sauna heaters
+      - NO `prop-cat-52-02-01-01` Sauna heaters — above-ground
+      - NO `prop-cat-52-02-01-02` Sauna heaters — in-ground part
+      - NO `prop-cat-52-02-01-03` Sauna heaters — chemical or spare
+    - NO `prop-cat-52-02-02` Sauna accessories
+      - NO `prop-cat-52-02-02-01` Sauna accessories — above-ground
+      - NO `prop-cat-52-02-02-02` Sauna accessories — in-ground part
+      - NO `prop-cat-52-02-02-03` Sauna accessories — chemical or spare
+    - NO `prop-cat-52-02-03` Hot-tub parts
+      - NO `prop-cat-52-02-03-01` Hot-tub parts — above-ground
+      - NO `prop-cat-52-02-03-02` Hot-tub parts — in-ground part
+      - NO `prop-cat-52-02-03-03` Hot-tub parts — chemical or spare
+    - NO `prop-cat-52-02-04` Spa covers
+      - NO `prop-cat-52-02-04-01` Spa covers — above-ground
+      - NO `prop-cat-52-02-04-02` Spa covers — in-ground part
+      - NO `prop-cat-52-02-04-03` Spa covers — chemical or spare
+  - PARTIAL `cat-52-03` Wellness-Geräte
+    - PARTIAL `cat-52-03-01` Standard
+    - PARTIAL `cat-52-03-02` Premium
+    - PARTIAL `cat-52-03-03` Sets & Sparpakete
+    - NO `prop-cat-52-03-01` Massage chairs
+      - NO `prop-cat-52-03-01-01` Massage chairs — above-ground
+      - NO `prop-cat-52-03-01-02` Massage chairs — in-ground part
+      - NO `prop-cat-52-03-01-03` Massage chairs — chemical or spare
+    - NO `prop-cat-52-03-02` Foot spas
+      - NO `prop-cat-52-03-02-01` Foot spas — above-ground
+      - NO `prop-cat-52-03-02-02` Foot spas — in-ground part
+      - NO `prop-cat-52-03-02-03` Foot spas — chemical or spare
+    - NO `prop-cat-52-03-03` Infrared lamps
+      - NO `prop-cat-52-03-03-01` Infrared lamps — above-ground
+      - NO `prop-cat-52-03-03-02` Infrared lamps — in-ground part
+      - NO `prop-cat-52-03-03-03` Infrared lamps — chemical or spare
+    - NO `prop-cat-52-03-04` Aroma devices
+      - NO `prop-cat-52-03-04-01` Aroma devices — above-ground
+      - NO `prop-cat-52-03-04-02` Aroma devices — in-ground part
+      - NO `prop-cat-52-03-04-03` Aroma devices — chemical or spare
+  - PARTIAL `cat-52-04` Poolpflege
+    - PARTIAL `cat-52-04-01` Standard
+    - PARTIAL `cat-52-04-02` Premium
+    - PARTIAL `cat-52-04-03` Sets & Sparpakete
+    - NO `prop-cat-52-04-01` Chlorine
+      - NO `prop-cat-52-04-01-01` Chlorine — above-ground
+      - NO `prop-cat-52-04-01-02` Chlorine — in-ground part
+      - NO `prop-cat-52-04-01-03` Chlorine — chemical or spare
+    - NO `prop-cat-52-04-02` pH regulators
+      - NO `prop-cat-52-04-02-01` pH regulators — above-ground
+      - NO `prop-cat-52-04-02-02` pH regulators — in-ground part
+      - NO `prop-cat-52-04-02-03` pH regulators — chemical or spare
+    - NO `prop-cat-52-04-03` Test kits
+      - NO `prop-cat-52-04-03-01` Test kits — above-ground
+      - NO `prop-cat-52-04-03-02` Test kits — in-ground part
+      - NO `prop-cat-52-04-03-03` Test kits — chemical or spare
+    - NO `prop-cat-52-04-04` Algaecide
+      - NO `prop-cat-52-04-04-01` Algaecide — above-ground
+      - NO `prop-cat-52-04-04-02` Algaecide — in-ground part
+      - NO `prop-cat-52-04-04-03` Algaecide — chemical or spare
+- YES `cat-53` Luxus, Sammlerstücke & Wertvolles
+  - PARTIAL `cat-53-01` Luxusmode
+    - PARTIAL `cat-53-01-01` Standard
+    - PARTIAL `cat-53-01-02` Premium
+    - PARTIAL `cat-53-01-03` Sets & Sparpakete
+    - NO `prop-cat-53-01-01` Luxury apparel
+      - NO `prop-cat-53-01-01-01` Luxury apparel — authenticated listing slot
+      - NO `prop-cat-53-01-01-02` Luxury apparel — display accessory
+      - NO `prop-cat-53-01-01-03` Luxury apparel — care product
+    - NO `prop-cat-53-01-02` Luxury leather goods
+      - NO `prop-cat-53-01-02-01` Luxury leather goods — authenticated listing slot
+      - NO `prop-cat-53-01-02-02` Luxury leather goods — display accessory
+      - NO `prop-cat-53-01-02-03` Luxury leather goods — care product
+    - NO `prop-cat-53-01-03` Luxury footwear
+      - NO `prop-cat-53-01-03-01` Luxury footwear — authenticated listing slot
+      - NO `prop-cat-53-01-03-02` Luxury footwear — display accessory
+      - NO `prop-cat-53-01-03-03` Luxury footwear — care product
+    - NO `prop-cat-53-01-04` Dust bags
+      - NO `prop-cat-53-01-04-01` Dust bags — authenticated listing slot
+      - NO `prop-cat-53-01-04-02` Dust bags — display accessory
+      - NO `prop-cat-53-01-04-03` Dust bags — care product
+  - PARTIAL `cat-53-02` Sammlerstücke
+    - PARTIAL `cat-53-02-01` Standard
+    - PARTIAL `cat-53-02-02` Premium
+    - PARTIAL `cat-53-02-03` Sets & Sparpakete
+    - NO `prop-cat-53-02-01` Coins
+      - NO `prop-cat-53-02-01-01` Coins — authenticated listing slot
+      - NO `prop-cat-53-02-01-02` Coins — display accessory
+      - NO `prop-cat-53-02-01-03` Coins — care product
+    - NO `prop-cat-53-02-02` Stamps
+      - NO `prop-cat-53-02-02-01` Stamps — authenticated listing slot
+      - NO `prop-cat-53-02-02-02` Stamps — display accessory
+      - NO `prop-cat-53-02-02-03` Stamps — care product
+    - NO `prop-cat-53-02-03` Trading cards
+      - NO `prop-cat-53-02-03-01` Trading cards — authenticated listing slot
+      - NO `prop-cat-53-02-03-02` Trading cards — display accessory
+      - NO `prop-cat-53-02-03-03` Trading cards — care product
+    - NO `prop-cat-53-02-04` Display slabs
+      - NO `prop-cat-53-02-04-01` Display slabs — authenticated listing slot
+      - NO `prop-cat-53-02-04-02` Display slabs — display accessory
+      - NO `prop-cat-53-02-04-03` Display slabs — care product
+  - PARTIAL `cat-53-03` Sondereditionen
+    - PARTIAL `cat-53-03-01` Standard
+    - PARTIAL `cat-53-03-02` Premium
+    - PARTIAL `cat-53-03-03` Sets & Sparpakete
+    - NO `prop-cat-53-03-01` Numbered editions
+      - NO `prop-cat-53-03-01-01` Numbered editions — authenticated listing slot
+      - NO `prop-cat-53-03-01-02` Numbered editions — display accessory
+      - NO `prop-cat-53-03-01-03` Numbered editions — care product
+    - NO `prop-cat-53-03-02` Seasonal editions
+      - NO `prop-cat-53-03-02-01` Seasonal editions — authenticated listing slot
+      - NO `prop-cat-53-03-02-02` Seasonal editions — display accessory
+      - NO `prop-cat-53-03-02-03` Seasonal editions — care product
+    - NO `prop-cat-53-03-03` Collaboration editions
+      - NO `prop-cat-53-03-03-01` Collaboration editions — authenticated listing slot
+      - NO `prop-cat-53-03-03-02` Collaboration editions — display accessory
+      - NO `prop-cat-53-03-03-03` Collaboration editions — care product
+    - NO `prop-cat-53-03-04` Certificates
+      - NO `prop-cat-53-03-04-01` Certificates — authenticated listing slot
+      - NO `prop-cat-53-03-04-02` Certificates — display accessory
+      - NO `prop-cat-53-03-04-03` Certificates — care product
+  - PARTIAL `cat-53-04` Antikes & Wertvolles
+    - PARTIAL `cat-53-04-01` Standard
+    - PARTIAL `cat-53-04-02` Premium
+    - PARTIAL `cat-53-04-03` Sets & Sparpakete
+    - NO `prop-cat-53-04-01` Antique furniture
+      - NO `prop-cat-53-04-01-01` Antique furniture — authenticated listing slot
+      - NO `prop-cat-53-04-01-02` Antique furniture — display accessory
+      - NO `prop-cat-53-04-01-03` Antique furniture — care product
+    - NO `prop-cat-53-04-02` Antique clocks
+      - NO `prop-cat-53-04-02-01` Antique clocks — authenticated listing slot
+      - NO `prop-cat-53-04-02-02` Antique clocks — display accessory
+      - NO `prop-cat-53-04-02-03` Antique clocks — care product
+    - NO `prop-cat-53-04-03` Antique silver
+      - NO `prop-cat-53-04-03-01` Antique silver — authenticated listing slot
+      - NO `prop-cat-53-04-03-02` Antique silver — display accessory
+      - NO `prop-cat-53-04-03-03` Antique silver — care product
+    - NO `prop-cat-53-04-04` Care cloths
+      - NO `prop-cat-53-04-04-01` Care cloths — authenticated listing slot
+      - NO `prop-cat-53-04-04-02` Care cloths — display accessory
+      - NO `prop-cat-53-04-04-03` Care cloths — care product
+- NO `prop-cat-54` Optical and eyewear
+  - NO `prop-cat-54-01` Spectacle frames
+    - NO `prop-cat-54-01-01` Metal frames
+      - NO `prop-cat-54-01-01-01` Metal frames — adult frame
+      - NO `prop-cat-54-01-01-02` Metal frames — child frame
+      - NO `prop-cat-54-01-01-03` Metal frames — spare case
+    - NO `prop-cat-54-01-02` Acetate frames
+      - NO `prop-cat-54-01-02-01` Acetate frames — adult frame
+      - NO `prop-cat-54-01-02-02` Acetate frames — child frame
+      - NO `prop-cat-54-01-02-03` Acetate frames — spare case
+    - NO `prop-cat-54-01-03` Sports frames
+      - NO `prop-cat-54-01-03-01` Sports frames — adult frame
+      - NO `prop-cat-54-01-03-02` Sports frames — child frame
+      - NO `prop-cat-54-01-03-03` Sports frames — spare case
+    - NO `prop-cat-54-01-04` Children frames
+      - NO `prop-cat-54-01-04-01` Children frames — adult frame
+      - NO `prop-cat-54-01-04-02` Children frames — child frame
+      - NO `prop-cat-54-01-04-03` Children frames — spare case
+  - NO `prop-cat-54-02` Plano and sun lenses
+    - NO `prop-cat-54-02-01` Plano lenses
+      - NO `prop-cat-54-02-01-01` Plano lenses — adult frame
+      - NO `prop-cat-54-02-01-02` Plano lenses — child frame
+      - NO `prop-cat-54-02-01-03` Plano lenses — spare case
+    - NO `prop-cat-54-02-02` Sun lenses
+      - NO `prop-cat-54-02-02-01` Sun lenses — adult frame
+      - NO `prop-cat-54-02-02-02` Sun lenses — child frame
+      - NO `prop-cat-54-02-02-03` Sun lenses — spare case
+    - NO `prop-cat-54-02-03` Blue-filter lenses
+      - NO `prop-cat-54-02-03-01` Blue-filter lenses — adult frame
+      - NO `prop-cat-54-02-03-02` Blue-filter lenses — child frame
+      - NO `prop-cat-54-02-03-03` Blue-filter lenses — spare case
+    - NO `prop-cat-54-02-04` Lens cloths
+      - NO `prop-cat-54-02-04-01` Lens cloths — adult frame
+      - NO `prop-cat-54-02-04-02` Lens cloths — child frame
+      - NO `prop-cat-54-02-04-03` Lens cloths — spare case
+  - NO `prop-cat-54-03` Sunglasses
+    - NO `prop-cat-54-03-01` Adult sunglasses
+      - NO `prop-cat-54-03-01-01` Adult sunglasses — adult frame
+      - NO `prop-cat-54-03-01-02` Adult sunglasses — child frame
+      - NO `prop-cat-54-03-01-03` Adult sunglasses — spare case
+    - NO `prop-cat-54-03-02` Children sunglasses
+      - NO `prop-cat-54-03-02-01` Children sunglasses — adult frame
+      - NO `prop-cat-54-03-02-02` Children sunglasses — child frame
+      - NO `prop-cat-54-03-02-03` Children sunglasses — spare case
+    - NO `prop-cat-54-03-03` Sports sunglasses
+      - NO `prop-cat-54-03-03-01` Sports sunglasses — adult frame
+      - NO `prop-cat-54-03-03-02` Sports sunglasses — child frame
+      - NO `prop-cat-54-03-03-03` Sports sunglasses — spare case
+    - NO `prop-cat-54-03-04` Clip-on sun lenses
+      - NO `prop-cat-54-03-04-01` Clip-on sun lenses — adult frame
+      - NO `prop-cat-54-03-04-02` Clip-on sun lenses — child frame
+      - NO `prop-cat-54-03-04-03` Clip-on sun lenses — spare case
+  - NO `prop-cat-54-04` Eyewear accessories
+    - NO `prop-cat-54-04-01` Hard cases
+      - NO `prop-cat-54-04-01-01` Hard cases — adult frame
+      - NO `prop-cat-54-04-01-02` Hard cases — child frame
+      - NO `prop-cat-54-04-01-03` Hard cases — spare case
+    - NO `prop-cat-54-04-02` Soft pouches
+      - NO `prop-cat-54-04-02-01` Soft pouches — adult frame
+      - NO `prop-cat-54-04-02-02` Soft pouches — child frame
+      - NO `prop-cat-54-04-02-03` Soft pouches — spare case
+    - NO `prop-cat-54-04-03` Spectacle cords
+      - NO `prop-cat-54-04-03-01` Spectacle cords — adult frame
+      - NO `prop-cat-54-04-03-02` Spectacle cords — child frame
+      - NO `prop-cat-54-04-03-03` Spectacle cords — spare case
+    - NO `prop-cat-54-04-04` Nose pads
+      - NO `prop-cat-54-04-04-01` Nose pads — adult frame
+      - NO `prop-cat-54-04-04-02` Nose pads — child frame
+      - NO `prop-cat-54-04-04-03` Nose pads — spare case
+  - NO `prop-cat-54-05` Non-medical optical instruments
+    - NO `prop-cat-54-05-01` Magnifiers
+      - NO `prop-cat-54-05-01-01` Magnifiers — adult frame
+      - NO `prop-cat-54-05-01-02` Magnifiers — child frame
+      - NO `prop-cat-54-05-01-03` Magnifiers — spare case
+    - NO `prop-cat-54-05-02` Binoculars
+      - NO `prop-cat-54-05-02-01` Binoculars — adult frame
+      - NO `prop-cat-54-05-02-02` Binoculars — child frame
+      - NO `prop-cat-54-05-02-03` Binoculars — spare case
+    - NO `prop-cat-54-05-03` Monoculars
+      - NO `prop-cat-54-05-03-01` Monoculars — adult frame
+      - NO `prop-cat-54-05-03-02` Monoculars — child frame
+      - NO `prop-cat-54-05-03-03` Monoculars — spare case
+    - NO `prop-cat-54-05-04` Instrument cases
+      - NO `prop-cat-54-05-04-01` Instrument cases — adult frame
+      - NO `prop-cat-54-05-04-02` Instrument cases — child frame
+      - NO `prop-cat-54-05-04-03` Instrument cases — spare case
+- NO `prop-cat-55` Marine and boating
+  - NO `prop-cat-55-01` Deck hardware
+    - NO `prop-cat-55-01-01` Cleats
+      - NO `prop-cat-55-01-01-01` Cleats — deck hardware
+      - NO `prop-cat-55-01-01-02` Cleats — safety item
+      - NO `prop-cat-55-01-01-03` Cleats — spare impeller or seal
+    - NO `prop-cat-55-01-02` Hinges
+      - NO `prop-cat-55-01-02-01` Hinges — deck hardware
+      - NO `prop-cat-55-01-02-02` Hinges — safety item
+      - NO `prop-cat-55-01-02-03` Hinges — spare impeller or seal
+    - NO `prop-cat-55-01-03` Hatches
+      - NO `prop-cat-55-01-03-01` Hatches — deck hardware
+      - NO `prop-cat-55-01-03-02` Hatches — safety item
+      - NO `prop-cat-55-01-03-03` Hatches — spare impeller or seal
+    - NO `prop-cat-55-01-04` Deck fills
+      - NO `prop-cat-55-01-04-01` Deck fills — deck hardware
+      - NO `prop-cat-55-01-04-02` Deck fills — safety item
+      - NO `prop-cat-55-01-04-03` Deck fills — spare impeller or seal
+  - NO `prop-cat-55-02` Mooring
+    - NO `prop-cat-55-02-01` Mooring lines
+      - NO `prop-cat-55-02-01-01` Mooring lines — deck hardware
+      - NO `prop-cat-55-02-01-02` Mooring lines — safety item
+      - NO `prop-cat-55-02-01-03` Mooring lines — spare impeller or seal
+    - NO `prop-cat-55-02-02` Fenders
+      - NO `prop-cat-55-02-02-01` Fenders — deck hardware
+      - NO `prop-cat-55-02-02-02` Fenders — safety item
+      - NO `prop-cat-55-02-02-03` Fenders — spare impeller or seal
+    - NO `prop-cat-55-02-03` Anchors
+      - NO `prop-cat-55-02-03-01` Anchors — deck hardware
+      - NO `prop-cat-55-02-03-02` Anchors — safety item
+      - NO `prop-cat-55-02-03-03` Anchors — spare impeller or seal
+    - NO `prop-cat-55-02-04` Anchor chain
+      - NO `prop-cat-55-02-04-01` Anchor chain — deck hardware
+      - NO `prop-cat-55-02-04-02` Anchor chain — safety item
+      - NO `prop-cat-55-02-04-03` Anchor chain — spare impeller or seal
+  - NO `prop-cat-55-03` Boat maintenance
+    - NO `prop-cat-55-03-01` Antifouling paint
+      - NO `prop-cat-55-03-01-01` Antifouling paint — deck hardware
+      - NO `prop-cat-55-03-01-02` Antifouling paint — safety item
+      - NO `prop-cat-55-03-01-03` Antifouling paint — spare impeller or seal
+    - NO `prop-cat-55-03-02` Marine polish
+      - NO `prop-cat-55-03-02-01` Marine polish — deck hardware
+      - NO `prop-cat-55-03-02-02` Marine polish — safety item
+      - NO `prop-cat-55-03-02-03` Marine polish — spare impeller or seal
+    - NO `prop-cat-55-03-03` Bilge accessories
+      - NO `prop-cat-55-03-03-01` Bilge accessories — deck hardware
+      - NO `prop-cat-55-03-03-02` Bilge accessories — safety item
+      - NO `prop-cat-55-03-03-03` Bilge accessories — spare impeller or seal
+    - NO `prop-cat-55-03-04` Impeller spares
+      - NO `prop-cat-55-03-04-01` Impeller spares — deck hardware
+      - NO `prop-cat-55-03-04-02` Impeller spares — safety item
+      - NO `prop-cat-55-03-04-03` Impeller spares — spare impeller or seal
+  - NO `prop-cat-55-04` Cabin and comfort
+    - NO `prop-cat-55-04-01` Boat cushions
+      - NO `prop-cat-55-04-01-01` Boat cushions — deck hardware
+      - NO `prop-cat-55-04-01-02` Boat cushions — safety item
+      - NO `prop-cat-55-04-01-03` Boat cushions — spare impeller or seal
+    - NO `prop-cat-55-04-02` Cabin lights
+      - NO `prop-cat-55-04-02-01` Cabin lights — deck hardware
+      - NO `prop-cat-55-04-02-02` Cabin lights — safety item
+      - NO `prop-cat-55-04-02-03` Cabin lights — spare impeller or seal
+    - NO `prop-cat-55-04-03` Boat covers
+      - NO `prop-cat-55-04-03-01` Boat covers — deck hardware
+      - NO `prop-cat-55-04-03-02` Boat covers — safety item
+      - NO `prop-cat-55-04-03-03` Boat covers — spare impeller or seal
+    - NO `prop-cat-55-04-04` Drink holders
+      - NO `prop-cat-55-04-04-01` Drink holders — deck hardware
+      - NO `prop-cat-55-04-04-02` Drink holders — safety item
+      - NO `prop-cat-55-04-04-03` Drink holders — spare impeller or seal
+  - NO `prop-cat-55-05` Navigation accessories
+    - NO `prop-cat-55-05-01` Chart plotter mounts
+      - NO `prop-cat-55-05-01-01` Chart plotter mounts — deck hardware
+      - NO `prop-cat-55-05-01-02` Chart plotter mounts — safety item
+      - NO `prop-cat-55-05-01-03` Chart plotter mounts — spare impeller or seal
+    - NO `prop-cat-55-05-02` Compass accessories
+      - NO `prop-cat-55-05-02-01` Compass accessories — deck hardware
+      - NO `prop-cat-55-05-02-02` Compass accessories — safety item
+      - NO `prop-cat-55-05-02-03` Compass accessories — spare impeller or seal
+    - NO `prop-cat-55-05-03` Signal flags
+      - NO `prop-cat-55-05-03-01` Signal flags — deck hardware
+      - NO `prop-cat-55-05-03-02` Signal flags — safety item
+      - NO `prop-cat-55-05-03-03` Signal flags — spare impeller or seal
+    - NO `prop-cat-55-05-04` Waterproof cases
+      - NO `prop-cat-55-05-04-01` Waterproof cases — deck hardware
+      - NO `prop-cat-55-05-04-02` Waterproof cases — safety item
+      - NO `prop-cat-55-05-04-03` Waterproof cases — spare impeller or seal
+- NO `prop-cat-56` HoReCa supplies
+  - NO `prop-cat-56-01` Tableware
+    - NO `prop-cat-56-01-01` Plates
+      - NO `prop-cat-56-01-01-01` Plates — front of house
+      - NO `prop-cat-56-01-01-02` Plates — back of house
+      - NO `prop-cat-56-01-01-03` Plates — spare part
+    - NO `prop-cat-56-01-02` Bowls
+      - NO `prop-cat-56-01-02-01` Bowls — front of house
+      - NO `prop-cat-56-01-02-02` Bowls — back of house
+      - NO `prop-cat-56-01-02-03` Bowls — spare part
+    - NO `prop-cat-56-01-03` Cups
+      - NO `prop-cat-56-01-03-01` Cups — front of house
+      - NO `prop-cat-56-01-03-02` Cups — back of house
+      - NO `prop-cat-56-01-03-03` Cups — spare part
+    - NO `prop-cat-56-01-04` Serving platters
+      - NO `prop-cat-56-01-04-01` Serving platters — front of house
+      - NO `prop-cat-56-01-04-02` Serving platters — back of house
+      - NO `prop-cat-56-01-04-03` Serving platters — spare part
+  - NO `prop-cat-56-02` Glassware
+    - NO `prop-cat-56-02-01` Water glasses
+      - NO `prop-cat-56-02-01-01` Water glasses — front of house
+      - NO `prop-cat-56-02-01-02` Water glasses — back of house
+      - NO `prop-cat-56-02-01-03` Water glasses — spare part
+    - NO `prop-cat-56-02-02` Wine glasses
+      - NO `prop-cat-56-02-02-01` Wine glasses — front of house
+      - NO `prop-cat-56-02-02-02` Wine glasses — back of house
+      - NO `prop-cat-56-02-02-03` Wine glasses — spare part
+    - NO `prop-cat-56-02-03` Beer glasses
+      - NO `prop-cat-56-02-03-01` Beer glasses — front of house
+      - NO `prop-cat-56-02-03-02` Beer glasses — back of house
+      - NO `prop-cat-56-02-03-03` Beer glasses — spare part
+    - NO `prop-cat-56-02-04` Jugs
+      - NO `prop-cat-56-02-04-01` Jugs — front of house
+      - NO `prop-cat-56-02-04-02` Jugs — back of house
+      - NO `prop-cat-56-02-04-03` Jugs — spare part
+  - NO `prop-cat-56-03` Kitchen smallwares
+    - NO `prop-cat-56-03-01` Chef knives
+      - NO `prop-cat-56-03-01-01` Chef knives — front of house
+      - NO `prop-cat-56-03-01-02` Chef knives — back of house
+      - NO `prop-cat-56-03-01-03` Chef knives — spare part
+    - NO `prop-cat-56-03-02` Cutting boards
+      - NO `prop-cat-56-03-02-01` Cutting boards — front of house
+      - NO `prop-cat-56-03-02-02` Cutting boards — back of house
+      - NO `prop-cat-56-03-02-03` Cutting boards — spare part
+    - NO `prop-cat-56-03-03` Food pans
+      - NO `prop-cat-56-03-03-01` Food pans — front of house
+      - NO `prop-cat-56-03-03-02` Food pans — back of house
+      - NO `prop-cat-56-03-03-03` Food pans — spare part
+    - NO `prop-cat-56-03-04` Tongs
+      - NO `prop-cat-56-03-04-01` Tongs — front of house
+      - NO `prop-cat-56-03-04-02` Tongs — back of house
+      - NO `prop-cat-56-03-04-03` Tongs — spare part
+  - NO `prop-cat-56-04` Service linen
+    - NO `prop-cat-56-04-01` Tablecloths
+      - NO `prop-cat-56-04-01-01` Tablecloths — front of house
+      - NO `prop-cat-56-04-01-02` Tablecloths — back of house
+      - NO `prop-cat-56-04-01-03` Tablecloths — spare part
+    - NO `prop-cat-56-04-02` Napkins
+      - NO `prop-cat-56-04-02-01` Napkins — front of house
+      - NO `prop-cat-56-04-02-02` Napkins — back of house
+      - NO `prop-cat-56-04-02-03` Napkins — spare part
+    - NO `prop-cat-56-04-03` Aprons
+      - NO `prop-cat-56-04-03-01` Aprons — front of house
+      - NO `prop-cat-56-04-03-02` Aprons — back of house
+      - NO `prop-cat-56-04-03-03` Aprons — spare part
+    - NO `prop-cat-56-04-04` Kitchen towels
+      - NO `prop-cat-56-04-04-01` Kitchen towels — front of house
+      - NO `prop-cat-56-04-04-02` Kitchen towels — back of house
+      - NO `prop-cat-56-04-04-03` Kitchen towels — spare part
+  - NO `prop-cat-56-05` Disposables
+    - NO `prop-cat-56-05-01` Takeaway containers
+      - NO `prop-cat-56-05-01-01` Takeaway containers — front of house
+      - NO `prop-cat-56-05-01-02` Takeaway containers — back of house
+      - NO `prop-cat-56-05-01-03` Takeaway containers — spare part
+    - NO `prop-cat-56-05-02` Paper cups
+      - NO `prop-cat-56-05-02-01` Paper cups — front of house
+      - NO `prop-cat-56-05-02-02` Paper cups — back of house
+      - NO `prop-cat-56-05-02-03` Paper cups — spare part
+    - NO `prop-cat-56-05-03` Cutlery packs
+      - NO `prop-cat-56-05-03-01` Cutlery packs — front of house
+      - NO `prop-cat-56-05-03-02` Cutlery packs — back of house
+      - NO `prop-cat-56-05-03-03` Cutlery packs — spare part
+    - NO `prop-cat-56-05-04` Gloves for food handling
+      - NO `prop-cat-56-05-04-01` Gloves for food handling — front of house
+      - NO `prop-cat-56-05-04-02` Gloves for food handling — back of house
+      - NO `prop-cat-56-05-04-03` Gloves for food handling — spare part
+- NO `prop-cat-57` Printing, labels, and retail supplies
+  - NO `prop-cat-57-01` Labels
+    - NO `prop-cat-57-01-01` Thermal labels
+      - NO `prop-cat-57-01-01-01` Thermal labels — counter roll
+      - NO `prop-cat-57-01-01-02` Thermal labels — case pack
+      - NO `prop-cat-57-01-01-03` Thermal labels — scanner spare
+    - NO `prop-cat-57-01-02` Address labels
+      - NO `prop-cat-57-01-02-01` Address labels — counter roll
+      - NO `prop-cat-57-01-02-02` Address labels — case pack
+      - NO `prop-cat-57-01-02-03` Address labels — scanner spare
+    - NO `prop-cat-57-01-03` Shelf labels
+      - NO `prop-cat-57-01-03-01` Shelf labels — counter roll
+      - NO `prop-cat-57-01-03-02` Shelf labels — case pack
+      - NO `prop-cat-57-01-03-03` Shelf labels — scanner spare
+    - NO `prop-cat-57-01-04` Label rolls
+      - NO `prop-cat-57-01-04-01` Label rolls — counter roll
+      - NO `prop-cat-57-01-04-02` Label rolls — case pack
+      - NO `prop-cat-57-01-04-03` Label rolls — scanner spare
+  - NO `prop-cat-57-02` Receipt and point of sale
+    - NO `prop-cat-57-02-01` Receipt rolls
+      - NO `prop-cat-57-02-01-01` Receipt rolls — counter roll
+      - NO `prop-cat-57-02-01-02` Receipt rolls — case pack
+      - NO `prop-cat-57-02-01-03` Receipt rolls — scanner spare
+    - NO `prop-cat-57-02-02` Cash drawers
+      - NO `prop-cat-57-02-02-01` Cash drawers — counter roll
+      - NO `prop-cat-57-02-02-02` Cash drawers — case pack
+      - NO `prop-cat-57-02-02-03` Cash drawers — scanner spare
+    - NO `prop-cat-57-02-03` Barcode scanners
+      - NO `prop-cat-57-02-03-01` Barcode scanners — counter roll
+      - NO `prop-cat-57-02-03-02` Barcode scanners — case pack
+      - NO `prop-cat-57-02-03-03` Barcode scanners — scanner spare
+    - NO `prop-cat-57-02-04` Price guns
+      - NO `prop-cat-57-02-04-01` Price guns — counter roll
+      - NO `prop-cat-57-02-04-02` Price guns — case pack
+      - NO `prop-cat-57-02-04-03` Price guns — scanner spare
+  - NO `prop-cat-57-03` Signage
+    - NO `prop-cat-57-03-01` Shelf talkers
+      - NO `prop-cat-57-03-01-01` Shelf talkers — counter roll
+      - NO `prop-cat-57-03-01-02` Shelf talkers — case pack
+      - NO `prop-cat-57-03-01-03` Shelf talkers — scanner spare
+    - NO `prop-cat-57-03-02` Poster frames
+      - NO `prop-cat-57-03-02-01` Poster frames — counter roll
+      - NO `prop-cat-57-03-02-02` Poster frames — case pack
+      - NO `prop-cat-57-03-02-03` Poster frames — scanner spare
+    - NO `prop-cat-57-03-03` Floor graphics
+      - NO `prop-cat-57-03-03-01` Floor graphics — counter roll
+      - NO `prop-cat-57-03-03-02` Floor graphics — case pack
+      - NO `prop-cat-57-03-03-03` Floor graphics — scanner spare
+    - NO `prop-cat-57-03-04` Queue posts
+      - NO `prop-cat-57-03-04-01` Queue posts — counter roll
+      - NO `prop-cat-57-03-04-02` Queue posts — case pack
+      - NO `prop-cat-57-03-04-03` Queue posts — scanner spare
+  - NO `prop-cat-57-04` Print consumables
+    - NO `prop-cat-57-04-01` Toner cartridges
+      - NO `prop-cat-57-04-01-01` Toner cartridges — counter roll
+      - NO `prop-cat-57-04-01-02` Toner cartridges — case pack
+      - NO `prop-cat-57-04-01-03` Toner cartridges — scanner spare
+    - NO `prop-cat-57-04-02` Ink cartridges
+      - NO `prop-cat-57-04-02-01` Ink cartridges — counter roll
+      - NO `prop-cat-57-04-02-02` Ink cartridges — case pack
+      - NO `prop-cat-57-04-02-03` Ink cartridges — scanner spare
+    - NO `prop-cat-57-04-03` Transfer paper
+      - NO `prop-cat-57-04-03-01` Transfer paper — counter roll
+      - NO `prop-cat-57-04-03-02` Transfer paper — case pack
+      - NO `prop-cat-57-04-03-03` Transfer paper — scanner spare
+    - NO `prop-cat-57-04-04` Laminating pouches
+      - NO `prop-cat-57-04-04-01` Laminating pouches — counter roll
+      - NO `prop-cat-57-04-04-02` Laminating pouches — case pack
+      - NO `prop-cat-57-04-04-03` Laminating pouches — scanner spare
+- NO `prop-cat-58` Laboratory supplies, non-medical
+  - NO `prop-cat-58-01` Glassware
+    - NO `prop-cat-58-01-01` Beakers
+      - NO `prop-cat-58-01-01-01` Beakers — glass or plastic ware
+      - NO `prop-cat-58-01-01-02` Beakers — measuring tool
+      - NO `prop-cat-58-01-01-03` Beakers — consumable pack
+    - NO `prop-cat-58-01-02` Flasks
+      - NO `prop-cat-58-01-02-01` Flasks — glass or plastic ware
+      - NO `prop-cat-58-01-02-02` Flasks — measuring tool
+      - NO `prop-cat-58-01-02-03` Flasks — consumable pack
+    - NO `prop-cat-58-01-03` Test tubes
+      - NO `prop-cat-58-01-03-01` Test tubes — glass or plastic ware
+      - NO `prop-cat-58-01-03-02` Test tubes — measuring tool
+      - NO `prop-cat-58-01-03-03` Test tubes — consumable pack
+    - NO `prop-cat-58-01-04` Glass bottles
+      - NO `prop-cat-58-01-04-01` Glass bottles — glass or plastic ware
+      - NO `prop-cat-58-01-04-02` Glass bottles — measuring tool
+      - NO `prop-cat-58-01-04-03` Glass bottles — consumable pack
+  - NO `prop-cat-58-02` Plasticware
+    - NO `prop-cat-58-02-01` Pipette tips
+      - NO `prop-cat-58-02-01-01` Pipette tips — glass or plastic ware
+      - NO `prop-cat-58-02-01-02` Pipette tips — measuring tool
+      - NO `prop-cat-58-02-01-03` Pipette tips — consumable pack
+    - NO `prop-cat-58-02-02` Centrifuge tubes
+      - NO `prop-cat-58-02-02-01` Centrifuge tubes — glass or plastic ware
+      - NO `prop-cat-58-02-02-02` Centrifuge tubes — measuring tool
+      - NO `prop-cat-58-02-02-03` Centrifuge tubes — consumable pack
+    - NO `prop-cat-58-02-03` Sample containers
+      - NO `prop-cat-58-02-03-01` Sample containers — glass or plastic ware
+      - NO `prop-cat-58-02-03-02` Sample containers — measuring tool
+      - NO `prop-cat-58-02-03-03` Sample containers — consumable pack
+    - NO `prop-cat-58-02-04` Wash bottles
+      - NO `prop-cat-58-02-04-01` Wash bottles — glass or plastic ware
+      - NO `prop-cat-58-02-04-02` Wash bottles — measuring tool
+      - NO `prop-cat-58-02-04-03` Wash bottles — consumable pack
+  - NO `prop-cat-58-03` Measuring tools
+    - NO `prop-cat-58-03-01` Balances
+      - NO `prop-cat-58-03-01-01` Balances — glass or plastic ware
+      - NO `prop-cat-58-03-01-02` Balances — measuring tool
+      - NO `prop-cat-58-03-01-03` Balances — consumable pack
+    - NO `prop-cat-58-03-02` Thermometers
+      - NO `prop-cat-58-03-02-01` Thermometers — glass or plastic ware
+      - NO `prop-cat-58-03-02-02` Thermometers — measuring tool
+      - NO `prop-cat-58-03-02-03` Thermometers — consumable pack
+    - NO `prop-cat-58-03-03` pH meters
+      - NO `prop-cat-58-03-03-01` pH meters — glass or plastic ware
+      - NO `prop-cat-58-03-03-02` pH meters — measuring tool
+      - NO `prop-cat-58-03-03-03` pH meters — consumable pack
+    - NO `prop-cat-58-03-04` Timers
+      - NO `prop-cat-58-03-04-01` Timers — glass or plastic ware
+      - NO `prop-cat-58-03-04-02` Timers — measuring tool
+      - NO `prop-cat-58-03-04-03` Timers — consumable pack
+  - NO `prop-cat-58-04` Lab consumables
+    - NO `prop-cat-58-04-01` Filter paper
+      - NO `prop-cat-58-04-01-01` Filter paper — glass or plastic ware
+      - NO `prop-cat-58-04-01-02` Filter paper — measuring tool
+      - NO `prop-cat-58-04-01-03` Filter paper — consumable pack
+    - NO `prop-cat-58-04-02` Nitrile gloves
+      - NO `prop-cat-58-04-02-01` Nitrile gloves — glass or plastic ware
+      - NO `prop-cat-58-04-02-02` Nitrile gloves — measuring tool
+      - NO `prop-cat-58-04-02-03` Nitrile gloves — consumable pack
+    - NO `prop-cat-58-04-03` Wipes
+      - NO `prop-cat-58-04-03-01` Wipes — glass or plastic ware
+      - NO `prop-cat-58-04-03-02` Wipes — measuring tool
+      - NO `prop-cat-58-04-03-03` Wipes — consumable pack
+    - NO `prop-cat-58-04-04` Labels for samples
+      - NO `prop-cat-58-04-04-01` Labels for samples — glass or plastic ware
+      - NO `prop-cat-58-04-04-02` Labels for samples — measuring tool
+      - NO `prop-cat-58-04-04-03` Labels for samples — consumable pack

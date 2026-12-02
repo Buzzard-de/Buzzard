@@ -651,3 +651,41 @@ The full suite’s last completed result is still the 19:06–19:12 run: 2327 pa
 ### CI for `3563a65e`
 
 The `quality` check on `3563a65edb281ac7d75b5dbcf696eb6ce40d718c` completed successfully. Run [46938547725](https://github.com/Buzzard-de/Buzzard/actions/runs/46938547725), job `143666534034`, 2 December 2026, 19:19–19:21 Europe/Berlin. The only annotation is a Node.js 20 deprecation warning on `actions/checkout` and `actions/setup-node`. The job runs `npm run test:unit:ci`, which is the named foundation, idempotency, council, commerce, and locale files. It does not run the full Vitest suite, so it does not clear the two speech-lock failures. `73721c19` has no check run.
+
+## Heavy-process test coordination
+
+The approved design in `docs/BUZZARD_HEAVY_PROCESS_TEST_COORDINATION_PROPOSAL.md` (commit `2f6496cc`) is now the test sequence. The production lock in `server/lib/buzzardNative/thinking/localProcessLock.js` is unchanged: the default path is still `/tmp/buzzard-heavy-process.lock`, the wait is still 180 seconds, and a timeout still returns `MODEL_UNAVAILABLE` / `PROCESS_LOCK_TIMEOUT` without running the model.
+
+### Files changed
+
+- `vitest.config.ts` excludes the eight heavy model files from the default pool.
+- `vitest.heavy.config.ts` includes only those eight files, with `maxWorkers: 1`, `fileParallelism: false`, and the existing 15-second default timeout.
+- `package.json` adds `test:unit:heavy` and `test:full`. `test:unit` and `test:unit:ci` are unchanged.
+
+### Sequence
+
+`npm run test:full` runs `vitest run`, waits for that process to exit, prints `BUZZARD_HEAVY_TESTS_START`, then runs `vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism`. The shell `&&` makes a unit-pool failure the script exit code and skips the heavy process. A heavy-process failure is the script exit code. No test is skipped by the runner, and no timeout was raised.
+
+The heavy files are `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, and `realLocalModel`.
+
+### Clean-checkout result
+
+The command ran in a detached checkout of `2f6496cc` with the three changed files copied in. `server/data/buzzard.db` was absent there. The preserved database was not opened: size 1753088, SHA-256 `82f2075caeee158ccbf2425bee93191787b6e26bb66bed0f76baf86375245892`.
+
+| Stage | Start (Europe/Berlin) | Files | Tests | Duration | Exit |
+| --- | --- | --- | --- | --- | --- |
+| Unit pool | 2 December 2026, 19:50 | 238 passed | 2295 passed, 1 skipped (2296) | 73.16s | process exit before the marker |
+| Heavy process | 2 December 2026, 19:51 | 8 passed | 34 passed | 338.43s | included in the script |
+| `npm run test:full` |  | 246 | 2329 passed, 1 skipped, 0 failed (2330) |  | 0 |
+
+The marker `BUZZARD_HEAVY_TESTS_START` is between the two Vitest summaries. Heavy test time is 337.03s against a 338.43s wall clock, and the eight files print one after another, so they did not overlap each other or the unit pool. The heavy command line is `--maxWorkers=1 --no-file-parallelism`.
+
+`commandCatalog` passed, including the first half at 28.9s. `councilSystem` passed, including the language measurement at 36.0s. `antaliaCommands` passed, including both hearing tests at 11.3s and 23.1s. `phase1CoreIntegrity` passed its 8 tests in this checkout because no database was present. That does not complete Phase 1: the preserved checkout still has the hash mismatch, and `completeClaim` stays false while `LIVE_API_3001_SECURITY` is blocked.
+
+Phase 32 stays incomplete. This is a new two-process sequence. It does not change the 237 register: A 0, B 39, C 194, D 0, E 0, F 1, G 3.
+
+### Quality checks on this change
+
+`npm run lint` exit 0. `npx tsc --noEmit` exit 0. `npx next build` exit 0, 2073 static pages. Sales stayed closed. No deploy, no merge, and no live integration was enabled.
+
+The commit SHA and the quality workflow for this change are recorded after the push. A quality result on an earlier commit is not a result for this one.

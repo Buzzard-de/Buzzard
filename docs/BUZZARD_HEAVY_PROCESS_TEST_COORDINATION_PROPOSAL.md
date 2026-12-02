@@ -1,6 +1,6 @@
 # Heavy-process test coordination
 
-Status: proposal only. No application code, test, configuration, workflow, or lock behavior was changed to write this document.
+Status: implemented. The production lock path and the 180-second wait are unchanged. The measured run is in `docs/BUZZARD_MASTER_COMPLETION_REPORT.md`.
 
 Baseline: report commit `1f69c114` on `cursor/phases-33-50-completion-c293`. PR #519 is open. Sales stay closed. `server/data/buzzard.db` was not opened or modified.
 
@@ -159,3 +159,7 @@ The implementation is acceptable only when all of these hold:
 - The production lock path and wait stay as they are.
 - The same tests pass alone and in the sequential suite.
 - Sales stay closed and the database file is unchanged.
+
+## Measured result
+
+On 2 December 2026, `npm run test:full` in a checkout with no `buzzard.db` exited 0. The unit pool finished at 19:50 Europe/Berlin: 238 files, 2295 passed, 1 skipped, 73.16s. The heavy process started after that process had exited, at 19:51: 8 files, 34 passed, 338.43s, `--maxWorkers=1 --no-file-parallelism`. Combined: 2329 passed, 1 skipped, 0 failed, 2330 tests. `commandCatalog`, `councilSystem`, and `antaliaCommands` passed. The preserved database stayed size 1753088, SHA-256 `82f2075caeee158ccbf2425bee93191787b6e26bb66bed0f76baf86375245892`.

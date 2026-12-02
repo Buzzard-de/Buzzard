@@ -688,4 +688,4 @@ Phase 32 stays incomplete. This is a new two-process sequence. It does not chang
 
 `npm run lint` exit 0. `npx tsc --noEmit` exit 0. `npx next build` exit 0, 2073 static pages. Sales stayed closed. No deploy, no merge, and no live integration was enabled.
 
-The commit SHA and the quality workflow for this change are recorded after the push. A quality result on an earlier commit is not a result for this one.
+The coordination commit is `60c7709465c745fedba4d5feaaa50153659e877e`. The quality workflow has to succeed on the commit that records this paragraph before that commit is called green. A quality result on `3563a65e` is not a result for this change.

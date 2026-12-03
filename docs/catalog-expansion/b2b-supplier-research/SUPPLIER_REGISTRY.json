@@ -1,7 +1,7 @@
 {
   "schema": "buzzard.b2b-supplier-registry.v1",
   "status": "RESEARCH_NOT_CONNECTED",
-  "researchDate": "2026-12-02",
+  "researchDate": "2026-12-03",
   "catalogBaseline": {
     "commit": "e912bf7bfe562c6ce5f0fffee61630d7f18d3494",
     "pullRequest": 520,
@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 50,
+    "candidates": 54,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 50,
+    "PARTIALLY_VERIFIED": 54,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -4625,6 +4625,405 @@
         "verificationDate": "2026-12-02",
         "verificationNotes": "Ritzenhoff states glass manufacture in Marsberg and a full service for beverage and glass-industry customers, from design to delivery. The showroom presents the trade brand and Maxwell & Williams. No ordering portal or data feed was published."
       }
+    },
+    {
+      "id": "sup-051",
+      "legalName": "Landgard Blumen & Pflanzen GmbH",
+      "tradingGroup": "Landgard",
+      "website": "https://www.landgard.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Veilingstraße C 210, 47638 Straelen-Herongen, Germany",
+      "supplierTypes": [
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-07",
+        "cat-50"
+      ],
+      "productRanges": [
+        "Cut flowers, pot plants, and florist supplies for trade customers. Fruit and vegetables marketed by the cooperative are outside this candidate."
+      ],
+      "brands": [
+        "Landgard"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "Cash-and-carry registration requires a trade licence showing the customer is a commercial reseller mainly in flowers and plants. Named examples include horticulture, landscaping, flower shops, garden centres, market trade, and floristry."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "Digital shops are named. No API, XML, CSV, or EDI feed was described."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Digital offers are named. A public assortment file was not opened."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A price file was not found."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "The cash-and-carry is for commercial resellers in the flower and plant trade. A specialist-trade sales team is listed."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The cited path is cash-and-carry in Straelen-Herongen. Delivery lanes were not stated."
+      },
+      "contactUrl": "https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry",
+      "sourceUrls": [
+        "https://www.landgard.de/de/impressum",
+        "https://www.landgard.de/de/landgard",
+        "https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Landgard eG says it markets what its grower-members produce. Own greenhouses of the selling company were not stated.",
+        "Fruit and vegetables stay outside this record.",
+        "The named webshops were not opened."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.landgard.de/de/impressum",
+          "https://www.landgard.de/de/landgard",
+          "https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Landgard eG says it markets the plants and flowers its members grow and supplies wholesale and retail trade. The cash-and-carry is operated by Landgard Blumen & Pflanzen GmbH and admits commercial resellers. Own manufacture by that company was not stated."
+      }
+    },
+    {
+      "id": "sup-052",
+      "legalName": "JAKO AG",
+      "tradingGroup": "JAKO",
+      "website": "https://www.jako.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Amtstraße 82, 74673 Mulfingen, Germany",
+      "supplierTypes": [
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-14",
+        "cat-15"
+      ],
+      "productRanges": [
+        "Team sports apparel, including jerseys, trousers, tracksuits, basics, and leisure wear, plus football boots described as made in Portugal."
+      ],
+      "brands": [
+        "JAKO"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The trade page offers a dealer registration form and a B2B portal for existing dealer access. The full apparel range is stated as supply to dealers."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The dealer page says the full apparel range is supplied from one source. A downloadable catalog file was not linked."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A price file was not found."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "Registration, a named partner programme, and a B2B portal are published. Dealer shops can be opened from a favourites list."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "The dealer page says delivery is part of the service. Lanes and minimums were not stated."
+      },
+      "contactUrl": "https://www.jako.com/de-de/community/jako-haendler/",
+      "sourceUrls": [
+        "https://www.jako.com/de-de/info/impressum/",
+        "https://www.jako.com/de-de/community/jako-haendler/",
+        "https://cdn.jako.de/userdata/files/blaetterkatalog/JAKO_Nachhaltigkeitsbericht_2025_A4_DE_FINAL_komp.pdf",
+        "https://b2b.jako.com/login/de/impressum/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The 2025 report describes apparel production partners and a Portugal site for the final football-boot steps. It does not say JAKO owns those factories.",
+        "Portal stock, prices, and a data-feed format were not stated."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.jako.com/de-de/info/impressum/",
+          "https://www.jako.com/de-de/community/jako-haendler/",
+          "https://cdn.jako.de/userdata/files/blaetterkatalog/JAKO_Nachhaltigkeitsbericht_2025_A4_DE_FINAL_komp.pdf",
+          "https://b2b.jako.com/login/de/impressum/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "JAKO publishes dealer registration and a B2B portal for team-sports apparel. The sustainability report describes production partners for garments and final football-boot steps in Portugal. Own factory ownership was not stated, so manufacturer stays unknown."
+      }
+    },
+    {
+      "id": "sup-053",
+      "legalName": "BEHNCKE GmbH",
+      "tradingGroup": "BEHNCKE",
+      "website": "https://www.behncke.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Friedrich-Bergius-Straße 19, 85662 Hohenbrunn, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-52"
+      ],
+      "productRanges": [
+        "Pool water treatment, filters, heat exchangers, and stainless-steel components. The shop page says these are made at two sites in Germany."
+      ],
+      "brands": [
+        "BEHNCKE"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "The shop says it accepts orders only from businesses and does not sell or ship to end customers. The dealer area is for specialist retailers and landscapers."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "PARTIALLY_VERIFIED",
+        "methods": [
+          "other"
+        ],
+        "detail": "The shop says registered customers can download DATANORM files and price lists from a download centre. A live API was not named, and no file was downloaded."
+      },
+      "stockAndPriceFeed": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The dealer page says the trade price list contains the range, article numbers, and prices. Stock fields were not described."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "VERIFIED",
+        "detail": "The business shop lists products, spare parts, and accessories for registered trade customers."
+      },
+      "resellerFile": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A trade price list with article numbers and prices is stated as available online. It was not downloaded."
+      },
+      "dealerProgram": {
+        "status": "VERIFIED",
+        "detail": "The dealer area includes ordering, the price list, training, and a ValueCard programme for registered dealers."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The ValueCard text says freight thresholds can change with turnover status. The amounts were not published. The shop says goods are not shipped to end customers."
+      },
+      "contactUrl": "https://www.behncke.com/impressum",
+      "sourceUrls": [
+        "https://www.behncke.com/impressum",
+        "https://www.behncke.com/ueber-uns/unternehmen",
+        "https://www.behncke.com/haendlerbereich",
+        "https://www.behncke-onlineshop.com/",
+        "https://www.behncke-onlineshop.com/ueber-uns"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The second German factory address was named in a product manual and was not repeated on the company page fetched here.",
+        "DATANORM and the price list were not downloaded.",
+        "Maytronics is named as a service partnership, not as a distributed brand."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "true",
+        "hasProductFeed": "true",
+        "productFeedType": "other",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.behncke.com/impressum",
+          "https://www.behncke.com/ueber-uns/unternehmen",
+          "https://www.behncke.com/haendlerbereich",
+          "https://www.behncke-onlineshop.com/",
+          "https://www.behncke-onlineshop.com/ueber-uns"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "BEHNCKE states that it develops and produces pool technology, and the shop says filters, heat exchangers, and stainless parts are made at two German sites. The shop sells only to businesses. A trade price list and DATANORM downloads are named for registered customers. No file was downloaded."
+      }
+    },
+    {
+      "id": "sup-054",
+      "legalName": "Gebr. FALLER GmbH",
+      "tradingGroup": "FALLER",
+      "website": "https://www.faller.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Kreuzstraße 9, 78148 Gütenbach, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-19"
+      ],
+      "productRanges": [
+        "Model-building kits and accessories, including buildings, landscape, and the Car System. The company also says it distributes 26 other brands."
+      ],
+      "brands": [
+        "FALLER"
+      ],
+      "b2bRequirements": {
+        "status": "VERIFIED",
+        "detail": "Published business terms apply to entrepreneurs under section 14 of the German Civil Code. The novelty catalogue says hobbyists, professionals, and specialist dealers can order at faller.de."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated on the cited pages."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, or EDI feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Prices in the business terms are order prices. A stock or price file was not named."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "A freight-free threshold of 150 euro net inside Germany is published. It is not stated as a minimum order."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Novelty catalogues and the online shop list the range. A separate reseller file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A downloadable reseller price file was not named."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A specialist-dealer locator is published, and the business terms govern sales to entrepreneurs. A separate dealer-login protocol was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Business terms say delivery is ex warehouse. Inside Germany, orders from 150 euro net are freight-free. The default lead time, if none is agreed, is about seven working days. The terms are dated March 2017 and are still the file published on the site."
+      },
+      "contactUrl": "https://www.faller.de/impressum",
+      "sourceUrls": [
+        "https://www.faller.de/",
+        "https://www.faller.de/impressum",
+        "https://www.faller.de/Medien/Rechtliches/Geschaeftskunden/AGB_Unternehmen.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The business terms mention suppliers to FALLER. The share made in Gütenbach and the share bought in was not split by article.",
+        "The 26 distributed brands were not listed on the cited page."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.faller.de/",
+          "https://www.faller.de/impressum",
+          "https://www.faller.de/Medien/Rechtliches/Geschaeftskunden/AGB_Unternehmen.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "FALLER states that model-building products are designed, made, and sold from Gütenbach, and that 26 other brands are distributed. Business terms govern sales to entrepreneurs. No data-feed protocol was named."
+      }
     }
   ],
   "batches": [
@@ -4697,6 +5096,17 @@
         "sup-050"
       ],
       "focus": "Commercial evidence for Libri, Adam Hall, Kaemingk, BRESSER, and VAUDE, plus wellness, pool equipment, and gifts."
+    },
+    {
+      "id": 6,
+      "date": "2026-12-03",
+      "added": [
+        "sup-051",
+        "sup-052",
+        "sup-053",
+        "sup-054"
+      ],
+      "focus": "Flowers, team-sports apparel, pool equipment beyond pumps, and model-building hobby."
     }
   ],
   "roleModel": {
@@ -4721,7 +5131,9 @@
       "sup-046",
       "sup-048",
       "sup-049",
-      "sup-050"
+      "sup-050",
+      "sup-053",
+      "sup-054"
     ]
   }
 }

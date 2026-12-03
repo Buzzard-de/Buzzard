@@ -16,9 +16,9 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 50 |
+| Supplier candidates | 54 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 50 |
+| PARTIALLY_VERIFIED | 54 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
@@ -50,6 +50,7 @@ Batch 4 added eight candidates for previously empty or thin categories. Adam Hal
 - Libri documents an hourly TXT Inventory Feed with EAN, selling price, purchase price, stock, and weight, plus ONIX catalog data and Libri XML ordering. The files were not downloaded.
 - Kaemingk documents GS1- and EDI-compatible article data from an order summary. Stock and price fields were not named.
 - SPECK documents product data through Open Datacheck. The format names and prices were not stated.
+- BEHNCKE states a trade price list with article numbers and prices, and DATANORM downloads for registered business customers. The files were not downloaded.
 - No candidate is connected to a feed.
 
 ## Families researched
@@ -60,15 +61,14 @@ Batch 2 covered apparel, home textiles, footwear, bags and luggage, lighting, an
 
 ## Families with no supplier coverage yet
 
-Jewelry, pharmacy, beverages, luxury, and marine. Flowers inside gifts still have no candidate. Beurer's medical-device lines are outside the usable health scope. Hobby is covered only for BRESSER observation optics. Sports apparel production was not located; VAUDE's cited factory page covers bags and packs.
+Jewelry, pharmacy, beverages, luxury, and marine. Beurer's medical-device lines are outside the usable health scope. JAKO supplies team-sports apparel to dealers. Its own factory was not stated. VAUDE's cited factory page covers bags and packs.
 
 Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a wholesaler is listed.
 
 ## Next research batch
 
-1. Flowers inside gifts, and pool equipment beyond pumps, filters, and counter-current units.
-2. Sports apparel with a stated factory.
-3. Hobby ranges beyond BRESSER observation optics.
-4. Marine equipment only inside the existing approval limits.
-5. Jewelry, pharmacy, beverages, and luxury stay behind `HUMAN_APPROVAL.md`.
-6. A person can later review Libri's documented ONIX and Inventory Feed terms. No file is connected.
+1. Sports apparel whose own factory is stated. JAKO names production partners, not its own plant.
+2. Marine equipment only inside the existing approval limits.
+3. Pool covers, spas, and chemicals only where an official page states manufacture and trade supply.
+4. Jewelry, pharmacy, beverages, and luxury stay behind `HUMAN_APPROVAL.md`.
+5. A person can later review Libri's documented ONIX and Inventory Feed, and BEHNCKE's trade price list and DATANORM files. No file is connected.

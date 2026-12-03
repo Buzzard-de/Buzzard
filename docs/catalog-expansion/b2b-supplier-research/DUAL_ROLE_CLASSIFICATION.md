@@ -1,6 +1,6 @@
 # Manufacturer and direct B2B classification
 
-Reassessment date: 2 December 2026 (Europe/Berlin). Batch 5 deepened five existing records and added three candidates. It did not rewrite the earlier ids. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
+Reassessment date: 3 December 2026 (Europe/Berlin). Batch 6 added four candidates and did not rewrite earlier ids. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
 
 | Id | Company | Roles | Manufacturer | Direct B2B | Other brands | Portal | Dealer program | Catalog | Reseller file | Feed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -54,6 +54,10 @@ Reassessment date: 2 December 2026 (Europe/Berlin). Batch 5 deepened five existi
 | sup-048 | Beurer GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | unknown | unknown | unknown |
 | sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | true | unknown | true |
 | sup-050 | Ritzenhoff Cristal GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
+| sup-051 | Landgard Blumen & Pflanzen GmbH | DIRECT_B2B_SUPPLIER, WHOLESALER | unknown | true | true | unknown | true | unknown | unknown | unknown |
+| sup-052 | JAKO AG | DIRECT_B2B_SUPPLIER, BRAND_OWNER | unknown | true | unknown | true | true | unknown | unknown | unknown |
+| sup-053 | BEHNCKE GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | true | true | true |
+| sup-054 | Gebr. FALLER GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | true | unknown | unknown |
 
 ## How to read the table
 

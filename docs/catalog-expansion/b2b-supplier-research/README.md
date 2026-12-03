@@ -13,5 +13,6 @@ Proposal research only. No supplier is connected.
 - `BATCH_3_REPORT.md` — dual-role pass
 - `BATCH_4_REPORT.md` — household, books, music, decoration, crafts, optics, outdoor, and luggage
 - `BATCH_5_REPORT.md` — commercial evidence and wellness, pool, and gifts
+- `BATCH_6_REPORT.md` — flowers, team sports apparel, pool equipment, and model building
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

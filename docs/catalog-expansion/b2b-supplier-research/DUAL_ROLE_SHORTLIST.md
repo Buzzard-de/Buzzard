@@ -1,6 +1,6 @@
 # Dual-role shortlist
 
-Research date: 2 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 5 added Beurer, SPECK, and Ritzenhoff. None is connected. None is `VERIFIED` as a whole record.
+Research date: 3 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 6 added BEHNCKE and FALLER. None is connected. None is `VERIFIED` as a whole record.
 
 | Id | Company | What is confirmed | What is not confirmed |
 | --- | --- | --- | --- |
@@ -17,6 +17,8 @@ Research date: 2 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-048 | Beurer GmbH | Five own plants, and B2B conditions for entrepreneurs plus stated supply to retail. | A data-feed format. Medical-device lines need separate approval. |
 | sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | Manufacture in Germany stated to wholesalers, and sales contacts who agree trading conditions. | A named price file. The plant address separate from the sales office. |
 | sup-050 | Ritzenhoff Cristal GmbH | Glass manufacture in Marsberg and supply to beverage and glass-industry customers, including the trade collection. | A reseller portal and a price file. |
+| sup-053 | BEHNCKE GmbH | Pool filters and heat exchangers made at two German sites, and a business-only shop with a trade price list. | The downloaded price list and DATANORM file. The second factory address on the company page. |
+| sup-054 | Gebr. FALLER GmbH | Model kits made in Gütenbach, distribution of 26 other brands, and business terms for entrepreneurs. | A data feed. The published business terms are dated March 2017. |
 
 ## Not placed on this list
 

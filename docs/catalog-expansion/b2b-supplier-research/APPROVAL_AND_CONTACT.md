@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 50 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
+All 54 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -54,5 +54,9 @@ All 50 candidates need a person before Buzzard contacts them or treats them as a
 | sup-048 | Beurer GmbH | B2B conditions and retail supply are public. Medical-device lines need separate approval. Do not open an account. |
 | sup-049 | SPECK Pumpen Verkaufsgesellschaft GmbH | Wholesaler contact and product data are public. Do not request conditions from this research. |
 | sup-050 | Ritzenhoff Cristal GmbH | Manufacture and industry supply are public. A reseller account was not found. |
+| sup-051 | Landgard Blumen & Pflanzen GmbH | Cash-and-carry for flower and plant resellers is public. Do not register. Fruit and vegetables stay out of scope. |
+| sup-052 | JAKO AG | Dealer registration and a B2B portal are public. Do not register. |
+| sup-053 | BEHNCKE GmbH | Business shop, trade price list, and DATANORM downloads are public. Do not open an account or download the files from this research. |
+| sup-054 | Gebr. FALLER GmbH | Business terms for entrepreneurs are public. Do not place an order. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

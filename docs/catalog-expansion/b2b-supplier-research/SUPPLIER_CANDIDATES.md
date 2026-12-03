@@ -1,6 +1,6 @@
 # B2B supplier candidates
 
-Research date: 2 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. A status is recorded only when the cited page supports it.
+Research date: 3 December 2026 (Europe/Berlin). These are candidates, not connected suppliers. Full fields are in `SUPPLIER_REGISTRY.json`. A status is recorded only when the cited page supports it.
 
 Assessed roles are in each `roleProfile`. `unknown` means the reviewed official pages did not answer that question.
 
@@ -1286,3 +1286,111 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://www.ritzenhoff.de/impressum/
 - Sources: https://www.ritzenhoff.com/unternehmen/profil/, https://www.ritzenhoff.de/impressum/
 - Open questions: The consumer site names Ritzenhoff Digital GmbH as its operator and Ritzenhoff Cristal GmbH as the manufacturer. Their contract roles were not separated beyond that. A reseller portal, price file, and minimum order were not published.
+
+## sup-051 — Landgard Blumen & Pflanzen GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `unknown`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Landgard eG says it markets the plants and flowers its members grow and supplies wholesale and retail trade. The cash-and-carry is operated by Landgard Blumen & Pflanzen GmbH and admits commercial resellers. Own manufacture by that company was not stated.
+- Website: https://www.landgard.de/
+- Headquarters: Veilingstraße C 210, 47638 Straelen-Herongen, Germany
+- Country: Germany
+- Catalog mains: `cat-07`, `cat-50`
+- Product range: Cut flowers, pot plants, and florist supplies for trade customers. Fruit and vegetables marketed by the cooperative are outside this candidate.
+- Brands named by the source: Landgard
+- B2B requirements: `VERIFIED` — Cash-and-carry registration requires a trade licence showing the customer is a commercial reseller mainly in flowers and plants. Named examples include horticulture, landscaping, flower shops, garden centres, market trade, and floristry.
+- Dealer or wholesale program: `VERIFIED` — The cash-and-carry is for commercial resellers in the flower and plant trade. A specialist-trade sales team is listed.
+- Product catalog: `UNVERIFIED` — Digital offers are named. A public assortment file was not opened.
+- Reseller file: `UNVERIFIED` — A price file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — Digital shops are named. No API, XML, CSV, or EDI feed was described.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The cited path is cash-and-carry in Straelen-Herongen. Delivery lanes were not stated.
+- Contact: https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry
+- Sources: https://www.landgard.de/de/impressum, https://www.landgard.de/de/landgard, https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry
+- Open questions: Landgard eG says it markets what its grower-members produce. Own greenhouses of the selling company were not stated. Fruit and vegetables stay outside this record. The named webshops were not opened.
+
+## sup-052 — JAKO AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: JAKO publishes dealer registration and a B2B portal for team-sports apparel. The sustainability report describes production partners for garments and final football-boot steps in Portugal. Own factory ownership was not stated, so manufacturer stays unknown.
+- Website: https://www.jako.com/
+- Headquarters: Amtstraße 82, 74673 Mulfingen, Germany
+- Country: Germany
+- Catalog mains: `cat-14`, `cat-15`
+- Product range: Team sports apparel, including jerseys, trousers, tracksuits, basics, and leisure wear, plus football boots described as made in Portugal.
+- Brands named by the source: JAKO
+- B2B requirements: `VERIFIED` — The trade page offers a dealer registration form and a B2B portal for existing dealer access. The full apparel range is stated as supply to dealers.
+- Dealer or wholesale program: `VERIFIED` — Registration, a named partner programme, and a B2B portal are published. Dealer shops can be opened from a favourites list.
+- Product catalog: `PARTIALLY_VERIFIED` — The dealer page says the full apparel range is supplied from one source. A downloadable catalog file was not linked.
+- Reseller file: `UNVERIFIED` — A price file was not found.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated on the cited pages.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — The dealer page says delivery is part of the service. Lanes and minimums were not stated.
+- Contact: https://www.jako.com/de-de/community/jako-haendler/
+- Sources: https://www.jako.com/de-de/info/impressum/, https://www.jako.com/de-de/community/jako-haendler/, https://cdn.jako.de/userdata/files/blaetterkatalog/JAKO_Nachhaltigkeitsbericht_2025_A4_DE_FINAL_komp.pdf, https://b2b.jako.com/login/de/impressum/
+- Open questions: The 2025 report describes apparel production partners and a Portugal site for the final football-boot steps. It does not say JAKO owns those factories. Portal stock, prices, and a data-feed format were not stated.
+
+## sup-053 — BEHNCKE GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `true`. Product feed: `true` (other). Dropshipping: `not_confirmed`.
+- Role note: BEHNCKE states that it develops and produces pool technology, and the shop says filters, heat exchangers, and stainless parts are made at two German sites. The shop sells only to businesses. A trade price list and DATANORM downloads are named for registered customers. No file was downloaded.
+- Website: https://www.behncke.com/
+- Headquarters: Friedrich-Bergius-Straße 19, 85662 Hohenbrunn, Germany
+- Country: Germany
+- Catalog mains: `cat-52`
+- Product range: Pool water treatment, filters, heat exchangers, and stainless-steel components. The shop page says these are made at two sites in Germany.
+- Brands named by the source: BEHNCKE
+- B2B requirements: `VERIFIED` — The shop says it accepts orders only from businesses and does not sell or ship to end customers. The dealer area is for specialist retailers and landscapers.
+- Dealer or wholesale program: `VERIFIED` — The dealer area includes ordering, the price list, training, and a ValueCard programme for registered dealers.
+- Product catalog: `VERIFIED` — The business shop lists products, spare parts, and accessories for registered trade customers.
+- Reseller file: `PARTIALLY_VERIFIED` — A trade price list with article numbers and prices is stated as available online. It was not downloaded.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `PARTIALLY_VERIFIED` (other) — The shop says registered customers can download DATANORM files and price lists from a download centre. A live API was not named, and no file was downloaded.
+- Stock and price feed: `PARTIALLY_VERIFIED` — The dealer page says the trade price list contains the range, article numbers, and prices. Stock fields were not described.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The ValueCard text says freight thresholds can change with turnover status. The amounts were not published. The shop says goods are not shipped to end customers.
+- Contact: https://www.behncke.com/impressum
+- Sources: https://www.behncke.com/impressum, https://www.behncke.com/ueber-uns/unternehmen, https://www.behncke.com/haendlerbereich, https://www.behncke-onlineshop.com/, https://www.behncke-onlineshop.com/ueber-uns
+- Open questions: The second German factory address was named in a product manual and was not repeated on the company page fetched here. DATANORM and the price list were not downloaded. Maytronics is named as a service partnership, not as a distributed brand.
+
+## sup-054 — Gebr. FALLER GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: FALLER states that model-building products are designed, made, and sold from Gütenbach, and that 26 other brands are distributed. Business terms govern sales to entrepreneurs. No data-feed protocol was named.
+- Website: https://www.faller.de/
+- Headquarters: Kreuzstraße 9, 78148 Gütenbach, Germany
+- Country: Germany
+- Catalog mains: `cat-19`
+- Product range: Model-building kits and accessories, including buildings, landscape, and the Car System. The company also says it distributes 26 other brands.
+- Brands named by the source: FALLER
+- B2B requirements: `VERIFIED` — Published business terms apply to entrepreneurs under section 14 of the German Civil Code. The novelty catalogue says hobbyists, professionals, and specialist dealers can order at faller.de.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A specialist-dealer locator is published, and the business terms govern sales to entrepreneurs. A separate dealer-login protocol was not opened.
+- Product catalog: `PARTIALLY_VERIFIED` — Novelty catalogues and the online shop list the range. A separate reseller file was not named.
+- Reseller file: `UNVERIFIED` — A downloadable reseller price file was not named.
+- Dropshipping: `UNVERIFIED` — Not stated on the cited pages.
+- Feed: `UNVERIFIED` — No API, XML, CSV, or EDI feed was named.
+- Stock and price feed: `UNVERIFIED` — Prices in the business terms are order prices. A stock or price file was not named.
+- Minimum order quantity: `UNVERIFIED` — A freight-free threshold of 150 euro net inside Germany is published. It is not stated as a minimum order.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Business terms say delivery is ex warehouse. Inside Germany, orders from 150 euro net are freight-free. The default lead time, if none is agreed, is about seven working days. The terms are dated March 2017 and are still the file published on the site.
+- Contact: https://www.faller.de/impressum
+- Sources: https://www.faller.de/, https://www.faller.de/impressum, https://www.faller.de/Medien/Rechtliches/Geschaeftskunden/AGB_Unternehmen.pdf
+- Open questions: The business terms mention suppliers to FALLER. The share made in Gütenbach and the share bought in was not split by article. The 26 distributed brands were not listed on the cited page.

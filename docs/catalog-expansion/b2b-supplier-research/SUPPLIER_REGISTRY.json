@@ -3639,7 +3639,7 @@
           "TXT",
           "CSV"
         ],
-        "detail": "Libri documents Libri XML orders by FTP or web service, a daily ONIX catalog by FTP or web service, and an hourly Inventory Feed as a TXT file by FTP. Access uses retailer credentials. No file was downloaded. The English trader page also describes the inventory feed as a CSV file by FTP with EAN, price, stock, weight, and currency. No file was downloaded."
+        "detail": "Libri documents Libri XML orders by FTP or web service, a daily ONIX catalog by FTP or web service, and an hourly Inventory Feed as a TXT file by FTP. Access uses retailer credentials. No file was downloaded. The English trader page also describes the inventory feed as a CSV file by FTP with EAN, price, stock, weight, and currency. No file was downloaded. On 3 December 2026 the German page still calls the hourly Inventory Feed a TXT file with selling and purchase prices, and the English page still calls it a CSV file with one price and currency units. The English page also says individual IVFs can be requested. A Libri FAQ changed on 6 May 2025 lists IVF with the catalogue directories and lists Order and ASR separately. TXT versus CSV remains unresolved. No file was downloaded."
       },
       "stockAndPriceFeed": {
         "status": "PARTIALLY_VERIFIED",
@@ -3678,7 +3678,8 @@
       "openQuestions": [
         "The Inventory Feed and ONIX files were documented, not downloaded.",
         "A general minimum order value was not published. The credit line is not a minimum order.",
-        "The ONIX Excel guide and the inventory file were not downloaded. Exact stock in ONIX is a class, not a unit count."
+        "The ONIX Excel guide and the inventory file were not downloaded. Exact stock in ONIX is a class, not a unit count.",
+        "Whether the German TXT description and the English CSV description are one hourly file or two remains unresolved. Encoding, delimiter, units, VAT treatment, and exact stock meaning were not published."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -5307,15 +5308,15 @@
         "detail": "The shop says it accepts orders only from businesses and does not sell or ship to end customers. The dealer area is for specialist retailers and landscapers."
       },
       "dropshipping": {
-        "status": "UNVERIFIED",
-        "detail": "Not stated on the cited pages."
+        "status": "NOT_AVAILABLE",
+        "detail": "The shop about page says no end-customer orders are accepted and no goods are delivered to end customers. Dropshipping stays NOT_AVAILABLE."
       },
       "feedAvailability": {
         "status": "PARTIALLY_VERIFIED",
         "methods": [
           "other"
         ],
-        "detail": "The shop says registered customers can download DATANORM files and price lists from a download centre. A live API was not named, and no file was downloaded."
+        "detail": "The shop says registered customers can download DATANORM files and price lists from a download centre. A live API was not named, and no file was downloaded. On 3 December 2026 the shop home page says logged-in customers can download DataNormen and price lists. The shop about page says the shop does not take end-customer orders and does not deliver goods to them. The DATANORM version, columns, stock, and refresh interval remain unpublished. No file was downloaded."
       },
       "stockAndPriceFeed": {
         "status": "PARTIALLY_VERIFIED",
@@ -5354,7 +5355,8 @@
       "openQuestions": [
         "The second German factory address was named in a product manual and was not repeated on the company page fetched here.",
         "DATANORM and the price list were not downloaded.",
-        "Maytronics is named as a service partnership, not as a distributed brand."
+        "Maytronics is named as a service partnership, not as a distributed brand.",
+        "DATANORM version, EAN, stock, VAT treatment, and refresh interval remain unpublished. The question list is not approved."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -5374,7 +5376,7 @@
         "hasResellerFile": "true",
         "hasProductFeed": "true",
         "productFeedType": "other",
-        "dropshipping": "not_confirmed",
+        "dropshipping": "not_available",
         "evidenceSources": [
           "https://www.behncke.com/impressum",
           "https://www.behncke.com/ueber-uns/unternehmen",
@@ -8383,7 +8385,8 @@
       "openQuestions": [
         "The webservice protocol was not named.",
         "Publisher ONIX is inbound and is not a retailer catalogue.",
-        "The technical document was not requested."
+        "The technical document was not requested.",
+        "Petersen Buchimport GmbH is a separate company for foreign-title wholesale. It is not this candidate."
       ],
       "b2bRequirements": {
         "status": "PARTIALLY_VERIFIED",
@@ -8450,7 +8453,7 @@
           "https://umbreit.de/handel/bestellsysteme/umbreitlive"
         ],
         "verificationDate": "2026-12-03",
-        "verificationNotes": "Umbreit states book wholesale to bookshops, a catalogue webservice, and UmbreitDirekt. The webservice protocol is unnamed. No file was downloaded and no account was opened."
+        "verificationNotes": "Umbreit states book wholesale to bookshops, a catalogue webservice, and UmbreitDirekt. The webservice protocol is unnamed. No file was downloaded and no account was opened. The imprint names G. Umbreit GmbH & Co. KG, Stuttgart HRA 301089, with general partner Bez GmbH, HRB 300930. The about page says Petersen Buchimport GmbH in Hamburg is a wholly owned subsidiary for foreign-title import and wholesale, and that the buildings are rented from Bez & Roth GmbH & Co. KG. Those are related companies, not the same legal entity."
       }
     },
     {
@@ -8643,7 +8646,7 @@
           "https://www.claytonpower.com/de/sales-and-delivery-terms"
         ],
         "verificationDate": "2026-12-03",
-        "verificationNotes": "Clayton Power states European manufacture of mobile power systems and business-client terms with written orders and a written confirmation. The terms were not accepted. No product file was named."
+        "verificationNotes": "Clayton Power states European manufacture of mobile power systems and business-client terms with written orders and a written confirmation. The terms were not accepted. No product file was named. On 3 December 2026 the contact page says Clayton Power A/S and the sales terms say Clayton Power ApS. Both print CVR 29821631. The Danish CVR page was not read. The conflict stays unresolved. The terms were not accepted."
       }
     }
   ],

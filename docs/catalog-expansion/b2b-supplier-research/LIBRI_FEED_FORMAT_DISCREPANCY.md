@@ -53,3 +53,11 @@ The support article on ONIX 3.1 describes catalogue data. It is not the hourly i
 ## Approval
 
 The existing request still asks for a synthetic hourly TXT sample or a column specification. This note does not add a CSV request, does not authorise a download, and does not change the decision status. The decision remains `PENDING HUMAN APPROVAL`.
+
+## Batch 15 recheck
+
+Both pages were fetched again on 3 December 2026 (Europe/Berlin). The German page still says the hourly Inventory Feed is a TXT file with EAN, selling price, purchase price, stock, and weight. The English page still says the same named feed is a CSV file with EAN, price, stock, weight, and currency units. Neither page is dated. The English page adds that individual IVFs can be requested. That sentence does not say TXT and CSV are one file, and it does not say they are two files.
+
+A Libri.Support FAQ changed on 6 May 2025 lists IVF among the catalogue directories that stay on the old address, and lists Order and ASR among the directories that move. That separates the inventory directory from order and shipment directories. It does not name TXT or CSV.
+
+Encoding, delimiter, decimal marks, weight units, VAT treatment of either price, and whether stock is a unit count or a class remain unpublished. The discrepancy stays unresolved. Approval stays `PENDING HUMAN APPROVAL`.

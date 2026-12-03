@@ -37,3 +37,19 @@ A portal, a PDF catalogue, or a dealer locator is not an API. DATANORM, ONIX, an
 ## Sensitive candidates
 
 Fischer, SÖHNGEN, Gerolsteiner, Montblanc, and Reckmann are manufacturers whose direct account terms were not published. They are not in this readiness rank. Sale of their goods still needs the limits in `HUMAN_APPROVAL.md`.
+
+## Batch 15 architecture review
+
+Research date: 3 December 2026 (Europe/Berlin). No adapter was added. Research ids `sup-001` through `sup-085` are still absent from `server/lib/supplier/supplierRegistry.js`. `listSuppliers()` returns only the dry-run shells `mock`, `api-supplier-dry`, `xml-supplier-dry`, `csv-supplier-dry`, and the placeholder `REAL-WHOLESALER-001`. Every listed supplier has `canGoLive` false and `ordersEnabled` false.
+
+What exists:
+
+- Generic dry-run adapters for API, XML, and CSV, all backed by `dryRunSupplierAdapter.js`. They do not speak ONIX, DATANORM, EDI, or a supplier's own file.
+- `realSupplierConnector.js` defaults to dry-run. The safety gate blocks live import and supplier orders.
+- `BaseSupplierAdapter.submitOrder` throws while `BUZZARD_SALES_ENABLED` is not `1`.
+- `supplierProductNormalizer.js` keeps a purchase price and a retail price in different fields, and can still treat a bare `price` as the purchase price.
+- `goLiveApproval.js` stores a commerce go-live request. It does not read the Libri decision file and it is not a supplier-document approval record.
+
+Three import paths already exist and must not be copied: `server/lib/importPipeline.js`, `server/lib/pim/importPipeline.js`, and `server/lib/supplier/supplierImportPipeline.js`. The catalog import writes `vat_rate` to 19 when the incoming rate is missing or 0. The PIM import does not check VAT. The supplier import stays on a dry-run.
+
+A real supplier adapter would require, before any code is written for that company: a human approval, a named schema, a decision that the sales lock stays closed, and a record that research ids are still not registered. None of those approvals exists. Research completion is not commercial readiness and is not a connection.

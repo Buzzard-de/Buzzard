@@ -67,4 +67,27 @@ describe("research registry stays outside the live supplier registry", () => {
     expect(decision).not.toMatch(/^Decision: \*\*APPROVED\*\*/m);
     expect(decision).not.toMatch(/^Decision: \*\*REJECTED\*\*/m);
   });
+
+  it("leaves the BEHNCKE question list unapproved", () => {
+    const questions = readFileSync(
+      path.resolve("docs/catalog-expansion/b2b-supplier-research/BEHNCKE_DATANORM_QUESTIONS.md"),
+      "utf8"
+    );
+    expect(questions).toContain("NOT A REQUEST");
+    expect(questions).not.toMatch(/^Status: \*\*APPROVED\*\*/m);
+  });
+
+  it("keeps the catalog VAT default unchanged", () => {
+    const source = readFileSync(path.resolve("server/lib/productValidator.js"), "utf8");
+    expect(source).toContain('const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;');
+  });
+
+  it("keeps the Clayton legal-form conflict explicit", () => {
+    const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+    const clayton = registry.suppliers.find((supplier) => supplier.id === "sup-085");
+    expect(clayton.verificationStatus).toBe("PARTIALLY_VERIFIED");
+    expect(clayton.roleProfile.verificationNotes).toMatch(/A\/S/);
+    expect(clayton.roleProfile.verificationNotes).toMatch(/ApS/);
+    expect(clayton.roleProfile.verificationNotes).toMatch(/29821631/);
+  });
 });

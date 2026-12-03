@@ -40,5 +40,12 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_AUTOMATION_RANKING.md` — ten companies, protocols only
 - `SUPPLIER_CATEGORY_RISK.md` — mains that still lack a second source or a real substitute
 - `VAT_IMPLEMENTATION_SPECIFICATION.md` — specification only, validator unchanged
+- `BATCH_15_REPORT.md` — evidence audit, with no new candidate and no status upgrade
+- `SUPPLIER_EVIDENCE_MATRIX.md` — claim, URL, date, and uncertainty for all 85
+- `LIBRI_TECHNICAL_GAPS.md` — channels kept separate, TXT versus CSV unresolved
+- `BEHNCKE_OPEN_QUESTIONS.md` — unanswered questions, list still unapproved
+- `VAT_SAFETY_IMPLEMENTATION_SPEC.md` — paths that assume 19, code unchanged
+- `SINGLE_SOURCE_CATEGORY_RISK.md` — eight single mains and the non-substitutable leaves
+- `SUPPLIER_LEGAL_ENTITY_REVIEW.md` — Umbreit and Clayton identity, conflict still open
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

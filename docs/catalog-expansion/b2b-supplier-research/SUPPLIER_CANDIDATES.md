@@ -1529,3 +1529,57 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://www.reckmann.com/de/50/impressum/
 - Sources: https://www.reckmann.com/de/, https://www.reckmann.com/de/50/impressum/, https://www.reckmann.com/de/37/meilensteine/, https://www.reckmann.com/de/33/haendler/
 - Open questions: A service-partner list does not prove a trade account. Life jackets, fuel, and licensed radios stay excluded.
+
+## sup-060 — ZWILLING J.A. Henckels Europa GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`. Factory-direct B2B sales: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: The German shop states that ZWILLING knives are still produced in Solingen. Merchant terms of Europa GmbH cover entrepreneurs and also allow goods to be manufactured or bought in. The 2023 progress report states trading goods. No product-data file was named.
+- Website: https://www.zwilling.com/de/
+- Headquarters: Grünewalder Strasse 14-22, 42657 Solingen, Germany
+- Country: Germany
+- Catalog mains: `cat-10`, `cat-24`
+- Product range: Knives the company states are still produced in Solingen, plus cookware, cutlery, and kitchen tools. The 2023 progress report says the assortment is also supplemented by trading goods, mainly from Asia.
+- Brands named by the source: ZWILLING, STAUB, BALLARINI, DEMEYERE, MIYABI
+- B2B requirements: `PARTIALLY_VERIFIED` — The January 2026 merchant terms apply to entrepreneurs. A dealer enquiry address is published. Those terms were not accepted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Merchant terms for dealers are published. A portal login was not named.
+- Product catalog: `UNVERIFIED` — Consumer categories are published. A dealer price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Shipment to another place at the buyer's cost is allowed. An end-customer programme was not named.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Delivery is DAP Incoterms 2020 unless otherwise agreed. No Buzzard lane was agreed.
+- Contact: https://www.zwilling.com/de/merchant-terms.html
+- Sources: https://www.zwilling.com/de/imprint.html, https://www.zwilling.com/de/merchant-terms.html, https://www.zwilling.com/de/, the 2023 progress report PDF on zwilling.com
+- Open questions: Which articles are made in Solingen and which are trading goods? Is a reseller price or stock file offered? The January 2026 merchant terms were not accepted.
+
+## sup-061 — TRIXIE Heimtierbedarf GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `true`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: TRIXIE states in-house design and supply of about 6,000 items to more than 8,500 specialist shops from Tarp. The 2025 sustainability report says the products are predominantly sourced from Asia. Own factory production was not stated. No data feed was named.
+- Website: https://www.trixie.de/de/
+- Headquarters: Industriestraße 32, 24963 Tarp, Germany
+- Country: Germany
+- Catalog mains: `cat-06`
+- Product range: Non-food pet accessories for dogs, cats, small animals, birds, and reptiles. Supplementary feed and single feed named in the 2025 report are outside this candidate.
+- Brands named by the source: TRIXIE
+- B2B requirements: `PARTIALLY_VERIFIED` — The company describes itself as a wholesaler and publishes a dealer application. Account terms were not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A dealer application is published. The form was not submitted.
+- Product catalog: `PARTIALLY_VERIFIED` — About 6,000 articles are stated. A downloadable reseller file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated. A consumer shop is not a dropshipping programme.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Field service in several European countries is described. Buzzard shipping terms were not stated.
+- Contact: https://www.trixie.de/de/kontakt
+- Sources: https://www.trixie.de/en/about, https://www.trixie.de/de/, https://www.trixie.de/de/kontakt, the 2025 sustainability report PDF on trixie.de
+- Open questions: Own manufacture of the physical goods was not stated. Is a reseller price or stock file offered? Pet-food lines stay outside this candidate.

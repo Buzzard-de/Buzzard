@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 59,
+    "candidates": 61,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 59,
+    "PARTIALLY_VERIFIED": 61,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -6116,6 +6116,212 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "Reckmann states that furling systems, hydraulics, and shading systems are developed and made in Germany. The partner page is a service network. Direct ordering terms were not published, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-060",
+      "legalName": "ZWILLING J.A. Henckels Europa GmbH",
+      "tradingGroup": "ZWILLING J.A. Henckels AG",
+      "website": "https://www.zwilling.com/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Grünewalder Strasse 14-22, 42657 Solingen, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-10",
+        "cat-24"
+      ],
+      "productRanges": [
+        "Knives the company states are still produced in Solingen, plus cookware, cutlery, and kitchen tools. The 2023 progress report says the assortment is also supplemented by trading goods, mainly from Asia."
+      ],
+      "brands": [
+        "ZWILLING",
+        "STAUB",
+        "BALLARINI",
+        "DEMEYERE",
+        "MIYABI"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The January 2026 merchant terms of ZWILLING J.A. Henckels Europa GmbH apply to entrepreneurs. A dealer enquiry address is published. Those terms were not accepted, and the steps after the enquiry were not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "The terms allow shipment to another place at the buyer's cost. An end-customer dropshipping programme was not named."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Consumer categories are published. A dealer price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Merchant terms for dealers are published, and dealer enquiries are invited. A portal login was not named."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Unless otherwise agreed, delivery is DAP Incoterms 2020 to the agreed place. Risk passes when the goods are handed to the carrier at the Solingen goods exit. No Buzzard lane was agreed."
+      },
+      "contactUrl": "https://www.zwilling.com/de/merchant-terms.html",
+      "sourceUrls": [
+        "https://www.zwilling.com/de/imprint.html",
+        "https://www.zwilling.com/de/merchant-terms.html",
+        "https://www.zwilling.com/de/",
+        "https://www.zwilling.com/on/demandware.static/-/Sites-zwilling-de-Library/default/dwfe7c0a39/images/content-article/about-us/sustainability-report/ZWILLING_NHB_2023.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which articles are made in Solingen and which are trading goods?",
+        "Is a reseller price or stock file offered?",
+        "The January 2026 merchant terms were not accepted."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.zwilling.com/de/imprint.html",
+          "https://www.zwilling.com/de/merchant-terms.html",
+          "https://www.zwilling.com/de/",
+          "https://www.zwilling.com/on/demandware.static/-/Sites-zwilling-de-Library/default/dwfe7c0a39/images/content-article/about-us/sustainability-report/ZWILLING_NHB_2023.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "The German shop states that ZWILLING knives are still produced in Solingen. The merchant terms of Europa GmbH cover sales to entrepreneurs and also say the goods may be manufactured by ZWILLING or bought from suppliers. The 2023 progress report states own production sites and trading goods. No product-data file was named."
+      }
+    },
+    {
+      "id": "sup-061",
+      "legalName": "TRIXIE Heimtierbedarf GmbH & Co. KG",
+      "tradingGroup": "TRIXIE",
+      "website": "https://www.trixie.de/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Industriestraße 32, 24963 Tarp, Germany",
+      "supplierTypes": [
+        "WHOLESALE_B2B",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-06"
+      ],
+      "productRanges": [
+        "Non-food pet accessories for dogs, cats, small animals, birds, and reptiles, supplied to specialist shops. Supplementary feed and single feed named in the 2025 report are outside this candidate."
+      ],
+      "brands": [
+        "TRIXIE"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company describes itself as a wholesaler and publishes a dealer application. Account terms were not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated. A consumer shop for Germany, opened in 2025, is not a dropshipping programme."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states about 6,000 articles for dogs, cats, birds, small animals, and reptiles. A downloadable reseller file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A dealer application is published. The form was not submitted."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Field service in several European countries is described. Buzzard shipping terms were not stated."
+      },
+      "contactUrl": "https://www.trixie.de/de/kontakt",
+      "sourceUrls": [
+        "https://www.trixie.de/en/about",
+        "https://www.trixie.de/de/",
+        "https://www.trixie.de/de/kontakt",
+        "https://cdn.trixie.de/cms/cms/unternehmen/nachhaltigkeit/Nachhaltigkeitsbericht%202025_TRIXIE_DE.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Own manufacture of the physical goods was not stated. The 2025 report says products are predominantly sourced from Asia.",
+        "Is a reseller price or stock file offered?",
+        "Pet-food lines stay outside this candidate."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.trixie.de/en/about",
+          "https://www.trixie.de/de/",
+          "https://www.trixie.de/de/kontakt",
+          "https://cdn.trixie.de/cms/cms/unternehmen/nachhaltigkeit/Nachhaltigkeitsbericht%202025_TRIXIE_DE.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "TRIXIE states in-house design and supply of about 6,000 items to more than 8,500 specialist shops from Tarp. The 2025 sustainability report says the products are predominantly sourced from Asia. Own factory production was not stated, so the manufacturer flag stays unknown. No data feed was named."
       }
     }
   ],

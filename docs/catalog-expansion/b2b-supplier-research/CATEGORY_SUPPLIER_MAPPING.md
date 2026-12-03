@@ -11,11 +11,11 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-03 | Cleaning | sup-004 Lyreco, sup-005 RAJA, sup-010 Kärcher, sup-017 Henkel |
 | cat-04 | Office, school, and stationery | sup-004 Lyreco, sup-005 RAJA, sup-044 STAEDTLER |
 | cat-05 | Automotive | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL |
-| cat-06 | Pets | sup-023 Vitakraft |
+| cat-06 | Pets | sup-023 Vitakraft, sup-061 TRIXIE |
 | cat-07 | Garden | sup-009 Bosch, sup-019 STIHL, sup-051 Landgard |
 | cat-08 | Workwear and safety | sup-002 Hoffmann, sup-004 Lyreco, sup-005 RAJA, sup-012 uvex, sup-038 Strauss, sup-039 MASCOT |
 | cat-09 | Tools and workshop | sup-001 Würth, sup-002 Hoffmann, sup-009 Bosch, sup-022 KNIPEX |
-| cat-10 | Household goods | sup-040 Leifheit |
+| cat-10 | Household goods | sup-040 Leifheit, sup-060 ZWILLING |
 | cat-11 | Furniture | sup-004 Lyreco, sup-005 RAJA, sup-028 JAB ANSTOETZ |
 | cat-12 | Electronics | sup-006 TD SYNNEX, sup-007 ALSO |
 | cat-13 | Appliances | sup-009 Bosch, sup-010 Kärcher, sup-011 BSH |
@@ -29,7 +29,7 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-21 | Construction and DIY | sup-001 Würth, sup-008 BayWa, sup-017 Henkel |
 | cat-22 | Lighting | sup-033 ERCO, sup-034 TRILUX, sup-042 Adam Hall |
 | cat-23 | Sanitary and plumbing | sup-035 Geberit, sup-036 Hansgrohe, sup-037 Viega |
-| cat-24 | Kitchen | sup-011 BSH, sup-021 RATIONAL, sup-036 Hansgrohe |
+| cat-24 | Kitchen | sup-011 BSH, sup-021 RATIONAL, sup-036 Hansgrohe, sup-060 ZWILLING |
 | cat-25 | Food | sup-008 BayWa, sup-013 METRO |
 | cat-26 | Pet food | sup-008 BayWa, sup-023 Vitakraft |
 | cat-27 | Health and wellbeing, non-medicine lines only | sup-048 Beurer |

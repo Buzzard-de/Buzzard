@@ -22,5 +22,9 @@ Proposal research only. No supplier is connected.
 - `LIBRI_APPROVAL_DECISION.md` — decision pending, approver not assigned
 - `LIBRI_DOCUMENT_REQUEST_DRAFT.md` — unsent German draft
 - `BEHNCKE_DATANORM_QUESTIONS.md` — questions only, not a contact approval
+- `BATCH_11_REPORT.md` — portfolio gaps, two new candidates, and the internal foundation
+- `SUPPLIER_DATA_CAPABILITY_MATRIX.md` — documented, unknown, or not available data capabilities
+- `SUBCATEGORY_COVERAGE_GAPS.md` — leaves and weak competition under the covered mains
+- `SUPPLIER_INTEGRATION_FOUNDATION_STATUS.md` — existing code path, with no adapter added
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

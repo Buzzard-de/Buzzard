@@ -15,7 +15,7 @@ The commercial list below is the earlier account question. The integration rank 
 7. FALLER — documented business terms. No feed.
 8. VAUDE — documented DACH dealer portal. No price file.
 
-The next step is a person's choice of APPROVED or REJECTED in `LIBRI_APPROVAL_DECISION.md`. The decision is pending, and the approver is not assigned. APPROVED would still not send `LIBRI_DOCUMENT_REQUEST_DRAFT.md`. A separate send permission is required. BEHNCKE questions stay unapproved and are not part of the Libri decision.
+The next step is a person's choice of APPROVED or REJECTED in `LIBRI_APPROVAL_DECISION.md`. The decision is pending, and the approver is not assigned. APPROVED would still not send `LIBRI_DOCUMENT_REQUEST_DRAFT.md`. A separate send permission is required. BEHNCKE questions stay unapproved and are not part of the Libri decision. Batch 11 continued research without that approval. ZWILLING and TRIXIE are candidates only.
 
 The sections under this one remain the earlier research roadmap. They are not a connection order.
 

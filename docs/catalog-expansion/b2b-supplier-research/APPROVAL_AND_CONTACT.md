@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 59 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
+All 61 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -63,5 +63,7 @@ All 59 candidates need a person before Buzzard contacts them or treats them as a
 | sup-057 | Gerolsteiner Brunnen GmbH & Co. KG | Bottling is public. Do not request a trade account. Alcohol and Heilwasser stay out of scope. |
 | sup-058 | Montblanc-Simplo GmbH | Manufacture and boutiques are public. Do not request a trade account. Authenticity is not approved. |
 | sup-059 | Reckmann Yacht Equipment GmbH | Manufacture and a service network are public. Do not request a quote. Life jackets, fuel, and radios stay out of scope. |
+| sup-060 | ZWILLING J.A. Henckels Europa GmbH | Merchant terms are public. Do not accept them and do not request an account. |
+| sup-061 | TRIXIE Heimtierbedarf GmbH & Co. KG | Wholesale supply is public. Do not submit the dealer form. Pet-food lines stay out of scope. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

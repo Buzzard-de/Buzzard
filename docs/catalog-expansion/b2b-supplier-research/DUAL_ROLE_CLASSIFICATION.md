@@ -63,6 +63,8 @@ Reassessment date: 3 December 2026 (Europe/Berlin). Batch 7 added five candidate
 | sup-057 | Gerolsteiner Brunnen GmbH & Co. KG | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | sup-058 | Montblanc-Simplo GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | true | unknown | unknown | unknown |
 | sup-059 | Reckmann Yacht Equipment GmbH | MANUFACTURER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-060 | ZWILLING J.A. Henckels Europa GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
+| sup-061 | TRIXIE Heimtierbedarf GmbH & Co. KG | DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | unknown | true | unknown | unknown | true | true | unknown | unknown |
 
 ## How to read the table
 

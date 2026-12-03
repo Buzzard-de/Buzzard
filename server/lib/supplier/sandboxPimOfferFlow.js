@@ -1,0 +1,291 @@
+/**
+ * Sandbox offer import. Writes only to a caller-supplied isolated database.
+ * Does not call supplierImportPipeline or pim/importPipeline.runPipeline.
+ * Those modules share the live catalog connection. runPipeline inserts stage
+ * rows before it honors dry-run, so this file keeps productionPipelinesInvoked false.
+ */
+const crypto = require("crypto");
+
+const PRICE_BASIS = new Set(["NET", "GROSS", "UNKNOWN"]);
+
+function fail(code, extra = {}) {
+  const error = new Error(code);
+  error.code = code;
+  Object.assign(error, extra);
+  return error;
+}
+
+function correlationId(supplierId, idempotencyKey) {
+  const hash = crypto.createHash("sha256").update(`${supplierId}|${idempotencyKey}`).digest("hex").slice(0, 16);
+  return `sandbox_${supplierId || "unknown"}_${hash}`;
+}
+
+function normalizeOffer(raw) {
+  const hasPurchase = raw.purchaseAmount != null || raw.purchase_amount != null || raw.supplier_price != null;
+  let purchaseAmount = null;
+  let purchaseCurrency = null;
+  if (hasPurchase) {
+    const source = raw.supplier_price != null ? raw.supplier_price : null;
+    purchaseAmount = raw.purchaseAmount ?? raw.purchase_amount ?? (source && typeof source === "object" ? source.amount : source);
+    purchaseCurrency = raw.purchaseCurrency ?? raw.purchase_currency ?? (source && typeof source === "object" ? source.currency : null);
+  }
+  if (hasPurchase) {
+    if (typeof purchaseAmount !== "number" || !Number.isFinite(purchaseAmount) || purchaseAmount < 0) {
+      throw fail("invalid_price");
+    }
+  }
+  if (purchaseCurrency != null) {
+    purchaseCurrency = String(purchaseCurrency).trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(purchaseCurrency)) throw fail("invalid_currency");
+  }
+  const priceBasis = raw.priceBasis || raw.price_basis || "UNKNOWN";
+  if (!PRICE_BASIS.has(priceBasis)) throw fail("invalid_price_basis");
+  return {
+    supplierSku: raw.supplierSku || raw.supplier_sku || null,
+    ean: raw.ean || raw.ean_gtin || null,
+    brand: raw.brand || null,
+    mpn: raw.mpn || null,
+    name: raw.name || raw.title || null,
+    purchaseAmount,
+    purchaseCurrency,
+    priceBasis,
+    recommendedAmount: raw.recommendedAmount ?? raw.recommended_amount ?? null,
+    recommendedCurrency: raw.recommendedCurrency || raw.recommended_currency || null,
+    vatStatus: raw.vatStatus || "UNKNOWN",
+    vatRate: raw.vatRate,
+  };
+}
+
+function matchOffer(db, supplierId, normalized) {
+  if (!normalized.supplierSku && !normalized.ean && !(normalized.brand && normalized.mpn)) {
+    return { ok: false, code: "missing_identifier", review: true };
+  }
+  const offer = normalized.supplierSku
+    ? db.prepare("SELECT * FROM supplier_offers WHERE supplier_id = ? AND supplier_sku = ?").get(supplierId, normalized.supplierSku)
+    : null;
+  const byEan = normalized.ean
+    ? db.prepare("SELECT id, sku, ean, price, currency FROM pim_core_products WHERE ean = ?").get(normalized.ean)
+    : null;
+  if (offer && byEan && offer.product_id && offer.product_id !== byEan.id) {
+    return { ok: false, code: "conflicting_identifiers" };
+  }
+  if (offer) return { ok: true, by: "supplier_sku", productId: offer.product_id, offer };
+  if (byEan) return { ok: true, by: "ean", productId: byEan.id, product: byEan };
+  if (normalized.brand && normalized.mpn) {
+    const candidates = db.prepare(
+      "SELECT id, sku FROM pim_core_products WHERE manufacturer = ? AND mpn = ?"
+    ).all(normalized.brand, normalized.mpn);
+    return { ok: false, code: "candidate_brand_mpn", review: true, candidates };
+  }
+  return { ok: false, code: "unmatched", review: true };
+}
+
+function classifySupplier(supplierId, options) {
+  const research = new Set(options.researchSupplierIds || []);
+  const live = new Set(options.knownLiveSupplierIds || []);
+  const authorized = new Set(options.authorizedSupplierIds || []);
+  if (research.has(supplierId) || /^sup-\d{3}$/.test(String(supplierId || ""))) {
+    return "research_supplier_rejected";
+  }
+  if (live.has(supplierId) && !authorized.has(supplierId)) return "supplier_not_authorized";
+  if (!authorized.has(supplierId)) return "unknown_supplier";
+  return null;
+}
+
+function insertAudit(db, row) {
+  db.prepare(`
+    INSERT INTO sandbox_import_audit(
+      id, correlation_id, idempotency_key, supplier_id, result, detail_json, created_at
+    ) VALUES (?,?,?,?,?,?,?)
+  `).run(
+    `aud_${crypto.randomBytes(6).toString("hex")}`,
+    row.correlationId,
+    row.idempotencyKey || null,
+    row.supplierId || null,
+    row.result,
+    JSON.stringify(row.detail || {}),
+    new Date().toISOString()
+  );
+}
+
+function runSandboxOfferImport(db, options) {
+  if (options.sandboxAuthorization !== true) {
+    return {
+      ok: false,
+      error: "sandbox_authorization_required",
+      persisted: false,
+      productionPipelinesInvoked: false,
+    };
+  }
+  const supplierError = classifySupplier(options.supplierId, options);
+  if (supplierError) {
+    return { ok: false, error: supplierError, persisted: false, productionPipelinesInvoked: false };
+  }
+  if (!options.idempotencyKey) {
+    return { ok: false, error: "idempotency_key_required", persisted: false, productionPipelinesInvoked: false };
+  }
+
+  const existing = db.prepare("SELECT result_json FROM sandbox_idempotency WHERE idempotency_key = ?").get(options.idempotencyKey);
+  if (existing) {
+    return { ...JSON.parse(existing.result_json), idempotent: true, productionPipelinesInvoked: false };
+  }
+
+  const correlation = correlationId(options.supplierId, options.idempotencyKey);
+  const raw = options.record || {};
+  if (raw.simulateFailure) {
+    insertAudit(db, {
+      correlationId: correlation,
+      idempotencyKey: options.idempotencyKey,
+      supplierId: options.supplierId,
+      result: "import_failed",
+      detail: { recovered: false },
+    });
+    return {
+      ok: false,
+      error: "import_failed",
+      correlationId: correlation,
+      persisted: false,
+      productionPipelinesInvoked: false,
+    };
+  }
+
+  let result;
+  const apply = db.transaction(() => {
+    const shelfBefore = db.prepare("SELECT id, price, currency, purchase_price FROM pim_core_products").all();
+    const normalized = normalizeOffer(raw);
+    const stageId = `stg_${crypto.randomBytes(6).toString("hex")}`;
+    db.prepare(`
+      INSERT INTO sandbox_offer_stage(id, idempotency_key, payload_json, status, created_at)
+      VALUES (?,?,?,?,?)
+    `).run(stageId, options.idempotencyKey, JSON.stringify(normalized), "VALIDATING", new Date().toISOString());
+
+    const matched = matchOffer(db, options.supplierId, normalized);
+    if (!matched.ok) {
+      db.prepare("UPDATE sandbox_offer_stage SET status = ? WHERE id = ?").run("REVIEW", stageId);
+      insertAudit(db, {
+        correlationId: correlation,
+        idempotencyKey: options.idempotencyKey,
+        supplierId: options.supplierId,
+        result: matched.code,
+        detail: { review: matched.review === true, candidates: matched.candidates || [] },
+      });
+      result = {
+        ok: false,
+        error: matched.code,
+        review: matched.review === true,
+        correlationId: correlation,
+        persisted: false,
+        candidates: matched.candidates || [],
+      };
+      return;
+    }
+
+    const product = db.prepare("SELECT id, price, currency FROM pim_core_products WHERE id = ?").get(matched.productId);
+    const currencyMismatch = Boolean(
+      normalized.purchaseCurrency && product.currency && normalized.purchaseCurrency !== product.currency
+    );
+    const offerId = matched.offer?.id || `off_${crypto.randomBytes(6).toString("hex")}`;
+    if (matched.offer) {
+      db.prepare(`
+        UPDATE supplier_offers
+        SET purchase_amount = ?, purchase_currency = ?, price_basis = ?,
+            recommended_amount = ?, recommended_currency = ?, source = ?, recorded_at = ?, offer_status = 'STAGED'
+        WHERE id = ?
+      `).run(
+        normalized.purchaseAmount,
+        normalized.purchaseCurrency,
+        normalized.priceBasis,
+        normalized.recommendedAmount,
+        normalized.recommendedCurrency,
+        options.source || "sandbox",
+        new Date().toISOString(),
+        offerId
+      );
+    } else {
+      db.prepare(`
+        INSERT INTO supplier_offers(
+          id, product_id, supplier_id, supplier_sku, purchase_amount, purchase_currency, price_basis,
+          recommended_amount, recommended_currency, source, recorded_at, offer_status
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?, 'STAGED')
+      `).run(
+        offerId,
+        matched.productId,
+        options.supplierId,
+        normalized.supplierSku,
+        normalized.purchaseAmount,
+        normalized.purchaseCurrency,
+        normalized.priceBasis,
+        normalized.recommendedAmount,
+        normalized.recommendedCurrency,
+        options.source || "sandbox",
+        new Date().toISOString()
+      );
+    }
+    db.prepare("UPDATE sandbox_offer_stage SET status = ? WHERE id = ?").run("STAGED", stageId);
+    const shelfAfter = db.prepare("SELECT id, price, currency, purchase_price FROM pim_core_products").all();
+    if (JSON.stringify(shelfBefore) !== JSON.stringify(shelfAfter)) {
+      throw fail("shelf_price_changed");
+    }
+    insertAudit(db, {
+      correlationId: correlation,
+      idempotencyKey: options.idempotencyKey,
+      supplierId: options.supplierId,
+      result: "staged",
+      detail: { offerId, by: matched.by, currencyMismatch },
+    });
+    result = {
+      ok: true,
+      correlationId: correlation,
+      persisted: true,
+      live: false,
+      offerId,
+      productId: matched.productId,
+      matchedBy: matched.by,
+      currencyMismatch,
+      shelfPrice: product.price,
+    };
+  });
+
+  try {
+    apply();
+  } catch (error) {
+    return {
+      ok: false,
+      error: error.code || "import_failed",
+      correlationId: correlation,
+      persisted: false,
+      productionPipelinesInvoked: false,
+    };
+  }
+
+  db.prepare(`
+    INSERT INTO sandbox_idempotency(idempotency_key, result_json, created_at) VALUES (?,?,?)
+  `).run(options.idempotencyKey, JSON.stringify(result), new Date().toISOString());
+  return { ...result, idempotent: false, productionPipelinesInvoked: false };
+}
+
+function insertShelfProduct(db, product) {
+  db.prepare(`
+    INSERT INTO pim_core_products(
+      id, sku, ean, gtin, mpn, manufacturer, title, price, currency, purchase_price
+    ) VALUES (?,?,?,?,?,?,?,?,?,?)
+  `).run(
+    product.id,
+    product.sku,
+    product.ean || null,
+    product.gtin || null,
+    product.mpn || null,
+    product.manufacturer || null,
+    product.title || product.sku,
+    product.price,
+    product.currency || "EUR",
+    product.purchasePrice === undefined ? null : product.purchasePrice
+  );
+}
+
+module.exports = {
+  normalizeOffer,
+  matchOffer,
+  runSandboxOfferImport,
+  insertShelfProduct,
+};

@@ -70,5 +70,11 @@ Proposal research only. No supplier is connected.
 - `VAT_END_TO_END_FLOW.md` — target VAT behavior and the call sites left unchanged
 - `SUPPLIER_TO_PIM_DATA_FLOW.md` — existing entry points and the missing call
 - `PRODUCT_MATCHING_AND_DUPLICATE_SAFETY.md` — identifier precedence, names are not a match
+- `BATCH_19_REPORT.md` — isolated offer and VAT tables, live migration not run, Phase 9 not complete
+- `SUPPLIER_OFFERS_IMPLEMENTATION.md` — offer columns in the memory schema
+- `MARKET_PRICES_IMPLEMENTATION.md` — market VAT rules in the memory schema
+- `VAT_OVERRIDE_AUDIT_MODEL.md` — override row and the production VAT paths left unchanged
+- `PRODUCT_CORE_COMPATIBILITY_REPORT.md` — shelf price preserved, `createProduct` not called
+- `SUPPLIER_PIM_SANDBOX_INTEGRATION.md` — sandbox flow and the reason `runPipeline` stays uncalled
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

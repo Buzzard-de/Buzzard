@@ -16,7 +16,9 @@ Research date: 3 December 2026 (Europe/Berlin). Phase 9 is not complete.
 | No research credential | No account was opened. |
 | No research adapter | `sup-001` through `sup-085` are outside the live registry. |
 | Sales lock | `canConnectLive` is false and supplier orders stay blocked. |
-| Supplier entry does not persist | `supplierImportPipeline.js` does not call the PIM pipeline. Calling it now would still write one shelf price and would ignore the unused `purchase_price` column. |
+| Startup migration cannot be used yet | `db.js` runs migrations on import against the live catalog file. Batch 19 left the new tables out of that file. The isolated applier refuses `server/data/buzzard.db`. |
+| PIM dry-run still writes | `pim/importPipeline.js` `runPipeline` calls `logStage` before returning, including on dry-run. The sandbox does not call it. |
+| Supplier entry does not persist | `supplierImportPipeline.js` does not call the PIM pipeline. The Batch 19 orchestrator writes only a memory database and keeps `productionPipelinesInvoked` false. |
 | Adapter gaps | Cancellation, shipment fetch, and rate limits are not on the base class. |
 | Human acceptance | No person has accepted a fixture for a named supplier. |
 | Live authorization | No separate authorization exists. |

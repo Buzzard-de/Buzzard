@@ -48,6 +48,10 @@ Batch 16 evidence:
 - Order submission throws while sales are off.
 - Research tests do not open a supplier socket.
 
+## Batch 18 record
+
+These rows record Batch 18. The Batch 19 tracker below is the current status.
+
 ## Batch 18 tracker
 
 These rows are separate. A yes on a document row does not complete the rows below it.
@@ -66,6 +70,24 @@ These rows are separate. A yes on a document row does not complete the rows belo
 | Human acceptance | No | No person accepted a fixture. |
 | Live operation authorization | No | `canConnectLive` stays false. |
 
-Zero of the 13 supplier checklist lines are evidenced for any candidate. Phase 9 completion is 0 percent. Two of these eleven tracker rows are documents. The other nine are open.
+Zero of the 13 supplier checklist lines are evidenced for any candidate. Phase 9 completion is 0 percent. Two of these eleven tracker rows were documents at Batch 18.
+
+## Batch 19 tracker
+
+Isolated evidence is not a connected supplier.
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Data model implemented | Isolated only | `isolatedOfferSchema.js` creates the tables in a memory database. `db.js` does not reference them. |
+| Migration tested in isolation | Yes, memory only | Apply, mismatch, checksum, and rollback tests passed. The live file was not migrated. |
+| Product Core compatibility tested | Source and fixture | `createProduct` was not called. The fixture shelf price stayed 49. |
+| Supplier-to-PIM sandbox flow tested | Isolated orchestrator | `sandboxPimOfferFlow.js`. `runPipeline` was not called. |
+| Real supplier-specific file tested | No | Libri TXT versus CSV is unresolved. BEHNCKE columns are unpublished. |
+| Commercial approval | No | Libri remains `PENDING HUMAN APPROVAL`. |
+| Credentials authorized | No | No account was opened. |
+| Human acceptance | No | No person accepted a fixture. |
+| Live authorization | No | `canConnectLive` stays false. |
+
+Four of these nine rows have isolated evidence. Five are open. Phase 9 completion remains 0 percent.
 
 Phase 9 is not complete.

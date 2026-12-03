@@ -55,5 +55,13 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_ADAPTER_ARCHITECTURE.md` — dry-run registry and the blocked order path
 - `PHASE_9_ACCEPTANCE_CRITERIA.md` — checklist, none of it met
 - `SUPPLIER_TECHNICAL_GAP_MATRIX.md` — ten companies, all externally blocked
+- `BATCH_17_REPORT.md` — VAT and price work stayed a specification, Phase 9 not complete
+- `VAT_SAFETY_IMPLEMENTATION_REPORT.md` — call sites and the patch that was not applied
+- `PRODUCT_PRICE_SEPARATION_SPEC.md` — separate price fields, no schema change
+- `SUPPLIER_IMPORT_PIPELINE_CONSOLIDATION.md` — dry-run entry stays the supplier path
+- `LIBRI_IMPLEMENTATION_SPEC.md` — ONIX and inventory boundaries, TXT versus CSV unresolved
+- `SUPPLIER_ADAPTER_CONTRACT.md` — existing methods and the methods that were not added
+- `PHASE_9_EXECUTABLE_ACCEPTANCE_TESTS.md` — how to read the sandbox test
+- `PHASE_9_REMAINING_BLOCKERS.md` — open lines, Phase 9 not complete
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

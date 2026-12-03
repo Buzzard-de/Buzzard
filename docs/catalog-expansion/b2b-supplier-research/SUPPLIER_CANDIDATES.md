@@ -1583,3 +1583,354 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://www.trixie.de/de/kontakt
 - Sources: https://www.trixie.de/en/about, https://www.trixie.de/de/, https://www.trixie.de/de/kontakt, the 2025 sustainability report PDF on trixie.de
 - Open questions: Own manufacture of the physical goods was not stated. Is a reseller price or stock file offered? Pet-food lines stay outside this candidate.
+
+## sup-062 — Sterntaler GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Sterntaler states production capacity beyond the Dornburg site, a dealer shop, and specialist-retail customers. No product-data file was named.
+- Website: https://www.sterntaler.com/
+- Headquarters: Werkstrasse 6-8, 65599 Dornburg-Dorndorf, Germany
+- Country: Germany
+- Catalog mains: `cat-01`, `cat-17`
+- Product range: Baby and toddler clothing, hosiery, headwear, and baby shoes. The company history states its own collections and production capacity in Dornburg-Dorndorf, Czechia, and Asia.
+- Brands named by the source: Sterntaler
+- B2B requirements: `PARTIALLY_VERIFIED` — The company history states more than 1,000 specialist-retail customers in Germany and a dealer shop. Account steps were not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A dealer shop and specialist-retail customers are stated. The shop was not opened.
+- Product catalog: `UNVERIFIED` — Collections are described. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated for a Buzzard lane.
+- Contact: https://www.sterntaler.com/policies/legal-notice
+- Sources: https://www.sterntaler.com/policies/legal-notice, https://www.sterntaler.com/pages/historie, https://b2b.sterntaler.com/pages/kontakt
+- Open questions: Which articles are made in Dornburg and which are made in Czechia or Asia? Is a reseller price or stock file offered?
+
+## sup-063 — ARTDECO cosmetic GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: The imprint states that the company purpose is production and sale of cosmetic articles. A B2B site exists. No data file was named.
+- Website: https://artdeco.de/
+- Headquarters: Gaußstraße 13, 85757 Karlsfeld, Germany
+- Country: Germany
+- Catalog mains: `cat-02`
+- Product range: Cosmetic articles. The imprint states production and sale of cosmetic articles. Fragrance and oral care are not named.
+- Brands named by the source: ARTDECO
+- B2B requirements: `PARTIALLY_VERIFIED` — A B2B site of the same company is published. Portal terms were not opened and were not accepted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The B2B site identifies the same company. A dealer contract was not reviewed.
+- Product catalog: `UNVERIFIED` — Consumer ranges are published. A dealer price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://artdeco.de/policies/legal-notice
+- Sources: https://artdeco.de/policies/legal-notice, https://b2b.artdeco-group.com/impressum
+- Open questions: Which articles are made by ARTDECO and which are bought in? Is a reseller file offered?
+
+## sup-064 — Hager & Werken GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Hager & Werken states that the majority of products are now own products and that they are exported to dental wholesalers. miradent oral-care products are sold through dental practices and pharmacies. No data file was named.
+- Website: https://www.hagerwerken.de/
+- Headquarters: Ackerstraße 1, 47269 Duisburg, Germany
+- Country: Germany
+- Catalog mains: `cat-02`
+- Product range: Home-care oral and prophylaxis products under miradent. Dental surgery devices, implants, and pharmacy-only lines are outside this candidate.
+- Brands named by the source: miradent
+- B2B requirements: `PARTIALLY_VERIFIED` — The company states that own products are exported to dental wholesalers in more than 100 countries. A Buzzard account was not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Supply to dental wholesalers is stated. The account process was not opened.
+- Product catalog: `UNVERIFIED` — Product groups are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Export is stated. Buzzard lanes were not agreed.
+- Contact: https://www.hagerwerken.de/impressum/
+- Sources: https://www.hagerwerken.de/impressum/, https://www.hagerwerken.de/ueber_uns/, https://www.miradent.de/
+- Open questions: Which miradent articles are made by Hager & Werken? The company also represents selected third-party brands through Hager Pharma. Those brands are not in this candidate. Medical-device lines stay outside this candidate.
+
+## sup-065 — LIQUI MOLY GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: LIQUI MOLY states production of about 90,000 tonnes of lubricants a year in Ulm and Saarlouis, and service concepts for trade and workshops. No product-data file was named.
+- Website: https://www.liqui-moly.com/de/de/
+- Headquarters: Jerg-Wieland-Straße 4, 89081 Ulm, Germany
+- Country: Germany
+- Catalog mains: `cat-05`
+- Product range: Engine oils, transmission oils, additives, greases, and vehicle-care chemicals. The company states production in Ulm and Saarlouis.
+- Brands named by the source: LIQUI MOLY
+- B2B requirements: `PARTIALLY_VERIFIED` — The company states supply and service concepts for trade, industry, and workshops. Account steps were not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Field service for workshops and trade concepts for fuel stations are published. A portal login was not named.
+- Product catalog: `PARTIALLY_VERIFIED` — More than 4,000 articles are stated. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated for a Buzzard lane.
+- Contact: https://www.liqui-moly.com/de/de/service/impressum.html
+- Sources: https://www.liqui-moly.com/de/de/service/impressum.html, https://www.liqui-moly.com/de/de/presse/allgemeine-presseinformationen.html, https://www.liqui-moly.com/de/de/partner/geschaeftsfelder/tankstelle.html
+- Open questions: Is a reseller price or stock file offered? No order format was named.
+
+## sup-066 — TMD Friction Services GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Textar states that its brake technology is developed and manufactured by TMD Friction. Direct account terms were not published, so direct B2B stays unknown.
+- Website: https://textar.com/de/
+- Headquarters: Schlebuscher Str. 99, 51381 Leverkusen, Germany
+- Country: Germany
+- Catalog mains: `cat-05`
+- Product range: Brake pads and brake products for passenger cars and commercial vehicles under Textar. The Textar about page states that the products are developed and manufactured by TMD Friction.
+- Brands named by the source: Textar
+- B2B requirements: `PARTIALLY_VERIFIED` — A direct reseller account was not published. A workshop testimonial is not an account rule.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer programme was not opened.
+- Product catalog: `UNVERIFIED` — Vehicle coverage is described. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://textar.com/de/impressum/
+- Sources: https://textar.com/de/impressum/, https://textar.com/en/about/, https://tmdfriction.com/de/ersatzteilmarkt/textar/
+- Open questions: The selling entity on the imprint is TMD Friction Services GmbH. The manufacturing statement names TMD Friction. Direct ordering terms were not published.
+
+## sup-067 — Continental Reifen Deutschland GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Continental states that it manufactures tyres, including at Korbach, and that it supplies original equipment and the replacement market. A direct reseller account was not published.
+- Website: https://www.continental-reifen.de/
+- Headquarters: Continental-Plaza 1, 30175 Hannover, Germany
+- Country: Germany
+- Catalog mains: `cat-05`
+- Product range: Passenger-car, motorcycle, bicycle, and industrial tyres. The company states tyre plants including Korbach in Germany, and 19 plants in 16 countries.
+- Brands named by the source: Continental
+- B2B requirements: `PARTIALLY_VERIFIED` — The company states supply to original-equipment and replacement markets. An open reseller account was not published.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer locator is not recorded as a wholesale account.
+- Product catalog: `UNVERIFIED` — Product families are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM reseller file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.continental-reifen.de/legal-pages/imprint/
+- Sources: https://www.continental-reifen.de/legal-pages/imprint/, https://www.continental-tires.com/de/about/our-company/manufacturing/, https://www.continental.com/de/karriere/arbeiten-bei-continental/standorte/korbach/, https://www.continental-reifen.de/about-us/
+- Open questions: Who can buy tyres directly from Continental Reifen Deutschland GmbH? No price or stock file was named.
+
+## sup-068 — GARDENA Deutschland GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: GARDENA states that it manufactures garden irrigation and care systems and publishes dealer-portal terms for entrepreneurs. No product-data file was named.
+- Website: https://www.gardena.com/de/
+- Headquarters: Hans-Lorenser-Str. 40, 89079 Ulm, Germany
+- Country: Germany
+- Catalog mains: `cat-07`
+- Product range: Garden irrigation and garden-care systems, including the Micro-Drip system and sprinklers. The company history states that GARDENA became a manufacturer of garden watering and care systems.
+- Brands named by the source: GARDENA
+- B2B requirements: `PARTIALLY_VERIFIED` — The July 2025 dealer-portal terms apply to entrepreneurs. Those terms were not accepted. The terms say goods may be made by Gardena or bought from suppliers.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A dealer portal for entrepreneurs is published. It was not opened.
+- Product catalog: `UNVERIFIED` — Product systems are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — Delivery terms exist in the dealer conditions. No Buzzard lane was agreed.
+- Contact: https://www.gardena.com/de/c/impressum
+- Sources: https://www.gardena.com/de/c/impressum, https://www.gardena.com/de/c/ueber-gardena/ueber-uns, https://www.gardena.com/de/c/ueber-gardena/agb/agb-haendlerportal
+- Open questions: Which irrigation articles are made by Gardena and which are bought in? The dealer terms were not accepted.
+
+## sup-069 — WATERROWER | NOHRD GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: NOHRD states that its wooden fitness equipment is made in its own Nordhorn workshop. A business account was not published, so direct B2B stays unknown.
+- Website: https://www.nohrd.com/de/
+- Headquarters: Otto-Hahn-Straße 75, 48529 Nordhorn, Germany
+- Country: Germany
+- Catalog mains: `cat-14`
+- Product range: Cardio and strength fitness equipment made in the company's Nordhorn workshop. The products are described as suitable for studios, physiotherapy practices, hotels, and spas.
+- Brands named by the source: NOHRD
+- B2B requirements: `PARTIALLY_VERIFIED` — The site invites purchase in the manufacturer's online shop. A trade-account rule was not published.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer programme was not named. Suitability for studios is not an account.
+- Product catalog: `UNVERIFIED` — Product families are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.nohrd.com/de/impressum/
+- Sources: https://www.nohrd.com/de/impressum/, https://www.nohrd.com/de/manufaktur/, https://www.nohrd.com/de/ueber-uns/
+- Open questions: A consumer shop is not a trade account. Is a reseller file offered?
+
+## sup-070 — On AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: The Swiss register purpose includes manufacture of shoes. The company press states a Zurich robot line for running-shoe uppers. Direct trade terms were not published.
+- Website: https://www.on.com/
+- Headquarters: Förrlibuckstrasse 190, 8005 Zürich, Switzerland
+- Country: Switzerland
+- Catalog mains: `cat-14`, `cat-15`
+- Product range: Running shoes. The company press states a Zurich LightSpray factory that makes performance uppers. It does not state that the whole shoe is made in Zurich.
+- Brands named by the source: On
+- B2B requirements: `PARTIALLY_VERIFIED` — The published webshop terms cover customers of that shop. A reseller account was not published.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer programme was not opened.
+- Product catalog: `UNVERIFIED` — Consumer shoe ranges are published. A dealer price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.on.com/de-de/company-information
+- Sources: https://www.on.com/de-de/company-information, https://press.on-running.com/on-weiht-in-zurich-den-weltweit-ersten-lightspray-produktionsstandort-ein, https://www.shab.ch/shabforms/servlet/Search?DOCID=HR02-1005778651&EID=7
+- Open questions: The Zurich factory is described for uppers, not for every shoe. A trade account was not found.
+
+## sup-071 — Oase Outdoors ApS
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Oase Outdoors owns Robens, Outwell, and Easy Camp and states dealer relations. The detailed company page says production is in Asia, so the manufacturer flag stays unknown.
+- Website: https://www.oase-outdoors.dk/
+- Headquarters: Kornvej 9, 7323 Give, Denmark
+- Country: Denmark
+- Catalog mains: `cat-33`
+- Product range: Camping tents and outdoor equipment under Robens, Outwell, and Easy Camp. The Danish company page says products are designed in Denmark and produced in Asia.
+- Brands named by the source: Robens, Outwell, easy camp
+- B2B requirements: `PARTIALLY_VERIFIED` — The company states close relations with dealers and invites them to the Give showroom. Account steps were not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Dealer meetings at the showroom are stated. A portal was not named.
+- Product catalog: `UNVERIFIED` — Tent ranges are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.robens.de/de-de/robens/impressum
+- Sources: https://www.robens.de/de-de/robens/impressum, https://www.oase-outdoors.dk/, https://www.oase-outdoors.dk/da-dk/om-os, https://www.robens.de/de-de/ratgeber/uber-robens
+- Open questions: The English home page says the company manufactures. The Danish about page says production is in Asia. Manufacture stays unknown. No price file was named.
+
+## sup-072 — Roland Meinl Musikinstrumente GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Meinl states that it is a family-owned manufacturer and distributor of musical instruments in Gutenstetten. A trade-account page was not opened, so direct B2B stays unknown.
+- Website: https://meinl.de/de/ueber-meinl
+- Headquarters: Musik-Meinl-Straße 1, 91468 Gutenstetten, Germany
+- Country: Germany
+- Catalog mains: `cat-48`
+- Product range: Cymbals, percussion, sticks, and guitars. The company states that it is a manufacturer and seller of musical instruments.
+- Brands named by the source: Meinl, Nino, Ortega
+- B2B requirements: `PARTIALLY_VERIFIED` — A reseller account was not published on the cited pages.
+- Dealer or wholesale program: `UNVERIFIED` — A dealer programme was not opened.
+- Product catalog: `UNVERIFIED` — Brand families are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://meinl.de/de/impressum
+- Sources: https://meinl.de/de/impressum, https://meinl.de/de/ueber-meinl
+- Open questions: Direct ordering terms were not published. Which instruments are made in Gutenstetten?
+
+## sup-073 — MOBOTIX AG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: MOBOTIX states hand assembly in Langmeil and a partner programme with reseller discounts. Distribution also runs through specialist dealers and electrical wholesale. No product-data file was named.
+- Website: https://www.mobotix.com/de
+- Headquarters: Am Stundenstein 2, 67722 Winnweiler, Germany
+- Country: Germany
+- Catalog mains: `cat-12`, `cat-31`
+- Product range: IP video cameras and video systems. The company states that cameras are assembled by hand in Langmeil.
+- Brands named by the source: MOBOTIX
+- B2B requirements: `PARTIALLY_VERIFIED` — The partner programme offers reseller discounts and a partner portal. The programme was not joined.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Sales run through specialist dealers, partners, and electrical wholesale. A partner programme is published.
+- Product catalog: `UNVERIFIED` — Camera systems are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM product file was named. A partner portal is not a product feed.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.mobotix.com/de/impressum
+- Sources: https://www.mobotix.com/de/impressum, https://www.mobotix.com/de/unternehmen/jobs-karriere/produktion, https://www.mobotix.com/de/partner-programm, https://www.mobotix.com/de/partner-finden
+- Open questions: A partner programme is not a product-data feed. No price file was named.
+
+## sup-074 — Heckert Solar GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Heckert states module production in Germany, and a VDE document names the Chemnitz factory. Direct trade terms were not published.
+- Website: https://www.heckertsolar.com/
+- Headquarters: Carl-von-Bach-Str. 11, 09116 Chemnitz, Germany
+- Country: Germany
+- Catalog mains: `cat-40`
+- Product range: Crystalline solar modules. The company states module production in Chemnitz and, from 2021, in Langenwetzendorf. A VDE factory inspection names the Chemnitz site as a place of manufacture.
+- Brands named by the source: Heckert Solar, NeMo
+- B2B requirements: `PARTIALLY_VERIFIED` — A trade account was not published on the cited pages. The consumer shop is not an account.
+- Dealer or wholesale program: `UNVERIFIED` — Installers are mentioned on the shop story. Account terms were not published.
+- Product catalog: `UNVERIFIED` — Module series are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published on the cited pages.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.heckertsolar.com/impressum/
+- Sources: https://www.heckertsolar.com/impressum/, https://www.heckertsolar.com/unternehmen/ueber-uns/, https://www.heckertsolar.com/media/82/ff/3d/1741868471/VDE_FI-Zertifikat-Heckert-Solar-GmbH.pdf?ts=1741868471
+- Open questions: Direct ordering terms were not published. No price or stock file was named.

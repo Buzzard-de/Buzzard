@@ -26,5 +26,9 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_DATA_CAPABILITY_MATRIX.md` — documented, unknown, or not available data capabilities
 - `SUBCATEGORY_COVERAGE_GAPS.md` — leaves and weak competition under the covered mains
 - `SUPPLIER_INTEGRATION_FOUNDATION_STATUS.md` — existing code path, with no adapter added
+- `BATCH_12_REPORT.md` — level-2 candidates, single-supplier risk, and compatibility
+- `SINGLE_SUPPLIER_RISK_REPORT.md` — mains that still depend on one candidate
+- `SUPPLIER_QUALITY_MATRIX.md` — class, evidence quality, and commercial readiness
+- `SUPPLIER_INTEGRATION_COMPATIBILITY.md` — engine fit and the untouched VAT default
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

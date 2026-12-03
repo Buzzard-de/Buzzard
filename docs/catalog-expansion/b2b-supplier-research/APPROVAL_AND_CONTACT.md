@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 61 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
+All 74 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -65,5 +65,18 @@ All 61 candidates need a person before Buzzard contacts them or treats them as a
 | sup-059 | Reckmann Yacht Equipment GmbH | Manufacture and a service network are public. Do not request a quote. Life jackets, fuel, and radios stay out of scope. |
 | sup-060 | ZWILLING J.A. Henckels Europa GmbH | Merchant terms are public. Do not accept them and do not request an account. |
 | sup-061 | TRIXIE Heimtierbedarf GmbH & Co. KG | Wholesale supply is public. Do not submit the dealer form. Pet-food lines stay out of scope. |
+| sup-062 | Sterntaler GmbH | A dealer shop is public. Do not open it. |
+| sup-063 | ARTDECO cosmetic GmbH | A B2B site is public. Do not register. |
+| sup-064 | Hager & Werken GmbH & Co. KG | Export to dental wholesalers is public. Do not request an account. Dental devices stay out of scope. |
+| sup-065 | LIQUI MOLY GmbH | Trade and workshop supply is public. Do not request an account. |
+| sup-066 | TMD Friction Services GmbH | Brake manufacture is public. Do not request a trade account. |
+| sup-067 | Continental Reifen Deutschland GmbH | Tyre manufacture is public. Do not request a trade account. |
+| sup-068 | GARDENA Deutschland GmbH | Dealer-portal terms are public. Do not accept them. |
+| sup-069 | WATERROWER \| NOHRD GmbH | Workshop production is public. Do not place a shop order. |
+| sup-070 | On AG | A Zurich upper factory is public. Do not request a trade account. |
+| sup-071 | Oase Outdoors ApS | Dealer relations are public. Do not request a quote. |
+| sup-072 | Roland Meinl Musikinstrumente GmbH & Co. KG | Manufacture is public. Do not request a trade account. |
+| sup-073 | MOBOTIX AG | A partner programme is public. Do not join it. |
+| sup-074 | Heckert Solar GmbH | German module production is public. Do not request a trade account. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

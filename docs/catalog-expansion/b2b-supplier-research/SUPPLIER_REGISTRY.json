@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 61,
+    "candidates": 74,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 61,
+    "PARTIALLY_VERIFIED": 74,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -3636,9 +3636,10 @@
         "methods": [
           "XML",
           "ONIX",
-          "TXT"
+          "TXT",
+          "CSV"
         ],
-        "detail": "Libri documents Libri XML orders by FTP or web service, a daily ONIX catalog by FTP or web service, and an hourly Inventory Feed as a TXT file by FTP. Access uses retailer credentials. No file was downloaded."
+        "detail": "Libri documents Libri XML orders by FTP or web service, a daily ONIX catalog by FTP or web service, and an hourly Inventory Feed as a TXT file by FTP. Access uses retailer credentials. No file was downloaded. The English trader page also describes the inventory feed as a CSV file by FTP with EAN, price, stock, weight, and currency. No file was downloaded."
       },
       "stockAndPriceFeed": {
         "status": "PARTIALLY_VERIFIED",
@@ -3747,7 +3748,7 @@
           },
           "fileFormats": {
             "level": "DOCUMENTED",
-            "detail": "ONIX XML, hourly TXT, Libri XML orders, and EANCOM for shipment options and receipts are named. CSV and DATANORM are not named."
+            "detail": "ONIX XML, hourly inventory described as TXT on earlier pages and as CSV on the English trader page, Libri XML orders, and EANCOM for shipment receipts are named. DATANORM is not named. No file was downloaded."
           },
           "orderSubmission": {
             "level": "DOCUMENTED",
@@ -5109,8 +5110,8 @@
         "detail": "Cash-and-carry registration requires a trade licence showing the customer is a commercial reseller mainly in flowers and plants. Named examples include horticulture, landscaping, flower shops, garden centres, market trade, and floristry."
       },
       "dropshipping": {
-        "status": "UNVERIFIED",
-        "detail": "Not stated on the cited pages."
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A Landgard news page dated 3 September 2017 describes a dropshipping service that packs and ships an end-customer order, and a white-label shop. A live shipment was not placed. The page was not reconfirmed with Landgard."
       },
       "feedAvailability": {
         "status": "UNVERIFIED",
@@ -5171,14 +5172,14 @@
         "hasResellerFile": "unknown",
         "hasProductFeed": "unknown",
         "productFeedType": "unknown",
-        "dropshipping": "not_confirmed",
+        "dropshipping": "confirmed",
         "evidenceSources": [
           "https://www.landgard.de/de/impressum",
           "https://www.landgard.de/de/landgard",
           "https://www.landgard.de/standorte/blumen-pflanzen/cash-and-carry/zentrale-cash-carry"
         ],
         "verificationDate": "2026-12-03",
-        "verificationNotes": "Landgard eG says it markets the plants and flowers its members grow and supplies wholesale and retail trade. The cash-and-carry is operated by Landgard Blumen & Pflanzen GmbH and admits commercial resellers. Own manufacture by that company was not stated."
+        "verificationNotes": "Landgard eG says it markets the plants and flowers its members grow and supplies wholesale and retail trade. The cash-and-carry is operated by Landgard Blumen & Pflanzen GmbH and admits commercial resellers. Own manufacture by that company was not stated. A 2017 Landgard page describes dropshipping and live shop prices and availability. It is not a product-file specification."
       }
     },
     {
@@ -6322,6 +6323,1274 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "TRIXIE states in-house design and supply of about 6,000 items to more than 8,500 specialist shops from Tarp. The 2025 sustainability report says the products are predominantly sourced from Asia. Own factory production was not stated, so the manufacturer flag stays unknown. No data feed was named."
+      }
+    },
+    {
+      "id": "sup-062",
+      "legalName": "Sterntaler GmbH",
+      "tradingGroup": "Sterntaler",
+      "website": "https://www.sterntaler.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Werkstrasse 6-8, 65599 Dornburg-Dorndorf, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-01",
+        "cat-17"
+      ],
+      "productRanges": [
+        "Baby and toddler clothing, hosiery, headwear, and baby shoes. The company history states its own collections and production capacity in Dornburg-Dorndorf, Czechia, and Asia."
+      ],
+      "brands": [
+        "Sterntaler"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company history states more than 1,000 specialist-retail customers in Germany and a dealer shop. Account steps were not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Collections are described. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A dealer shop and specialist-retail customers are stated. The shop was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated for a Buzzard lane."
+      },
+      "contactUrl": "https://www.sterntaler.com/policies/legal-notice",
+      "sourceUrls": [
+        "https://www.sterntaler.com/policies/legal-notice",
+        "https://www.sterntaler.com/pages/historie",
+        "https://b2b.sterntaler.com/pages/kontakt"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which articles are made in Dornburg and which are made in Czechia or Asia?",
+        "Is a reseller price or stock file offered?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.sterntaler.com/policies/legal-notice",
+          "https://www.sterntaler.com/pages/historie",
+          "https://b2b.sterntaler.com/pages/kontakt"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Sterntaler states production capacity beyond the Dornburg site, a dealer shop, and specialist-retail customers. No product-data file was named."
+      }
+    },
+    {
+      "id": "sup-063",
+      "legalName": "ARTDECO cosmetic GmbH",
+      "tradingGroup": "ARTDECO",
+      "website": "https://artdeco.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Gaußstraße 13, 85757 Karlsfeld, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-02"
+      ],
+      "productRanges": [
+        "Cosmetic articles. The imprint states production and sale of cosmetic articles. Fragrance and oral care are not named."
+      ],
+      "brands": [
+        "ARTDECO"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A B2B site of the same company is published. Portal terms were not opened and were not accepted."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Consumer ranges are published. A dealer price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The B2B site identifies the same company. A dealer contract was not reviewed."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://artdeco.de/policies/legal-notice",
+      "sourceUrls": [
+        "https://artdeco.de/policies/legal-notice",
+        "https://b2b.artdeco-group.com/impressum"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which articles are made by ARTDECO and which are bought in?",
+        "Is a reseller file offered?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://artdeco.de/policies/legal-notice",
+          "https://b2b.artdeco-group.com/impressum"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "The imprint states that the company purpose is production and sale of cosmetic articles. A B2B site exists. No data file was named."
+      }
+    },
+    {
+      "id": "sup-064",
+      "legalName": "Hager & Werken GmbH & Co. KG",
+      "tradingGroup": "Hager & Werken",
+      "website": "https://www.hagerwerken.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Ackerstraße 1, 47269 Duisburg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-02"
+      ],
+      "productRanges": [
+        "Home-care oral and prophylaxis products under miradent. Dental surgery devices, implants, and pharmacy-only lines are outside this candidate."
+      ],
+      "brands": [
+        "miradent"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states that own products are exported to dental wholesalers in more than 100 countries. A Buzzard account was not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product groups are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Supply to dental wholesalers is stated. The account process was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Export is stated. Buzzard lanes were not agreed."
+      },
+      "contactUrl": "https://www.hagerwerken.de/impressum/",
+      "sourceUrls": [
+        "https://www.hagerwerken.de/impressum/",
+        "https://www.hagerwerken.de/ueber_uns/",
+        "https://www.miradent.de/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which miradent articles are made by Hager & Werken?",
+        "The company also represents selected third-party brands through Hager Pharma. Those brands are not in this candidate.",
+        "Medical-device lines stay outside this candidate."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.hagerwerken.de/impressum/",
+          "https://www.hagerwerken.de/ueber_uns/",
+          "https://www.miradent.de/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Hager & Werken states that the majority of products are now own products and that they are exported to dental wholesalers. miradent oral-care products are sold through dental practices and pharmacies. No data file was named."
+      }
+    },
+    {
+      "id": "sup-065",
+      "legalName": "LIQUI MOLY GmbH",
+      "tradingGroup": "LIQUI MOLY",
+      "website": "https://www.liqui-moly.com/de/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Jerg-Wieland-Straße 4, 89081 Ulm, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-05"
+      ],
+      "productRanges": [
+        "Engine oils, transmission oils, additives, greases, and vehicle-care chemicals. The company states production in Ulm and Saarlouis."
+      ],
+      "brands": [
+        "LIQUI MOLY"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states supply and service concepts for trade, industry, and workshops. Account steps were not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "More than 4,000 articles are stated. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Field service for workshops and trade concepts for fuel stations are published. A portal login was not named."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated for a Buzzard lane."
+      },
+      "contactUrl": "https://www.liqui-moly.com/de/de/service/impressum.html",
+      "sourceUrls": [
+        "https://www.liqui-moly.com/de/de/service/impressum.html",
+        "https://www.liqui-moly.com/de/de/presse/allgemeine-presseinformationen.html",
+        "https://www.liqui-moly.com/de/de/partner/geschaeftsfelder/tankstelle.html"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Is a reseller price or stock file offered?",
+        "No order format was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.liqui-moly.com/de/de/service/impressum.html",
+          "https://www.liqui-moly.com/de/de/presse/allgemeine-presseinformationen.html",
+          "https://www.liqui-moly.com/de/de/partner/geschaeftsfelder/tankstelle.html"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "LIQUI MOLY states production of about 90,000 tonnes of lubricants a year in Ulm and Saarlouis, and service concepts for trade and workshops. No product-data file was named."
+      }
+    },
+    {
+      "id": "sup-066",
+      "legalName": "TMD Friction Services GmbH",
+      "tradingGroup": "TMD Friction",
+      "website": "https://textar.com/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Schlebuscher Str. 99, 51381 Leverkusen, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-05"
+      ],
+      "productRanges": [
+        "Brake pads and brake products for passenger cars and commercial vehicles under Textar. The Textar about page states that the products are developed and manufactured by TMD Friction."
+      ],
+      "brands": [
+        "Textar"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A direct reseller account was not published. A workshop testimonial is not an account rule."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Vehicle coverage is described. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer programme was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://textar.com/de/impressum/",
+      "sourceUrls": [
+        "https://textar.com/de/impressum/",
+        "https://textar.com/en/about/",
+        "https://tmdfriction.com/de/ersatzteilmarkt/textar/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The selling entity on the imprint is TMD Friction Services GmbH. The manufacturing statement names TMD Friction.",
+        "Direct ordering terms were not published."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://textar.com/de/impressum/",
+          "https://textar.com/en/about/",
+          "https://tmdfriction.com/de/ersatzteilmarkt/textar/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Textar states that its brake technology is developed and manufactured by TMD Friction. Direct account terms were not published, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-067",
+      "legalName": "Continental Reifen Deutschland GmbH",
+      "tradingGroup": "Continental",
+      "website": "https://www.continental-reifen.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Continental-Plaza 1, 30175 Hannover, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-05"
+      ],
+      "productRanges": [
+        "Passenger-car, motorcycle, bicycle, and industrial tyres. The company states tyre plants including Korbach in Germany, and 19 plants in 16 countries."
+      ],
+      "brands": [
+        "Continental"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states supply to original-equipment and replacement markets. An open reseller account was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM reseller file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product families are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer locator is not recorded as a wholesale account."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.continental-reifen.de/legal-pages/imprint/",
+      "sourceUrls": [
+        "https://www.continental-reifen.de/legal-pages/imprint/",
+        "https://www.continental-tires.com/de/about/our-company/manufacturing/",
+        "https://www.continental.com/de/karriere/arbeiten-bei-continental/standorte/korbach/",
+        "https://www.continental-reifen.de/about-us/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Who can buy tyres directly from Continental Reifen Deutschland GmbH?",
+        "No price or stock file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.continental-reifen.de/legal-pages/imprint/",
+          "https://www.continental-tires.com/de/about/our-company/manufacturing/",
+          "https://www.continental.com/de/karriere/arbeiten-bei-continental/standorte/korbach/",
+          "https://www.continental-reifen.de/about-us/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Continental states that it manufactures tyres, including at Korbach, and that it supplies original equipment and the replacement market. A direct reseller account was not published."
+      }
+    },
+    {
+      "id": "sup-068",
+      "legalName": "GARDENA Deutschland GmbH",
+      "tradingGroup": "GARDENA",
+      "website": "https://www.gardena.com/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Hans-Lorenser-Str. 40, 89079 Ulm, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-07"
+      ],
+      "productRanges": [
+        "Garden irrigation and garden-care systems, including the Micro-Drip system and sprinklers. The company history states that GARDENA became a manufacturer of garden watering and care systems."
+      ],
+      "brands": [
+        "GARDENA"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The July 2025 dealer-portal terms apply to entrepreneurs. Those terms were not accepted. The terms say goods may be made by Gardena or bought from suppliers."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product systems are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A dealer portal for entrepreneurs is published. It was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Delivery terms exist in the dealer conditions. No Buzzard lane was agreed."
+      },
+      "contactUrl": "https://www.gardena.com/de/c/impressum",
+      "sourceUrls": [
+        "https://www.gardena.com/de/c/impressum",
+        "https://www.gardena.com/de/c/ueber-gardena/ueber-uns",
+        "https://www.gardena.com/de/c/ueber-gardena/agb/agb-haendlerportal"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which irrigation articles are made by Gardena and which are bought in?",
+        "The dealer terms were not accepted."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.gardena.com/de/c/impressum",
+          "https://www.gardena.com/de/c/ueber-gardena/ueber-uns",
+          "https://www.gardena.com/de/c/ueber-gardena/agb/agb-haendlerportal"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "GARDENA states that it manufactures garden irrigation and care systems and publishes dealer-portal terms for entrepreneurs. No product-data file was named."
+      }
+    },
+    {
+      "id": "sup-069",
+      "legalName": "WATERROWER | NOHRD GmbH",
+      "tradingGroup": "NOHRD",
+      "website": "https://www.nohrd.com/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Otto-Hahn-Straße 75, 48529 Nordhorn, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-14"
+      ],
+      "productRanges": [
+        "Cardio and strength fitness equipment made in the company's Nordhorn workshop. The products are described as suitable for studios, physiotherapy practices, hotels, and spas."
+      ],
+      "brands": [
+        "NOHRD"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The site invites purchase in the manufacturer's online shop. A trade-account rule was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product families are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer programme was not named. Suitability for studios is not an account."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.nohrd.com/de/impressum/",
+      "sourceUrls": [
+        "https://www.nohrd.com/de/impressum/",
+        "https://www.nohrd.com/de/manufaktur/",
+        "https://www.nohrd.com/de/ueber-uns/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "A consumer shop is not a trade account.",
+        "Is a reseller file offered?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.nohrd.com/de/impressum/",
+          "https://www.nohrd.com/de/manufaktur/",
+          "https://www.nohrd.com/de/ueber-uns/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "NOHRD states that its wooden fitness equipment is made in its own Nordhorn workshop. A business account was not published, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-070",
+      "legalName": "On AG",
+      "tradingGroup": "On",
+      "website": "https://www.on.com/",
+      "headquartersCountry": "Switzerland",
+      "headquarters": "Förrlibuckstrasse 190, 8005 Zürich, Switzerland",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-14",
+        "cat-15"
+      ],
+      "productRanges": [
+        "Running shoes. The company press states a Zurich LightSpray factory that makes performance uppers. It does not state that the whole shoe is made in Zurich."
+      ],
+      "brands": [
+        "On"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The published webshop terms cover customers of that shop. A reseller account was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Consumer shoe ranges are published. A dealer price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer programme was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.on.com/de-de/company-information",
+      "sourceUrls": [
+        "https://www.on.com/de-de/company-information",
+        "https://press.on-running.com/on-weiht-in-zurich-den-weltweit-ersten-lightspray-produktionsstandort-ein",
+        "https://www.shab.ch/shabforms/servlet/Search?DOCID=HR02-1005778651&EID=7"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The Zurich factory is described for uppers, not for every shoe.",
+        "A trade account was not found."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.on.com/de-de/company-information",
+          "https://press.on-running.com/on-weiht-in-zurich-den-weltweit-ersten-lightspray-produktionsstandort-ein",
+          "https://www.shab.ch/shabforms/servlet/Search?DOCID=HR02-1005778651&EID=7"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "The Swiss register purpose includes manufacture of shoes. The company press states a Zurich robot line for running-shoe uppers. Direct trade terms were not published."
+      }
+    },
+    {
+      "id": "sup-071",
+      "legalName": "Oase Outdoors ApS",
+      "tradingGroup": "Oase Outdoors",
+      "website": "https://www.oase-outdoors.dk/",
+      "headquartersCountry": "Denmark",
+      "headquarters": "Kornvej 9, 7323 Give, Denmark",
+      "supplierTypes": [
+        "BRAND_OWNER",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-33"
+      ],
+      "productRanges": [
+        "Camping tents and outdoor equipment under Robens, Outwell, and Easy Camp. The Danish company page says products are designed in Denmark and produced in Asia."
+      ],
+      "brands": [
+        "Robens",
+        "Outwell",
+        "easy camp"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states close relations with dealers and invites them to the Give showroom. Account steps were not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Tent ranges are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Dealer meetings at the showroom are stated. A portal was not named."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.robens.de/de-de/robens/impressum",
+      "sourceUrls": [
+        "https://www.robens.de/de-de/robens/impressum",
+        "https://www.oase-outdoors.dk/",
+        "https://www.oase-outdoors.dk/da-dk/om-os",
+        "https://www.robens.de/de-de/ratgeber/uber-robens"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The English home page says the company manufactures. The Danish about page says production is in Asia. Manufacture stays unknown.",
+        "No price file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.robens.de/de-de/robens/impressum",
+          "https://www.oase-outdoors.dk/",
+          "https://www.oase-outdoors.dk/da-dk/om-os",
+          "https://www.robens.de/de-de/ratgeber/uber-robens"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Oase Outdoors owns Robens, Outwell, and Easy Camp and states dealer relations. The detailed company page says production is in Asia, so the manufacturer flag stays unknown."
+      }
+    },
+    {
+      "id": "sup-072",
+      "legalName": "Roland Meinl Musikinstrumente GmbH & Co. KG",
+      "tradingGroup": "Meinl",
+      "website": "https://meinl.de/de/ueber-meinl",
+      "headquartersCountry": "Germany",
+      "headquarters": "Musik-Meinl-Straße 1, 91468 Gutenstetten, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-48"
+      ],
+      "productRanges": [
+        "Cymbals, percussion, sticks, and guitars. The company states that it is a manufacturer and seller of musical instruments."
+      ],
+      "brands": [
+        "Meinl",
+        "Nino",
+        "Ortega"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A reseller account was not published on the cited pages."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Brand families are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer programme was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://meinl.de/de/impressum",
+      "sourceUrls": [
+        "https://meinl.de/de/impressum",
+        "https://meinl.de/de/ueber-meinl"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Direct ordering terms were not published.",
+        "Which instruments are made in Gutenstetten?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://meinl.de/de/impressum",
+          "https://meinl.de/de/ueber-meinl"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Meinl states that it is a family-owned manufacturer and distributor of musical instruments in Gutenstetten. A trade-account page was not opened, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-073",
+      "legalName": "MOBOTIX AG",
+      "tradingGroup": "MOBOTIX",
+      "website": "https://www.mobotix.com/de",
+      "headquartersCountry": "Germany",
+      "headquarters": "Am Stundenstein 2, 67722 Winnweiler, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-12",
+        "cat-31"
+      ],
+      "productRanges": [
+        "IP video cameras and video systems. The company states that cameras are assembled by hand in Langmeil."
+      ],
+      "brands": [
+        "MOBOTIX"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The partner programme offers reseller discounts and a partner portal. The programme was not joined."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM product file was named. A partner portal is not a product feed."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Camera systems are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Sales run through specialist dealers, partners, and electrical wholesale. A partner programme is published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.mobotix.com/de/impressum",
+      "sourceUrls": [
+        "https://www.mobotix.com/de/impressum",
+        "https://www.mobotix.com/de/unternehmen/jobs-karriere/produktion",
+        "https://www.mobotix.com/de/partner-programm",
+        "https://www.mobotix.com/de/partner-finden"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "A partner programme is not a product-data feed.",
+        "No price file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.mobotix.com/de/impressum",
+          "https://www.mobotix.com/de/unternehmen/jobs-karriere/produktion",
+          "https://www.mobotix.com/de/partner-programm",
+          "https://www.mobotix.com/de/partner-finden"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "MOBOTIX states hand assembly in Langmeil and a partner programme with reseller discounts. Distribution also runs through specialist dealers and electrical wholesale. No product-data file was named."
+      }
+    },
+    {
+      "id": "sup-074",
+      "legalName": "Heckert Solar GmbH",
+      "tradingGroup": "Heckert Solar",
+      "website": "https://www.heckertsolar.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Carl-von-Bach-Str. 11, 09116 Chemnitz, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-40"
+      ],
+      "productRanges": [
+        "Crystalline solar modules. The company states module production in Chemnitz and, from 2021, in Langenwetzendorf. A VDE factory inspection names the Chemnitz site as a place of manufacture."
+      ],
+      "brands": [
+        "Heckert Solar",
+        "NeMo"
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A trade account was not published on the cited pages. The consumer shop is not an account."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Module series are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "Installers are mentioned on the shop story. Account terms were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.heckertsolar.com/impressum/",
+      "sourceUrls": [
+        "https://www.heckertsolar.com/impressum/",
+        "https://www.heckertsolar.com/unternehmen/ueber-uns/",
+        "https://www.heckertsolar.com/media/82/ff/3d/1741868471/VDE_FI-Zertifikat-Heckert-Solar-GmbH.pdf?ts=1741868471"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Direct ordering terms were not published.",
+        "No price or stock file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.heckertsolar.com/impressum/",
+          "https://www.heckertsolar.com/unternehmen/ueber-uns/",
+          "https://www.heckertsolar.com/media/82/ff/3d/1741868471/VDE_FI-Zertifikat-Heckert-Solar-GmbH.pdf?ts=1741868471"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Heckert states module production in Germany, and a VDE document names the Chemnitz factory. Direct trade terms were not published."
       }
     }
   ],

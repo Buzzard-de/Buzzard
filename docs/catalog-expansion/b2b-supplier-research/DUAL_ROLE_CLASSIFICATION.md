@@ -65,6 +65,19 @@ Reassessment date: 3 December 2026 (Europe/Berlin). Batch 7 added five candidate
 | sup-059 | Reckmann Yacht Equipment GmbH | MANUFACTURER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | sup-060 | ZWILLING J.A. Henckels Europa GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
 | sup-061 | TRIXIE Heimtierbedarf GmbH & Co. KG | DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | unknown | true | unknown | unknown | true | true | unknown | unknown |
+| sup-062 | Sterntaler GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | unknown | unknown | unknown |
+| sup-063 | ARTDECO cosmetic GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | unknown | unknown | unknown |
+| sup-064 | Hager & Werken GmbH & Co. KG | MANUFACTURER, DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
+| sup-065 | LIQUI MOLY GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | true | unknown | unknown |
+| sup-066 | TMD Friction Services GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-067 | Continental Reifen Deutschland GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-068 | GARDENA Deutschland GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | unknown | unknown | unknown |
+| sup-069 | WATERROWER \| NOHRD GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-070 | On AG | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-071 | Oase Outdoors ApS | DIRECT_B2B_SUPPLIER, WHOLESALER, BRAND_OWNER | unknown | true | unknown | unknown | true | unknown | unknown | unknown |
+| sup-072 | Roland Meinl Musikinstrumente GmbH & Co. KG | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-073 | MOBOTIX AG | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | unknown | unknown | unknown |
+| sup-074 | Heckert Solar GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 
 ## How to read the table
 

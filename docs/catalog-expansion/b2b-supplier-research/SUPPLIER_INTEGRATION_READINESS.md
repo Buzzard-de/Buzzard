@@ -28,7 +28,7 @@ Internal labels: `CODE_EXISTS` means a generic module is in the tree. `IMPLEMENT
 | 7 | FALLER | DOCUMENTED terms | CODE_EXISTS |
 | 8 | VAUDE | DOCUMENTED portal stock | CODE_EXISTS |
 
-The field design and the primary code path are in `BATCH_8_INTEGRATION_READINESS.md`. The unsigned Libri document request is `LIBRI_DOCUMENT_REQUEST_APPROVAL.md`. The decision is pending in `LIBRI_APPROVAL_DECISION.md`. The German draft is unsent. BEHNCKE questions, with no contact approved, are in `BEHNCKE_DATANORM_QUESTIONS.md`. Batch 11 added ZWILLING and TRIXIE to the research registry only. Neither has a documented feed, and neither was connected. The rank above is unchanged.
+The field design and the primary code path are in `BATCH_8_INTEGRATION_READINESS.md`. The unsigned Libri document request is `LIBRI_DOCUMENT_REQUEST_APPROVAL.md`. The decision is pending in `LIBRI_APPROVAL_DECISION.md`. The German draft is unsent. BEHNCKE questions, with no contact approved, are in `BEHNCKE_DATANORM_QUESTIONS.md`. Batch 11 added ZWILLING and TRIXIE to the research registry only. Neither has a documented feed, and neither was connected. Batch 12 added 13 candidates and still did not connect a feed. The rank above is unchanged.
 
 ## Not an integration
 

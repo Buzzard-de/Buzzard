@@ -1,6 +1,6 @@
 # Dual-role shortlist
 
-Research date: 3 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 11 added ZWILLING. TRIXIE sells direct to businesses and does not state its own factory, so it is not on this list. Fischer, SÖHNGEN, Gerolsteiner, Montblanc, and Reckmann manufacture, and their direct account terms were not published. None is connected. None is `VERIFIED` as a whole record.
+Research date: 3 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 12 added Sterntaler, ARTDECO, Hager & Werken, LIQUI MOLY, GARDENA, and MOBOTIX. TRIXIE and Oase Outdoors sell direct to businesses and do not have a confirmed own factory, so they are not on this list. Fischer, SÖHNGEN, Gerolsteiner, Montblanc, and Reckmann manufacture, and their direct account terms were not published. None is connected. None is `VERIFIED` as a whole record.
 
 | Id | Company | What is confirmed | What is not confirmed |
 | --- | --- | --- | --- |
@@ -20,6 +20,12 @@ Research date: 3 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-053 | BEHNCKE GmbH | Pool filters and heat exchangers made at two German sites, and a business-only shop with a trade price list. | The downloaded price list and DATANORM file. The second factory address on the company page. |
 | sup-054 | Gebr. FALLER GmbH | Model kits made in Gütenbach, distribution of 26 other brands, and business terms for entrepreneurs. | A data feed. The published business terms are dated March 2017. |
 | sup-060 | ZWILLING J.A. Henckels Europa GmbH | Knives produced in Solingen, and merchant terms for entrepreneurs. The group report also states trading goods. | A price or stock file. Which articles are bought in. The January 2026 terms were not accepted. |
+| sup-062 | Sterntaler GmbH | Baby textiles and stated production, plus a dealer shop and specialist-retail customers. | Which factory makes which article. A price file. |
+| sup-063 | ARTDECO cosmetic GmbH | The imprint states production and sale of cosmetic articles, and a B2B site exists. | Portal terms. A price file. |
+| sup-064 | Hager & Werken GmbH & Co. KG | Own dental and oral-care products exported to dental wholesalers. | A price file. Medical-device lines stay outside the candidate. |
+| sup-065 | LIQUI MOLY GmbH | Lubricant production in Ulm and Saarlouis, and supply to trade and workshops. | A price or stock file. |
+| sup-068 | GARDENA Deutschland GmbH | Garden irrigation systems and a dealer portal for entrepreneurs. | Which articles are bought in. The July 2025 terms were not accepted. |
+| sup-073 | MOBOTIX AG | Cameras assembled in Langmeil, and a partner programme with reseller discounts. | A price file. The programme was not joined. |
 
 ## Not placed on this list
 

@@ -82,6 +82,29 @@ describe("research registry stays outside the live supplier registry", () => {
     expect(source).toContain('const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;');
   });
 
+  it("keeps the catalog import VAT rewrite unchanged", () => {
+    const source = readFileSync(path.resolve("server/lib/importPipeline.js"), "utf8");
+    expect(source).toContain("vat_rate: base.vat_rate || 19");
+  });
+
+  it("keeps the three import pipelines and does not add a supplier writer", () => {
+    const catalog = readFileSync(path.resolve("server/lib/importPipeline.js"), "utf8");
+    const pim = readFileSync(path.resolve("server/lib/pim/importPipeline.js"), "utf8");
+    const supplier = readFileSync(path.resolve("server/lib/supplier/supplierImportPipeline.js"), "utf8");
+    expect(catalog).toContain("function importFromCsv");
+    expect(pim).toContain("async function runPipeline");
+    expect(supplier).toContain("livePublish: false");
+    expect(supplier).not.toContain("libri");
+  });
+
+  it("keeps BEHNCKE dropshipping unavailable", () => {
+    const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+    const behncke = registry.suppliers.find((supplier) => supplier.id === "sup-053");
+    expect(behncke.verificationStatus).toBe("PARTIALLY_VERIFIED");
+    expect(behncke.dropshipping.status).toBe("NOT_AVAILABLE");
+    expect(behncke.roleProfile.dropshipping).toBe("not_available");
+  });
+
   it("keeps the Clayton legal-form conflict explicit", () => {
     const registry = JSON.parse(readFileSync(registryPath, "utf8"));
     const clayton = registry.suppliers.find((supplier) => supplier.id === "sup-085");

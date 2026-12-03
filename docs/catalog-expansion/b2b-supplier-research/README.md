@@ -47,5 +47,13 @@ Proposal research only. No supplier is connected.
 - `VAT_SAFETY_IMPLEMENTATION_SPEC.md` — paths that assume 19, code unchanged
 - `SINGLE_SOURCE_CATEGORY_RISK.md` — eight single mains and the non-substitutable leaves
 - `SUPPLIER_LEGAL_ENTITY_REVIEW.md` — Umbreit and Clayton identity, conflict still open
+- `BATCH_16_REPORT.md` — Phase 9 readiness audit, Phase 9 not complete
+- `SUPPLIER_IMPORT_PIPELINE_AUDIT.md` — the three existing pipelines and which one to reuse
+- `LIBRI_INTEGRATION_MAPPING.md` — channel mapping, TXT versus CSV unresolved
+- `VAT_DATA_FLOW_AUDIT.md` — every path that writes or skips VAT
+- `VAT_SAFETY_TEST_PLAN.md` — tests specified and not applied
+- `SUPPLIER_ADAPTER_ARCHITECTURE.md` — dry-run registry and the blocked order path
+- `PHASE_9_ACCEPTANCE_CRITERIA.md` — checklist, none of it met
+- `SUPPLIER_TECHNICAL_GAP_MATRIX.md` — ten companies, all externally blocked
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

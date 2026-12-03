@@ -63,5 +63,12 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_ADAPTER_CONTRACT.md` — existing methods and the methods that were not added
 - `PHASE_9_EXECUTABLE_ACCEPTANCE_TESTS.md` — how to read the sandbox test
 - `PHASE_9_REMAINING_BLOCKERS.md` — open lines, Phase 9 not complete
+- `BATCH_18_REPORT.md` — price and VAT data model, no migration, Phase 9 not complete
+- `PRODUCT_CORE_SCHEMA_AUDIT.md` — read-only columns, including the unused `purchase_price`
+- `PRODUCT_PRICE_DATA_MODEL.md` — offer, market, and shelf fields
+- `DATABASE_MIGRATION_AND_ROLLBACK_PLAN.md` — additive tables, not executed
+- `VAT_END_TO_END_FLOW.md` — target VAT behavior and the call sites left unchanged
+- `SUPPLIER_TO_PIM_DATA_FLOW.md` — existing entry points and the missing call
+- `PRODUCT_MATCHING_AND_DUPLICATE_SAFETY.md` — identifier precedence, names are not a match
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

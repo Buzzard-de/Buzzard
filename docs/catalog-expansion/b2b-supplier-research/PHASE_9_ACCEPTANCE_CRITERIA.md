@@ -48,4 +48,24 @@ Batch 16 evidence:
 - Order submission throws while sales are off.
 - Research tests do not open a supplier socket.
 
+## Batch 18 tracker
+
+These rows are separate. A yes on a document row does not complete the rows below it.
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Research completed | Recorded for 85 candidates | Registry still `PARTIALLY_VERIFIED`. None `VERIFIED`. |
+| Data model designed | Document only | `PRODUCT_PRICE_DATA_MODEL.md`. Tables were not created. |
+| Code implemented | No | Production modules were not edited. |
+| Existing architecture integrated | No | The supplier entry still does not call the PIM pipeline. |
+| Unit tested | Sandbox only | `batch18PriceModel.test.mjs` is not a supplier fixture. |
+| Integration tested | No | No staging row was written. |
+| Supplier-specific evidence tested | No | Libri TXT versus CSV is unresolved. BEHNCKE columns are unpublished. |
+| Commercial approval | No | Libri remains `PENDING HUMAN APPROVAL`. |
+| Credentials authorized | No | No account was opened. |
+| Human acceptance | No | No person accepted a fixture. |
+| Live operation authorization | No | `canConnectLive` stays false. |
+
+Zero of the 13 supplier checklist lines are evidenced for any candidate. Phase 9 completion is 0 percent. Two of these eleven tracker rows are documents. The other nine are open.
+
 Phase 9 is not complete.

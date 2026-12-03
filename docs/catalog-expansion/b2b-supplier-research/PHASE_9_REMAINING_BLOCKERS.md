@@ -2,6 +2,8 @@
 
 Research date: 3 December 2026 (Europe/Berlin). Phase 9 is not complete.
 
+Batch 24 closed the isolated sandbox engineering. It did not close supplier connection. The rows below stay open.
+
 | Blocker | Evidence |
 | --- | --- |
 | VAT still defaults to 19 | `productValidator.js` and `importPipeline.js` were not changed. An omitted rate becomes 19. A stored 0 becomes 19 on catalog import. |

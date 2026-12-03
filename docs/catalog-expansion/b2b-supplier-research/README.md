@@ -94,5 +94,7 @@ Proposal research only. No supplier is connected.
 - `SQLITE_BUSY_RETRY_POLICY_AUDIT.md` — five attempts, 400 ms of pauses, no duplicate row
 - `BATCH_23_REPORT.md` — lock code, commit-hook limit, and the Batch 24 checklist
 - `PHASE_9_FINAL_TECHNICAL_AUDIT.md` — the 15 gates, none verified for a named supplier
+- `BATCH_24_REPORT.md` — final regression, production read, and outcome A
+- `PHASE_10_HANDOFF.md` — what later work may do without a supplier credential
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

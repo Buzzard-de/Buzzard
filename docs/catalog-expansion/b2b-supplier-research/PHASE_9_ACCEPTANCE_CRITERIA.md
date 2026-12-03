@@ -182,4 +182,20 @@ Phase 9 completion remains 0 percent.
 
 Phase 9 completion remains 0 percent.
 
+## Batch 24 decision
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Regression | Passed | 9 files, 63 tests, 0 failed, 0 skipped |
+| Live catalog | Untouched | No sandbox tables. 1 PIM product. 26 legacy products |
+| Busy retry | Unchanged | Separate process returns `SQLITE_BUSY`. Default stays 5. `SQLITE_LOCKED` is not retried |
+| Offer identity | Unchanged | A different amount without `updateOffer` is rejected |
+| Commit `fsync` crash | Not tested | Not reproduced |
+| 15 supplier gates | None `VERIFIED` | Gate 8 stays `PARTIALLY VERIFIED` because the sales lock is closed |
+| Supplier counts | Unchanged | 85 `PARTIALLY_VERIFIED`, 0 `VERIFIED` |
+| Sandbox engineering | Closed | Outcome A in `BATCH_24_REPORT.md` |
+| Supplier connection | Open | No live integration is claimed |
+
+Phase 9 completion remains 0 percent.
+
 Phase 9 is not complete.

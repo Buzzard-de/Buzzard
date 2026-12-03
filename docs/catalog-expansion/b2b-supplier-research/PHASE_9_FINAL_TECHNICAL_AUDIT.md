@@ -1,6 +1,14 @@
 # Phase 9 final technical audit
 
-Research date: 3 December 2026 (Europe/Berlin). This is the Batch 23 record. Phase 9 is not complete. A sandbox pass is not a supplier integration. The acceptance text says a memory-database test does not satisfy any of the 15 lines for a named supplier.
+Research date: 3 December 2026 (Europe/Berlin). Batch 24 re-ran the checks and closed the sandbox engineering. Phase 9 is not complete. A sandbox pass is not a supplier integration. The acceptance text says a memory-database test does not satisfy any of the 15 lines for a named supplier.
+
+## Batch 24 result
+
+The regression command returned 9 files, 63 tests passed, 0 failed, and 0 skipped. A readonly read of `server/data/buzzard.db` found none of `supplier_offers`, `market_prices`, `vat_overrides`, or `sandbox_offer_revisions`, 1 PIM product, and 26 legacy products. `server/lib/db.js`, Product Core, the production import pipelines, checkout, tax, payment, `salesMode.js`, and `baseAdapter.js` have no commit on this branch since its base. The supplier registry still records 85 `PARTIALLY_VERIFIED` and 0 `VERIFIED`.
+
+A crash during the SQLite commit `fsync` was not reproduced and was not tested.
+
+Outcome A: the sandbox engineering work is technically complete and closed. Phase 9 remains commercially and operationally blocked. No live supplier integration is claimed. No supplier is `VERIFIED`. The sales lock remains closed.
 
 Supplier counts were not changed. The registry still records 85 `PARTIALLY_VERIFIED` and 0 `VERIFIED`. No new supplier document was added in this batch.
 
@@ -87,3 +95,9 @@ Choose one sentence and record who chose it.
 3. Phase 9 stays open and more sandbox work is required. Name the failed line from section A. Do not open a new research cycle from that sentence.
 
 Batch 24 stops after the decision. It does not create Batch 25.
+
+## Decision recorded
+
+Section A passed on 3 December 2026 (Europe/Berlin). Section B is still open. The chosen sentence is Outcome A, which matches checklist sentence 1. Checklist sentence 2 was not chosen. Phase 9 completion stays 0 percent.
+
+The Phase 9 sandbox engineering work is technically complete and closed. Phase 9 remains commercially and operationally blocked by the documented external supplier dependencies. No live supplier integration is claimed. No supplier is marked VERIFIED. The sales lock remains closed.

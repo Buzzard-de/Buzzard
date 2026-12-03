@@ -269,12 +269,34 @@ function runSandboxOfferImport(db, options) {
     `).run(options.idempotencyKey, JSON.stringify(result), new Date().toISOString());
   });
 
-  try {
-    apply.immediate();
-  } catch (error) {
+  const attempts = options.busyAttempts || 5;
+  let lastError = null;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      apply.immediate();
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      const busy = error.code === "SQLITE_BUSY" || error.code === "SQLITE_BUSY_SNAPSHOT";
+      if (!busy || attempt === attempts) {
+        return {
+          ok: false,
+          error: error.code || "import_failed",
+          correlationId: correlation,
+          persisted: false,
+          productionPipelinesInvoked: false,
+          attempts: attempt,
+        };
+      }
+      const pause = new Int32Array(new SharedArrayBuffer(4));
+      Atomics.wait(pause, 0, 0, 40 * attempt);
+    }
+  }
+  if (lastError) {
     return {
       ok: false,
-      error: error.code || "import_failed",
+      error: lastError.code || "import_failed",
       correlationId: correlation,
       persisted: false,
       productionPipelinesInvoked: false,

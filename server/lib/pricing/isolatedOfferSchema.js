@@ -4,6 +4,8 @@
  * CREATE TABLE IF NOT EXISTS does not change an existing table; a column
  * mismatch fails closed instead of running ALTER TABLE.
  */
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const NEW_TABLES = Object.freeze([
@@ -104,25 +106,79 @@ function liveCatalogPath() {
   return path.resolve(path.join(__dirname, "..", "..", "data", "buzzard.db"));
 }
 
+function catalogDataDir() {
+  return path.resolve(path.join(__dirname, "..", "..", "data"));
+}
+
+function existingRealPath(filePath) {
+  try {
+    return fs.realpathSync(filePath);
+  } catch {
+    return null;
+  }
+}
+
+function resolveDatabasePath(name) {
+  let candidate = String(name);
+  if (candidate.startsWith("file:")) {
+    candidate = candidate.slice("file:".length);
+    const query = candidate.indexOf("?");
+    if (query >= 0) candidate = candidate.slice(0, query);
+  }
+  const resolved = path.resolve(candidate);
+  const direct = existingRealPath(resolved);
+  if (direct) return direct;
+  try {
+    const linked = fs.readlinkSync(resolved);
+    const target = path.resolve(path.dirname(resolved), linked);
+    return existingRealPath(target) || target;
+  } catch {
+    const parent = existingRealPath(path.dirname(resolved));
+    return parent ? path.join(parent, path.basename(resolved)) : resolved;
+  }
+}
+
+function isUnder(root, filePath) {
+  const resolvedRoot = existingRealPath(root) || path.resolve(root);
+  return filePath === resolvedRoot || filePath.startsWith(`${resolvedRoot}${path.sep}`);
+}
+
+function classifyDatabaseLocation(name) {
+  const raw = String(name || "");
+  if (!raw) return { ok: false, code: "database_name_required" };
+  if (raw === ":memory:") return { ok: true, kind: "memory" };
+  const real = resolveDatabasePath(raw);
+  const live = existingRealPath(liveCatalogPath()) || liveCatalogPath();
+  if (real === live || path.resolve(raw) === liveCatalogPath()) {
+    return { ok: false, code: "live_database_refused", path: real };
+  }
+  if (isUnder(catalogDataDir(), real) || isUnder(catalogDataDir(), path.resolve(String(raw).replace(/^file:/, "").split("?")[0]))) {
+    return { ok: false, code: "catalog_directory_refused", path: real };
+  }
+  if (process.env.BUZZARD_DB_PATH) {
+    const configured = resolveDatabasePath(process.env.BUZZARD_DB_PATH);
+    if (real === configured && !isUnder(os.tmpdir(), real)) {
+      return { ok: false, code: "configured_database_refused", path: real };
+    }
+  }
+  if (isUnder(os.tmpdir(), real)) return { ok: true, kind: "temporary", path: real };
+  return { ok: false, code: "disposable_path_required", path: real };
+}
+
+function refuseDatabase(verdict) {
+  const error = new Error(verdict.code === "live_database_refused" ? verdict.code : "disposable_path_required");
+  error.code = verdict.code;
+  throw error;
+}
+
 function assertIsolated(db, options) {
   if (options.isolated !== true) {
     const error = new Error("isolated_flag_required");
     error.code = "isolated_flag_required";
     throw error;
   }
-  const name = String(db?.name || "");
-  if (!name) {
-    const error = new Error("database_name_required");
-    error.code = "database_name_required";
-    throw error;
-  }
-  if (name === ":memory:") return;
-  const resolved = path.resolve(name);
-  if (resolved === liveCatalogPath()) {
-    const error = new Error("live_database_refused");
-    error.code = "live_database_refused";
-    throw error;
-  }
+  const verdict = classifyDatabaseLocation(db?.name);
+  if (!verdict.ok) refuseDatabase(verdict);
 }
 
 function tableColumns(db, table) {
@@ -222,6 +278,7 @@ module.exports = {
   NEW_TABLES,
   EXPECTED_COLUMNS,
   liveCatalogPath,
+  classifyDatabaseLocation,
   snapshotProductPrices,
   applyIsolatedOfferSchema,
   rollbackIsolatedOfferSchema,

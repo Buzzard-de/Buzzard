@@ -84,5 +84,9 @@ Proposal research only. No supplier is connected.
 - `LIBRI_TECHNICAL_PREPARATION.md` — named channels only, approval still pending
 - `ISOLATED_MIGRATION_SAFETY_AUDIT.md` — live path refused, failed create leaves no new tables
 - `VAT_PRICE_PRODUCTION_DEPENDENCY_MAP.md` — production paths that a later VAT change must move together
+- `BATCH_21_REPORT.md` — separate-process sandbox checks, Phase 9 not complete
+- `SANDBOX_CONCURRENCY_AND_IDEMPOTENCY_AUDIT.md` — same key, two keys, busy retry, killed write
+- `DATABASE_PATH_ISOLATION_AUDIT.md` — aliases refused, live file not opened for a write
+- `MIGRATION_FAILURE_RECOVERY_TESTS.md` — failed create, aborted insert, and second init
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

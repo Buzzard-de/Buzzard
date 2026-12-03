@@ -3,26 +3,16 @@
  * Opens only :memory: or a file under the OS temp directory.
  * Does not import the shared catalog module and does not call the PIM writer.
  */
-const os = require("os");
-const path = require("path");
 const Database = require("better-sqlite3");
 const schema = require("../pricing/isolatedOfferSchema");
 const market = require("../pricing/isolatedMarketPrices");
 const flow = require("./sandboxPimOfferFlow");
 
 function assertDisposable(db) {
-  const name = String(db?.name || "");
-  if (name === ":memory:") return;
-  const resolved = path.resolve(name);
-  if (resolved === schema.liveCatalogPath()) {
-    const error = new Error("live_database_refused");
-    error.code = "live_database_refused";
-    throw error;
-  }
-  const tempRoot = path.resolve(os.tmpdir());
-  if (resolved !== tempRoot && !resolved.startsWith(`${tempRoot}${path.sep}`)) {
-    const error = new Error("disposable_path_required");
-    error.code = "disposable_path_required";
+  const verdict = schema.classifyDatabaseLocation(db?.name);
+  if (!verdict.ok) {
+    const error = new Error(verdict.code === "live_database_refused" ? verdict.code : "disposable_path_required");
+    error.code = verdict.code;
     throw error;
   }
 }

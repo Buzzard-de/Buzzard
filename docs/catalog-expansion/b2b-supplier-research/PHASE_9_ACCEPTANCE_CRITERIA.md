@@ -127,4 +127,22 @@ Each line needs its own evidence for one named supplier. A memory-database test 
 
 Phase 9 completion remains 0 percent.
 
+## Batch 21 tracker
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Separate-process same key | Passed on a temp file | Two Node processes, one offer, one correlation id |
+| Separate-process different keys | Passed on a temp file | One offer row for that supplier SKU |
+| Ambiguous EAN under two processes | Passed | No offer written |
+| Busy retry and killed write | Passed | Retry after unlock. `SIGKILL` left no uncommitted offer |
+| Path aliases | Refused | Relative, URI, symlink, `server/data`, and `/var/data` |
+| Live catalog migration | Not run | `db.js` unchanged. Catalog file still has no offer tables |
+| Real supplier file | No | |
+| Commercial approval | No | |
+| Credentials | No | |
+| Human acceptance | No | |
+| Live authorization | No | |
+
+Phase 9 completion remains 0 percent.
+
 Phase 9 is not complete.

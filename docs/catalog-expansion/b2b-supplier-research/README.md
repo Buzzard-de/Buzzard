@@ -75,6 +75,14 @@ Proposal research only. No supplier is connected.
 - `MARKET_PRICES_IMPLEMENTATION.md` — market VAT rules in the memory schema
 - `VAT_OVERRIDE_AUDIT_MODEL.md` — override row and the production VAT paths left unchanged
 - `PRODUCT_CORE_COMPATIBILITY_REPORT.md` — shelf price preserved, `createProduct` not called
-- `SUPPLIER_PIM_SANDBOX_INTEGRATION.md` — sandbox flow and the reason `runPipeline` stays uncalled
+- `SUPPLIER_PIM_SANDBOX_INTEGRATION.md` — sandbox flow and the reason the PIM writer stays uncalled
+- `BATCH_20_REPORT.md` — sandbox sequence, four-supplier comparison, Phase 9 not complete
+- `BATCH_19_IMPLEMENTATION_REVIEW.md` — defects found in the isolated flow
+- `SUPPLIER_SANDBOX_INTEGRATION_TESTS.md` — disposable sequence and what it does not prove
+- `FOUR_SUPPLIER_TECHNICAL_COMPARISON.md` — Libri, Kaemingk, SPECK, and BEHNCKE
+- `FIRST_SUPPLIER_CANDIDATE_ASSESSMENT.md` — no supplier is ready for a parser
+- `LIBRI_TECHNICAL_PREPARATION.md` — named channels only, approval still pending
+- `ISOLATED_MIGRATION_SAFETY_AUDIT.md` — live path refused, failed create leaves no new tables
+- `VAT_PRICE_PRODUCTION_DEPENDENCY_MAP.md` — production paths that a later VAT change must move together
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

@@ -90,4 +90,41 @@ Isolated evidence is not a connected supplier.
 
 Four of these nine rows have isolated evidence. Five are open. Phase 9 completion remains 0 percent.
 
+## Connection evidence gates
+
+Each line needs its own evidence for one named supplier. A memory-database test does not satisfy any line. A sandbox pass is not a supplier integration.
+
+1. Official technical documentation names the file or message and its fields.
+2. A person records commercial approval. A public page that allows business orders is not that approval.
+3. Authorized credentials exist in the secret store and are absent from the repository.
+4. An adapter is registered under a live supplier id and reuses the existing supplier and PIM pipelines.
+5. Product mapping uses EAN, GTIN, supplier SKU, or another documented identifier. A similar name is not a match.
+6. Inventory mapping preserves an unknown quantity. It does not turn a class or a blank into zero.
+7. Price mapping keeps purchase amount, recommended amount, shelf price, currency, and price basis apart.
+8. Where an order message is documented, the workflow stays blocked until both sales flags are authorized.
+9. Where a shipment notice is documented, an unmatched notice does not change stock.
+10. Unit tests cover the fixture for that supplier.
+11. Integration tests run the dry-run path without a network call and without a live catalog write.
+12. Failure and recovery tests show a rejected row leaves the previous shelf price unchanged.
+13. Audit logs store correlation id, idempotency key, result, and the supplier id.
+14. A person accepts the fixture result in writing.
+15. A separate authorization allows live operation. Until then, `canConnectLive` stays false.
+
+## Batch 20 tracker
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Sandbox sequence tested | Isolated only | `batch20SandboxIntegration.test.mjs`. The PIM writer was not called. |
+| Migration failure tested | Isolated only | A failed create left none of the new tables. |
+| Four named-file suppliers compared | Documented | Libri, Kaemingk, SPECK, and BEHNCKE. No file was downloaded. |
+| First supplier ready for a parser | No | No supplier has a field-level file, approval, and test data. |
+| Libri technical preparation | Document only | Channels stay separate. TXT versus CSV stays unresolved. Approval stays pending. |
+| Real supplier file tested | No | |
+| Commercial approval | No | |
+| Credentials authorized | No | |
+| Human acceptance | No | |
+| Live authorization | No | |
+
+Phase 9 completion remains 0 percent.
+
 Phase 9 is not complete.

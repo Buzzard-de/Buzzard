@@ -239,10 +239,17 @@ describe("Batch 19 isolated offer schema", () => {
       ean: "4006381333931",
       purchaseAmount: 23,
       purchaseCurrency: "EUR",
-    }, { idempotencyKey: "sku-update-2" });
+    }, {
+      idempotencyKey: "sku-update-2",
+      updateOffer: true,
+      expectedPurchaseAmount: 21,
+      expectedPurchaseCurrency: "EUR",
+    });
     expect(again.matchedBy).toBe("supplier_sku");
+    expect(again.action).toBe("updated");
     expect(db.prepare("SELECT COUNT(*) AS n FROM supplier_offers").get().n).toBe(1);
     expect(db.prepare("SELECT purchase_amount FROM supplier_offers").get().purchase_amount).toBe(23);
+    expect(db.prepare("SELECT purchase_amount FROM sandbox_offer_revisions WHERE version = 1").get().purchase_amount).toBe(21);
 
     const otherCurrency = importOffer(db, {
       supplierSku: "USD-1",
@@ -332,8 +339,16 @@ describe("Batch 19 isolated offer schema", () => {
     expect(failed.persisted).toBe(false);
     const recovered = importOffer(db, {
       supplierSku: "A-1", ean: "4006381333931", purchaseAmount: 21, purchaseCurrency: "EUR",
-    }, { idempotencyKey: "recover" });
+    }, {
+      idempotencyKey: "recover",
+      updateOffer: true,
+      expectedPurchaseAmount: 20,
+      expectedPurchaseCurrency: "EUR",
+    });
     expect(recovered.ok).toBe(true);
+    expect(recovered.action).toBe("updated");
+    expect(db.prepare("SELECT purchase_amount FROM supplier_offers").get().purchase_amount).toBe(21);
+    expect(db.prepare("SELECT purchase_amount FROM sandbox_offer_revisions WHERE version = 1").get().purchase_amount).toBe(20);
     expect(db.prepare("SELECT price FROM pim_core_products").get().price).toBe(49);
     expect(recovered.productionPipelinesInvoked).toBe(false);
   });

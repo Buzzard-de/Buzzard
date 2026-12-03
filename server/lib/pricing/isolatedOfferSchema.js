@@ -15,6 +15,7 @@ const NEW_TABLES = Object.freeze([
   "sandbox_offer_stage",
   "sandbox_import_audit",
   "sandbox_idempotency",
+  "sandbox_offer_revisions",
 ]);
 
 const EXPECTED_COLUMNS = Object.freeze({
@@ -33,6 +34,10 @@ const EXPECTED_COLUMNS = Object.freeze({
   sandbox_offer_stage: ["id", "idempotency_key", "payload_json", "status", "created_at"],
   sandbox_import_audit: ["id", "correlation_id", "idempotency_key", "supplier_id", "result", "detail_json", "created_at"],
   sandbox_idempotency: ["idempotency_key", "result_json", "created_at"],
+  sandbox_offer_revisions: [
+    "id", "offer_id", "supplier_id", "supplier_sku", "version", "purchase_amount", "purchase_currency",
+    "price_basis", "recommended_amount", "recommended_currency", "idempotency_key", "change_reason", "recorded_at",
+  ],
 });
 
 const CREATE_SQL = Object.freeze({
@@ -99,6 +104,23 @@ const CREATE_SQL = Object.freeze({
       idempotency_key TEXT PRIMARY KEY,
       result_json TEXT NOT NULL,
       created_at TEXT NOT NULL
+    )`,
+  sandbox_offer_revisions: `
+    CREATE TABLE sandbox_offer_revisions (
+      id TEXT PRIMARY KEY,
+      offer_id TEXT NOT NULL,
+      supplier_id TEXT NOT NULL,
+      supplier_sku TEXT NOT NULL,
+      version INTEGER NOT NULL,
+      purchase_amount REAL,
+      purchase_currency TEXT,
+      price_basis TEXT NOT NULL,
+      recommended_amount REAL,
+      recommended_currency TEXT,
+      idempotency_key TEXT NOT NULL,
+      change_reason TEXT NOT NULL,
+      recorded_at TEXT NOT NULL,
+      UNIQUE (offer_id, version)
     )`,
 });
 

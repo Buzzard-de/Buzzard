@@ -105,6 +105,61 @@ function classifySupplier(supplierId, options) {
   return null;
 }
 
+function isRetryableLock(error) {
+  return error?.code === "SQLITE_BUSY"
+    || error?.code === "SQLITE_BUSY_SNAPSHOT"
+    || error?.code === "SQLITE_LOCKED";
+}
+
+function retryPauseMs(attempt) {
+  return 40 * attempt;
+}
+
+function offerSnapshot(offer) {
+  if (!offer) return null;
+  return {
+    offerId: offer.id,
+    supplierId: offer.supplier_id,
+    supplierSku: offer.supplier_sku,
+    purchaseAmount: offer.purchase_amount,
+    purchaseCurrency: offer.purchase_currency,
+    priceBasis: offer.price_basis,
+    recommendedAmount: offer.recommended_amount,
+    recommendedCurrency: offer.recommended_currency,
+  };
+}
+
+function sameTerms(offer, normalized) {
+  return offer.purchase_amount === normalized.purchaseAmount
+    && (offer.purchase_currency || null) === (normalized.purchaseCurrency || null)
+    && offer.price_basis === normalized.priceBasis
+    && (offer.recommended_amount ?? null) === (normalized.recommendedAmount ?? null)
+    && (offer.recommended_currency || null) === (normalized.recommendedCurrency || null);
+}
+
+function insertRevision(db, row) {
+  db.prepare(`
+    INSERT INTO sandbox_offer_revisions(
+      id, offer_id, supplier_id, supplier_sku, version, purchase_amount, purchase_currency, price_basis,
+      recommended_amount, recommended_currency, idempotency_key, change_reason, recorded_at
+    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+  `).run(
+    row.id,
+    row.offerId,
+    row.supplierId,
+    row.supplierSku,
+    row.version,
+    row.purchaseAmount,
+    row.purchaseCurrency,
+    row.priceBasis,
+    row.recommendedAmount,
+    row.recommendedCurrency,
+    row.idempotencyKey,
+    row.changeReason,
+    row.recordedAt
+  );
+}
+
 function insertAudit(db, row) {
   db.prepare(`
     INSERT INTO sandbox_import_audit(
@@ -198,27 +253,105 @@ function runSandboxOfferImport(db, options) {
       return;
     }
 
+    if (!db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'sandbox_offer_revisions'").get()) {
+      throw fail("offer_revision_table_required");
+    }
     const product = db.prepare("SELECT id, price, currency FROM pim_core_products WHERE id = ?").get(matched.productId);
     const currencyMismatch = Boolean(
       normalized.purchaseCurrency && product.currency && normalized.purchaseCurrency !== product.currency
     );
-    const offerId = matched.offer?.id || `off_${crypto.randomBytes(6).toString("hex")}`;
-    if (matched.offer) {
-      db.prepare(`
-        UPDATE supplier_offers
-        SET purchase_amount = ?, purchase_currency = ?, price_basis = ?,
-            recommended_amount = ?, recommended_currency = ?, source = ?, recorded_at = ?, offer_status = 'STAGED'
-        WHERE id = ?
-      `).run(
-        normalized.purchaseAmount,
-        normalized.purchaseCurrency,
-        normalized.priceBasis,
-        normalized.recommendedAmount,
-        normalized.recommendedCurrency,
-        options.source || "sandbox",
-        new Date().toISOString(),
-        offerId
-      );
+    const recordedAt = new Date().toISOString();
+    const previous = offerSnapshot(matched.offer);
+    let offerId = matched.offer?.id || `off_${crypto.randomBytes(6).toString("hex")}`;
+    let action = "created";
+    let reason = "new_supplier_sku";
+    let stageStatus = "STAGED";
+    let persisted = true;
+    let ok = true;
+    let errorCode = null;
+
+    if (matched.offer && sameTerms(matched.offer, normalized)) {
+      action = "duplicate";
+      reason = "same_terms";
+      stageStatus = "DUPLICATE";
+      persisted = false;
+    } else if (matched.offer && options.updateOffer !== true) {
+      action = "rejected";
+      reason = "different_terms_without_update";
+      stageStatus = "REJECTED";
+      persisted = false;
+      ok = false;
+      errorCode = "conflicting_offer_update";
+    } else if (matched.offer) {
+      const expectedCurrency = options.expectedPurchaseCurrency
+        ? String(options.expectedPurchaseCurrency).trim().toUpperCase()
+        : null;
+      const expectedMatches = options.expectedPurchaseAmount === matched.offer.purchase_amount
+        && expectedCurrency === (matched.offer.purchase_currency || null);
+      if (!expectedMatches) {
+        action = "rejected";
+        reason = typeof options.expectedPurchaseAmount === "number"
+          ? "expected_amount_mismatch"
+          : "expected_offer_required";
+        stageStatus = "REJECTED";
+        persisted = false;
+        ok = false;
+        errorCode = reason === "expected_offer_required" ? "expected_offer_required" : "stale_offer";
+      } else {
+        action = "updated";
+        reason = "expected_amount_matched";
+        let version = db.prepare(
+          "SELECT COALESCE(MAX(version), 0) AS version FROM sandbox_offer_revisions WHERE offer_id = ?"
+        ).get(offerId).version;
+        if (version === 0) {
+          insertRevision(db, {
+            id: `rev_${crypto.randomBytes(6).toString("hex")}`,
+            offerId,
+            supplierId: matched.offer.supplier_id,
+            supplierSku: matched.offer.supplier_sku,
+            version: 1,
+            purchaseAmount: matched.offer.purchase_amount,
+            purchaseCurrency: matched.offer.purchase_currency,
+            priceBasis: matched.offer.price_basis,
+            recommendedAmount: matched.offer.recommended_amount,
+            recommendedCurrency: matched.offer.recommended_currency,
+            idempotencyKey: options.idempotencyKey,
+            changeReason: "preserved",
+            recordedAt,
+          });
+          version = 1;
+        }
+        insertRevision(db, {
+          id: `rev_${crypto.randomBytes(6).toString("hex")}`,
+          offerId,
+          supplierId: options.supplierId,
+          supplierSku: normalized.supplierSku,
+          purchaseAmount: normalized.purchaseAmount,
+          purchaseCurrency: normalized.purchaseCurrency,
+          priceBasis: normalized.priceBasis,
+          recommendedAmount: normalized.recommendedAmount,
+          recommendedCurrency: normalized.recommendedCurrency,
+          idempotencyKey: options.idempotencyKey,
+          version: version + 1,
+          changeReason: "updated",
+          recordedAt,
+        });
+        db.prepare(`
+          UPDATE supplier_offers
+          SET purchase_amount = ?, purchase_currency = ?, price_basis = ?,
+              recommended_amount = ?, recommended_currency = ?, source = ?, recorded_at = ?, offer_status = 'STAGED'
+          WHERE id = ?
+        `).run(
+          normalized.purchaseAmount,
+          normalized.purchaseCurrency,
+          normalized.priceBasis,
+          normalized.recommendedAmount,
+          normalized.recommendedCurrency,
+          options.source || "sandbox",
+          recordedAt,
+          offerId
+        );
+      }
     } else {
       db.prepare(`
         INSERT INTO supplier_offers(
@@ -236,10 +369,26 @@ function runSandboxOfferImport(db, options) {
         normalized.recommendedAmount,
         normalized.recommendedCurrency,
         options.source || "sandbox",
-        new Date().toISOString()
+        recordedAt
       );
+      insertRevision(db, {
+        id: `rev_${crypto.randomBytes(6).toString("hex")}`,
+        offerId,
+        supplierId: options.supplierId,
+        supplierSku: normalized.supplierSku,
+        version: 1,
+        purchaseAmount: normalized.purchaseAmount,
+        purchaseCurrency: normalized.purchaseCurrency,
+        priceBasis: normalized.priceBasis,
+        recommendedAmount: normalized.recommendedAmount,
+        recommendedCurrency: normalized.recommendedCurrency,
+        idempotencyKey: options.idempotencyKey,
+        changeReason: "created",
+        recordedAt,
+      });
     }
-    db.prepare("UPDATE sandbox_offer_stage SET status = ? WHERE id = ?").run("STAGED", stageId);
+
+    db.prepare("UPDATE sandbox_offer_stage SET status = ? WHERE id = ?").run(stageStatus, stageId);
     const shelfAfter = db.prepare("SELECT id, price, currency, purchase_price FROM pim_core_products").all();
     if (JSON.stringify(shelfBefore) !== JSON.stringify(shelfAfter)) {
       throw fail("shelf_price_changed");
@@ -248,25 +397,39 @@ function runSandboxOfferImport(db, options) {
       correlationId: correlation,
       idempotencyKey: options.idempotencyKey,
       supplierId: options.supplierId,
-      result: "staged",
-      detail: { offerId, by: matched.by, currencyMismatch },
+      result: action,
+      detail: {
+        offerId,
+        by: matched.by,
+        currencyMismatch,
+        reason,
+        previous,
+        purchaseAmount: normalized.purchaseAmount,
+        purchaseCurrency: normalized.purchaseCurrency,
+      },
     });
     result = {
-      ok: true,
+      ok,
+      error: errorCode,
+      action,
+      reason,
       correlationId: correlation,
-      persisted: true,
+      persisted,
       live: false,
       offerId,
       productId: matched.productId,
       matchedBy: matched.by,
       currencyMismatch,
       shelfPrice: product.price,
+      purchaseAmount: normalized.purchaseAmount,
+      previous,
       idempotent: false,
       productionPipelinesInvoked: false,
     };
     db.prepare(`
       INSERT INTO sandbox_idempotency(idempotency_key, result_json, created_at) VALUES (?,?,?)
     `).run(options.idempotencyKey, JSON.stringify(result), new Date().toISOString());
+    if (options.failBeforeCommit === true) throw fail("commit_boundary_abort");
   });
 
   const attempts = options.busyAttempts || 5;
@@ -278,8 +441,7 @@ function runSandboxOfferImport(db, options) {
       break;
     } catch (error) {
       lastError = error;
-      const busy = error.code === "SQLITE_BUSY" || error.code === "SQLITE_BUSY_SNAPSHOT";
-      if (!busy || attempt === attempts) {
+      if (!isRetryableLock(error) || attempt === attempts) {
         return {
           ok: false,
           error: error.code || "import_failed",
@@ -290,7 +452,7 @@ function runSandboxOfferImport(db, options) {
         };
       }
       const pause = new Int32Array(new SharedArrayBuffer(4));
-      Atomics.wait(pause, 0, 0, 40 * attempt);
+      Atomics.wait(pause, 0, 0, retryPauseMs(attempt));
     }
   }
   if (lastError) {
@@ -327,6 +489,8 @@ function insertShelfProduct(db, product) {
 module.exports = {
   normalizeOffer,
   matchOffer,
+  isRetryableLock,
+  retryPauseMs,
   runSandboxOfferImport,
   insertShelfProduct,
 };

@@ -88,5 +88,9 @@ Proposal research only. No supplier is connected.
 - `SANDBOX_CONCURRENCY_AND_IDEMPOTENCY_AUDIT.md` — same key, two keys, busy retry, killed write
 - `DATABASE_PATH_ISOLATION_AUDIT.md` — aliases refused, live file not opened for a write
 - `MIGRATION_FAILURE_RECOVERY_TESTS.md` — failed create, aborted insert, and second init
+- `BATCH_22_REPORT.md` — offer identity, commit boundary, and retry, Phase 9 not complete
+- `SUPPLIER_OFFER_IDENTITY_AND_UPDATE_POLICY.md` — one row per supplier SKU, explicit update, revisions
+- `SQLITE_COMMIT_RECOVERY_AUDIT.md` — simulated pre-commit failure, kill before commit, exit after commit
+- `SQLITE_BUSY_RETRY_POLICY_AUDIT.md` — five attempts, 400 ms of pauses, no duplicate row
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

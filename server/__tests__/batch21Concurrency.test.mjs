@@ -180,6 +180,11 @@ describe("Batch 21 sandbox concurrency and path isolation", () => {
     ]);
     expect(sameSku.code).toBe(0);
     expect(otherSupplier.code).toBe(0);
+    const pair = [JSON.parse(sameSku.stdout.trim()), JSON.parse(otherSupplier.stdout.trim())];
+    const created = pair.find((item) => item.action === "created");
+    const rejected = pair.find((item) => item.error === "conflicting_offer_update");
+    expect(created?.ok).toBe(true);
+    expect(rejected?.previous?.purchaseAmount).toBe(created.purchaseAmount);
     const usd = await runWorker({
       file,
       supplierId: "sandbox-b",
@@ -194,6 +199,7 @@ describe("Batch 21 sandbox concurrency and path isolation", () => {
     });
     expect(usd.code).toBe(0);
     const db = new Database(file, { readonly: true });
+    expect(db.prepare("SELECT purchase_amount FROM supplier_offers WHERE supplier_id = 'mock'").get().purchase_amount).toBe(created.purchaseAmount);
     expect(db.prepare("SELECT COUNT(*) AS n FROM supplier_offers WHERE supplier_id = 'mock'").get().n).toBe(1);
     expect(db.prepare("SELECT COUNT(*) AS n FROM supplier_offers").get().n).toBe(2);
     expect(db.prepare("SELECT COUNT(*) AS n FROM sandbox_idempotency").get().n).toBe(3);
@@ -332,7 +338,7 @@ describe("Batch 21 sandbox concurrency and path isolation", () => {
     const broken = new Database(":memory:");
     broken.exec("CREATE VIEW sandbox_idempotency AS SELECT 1 AS idempotency_key");
     expect(() => schema.applyIsolatedOfferSchema(broken, { isolated: true })).toThrow();
-    for (const name of ["supplier_offers", "market_prices", "vat_overrides", "sandbox_offer_stage", "sandbox_import_audit"]) {
+    for (const name of ["supplier_offers", "market_prices", "vat_overrides", "sandbox_offer_stage", "sandbox_import_audit", "sandbox_offer_revisions"]) {
       expect(broken.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(name)).toBeUndefined();
     }
     const repeat = new Database(":memory:");

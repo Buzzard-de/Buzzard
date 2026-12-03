@@ -229,7 +229,7 @@ describe("Batch 20 sandbox integration", () => {
     const db = new Database(":memory:");
     db.exec("CREATE VIEW sandbox_idempotency AS SELECT 1 AS idempotency_key");
     expect(() => schema.applyIsolatedOfferSchema(db, { isolated: true })).toThrow();
-    for (const name of ["supplier_offers", "market_prices", "vat_overrides", "sandbox_offer_stage", "sandbox_import_audit"]) {
+    for (const name of ["supplier_offers", "market_prices", "vat_overrides", "sandbox_offer_stage", "sandbox_import_audit", "sandbox_offer_revisions"]) {
       expect(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(name)).toBeUndefined();
     }
     expect(() => harness.assertDisposable({ name: schema.liveCatalogPath() })).toThrow(/live_database_refused/);

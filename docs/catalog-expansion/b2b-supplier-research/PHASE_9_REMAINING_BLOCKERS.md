@@ -25,7 +25,9 @@ Research date: 3 December 2026 (Europe/Berlin). Phase 9 is not complete.
 | No supplier is ready to parse | Libri, Kaemingk, SPECK, and BEHNCKE name a file or portal. None publishes the field list, approval, and a sample together. |
 | Offer import drops supplier VAT | The memory offer row has no VAT column. A VAT status on the supplier record is not stored. Market VAT is a separate row. |
 | EAN without a supplier SKU cannot be stored | `supplier_offers.supplier_sku` is required. An EAN match with no supplier SKU fails closed. |
-| Sandbox concurrency is not production concurrency | Two processes were tested on a temp file. `db.js` and the live catalog were not part of that test. A crash inside the SQLite commit call was not reproduced. |
-| Different keys update one offer | The same supplier SKU stays one row. The later committed key replaces the purchase amount. |
+| Sandbox concurrency is not production concurrency | Two processes were tested on a temp file. `db.js` and the live catalog were not part of that test. |
+| Crash inside the SQLite commit call | Not reproduced. The pre-commit throw is simulated. The `SIGKILL` test stops before `COMMIT`. |
+| `SQLITE_LOCKED` was not observed | The code treats that code like `SQLITE_BUSY`. The process lock test returned `SQLITE_BUSY`. |
+| Idempotency keys are file-wide | Reusing a key returns the first stored result. A different submission needs its own key. |
 
 Clayton's A/S versus ApS conflict and Umbreit's separate foreign-title company remain identity blockers from batch 15. They are not Phase 9 code, and they still prevent those two candidates from being treated as identified suppliers.

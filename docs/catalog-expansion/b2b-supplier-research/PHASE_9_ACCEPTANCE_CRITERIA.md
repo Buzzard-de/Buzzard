@@ -145,4 +145,26 @@ Phase 9 completion remains 0 percent.
 
 Phase 9 completion remains 0 percent.
 
+## Batch 22 tracker
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Same supplier SKU keeps one row | Passed | A different key no longer replaces the amount |
+| Explicit update | Passed | Expected amount required. Revision 1 keeps the old amount |
+| Cross-supplier SKU | Passed | The other supplier's row does not change the first amount |
+| Two-process price conflict | Passed | One `created`, one `conflicting_offer_update` |
+| Failure before commit | Simulated | Throw inside the callback. Counts stayed 0 |
+| Crash inside SQLite commit | Not tested | Not reproduced |
+| Kill before commit | Passed | `SIGKILL`. Offer and idempotency absent |
+| Exit after commit | Passed | Replay stayed idempotent |
+| Five busy attempts | Passed | `SQLITE_BUSY`, no row, then one later create |
+| Live catalog migration | Not run | Catalog file still has no sandbox tables |
+| Real supplier file | No | |
+| Commercial approval | No | |
+| Credentials | No | |
+| Human acceptance | No | |
+| Live authorization | No | |
+
+Phase 9 completion remains 0 percent.
+
 Phase 9 is not complete.

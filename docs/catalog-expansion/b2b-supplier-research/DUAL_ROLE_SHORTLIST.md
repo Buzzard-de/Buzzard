@@ -26,6 +26,11 @@ Research date: 3 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-065 | LIQUI MOLY GmbH | Lubricant production in Ulm and Saarlouis, and supply to trade and workshops. | A price or stock file. |
 | sup-068 | GARDENA Deutschland GmbH | Garden irrigation systems and a dealer portal for entrepreneurs. | Which articles are bought in. The July 2025 terms were not accepted. |
 | sup-073 | MOBOTIX AG | Cameras assembled in Langmeil, and a partner programme with reseller discounts. | A price file. The programme was not joined. |
+| sup-075 | Holthaus Medical GmbH & Co. KG | Dressing production in Remscheid and Bischofswerda, and an own order desk. | A price file. Drugs and AED devices stay outside the candidate. |
+| sup-076 | Adelholzener Alpenquellen GmbH | Mineral-water and soft-drink production, and terms limited to companies. | The November 2024 terms were not accepted. Heilwasser stays outside the candidate. |
+| sup-079 | geobra Brandstätter Stiftung & Co. KG | PLAYMOBIL manufacture, and custom production for business customers. | Standard-assortment wholesale terms. A price file. |
+| sup-080 | HELLA GmbH & Co. KGaA | Light production in Lippstadt, and aftermarket supply to wholesalers. | A price file. The candidate is limited to vehicle lighting. |
+| sup-081 | Mäurer & Wirtz GmbH & Co. KG | Fragrance production in Stolberg, and supply to the specialist trade. | A price file. The 4711 consumer shop is another company. |
 
 ## Not placed on this list
 

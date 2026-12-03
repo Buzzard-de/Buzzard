@@ -1934,3 +1934,195 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://www.heckertsolar.com/impressum/
 - Sources: https://www.heckertsolar.com/impressum/, https://www.heckertsolar.com/unternehmen/ueber-uns/, https://www.heckertsolar.com/media/82/ff/3d/1741868471/VDE_FI-Zertifikat-Heckert-Solar-GmbH.pdf?ts=1741868471
 - Open questions: Direct ordering terms were not published. No price or stock file was named.
+
+## sup-075 — Holthaus Medical GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Holthaus states its own dressing production and sells through its own sales desk. No data file was named.
+- Website: https://www.holthaus.eu/de/startseite.html
+- Headquarters: Karlstraße 8, 42897 Remscheid, Germany
+- Country: Germany
+- Catalog mains: `cat-45`
+- Product range: First-aid dressings and first-aid kits. The company history states that Holthaus has manufactured dressings in Remscheid and Bischofswerda for more than 100 years. Drugs and AED devices are outside this candidate.
+- Brands named by the source: H, o, l, t, h, a, u, s
+- B2B requirements: `PARTIALLY_VERIFIED` — Field sales and an internal order desk are published. An account was not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The company names automotive, pharmacy, business, and first-aid customers, and publishes an order desk.
+- Product catalog: `PARTIALLY_VERIFIED` — Product pages name kits and contents.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named. One product page prints an EAN and a REF. That page is not a feed.
+- Contact: https://www.holthaus.eu/de/impressum.html
+- Sources: https://www.holthaus.eu/de/impressum.html, https://www.holthaus.eu/de/geschichte.html, https://www.holthaus.eu/de/ansprechpartner.html, https://www.holthaus.eu/de/produkte/betriebsverbandkasten-office-din-13157.html
+- Open questions: Which kits are made in Remscheid or Bischofswerda and which are bought in? The printed EAN is not a product file.
+
+## sup-076 — Adelholzener Alpenquellen GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Adelholzener states that it manufactures mineral water and soft drinks, and its terms are limited to companies. No product file was named.
+- Website: https://www.adelholzener.de/
+- Headquarters: St.-Primus-Straße 1-5, 83313 Siegsdorf, Germany
+- Country: Germany
+- Catalog mains: `cat-46`
+- Product range: Mineral water and soft drinks under Adelholzener and Active O2. The company states that it makes these drinks. Heilwasser is named on the contact page and is outside this candidate.
+- Brands named by the source: A, d, e, l, h, o, l, z, e, n, e, r
+- B2B requirements: `PARTIALLY_VERIFIED` — The November 2024 terms say they apply only to business with companies. The terms were not accepted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Business terms and a gastronomy offer are published.
+- Product catalog: `UNVERIFIED` — Product families are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM product file was named. A customer sales report through GEDAT is not a catalog feed.
+- Contact: https://www.adelholzener.de/impressum/
+- Sources: https://www.adelholzener.de/impressum/, https://www.adelholzener.de/, https://www.adelholzener.de/wp-content/uploads/2024/12/Allgemeine-Geschaefts-und-Lieferbedingungen_Adelholzener-Alpenquellen_November-2024.pdf
+- Open questions: Heilwasser stays outside this candidate. The November 2024 terms were not accepted.
+
+## sup-077 — BOLTZE Gruppe GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`.
+- Owns brands: `unknown`. Distributes other brands: `true`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: BOLTZE states wholesale of decoration, buying offices in Asia, and a reseller portal with net prices. It does not state its own factory.
+- Website: https://www.boltze.com/
+- Headquarters: Alte Landstraße 42, 22145 Braak, Germany
+- Country: Germany
+- Catalog mains: `cat-34`, `cat-35`
+- Product range: Seasonal decoration and home accessories, including candles, vases, and Christmas items. The company states wholesale supply and buying offices in China and India. It does not state its own factory.
+- Brands named by the source: B, O, L, T, Z, E
+- B2B requirements: `PARTIALLY_VERIFIED` — A B2B portal, my.BOLTZE, shows net prices to resellers. The portal was not opened and its terms were not accepted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Wholesale to resellers and a B2B portal are stated.
+- Product catalog: `PARTIALLY_VERIFIED` — The company states more than 11,000 articles a year.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named. A portal is not an API.
+- Contact: https://www.boltze.com/impressum
+- Sources: https://www.boltze.com/impressum, https://www.boltze.com/, https://www.boltze.com/unternehmen/ueber-uns/fakten
+- Open questions: Own manufacture was not stated. No product file was named.
+
+## sup-078 — KOMSA GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: AUTHORIZED_DISTRIBUTOR, DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `true`.
+- Owns brands: `unknown`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `confirmed`.
+- Role note: KOMSA states distribution of mobile devices to dealers and a dropshipping service. No file format was named.
+- Website: https://komsa.com/
+- Headquarters: KOMSA Allee 1, 09232 Hartmannsdorf, Germany
+- Country: Germany
+- Catalog mains: `cat-36`
+- Product range: Mobile devices and other telecommunications hardware. The company states distribution to B2B and B2C dealers and names mobile devices in its range. It does not manufacture the devices.
+- Brands named by the source: K, O, M, S, A
+- B2B requirements: `PARTIALLY_VERIFIED` — A dealer registration form is published. It was not submitted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Distribution to dealers is stated.
+- Product catalog: `PARTIALLY_VERIFIED` — The company states a telecommunications assortment. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `PARTIALLY_VERIFIED` — The about page names a dropshipping service that ships to the dealer's customer. A live shipment was not placed.
+- Feed: `UNVERIFIED` — The home page says interfaces are offered. It does not name API, XML, CSV, TXT, EDI, or DATANORM.
+- Contact: https://komsa.com/impressum
+- Sources: https://komsa.com/impressum, https://komsa.com/, https://komsa.com/ueber-uns
+- Open questions: The interface sentence does not name a protocol. The company register describes trade in hardware, not manufacture.
+
+## sup-079 — geobra Brandstätter Stiftung & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: geobra states that it manufactures PLAYMOBIL and offers custom production to business customers. A standard wholesale file was not named.
+- Website: https://www.playmobil.com/de-de/
+- Headquarters: Brandstätterstraße 2-10, 90513 Zirndorf, Germany
+- Country: Germany
+- Catalog mains: `cat-18`
+- Product range: PLAYMOBIL toy figures and sets. The environmental policy states that the company is a production and sales company and that it manufactures its products. Lechuza planters are outside this candidate.
+- Brands named by the source: P, L, A, Y, M, O, B, I, L
+- B2B requirements: `PARTIALLY_VERIFIED` — The B2B site offers custom figures and sets for business customers. Wholesale terms for the standard assortment were not published. The consumer shop excludes entrepreneurs from those terms.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A dealer locator and a custom-production site are published.
+- Product catalog: `PARTIALLY_VERIFIED` — Consumer ranges are published. A dealer price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Contact: https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html
+- Sources: https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html, https://www.playmobil.com/de-de/content/environmental-management/Environmental-Management.html, https://b2b.playmobil.com/de-de
+- Open questions: Standard-assortment wholesale terms were not published. The custom site is not a catalog feed.
+
+## sup-080 — HELLA GmbH & Co. KGaA
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: HELLA states light production in Lippstadt and aftermarket supply to wholesalers. No product file was named.
+- Website: https://www.hella.com/de/
+- Headquarters: Rixbecker Straße 75, 59552 Lippstadt, Germany
+- Country: Germany
+- Catalog mains: `cat-05`
+- Product range: Vehicle lighting. A 26 June 2024 press release states light production in Lippstadt, specialised on headlamps. The 1 December 2026 company profile states an independent-aftermarket range sold to workshops and wholesalers.
+- Brands named by the source: H, E, L, L, A
+- B2B requirements: `PARTIALLY_VERIFIED` — The profile states supply to wholesalers and workshops. An open reseller account was not published.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Supply to wholesalers is stated.
+- Product catalog: `PARTIALLY_VERIFIED` — The profile states about 70,000 aftermarket parts. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named. A mention of data management is not a file format.
+- Contact: https://www.hella.com/de/Impressum-294/
+- Sources: https://www.hella.com/de/Impressum-294/, https://www.hella.com/de/Newsroom/Pressemitteilungen/26-06-2024-Starkung-der-Wettbewerbsfahigkeit-FORVIA-HELLA-richtet-Lichtproduktion-am-Standort-Lippstadt-neu-4203/, https://www.hella.com/forvia-com/assets/documents_global/FORVIA_HELLA_Basisinformationen_2026_DE.pdf
+- Open questions: The aftermarket portfolio is broader than lighting. This candidate is limited to vehicle lighting. No price file was named.
+
+## sup-081 — Mäurer & Wirtz GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `true`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Mäurer & Wirtz states its own fragrance production in Stolberg and supply to the specialist trade. No product file was named.
+- Website: https://www.m-w.de/unternehmen/
+- Headquarters: Zweifaller Straße 120, 52224 Stolberg, Germany
+- Country: Germany
+- Catalog mains: `cat-02`
+- Product range: Fragrance. The company page states production in Stolberg, from development through filling and international sale. Own brands include 4711 and Tabac. Licence brands are also named.
+- Brands named by the source: 4, 7, 1, 1
+- B2B requirements: `PARTIALLY_VERIFIED` — The contact page says scent samples have been given to the specialist trade. A reseller account was not opened. The 4711 consumer shop is operated by another company.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Specialist-trade supply and an international partner network are stated.
+- Product catalog: `PARTIALLY_VERIFIED` — Brand families are published. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Contact: https://www.m-w.de/kontakt/
+- Sources: https://www.m-w.de/unternehmen/, https://www.m-w.de/tradition-als-staerke-wandel-als-wachstumstreiber-die-transformation-von-maeurer-wirtz/, https://www.m-w.de/kontakt/, https://4711.com/policies/legal-notice
+- Open questions: The 4711 shop contract party is Grün aixtema GmbH, not Mäurer & Wirtz. Which articles are own brands and which are licence fills?
+
+## sup-082 — instagrid GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: BRAND_OWNER
+- Manufacturer: `unknown`. Own products: `unknown`. Direct B2B: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: instagrid states portable power products. Its own impact summary says contract manufacturers assemble them, so the manufacturer flag stays unknown. Direct trade terms were not published.
+- Website: https://instagrid.co/de/impressum
+- Headquarters: Solitudeallee 27, 71636 Ludwigsburg, Germany
+- Country: Germany
+- Catalog mains: `cat-40`
+- Product range: Portable battery power stations for professional use, including Instagrid ONE. The commercial-register purpose includes manufacture. The company's 2024 impact summary says it buys fully assembled products from European contract manufacturers.
+- Brands named by the source: I, n, s, t, a, g, r, i, d
+- B2B requirements: `PARTIALLY_VERIFIED` — A reseller account was not published. A German distributor page is a third party and is not this company's trade terms.
+- Dealer or wholesale program: `UNVERIFIED` — Direct trade terms were not published.
+- Product catalog: `UNVERIFIED` — Product families are named in the impact summary. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Contact: https://instagrid.co/de/impressum
+- Sources: https://instagrid.co/de/impressum, https://app.companybase.io/company/703/files/AD_2026-03-14-15-46-58_bWwYYLQa.pdf, https://downloads.ctfassets.net/13jsp1mdo5j2/3a6D7wtV87U4LDFijHb2fH/e219533a631e0b859e8de6381a9870a5/20250610_Instagrid_Executive-Summary_DE_final.pdf
+- Open questions: The register purpose says manufacture. The impact summary says contract assembly. Manufacture stays unknown. Direct ordering was not published.

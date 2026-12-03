@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 74,
+    "candidates": 82,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 74,
+    "PARTIALLY_VERIFIED": 82,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -7591,6 +7591,766 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "Heckert states module production in Germany, and a VDE document names the Chemnitz factory. Direct trade terms were not published."
+      }
+    },
+    {
+      "id": "sup-075",
+      "legalName": "Holthaus Medical GmbH & Co. KG",
+      "tradingGroup": "Holthaus Medical",
+      "website": "https://www.holthaus.eu/de/startseite.html",
+      "headquartersCountry": "Germany",
+      "headquarters": "Karlstraße 8, 42897 Remscheid, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-45"
+      ],
+      "productRanges": [
+        "First-aid dressings and first-aid kits. The company history states that Holthaus has manufactured dressings in Remscheid and Bischofswerda for more than 100 years. Drugs and AED devices are outside this candidate."
+      ],
+      "brands": "Holthaus",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Field sales and an internal order desk are published. An account was not opened."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named. One product page prints an EAN and a REF. That page is not a feed."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Product pages name kits and contents."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company names automotive, pharmacy, business, and first-aid customers, and publishes an order desk."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.holthaus.eu/de/impressum.html",
+      "sourceUrls": [
+        "https://www.holthaus.eu/de/impressum.html",
+        "https://www.holthaus.eu/de/geschichte.html",
+        "https://www.holthaus.eu/de/ansprechpartner.html",
+        "https://www.holthaus.eu/de/produkte/betriebsverbandkasten-office-din-13157.html"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Which kits are made in Remscheid or Bischofswerda and which are bought in?",
+        "The printed EAN is not a product file."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.holthaus.eu/de/impressum.html",
+          "https://www.holthaus.eu/de/geschichte.html",
+          "https://www.holthaus.eu/de/ansprechpartner.html",
+          "https://www.holthaus.eu/de/produkte/betriebsverbandkasten-office-din-13157.html"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Holthaus states its own dressing production and sells through its own sales desk. No data file was named."
+      }
+    },
+    {
+      "id": "sup-076",
+      "legalName": "Adelholzener Alpenquellen GmbH",
+      "tradingGroup": "Adelholzener",
+      "website": "https://www.adelholzener.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "St.-Primus-Straße 1-5, 83313 Siegsdorf, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-46"
+      ],
+      "productRanges": [
+        "Mineral water and soft drinks under Adelholzener and Active O2. The company states that it makes these drinks. Heilwasser is named on the contact page and is outside this candidate."
+      ],
+      "brands": "Adelholzener",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The November 2024 terms say they apply only to business with companies. The terms were not accepted."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM product file was named. A customer sales report through GEDAT is not a catalog feed."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product families are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Business terms and a gastronomy offer are published."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Delivery terms exist in the business conditions. No Buzzard lane was agreed."
+      },
+      "contactUrl": "https://www.adelholzener.de/impressum/",
+      "sourceUrls": [
+        "https://www.adelholzener.de/impressum/",
+        "https://www.adelholzener.de/",
+        "https://www.adelholzener.de/wp-content/uploads/2024/12/Allgemeine-Geschaefts-und-Lieferbedingungen_Adelholzener-Alpenquellen_November-2024.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Heilwasser stays outside this candidate.",
+        "The November 2024 terms were not accepted."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.adelholzener.de/impressum/",
+          "https://www.adelholzener.de/",
+          "https://www.adelholzener.de/wp-content/uploads/2024/12/Allgemeine-Geschaefts-und-Lieferbedingungen_Adelholzener-Alpenquellen_November-2024.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Adelholzener states that it manufactures mineral water and soft drinks, and its terms are limited to companies. No product file was named."
+      }
+    },
+    {
+      "id": "sup-077",
+      "legalName": "BOLTZE Gruppe GmbH",
+      "tradingGroup": "BOLTZE",
+      "website": "https://www.boltze.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Alte Landstraße 42, 22145 Braak, Germany",
+      "supplierTypes": [
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-34",
+        "cat-35"
+      ],
+      "productRanges": [
+        "Seasonal decoration and home accessories, including candles, vases, and Christmas items. The company states wholesale supply and buying offices in China and India. It does not state its own factory."
+      ],
+      "brands": "BOLTZE",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A B2B portal, my.BOLTZE, shows net prices to resellers. The portal was not opened and its terms were not accepted."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named. A portal is not an API."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states more than 11,000 articles a year."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Wholesale to resellers and a B2B portal are stated."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.boltze.com/impressum",
+      "sourceUrls": [
+        "https://www.boltze.com/impressum",
+        "https://www.boltze.com/",
+        "https://www.boltze.com/unternehmen/ueber-uns/fakten"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Own manufacture was not stated.",
+        "No product file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.boltze.com/impressum",
+          "https://www.boltze.com/",
+          "https://www.boltze.com/unternehmen/ueber-uns/fakten"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "BOLTZE states wholesale of decoration, buying offices in Asia, and a reseller portal with net prices. It does not state its own factory."
+      }
+    },
+    {
+      "id": "sup-078",
+      "legalName": "KOMSA GmbH",
+      "tradingGroup": "KOMSA",
+      "website": "https://komsa.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "KOMSA Allee 1, 09232 Hartmannsdorf, Germany",
+      "supplierTypes": [
+        "AUTHORIZED_DISTRIBUTOR",
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-36"
+      ],
+      "productRanges": [
+        "Mobile devices and other telecommunications hardware. The company states distribution to B2B and B2C dealers and names mobile devices in its range. It does not manufacture the devices."
+      ],
+      "brands": "KOMSA",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A dealer registration form is published. It was not submitted."
+      },
+      "dropshipping": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The about page names a dropshipping service that ships to the dealer's customer. A live shipment was not placed."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "The home page says interfaces are offered. It does not name API, XML, CSV, TXT, EDI, or DATANORM."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states a telecommunications assortment. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Distribution to dealers is stated."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company states logistics in its own name or in the dealer's name."
+      },
+      "contactUrl": "https://komsa.com/impressum",
+      "sourceUrls": [
+        "https://komsa.com/impressum",
+        "https://komsa.com/",
+        "https://komsa.com/ueber-uns"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The interface sentence does not name a protocol.",
+        "The company register describes trade in hardware, not manufacture."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "AUTHORIZED_DISTRIBUTOR",
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "confirmed",
+        "evidenceSources": [
+          "https://komsa.com/impressum",
+          "https://komsa.com/",
+          "https://komsa.com/ueber-uns"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "KOMSA states distribution of mobile devices to dealers and a dropshipping service. No file format was named."
+      }
+    },
+    {
+      "id": "sup-079",
+      "legalName": "geobra Brandstätter Stiftung & Co. KG",
+      "tradingGroup": "PLAYMOBIL",
+      "website": "https://www.playmobil.com/de-de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Brandstätterstraße 2-10, 90513 Zirndorf, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-18"
+      ],
+      "productRanges": [
+        "PLAYMOBIL toy figures and sets. The environmental policy states that the company is a production and sales company and that it manufactures its products. Lechuza planters are outside this candidate."
+      ],
+      "brands": "PLAYMOBIL",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The B2B site offers custom figures and sets for business customers. Wholesale terms for the standard assortment were not published. The consumer shop excludes entrepreneurs from those terms."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Consumer ranges are published. A dealer price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A dealer locator and a custom-production site are published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html",
+      "sourceUrls": [
+        "https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html",
+        "https://www.playmobil.com/de-de/content/environmental-management/Environmental-Management.html",
+        "https://b2b.playmobil.com/de-de"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Standard-assortment wholesale terms were not published.",
+        "The custom site is not a catalog feed."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html",
+          "https://www.playmobil.com/de-de/content/environmental-management/Environmental-Management.html",
+          "https://b2b.playmobil.com/de-de"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "geobra states that it manufactures PLAYMOBIL and offers custom production to business customers. A standard wholesale file was not named."
+      }
+    },
+    {
+      "id": "sup-080",
+      "legalName": "HELLA GmbH & Co. KGaA",
+      "tradingGroup": "FORVIA HELLA",
+      "website": "https://www.hella.com/de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Rixbecker Straße 75, 59552 Lippstadt, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-05"
+      ],
+      "productRanges": [
+        "Vehicle lighting. A 26 June 2024 press release states light production in Lippstadt, specialised on headlamps. The 1 December 2026 company profile states an independent-aftermarket range sold to workshops and wholesalers."
+      ],
+      "brands": "HELLA",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The profile states supply to wholesalers and workshops. An open reseller account was not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named. A mention of data management is not a file format."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The profile states about 70,000 aftermarket parts. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Supply to wholesalers is stated."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.hella.com/de/Impressum-294/",
+      "sourceUrls": [
+        "https://www.hella.com/de/Impressum-294/",
+        "https://www.hella.com/de/Newsroom/Pressemitteilungen/26-06-2024-Starkung-der-Wettbewerbsfahigkeit-FORVIA-HELLA-richtet-Lichtproduktion-am-Standort-Lippstadt-neu-4203/",
+        "https://www.hella.com/forvia-com/assets/documents_global/FORVIA_HELLA_Basisinformationen_2026_DE.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The aftermarket portfolio is broader than lighting. This candidate is limited to vehicle lighting.",
+        "No price file was named."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.hella.com/de/Impressum-294/",
+          "https://www.hella.com/de/Newsroom/Pressemitteilungen/26-06-2024-Starkung-der-Wettbewerbsfahigkeit-FORVIA-HELLA-richtet-Lichtproduktion-am-Standort-Lippstadt-neu-4203/",
+          "https://www.hella.com/forvia-com/assets/documents_global/FORVIA_HELLA_Basisinformationen_2026_DE.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "HELLA states light production in Lippstadt and aftermarket supply to wholesalers. No product file was named."
+      }
+    },
+    {
+      "id": "sup-081",
+      "legalName": "Mäurer & Wirtz GmbH & Co. KG",
+      "tradingGroup": "Mäurer & Wirtz",
+      "website": "https://www.m-w.de/unternehmen/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Zweifaller Straße 120, 52224 Stolberg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-02"
+      ],
+      "productRanges": [
+        "Fragrance. The company page states production in Stolberg, from development through filling and international sale. Own brands include 4711 and Tabac. Licence brands are also named."
+      ],
+      "brands": "4711",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The contact page says scent samples have been given to the specialist trade. A reseller account was not opened. The 4711 consumer shop is operated by another company."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Brand families are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Specialist-trade supply and an international partner network are stated."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.m-w.de/kontakt/",
+      "sourceUrls": [
+        "https://www.m-w.de/unternehmen/",
+        "https://www.m-w.de/tradition-als-staerke-wandel-als-wachstumstreiber-die-transformation-von-maeurer-wirtz/",
+        "https://www.m-w.de/kontakt/",
+        "https://4711.com/policies/legal-notice"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The 4711 shop contract party is Grün aixtema GmbH, not Mäurer & Wirtz.",
+        "Which articles are own brands and which are licence fills?"
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.m-w.de/unternehmen/",
+          "https://www.m-w.de/tradition-als-staerke-wandel-als-wachstumstreiber-die-transformation-von-maeurer-wirtz/",
+          "https://www.m-w.de/kontakt/",
+          "https://4711.com/policies/legal-notice"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Mäurer & Wirtz states its own fragrance production in Stolberg and supply to the specialist trade. No product file was named."
+      }
+    },
+    {
+      "id": "sup-082",
+      "legalName": "instagrid GmbH",
+      "tradingGroup": "Instagrid",
+      "website": "https://instagrid.co/de/impressum",
+      "headquartersCountry": "Germany",
+      "headquarters": "Solitudeallee 27, 71636 Ludwigsburg, Germany",
+      "supplierTypes": [
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-40"
+      ],
+      "productRanges": [
+        "Portable battery power stations for professional use, including Instagrid ONE. The commercial-register purpose includes manufacture. The company's 2024 impact summary says it buys fully assembled products from European contract manufacturers."
+      ],
+      "brands": "Instagrid",
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A reseller account was not published. A German distributor page is a third party and is not this company's trade terms."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Product families are named in the impact summary. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "Direct trade terms were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://instagrid.co/de/impressum",
+      "sourceUrls": [
+        "https://instagrid.co/de/impressum",
+        "https://app.companybase.io/company/703/files/AD_2026-03-14-15-46-58_bWwYYLQa.pdf",
+        "https://downloads.ctfassets.net/13jsp1mdo5j2/3a6D7wtV87U4LDFijHb2fH/e219533a631e0b859e8de6381a9870a5/20250610_Instagrid_Executive-Summary_DE_final.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "The register purpose says manufacture. The impact summary says contract assembly. Manufacture stays unknown.",
+        "Direct ordering was not published."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://instagrid.co/de/impressum",
+          "https://app.companybase.io/company/703/files/AD_2026-03-14-15-46-58_bWwYYLQa.pdf",
+          "https://downloads.ctfassets.net/13jsp1mdo5j2/3a6D7wtV87U4LDFijHb2fH/e219533a631e0b859e8de6381a9870a5/20250610_Instagrid_Executive-Summary_DE_final.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "instagrid states portable power products. Its own impact summary says contract manufacturers assemble them, so the manufacturer flag stays unknown. Direct trade terms were not published."
       }
     }
   ],

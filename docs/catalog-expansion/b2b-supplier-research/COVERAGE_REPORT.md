@@ -16,9 +16,9 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 74 |
+| Supplier candidates | 82 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 74 |
+| PARTIALLY_VERIFIED | 82 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
@@ -66,6 +66,10 @@ Every sourcing main now has at least one candidate. Jewelry, first aid, non-alco
 Flowers already have Landgard from batch 6. Team-sports apparel has JAKO as a dealer supplier. JAKO's own factory is still not stated. VAUDE's cited factory page still covers bags and packs.
 
 Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a candidate is listed.
+
+## Batch 13
+
+Batch 13 added 8 candidates, `sup-075` through `sup-082`. Books stay with Libri only. Vehicle starter batteries stay uncovered. Existing ids were kept. Libri approval stays pending. No file was connected.
 
 ## Batch 12
 

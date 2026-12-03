@@ -87,6 +87,14 @@ Libri remains pending in `LIBRI_APPROVAL_DECISION.md`. BEHNCKE remains unapprove
 | sup-072 | Roland Meinl Musikinstrumente GmbH & Co. KG | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 | sup-073 | MOBOTIX AG | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 | sup-074 | Heckert Solar GmbH | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-075 | Holthaus Medical GmbH & Co. KG | DOCUMENTED | DOCUMENTED | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-076 | Adelholzener Alpenquellen GmbH | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-077 | BOLTZE Gruppe GmbH | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-078 | KOMSA GmbH | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED |
+| sup-079 | geobra Brandstätter Stiftung & Co. KG | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-080 | HELLA GmbH & Co. KGaA | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-081 | Mäurer & Wirtz GmbH & Co. KG | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-082 | instagrid GmbH | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 
 ## Notes on documented cells
 
@@ -96,7 +104,7 @@ Libri remains pending in `LIBRI_APPROVAL_DECISION.md`. BEHNCKE remains unapprove
 - `sup-037` catalogue, article, and export: the 2025/2026 PDF names article numbers. It is not a price or stock file.
 - `sup-038` purchase price: catalogues and the shop show B2B prices. A price file was not named.
 - `sup-039` article and purchase price: the site states more than 41,000 article numbers and prices excluding VAT. A file format was not named.
-- `sup-041` is the only row with a documented hourly TXT file, ONIX XML, a web service, EANCOM shipment receipts, purchase and selling prices, and Direktversand. CSV and DATANORM were not named, so they stay unknown. The request for the field guide is not approved.
+- `sup-041` documents an hourly inventory feed, ONIX XML, a web service, EANCOM shipment receipts, purchase and selling prices, and Direktversand. The German page calls the inventory file TXT. The English page calls it CSV. DATANORM was not named. The field-guide request is not approved. See `LIBRI_FEED_FORMAT_DISCREPANCY.md`.
 - `sup-042` text, reseller price, stock, and order are stated for the German B2B shop. Personal prices were not split into purchase price and a recommended shelf price. No export format was named. North American commercial rules are not used.
 - `sup-043` catalogue, images, text, and export: article data, photos, and commercial texts can be downloaded from an order summary. EDI: the download is described as GS1- and EDI-compatible. An EDI order message was not named. Stock and price fields were not named.
 - `sup-045` order: the entrepreneur shop submits an order. No file format was named.
@@ -112,3 +120,8 @@ Every other cell is `UNKNOWN`. No reviewed page said CSV is unavailable, so CSV 
 - `sup-064` and `sup-065` catalogue: published product groups and a stated article count. No download format was named.
 - `sup-068` order: the July 2025 dealer-portal terms describe sales to entrepreneurs through that portal. No file format was named, and the terms were not accepted.
 - New rows `sup-062` through `sup-074` stay `UNKNOWN` except the cells named above. A portal or a shop was not treated as an API, XML, CSV, TXT, EDI, or DATANORM feed.
+- `sup-075` catalogue, EAN, and article: a product page prints a REF and an EAN for one kit. That page is not a feed.
+- `sup-077` catalogue and purchase price: the company states more than 11,000 articles and net prices in the reseller portal. The portal was not opened and is not an API.
+- `sup-078` dropshipping: the about page names a dropshipping service. No file format was named. The interface sentence does not name a protocol.
+- `sup-080` catalogue: the 1 December 2026 profile states about 70,000 aftermarket parts. No file format was named.
+- `sup-076`, `sup-079`, `sup-081`, and `sup-082` have no documented file, API, order message, shipment notice, or dropshipping service.

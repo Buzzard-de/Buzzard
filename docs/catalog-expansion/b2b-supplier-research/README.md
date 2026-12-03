@@ -30,5 +30,10 @@ Proposal research only. No supplier is connected.
 - `SINGLE_SUPPLIER_RISK_REPORT.md` — mains that still depend on one candidate
 - `SUPPLIER_QUALITY_MATRIX.md` — class, evidence quality, and commercial readiness
 - `SUPPLIER_INTEGRATION_COMPATIBILITY.md` — engine fit and the untouched VAT default
+- `BATCH_13_REPORT.md` — automated data, backups, and the Libri format difference
+- `AUTOMATED_SUPPLIER_DATA_CAPABILITY_REPORT.md` — documented transfer channels
+- `SINGLE_SUPPLIER_BACKUP_RESEARCH.md` — second candidates and branches still open
+- `LIBRI_FEED_FORMAT_DISCREPANCY.md` — TXT and CSV wording, approval unchanged
+- `VAT_UNKNOWN_RATE_SAFETY_PROPOSAL.md` — proposal only, validator unchanged
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

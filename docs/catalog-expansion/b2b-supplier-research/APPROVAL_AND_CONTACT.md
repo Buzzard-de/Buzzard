@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 74 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
+All 82 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -78,5 +78,13 @@ All 74 candidates need a person before Buzzard contacts them or treats them as a
 | sup-072 | Roland Meinl Musikinstrumente GmbH & Co. KG | Manufacture is public. Do not request a trade account. |
 | sup-073 | MOBOTIX AG | A partner programme is public. Do not join it. |
 | sup-074 | Heckert Solar GmbH | German module production is public. Do not request a trade account. |
+| sup-075 | Holthaus Medical GmbH & Co. KG | Production and an order desk are public. Do not request an account. Drugs and AED devices stay out of scope. |
+| sup-076 | Adelholzener Alpenquellen GmbH | Business terms are public. Do not accept them. Heilwasser stays out of scope. |
+| sup-077 | BOLTZE Gruppe GmbH | A reseller portal is public. Do not register. |
+| sup-078 | KOMSA GmbH | A dealer form is public. Do not submit it. |
+| sup-079 | geobra Brandstätter Stiftung & Co. KG | Custom production is public. Do not request a quote. |
+| sup-080 | HELLA GmbH & Co. KGaA | Aftermarket supply is public. Do not request an account. |
+| sup-081 | Mäurer & Wirtz GmbH & Co. KG | Specialist-trade supply is public. Do not request samples or an account. |
+| sup-082 | instagrid GmbH | Portable power products are public. Do not request a trade account. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

@@ -44,7 +44,7 @@ All 59 candidates need a person before Buzzard contacts them or treats them as a
 | sup-038 | Strauss Deutschland GmbH & Co. KG | Direct B2B shop and own factories are public. The company says it does not offer a separate reseller discount. |
 | sup-039 | Mascot International GmbH | Own factories and a company shop with net prices are public. A separate dealer file was not found. |
 | sup-040 | Leifheit AG | Production and private label are public. A reseller account was not found. |
-| sup-041 | Libri GmbH | Book wholesale for bookstores and e-commerce merchants is public. A title or price file was not found. |
+| sup-041 | Libri GmbH | Book wholesale is public. ONIX and the hourly inventory file are described and were not retrieved. `LIBRI_DOCUMENT_REQUEST_APPROVAL.md` is unsigned. Do not send it. |
 | sup-042 | Adam Hall GmbH | B2B shop with stock and personal prices is public. Do not open an account from this research. |
 | sup-043 | Kaemingk B.V. | B2B registration for VAT-registered companies is public. Do not create an account. |
 | sup-044 | STAEDTLER SE | Factory production is public. A dealer locator is not a reseller account. |

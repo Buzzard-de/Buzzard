@@ -18,5 +18,7 @@ Proposal research only. No supplier is connected.
 - `COMMERCIAL_TECHNICAL_VERIFICATION.md` — capability labels for eight companies
 - `SUPPLIER_INTEGRATION_READINESS.md` — readiness rank, with no connection approved
 - `BATCH_8_INTEGRATION_READINESS.md` — Libri and BEHNCKE design against the existing engines
+- `LIBRI_DOCUMENT_REQUEST_APPROVAL.md` — unsigned request for Libri's field guide and a sample hour
+- `BEHNCKE_DATANORM_QUESTIONS.md` — questions only, not a contact approval
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

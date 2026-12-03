@@ -15,7 +15,7 @@ The commercial list below is the earlier account question. The integration rank 
 7. FALLER — documented business terms. No feed.
 8. VAUDE — documented DACH dealer portal. No price file.
 
-The next step is a person's approval to request Libri's ONIX field guide. It is not an instruction to code an adapter or to open an account.
+The next step is a person's signature on `LIBRI_DOCUMENT_REQUEST_APPROVAL.md`. That signature would allow one document request. It would not open an account, retrieve a live feed, or authorize adapter code. The file is unsigned. BEHNCKE questions are listed separately and are not a contact approval.
 
 The sections under this one remain the earlier research roadmap. They are not a connection order.
 

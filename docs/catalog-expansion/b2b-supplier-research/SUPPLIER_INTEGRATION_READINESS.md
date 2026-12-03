@@ -28,7 +28,7 @@ Internal labels: `CODE_EXISTS` means a generic module is in the tree. `IMPLEMENT
 | 7 | FALLER | DOCUMENTED terms | CODE_EXISTS |
 | 8 | VAUDE | DOCUMENTED portal stock | CODE_EXISTS |
 
-The field design and the primary code path are in `BATCH_8_INTEGRATION_READINESS.md`.
+The field design and the primary code path are in `BATCH_8_INTEGRATION_READINESS.md`. The unsigned Libri document request is `LIBRI_DOCUMENT_REQUEST_APPROVAL.md`. BEHNCKE questions, with no contact approved, are in `BEHNCKE_DATANORM_QUESTIONS.md`.
 
 ## Not an integration
 

@@ -2,7 +2,7 @@
 
 Status: **NOT APPROVED**. Prepared 3 December 2026 (Europe/Berlin) on branch `cursor/b2b-supplier-discovery-c293`. Candidate `sup-041`, Libri GmbH. No message has been sent. No file has been retrieved. Sales stay closed.
 
-This file is the decision package. It is not a signature. A named person approves or rejects it in writing. Until that signature exists, stage 1 is not complete and no later stage starts.
+The pending decision record is `LIBRI_APPROVAL_DECISION.md`. The unsent German text is `LIBRI_DOCUMENT_REQUEST_DRAFT.md`. This file is not a signature. Signing it would not by itself permit the text to be sent. A separate send permission is required. Until a named person writes APPROVED or REJECTED in the decision record, stage 1 is not complete.
 
 ## Decision required
 
@@ -40,7 +40,7 @@ Ask Libri to name the element for each line. Where this table says UNKNOWN, no e
 | Timestamps | Daily updates are documented. A per-record timestamp element is UNKNOWN. | Element for publication date and for the last change. |
 | Availability | Availability is a code, mapped to a Libri status. Stock in ONIX is a class or a minimum inside a range, not an exact unit count. | Code list, and the statement that it is not a unit count. |
 | Removal | Notification type 05 marks removal from the catalog. | Confirm the value and whether the record reference is then reused. |
-| Images | Image links need an access key that must not appear in the shop. | How the key is issued. Not part of the product record. |
+| Images | Image links need an access key that must not appear in the shop. | Excluded from this request. Do not ask how a key is issued. |
 | Exclusions | Some product classes should not enter a shop catalog, including vouchers and bundle components. | The classification values to exclude. |
 
 ## B. Hourly TXT inventory sample — questions
@@ -68,7 +68,7 @@ The public description says the file contains EAN, selling price, purchase price
 | Acknowledgement | An ASR is produced when the parcel is handed to the carrier. A separate order-accept message, before shipment, was not named. | Whether any message exists between upload and ASR. If none, Libri should say so. |
 | Availability | A web service can answer during checkout. | Request and response fields, and which response means the line may be ordered. |
 | ASR | Recipient, article number and text, selling price, delivery-note date, shipped quantity, ship type, parcel identity, and order reference. Quantity 0 means not shipped, with a status code. | Element names in XML and EANCOM. Which ship types carry a tracking identity. |
-| Direktversand | No extra contract when the shipping interface or Mein.Libri is used. Germany: Großbrief, Warenpost, parcel. Abroad: parcel. `shipType` can be sent on the order. | Address elements. Which types have tracking. What Libri needs before it will ship to an end customer. |
+| Direktversand | No extra contract when the shipping interface or Mein.Libri is used. Germany: Großbrief, Warenpost, parcel. Abroad: parcel. `shipType` can be sent on the order. | Address-element names in the specification, and which ship types carry a tracking identity. Do not ask for commercial onboarding conditions. |
 | Cancellation and errors | Not specified on the cited pages. | How to cancel, which errors are returned, and which errors may be retried. |
 
 ## Proposed Buzzard mapping
@@ -115,7 +115,7 @@ Product Core, the pricing function, the warehouse reservation module, the blocke
 
 ## What happens after this approval
 
-A named person may send the questions in sections A, B, and C to Libri and may receive the three documents. Received files are stored outside git and outside the live database. Stage 2 is then evidenced by the sent request and the received files. No other action follows automatically.
+A signature in `LIBRI_APPROVAL_DECISION.md` records APPROVED or REJECTED. APPROVED accepts this scope. It does not send the draft. A separate permission is required before anyone transmits `LIBRI_DOCUMENT_REQUEST_DRAFT.md`. Received files, if a later send is allowed, stay outside git and outside the live database. No other action follows automatically.
 
 ## What does not happen without a separate authorization
 

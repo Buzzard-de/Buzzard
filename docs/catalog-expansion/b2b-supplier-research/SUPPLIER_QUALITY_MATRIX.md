@@ -76,7 +76,7 @@ Evidence quality `PARTIAL` means identity and the cited product scope are suppor
 | sup-066 | TMD Friction Services GmbH | Manufacturer; Brand owner | PARTIAL | NOT_READY |
 | sup-067 | Continental Reifen Deutschland GmbH | Manufacturer; Brand owner | PARTIAL | NOT_READY |
 | sup-068 | GARDENA Deutschland GmbH | Manufacturer + direct B2B supplier; Brand owner | PARTIAL | NOT_READY |
-| sup-069 | WATERROWER | NOHRD GmbH | Manufacturer; Brand owner | PARTIAL | NOT_READY |
+| sup-069 | WATERROWER / NOHRD GmbH | Manufacturer; Brand owner | PARTIAL | NOT_READY |
 | sup-070 | On AG | Manufacturer; Brand owner | PARTIAL | NOT_READY |
 | sup-071 | Oase Outdoors ApS | Direct B2B supplier; Wholesaler; Brand owner | PARTIAL | NOT_READY |
 | sup-072 | Roland Meinl Musikinstrumente GmbH & Co. KG | Manufacturer; Brand owner | PARTIAL | NOT_READY |

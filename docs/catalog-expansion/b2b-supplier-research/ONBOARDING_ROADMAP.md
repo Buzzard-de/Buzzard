@@ -2,6 +2,23 @@
 
 This roadmap does not authorize contact, a contract, a feed, or a live connection. Sales stay closed.
 
+## Batch 8 — technical rank, 3 December 2026
+
+The commercial list below is the earlier account question. The integration rank is now the batch 8 assessment in `BATCH_8_INTEGRATION_READINESS.md`. No supplier is connected.
+
+1. Libri GmbH — documented ONIX, hourly stock and price file, XML orders, availability check, and shipment receipt. Buzzard has a dry-run adapter shell only. The field guide was not retrieved.
+2. BEHNCKE GmbH — documented DATANORM and a trade price list. Version, stock columns, and refresh interval are unknown. End-customer shipping is not available. No file was downloaded.
+3. Adam Hall GmbH — documented German shop stock and personal prices. No German export format.
+4. Kaemingk B.V. — documented GS1 and EDI article download. Not a live stock feed.
+5. SPECK — documented Open Datacheck. Format names were not published.
+6. BRESSER — documented entrepreneur shop. No feed.
+7. FALLER — documented business terms. No feed.
+8. VAUDE — documented DACH dealer portal. No price file.
+
+The next step is a person's approval to request Libri's ONIX field guide. It is not an instruction to code an adapter or to open an account.
+
+The sections under this one remain the earlier research roadmap. They are not a connection order.
+
 ## Priority 1 — Trade wholesalers with an existing professional customer model
 
 These companies already describe business customers, and their ranges cover several Buzzard mains. The first integration question is whether a reseller account and a product file exist, which this research did not confirm.

@@ -17,5 +17,6 @@ Proposal research only. No supplier is connected.
 - `BATCH_7_REPORT.md` — technical evidence and the five previously empty mains
 - `COMMERCIAL_TECHNICAL_VERIFICATION.md` — capability labels for eight companies
 - `SUPPLIER_INTEGRATION_READINESS.md` — readiness rank, with no connection approved
+- `BATCH_8_INTEGRATION_READINESS.md` — Libri and BEHNCKE design against the existing engines
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

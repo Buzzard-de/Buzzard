@@ -1,6 +1,8 @@
 # Supplier integration readiness
 
-Research date: 3 December 2026 (Europe/Berlin). This rank uses only official descriptions. No feed is connected. No company is `VERIFIED` as a whole record. `CONFIRMED` was not used, because no commercial file was downloaded and no account was opened.
+Research date: 3 December 2026 (Europe/Berlin). Batch 8 adds the Buzzard code status. No feed is connected. No company is `VERIFIED` as a whole record. `CONFIRMED` and `EXTERNALLY_VERIFIED` were not used, because no commercial file was downloaded and no account was opened.
+
+Internal labels: `CODE_EXISTS` means a generic module is in the tree. `IMPLEMENTED` means a supplier-specific path is built. None of these eight is `IMPLEMENTED`, `TESTED` against the supplier, or `PRODUCTION_READY`. The mock dry-run is the only `TESTED` supplier path.
 
 ## Ready to specify, not ready to connect
 
@@ -12,6 +14,21 @@ Research date: 3 December 2026 (Europe/Berlin). This rank uses only official des
 6. Bresser GmbH, `sup-045`. Documented entrepreneur shop and email acceptance. Blockers: no feed, and stock visibility was not stable.
 7. Gebr. FALLER GmbH, `sup-054`. Documented business terms and a German freight threshold. Blockers: no feed, and the terms are dated March 2017.
 8. VAUDE Sport GmbH & Co. KG, `sup-046`. Documented stock display and branch ordering for specialist retailers in three countries. Blockers: no price file, no feed, and the portal is not open to every business.
+
+## Buzzard code status
+
+| Rank | Company | Supplier evidence | Buzzard |
+| --- | --- | --- | --- |
+| 1 | Libri | DOCUMENTED catalog, stock, price, order, and receipt | CODE_EXISTS dry-run shell only |
+| 2 | BEHNCKE | DOCUMENTED DATANORM and price list. End-customer ship is not available | CODE_EXISTS. No DATANORM parser |
+| 3 | Adam Hall | DOCUMENTED shop stock and personal prices | CODE_EXISTS. A shop is not an adapter |
+| 4 | Kaemingk | DOCUMENTED article download | CODE_EXISTS. No EDI parser |
+| 5 | SPECK | DOCUMENTED product data, format unnamed | CODE_EXISTS |
+| 6 | BRESSER | DOCUMENTED shop | CODE_EXISTS |
+| 7 | FALLER | DOCUMENTED terms | CODE_EXISTS |
+| 8 | VAUDE | DOCUMENTED portal stock | CODE_EXISTS |
+
+The field design and the primary code path are in `BATCH_8_INTEGRATION_READINESS.md`.
 
 ## Not an integration
 

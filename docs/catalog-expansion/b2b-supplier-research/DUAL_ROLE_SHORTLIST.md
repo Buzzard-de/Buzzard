@@ -1,6 +1,6 @@
 # Dual-role shortlist
 
-Research date: 3 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 6 added BEHNCKE and FALLER. None is connected. None is `VERIFIED` as a whole record.
+Research date: 3 December 2026 (Europe/Berlin). A company is on this list only when official pages support both own manufacture and direct sale to business customers. Batch 7 added no new dual-role company. Fischer, SÖHNGEN, Gerolsteiner, Montblanc, and Reckmann manufacture, and their direct account terms were not published. None is connected. None is `VERIFIED` as a whole record.
 
 | Id | Company | What is confirmed | What is not confirmed |
 | --- | --- | --- | --- |

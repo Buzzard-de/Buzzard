@@ -47,21 +47,26 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-39 | Vehicles and mobility | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL |
 | cat-40 | Heating, climate, and energy | sup-008 BayWa, sup-009 Bosch, sup-020 SMA, sup-049 SPECK |
 | cat-42 | Home textiles | sup-026 ESTELLA, sup-027 CAWÖ, sup-028 JAB ANSTOETZ |
+| cat-43 | Jewelry, wedding rings only | sup-055 Fischer |
 | cat-44 | Personal care, hair only | sup-017 Henkel |
+| cat-45 | Pharmacy, first aid and wound dressings only | sup-056 SÖHNGEN |
+| cat-46 | Beverages, mineral water and non-alcoholic soft drinks only | sup-057 Gerolsteiner |
 | cat-47 | Children and school, play and education only | sup-016 HABA |
 | cat-48 | Music and event equipment | sup-042 Adam Hall |
 | cat-49 | Books and media | sup-041 Libri |
 | cat-50 | Gifts, flowers, and plants | sup-050 Ritzenhoff, sup-051 Landgard |
 | cat-51 | Crafts, writing and drawing instruments | sup-044 STAEDTLER |
 | cat-52 | Pool and spa equipment | sup-049 SPECK, sup-053 BEHNCKE |
+| cat-53 | Luxury, writing instruments only | sup-058 Montblanc |
 | prop-cat-54 | Optical and eyewear, protective and leisure eyewear only | sup-012 uvex |
+| prop-cat-55 | Marine hardware, furling, rigging, and shading only | sup-059 Reckmann |
 | prop-cat-56 | HoReCa | sup-013 METRO, sup-021 RATIONAL, sup-050 Ritzenhoff |
 | prop-cat-57 | Printing, labels, and retail supplies | sup-004 Lyreco, sup-006 TD SYNNEX, sup-007 ALSO |
 | prop-cat-58 | Laboratory, non-medical | sup-018 Eppendorf |
 
-## No candidate yet
+## Approval limits on the new rows
 
-cat-43 jewelry, cat-45 pharmacy, cat-46 beverages, cat-53 luxury, prop-cat-55 marine.
+Jewelry has a manufacturer and a jeweler locator. Direct account terms were not published. First aid excludes drugs, AED devices, and pharmacy fulfillment. Beverages exclude beer, wine, spirits, and Heilwasser. Luxury authenticity is not approved. Marine excludes life jackets, fuel, and licensed radios. None of these rows approves a sale.
 
 ## Brands and ranges
 

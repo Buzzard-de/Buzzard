@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 54 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
+All 59 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. No candidate publishes an outbound API, XML, CSV, or EDI reseller feed on the pages reviewed.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -58,5 +58,10 @@ All 54 candidates need a person before Buzzard contacts them or treats them as a
 | sup-052 | JAKO AG | Dealer registration and a B2B portal are public. Do not register. |
 | sup-053 | BEHNCKE GmbH | Business shop, trade price list, and DATANORM downloads are public. Do not open an account or download the files from this research. |
 | sup-054 | Gebr. FALLER GmbH | Business terms for entrepreneurs are public. Do not place an order. |
+| sup-055 | J. Fischer & Sohn KG | Manufacture and a jeweler locator are public. Do not request a trade account. |
+| sup-056 | W. Söhngen GmbH | First-aid pages are public. Do not order. Drugs and AED devices stay out of scope. |
+| sup-057 | Gerolsteiner Brunnen GmbH & Co. KG | Bottling is public. Do not request a trade account. Alcohol and Heilwasser stay out of scope. |
+| sup-058 | Montblanc-Simplo GmbH | Manufacture and boutiques are public. Do not request a trade account. Authenticity is not approved. |
+| sup-059 | Reckmann Yacht Equipment GmbH | Manufacture and a service network are public. Do not request a quote. Life jackets, fuel, and radios stay out of scope. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

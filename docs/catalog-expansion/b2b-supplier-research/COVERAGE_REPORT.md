@@ -16,14 +16,14 @@ The quality workflow in `.github/workflows/ci.yml` runs on pull requests into `m
 
 | Measure | Count |
 | --- | ---: |
-| Supplier candidates | 54 |
+| Supplier candidates | 59 |
 | VERIFIED as a whole record | 0 |
-| PARTIALLY_VERIFIED | 54 |
+| PARTIALLY_VERIFIED | 59 |
 | UNVERIFIED candidates | 0 |
 | NOT_AVAILABLE candidates | 0 |
 | Catalog nodes with a supplier attached | 0 of 7,849 |
-| Sourcing mains with at least one candidate | 52 of 57 |
-| Sourcing mains with no candidate | 5 |
+| Sourcing mains with at least one candidate | 57 of 57 |
+| Sourcing mains with no candidate | 0 |
 | Merchandising main left unmapped | 1 (`cat-41`) |
 
 `PARTIALLY_VERIFIED` means identity and the cited product scope are supported, while feed, stock, price, dropshipping, or minimum-order fields remain unanswered. No record is `VERIFIED` as a whole.
@@ -59,16 +59,16 @@ Batch 1 covered automotive, tools, industrial supply, construction, cleaning, ap
 
 Batch 2 covered apparel, home textiles, footwear, bags and luggage, lighting, and sanitary and plumbing products. Deuter sleeping bags also touch camping. ORTLIEB camera bags touch photo only at that leaf. Hansgrohe kitchen faucets touch kitchen fittings. JAB ANSTOETZ upholstered furniture touches furniture.
 
-## Families with no supplier coverage yet
+## Sensitive ranges
 
-Jewelry, pharmacy, beverages, luxury, and marine. Beurer's medical-device lines are outside the usable health scope. JAKO supplies team-sports apparel to dealers. Its own factory was not stated. VAUDE's cited factory page covers bags and packs.
+Every sourcing main now has at least one candidate. Jewelry, first aid, non-alcoholic beverages, luxury writing instruments, and marine hardware were added in batch 7. Each stays behind `HUMAN_APPROVAL.md` for the limits named in the mapping. Prescription medicines, alcohol, Heilwasser, AED devices, life jackets, marine fuel, and licensed radios are not in the new product ranges.
 
-Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a wholesaler is listed.
+Flowers already have Landgard from batch 6. Team-sports apparel has JAKO as a dealer supplier. JAKO's own factory is still not stated. VAUDE's cited factory page still covers bags and packs.
+
+Food, pet food, pharmacy, beverages, and luxury remain limited by `HUMAN_APPROVAL.md` even where a candidate is listed.
 
 ## Next research batch
 
-1. Sports apparel whose own factory is stated. JAKO names production partners, not its own plant.
-2. Marine equipment only inside the existing approval limits.
-3. Pool covers, spas, and chemicals only where an official page states manufacture and trade supply.
-4. Jewelry, pharmacy, beverages, and luxury stay behind `HUMAN_APPROVAL.md`.
-5. A person can later review Libri's documented ONIX and Inventory Feed, and BEHNCKE's trade price list and DATANORM files. No file is connected.
+1. Sports apparel whose own factory is stated.
+2. A direct trade account, where an official page states one, for Fischer, SÖHNGEN, Gerolsteiner, Montblanc, and Reckmann.
+3. A person can later review Libri's ONIX guide and inventory file, and BEHNCKE's trade price list and DATANORM files. No file is connected.

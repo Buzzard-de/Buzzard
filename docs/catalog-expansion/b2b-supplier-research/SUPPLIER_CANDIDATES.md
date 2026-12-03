@@ -1042,7 +1042,7 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Shipping and fulfillment: `PARTIALLY_VERIFIED` — Default delivery is from Libri's warehouse to the retailer. Direktversand can use the end customer's address. Sites in Hamburg and Bad Hersfeld were already recorded. A full destination list was not extracted.
 - Contact: https://www.libri.de/de/kontakt/
 - Sources: https://www.libri.de/de/impressum/, https://www.libri.de/de/kontakt/, https://www.libri.de/de/fuer-den-handel/ecommerce/produktdaten-fuer-den-online-auftritt/, https://www.libri.de/en/for-traders/ecommerce/from-articles-in-your-shop-to-orders-received-at-libri/, https://www.libri.de/de/download/70924/
-- Open questions: The Inventory Feed and ONIX files were documented, not downloaded. A general minimum order value was not published. The credit line is not a minimum order.
+- Open questions: The Inventory Feed and ONIX files were documented, not downloaded. A general minimum order value was not published. The credit line is not a minimum order. The ONIX Excel guide and the inventory file were not downloaded. Exact stock in ONIX is a class, not a unit count.
 
 ## sup-042 — Adam Hall GmbH
 
@@ -1177,7 +1177,7 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Shipping and fulfillment: `PARTIALLY_VERIFIED` — The DACH portal says orders can be sent to the retailer's branch. International distribution partners are listed. Their terms were not opened.
 - Contact: https://www.vaude.com/de/de/b2b.html
 - Sources: https://www.vaude.com/de/de/impressum.html, https://www.vaude.com/de/de/blog/post/produktionsstandort-tettnang.html, https://www.vaude.com/de/de/b2b.html
-- Open questions: Apparel production was not located on the Tettnang factory page, which covers bags and packs. The portal stock view was not shown to be an external data feed. A separate portal address did not return readable account terms in this pass.
+- Open questions: Apparel production was not located on the Tettnang factory page, which covers bags and packs. The portal stock view was not shown to be an external data feed. A separate portal address did not return readable account terms in this pass. A 2026 company post says VAUDE will offer Lupine lamps to DACH specialist retailers, while invoicing and delivery stay with Lupine in 2026. That was not treated as a VAUDE stock feed.
 
 ## sup-047 — RIMOWA GmbH
 
@@ -1394,3 +1394,138 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://www.faller.de/impressum
 - Sources: https://www.faller.de/, https://www.faller.de/impressum, https://www.faller.de/Medien/Rechtliches/Geschaeftskunden/AGB_Unternehmen.pdf
 - Open questions: The business terms mention suppliers to FALLER. The share made in Gütenbach and the share bought in was not split by article. The 26 distributed brands were not listed on the cited page.
+
+## sup-055 — J. Fischer & Sohn KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Fischer states that wedding rings are made entirely in Pforzheim and sold through a jeweler partner network. The jeweler search is a locator. Direct account terms were not published, so direct B2B stays unknown.
+- Website: https://fischer1919.com/
+- Headquarters: Kieselbronner Straße 51, 75177 Pforzheim, Germany
+- Country: Germany
+- Catalog mains: `cat-43`
+- Product range: Wedding rings made in Pforzheim from recycled precious metals. The jeweler search is a store locator, not a wholesale portal.
+- Brands named by the source: Fischer Trauringe
+- B2B requirements: `UNVERIFIED` — A jeweler partner network is named. Account rules, prices, and a minimum order were not published.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The company says every model is available through specialist jewelers and names a partner network. Ordering conditions were not published.
+- Product catalog: `PARTIALLY_VERIFIED` — Consumer brochures and a ring configurator are published. A reseller file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API or file feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://fischer1919.com/impressum/
+- Sources: https://fischer1919.com/impressum/, https://fischer1919.com/ueber-uns/, https://www.fischer-trauringe.com/nachhaltigkeit/
+- Open questions: A dealer locator does not prove that every business can buy. Prices, EAN, and a feed were not found.
+
+## sup-056 — W. Söhngen GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: SÖHNGEN states certified production in Germany for first aid and wound care. Public pages show article numbers and GTIN. A direct business account was not documented, so direct B2B stays unknown.
+- Website: https://www.soehngen.com/
+- Headquarters: Platter Straße 84, 65232 Taunusstein, Germany
+- Country: Germany
+- Catalog mains: `cat-45`
+- Product range: First-aid cases and wound dressings. AED devices, resuscitation equipment, and any drug or pharmacy line are outside this candidate.
+- Brands named by the source: SÖHNGEN, aluderm
+- B2B requirements: `UNVERIFIED` — A public shop shows first-aid products. A dealer-only account rule was not found.
+- Dealer or wholesale program: `UNVERIFIED` — A separate dealer programme was not found.
+- Product catalog: `PARTIALLY_VERIFIED` — Public product pages show a SKU, a GTIN, dimensions, and a stock phrase for first-aid cases.
+- Reseller file: `UNVERIFIED` — A reseller price file was not named.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, EDI, or DATANORM feed was named.
+- Stock and price feed: `UNVERIFIED` — A product page shows a stock phrase and a gross price. That is not a reseller feed.
+- Minimum order quantity: `UNVERIFIED` — Not published.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — One public first-aid page states a delivery time of three to five working days. Lanes were not listed.
+- Contact: https://shop.aluderm.de/impressum
+- Sources: https://shop.aluderm.de/impressum, https://shop.aluderm.de/ueber-uns, https://shop.soehngen.com/erste-hilfe-direkt-gastronomie
+- Open questions: Prescription medicines and pharmacy fulfillment stay out of scope. Whether the public shop is limited to businesses was not stated. The cited first-aid case is marked on the page as not a drug and not a medical-device class.
+
+## sup-057 — Gerolsteiner Brunnen GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Gerolsteiner states that it bottles mineral water at the spring in Gerolstein. A direct trade portal was not found, so direct B2B stays unknown. Alcohol and Heilwasser are excluded.
+- Website: https://www.gerolsteiner.de/
+- Headquarters: Vulkanring, 54567 Gerolstein, Germany
+- Country: Germany
+- Catalog mains: `cat-46`
+- Product range: Natural mineral water bottled at the spring, plus the company's non-alcoholic soft drinks. Heilwasser and any beer, wine, or spirits line are outside this candidate.
+- Brands named by the source: Gerolsteiner
+- B2B requirements: `UNVERIFIED` — A trade account or portal was not found.
+- Dealer or wholesale program: `UNVERIFIED` — Not found.
+- Product catalog: `UNVERIFIED` — A company portrait lists the range. A reseller file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published.
+- Shipping and fulfillment: `PARTIALLY_VERIFIED` — The 2026 portrait says the main sales area is within about 250 kilometres of Gerolstein, and that exports are a small share, including Benelux and North America. A trade ordering lane was not stated.
+- Contact: https://www.gerolsteiner.de/impressum
+- Sources: https://www.gerolsteiner.de/impressum, https://www.gerolsteiner.de/wissensquellen/wasserwissen/abfuellung-und-produktion, https://assets.ctfassets.net/l6w8pczwr290/11dPPDaAWwo7YAYHEgtyiH/793d3bcc516a3430f45742fd869dc189/Gerolsteiner-Unternehmensportrait-2026.pdf
+- Open questions: Mineral water is a regulated food. This record does not approve sale. Alcohol stays out of scope. Heilwasser is excluded because it is a medicinal water.
+
+## sup-058 — Montblanc-Simplo GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, BRAND_OWNER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Montblanc states that writing instruments are made in Hamburg. The German site operator is Montblanc-Simplo GmbH. A dealer locator is not a direct account, and the online seller is a different company, so direct B2B stays unknown.
+- Website: https://www.montblanc.com/
+- Headquarters: Hellgrundweg 100, 22525 Hamburg, Germany
+- Country: Germany
+- Catalog mains: `cat-53`
+- Product range: Writing instruments made in Hamburg. Leather goods are described as made in Florence and watches in Switzerland. Authenticity controls are not approved.
+- Brands named by the source: Montblanc
+- B2B requirements: `UNVERIFIED` — A trade account was not found. The German online shop names Global-e Germany GmbH as the seller.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Authorized dealers and boutiques are listed for consumers. Account terms for those dealers were not published.
+- Product catalog: `UNVERIFIED` — Consumer collections are published. A reseller file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No reseller feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated for trade supply.
+- Contact: https://www.montblanc.com/de-de/terms-and-legal/imprint.html
+- Sources: https://www.montblanc.com/de-de/terms-and-legal/imprint.html, https://www.montblanc.com/de-de/discover/company/about-us.html, https://www.montblanc.com/de-de/writing-instrument-craftmanship/writing-instrument-craftmanship.html
+- Open questions: Luxury authenticity, provenance, and payment holds are not approved. This record does not make the goods sellable. The consumer webshop seller is Global-e, which is not evidence that Montblanc sells directly to businesses.
+
+## sup-059 — Reckmann Yacht Equipment GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER
+- Manufacturer: `true`. Own products: `true`. Direct B2B: `unknown`. Factory-direct B2B sales: `unknown`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `unknown`. Wholesale catalog: `unknown`. Reseller file: `unknown`. Product feed: `unknown` (unknown). Dropshipping: `not_confirmed`.
+- Role note: Reckmann states that furling systems, hydraulics, and shading systems are developed and made in Germany. The partner page is a service network. Direct ordering terms were not published, so direct B2B stays unknown.
+- Website: https://www.reckmann.com/
+- Headquarters: Siemensstraße 37-39, 25462 Rellingen, Germany
+- Country: Germany
+- Catalog mains: `prop-cat-55`
+- Product range: Furling systems, masts, rigging, hydraulics, and yacht shading systems developed and made in Rellingen. Life jackets, marine fuel, and licensed radios are outside this candidate.
+- Brands named by the source: Reckmann
+- B2B requirements: `UNVERIFIED` — Sales are by contact and at trade fairs. Account rules were not published.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — A worldwide list of service partners is published. It is a service network, not a wholesale shop.
+- Product catalog: `PARTIALLY_VERIFIED` — Product families are described on the company site. A price file was not named.
+- Reseller file: `UNVERIFIED` — Not found.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No feed was named.
+- Stock and price feed: `UNVERIFIED` — Not stated.
+- Minimum order quantity: `UNVERIFIED` — Not published.
+- Shipping and fulfillment: `UNVERIFIED` — Not stated.
+- Contact: https://www.reckmann.com/de/50/impressum/
+- Sources: https://www.reckmann.com/de/, https://www.reckmann.com/de/50/impressum/, https://www.reckmann.com/de/37/meilensteine/, https://www.reckmann.com/de/33/haendler/
+- Open questions: A service-partner list does not prove a trade account. Life jackets, fuel, and licensed radios stay excluded.

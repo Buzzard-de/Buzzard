@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 54,
+    "candidates": 59,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 54,
+    "PARTIALLY_VERIFIED": 59,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -3676,7 +3676,8 @@
       "verificationStatus": "PARTIALLY_VERIFIED",
       "openQuestions": [
         "The Inventory Feed and ONIX files were documented, not downloaded.",
-        "A general minimum order value was not published. The credit line is not a minimum order."
+        "A general minimum order value was not published. The credit line is not a minimum order.",
+        "The ONIX Excel guide and the inventory file were not downloaded. Exact stock in ONIX is a class, not a unit count."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -3705,6 +3706,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "Libri's terms and trade pages document wholesale supply to retailers, a customer portal, ONIX catalog data, Libri XML ordering, and an hourly TXT inventory file with purchase price and stock. Direktversand to an end-customer address is defined. Libri does not state that it prints the books. No file was downloaded and no account was opened."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 1,
+        "summary": "Documented ONIX catalog, hourly inventory file, XML and web-service ordering, and shipment receipts. No file was taken.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "Terms say Libri sells to retailers who act as entrepreneurs, for resale to end customers. An account, a credit line, and security are described."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "Orders can be sent as Libri XML files by FTP, or availability can be checked by web service during checkout."
+          },
+          "resellerPricing": {
+            "level": "DOCUMENTED",
+            "detail": "The hourly inventory file is described as containing purchase price and selling price. The file was not opened."
+          },
+          "catalogueFormat": {
+            "level": "DOCUMENTED",
+            "detail": "ONIX 3.1 by FTPS or SFTP, with an initial load and daily updates. A web-service option is also named. An Excel field guide is published and was not downloaded."
+          },
+          "articleIdentifiers": {
+            "level": "DOCUMENTED",
+            "detail": "The support article says the durable reference is the ONIX record reference. EAN, Libri number, and order number can also appear and are not always unique."
+          },
+          "productAttributes": {
+            "level": "DOCUMENTED",
+            "detail": "Catalog pages name author, title, price, weight, cover images, blurbs, and delivery-time classes. Stock in ONIX is a class or a range, not an exact unit count."
+          },
+          "stockAndPrice": {
+            "level": "DOCUMENTED",
+            "detail": "The TXT inventory feed is described as hourly and includes EAN, selling price, purchase price, stock, and weight."
+          },
+          "api": {
+            "level": "DOCUMENTED",
+            "detail": "A web service is named for catalog updates and for an availability check. A public API specification was not opened."
+          },
+          "fileFormats": {
+            "level": "DOCUMENTED",
+            "detail": "ONIX XML, hourly TXT, Libri XML orders, and EANCOM for shipment options and receipts are named. CSV and DATANORM are not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Libri XML batch by FTP, plus a dialogue web-service availability check."
+          },
+          "orderAcknowledgement": {
+            "level": "DOCUMENTED",
+            "detail": "After handover to the carrier, Libri provides an ASR receipt in XML and EANCOM by FTP, and a readable form by email."
+          },
+          "shipmentAndTracking": {
+            "level": "DOCUMENTED",
+            "detail": "The ASR names the recipient, article, selling price, delivery-note date, quantity, shipping type, parcel identity, and order reference."
+          },
+          "dropshipping": {
+            "level": "DOCUMENTED",
+            "detail": "Direktversand to the retailer's end customer is defined. No separate contract is required when the shipping interface or Mein.Libri is used."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "No general minimum order was found in the cited pages."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "Germany has Großbrief, Warenpost, and parcel options. Abroad, the cited FAQ names insured parcels. Who may open an account outside Germany was not stated."
+          },
+          "updateFrequency": {
+            "level": "DOCUMENTED",
+            "detail": "ONIX updates are daily. The inventory feed is hourly."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "The terms require a retailer account, a credit line, and security before electronic ordering."
+          }
+        }
       }
     },
     {
@@ -3818,6 +3895,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "Adam Hall GmbH publishes a business-only shop registration, general conditions limited to entrepreneurs, and a pricing explanation for retailer and direct professional customers. The conditions cover goods the company manufactures and goods it purchases. The brands page already separates own brands from distribution brands. No German data-feed protocol was named. The North American dropshipment rules are a different company's terms."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 3,
+        "summary": "The German B2B shop is documented with real-time stock and personal prices. No German feed or API was named. North American dealer rules are not applied.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "Shop registration is limited to businesses and asks for a business licence."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "The company brochure describes ordering in the B2B web shop, including real-time stock and personal prices."
+          },
+          "resellerPricing": {
+            "level": "DOCUMENTED",
+            "detail": "Personal prices are shown in the shop after registration is checked. A price-export file was not named."
+          },
+          "catalogueFormat": {
+            "level": "UNKNOWN",
+            "detail": "No CSV, XML, ONIX, or other reseller catalog export was named on the German pages."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN in an export was not stated."
+          },
+          "productAttributes": {
+            "level": "DOCUMENTED",
+            "detail": "The brochure says the shop shows extensive product information and features. The field list was not published as a file."
+          },
+          "stockAndPrice": {
+            "level": "DOCUMENTED",
+            "detail": "Real-time stock and personal prices are stated for the shop. A stock file was not named."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No Adam Hall GmbH API for resellers was found. A shop portal is not an API."
+          },
+          "fileFormats": {
+            "level": "UNKNOWN",
+            "detail": "XML, CSV, TXT, EDI, and DATANORM were not named for the German company."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Orders are placed in the B2B shop. A batch order format was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "UNKNOWN",
+            "detail": "An acknowledgement format was not stated."
+          },
+          "shipmentAndTracking": {
+            "level": "UNKNOWN",
+            "detail": "Tracking data was not stated on the cited German pages."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "German dropshipping was not stated. North American dropshipment rules are not used here."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "No German minimum order was published."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "The brochure says the group exports to 111 countries and has showrooms in Germany, Spain, the United States, and the United Kingdom. A German country restriction was not stated."
+          },
+          "updateFrequency": {
+            "level": "DOCUMENTED",
+            "detail": "Stock is described as real time in the shop. A file interval was not stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "Retailer registrations are checked before personal prices are shown."
+          }
+        }
       }
     },
     {
@@ -3928,6 +4081,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "Kaemingk states exclusive supply to resale customers, a B2B application, and Your Kaemingk for quotes and orders. Article data can be downloaded and is described as GS1- and EDI-compatible. That is not a documented live stock or price feed. Own manufacture was still not stated."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 4,
+        "summary": "A resale-only B2B account and GS1- and EDI-compatible article downloads are documented. The minimum amount and stock fields are not published.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "A registered company with a VAT identification number can apply. Supply is only for commercial resale."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "Orders can be placed in a showroom, at a fair, or in Your Kaemingk."
+          },
+          "resellerPricing": {
+            "level": "UNKNOWN",
+            "detail": "Personal prices were not described in the article download."
+          },
+          "catalogueFormat": {
+            "level": "DOCUMENTED",
+            "detail": "Article data that complies with GS1 and EDI can be downloaded from an order summary. The exact file type was not named."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN inside the download was not named."
+          },
+          "productAttributes": {
+            "level": "DOCUMENTED",
+            "detail": "The retail page names product photos, videos, full product data sets, and commercial texts. The field list was not opened."
+          },
+          "stockAndPrice": {
+            "level": "UNKNOWN",
+            "detail": "The article download was not described as a stock or price feed."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named."
+          },
+          "fileFormats": {
+            "level": "DOCUMENTED",
+            "detail": "GS1 and EDI compatibility is named. XML, CSV, TXT, and DATANORM were not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Orders are managed in Your Kaemingk. An EDI order message was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "UNKNOWN",
+            "detail": "An acknowledgement format was not stated."
+          },
+          "shipmentAndTracking": {
+            "level": "UNKNOWN",
+            "detail": "Tracking data was not stated."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "End-customer delivery was not stated."
+          },
+          "minimumOrder": {
+            "level": "DOCUMENTED",
+            "detail": "A minimum order value exists and varies by region. The amount was not published."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "Delivery windows are seasonal: spring and summer from January to June, autumn and Christmas from July to December."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "A refresh interval for the article file was not stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "A B2B account with a company registration and VAT identification number is required."
+          }
+        }
       }
     },
     {
@@ -4127,6 +4356,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "The B2B terms limit the shop to businesses and name Bresser GmbH as the seller. Dealer shipping and payment are taken from the customer account after the order is checked. Production is named as an internal function, and the share made by Bresser was not stated. No feed protocol was named."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 6,
+        "summary": "The shop is limited to entrepreneurs and confirms an order by email, shipment, or payment. No feed was named.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "The shop terms apply only to entrepreneurs. BRESSER may ask for a trade-register extract or a trade licence."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "A cart becomes an offer when the order button is used. The contract partner is Bresser GmbH."
+          },
+          "resellerPricing": {
+            "level": "UNKNOWN",
+            "detail": "A reseller price file was not named. Shipping cost is calculated from the customer account after the order is checked."
+          },
+          "catalogueFormat": {
+            "level": "UNKNOWN",
+            "detail": "No ONIX, CSV, XML, or EDI catalog was named."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN in a file was not stated."
+          },
+          "productAttributes": {
+            "level": "UNKNOWN",
+            "detail": "An attribute file was not named."
+          },
+          "stockAndPrice": {
+            "level": "UNKNOWN",
+            "detail": "A stable public stock or price feed was not found."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named."
+          },
+          "fileFormats": {
+            "level": "UNKNOWN",
+            "detail": "XML, CSV, TXT, EDI, and DATANORM were not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Orders are submitted in the shop. A batch file was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "DOCUMENTED",
+            "detail": "Access to the order is confirmed by email. Acceptance within two days is a separate email, shipment, or payment."
+          },
+          "shipmentAndTracking": {
+            "level": "DOCUMENTED",
+            "detail": "The service page names DHL, DPD, UPS, DHL Express, GEL, or a freight carrier, depending on the product and country. A tracking-file format was not named."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "Delivery goes to the address entered in checkout. End-customer dropshipping was not named. Pickup and Packstation delivery are excluded."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "No minimum order was published."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "Shipping cost depends on the destination country. The exact country list was not published."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "No data-file interval was stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "The buyer must be an entrepreneur. Proof can be requested."
+          }
+        }
       }
     },
     {
@@ -4199,7 +4504,8 @@
       "openQuestions": [
         "Apparel production was not located on the Tettnang factory page, which covers bags and packs.",
         "The portal stock view was not shown to be an external data feed.",
-        "A separate portal address did not return readable account terms in this pass."
+        "A separate portal address did not return readable account terms in this pass.",
+        "A 2026 company post says VAUDE will offer Lupine lamps to DACH specialist retailers, while invoicing and delivery stay with Lupine in 2026. That was not treated as a VAUDE stock feed."
       ],
       "roleProfile": {
         "supplierRoles": [
@@ -4227,6 +4533,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "VAUDE states manufacture of backpacks and bags in Tettnang and a dealer portal where specialist retailers in Germany, Austria, and Switzerland can see stock and order. Supply is limited to that specialist trade. No current API, XML, CSV, or EDI protocol, reseller price file, or dropshipping offer was stated."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 8,
+        "summary": "The dealer portal shows stock and accepts branch orders for specialist retailers in Germany, Austria, and Switzerland. No feed or price file was named.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "Supply is limited to specialist retailers. The portal registration asks for an existing customer number, and new specialist retailers can apply."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "The dealer page says goods can be ordered to the matching branch."
+          },
+          "resellerPricing": {
+            "level": "UNKNOWN",
+            "detail": "Reseller prices were not published."
+          },
+          "catalogueFormat": {
+            "level": "UNKNOWN",
+            "detail": "No catalog file format was named."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN in a file was not stated."
+          },
+          "productAttributes": {
+            "level": "UNKNOWN",
+            "detail": "An attribute file was not named."
+          },
+          "stockAndPrice": {
+            "level": "DOCUMENTED",
+            "detail": "The portal shows which articles are in stock. Prices were not described."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named. The portal is not an API."
+          },
+          "fileFormats": {
+            "level": "UNKNOWN",
+            "detail": "XML, CSV, TXT, EDI, and DATANORM were not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Orders are placed in the dealer portal. A file format was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "UNKNOWN",
+            "detail": "An acknowledgement format was not stated."
+          },
+          "shipmentAndTracking": {
+            "level": "DOCUMENTED",
+            "detail": "Delivery to the retailer's branch is stated. Tracking data was not named."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "End-customer delivery by VAUDE was not stated on the current dealer page."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "No minimum order was published."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "The portal is for specialist retailers in Germany, Austria, and Switzerland. Other countries are listed through local representatives."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "A stock-refresh interval was not stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "New specialist retailers apply for access. The portal is not open to every business."
+          }
+        }
       }
     },
     {
@@ -4525,6 +4907,82 @@
         ],
         "verificationDate": "2026-12-02",
         "verificationNotes": "SPECK tells wholesalers that it manufactures common series in Germany and that a sales contact agrees the trading conditions. Pool products are listed under BADU. Product data is offered through Open Datacheck, without a named stock or price feed."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 5,
+        "summary": "Wholesaler product data through Open Datacheck is documented. Conditions are agreed with sales. No file was taken.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "Business terms apply to business customers. A wholesaler becomes a partner by contacting sales, which agrees the conditions."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "An order is an offer. SPECK may accept it in writing, including an order confirmation, or by shipping."
+          },
+          "resellerPricing": {
+            "level": "UNKNOWN",
+            "detail": "Prices are agreed in the order confirmation. A public price file was not taken into this record."
+          },
+          "catalogueFormat": {
+            "level": "DOCUMENTED",
+            "detail": "Product data and images are offered through Open Datacheck in the common formats. Catalogues are in the OXOMI portal, behind a login."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN in the data file was not named."
+          },
+          "productAttributes": {
+            "level": "DOCUMENTED",
+            "detail": "The wholesaler page names data sheets, dimensions, and media. The file schema was not opened."
+          },
+          "stockAndPrice": {
+            "level": "UNKNOWN",
+            "detail": "Availability is described as planned for common series made in Germany. A stock or price feed was not named."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named. OXOMI is a login catalogue, not an API."
+          },
+          "fileFormats": {
+            "level": "DOCUMENTED",
+            "detail": "Open Datacheck common formats are named. The page does not list XML, CSV, TXT, EDI, or DATANORM."
+          },
+          "orderSubmission": {
+            "level": "UNKNOWN",
+            "detail": "A file format for orders was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "DOCUMENTED",
+            "detail": "Acceptance may be a written order confirmation or shipment."
+          },
+          "shipmentAndTracking": {
+            "level": "UNKNOWN",
+            "detail": "Tracking data was not stated. Terms say prices are ex works unless the confirmation says otherwise."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "End-customer delivery was not stated."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "A minimum quantity was not published on the cited HTML pages."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "The cited sales terms use German law and the Neunkirchen place of business. Export terms were not opened."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "No refresh interval was stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "Sales discusses the assortment and conditions before a partnership."
+          }
+        }
       }
     },
     {
@@ -4925,6 +5383,82 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "BEHNCKE states that it develops and produces pool technology, and the shop says filters, heat exchangers, and stainless parts are made at two German sites. The shop sells only to businesses. A trade price list and DATANORM downloads are named for registered customers. No file was downloaded."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 2,
+        "summary": "Business-only shop, a trade price list, and DATANORM downloads are named. End-customer shipping is refused. No file was taken.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "The shop says it sells only to businesses and does not accept or ship end-customer orders."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "Registered specialist retailers can order products, spare parts, and accessories in the shop."
+          },
+          "resellerPricing": {
+            "level": "DOCUMENTED",
+            "detail": "The dealer page says the trade price list contains article numbers and prices. The list was not downloaded."
+          },
+          "catalogueFormat": {
+            "level": "DOCUMENTED",
+            "detail": "A trade price list and DATANORM files are named in the download centre for registered customers. The DATANORM version and field layout were not stated."
+          },
+          "articleIdentifiers": {
+            "level": "DOCUMENTED",
+            "detail": "The price list is said to contain article numbers. EAN or GTIN was not named."
+          },
+          "productAttributes": {
+            "level": "UNKNOWN",
+            "detail": "Attribute columns inside DATANORM or the price list were not inspected."
+          },
+          "stockAndPrice": {
+            "level": "DOCUMENTED",
+            "detail": "Prices and article numbers are stated for the price list. Stock fields were not described."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named. A shop is not treated as an API."
+          },
+          "fileFormats": {
+            "level": "DOCUMENTED",
+            "detail": "DATANORM and price lists are named. XML, CSV, TXT, and EDI were not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Orders are placed in the business shop. A separate order-file format was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "UNKNOWN",
+            "detail": "An acknowledgement format was not stated."
+          },
+          "shipmentAndTracking": {
+            "level": "UNKNOWN",
+            "detail": "Tracking data was not stated."
+          },
+          "dropshipping": {
+            "level": "NOT_AVAILABLE",
+            "detail": "The shop says goods are not shipped to end customers."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "No minimum quantity was published. Freight thresholds in the ValueCard text were not given as amounts."
+          },
+          "geography": {
+            "level": "UNKNOWN",
+            "detail": "An export price list is a separate published title. The country list was not opened."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "No refresh interval was stated for DATANORM or the price list."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "A business registration is required before the download centre and shop prices are available."
+          }
+        }
       }
     },
     {
@@ -5023,6 +5557,565 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "FALLER states that model-building products are designed, made, and sold from Gütenbach, and that 26 other brands are distributed. Business terms govern sales to entrepreneurs. No data-feed protocol was named."
+      },
+      "integrationReadiness": {
+        "assessedOn": "2026-12-03",
+        "rank": 7,
+        "summary": "Business terms for entrepreneurs and a German freight threshold are documented. No data feed was named. The terms file is dated March 2017.",
+        "confirmedUsed": false,
+        "capabilities": {
+          "b2bAccountEligibility": {
+            "level": "DOCUMENTED",
+            "detail": "The business terms apply to entrepreneurs under section 14 of the German Civil Code."
+          },
+          "directOrdering": {
+            "level": "DOCUMENTED",
+            "detail": "Offers are invitations. FALLER may accept an order within two weeks. The novelty catalogue invites specialist dealers to order at faller.de."
+          },
+          "resellerPricing": {
+            "level": "UNKNOWN",
+            "detail": "Prices are binding only when FALLER confirms them in writing. A price file was not named."
+          },
+          "catalogueFormat": {
+            "level": "DOCUMENTED",
+            "detail": "Novelty catalogues and the shop list the range. A machine-readable catalog was not named."
+          },
+          "articleIdentifiers": {
+            "level": "UNKNOWN",
+            "detail": "EAN or GTIN in a reseller file was not named."
+          },
+          "productAttributes": {
+            "level": "UNKNOWN",
+            "detail": "An attribute file was not named."
+          },
+          "stockAndPrice": {
+            "level": "UNKNOWN",
+            "detail": "A stock or price feed was not named."
+          },
+          "api": {
+            "level": "UNKNOWN",
+            "detail": "No API was named."
+          },
+          "fileFormats": {
+            "level": "UNKNOWN",
+            "detail": "XML, CSV, TXT, EDI, and DATANORM were not named."
+          },
+          "orderSubmission": {
+            "level": "DOCUMENTED",
+            "detail": "Business orders are governed by the published terms. A file format was not named."
+          },
+          "orderAcknowledgement": {
+            "level": "DOCUMENTED",
+            "detail": "FALLER may accept the customer's offer within two weeks."
+          },
+          "shipmentAndTracking": {
+            "level": "DOCUMENTED",
+            "detail": "Delivery is ex warehouse. If no date is agreed, the stated lead time is about seven working days. Tracking data was not named."
+          },
+          "dropshipping": {
+            "level": "UNKNOWN",
+            "detail": "The buyer may request shipment to another address at the buyer's cost. An end-customer dropshipping programme was not named."
+          },
+          "minimumOrder": {
+            "level": "UNKNOWN",
+            "detail": "Orders from 150 euro net ship freight-free inside Germany. That is a freight threshold, not a stated minimum order."
+          },
+          "geography": {
+            "level": "DOCUMENTED",
+            "detail": "Freight-free shipping is stated for Germany. Other destinations are charged the actual freight. German law applies."
+          },
+          "updateFrequency": {
+            "level": "UNKNOWN",
+            "detail": "No file interval was stated."
+          },
+          "onboarding": {
+            "level": "DOCUMENTED",
+            "detail": "The buyer must be an entrepreneur. A separate dealer-login protocol was not opened."
+          }
+        }
+      }
+    },
+    {
+      "id": "sup-055",
+      "legalName": "J. Fischer & Sohn KG",
+      "tradingGroup": "Fischer Trauringe",
+      "website": "https://fischer1919.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Kieselbronner Straße 51, 75177 Pforzheim, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-43"
+      ],
+      "productRanges": [
+        "Wedding rings made in Pforzheim from recycled precious metals. The jeweler search is a store locator, not a wholesale portal."
+      ],
+      "brands": [
+        "Fischer Trauringe"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "A jeweler partner network is named. Account rules, prices, and a minimum order were not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API or file feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Consumer brochures and a ring configurator are published. A reseller file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The company says every model is available through specialist jewelers and names a partner network. Ordering conditions were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://fischer1919.com/impressum/",
+      "sourceUrls": [
+        "https://fischer1919.com/impressum/",
+        "https://fischer1919.com/ueber-uns/",
+        "https://www.fischer-trauringe.com/nachhaltigkeit/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "A dealer locator does not prove that every business can buy.",
+        "Prices, EAN, and a feed were not found."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://fischer1919.com/impressum/",
+          "https://fischer1919.com/ueber-uns/",
+          "https://www.fischer-trauringe.com/nachhaltigkeit/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Fischer states that wedding rings are made entirely in Pforzheim and sold through a jeweler partner network. The jeweler search is a locator. Direct account terms were not published, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-056",
+      "legalName": "W. Söhngen GmbH",
+      "tradingGroup": "SÖHNGEN",
+      "website": "https://www.soehngen.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Platter Straße 84, 65232 Taunusstein, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-45"
+      ],
+      "productRanges": [
+        "First-aid cases and wound dressings. AED devices, resuscitation equipment, and any drug or pharmacy line are outside this candidate."
+      ],
+      "brands": [
+        "SÖHNGEN",
+        "aluderm"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "A public shop shows first-aid products. A dealer-only account rule was not found."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, EDI, or DATANORM feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "A product page shows a stock phrase and a gross price. That is not a reseller feed."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Public product pages show a SKU, a GTIN, dimensions, and a stock phrase for first-aid cases."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "A reseller price file was not named."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "A separate dealer programme was not found."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "One public first-aid page states a delivery time of three to five working days. Lanes were not listed."
+      },
+      "contactUrl": "https://shop.aluderm.de/impressum",
+      "sourceUrls": [
+        "https://shop.aluderm.de/impressum",
+        "https://shop.aluderm.de/ueber-uns",
+        "https://shop.soehngen.com/erste-hilfe-direkt-gastronomie"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Prescription medicines and pharmacy fulfillment stay out of scope.",
+        "Whether the public shop is limited to businesses was not stated.",
+        "The cited first-aid case is marked on the page as not a drug and not a medical-device class."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://shop.aluderm.de/impressum",
+          "https://shop.aluderm.de/ueber-uns",
+          "https://shop.soehngen.com/erste-hilfe-direkt-gastronomie"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "SÖHNGEN states certified production in Germany for first aid and wound care. Public pages show article numbers and GTIN. A direct business account was not documented, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-057",
+      "legalName": "Gerolsteiner Brunnen GmbH & Co. KG",
+      "tradingGroup": "Gerolsteiner",
+      "website": "https://www.gerolsteiner.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Vulkanring, 54567 Gerolstein, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-46"
+      ],
+      "productRanges": [
+        "Natural mineral water bottled at the spring, plus the company's non-alcoholic soft drinks. Heilwasser and any beer, wine, or spirits line are outside this candidate."
+      ],
+      "brands": [
+        "Gerolsteiner"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "A trade account or portal was not found."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "A company portrait lists the range. A reseller file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The 2026 portrait says the main sales area is within about 250 kilometres of Gerolstein, and that exports are a small share, including Benelux and North America. A trade ordering lane was not stated."
+      },
+      "contactUrl": "https://www.gerolsteiner.de/impressum",
+      "sourceUrls": [
+        "https://www.gerolsteiner.de/impressum",
+        "https://www.gerolsteiner.de/wissensquellen/wasserwissen/abfuellung-und-produktion",
+        "https://assets.ctfassets.net/l6w8pczwr290/11dPPDaAWwo7YAYHEgtyiH/793d3bcc516a3430f45742fd869dc189/Gerolsteiner-Unternehmensportrait-2026.pdf"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Mineral water is a regulated food. This record does not approve sale.",
+        "Alcohol stays out of scope.",
+        "Heilwasser is excluded because it is a medicinal water."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.gerolsteiner.de/impressum",
+          "https://www.gerolsteiner.de/wissensquellen/wasserwissen/abfuellung-und-produktion",
+          "https://assets.ctfassets.net/l6w8pczwr290/11dPPDaAWwo7YAYHEgtyiH/793d3bcc516a3430f45742fd869dc189/Gerolsteiner-Unternehmensportrait-2026.pdf"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Gerolsteiner states that it bottles mineral water at the spring in Gerolstein. A direct trade portal was not found, so direct B2B stays unknown. Alcohol and Heilwasser are excluded."
+      }
+    },
+    {
+      "id": "sup-058",
+      "legalName": "Montblanc-Simplo GmbH",
+      "tradingGroup": "Montblanc",
+      "website": "https://www.montblanc.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Hellgrundweg 100, 22525 Hamburg, Germany",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-53"
+      ],
+      "productRanges": [
+        "Writing instruments made in Hamburg. Leather goods are described as made in Florence and watches in Switzerland. Authenticity controls are not approved."
+      ],
+      "brands": [
+        "Montblanc"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "A trade account was not found. The German online shop names Global-e Germany GmbH as the seller."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No reseller feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published."
+      },
+      "productCatalog": {
+        "status": "UNVERIFIED",
+        "detail": "Consumer collections are published. A reseller file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Authorized dealers and boutiques are listed for consumers. Account terms for those dealers were not published."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated for trade supply."
+      },
+      "contactUrl": "https://www.montblanc.com/de-de/terms-and-legal/imprint.html",
+      "sourceUrls": [
+        "https://www.montblanc.com/de-de/terms-and-legal/imprint.html",
+        "https://www.montblanc.com/de-de/discover/company/about-us.html",
+        "https://www.montblanc.com/de-de/writing-instrument-craftmanship/writing-instrument-craftmanship.html"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "Luxury authenticity, provenance, and payment holds are not approved. This record does not make the goods sellable.",
+        "The consumer webshop seller is Global-e, which is not evidence that Montblanc sells directly to businesses."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.montblanc.com/de-de/terms-and-legal/imprint.html",
+          "https://www.montblanc.com/de-de/discover/company/about-us.html",
+          "https://www.montblanc.com/de-de/writing-instrument-craftmanship/writing-instrument-craftmanship.html"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Montblanc states that writing instruments are made in Hamburg. The German site operator is Montblanc-Simplo GmbH. A dealer locator is not a direct account, and the online seller is a different company, so direct B2B stays unknown."
+      }
+    },
+    {
+      "id": "sup-059",
+      "legalName": "Reckmann Yacht Equipment GmbH",
+      "tradingGroup": "Reckmann",
+      "website": "https://www.reckmann.com/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Siemensstraße 37-39, 25462 Rellingen, Germany",
+      "supplierTypes": [
+        "MANUFACTURER"
+      ],
+      "catalogCategoryIds": [
+        "prop-cat-55"
+      ],
+      "productRanges": [
+        "Furling systems, masts, rigging, hydraulics, and yacht shading systems developed and made in Rellingen. Life jackets, marine fuel, and licensed radios are outside this candidate."
+      ],
+      "brands": [
+        "Reckmann"
+      ],
+      "b2bRequirements": {
+        "status": "UNVERIFIED",
+        "detail": "Sales are by contact and at trade fairs. Account rules were not published."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No feed was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Product families are described on the company site. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not found."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "A worldwide list of service partners is published. It is a service network, not a wholesale shop."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "contactUrl": "https://www.reckmann.com/de/50/impressum/",
+      "sourceUrls": [
+        "https://www.reckmann.com/de/",
+        "https://www.reckmann.com/de/50/impressum/",
+        "https://www.reckmann.com/de/37/meilensteine/",
+        "https://www.reckmann.com/de/33/haendler/"
+      ],
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "openQuestions": [
+        "A service-partner list does not prove a trade account.",
+        "Life jackets, fuel, and licensed radios stay excluded."
+      ],
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "unknown",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "unknown",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.reckmann.com/de/",
+          "https://www.reckmann.com/de/50/impressum/",
+          "https://www.reckmann.com/de/37/meilensteine/",
+          "https://www.reckmann.com/de/33/haendler/"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Reckmann states that furling systems, hydraulics, and shading systems are developed and made in Germany. The partner page is a service network. Direct ordering terms were not published, so direct B2B stays unknown."
       }
     }
   ],
@@ -5107,6 +6200,18 @@
         "sup-054"
       ],
       "focus": "Flowers, team-sports apparel, pool equipment beyond pumps, and model-building hobby."
+    },
+    {
+      "id": 7,
+      "date": "2026-12-03",
+      "added": [
+        "sup-055",
+        "sup-056",
+        "sup-057",
+        "sup-058",
+        "sup-059"
+      ],
+      "focus": "Commercial and technical evidence for eight existing candidates, plus jewelry, first aid, non-alcoholic beverages, luxury, and marine hardware."
     }
   ],
   "roleModel": {

@@ -1,6 +1,6 @@
 # Manufacturer and direct B2B classification
 
-Reassessment date: 3 December 2026 (Europe/Berlin). Batch 6 added four candidates and did not rewrite earlier ids. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
+Reassessment date: 3 December 2026 (Europe/Berlin). Batch 7 added five candidates and a technical assessment on eight existing ids. Earlier ids were not renumbered. Whole-record status stays `PARTIALLY_VERIFIED`. `unknown` means the reviewed official pages did not answer that question.
 
 | Id | Company | Roles | Manufacturer | Direct B2B | Other brands | Portal | Dealer program | Catalog | Reseller file | Feed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -58,6 +58,11 @@ Reassessment date: 3 December 2026 (Europe/Berlin). Batch 6 added four candidate
 | sup-052 | JAKO AG | DIRECT_B2B_SUPPLIER, BRAND_OWNER | unknown | true | unknown | true | true | unknown | unknown | unknown |
 | sup-053 | BEHNCKE GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | true | true | true | true | true |
 | sup-054 | Gebr. FALLER GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | true | unknown | unknown |
+| sup-055 | J. Fischer & Sohn KG | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | true | unknown | unknown | unknown |
+| sup-056 | W. Söhngen GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-057 | Gerolsteiner Brunnen GmbH & Co. KG | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-058 | Montblanc-Simplo GmbH | MANUFACTURER, BRAND_OWNER | true | unknown | unknown | unknown | true | unknown | unknown | unknown |
+| sup-059 | Reckmann Yacht Equipment GmbH | MANUFACTURER | true | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 
 ## How to read the table
 

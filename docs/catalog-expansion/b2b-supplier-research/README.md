@@ -35,5 +35,10 @@ Proposal research only. No supplier is connected.
 - `SINGLE_SUPPLIER_BACKUP_RESEARCH.md` — second candidates and branches still open
 - `LIBRI_FEED_FORMAT_DISCREPANCY.md` — TXT and CSV wording, approval unchanged
 - `VAT_UNKNOWN_RATE_SAFETY_PROPOSAL.md` — proposal only, validator unchanged
+- `BATCH_14_REPORT.md` — commercial readiness, automation rank, and three new candidates
+- `SUPPLIER_COMMERCIAL_READINESS.md` — account evidence separate from file evidence
+- `SUPPLIER_AUTOMATION_RANKING.md` — ten companies, protocols only
+- `SUPPLIER_CATEGORY_RISK.md` — mains that still lack a second source or a real substitute
+- `VAT_IMPLEMENTATION_SPECIFICATION.md` — specification only, validator unchanged
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

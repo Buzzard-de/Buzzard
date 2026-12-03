@@ -2126,3 +2126,72 @@ Assessed roles are in each `roleProfile`. `unknown` means the reviewed official 
 - Contact: https://instagrid.co/de/impressum
 - Sources: https://instagrid.co/de/impressum, https://app.companybase.io/company/703/files/AD_2026-03-14-15-46-58_bWwYYLQa.pdf, https://downloads.ctfassets.net/13jsp1mdo5j2/3a6D7wtV87U4LDFijHb2fH/e219533a631e0b859e8de6381a9870a5/20250610_Instagrid_Executive-Summary_DE_final.pdf
 - Open questions: The register purpose says manufacture. The impact summary says contract assembly. Manufacture stays unknown. Direct ordering was not published.
+
+## sup-083 — G. Umbreit GmbH & Co. KG
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: DIRECT_B2B_SUPPLIER, WHOLESALER
+- Manufacturer: `unknown`. Direct B2B: `true`.
+- Owns brands: `unknown`. Distributes other brands: `true`.
+- B2B portal: `true`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `confirmed`.
+- Role note: Umbreit states book wholesale to bookshops, a catalogue webservice, and UmbreitDirekt. The webservice protocol is unnamed. No file was downloaded and no account was opened.
+- Website: https://umbreit.de/
+- Headquarters: Mundelsheimer Straße 3, 74321 Bietigheim-Bissingen, Germany
+- Country: Germany
+- Catalog mains: `cat-49`
+- Product range: Books and media wholesale to bookshops, with overnight delivery. The company also names a subsidiary, Petersen Buchimport GmbH, for imported titles. Umbreit does not state that it prints the books.
+- B2B requirements: `PARTIALLY_VERIFIED` — The home page says a bookshop or retail business can be supplied. An account was not opened.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Wholesale to bookshops is stated. UmbreitLive is an order portal. It was not opened.
+- Product catalog: `PARTIALLY_VERIFIED` — UmbreitLive states access to more than 7 million articles. The portal was not opened.
+- Dropshipping: `PARTIALLY_VERIFIED` — UmbreitLive names UmbreitDirekt as end-customer delivery inside the order book. A shipment was not placed.
+- Feed: `UNVERIFIED` — A webservice for catalogue data and digital delivery is named. The protocol is not named. Publisher ONIX uploads to Umbreit are inbound title reports, not a retailer feed. The technical document was not requested.
+- Shipping: `PARTIALLY_VERIFIED` — Overnight delivery to the book trade is stated. UmbreitDirekt is named for end customers.
+- Contact: https://umbreit.de/impressum
+- Sources: https://umbreit.de/impressum, https://umbreit.de/, https://umbreit.de/unternehmen/wir-ueber-uns, https://umbreit.de/e-commerce/katalogdaten/webservice, https://umbreit.de/handel/bestellsysteme/umbreitlive
+- Open questions: The webservice protocol was not named. Publisher ONIX is inbound and is not a retailer catalogue. The technical document was not requested.
+
+## sup-084 — Banner GmbH
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Banner states starter-battery manufacture in Linz-Leonding and tells customers to order from a branch. No product file was named.
+- Website: https://www.bannerbatterien.com/de-at/Home
+- Headquarters: Banner Straße 1, 4021 Linz, Austria
+- Country: Austria
+- Catalog mains: `cat-05`
+- Product range: Lead-acid starter and onboard batteries for cars and commercial vehicles. The company states that it manufactures them in Linz-Leonding.
+- B2B requirements: `PARTIALLY_VERIFIED` — The imprint tells customers to send an order to the local branch. Account terms were not accepted.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — Orders are directed to a local branch. A portal protocol was not named.
+- Product catalog: `PARTIALLY_VERIFIED` — Starter-battery ranges are published. A price file was not named.
+- Dropshipping: `UNVERIFIED` — Not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Shipping: `UNVERIFIED` — Not stated for a Buzzard lane.
+- Contact: https://www.bannerbatterien.com/group/impressum
+- Sources: https://www.bannerbatterien.com/group/impressum, https://www.bannerbatterien.com/group/lead-acid
+- Open questions: Which sales company invoices a German order? No price or stock file was named.
+
+## sup-085 — Clayton Power A/S
+
+- Verification: `PARTIALLY_VERIFIED`
+- Assessed roles: MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER
+- Manufacturer: `true`. Direct B2B: `true`.
+- Owns brands: `true`. Distributes other brands: `unknown`.
+- B2B portal: `unknown`. Dealer program: `true`. Product feed: `unknown`. Dropshipping: `not_confirmed`.
+- Role note: Clayton Power states European manufacture of mobile power systems and business-client terms with written orders and a written confirmation. The terms were not accepted. No product file was named.
+- Website: https://www.claytonpower.com/de/unternehmen
+- Headquarters: Pakhusgaarden 42-48, 5000 Odense C, Denmark
+- Country: Denmark
+- Catalog mains: `cat-40`
+- Product range: Portable and mobile battery power systems. The company states development, European assembly, and a production address in Odense. The sales terms apply to business clients.
+- B2B requirements: `PARTIALLY_VERIFIED` — The public sales terms apply to business clients and say orders are placed in writing. The terms were not accepted. The terms page says ApS and the contact page says A/S for the same CVR 29821631.
+- Dealer or wholesale program: `PARTIALLY_VERIFIED` — The terms describe dealers and written orders. They were not accepted.
+- Product catalog: `PARTIALLY_VERIFIED` — The terms refer to a price list at order confirmation. The list was not opened.
+- Dropshipping: `UNVERIFIED` — A dealer is described as the contact for the end customer. Direct-to-customer shipping by Clayton was not stated.
+- Feed: `UNVERIFIED` — No API, XML, CSV, TXT, EDI, or DATANORM file was named.
+- Shipping: `PARTIALLY_VERIFIED` — The terms say the company delivers sold products. No Buzzard lane was agreed.
+- Contact: https://www.claytonpower.com/de/kontakt
+- Sources: https://www.claytonpower.com/de/kontakt, https://www.claytonpower.com/de/unternehmen, https://www.claytonpower.com/de/sales-and-delivery-terms
+- Open questions: The terms were not accepted. ApS and A/S appear for the same CVR. No product file was named.

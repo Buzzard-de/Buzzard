@@ -86,6 +86,9 @@ Reassessment date: 3 December 2026 (Europe/Berlin). Batch 7 added five candidate
 | sup-080 | HELLA GmbH & Co. KGaA | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | true | unknown | unknown |
 | sup-081 | Mäurer & Wirtz GmbH & Co. KG | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | true | unknown | true | unknown | unknown | unknown |
 | sup-082 | instagrid GmbH | BRAND_OWNER | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| sup-083 | G. Umbreit GmbH & Co. KG | DIRECT_B2B_SUPPLIER, WHOLESALER | unknown | true | true | true | true | true | unknown | unknown |
+| sup-084 | Banner GmbH | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | unknown | unknown | unknown |
+| sup-085 | Clayton Power A/S | MANUFACTURER, DIRECT_B2B_SUPPLIER, BRAND_OWNER | true | true | unknown | unknown | true | true | unknown | unknown |
 
 ## How to read the table
 

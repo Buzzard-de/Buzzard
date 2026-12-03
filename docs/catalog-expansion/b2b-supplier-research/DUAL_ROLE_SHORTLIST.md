@@ -31,6 +31,8 @@ Research date: 3 December 2026 (Europe/Berlin). A company is on this list only w
 | sup-079 | geobra Brandstätter Stiftung & Co. KG | PLAYMOBIL manufacture, and custom production for business customers. | Standard-assortment wholesale terms. A price file. |
 | sup-080 | HELLA GmbH & Co. KGaA | Light production in Lippstadt, and aftermarket supply to wholesalers. | A price file. The candidate is limited to vehicle lighting. |
 | sup-081 | Mäurer & Wirtz GmbH & Co. KG | Fragrance production in Stolberg, and supply to the specialist trade. | A price file. The 4711 consumer shop is another company. |
+| sup-084 | Banner GmbH | Starter-battery manufacture in Linz-Leonding, and orders directed to a branch. | Which sales company invoices a German order. A price file. |
+| sup-085 | Clayton Power A/S | Mobile power systems assembled in Europe, and written orders for business clients. | The public terms were not accepted. ApS and A/S appear for one CVR. |
 
 ## Not placed on this list
 

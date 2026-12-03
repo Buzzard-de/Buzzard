@@ -95,6 +95,9 @@ Libri remains pending in `LIBRI_APPROVAL_DECISION.md`. BEHNCKE remains unapprove
 | sup-080 | HELLA GmbH & Co. KGaA | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 | sup-081 | Mäurer & Wirtz GmbH & Co. KG | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 | sup-082 | instagrid GmbH | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| sup-083 | G. Umbreit GmbH & Co. KG | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED |
+| sup-084 | Banner GmbH | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED | UNKNOWN | UNKNOWN |
+| sup-085 | Clayton Power A/S | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DOCUMENTED | UNKNOWN | UNKNOWN |
 
 ## Notes on documented cells
 
@@ -125,3 +128,6 @@ Every other cell is `UNKNOWN`. No reviewed page said CSV is unavailable, so CSV 
 - `sup-078` dropshipping: the about page names a dropshipping service. No file format was named. The interface sentence does not name a protocol.
 - `sup-080` catalogue: the 1 December 2026 profile states about 70,000 aftermarket parts. No file format was named.
 - `sup-076`, `sup-079`, `sup-081`, and `sup-082` have no documented file, API, order message, shipment notice, or dropshipping service.
+- `sup-083` catalogue, export, and dropshipping: UmbreitLive names more than 7 million articles, a catalogue webservice, and UmbreitDirekt. The webservice protocol is unnamed, so API, XML, CSV, TXT, EDI, and DATANORM stay unknown. Publisher ONIX is inbound.
+- `sup-084` catalogue and order: starter-battery ranges are published, and the imprint directs orders to a branch. No file format was named.
+- `sup-085` catalogue, purchase price, and order: the public terms name a price list and a written order with a written confirmation. The terms were not accepted. No file format was named.

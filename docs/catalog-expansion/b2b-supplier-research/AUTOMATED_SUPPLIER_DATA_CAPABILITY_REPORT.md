@@ -36,3 +36,5 @@ Libri.Pro stock counting is a bookseller's own shelf count. It is `NOT_APPLICABL
 ## Everyone else
 
 For the other candidates, automated catalogue, purchase-price file, stock feed, API, XML, CSV, TXT, EDI, DATANORM, order file, acknowledgement, shipment notice, and dropshipping stay `UNKNOWN`, except where an earlier record already says a channel is `NOT_AVAILABLE`. A published assortment size is not a feed. No candidate was connected.
+
+Batch 14 reviewed the same rule against Umbreit, Banner, and Clayton Power. Umbreit names a catalogue webservice and does not name its protocol, so it does not join the four file companies. Banner names a branch order and no file. Clayton Power names a written order, a written confirmation, and a price list, and no file. Those written orders are not APIs.

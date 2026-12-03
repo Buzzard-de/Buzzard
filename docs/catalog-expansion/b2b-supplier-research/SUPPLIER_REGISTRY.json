@@ -15,9 +15,9 @@
     "NOT_AVAILABLE"
   ],
   "counts": {
-    "candidates": 82,
+    "candidates": 85,
     "VERIFIED": 0,
-    "PARTIALLY_VERIFIED": 82,
+    "PARTIALLY_VERIFIED": 85,
     "UNVERIFIED": 0,
     "NOT_AVAILABLE": 0
   },
@@ -8351,6 +8351,299 @@
         ],
         "verificationDate": "2026-12-03",
         "verificationNotes": "instagrid states portable power products. Its own impact summary says contract manufacturers assemble them, so the manufacturer flag stays unknown. Direct trade terms were not published."
+      }
+    },
+    {
+      "id": "sup-083",
+      "legalName": "G. Umbreit GmbH & Co. KG",
+      "tradingGroup": "Umbreit",
+      "website": "https://umbreit.de/",
+      "headquartersCountry": "Germany",
+      "headquarters": "Mundelsheimer Straße 3, 74321 Bietigheim-Bissingen, Germany",
+      "supplierTypes": [
+        "WHOLESALE_B2B"
+      ],
+      "catalogCategoryIds": [
+        "cat-49"
+      ],
+      "productRanges": [
+        "Books and media wholesale to bookshops, with overnight delivery. The company also names a subsidiary, Petersen Buchimport GmbH, for imported titles. Umbreit does not state that it prints the books."
+      ],
+      "brands": [
+        "Umbreit"
+      ],
+      "contactUrl": "https://umbreit.de/impressum",
+      "sourceUrls": [
+        "https://umbreit.de/impressum",
+        "https://umbreit.de/",
+        "https://umbreit.de/unternehmen/wir-ueber-uns",
+        "https://umbreit.de/e-commerce/katalogdaten/webservice",
+        "https://umbreit.de/handel/bestellsysteme/umbreitlive"
+      ],
+      "openQuestions": [
+        "The webservice protocol was not named.",
+        "Publisher ONIX is inbound and is not a retailer catalogue.",
+        "The technical document was not requested."
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The home page says a bookshop or retail business can be supplied. An account was not opened."
+      },
+      "dropshipping": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "UmbreitLive names UmbreitDirekt as end-customer delivery inside the order book. A shipment was not placed."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "A webservice for catalogue data and digital delivery is named. The protocol is not named. Publisher ONIX uploads to Umbreit are inbound title reports, not a retailer feed. The technical document was not requested."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "The webservice page says availability is included. A stock-file layout was not published."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "UmbreitLive states access to more than 7 million articles. The portal was not opened."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not downloaded."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Wholesale to bookshops is stated. UmbreitLive is an order portal. It was not opened."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Overnight delivery to the book trade is stated. UmbreitDirekt is named for end customers."
+      },
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "roleProfile": {
+        "supplierRoles": [
+          "DIRECT_B2B_SUPPLIER",
+          "WHOLESALER"
+        ],
+        "isManufacturer": "unknown",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "unknown",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "unknown",
+        "distributesOtherBrands": "true",
+        "hasB2BPortal": "true",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "confirmed",
+        "evidenceSources": [
+          "https://umbreit.de/impressum",
+          "https://umbreit.de/",
+          "https://umbreit.de/unternehmen/wir-ueber-uns",
+          "https://umbreit.de/e-commerce/katalogdaten/webservice",
+          "https://umbreit.de/handel/bestellsysteme/umbreitlive"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Umbreit states book wholesale to bookshops, a catalogue webservice, and UmbreitDirekt. The webservice protocol is unnamed. No file was downloaded and no account was opened."
+      }
+    },
+    {
+      "id": "sup-084",
+      "legalName": "Banner GmbH",
+      "tradingGroup": "Banner",
+      "website": "https://www.bannerbatterien.com/de-at/Home",
+      "headquartersCountry": "Austria",
+      "headquarters": "Banner Straße 1, 4021 Linz, Austria",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-05"
+      ],
+      "productRanges": [
+        "Lead-acid starter and onboard batteries for cars and commercial vehicles. The company states that it manufactures them in Linz-Leonding."
+      ],
+      "brands": [
+        "Banner"
+      ],
+      "contactUrl": "https://www.bannerbatterien.com/group/impressum",
+      "sourceUrls": [
+        "https://www.bannerbatterien.com/group/impressum",
+        "https://www.bannerbatterien.com/group/lead-acid"
+      ],
+      "openQuestions": [
+        "Which sales company invoices a German order?",
+        "No price or stock file was named."
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The imprint tells customers to send an order to the local branch. Account terms were not accepted."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Starter-battery ranges are published. A price file was not named."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not downloaded."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "Orders are directed to a local branch. A portal protocol was not named."
+      },
+      "shippingAndFulfillment": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated for a Buzzard lane."
+      },
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "true",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "unknown",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.bannerbatterien.com/group/impressum",
+          "https://www.bannerbatterien.com/group/lead-acid"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Banner states starter-battery manufacture in Linz-Leonding and tells customers to order from a branch. No product file was named."
+      }
+    },
+    {
+      "id": "sup-085",
+      "legalName": "Clayton Power A/S",
+      "tradingGroup": "Clayton Power",
+      "website": "https://www.claytonpower.com/de/unternehmen",
+      "headquartersCountry": "Denmark",
+      "headquarters": "Pakhusgaarden 42-48, 5000 Odense C, Denmark",
+      "supplierTypes": [
+        "MANUFACTURER",
+        "BRAND_OWNER"
+      ],
+      "catalogCategoryIds": [
+        "cat-40"
+      ],
+      "productRanges": [
+        "Portable and mobile battery power systems. The company states development, European assembly, and a production address in Odense. The sales terms apply to business clients."
+      ],
+      "brands": [
+        "Clayton Power"
+      ],
+      "contactUrl": "https://www.claytonpower.com/de/kontakt",
+      "sourceUrls": [
+        "https://www.claytonpower.com/de/kontakt",
+        "https://www.claytonpower.com/de/unternehmen",
+        "https://www.claytonpower.com/de/sales-and-delivery-terms"
+      ],
+      "openQuestions": [
+        "The terms were not accepted.",
+        "ApS and A/S appear for the same CVR.",
+        "No product file was named."
+      ],
+      "b2bRequirements": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The public sales terms apply to business clients and say orders are placed in writing. The terms were not accepted. The terms page says ApS and the contact page says A/S for the same CVR 29821631."
+      },
+      "dropshipping": {
+        "status": "UNVERIFIED",
+        "detail": "A dealer is described as the contact for the end customer. Direct-to-customer shipping by Clayton was not stated."
+      },
+      "feedAvailability": {
+        "status": "UNVERIFIED",
+        "methods": [],
+        "detail": "No API, XML, CSV, TXT, EDI, or DATANORM file was named."
+      },
+      "stockAndPriceFeed": {
+        "status": "UNVERIFIED",
+        "detail": "Not stated as a file."
+      },
+      "minimumOrderQuantity": {
+        "status": "UNVERIFIED",
+        "detail": "Not published on the cited pages."
+      },
+      "productCatalog": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The terms refer to a price list at order confirmation. The list was not opened."
+      },
+      "resellerFile": {
+        "status": "UNVERIFIED",
+        "detail": "Not downloaded."
+      },
+      "dealerProgram": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The terms describe dealers and written orders. They were not accepted."
+      },
+      "shippingAndFulfillment": {
+        "status": "PARTIALLY_VERIFIED",
+        "detail": "The terms say the company delivers sold products. No Buzzard lane was agreed."
+      },
+      "researchDate": "2026-12-03",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "roleProfile": {
+        "supplierRoles": [
+          "MANUFACTURER",
+          "DIRECT_B2B_SUPPLIER",
+          "BRAND_OWNER"
+        ],
+        "isManufacturer": "true",
+        "isDirectB2BSupplier": "true",
+        "manufacturesOwnProducts": "true",
+        "factoryDirectSales": "unknown",
+        "ownsBrands": "true",
+        "distributesOtherBrands": "unknown",
+        "hasB2BPortal": "unknown",
+        "hasDealerProgram": "true",
+        "hasWholesaleCatalog": "true",
+        "hasResellerFile": "unknown",
+        "hasProductFeed": "unknown",
+        "productFeedType": "unknown",
+        "dropshipping": "not_confirmed",
+        "evidenceSources": [
+          "https://www.claytonpower.com/de/kontakt",
+          "https://www.claytonpower.com/de/unternehmen",
+          "https://www.claytonpower.com/de/sales-and-delivery-terms"
+        ],
+        "verificationDate": "2026-12-03",
+        "verificationNotes": "Clayton Power states European manufacture of mobile power systems and business-client terms with written orders and a written confirmation. The terms were not accepted. No product file was named."
       }
     }
   ],

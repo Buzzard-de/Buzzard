@@ -10,7 +10,7 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-02 | Cosmetics and personal care | sup-017 Henkel, sup-063 ARTDECO, sup-064 Hager & Werken, sup-081 Mäurer & Wirtz |
 | cat-03 | Cleaning | sup-004 Lyreco, sup-005 RAJA, sup-010 Kärcher, sup-017 Henkel |
 | cat-04 | Office, school, and stationery | sup-004 Lyreco, sup-005 RAJA, sup-044 STAEDTLER |
-| cat-05 | Automotive | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL, sup-065 LIQUI MOLY, sup-066 TMD Friction, sup-067 Continental, sup-080 HELLA |
+| cat-05 | Automotive | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL, sup-065 LIQUI MOLY, sup-066 TMD Friction, sup-067 Continental, sup-080 HELLA, sup-084 Banner |
 | cat-06 | Pets | sup-023 Vitakraft, sup-061 TRIXIE |
 | cat-07 | Garden | sup-009 Bosch, sup-019 STIHL, sup-051 Landgard, sup-068 GARDENA |
 | cat-08 | Workwear and safety | sup-002 Hoffmann, sup-004 Lyreco, sup-005 RAJA, sup-012 uvex, sup-038 Strauss, sup-039 MASCOT |
@@ -45,7 +45,7 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-37 | Photo and optics | sup-032 ORTLIEB, sup-045 BRESSER |
 | cat-38 | Computers and IT | sup-006 TD SYNNEX, sup-007 ALSO |
 | cat-39 | Vehicles and mobility | sup-003 Inter Cars, sup-009 Bosch, sup-014 MANN+HUMMEL |
-| cat-40 | Heating, climate, and energy | sup-008 BayWa, sup-009 Bosch, sup-020 SMA, sup-049 SPECK, sup-074 Heckert Solar, sup-082 Instagrid |
+| cat-40 | Heating, climate, and energy | sup-008 BayWa, sup-009 Bosch, sup-020 SMA, sup-049 SPECK, sup-074 Heckert Solar, sup-082 Instagrid, sup-085 Clayton Power |
 | cat-42 | Home textiles | sup-026 ESTELLA, sup-027 CAWÖ, sup-028 JAB ANSTOETZ |
 | cat-43 | Jewelry, wedding rings only | sup-055 Fischer |
 | cat-44 | Personal care, hair only | sup-017 Henkel |
@@ -53,7 +53,7 @@ Mappings use main category ids from the proposal catalog at commit `e912bf7b`. A
 | cat-46 | Beverages, mineral water and non-alcoholic soft drinks only | sup-057 Gerolsteiner, sup-076 Adelholzener |
 | cat-47 | Children and school, play and education only | sup-016 HABA |
 | cat-48 | Music and event equipment | sup-042 Adam Hall, sup-072 Meinl |
-| cat-49 | Books and media | sup-041 Libri |
+| cat-49 | Books and media | sup-041 Libri, sup-083 Umbreit |
 | cat-50 | Gifts, flowers, and plants | sup-050 Ritzenhoff, sup-051 Landgard |
 | cat-51 | Crafts, writing and drawing instruments | sup-044 STAEDTLER |
 | cat-52 | Pool and spa equipment | sup-049 SPECK, sup-053 BEHNCKE |

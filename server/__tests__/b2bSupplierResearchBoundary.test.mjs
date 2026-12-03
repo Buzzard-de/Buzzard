@@ -27,10 +27,10 @@ describe("research registry stays outside the live supplier registry", () => {
     const registry = JSON.parse(readFileSync(registryPath, "utf8"));
     const ids = registry.suppliers.map((supplier) => supplier.id);
     expect(registry.status).toBe("RESEARCH_NOT_CONNECTED");
-    expect(ids).toHaveLength(82);
-    expect(new Set(ids).size).toBe(82);
+    expect(ids).toHaveLength(85);
+    expect(new Set(ids).size).toBe(85);
     expect(ids[0]).toBe("sup-001");
-    expect(ids.at(-1)).toBe("sup-082");
+    expect(ids.at(-1)).toBe("sup-085");
     expect(registry.suppliers.every((supplier) => supplier.verificationStatus === "PARTIALLY_VERIFIED")).toBe(true);
   });
 

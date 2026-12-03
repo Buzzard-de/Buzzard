@@ -21,30 +21,27 @@ Research date: 3 December 2026 (Europe/Berlin). Main-category coverage remains 5
 | Security cameras | sup-073 MOBOTIX | Hand assembly in Langmeil and a partner programme. | No price file. |
 | Solar panels | sup-074 Heckert Solar | Module production in Chemnitz and Langenwetzendorf, plus a VDE factory inspection. | Direct account unknown. |
 
-Vehicle lighting now has sup-080 HELLA. Portable power stations now have sup-082 Instagrid, with own manufacture unconfirmed. Vehicle batteries, IBC tanks, rainwater collection, hydration, lamp bulbs, electrical cable, and the sanitary filter leaf remain without a named range.
+Vehicle lighting now has sup-080 HELLA. Vehicle starter batteries now have sup-084 Banner. Portable power stations now have sup-082 Instagrid, with own manufacture unconfirmed, and sup-085 Clayton Power, which states European assembly. IBC tanks, rainwater collection, hydration, lamp bulbs, electrical cable, and the sanitary filter leaf remain without a named range.
 
 ## Mains with one candidate
 
-Nine sourcing mains still have one candidate. First aid, beverages, seasonal goods, decoration, mobile distribution, and toys gained a second candidate in batch 13. Books did not.
+Eight sourcing mains still have one candidate. Books gained Umbreit in batch 14. Libri's document request stays pending.
 
 | Main | Only candidate | Why a backup matters |
 | --- | --- | --- |
 | cat-27 | sup-048 Beurer | Health devices have no second source. Medical lines need separate approval. |
 | cat-32 | sup-047 RIMOWA | Travel luggage has no second source, and direct terms are unknown. |
 | cat-43 | sup-055 Fischer | Wedding rings have no second source. |
-| cat-49 | sup-041 Libri | Books have no second wholesaler. The document request is pending. |
 | cat-51 | sup-044 STAEDTLER | Writing instruments have no second source. |
 | cat-53 | sup-058 Montblanc | Luxury writing instruments have no second source. |
 | prop-cat-54 | sup-012 uvex | The eyewear proposal has no second source. |
 | prop-cat-55 | sup-059 Reckmann | Marine hardware has no second source. |
 | prop-cat-58 | sup-018 Eppendorf | Non-medical laboratory equipment has no second source. |
 
-Books remain the commercially important single-candidate main. A second book wholesaler was reviewed and not added because the official pages split the business across more than one legal entity.
-
 ## Same main, different goods
 
 - cat-02 now has Henkel for hair, ARTDECO for makeup, Hager & Werken for oral care, and Mäurer & Wirtz for fragrance. Those ranges do not replace one another.
-- cat-05 names filtration, oils, brakes, tyres, and vehicle lighting through different companies.
+- cat-05 names filtration, oils, brakes, tyres, vehicle lighting, and starter batteries through different companies.
 - cat-14 has protective eyewear, outdoor equipment, team apparel, fitness machines, and running shoes.
 - cat-17 has HABA for toys and Sterntaler for baby clothing. cat-18 now also has PLAYMOBIL for toys.
 - cat-31 has Bosch for building technology and MOBOTIX for cameras.
@@ -54,4 +51,4 @@ Books remain the commercially important single-candidate main. A second book who
 
 ## Feed gap
 
-Documented file or message formats remain Libri, Kaemingk, SPECK, and BEHNCKE. None of `sup-075` through `sup-082` adds a named product file. KOMSA names dropshipping and does not name a file format.
+Documented file or message formats remain Libri, Kaemingk, SPECK, and BEHNCKE. Umbreit's webservice does not name a protocol. Banner and Clayton Power name written or branch orders and do not name a file. KOMSA names dropshipping and does not name a file format.

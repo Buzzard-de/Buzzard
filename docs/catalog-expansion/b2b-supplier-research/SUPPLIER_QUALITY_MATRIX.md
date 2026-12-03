@@ -88,11 +88,12 @@ Evidence quality `PARTIAL` means identity and the cited product scope are suppor
 | sup-080 | HELLA GmbH & Co. KGaA | Manufacturer + direct B2B supplier; Brand owner | UNKNOWN | PARTIAL | NOT_READY |
 | sup-081 | Mäurer & Wirtz GmbH & Co. KG | Manufacturer + direct B2B supplier; Distributor; Brand owner | UNKNOWN | PARTIAL | NOT_READY |
 | sup-082 | instagrid GmbH | Brand owner | UNKNOWN | PARTIAL | NOT_READY |
+| sup-083 | G. Umbreit GmbH & Co. KG | Direct B2B supplier; Wholesaler; Distributor | UNKNOWN | PARTIAL | NOT_READY |
+| sup-084 | Banner GmbH | Manufacturer + direct B2B supplier; Brand owner | UNKNOWN | PARTIAL | NOT_READY |
+| sup-085 | Clayton Power A/S | Manufacturer + direct B2B supplier; Brand owner | UNKNOWN | PARTIAL | NOT_READY |
 
 Retail-only is unused. A consumer shop is not recorded as the only channel.
 
-Data feed is `DOCUMENTED` only when the registry already records a named product file or message format. A portal, a shop, and an unnamed interface stay `UNKNOWN`.
+Data feed is `DOCUMENTED` only when the registry records a named product file or message format. A portal, a shop, a written order, and an unnamed webservice stay `UNKNOWN`.
 
-Distributor is used when the record states sale of other manufacturers' brands or an authorized-distributor role.
-
-Nominal main-category coverage can still hide a lack of competition. Hair care, makeup, oral care, and fragrance share cat-02 and do not replace one another. Filters, oils, brakes, tyres, and vehicle lighting share cat-05 and do not replace one another. Solar modules and portable power stations share cat-40 and do not replace one another.
+Nominal main-category coverage can still hide a lack of competition. See `SUPPLIER_CATEGORY_RISK.md`.

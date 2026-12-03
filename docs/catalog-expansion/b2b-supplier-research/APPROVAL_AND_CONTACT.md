@@ -1,6 +1,6 @@
 # Suppliers that need direct contact or commercial approval
 
-All 82 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
+All 85 candidates need a person before Buzzard contacts them or treats them as a supply source. No account, feed, or order was created. FALKE publishes a dealer portal and PDF product catalogues. That portal was not opened with credentials. Libri documents ONIX, a TXT inventory file, XML orders, a web service, and EANCOM receipts. Those files were not retrieved, and the request is not approved.
 
 | Id | Company | Why a person is required |
 | --- | --- | --- |
@@ -86,5 +86,8 @@ All 82 candidates need a person before Buzzard contacts them or treats them as a
 | sup-080 | HELLA GmbH & Co. KGaA | Aftermarket supply is public. Do not request an account. |
 | sup-081 | Mäurer & Wirtz GmbH & Co. KG | Specialist-trade supply is public. Do not request samples or an account. |
 | sup-082 | instagrid GmbH | Portable power products are public. Do not request a trade account. |
+| sup-083 | G. Umbreit GmbH & Co. KG | Wholesale to bookshops is public. Do not open an account or request the webservice document. |
+| sup-084 | Banner GmbH | Manufacture and branch ordering are public. Do not send an order. |
+| sup-085 | Clayton Power A/S | Business terms are public. Do not accept them. |
 
 Food, beverages, pharmacy, medical products, and luxury authenticity stay on `docs/catalog-expansion/HUMAN_APPROVAL.md`. This research does not approve those ranges.

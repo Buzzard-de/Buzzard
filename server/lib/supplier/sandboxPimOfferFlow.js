@@ -106,9 +106,7 @@ function classifySupplier(supplierId, options) {
 }
 
 function isRetryableLock(error) {
-  return error?.code === "SQLITE_BUSY"
-    || error?.code === "SQLITE_BUSY_SNAPSHOT"
-    || error?.code === "SQLITE_LOCKED";
+  return error?.code === "SQLITE_BUSY" || error?.code === "SQLITE_BUSY_SNAPSHOT";
 }
 
 function retryPauseMs(attempt) {

@@ -251,7 +251,7 @@ describe("Batch 22 offer identity, commit boundary, and retry", () => {
 
   it("exhausts five busy attempts without a duplicate, then one retry commits", async () => {
     expect(flow.isRetryableLock({ code: "SQLITE_BUSY" })).toBe(true);
-    expect(flow.isRetryableLock({ code: "SQLITE_LOCKED" })).toBe(true);
+    expect(flow.isRetryableLock({ code: "SQLITE_LOCKED" })).toBe(false);
     expect(flow.isRetryableLock({ code: "SQLITE_CONSTRAINT" })).toBe(false);
     expect(flow.retryPauseMs(1)).toBe(40);
     expect(flow.retryPauseMs(4)).toBe(160);

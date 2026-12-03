@@ -26,8 +26,8 @@ Research date: 3 December 2026 (Europe/Berlin). Phase 9 is not complete.
 | Offer import drops supplier VAT | The memory offer row has no VAT column. A VAT status on the supplier record is not stored. Market VAT is a separate row. |
 | EAN without a supplier SKU cannot be stored | `supplier_offers.supplier_sku` is required. An EAN match with no supplier SKU fails closed. |
 | Sandbox concurrency is not production concurrency | Two processes were tested on a temp file. `db.js` and the live catalog were not part of that test. |
-| Crash inside the SQLite commit call | Not reproduced. The pre-commit throw is simulated. The `SIGKILL` test stops before `COMMIT`. |
-| `SQLITE_LOCKED` was not observed | The code treats that code like `SQLITE_BUSY`. The process lock test returned `SQLITE_BUSY`. |
+| Crash inside the SQLite commit `fsync` | Not reproduced. `better-sqlite3` cannot install `sqlite3_commit_hook`. A one-off C probe showed that hook turns `COMMIT` into a rollback. That probe is not a sandbox test. |
+| `SQLITE_LOCKED` is not a cross-process result | A separate process returned `SQLITE_BUSY`. Code 6 appeared only with shared cache, which this driver does not enable. `SQLITE_LOCKED` is not retried. |
 | Idempotency keys are file-wide | Reusing a key returns the first stored result. A different submission needs its own key. |
 
 Clayton's A/S versus ApS conflict and Umbreit's separate foreign-title company remain identity blockers from batch 15. They are not Phase 9 code, and they still prevent those two candidates from being treated as identified suppliers.

@@ -167,4 +167,19 @@ Phase 9 completion remains 0 percent.
 
 Phase 9 completion remains 0 percent.
 
+## Batch 23 tracker
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| Separate-process lock code | `SQLITE_BUSY` | Not `SQLITE_LOCKED`. No offer row |
+| Shared-cache `SQLITE_LOCKED` | Outside this driver | One-off C probe, code 6. Not a vitest pass |
+| Five busy attempts | Unchanged | Default stays 5. Exhaustion writes nothing |
+| Commit hook rollback | Outside this driver | Code 19, zero rows. Not installed in the sandbox |
+| Crash inside commit `fsync` | Not tested | Not reproduced |
+| 15 supplier gates | None `VERIFIED` | `PHASE_9_FINAL_TECHNICAL_AUDIT.md` |
+| Supplier counts | Unchanged | 85 `PARTIALLY_VERIFIED`, 0 `VERIFIED` |
+| Live catalog migration | Not run | |
+
+Phase 9 completion remains 0 percent.
+
 Phase 9 is not complete.

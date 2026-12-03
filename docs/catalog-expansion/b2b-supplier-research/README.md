@@ -92,5 +92,7 @@ Proposal research only. No supplier is connected.
 - `SUPPLIER_OFFER_IDENTITY_AND_UPDATE_POLICY.md` — one row per supplier SKU, explicit update, revisions
 - `SQLITE_COMMIT_RECOVERY_AUDIT.md` — simulated pre-commit failure, kill before commit, exit after commit
 - `SQLITE_BUSY_RETRY_POLICY_AUDIT.md` — five attempts, 400 ms of pauses, no duplicate row
+- `BATCH_23_REPORT.md` — lock code, commit-hook limit, and the Batch 24 checklist
+- `PHASE_9_FINAL_TECHNICAL_AUDIT.md` — the 15 gates, none verified for a named supplier
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

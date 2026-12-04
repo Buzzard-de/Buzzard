@@ -104,9 +104,11 @@ Proposal research only. No supplier is connected.
 - `PHASE_10_BATCH_5_REPORT.md` — pending, approved, and rejected; approved accepts text only, sub-phase 10.4 complete
 - `PHASE_10_BATCH_6_REPORT.md` — one regression command, sub-phase 10.5
 - `PHASE_10_FINAL_AUDIT.md` — Phase 10 complete; Phase 9 still not complete
-- `PHASE_11_PROPOSED_PLAN.md` — four sub-phases and four batches
+- `PHASE_11_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 11 is complete
 - `PHASE_11_BATCH_1_REPORT.md` — projection boundary only, live catalog path refused, no text copied
 - `PHASE_11_BATCH_2_REPORT.md` — approved suggestion text copied onto a new object; pending and rejected copy nothing
 - `PHASE_11_BATCH_3_REPORT.md` — projection stays in memory with applied false; no catalog row written
+- `PHASE_11_BATCH_4_REPORT.md` — one regression command, sub-phase 11.4
+- `PHASE_11_FINAL_AUDIT.md` — Phase 11 complete; Phase 9 still not complete
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

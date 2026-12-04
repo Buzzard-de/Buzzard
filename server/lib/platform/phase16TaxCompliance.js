@@ -36,6 +36,14 @@ function evaluateSanctionsPredicate() {
   };
 }
 
+function elsterDryBlocked(elster) {
+  return Boolean(elster)
+    && elster.ok === false
+    && elster.live === false
+    && elster.filed === false
+    && elster.code === "ELSTER_BLOCKED";
+}
+
 function evaluatePhase16TaxCompliance() {
   const sanctions = evaluateSanctionsPredicate();
   const vat = estimateVat({ country: "DE", netAmount: 100 });
@@ -47,10 +55,7 @@ function evaluatePhase16TaxCompliance() {
     { id: "TAX_SANCTIONS", ok: sanctions.ok },
     { id: "TAX_AB27", ok: vat.ok === true && AB27.enabled !== true },
     { id: "TAX_DE_PATH", ok: posted.ok === true && posted.net === 100 && posted.paymentAuthority === false && posted.filing === "WAITING_HUMAN" },
-    {
-      id: "TAX_ELSTER_DRY",
-      ok: elster.ok === false && elster.live === false && elster.filed === false && elster.code === "ELSTER_BLOCKED",
-    },
+    { id: "TAX_ELSTER_DRY", ok: elsterDryBlocked(elster) },
     { id: "TAX_CONNECT_LIVE", ok: false, status: "BLOCKED_EXTERNAL", note: "Dev list #37" },
   ];
 
@@ -71,4 +76,4 @@ function evaluatePhase16TaxCompliance() {
   };
 }
 
-module.exports = { evaluatePhase16TaxCompliance, evaluateSanctionsPredicate };
+module.exports = { evaluatePhase16TaxCompliance, evaluateSanctionsPredicate, elsterDryBlocked };

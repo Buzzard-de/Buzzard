@@ -251,6 +251,7 @@ describe("Buzzard ordered master phases 6–21", () => {
         expect(result.evidence.elster).toBe("ELSTER_BLOCKED");
         expect(result.evidence.elsterFiled).toBe(false);
         expect(result.evidence.elsterLive).toBe(false);
+        expect(result.checks.find((check) => check.id === "TAX_ELSTER_DRY").ok).toBe(true);
         expect(result.blockedExternal).toContain("TAX_CONNECT_LIVE");
         expect(result.completeClaim).toBe(false);
         expect(result.live).toBe(false);

@@ -1,6 +1,6 @@
 # Phase 12 final audit
 
-Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 12.4 closure. The parent commit is `4b6e40b8851fab061b1fb2615b3a923fe19e4bb5`. The closure commit is the revision that adds this file on `cursor/b2b-supplier-discovery-c293`. PR #521 stays open and unmerged.
+Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 12.4 closure. The parent commit is `4b6e40b8851fab061b1fb2615b3a923fe19e4bb5`. The closure reports were committed as `f8f3a9ff3849aa14bd19df4043d3a9386a08b7d4`. PR #521 stays open and unmerged.
 
 Phase 12 is complete. Phase 9 is not complete. This phase is not a supplier connection and not a catalog write.
 

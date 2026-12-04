@@ -126,5 +126,6 @@ Proposal research only. No supplier is connected.
 - `PHASE_14_BATCH_2_REPORT.md` — one draft lists only changed text; a changed price returns no record
 - `PHASE_14_BATCH_3_REPORT.md` — one changed row in a list reports that id and index; two changed rows return no record
 - `PHASE_14_FINAL_AUDIT.md` — Phase 14 complete; Phase 9 still not complete
+- `PHASE_15_PROPOSED_PLAN.md` — four sub-phases and four batches; proposal only, no batch opened
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

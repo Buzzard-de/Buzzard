@@ -7,8 +7,8 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertChangeBoundary, describeDraftChange } = require("../lib/pim/isolatedSuggestionChange.js");
-const { assertDraftBoundary, draftFromPreview } = require("../lib/pim/isolatedSuggestionDraft.js");
+const { assertChangeBoundary, describeDraftChange, describeListChange } = require("../lib/pim/isolatedSuggestionChange.js");
+const { assertDraftBoundary, draftFromPreview, draftIntoCopy } = require("../lib/pim/isolatedSuggestionDraft.js");
 const { previewApprovedText } = require("../lib/pim/isolatedSuggestionPreview.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
@@ -35,7 +35,7 @@ describe("Phase 14.1 change boundary", () => {
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
     expect(source).toContain("function describeDraftChange");
-    expect(source).not.toContain("describeListChange");
+    expect(source).toContain("function describeListChange");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
     const child = spawnSync(process.execPath, [probePath], { encoding: "utf8" });
@@ -196,5 +196,134 @@ describe("Phase 14.2 single draft diff", () => {
       catalogPath: "server/data/buzzard.db",
     })).toThrow("Live catalog path is refused");
     expect(JSON.stringify(product)).toBe(beforeProduct);
+  });
+});
+
+describe("Phase 14.3 list diff", () => {
+  function row(id, title, extra = {}) {
+    return {
+      id,
+      title,
+      description: "Old description",
+      category: "Old",
+      attributes: [{ name: "color", value: "red", unit: null }],
+      seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+      price: 49,
+      stock: 3,
+      ean: "5012345678900",
+      gtin: "5012345678900",
+      mpn: "BP-1",
+      brand: "Bosch",
+      supplierId: "mock",
+      supplierSku: "A-1",
+      ...extra,
+    };
+  }
+
+  function catalog() {
+    return [row("p1", "Old title"), row("p2", "Second title")];
+  }
+
+  it("reports one changed row by product id and index", () => {
+    const source = catalog();
+    const preview = previewApprovedText({
+      suggestionId: "sug-title",
+      state: "approved",
+      task: "title_generation",
+      suggestion: { field: "title", value: "Brake pad ", missing: false },
+    }, source[1], {});
+    const draft = draftIntoCopy(source, preview, source[1], {});
+    const beforeSource = JSON.stringify(source);
+    const beforeDraft = JSON.stringify(draft);
+    const record = describeListChange(source, draft, {});
+    const again = describeListChange(source, draft, {});
+    expect(record).toEqual(again);
+    expect(record).not.toBe(again);
+    expect(record).toEqual({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      id: "p2",
+      index: 1,
+      changes: [{ field: "title", before: "Second title", after: "Brake pad " }],
+    });
+    expect(record.changes.map((change) => change.field)).not.toContain("description");
+    expect(record.changes.map((change) => change.field)).not.toContain("price");
+    expect(JSON.stringify(record)).not.toContain("49");
+    expect(JSON.stringify(record)).not.toContain("Bosch");
+    expect(source.length).toBe(2);
+    expect(draft.length).toBe(2);
+    expect(source[0].detached).toBeUndefined();
+    expect(source[1].detached).toBeUndefined();
+    expect(draft[1].detached).toBeUndefined();
+    expect(JSON.stringify(source)).toBe(beforeSource);
+    expect(JSON.stringify(draft)).toBe(beforeDraft);
+    expect(describeListChange(catalog(), catalog(), {})).toBeNull();
+  });
+
+  it("rejects a second changed row, a bad list, and a protected field", () => {
+    const source = catalog();
+    const beforeSource = JSON.stringify(source);
+    const two = catalog();
+    two[0] = { ...two[0], title: "One" };
+    two[1] = { ...two[1], title: "Two" };
+    let partial = "not-called";
+    expect(() => {
+      partial = describeListChange(source, two, {});
+    }).toThrow("Multiple rows changed");
+    expect(partial).toBe("not-called");
+
+    expect(() => describeListChange(source, source.slice(0, 1), {})).toThrow("List length mismatch");
+    expect(() => describeListChange(null, source, {})).toThrow("Invalid list");
+    expect(() => describeListChange([null], [row("p1", "Old title")], {})).toThrow("Invalid list");
+    expect(() => describeListChange(
+      [row("p1", "Old title"), row("p1", "Other")],
+      [row("p1", "Old title"), row("p1", "Other")],
+      {},
+    )).toThrow("Duplicate id");
+    expect(() => describeListChange(
+      [row("p1", "Old title"), { ...row("p2", "Second title"), id: undefined }],
+      [row("p1", "Old title"), { ...row("p2", "Second title"), id: undefined }],
+      {},
+    )).toThrow("Missing id");
+    expect(() => describeListChange(source, [source[1], source[0]], {})).toThrow("Reordered id");
+
+    const priced = catalog();
+    priced[0] = { ...priced[0], title: "Brake pad" };
+    priced[1] = { ...priced[1], price: 50 };
+    partial = "not-called";
+    expect(() => {
+      partial = describeListChange(source, priced, {});
+    }).toThrow("Protected field changed: price");
+    expect(partial).toBe("not-called");
+
+    const cases = [
+      ["stock", 4],
+      ["ean", "4006381333931"],
+      ["gtin", "4006381333931"],
+      ["mpn", "BP-2"],
+      ["brand", "Other"],
+      ["supplierId", "other"],
+      ["supplierSku", "B-2"],
+    ];
+    for (const [field, value] of cases) {
+      const next = catalog();
+      next[1] = { ...next[1], [field]: value };
+      partial = "not-called";
+      expect(() => {
+        partial = describeListChange(source, next, {});
+      }).toThrow(`Protected field changed: ${field}`);
+      expect(partial).toBe("not-called");
+    }
+
+    expect(() => describeListChange(source, catalog(), {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(() => describeListChange(source, catalog(), { liveCatalog: true })).toThrow(
+      "Live catalog path is refused",
+    );
+    expect(JSON.stringify(source)).toBe(beforeSource);
+    expect(source.length).toBe(2);
   });
 });

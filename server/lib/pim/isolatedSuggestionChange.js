@@ -2,7 +2,7 @@
  * Phase 14 change record.
  * Batch 1 refuses a live catalog path.
  * Batch 2 lists stored text differences for one draft.
- * It does not compare a list of drafts.
+ * Batch 3 lists stored text differences for one row in two arrays.
  * This file loads the Phase 13 draft only. It does not open a database.
  */
 const draft = require("./isolatedSuggestionDraft");
@@ -104,7 +104,91 @@ function describeDraftChange(draftResult, product, request) {
   });
 }
 
+function listError(message, code) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
+
+function hasId(row) {
+  const id = row.id;
+  return (typeof id === "string" && id !== "") || typeof id === "number";
+}
+
+function hasDuplicate(ids) {
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) return true;
+    seen.add(id);
+  }
+  return false;
+}
+
+function describeListChange(sourceList, draftList, request) {
+  assertChangeBoundary(request);
+  if (!Array.isArray(sourceList) || !Array.isArray(draftList)) {
+    throw listError("Invalid list", "invalid_list");
+  }
+  if (sourceList.length !== draftList.length) {
+    throw listError("List length mismatch", "list_length_mismatch");
+  }
+  const sourceIds = [];
+  const draftIds = [];
+  for (let index = 0; index < sourceList.length; index += 1) {
+    const sourceRow = sourceList[index];
+    const draftRow = draftList[index];
+    if (!plainObject(sourceRow) || !plainObject(draftRow)) {
+      throw listError("Invalid list", "invalid_list");
+    }
+    if (!hasId(sourceRow) || !hasId(draftRow)) {
+      throw listError("Missing id", "missing_id");
+    }
+    sourceIds.push(sourceRow.id);
+    draftIds.push(draftRow.id);
+  }
+  if (hasDuplicate(sourceIds) || hasDuplicate(draftIds)) {
+    throw listError("Duplicate id", "duplicate_id");
+  }
+  for (let index = 0; index < sourceIds.length; index += 1) {
+    if (sourceIds[index] !== draftIds[index]) {
+      throw listError("Reordered id", "reordered_id");
+    }
+  }
+  const changed = [];
+  for (let index = 0; index < sourceList.length; index += 1) {
+    const record = describeDraftChange({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      draft: draftList[index],
+    }, sourceList[index], request);
+    if (record !== null) {
+      changed.push({
+        index,
+        id: sourceList[index].id,
+        changes: record.changes,
+      });
+    }
+  }
+  if (changed.length === 0) return null;
+  if (changed.length > 1) {
+    throw listError("Multiple rows changed", "multiple_rows_changed");
+  }
+  const only = changed[0];
+  return Object.freeze({
+    detached: true,
+    applied: false,
+    written: false,
+    published: false,
+    id: only.id,
+    index: only.index,
+    changes: only.changes,
+  });
+}
+
 module.exports = {
   assertChangeBoundary,
   describeDraftChange,
+  describeListChange,
 };

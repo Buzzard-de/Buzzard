@@ -262,6 +262,8 @@ Purpose: security readiness without restarting the API. `SEC_EGRESS` passes when
 
 Later run, 21.11.2026 19:50 Avrupa/Berlin: `SEC_EGRESS` requires `EXTERNAL_AI_EGRESS_DENIED` for `api.openai.com`, plus Stripe, loopback, non-HTTPS, and userinfo denials. Approval expiry is `EXPIRED`. A second human decision is `ALREADY_DECIDED`. The audit row stores the SQL-looking note and redacts the password. `SEC_LIVE_RESTART` remains blocked. `npm audit` was not run. Ports 3000 and 3001 were not restarted.
 
+Closure, 04.12.2026 21:24 Avrupa/Berlin: the catalog is refused before it is opened, the security regression passed, and the live restart stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 72. The full record is `docs/software-completion/BUZZARD_PHASE_17_FINAL_AUDIT.md`.
+
 ### 18 — PARTIAL
 
 Purpose: brand disclosure and a campaign draft that cannot publish. Gate passed. Paid ads are forced false.

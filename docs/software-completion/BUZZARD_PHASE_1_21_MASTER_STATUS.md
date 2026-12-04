@@ -254,6 +254,8 @@ T-15.2 continuation, 21.11.2026 21:35 Avrupa/Berlin: each of the 30 supported lo
 
 Purpose: sanctions screen, AB27 VAT, German posting, Elster dry, no live filing. Sanctions passes if `ok` or `blocked === false` or `status` is not null. Elster passes if not live or not filed. Test did not run.
 
+Closure, 04.12.2026 20:58 Avrupa/Berlin: the local sanctions and ELSTER checks are proven, and Tax Connect stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 64. The full record is `docs/software-completion/BUZZARD_PHASE_16_FINAL_AUDIT.md`.
+
 ### 17 — PARTIAL
 
 Purpose: security readiness without restarting the API. `SEC_EGRESS` passes when `egress.api` and `egress.storefront` are truthy, not when a forbidden host is denied. JWT static fallback is absent in this commit; that was read from the file, not proven by this test run. Live process on port 3001 was not restarted and was not probed. Test did not run.

@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertPreviewBoundary, previewApprovedText } = require("../lib/pim/isolatedSuggestionPreview.js");
+const { assertPreviewBoundary, previewApprovedText, previewApprovedTexts } = require("../lib/pim/isolatedSuggestionPreview.js");
 const { assertProjectionBoundary } = require("../lib/pim/isolatedSuggestionProjection.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
@@ -34,7 +34,7 @@ describe("Phase 12.1 preview boundary", () => {
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
     expect(source).toContain("function previewApprovedText");
-    expect(source).not.toContain("previewApprovedTexts");
+    expect(source).toContain("function previewApprovedTexts");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
     const child = spawnSync(process.execPath, [probePath], { encoding: "utf8" });
@@ -235,5 +235,174 @@ describe("Phase 12.2 single approved field", () => {
     })).toThrow("Live catalog path is refused");
     expect(product.title).toBe("Old title");
     expect(JSON.stringify(product)).toBe(beforeProduct);
+  });
+});
+
+describe("Phase 12.3 composition and conflict", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    attributes: [{ name: "color", value: "red", unit: null }],
+    seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+  };
+
+  function review(id, state, task, suggestion) {
+    return { suggestionId: id, state, task, suggestion };
+  }
+
+  const title = review("sug-title", "approved", "title_generation", {
+    field: "title",
+    value: "Brake pad",
+    missing: false,
+  });
+  const description = review("sug-description", "approved", "description_generation", {
+    field: "description",
+    value: "Ceramic brake pad",
+    missing: false,
+  });
+
+  it("composes different approved fields in caller order and ignores pending and rejected", () => {
+    const products = [product];
+    const reviews = [
+      title,
+      review("sug-pending", "pending", "title_generation", {
+        field: "title",
+        value: "Pending title",
+        missing: false,
+      }),
+      description,
+      review("sug-rejected", "rejected", "category_suggestion", {
+        field: "category",
+        value: "Rejected category",
+        missing: false,
+      }),
+      review("sug-duplicate", "approved", "duplicate_detection", {
+        field: "duplicate",
+        outcome: "unmatched",
+        value: "Not a text field",
+        missing: false,
+      }),
+    ];
+    const beforeProducts = JSON.stringify(products);
+    const beforeReviews = JSON.stringify(reviews);
+    const first = previewApprovedTexts(reviews, products[0], { products, reviews });
+    const second = previewApprovedTexts(reviews, products[0], { products, reviews });
+    expect(first).toEqual(second);
+    expect(first).not.toBe(second);
+    expect(first.detached).toBe(true);
+    expect(first.applied).toBe(false);
+    expect(first.written).toBe(false);
+    expect(first.preview).toEqual({
+      id: "p1",
+      title: "Brake pad",
+      description: "Ceramic brake pad",
+      category: "Old",
+      attributes: [{ name: "color", value: "red", unit: null }],
+      seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    });
+    expect(Object.keys(first.preview)).toEqual(["id", "title", "description", "category", "attributes", "seo"]);
+    expect(JSON.stringify(first)).not.toContain("Pending title");
+    expect(JSON.stringify(first)).not.toContain("Rejected category");
+    expect(JSON.stringify(first)).not.toContain("Not a text field");
+    expect(JSON.stringify(first)).not.toContain("49");
+    expect(JSON.stringify(first)).not.toContain("5012345678900");
+    expect(JSON.stringify(first)).not.toContain("Bosch");
+    expect(JSON.stringify(first)).not.toContain("mock");
+    expect(products).toHaveLength(1);
+    expect(reviews).toHaveLength(5);
+    expect(JSON.stringify(products)).toBe(beforeProducts);
+    expect(JSON.stringify(reviews)).toBe(beforeReviews);
+
+    const reversed = previewApprovedTexts([description, title], product, {});
+    expect(reversed.preview.title).toBe("Brake pad");
+    expect(reversed.preview.description).toBe("Ceramic brake pad");
+
+    const single = previewApprovedText(title, product, {});
+    const composed = previewApprovedTexts([title], product, {});
+    expect(composed.preview).toEqual(single.preview);
+    expect(composed.applied).toBe(false);
+    expect(composed.written).toBe(false);
+  });
+
+  it("keeps one field when the same approved value is repeated and throws when the values differ", () => {
+    const products = [product];
+    const same = [
+      title,
+      review("sug-title-again", "approved", "title_generation", {
+        field: "title",
+        value: "Brake pad",
+        missing: false,
+      }),
+    ];
+    const beforeSame = JSON.stringify(same);
+    const repeated = previewApprovedTexts(same, products[0], {});
+    expect(repeated.preview.title).toBe("Brake pad");
+    expect(Object.keys(repeated.preview).filter((key) => key === "title")).toEqual(["title"]);
+    expect(repeated.detached).toBe(true);
+    expect(repeated.applied).toBe(false);
+    expect(repeated.written).toBe(false);
+    expect(JSON.stringify(same)).toBe(beforeSame);
+
+    const attributes = [
+      review("sug-attr-a", "approved", "attribute_extraction", {
+        field: "attributes",
+        attributes: [{ name: "color", value: "black", unit: null }],
+        missing: false,
+      }),
+      review("sug-attr-b", "approved", "attribute_extraction", {
+        field: "attributes",
+        attributes: [{ name: "color", value: "black", unit: null }],
+        missing: false,
+      }),
+    ];
+    expect(previewApprovedTexts(attributes, product, {}).preview.attributes).toEqual([
+      { name: "color", value: "black", unit: null },
+    ]);
+
+    const conflict = [
+      description,
+      title,
+      review("sug-title-other", "approved", "title_generation", {
+        field: "title",
+        value: "Other pad",
+        missing: false,
+      }),
+    ];
+    const beforeProducts = JSON.stringify(products);
+    const beforeConflict = JSON.stringify(conflict);
+    let partial;
+    expect(() => {
+      partial = previewApprovedTexts(conflict, products[0], { products, reviews: conflict });
+    }).toThrow("Preview field conflict: title");
+    expect(partial).toBeUndefined();
+    expect(products).toHaveLength(1);
+    expect(conflict).toHaveLength(3);
+    expect(JSON.stringify(products)).toBe(beforeProducts);
+    expect(JSON.stringify(conflict)).toBe(beforeConflict);
+    expect(products[0].title).toBe("Old title");
+    expect(products[0].description).toBe("Old description");
+    expect(products[0].price).toBe(49);
+    expect(products[0].stock).toBe(3);
+
+    expect(() => previewApprovedTexts([title], product, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(products[0].title).toBe("Old title");
+
+    const db = new Database(catalogPath, { readonly: true, fileMustExist: true });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM pim_core_products").get().n).toBe(1);
+    expect(db.prepare("SELECT COUNT(*) AS n FROM products").get().n).toBe(26);
+    db.close();
+    expect(existsSync(reviewQueuePath)).toBe(false);
   });
 });

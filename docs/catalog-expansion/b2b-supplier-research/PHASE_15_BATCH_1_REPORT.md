@@ -36,4 +36,4 @@ Sub-phase 15.1 passes when the test shows no sandbox tables, no review-queue fil
 
 ## Status
 
-PR #521 stays open and unmerged. Only Batch 1 was executed.
+PR #521 stays open and unmerged. This report was committed as `8dee613eb5484c6f1979fbea86cfff608df9c838`. Only Batch 1 was executed.

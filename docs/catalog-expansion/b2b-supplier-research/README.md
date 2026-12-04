@@ -96,11 +96,13 @@ Proposal research only. No supplier is connected.
 - `PHASE_9_FINAL_TECHNICAL_AUDIT.md` — the 15 gates, none verified for a named supplier
 - `BATCH_24_REPORT.md` — final regression, production read, and outcome A
 - `PHASE_10_HANDOFF.md` — what later work may do without a supplier credential
-- `PHASE_10_PRODUCT_INTELLIGENCE_PLAN.md` — five sub-phases and six batches; batches 1 through 5 recorded
+- `PHASE_10_PRODUCT_INTELLIGENCE_PLAN.md` — five sub-phases and six batches; Phase 10 product intelligence is complete
 - `PHASE_10_BATCH_1_REPORT.md` — sub-phase 10.1 boundary only, live catalog not opened by the module
 - `PHASE_10_BATCH_2_REPORT.md` — identity decision on in-memory rows, no product created
 - `PHASE_10_BATCH_3_REPORT.md` — six demonstration suggestions, no product fact written
 - `PHASE_10_BATCH_4_REPORT.md` — six suggestions collected, absent attribute names only, sub-phase 10.3 complete
 - `PHASE_10_BATCH_5_REPORT.md` — pending, approved, and rejected; approved accepts text only, sub-phase 10.4 complete
+- `PHASE_10_BATCH_6_REPORT.md` — one regression command, sub-phase 10.5
+- `PHASE_10_FINAL_AUDIT.md` — Phase 10 complete; Phase 9 still not complete
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

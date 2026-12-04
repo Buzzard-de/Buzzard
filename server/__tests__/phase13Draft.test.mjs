@@ -7,8 +7,8 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertDraftBoundary } = require("../lib/pim/isolatedSuggestionDraft.js");
-const { assertPreviewBoundary } = require("../lib/pim/isolatedSuggestionPreview.js");
+const { assertDraftBoundary, draftFromPreview } = require("../lib/pim/isolatedSuggestionDraft.js");
+const { assertPreviewBoundary, previewApprovedText } = require("../lib/pim/isolatedSuggestionPreview.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
 const reviewQueuePath = path.resolve("server/data/ai-review-queue.json");
@@ -33,7 +33,7 @@ describe("Phase 13.1 draft boundary", () => {
     expect(source).not.toContain("better-sqlite3");
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
-    expect(source).not.toContain("draftFromPreview");
+    expect(source).toContain("function draftFromPreview");
     expect(source).not.toContain("draftIntoCopy");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
@@ -91,5 +91,134 @@ describe("Phase 13.1 draft boundary", () => {
       catalogWrite: false,
       liveCatalogWrites: false,
     });
+  });
+});
+
+describe("Phase 13.2 single draft row", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    attributes: [{ name: "color", value: "red", unit: null }],
+    seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+    details: { note: "keep" },
+  };
+
+  function approvedTitle() {
+    return previewApprovedText({
+      suggestionId: "sug-title",
+      state: "approved",
+      task: "title_generation",
+      suggestion: { field: "title", value: "Brake pad", missing: false },
+    }, product, {});
+  }
+
+  it("overlays one preview field onto a deep copy and leaves commercial fields on the source", () => {
+    const preview = approvedTitle();
+    const beforeProduct = JSON.stringify(product);
+    const beforePreview = JSON.stringify(preview);
+    const result = draftFromPreview(preview, product, {});
+    expect(result).not.toBe(product);
+    expect(result).not.toBe(preview);
+    expect(result.draft).not.toBe(product);
+    expect(result.detached).toBe(true);
+    expect(result.applied).toBe(false);
+    expect(result.written).toBe(false);
+    expect(result.published).toBe(false);
+    expect(result.draft.id).toBe("p1");
+    expect(result.draft.title).toBe("Brake pad");
+    expect(result.draft.description).toBe("Old description");
+    expect(result.draft.price).toBe(49);
+    expect(result.draft.stock).toBe(3);
+    expect(result.draft.ean).toBe("5012345678900");
+    expect(result.draft.gtin).toBe("5012345678900");
+    expect(result.draft.mpn).toBe("BP-1");
+    expect(result.draft.brand).toBe("Bosch");
+    expect(result.draft.supplierId).toBe("mock");
+    expect(result.draft.supplierSku).toBe("A-1");
+    expect(result.draft.details).toEqual({ note: "keep" });
+    expect(result.draft.attributes).not.toBe(product.attributes);
+    expect(result.draft.attributes[0]).not.toBe(product.attributes[0]);
+    expect(result.draft.seo).not.toBe(product.seo);
+    expect(result.draft.details).not.toBe(product.details);
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(preview)).toBe(beforePreview);
+
+    product.attributes[0].value = "blue";
+    product.details.note = "changed";
+    expect(result.draft.attributes[0].value).toBe("red");
+    expect(result.draft.details.note).toBe("keep");
+    product.attributes[0].value = "red";
+    product.details.note = "keep";
+
+    expect(() => {
+      result.draft.title = "Changed";
+    }).toThrow(TypeError);
+    expect(() => {
+      result.draft.attributes[0].value = "green";
+    }).toThrow(TypeError);
+    expect(product.title).toBe("Old title");
+    expect(product.attributes[0].value).toBe("red");
+    expect(result.draft.title).toBe("Brake pad");
+
+    const priced = {
+      detached: true,
+      applied: false,
+      written: false,
+      preview: { id: "p1", title: "Brake pad", price: 1, ean: "999" },
+    };
+    const guarded = draftFromPreview(priced, product, {});
+    expect(guarded.draft.price).toBe(49);
+    expect(guarded.draft.ean).toBe("5012345678900");
+    expect(guarded.draft.title).toBe("Brake pad");
+  });
+
+  it("rejects an invalid preview, a mismatched id, and a live catalog path", () => {
+    const preview = approvedTitle();
+    const beforeProduct = JSON.stringify(product);
+    let partial;
+    expect(() => {
+      partial = draftFromPreview({
+        detached: false,
+        applied: false,
+        written: false,
+        preview: { id: "p1", title: "Brake pad" },
+      }, product, {});
+    }).toThrow("Invalid preview");
+    expect(() => draftFromPreview({
+      detached: true,
+      applied: true,
+      written: false,
+      preview: { id: "p1", title: "Brake pad" },
+    }, product, {})).toThrow("Invalid preview");
+    expect(() => draftFromPreview({
+      detached: true,
+      applied: false,
+      written: true,
+      preview: { id: "p1", title: "Brake pad" },
+    }, product, {})).toThrow("Invalid preview");
+    expect(() => draftFromPreview(null, product, {})).toThrow("Invalid preview");
+    expect(() => draftFromPreview(preview, null, {})).toThrow("Invalid source product");
+    expect(() => draftFromPreview({
+      detached: true,
+      applied: false,
+      written: false,
+      preview: { id: "other", title: "Brake pad" },
+    }, product, {})).toThrow("Preview id conflict");
+    expect(partial).toBeUndefined();
+    expect(() => draftFromPreview(preview, product, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(preview)).toBe(JSON.stringify(approvedTitle()));
   });
 });

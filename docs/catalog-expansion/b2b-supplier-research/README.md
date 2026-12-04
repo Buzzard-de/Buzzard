@@ -107,5 +107,6 @@ Proposal research only. No supplier is connected.
 - `PHASE_11_PROPOSED_PLAN.md` — four sub-phases and four batches
 - `PHASE_11_BATCH_1_REPORT.md` — projection boundary only, live catalog path refused, no text copied
 - `PHASE_11_BATCH_2_REPORT.md` — approved suggestion text copied onto a new object; pending and rejected copy nothing
+- `PHASE_11_BATCH_3_REPORT.md` — projection stays in memory with applied false; no catalog row written
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

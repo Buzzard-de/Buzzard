@@ -165,3 +165,63 @@ describe("Phase 11.2 approved text copy", () => {
     expect(product.stock).toBe(3);
   });
 });
+
+describe("Phase 11.3 no catalog write", () => {
+  it("returns applied false and leaves the source lists unchanged", () => {
+    const products = [{
+      id: "p1",
+      title: "Old title",
+      price: 49,
+      stock: 3,
+      ean: "5012345678900",
+      gtin: "5012345678900",
+      mpn: "BP-1",
+      brand: "Bosch",
+      supplierId: "mock",
+      supplierSku: "A-1",
+    }];
+    const suggestions = [{
+      suggestionId: "sug-title",
+      state: "approved",
+      task: "title_generation",
+      suggestion: { field: "title", value: "Brake pad", missing: false },
+    }];
+    const beforeProducts = JSON.stringify(products);
+    const beforeSuggestions = JSON.stringify(suggestions);
+    const request = { products, suggestions };
+    const first = projectApprovedText(suggestions[0], products[0], request);
+    const second = projectApprovedText(suggestions[0], products[0], request);
+    expect(first.applied).toBe(false);
+    expect(first.detached).toBe(true);
+    expect(second).toEqual(first);
+    expect(second).not.toBe(first);
+    expect(first.projected).toEqual({ title: "Brake pad" });
+    expect(products).toHaveLength(1);
+    expect(suggestions).toHaveLength(1);
+    expect(JSON.stringify(products)).toBe(beforeProducts);
+    expect(JSON.stringify(suggestions)).toBe(beforeSuggestions);
+    expect(products[0].title).toBe("Old title");
+    expect(products[0].price).toBe(49);
+    expect(products[0].stock).toBe(3);
+
+    const pending = projectApprovedText({
+      suggestionId: "sug-title",
+      state: "pending",
+      task: "title_generation",
+      suggestion: suggestions[0].suggestion,
+    }, products[0], request);
+    expect(pending.applied).toBe(false);
+    expect(pending.projected).toEqual({});
+    expect(first.projected.title).toBe("Brake pad");
+    expect(JSON.stringify(products)).toBe(beforeProducts);
+    expect(JSON.stringify(suggestions)).toBe(beforeSuggestions);
+    expect(JSON.stringify(first)).not.toContain("5012345678900");
+    expect(JSON.stringify(first)).not.toContain("Bosch");
+    expect(() => projectApprovedText(suggestions[0], products[0], {
+      catalogPath: "server/data/buzzard.db",
+      products,
+      suggestions,
+    })).toThrow("Live catalog path is refused");
+    expect(products).toHaveLength(1);
+  });
+});

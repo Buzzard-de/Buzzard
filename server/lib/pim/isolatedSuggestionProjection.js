@@ -2,6 +2,7 @@
  * Phase 11 projection.
  * Batch 1 refuses a live catalog path.
  * Batch 2 copies approved suggestion text onto a new object.
+ * Batch 3 marks that object applied: false and does not write a catalog row.
  * This file loads the Phase 10 boundary only. It does not load a database.
  */
 const boundary = require("./isolatedProductIntelligence");
@@ -83,6 +84,7 @@ function projectApprovedText(review, product, request) {
   if (projected.seo) projected.seo = Object.freeze(projected.seo);
   return Object.freeze({
     detached: true,
+    applied: false,
     suggestionId: review && review.suggestionId != null ? review.suggestionId : null,
     projected: Object.freeze(projected),
   });

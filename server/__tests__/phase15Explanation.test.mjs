@@ -7,8 +7,9 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertExplanationBoundary } = require("../lib/pim/isolatedSuggestionExplanation.js");
+const { assertExplanationBoundary, explainFieldChange } = require("../lib/pim/isolatedSuggestionExplanation.js");
 const { assertChangeBoundary } = require("../lib/pim/isolatedSuggestionChange.js");
+const { projectApprovedText } = require("../lib/pim/isolatedSuggestionProjection.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
 const reviewQueuePath = path.resolve("server/data/ai-review-queue.json");
@@ -33,11 +34,11 @@ describe("Phase 15.1 explanation boundary", () => {
     expect(source).not.toContain("sandboxPimOfferFlow");
     expect(source).not.toContain("better-sqlite3");
     expect(source).not.toContain("isolatedSuggestionReview");
-    expect(source).not.toContain("projectApprovedText");
+    expect(source).toContain("projectApprovedText");
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
     expect(source).toContain("function assertExplanationBoundary");
-    expect(source).not.toContain("function explainFieldChange");
+    expect(source).toContain("function explainFieldChange");
     expect(source).not.toContain("function explainChange");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
@@ -99,5 +100,204 @@ describe("Phase 15.1 explanation boundary", () => {
       catalogWrite: false,
       liveCatalogWrites: false,
     });
+  });
+});
+
+describe("Phase 15.2 one field explanation", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    attributes: [{ name: "color", value: "red", unit: null }],
+    seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+  };
+
+  function review(state, task, suggestion, extra = {}) {
+    return {
+      state,
+      task,
+      suggestionId: extra.suggestionId === undefined ? "sug-title" : extra.suggestionId,
+      productId: extra.productId === undefined ? product.id : extra.productId,
+      suggestion,
+    };
+  }
+
+  function record(after = "Brake pad ", before = product.title, field = "title") {
+    return {
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      changes: [{ field, before, after }],
+    };
+  }
+
+  const titleSuggestion = { field: "title", value: "Brake pad ", missing: false };
+
+  it("explains one approved title with the stored text", () => {
+    const approved = review("approved", "title_generation", titleSuggestion);
+    const change = record();
+    const reviews = [
+      review("pending", "title_generation", titleSuggestion, { suggestionId: "sug-pending" }),
+      review("rejected", "title_generation", titleSuggestion, { suggestionId: "sug-rejected" }),
+      review("approved", "description_generation", {
+        field: "description",
+        value: "A pad",
+        missing: false,
+      }, { suggestionId: "sug-description" }),
+      review("approved", "duplicate_detection", {
+        field: "duplicate",
+        outcome: "unmatched",
+      }, { suggestionId: "sug-dup" }),
+      approved,
+    ];
+    const request = {};
+    const beforeProduct = JSON.stringify(product);
+    const beforeRecord = JSON.stringify(change);
+    const beforeReviews = JSON.stringify(reviews);
+    const beforeRequest = JSON.stringify(request);
+    const projected = projectApprovedText(approved, product, request);
+    const explanation = explainFieldChange(change, product, reviews, request);
+    expect(projected.projected).toEqual({ title: "Brake pad " });
+    expect(explanation).toEqual({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      id: "p1",
+      field: "title",
+      suggestionId: "sug-title",
+      before: "Old title",
+      after: "Brake pad ",
+    });
+    expect(explanation.after).toBe(projected.projected.title);
+    expect(explanation.after.endsWith(" ")).toBe(true);
+    expect(JSON.stringify(explanation)).not.toContain("49");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(change)).toBe(beforeRecord);
+    expect(JSON.stringify(reviews)).toBe(beforeReviews);
+    expect(JSON.stringify(request)).toBe(beforeRequest);
+    expect(projectApprovedText(reviews[3], product, {}).projected).toEqual({});
+  });
+
+  it("refuses a review that does not explain the one field", () => {
+    const change = record();
+    const beforeProduct = JSON.stringify(product);
+    let partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(change, product, [
+        review("pending", "title_generation", titleSuggestion),
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(change, product, [
+        review("rejected", "title_generation", titleSuggestion),
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(change, product, [
+        review("approved", "description_generation", {
+          field: "description",
+          value: "A pad",
+          missing: false,
+        }),
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(change, product, [
+        review("approved", "duplicate_detection", { field: "duplicate", outcome: "unmatched" }),
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(change, product, [
+        review("approved", "title_generation", titleSuggestion),
+        review("approved", "title_generation", {
+          field: "title",
+          value: "Other pad",
+          missing: false,
+        }, { suggestionId: "sug-other" }),
+      ], {});
+    }).toThrow("Two approved values: title");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(record("Nope"), product, [
+        review("approved", "title_generation", titleSuggestion),
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+    partial = "not-called";
+    expect(() => {
+      partial = explainFieldChange(record("Brake pad ", "Nope"), product, [
+        review("approved", "title_generation", titleSuggestion),
+      ], {});
+    }).toThrow("Stored value does not match");
+    expect(partial).toBe("not-called");
+    expect(() => explainFieldChange({
+      detached: false,
+      applied: false,
+      written: false,
+      published: false,
+      changes: [{ field: "title", before: "Old title", after: "Brake pad " }],
+    }, product, [review("approved", "title_generation", titleSuggestion)], {})).toThrow("Invalid change record");
+    expect(() => explainFieldChange({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      changes: [
+        { field: "title", before: "Old title", after: "Brake pad " },
+        { field: "description", before: "Old description", after: "A pad" },
+      ],
+    }, product, [review("approved", "title_generation", titleSuggestion)], {})).toThrow("Invalid change record");
+    expect(() => explainFieldChange(change, product, [
+      review("approved", "title_generation", titleSuggestion, { productId: "other" }),
+    ], {})).toThrow("Review product conflict");
+    expect(() => explainFieldChange({
+      ...record(),
+      id: "other",
+    }, product, [review("approved", "title_generation", titleSuggestion)], {})).toThrow("Product id conflict");
+    for (const [field, before, after] of [
+      ["price", 49, 50],
+      ["stock", 3, 4],
+      ["ean", "5012345678900", "4006381333931"],
+      ["gtin", "5012345678900", "4006381333931"],
+      ["mpn", "BP-1", "BP-2"],
+      ["brand", "Bosch", "Other"],
+      ["supplierId", "mock", "other"],
+      ["supplierSku", "A-1", "B-2"],
+    ]) {
+      partial = "not-called";
+      expect(() => {
+        partial = explainFieldChange(record(after, before, field), product, [
+          review("approved", "title_generation", titleSuggestion),
+        ], {});
+      }).toThrow(`Protected field is not explained: ${field}`);
+      expect(partial).toBe("not-called");
+    }
+    expect(() => explainFieldChange(change, product, [
+      review("approved", "title_generation", titleSuggestion),
+    ], { catalogPath: "server/data/buzzard.db" })).toThrow("Live catalog path is refused");
+    expect(() => explainFieldChange(change, product, [
+      review("approved", "title_generation", titleSuggestion),
+    ], { liveCatalog: true })).toThrow("Live catalog path is refused");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
   });
 });

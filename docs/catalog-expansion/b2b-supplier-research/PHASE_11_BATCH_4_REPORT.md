@@ -26,4 +26,4 @@ A readonly read after the command: 1 PIM product, 26 legacy products, and none o
 
 ## Closure
 
-Phase 11 is complete inside the approved plan. Phase 9 is not complete. No supplier was connected. The sales lock stays closed. The closure audit is `PHASE_11_FINAL_AUDIT.md`.
+Phase 11 is complete inside the approved plan. Phase 9 is not complete. No supplier was connected. The sales lock stays closed. The closure reports were committed as `c800b37e00bdca403e5e10b9e9b5cb0467b07efe`. The audit is `PHASE_11_FINAL_AUDIT.md`.

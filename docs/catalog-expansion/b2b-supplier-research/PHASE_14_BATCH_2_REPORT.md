@@ -39,4 +39,4 @@ Sub-phase 14.2 passes when an approved title lists only `title`, an unchanged de
 
 ## Status
 
-PR #521 stays open and unmerged. Only Batch 2 was executed in this step.
+PR #521 stays open and unmerged. This report was committed as `70aa35a7de3578c613c3aef38c1b69cabcafa054`. Only Batch 2 was executed in this step.

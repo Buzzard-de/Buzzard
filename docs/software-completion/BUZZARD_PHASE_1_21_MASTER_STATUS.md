@@ -268,6 +268,8 @@ Closure, 04.12.2026 21:24 Avrupa/Berlin: the catalog is refused before it is ope
 
 Purpose: brand disclosure and a campaign draft that cannot publish. Gate passed. Paid ads are forced false.
 
+Closure, 04.12.2026 21:39 Avrupa/Berlin: synthetic identities and the publish lock are proven, and paid ads stay blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 32. The full record is `docs/software-completion/BUZZARD_PHASE_18_FINAL_AUDIT.md`.
+
 ### 19 — PARTIAL
 
 Purpose: admin integration status with sales off, plus finance and SEO snapshots. `operational` **or** `connectors` is enough. Live BI is forced false. Test did not run.

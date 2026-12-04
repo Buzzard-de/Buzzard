@@ -1,6 +1,8 @@
 /**
- * Phase 10.3 suggestion records, batch 3.
- * Demonstration text only. A suggestion is not a product fact.
+ * Phase 10.3 suggestion records.
+ * Batch 3 returns one demonstration suggestion.
+ * Batch 4 collects the six suggestions, names absent attributes, and
+ * evaluates several incoming rows. A suggestion is not a product fact.
  * This file does not load the live catalog, the review queue, or a model.
  */
 const boundary = require("./isolatedProductIntelligence");
@@ -12,6 +14,18 @@ const SAFETY = Object.freeze({
   autoApply: false,
   demo: true,
 });
+
+const NOT_ATTRIBUTES = new Set([
+  "price",
+  "stock",
+  "ean",
+  "gtin",
+  "mpn",
+  "brand",
+  "supplier",
+  "supplierid",
+  "suppliersku",
+]);
 
 function text(value) {
   if (value == null) return "";
@@ -64,6 +78,51 @@ function categoryOf(product) {
   return "";
 }
 
+function isReservedName(name) {
+  return NOT_ATTRIBUTES.has(text(name).toLowerCase());
+}
+
+function attributeReport(product, context) {
+  const supplied = suppliedAttributes(product).filter((attr) => !isReservedName(attr.name));
+  const explicit = supplied.filter((attr) => attr.value != null);
+  const blankNames = supplied.filter((attr) => attr.value == null).map((attr) => attr.name);
+  const required = context.requiredAttributes;
+  if (!Array.isArray(required)) {
+    return {
+      attributes: explicit,
+      absentNames: blankNames.length ? blankNames : null,
+      requiredKnown: false,
+    };
+  }
+  const explicitNames = new Set(explicit.map((attr) => attr.name.toLowerCase()));
+  const absentNames = [];
+  const seen = new Set();
+  for (const name of [...blankNames, ...required.map((item) => text(item))]) {
+    if (!name || isReservedName(name)) continue;
+    const key = name.toLowerCase();
+    if (explicitNames.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    absentNames.push(name);
+  }
+  return { attributes: explicit, absentNames, requiredKnown: true };
+}
+
+function duplicateRows(incomingRows, catalog) {
+  return incomingRows.map((incoming, index) => {
+    if (!catalog) {
+      return { index, outcome: null, matchedProductId: null, reason: "missing_comparison", unknown: true };
+    }
+    const decision = decideIdentity(incoming, catalog);
+    return {
+      index,
+      outcome: decision.outcome,
+      matchedProductId: decision.productId,
+      reason: decision.reason,
+      unknown: false,
+    };
+  });
+}
+
 function slugFromTitle(title) {
   return title
     .toLowerCase()
@@ -98,16 +157,21 @@ function contentFor(task, product, context) {
     };
   }
   if (task === "attribute_extraction") {
-    const attributes = suppliedAttributes(product);
-    const quality = evaluateAttributeQuality({ attributes });
+    const report = attributeReport(product, context);
+    const quality = evaluateAttributeQuality(
+      { attributes: report.attributes },
+      { requiredAttributes: report.requiredKnown ? report.absentNames : [] }
+    );
     return {
       kind: "demonstration",
       field: "attributes",
-      attributes,
-      missing: attributes.length === 0,
+      attributes: report.attributes,
+      absentNames: report.absentNames ? Object.freeze(report.absentNames) : null,
+      requiredKnown: report.requiredKnown,
+      missing: report.attributes.length === 0,
       qualityStatus: quality.status,
       qualityCodes: quality.findings.map((finding) => finding.code),
-      note: "Demonstration extraction lists only supplied attributes. Missing attributes stay missing.",
+      note: "Demonstration extraction lists supplied values and absent names. It does not fill a missing value.",
     };
   }
   if (task === "category_suggestion") {
@@ -124,11 +188,13 @@ function contentFor(task, product, context) {
   }
   if (task === "duplicate_detection") {
     const catalog = context.catalog;
+    const incomingRows = Array.isArray(context.incomingRows) ? context.incomingRows : null;
     if (!catalog) {
       return {
         kind: "demonstration",
         field: "duplicate",
         outcome: null,
+        rows: incomingRows ? Object.freeze(duplicateRows(incomingRows, null)) : null,
         unknown: true,
         note: "No comparison rows were supplied. Duplicate status stays unknown. A similar title is not identity.",
       };
@@ -140,6 +206,7 @@ function contentFor(task, product, context) {
       outcome: decision.outcome,
       matchedProductId: decision.productId,
       reason: decision.reason,
+      rows: incomingRows ? Object.freeze(duplicateRows(incomingRows, catalog)) : null,
       unknown: false,
       note: "Demonstration duplicate check reports the Phase 9 identity outcome. It does not merge or create a product.",
     };
@@ -178,7 +245,19 @@ function buildSuggestion(product, task, context) {
   });
 }
 
+function collectSuggestions(product, context) {
+  const row = product && typeof product === "object" ? product : {};
+  const suggestions = boundary.AI_CAPABILITIES.map((task) => buildSuggestion(row, task, context));
+  return Object.freeze({
+    productId: row.id == null ? null : row.id,
+    suggestions: Object.freeze(suggestions),
+    count: suggestions.length,
+    detached: true,
+  });
+}
+
 module.exports = {
   SAFETY,
   buildSuggestion,
+  collectSuggestions,
 };

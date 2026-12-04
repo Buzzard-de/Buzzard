@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { buildSuggestion, SAFETY } = require("../lib/pim/isolatedSuggestionRecords.js");
+const { buildSuggestion, collectSuggestions, SAFETY } = require("../lib/pim/isolatedSuggestionRecords.js");
 const { AI_CAPABILITIES } = require("../lib/pim/isolatedProductIntelligence.js");
 const { decideIdentity } = require("../lib/pim/isolatedIdentityDecision.js");
 
@@ -136,5 +136,92 @@ describe("Phase 10.3 suggestion records", () => {
     expect(decideIdentity({ title: "Brake pads" }, rows).outcome).toBe("unmatched");
     expect(decideIdentity({ mpn: "RM-1" }, rows).outcome).toBe("unmatched");
     expect(rows.products).toHaveLength(2);
+  });
+
+  it("collects six suggestions, names absent attributes, and evaluates each incoming row", () => {
+    const row = {
+      id: "p1",
+      title: "Brake pad",
+      description: "Ceramic brake pad",
+      category: "Brakes",
+      attributes: [
+        { name: "color", value: "black" },
+        { name: "weight", value: null },
+      ],
+      supplierId: "mock",
+      supplierSku: "A-1",
+    };
+    const catalog = {
+      products: [
+        { id: "p1", ean: EAN_A, brand: "Bosch", mpn: "BP-1", title: "Brake pad" },
+        { id: "p2", ean: "5901234123457", brand: "Reckmann", mpn: "RM-1", title: "Brake pads" },
+      ],
+      offers: [{ supplierId: "mock", supplierSku: "A-1", productId: "p1" }],
+    };
+    const incoming = [
+      { supplierId: "mock", supplierSku: "A-1", ean: EAN_A },
+      { supplierId: "sandbox-b", supplierSku: "B-9", ean: EAN_A, title: "Other title" },
+      { supplierId: "mock", supplierSku: "NEW-1", brand: "Reckmann", mpn: "RM-1" },
+      { title: "Brake pads" },
+      { supplierId: "sandbox-b", supplierSku: "C-1", ean: EAN_A, brand: "Reckmann", mpn: "RM-1" },
+    ];
+    const beforeRow = JSON.stringify(row);
+    const beforeCatalog = JSON.stringify(catalog);
+    const beforeIncoming = JSON.stringify(incoming);
+    const collected = collectSuggestions(row, {
+      catalog,
+      requiredAttributes: ["color", "weight", "material", "ean", "price"],
+      incomingRows: incoming,
+    });
+
+    expect(collected.detached).toBe(true);
+    expect(collected.count).toBe(6);
+    expect(collected.suggestions.map((record) => record.task)).toEqual([...AI_CAPABILITIES]);
+    for (const record of collected.suggestions) {
+      expect(record.requiresApproval).toBe(true);
+      expect(record.autoApply).toBe(false);
+      expect(record.demo).toBe(true);
+      expect(record.accepted).toBe(false);
+      expect(record.label).toBe("demonstration output");
+    }
+    expect(Object.hasOwn(row, "suggestions")).toBe(false);
+
+    const attributes = collected.suggestions[2].suggestion;
+    expect(attributes.attributes).toEqual([{ name: "color", value: "black", unit: null }]);
+    expect(attributes.absentNames).toEqual(["weight", "material"]);
+    expect(attributes.absentNames.every((name) => typeof name === "string")).toBe(true);
+    expect(attributes.requiredKnown).toBe(true);
+    expect(attributes.absentNames).not.toContain("ean");
+    expect(attributes.absentNames).not.toContain("price");
+
+    const unknownRequired = buildSuggestion(
+      { id: "p4", attributes: [{ name: "color", value: "black" }] },
+      "attribute_extraction"
+    );
+    expect(unknownRequired.suggestion.requiredKnown).toBe(false);
+    expect(unknownRequired.suggestion.absentNames).toBeNull();
+    expect(unknownRequired.suggestion.attributes).toEqual([{ name: "color", value: "black", unit: null }]);
+
+    expect(collected.suggestions[4].suggestion.rows.map((item) => item.outcome)).toEqual([
+      "same_product",
+      "second_offer",
+      "candidate_review",
+      "unmatched",
+      "ambiguous",
+    ]);
+    expect(collected.suggestions[4].suggestion.rows[1].matchedProductId).toBe("p1");
+    expect(collected.suggestions[4].suggestion.rows[3].matchedProductId).toBeNull();
+    expect(collectSuggestions(row, {
+      catalog,
+      requiredAttributes: ["color", "weight", "material", "ean", "price"],
+      incomingRows: incoming,
+    }).suggestions[4].suggestion.rows).toEqual(collected.suggestions[4].suggestion.rows);
+
+    expect(JSON.stringify(row)).toBe(beforeRow);
+    expect(JSON.stringify(catalog)).toBe(beforeCatalog);
+    expect(JSON.stringify(incoming)).toBe(beforeIncoming);
+    expect(catalog.products).toHaveLength(2);
+    expect(Object.hasOwn(row, "price")).toBe(false);
+    expect(Object.hasOwn(row, "stock")).toBe(false);
   });
 });

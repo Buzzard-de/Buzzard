@@ -116,5 +116,6 @@ Proposal research only. No supplier is connected.
 - `PHASE_12_BATCH_3_REPORT.md` — several reviews compose in caller order; a different value for the same field throws
 - `PHASE_12_BATCH_4_REPORT.md` — one regression command, sub-phase 12.4
 - `PHASE_12_FINAL_AUDIT.md` — Phase 12 complete; Phase 9 still not complete
+- `PHASE_13_PROPOSED_PLAN.md` — four sub-phases and four batches; implementation has not started
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

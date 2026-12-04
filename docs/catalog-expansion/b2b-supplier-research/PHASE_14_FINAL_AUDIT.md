@@ -1,6 +1,6 @@
 # Phase 14 final audit
 
-Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 14.4 closure. The parent commit is `2dd9a9070c10978e9636890a502dc5fbb8d1dce7`. PR #521 stays open and unmerged.
+Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 14.4 closure. The parent commit is `2dd9a9070c10978e9636890a502dc5fbb8d1dce7`. The closure report was committed as `1e74421f7aca8027375434c4b31ef0f6c63afcf4`. PR #521 stays open and unmerged.
 
 Phase 14 is complete. Phase 9 is not complete. This phase is an in-memory change record only. It is not a catalog write, not a publication, and not a supplier connection.
 

@@ -110,7 +110,8 @@ Proposal research only. No supplier is connected.
 - `PHASE_11_BATCH_3_REPORT.md` — projection stays in memory with applied false; no catalog row written
 - `PHASE_11_BATCH_4_REPORT.md` — one regression command, sub-phase 11.4
 - `PHASE_11_FINAL_AUDIT.md` — Phase 11 complete; Phase 9 still not complete
-- `PHASE_12_PROPOSED_PLAN.md` — four sub-phases and four batches; Batch 1 is the preview boundary only
+- `PHASE_12_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 and 2 are done, composition is not started
 - `PHASE_12_BATCH_1_REPORT.md` — preview boundary only, live catalog path refused, no text copied
+- `PHASE_12_BATCH_2_REPORT.md` — one approved field copied onto a detached preview; pending and rejected copy nothing
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

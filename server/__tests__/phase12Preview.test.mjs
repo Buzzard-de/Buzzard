@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertPreviewBoundary } = require("../lib/pim/isolatedSuggestionPreview.js");
+const { assertPreviewBoundary, previewApprovedText } = require("../lib/pim/isolatedSuggestionPreview.js");
 const { assertProjectionBoundary } = require("../lib/pim/isolatedSuggestionProjection.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
@@ -33,7 +33,8 @@ describe("Phase 12.1 preview boundary", () => {
     expect(source).not.toContain("better-sqlite3");
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
-    expect(source).not.toContain("previewApprovedText");
+    expect(source).toContain("function previewApprovedText");
+    expect(source).not.toContain("previewApprovedTexts");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
     const child = spawnSync(process.execPath, [probePath], { encoding: "utf8" });
@@ -89,5 +90,150 @@ describe("Phase 12.1 preview boundary", () => {
       catalogWrite: false,
       liveCatalogWrites: false,
     });
+  });
+});
+
+describe("Phase 12.2 single approved field", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    attributes: [{ name: "color", value: "red", unit: null }],
+    seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+    extra: "not copied",
+  };
+
+  function review(state, task, suggestion) {
+    return {
+      suggestionId: `sug-${task}`,
+      state,
+      task,
+      suggestion,
+    };
+  }
+
+  it("copies one approved field onto a detached preview and leaves other text unchanged", () => {
+    const beforeProduct = JSON.stringify(product);
+    const approved = review("approved", "title_generation", {
+      field: "title",
+      value: "Brake pad",
+      description: "Must not be copied from another field",
+      price: 49,
+      missing: false,
+    });
+    const beforeReview = JSON.stringify(approved);
+    const copy = previewApprovedText(approved, product, {});
+    expect(copy).not.toBe(product);
+    expect(copy).not.toBe(approved);
+    expect(copy.detached).toBe(true);
+    expect(copy.applied).toBe(false);
+    expect(copy.written).toBe(false);
+    expect(copy.suggestionId).toBe("sug-title_generation");
+    expect(copy.preview).toEqual({
+      id: "p1",
+      title: "Brake pad",
+      description: "Old description",
+      category: "Old",
+      attributes: [{ name: "color", value: "red", unit: null }],
+      seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    });
+    expect(Object.keys(copy.preview)).toEqual(["id", "title", "description", "category", "attributes", "seo"]);
+    expect(copy.preview.attributes).not.toBe(product.attributes);
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(approved)).toBe(beforeReview);
+    expect(JSON.stringify(copy)).not.toContain("Must not be copied");
+    expect(JSON.stringify(copy)).not.toContain("49");
+    expect(JSON.stringify(copy)).not.toContain("5012345678900");
+    expect(JSON.stringify(copy)).not.toContain("BP-1");
+    expect(JSON.stringify(copy)).not.toContain("Bosch");
+    expect(JSON.stringify(copy)).not.toContain("mock");
+    expect(JSON.stringify(copy)).not.toContain("A-1");
+    expect(JSON.stringify(copy)).not.toContain("not copied");
+    expect(product.price).toBe(49);
+    expect(product.stock).toBe(3);
+    expect(product.ean).toBe("5012345678900");
+
+    const pending = previewApprovedText(review("pending", "title_generation", {
+      field: "title",
+      value: "Brake pad",
+      missing: false,
+    }), product, {});
+    const rejected = previewApprovedText(review("rejected", "description_generation", {
+      field: "description",
+      value: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    expect(pending.applied).toBe(false);
+    expect(pending.written).toBe(false);
+    expect(rejected.applied).toBe(false);
+    expect(rejected.written).toBe(false);
+    expect(pending.preview.title).toBe("Old title");
+    expect(rejected.preview.description).toBe("Old description");
+    expect(JSON.stringify(pending)).not.toContain("Brake pad");
+    expect(JSON.stringify(rejected)).not.toContain("Ceramic brake pad");
+
+    const description = previewApprovedText(review("approved", "description_generation", {
+      field: "description",
+      value: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    expect(description.preview.description).toBe("Ceramic brake pad");
+    expect(description.preview.title).toBe("Old title");
+
+    const category = previewApprovedText(review("approved", "category_suggestion", {
+      field: "category",
+      value: "Brakes",
+      missing: false,
+    }), product, {});
+    expect(category.preview.category).toBe("Brakes");
+    expect(category.preview.title).toBe("Old title");
+
+    const attributes = previewApprovedText(review("approved", "attribute_extraction", {
+      field: "attributes",
+      attributes: [{ name: "color", value: "black", unit: null }],
+      absentNames: ["material"],
+      missing: false,
+    }), product, {});
+    expect(attributes.preview.attributes).toEqual([{ name: "color", value: "black", unit: null }]);
+    expect(JSON.stringify(attributes.preview)).not.toContain("material");
+    expect(attributes.preview.title).toBe("Old title");
+
+    const seo = previewApprovedText(review("approved", "seo_suggestion", {
+      field: "seo",
+      slug: "brake-pad",
+      metaTitle: "Brake pad",
+      metaDescription: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    expect(seo.preview.seo).toEqual({
+      slug: "brake-pad",
+      metaTitle: "Brake pad",
+      metaDescription: "Ceramic brake pad",
+    });
+    expect(seo.preview.title).toBe("Old title");
+
+    const duplicate = previewApprovedText(review("approved", "duplicate_detection", {
+      field: "duplicate",
+      outcome: "unmatched",
+      value: "Brake pad",
+      missing: false,
+    }), product, {});
+    expect(duplicate.preview.title).toBe("Old title");
+    expect(duplicate.preview).not.toHaveProperty("outcome");
+
+    expect(() => previewApprovedText(approved, product, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(product.title).toBe("Old title");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
   });
 });

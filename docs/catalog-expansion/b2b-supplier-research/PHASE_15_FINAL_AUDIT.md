@@ -1,6 +1,6 @@
 # Phase 15 final audit
 
-Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 15.4 closure. The parent commit is `5876827d9f90e7e08a42aad4bb674d5c2e251d13`. PR #521 stays open and unmerged.
+Recorded 4 December 2026 (Europe/Berlin). This is the sub-phase 15.4 closure. The parent commit is `5876827d9f90e7e08a42aad4bb674d5c2e251d13`. The closure report was committed as `9c86c64ac0ea64475a2bff1b8c39d2bff5926a40`. PR #521 stays open and unmerged.
 
 Phase 15 is complete. Phase 9 is not complete. This phase is an in-memory explanation only. It is not an approval screen, not a catalog write, not a publication, and not a supplier connection.
 

@@ -97,5 +97,6 @@ Proposal research only. No supplier is connected.
 - `BATCH_24_REPORT.md` — final regression, production read, and outcome A
 - `PHASE_10_HANDOFF.md` — what later work may do without a supplier credential
 - `PHASE_10_PRODUCT_INTELLIGENCE_PLAN.md` — five sub-phases and six batches, not started
+- `PHASE_10_BATCH_1_REPORT.md` — sub-phase 10.1 boundary only, live catalog not opened by the module
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

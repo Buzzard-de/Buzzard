@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertProjectionBoundary } = require("../lib/pim/isolatedSuggestionProjection.js");
+const { assertProjectionBoundary, projectApprovedText } = require("../lib/pim/isolatedSuggestionProjection.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
 const reviewQueuePath = path.resolve("server/data/ai-review-queue.json");
@@ -65,5 +65,103 @@ describe("Phase 11.1 projection boundary", () => {
       liveCatalogWrites: false,
     });
     expect(assertProjectionBoundary({})).toEqual(allowed);
+  });
+});
+
+describe("Phase 11.2 approved text copy", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+  };
+
+  function review(state, task, suggestion) {
+    return {
+      suggestionId: `sug-${task}`,
+      state,
+      task,
+      suggestion,
+    };
+  }
+
+  it("copies approved text exactly and leaves pending and rejected text out", () => {
+    const beforeProduct = JSON.stringify(product);
+    const titleSuggestion = { kind: "demonstration", field: "title", value: "Brake pad", missing: false };
+    const approved = review("approved", "title_generation", titleSuggestion);
+    const beforeReview = JSON.stringify(approved);
+    const copy = projectApprovedText(approved, product, {});
+    expect(copy).not.toBe(product);
+    expect(copy).not.toBe(approved);
+    expect(copy.detached).toBe(true);
+    expect(copy.projected.title).toBe("Brake pad");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(approved)).toBe(beforeReview);
+    expect(JSON.stringify(copy)).not.toContain("49");
+    expect(JSON.stringify(copy)).not.toContain("5012345678900");
+    expect(JSON.stringify(copy)).not.toContain("Bosch");
+    expect(JSON.stringify(copy)).not.toContain("mock");
+
+    const pending = projectApprovedText(review("pending", "title_generation", titleSuggestion), product, {});
+    const rejected = projectApprovedText(review("rejected", "description_generation", {
+      kind: "demonstration",
+      field: "description",
+      value: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    expect(pending.projected).toEqual({});
+    expect(rejected.projected).toEqual({});
+    expect(JSON.stringify(pending)).not.toContain("Brake pad");
+    expect(JSON.stringify(rejected)).not.toContain("Ceramic brake pad");
+
+    const attributes = projectApprovedText(review("approved", "attribute_extraction", {
+      field: "attributes",
+      attributes: [{ name: "color", value: "black", unit: null }],
+      absentNames: ["material"],
+      missing: false,
+    }), product, {});
+    expect(attributes.projected.attributes).toEqual([{ name: "color", value: "black", unit: null }]);
+    expect(JSON.stringify(attributes.projected)).not.toContain("material");
+
+    const description = projectApprovedText(review("approved", "description_generation", {
+      field: "description",
+      value: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    const category = projectApprovedText(review("approved", "category_suggestion", {
+      field: "category",
+      value: "Brakes",
+      missing: false,
+    }), product, {});
+    expect(description.projected).toEqual({ description: "Ceramic brake pad" });
+    expect(category.projected).toEqual({ category: "Brakes" });
+
+    const seo = projectApprovedText(review("approved", "seo_suggestion", {
+      field: "seo",
+      slug: "brake-pad",
+      metaTitle: "Brake pad",
+      metaDescription: "Ceramic brake pad",
+      missing: false,
+    }), product, {});
+    expect(seo.projected.seo).toEqual({
+      slug: "brake-pad",
+      metaTitle: "Brake pad",
+      metaDescription: "Ceramic brake pad",
+    });
+
+    expect(() => projectApprovedText(approved, product, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(product.title).toBe("Old title");
+    expect(product.price).toBe(49);
+    expect(product.stock).toBe(3);
   });
 });

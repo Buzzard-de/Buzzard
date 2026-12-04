@@ -1,6 +1,7 @@
 /**
- * Phase 11.1 projection boundary.
- * A live catalog path is refused. Suggestion text is not copied in this batch.
+ * Phase 11 projection.
+ * Batch 1 refuses a live catalog path.
+ * Batch 2 copies approved suggestion text onto a new object.
  * This file loads the Phase 10 boundary only. It does not load a database.
  */
 const boundary = require("./isolatedProductIntelligence");
@@ -36,6 +37,58 @@ function assertProjectionBoundary(request) {
   });
 }
 
+function exactValue(suggestion) {
+  if (!suggestion || suggestion.missing === true) return null;
+  if (typeof suggestion.value !== "string") return null;
+  return suggestion.value;
+}
+
+function approvedText(review) {
+  if (!review || review.state !== "approved" || !review.suggestion) return {};
+  const suggestion = review.suggestion;
+  if (review.task === "title_generation") {
+    const title = exactValue(suggestion);
+    return title == null ? {} : { title };
+  }
+  if (review.task === "description_generation") {
+    const description = exactValue(suggestion);
+    return description == null ? {} : { description };
+  }
+  if (review.task === "category_suggestion") {
+    const category = exactValue(suggestion);
+    return category == null ? {} : { category };
+  }
+  if (review.task === "attribute_extraction") {
+    const attributes = (Array.isArray(suggestion.attributes) ? suggestion.attributes : [])
+      .filter((attr) => attr && typeof attr.name === "string" && attr.name !== "" && attr.value != null)
+      .map((attr) => ({ name: attr.name, value: attr.value, unit: attr.unit ?? null }));
+    return attributes.length ? { attributes } : {};
+  }
+  if (review.task === "seo_suggestion" && suggestion.missing !== true) {
+    const seo = {};
+    for (const key of ["slug", "metaTitle", "metaDescription"]) {
+      if (typeof suggestion[key] === "string") seo[key] = suggestion[key];
+    }
+    return Object.keys(seo).length ? { seo } : {};
+  }
+  return {};
+}
+
+function projectApprovedText(review, product, request) {
+  assertProjectionBoundary(request);
+  const projected = approvedText(review);
+  if (projected.attributes) {
+    projected.attributes = Object.freeze(projected.attributes.map((attr) => Object.freeze(attr)));
+  }
+  if (projected.seo) projected.seo = Object.freeze(projected.seo);
+  return Object.freeze({
+    detached: true,
+    suggestionId: review && review.suggestionId != null ? review.suggestionId : null,
+    projected: Object.freeze(projected),
+  });
+}
+
 module.exports = {
   assertProjectionBoundary,
+  projectApprovedText,
 };

@@ -39,4 +39,4 @@ Sub-phase 14.3 passes when one changed title reports that index, two changed row
 
 ## Status
 
-PR #521 stays open and unmerged. Only Batch 3 was executed in this step.
+PR #521 stays open and unmerged. This report was committed as `8579d3b840c5021a07118588c33aedadde686764`. Only Batch 3 was executed in this step.

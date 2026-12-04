@@ -121,7 +121,8 @@ Proposal research only. No supplier is connected.
 - `PHASE_13_BATCH_2_REPORT.md` — one preview overlaid onto a deep copy of the source product; the caller list is not changed
 - `PHASE_13_BATCH_3_REPORT.md` — the draft is placed in a new array of the same length; a missing or duplicate id throws
 - `PHASE_13_FINAL_AUDIT.md` — Phase 13 complete; Phase 9 still not complete
-- `PHASE_14_PROPOSED_PLAN.md` — four sub-phases and four batches; Batch 1 is the change boundary only
+- `PHASE_14_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 and 2 are done, list diff is not started
 - `PHASE_14_BATCH_1_REPORT.md` — change boundary only, live catalog path refused, no record created
+- `PHASE_14_BATCH_2_REPORT.md` — one draft lists only changed text; a changed price returns no record
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

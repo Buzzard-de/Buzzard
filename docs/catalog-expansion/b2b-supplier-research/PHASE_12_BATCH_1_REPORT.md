@@ -34,4 +34,4 @@ Sub-phase 12.1 passes when the test shows no sandbox tables, no review-queue fil
 
 ## Status
 
-PR #521 stays open and unmerged. The commit that adds this report is recorded on that pull request. Only Batch 1 was executed.
+PR #521 stays open and unmerged. This report was committed as `0c23b2758e529c159e4eec613dda4e3a845243d5`. Only Batch 1 was executed.

@@ -282,6 +282,8 @@ Purpose on the ledger: performance and resilience. The code sorts 2,000 plain ob
 
 Later run, 21.11.2026 19:50 Avrupa/Berlin: the same 2,000 rows go through `searchAndSort` 20 times. p50 0.500 ms, p95 1.392 ms, max 2.331 ms. Pricing quote p95 0.138 ms. `SELECT COUNT(*) FROM sqlite_master` p95 0.011 ms. Heap 7,189,856 then 8,306,904 bytes. One queue fault returns to `QUEUED`. Concurrency is 1. Failures 0. `productionVerification` is false. `PERF_LOAD_TEST` remains blocked. This is a synthetic single-process measurement.
 
+Closure, 04.12.2026 22:25 Avrupa/Berlin: the seven local checks and the filtered gate passed, and the production load harness stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 38. The full record is `docs/software-completion/BUZZARD_PHASE_20_FINAL_AUDIT.md`.
+
 ### 21 — PARTIAL
 
 Purpose on the ledger: end-to-end automation, `completeClaim: false`. The boolean `E2E_ORDER_AUTO` check is removed.

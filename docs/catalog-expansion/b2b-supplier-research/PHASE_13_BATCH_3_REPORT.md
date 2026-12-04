@@ -35,4 +35,4 @@ Sub-phase 13.3 passes when the returned array has the same length as the source,
 
 ## Status
 
-PR #521 stays open and unmerged. Only Batch 3 was executed in this step.
+PR #521 stays open and unmerged. This report was committed as `e30af6166bd73c3cae7ac5de4bcb803b208a815d`. Only Batch 3 was executed in this step.

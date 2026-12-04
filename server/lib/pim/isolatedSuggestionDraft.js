@@ -2,7 +2,7 @@
  * Phase 13 draft.
  * Batch 1 refuses a live catalog path.
  * Batch 2 copies one Phase 12 preview onto a new product draft.
- * It does not place that draft into a caller list.
+ * Batch 3 places that draft into a new array and does not change the caller list.
  * This file loads the Phase 12 preview only. It does not open a database.
  */
 const preview = require("./isolatedSuggestionPreview");
@@ -83,7 +83,36 @@ function draftFromPreview(previewResult, product, request) {
   });
 }
 
+function draftIntoCopy(products, previewResult, product, request) {
+  const built = draftFromPreview(previewResult, product, request);
+  if (!Array.isArray(products)) {
+    const error = new Error("Invalid source list");
+    error.code = "invalid_source_list";
+    throw error;
+  }
+  const id = built.draft.id;
+  const matches = [];
+  for (let index = 0; index < products.length; index += 1) {
+    const row = products[index];
+    if (row && typeof row === "object" && row.id === id) matches.push(index);
+  }
+  if (matches.length === 0) {
+    const error = new Error("Draft id is missing");
+    error.code = "draft_id_missing";
+    throw error;
+  }
+  if (matches.length > 1) {
+    const error = new Error("Draft id is ambiguous");
+    error.code = "draft_id_ambiguous";
+    throw error;
+  }
+  const copy = products.slice();
+  copy[matches[0]] = built.draft;
+  return Object.freeze(copy);
+}
+
 module.exports = {
   assertDraftBoundary,
   draftFromPreview,
+  draftIntoCopy,
 };

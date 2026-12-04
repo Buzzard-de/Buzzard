@@ -116,8 +116,9 @@ Proposal research only. No supplier is connected.
 - `PHASE_12_BATCH_3_REPORT.md` — several reviews compose in caller order; a different value for the same field throws
 - `PHASE_12_BATCH_4_REPORT.md` — one regression command, sub-phase 12.4
 - `PHASE_12_FINAL_AUDIT.md` — Phase 12 complete; Phase 9 still not complete
-- `PHASE_13_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 and 2 are done, list copy is not started
+- `PHASE_13_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 through 3 are done, closure is not started
 - `PHASE_13_BATCH_1_REPORT.md` — draft boundary only, live catalog path refused, no text copied
 - `PHASE_13_BATCH_2_REPORT.md` — one preview overlaid onto a deep copy of the source product; the caller list is not changed
+- `PHASE_13_BATCH_3_REPORT.md` — the draft is placed in a new array of the same length; a missing or duplicate id throws
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

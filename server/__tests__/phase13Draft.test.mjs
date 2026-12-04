@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertDraftBoundary, draftFromPreview } = require("../lib/pim/isolatedSuggestionDraft.js");
+const { assertDraftBoundary, draftFromPreview, draftIntoCopy } = require("../lib/pim/isolatedSuggestionDraft.js");
 const { assertPreviewBoundary, previewApprovedText } = require("../lib/pim/isolatedSuggestionPreview.js");
 
 const catalogPath = path.resolve("server/data/buzzard.db");
@@ -34,7 +34,7 @@ describe("Phase 13.1 draft boundary", () => {
     expect(source).not.toContain("writeFile");
     expect(source).not.toMatch(/\bfetch\s*\(/);
     expect(source).toContain("function draftFromPreview");
-    expect(source).not.toContain("draftIntoCopy");
+    expect(source).toContain("function draftIntoCopy");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
     const child = spawnSync(process.execPath, [probePath], { encoding: "utf8" });
@@ -220,5 +220,108 @@ describe("Phase 13.2 single draft row", () => {
     })).toThrow("Live catalog path is refused");
     expect(JSON.stringify(product)).toBe(beforeProduct);
     expect(JSON.stringify(preview)).toBe(JSON.stringify(approvedTitle()));
+  });
+});
+
+describe("Phase 13.3 list copy", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    price: 49,
+    stock: 3,
+    ean: "5012345678900",
+    gtin: "5012345678900",
+    mpn: "BP-1",
+    brand: "Bosch",
+    supplierId: "mock",
+    supplierSku: "A-1",
+  };
+  const other = { id: "p2", title: "Other", price: 10, stock: 1 };
+  const preview = {
+    detached: true,
+    applied: false,
+    written: false,
+    preview: { id: "p1", title: "Brake pad" },
+  };
+
+  it("places the draft at the matching id and leaves the caller list unchanged", () => {
+    const products = [other, product];
+    const before = JSON.stringify(products);
+    const built = draftFromPreview(preview, product, {});
+    const first = draftIntoCopy(products, preview, product, {});
+    const second = draftIntoCopy(products, preview, product, {});
+    expect(first).toEqual(second);
+    expect(first).not.toBe(second);
+    expect(first).not.toBe(products);
+    expect(first).toHaveLength(2);
+    expect(first[0]).toBe(products[0]);
+    expect(first[1]).not.toBe(products[1]);
+    expect(first[1]).toEqual(built.draft);
+    expect(first[1].id).toBe("p1");
+    expect(first[1].title).toBe("Brake pad");
+    expect(first[1].price).toBe(49);
+    expect(first[1].stock).toBe(3);
+    expect(first[1].ean).toBe("5012345678900");
+    expect(first[0]).toEqual(other);
+    expect(built.detached).toBe(true);
+    expect(built.applied).toBe(false);
+    expect(built.written).toBe(false);
+    expect(built.published).toBe(false);
+    expect(first[1].applied).toBeUndefined();
+    expect(first[1].written).toBeUndefined();
+    expect(first[1].published).toBeUndefined();
+    expect(products).toHaveLength(2);
+    expect(JSON.stringify(products)).toBe(before);
+    expect(products[1].title).toBe("Old title");
+    expect(products[0].title).toBe("Other");
+  });
+
+  it("returns no array when the id is missing, duplicated, or the draft is invalid", () => {
+    const products = [other, product];
+    const before = JSON.stringify(products);
+    let partial;
+    const missingProduct = { ...product, id: "missing" };
+    expect(() => {
+      partial = draftIntoCopy(products, {
+        detached: true,
+        applied: false,
+        written: false,
+        preview: { id: "missing", title: "Brake pad" },
+      }, missingProduct, {});
+    }).toThrow("Draft id is missing");
+    expect(() => draftIntoCopy([product, { ...product }], preview, product, {})).toThrow("Draft id is ambiguous");
+    expect(() => draftIntoCopy(products, {
+      detached: true,
+      applied: true,
+      written: false,
+      preview: { id: "p1", title: "Brake pad" },
+    }, product, {})).toThrow("Invalid preview");
+    expect(() => draftIntoCopy(products, {
+      detached: true,
+      applied: false,
+      written: false,
+      preview: { id: "other", title: "Brake pad" },
+    }, product, {})).toThrow("Preview id conflict");
+    expect(() => draftIntoCopy(null, preview, product, {})).toThrow("Invalid source list");
+    expect(partial).toBeUndefined();
+    expect(() => draftIntoCopy(products, preview, product, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(products).toHaveLength(2);
+    expect(JSON.stringify(products)).toBe(before);
+
+    const single = draftFromPreview(preview, product, {});
+    expect(single.draft.title).toBe("Brake pad");
+    expect(single.draft.price).toBe(49);
+    expect(single.draft.attributes).toBeUndefined();
+    expect(product.title).toBe("Old title");
+
+    const db = new Database(catalogPath, { readonly: true, fileMustExist: true });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM pim_core_products").get().n).toBe(1);
+    expect(db.prepare("SELECT COUNT(*) AS n FROM products").get().n).toBe(26);
+    db.close();
+    expect(existsSync(reviewQueuePath)).toBe(false);
   });
 });

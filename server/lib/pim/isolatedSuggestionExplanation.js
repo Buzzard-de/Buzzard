@@ -2,7 +2,8 @@
  * Phase 15 change explanation.
  * Batch 1 refuses a live catalog path.
  * Batch 2 explains one stored text field from one approved review.
- * It does not explain a list of fields.
+ * Batch 3 explains every listed field and refuses an omitted approval.
+ * It does not compare a product array.
  * This file loads the Phase 14 change record and the Phase 11 projection.
  * It does not open a database.
  */
@@ -132,7 +133,96 @@ function explainFieldChange(record, product, reviews, request) {
   });
 }
 
+function fieldProjections(product, reviews, request) {
+  const byField = new Map();
+  for (const review of reviews) {
+    if (plainObject(review) && review.productId != null && review.productId !== product.id) {
+      throw fail("Review product conflict", "review_product_conflict");
+    }
+    const projected = projection.projectApprovedText(review, product, request);
+    const overlay = projected.projected;
+    const names = overlay && typeof overlay === "object" ? Object.keys(overlay) : [];
+    if (names.length !== 1 || !TEXT_FIELDS.includes(names[0])) continue;
+    const name = names[0];
+    if (byField.has(name)) throw fail(`Two approved values: ${name}`, "two_approved_values");
+    byField.set(name, overlay[name]);
+  }
+  return byField;
+}
+
+function missingApprovedText(product, byField, listed) {
+  for (const name of TEXT_FIELDS) {
+    if (!byField.has(name)) continue;
+    if (storedEqual(byField.get(name), product[name])) continue;
+    if (!listed.has(name)) {
+      throw fail("Approved text is missing from the record", "approved_text_missing");
+    }
+  }
+}
+
+function explainChange(record, product, reviews, request) {
+  assertExplanationBoundary(request);
+  if (!plainObject(product) || !hasId(product)) {
+    throw fail("Invalid source product", "invalid_source_product");
+  }
+  if (!Array.isArray(reviews)) throw fail("Invalid reviews", "invalid_reviews");
+  const byField = fieldProjections(product, reviews, request);
+  if (record === null) {
+    missingApprovedText(product, byField, new Set());
+    return null;
+  }
+  if (!plainObject(record)
+    || record.detached !== true
+    || record.applied !== false
+    || record.written !== false
+    || record.published !== false
+    || !Array.isArray(record.changes)) {
+    throw fail("Invalid change record", "invalid_change_record");
+  }
+  const listRecord = Object.prototype.hasOwnProperty.call(record, "index");
+  if (listRecord) {
+    if (!Number.isInteger(record.index) || record.index < 0) {
+      throw fail("Invalid change record", "invalid_change_record");
+    }
+    if (record.id !== product.id) throw fail("Product id conflict", "product_id_mismatch");
+  } else if (Object.prototype.hasOwnProperty.call(record, "id") && record.id !== product.id) {
+    throw fail("Product id conflict", "product_id_mismatch");
+  }
+  const explained = [];
+  const listed = new Set();
+  for (const entry of record.changes) {
+    const one = explainFieldChange({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      changes: [entry],
+    }, product, reviews, request);
+    if (listed.has(one.field)) throw fail("Invalid change record", "invalid_change_record");
+    listed.add(one.field);
+    explained.push(Object.freeze({
+      field: one.field,
+      suggestionId: one.suggestionId,
+      before: one.before,
+      after: one.after,
+    }));
+  }
+  missingApprovedText(product, byField, listed);
+  if (explained.length === 0) throw fail("Invalid change record", "invalid_change_record");
+  const result = {
+    detached: true,
+    applied: false,
+    written: false,
+    published: false,
+    id: product.id,
+    fields: Object.freeze(explained),
+  };
+  if (listRecord) result.index = record.index;
+  return Object.freeze(result);
+}
+
 module.exports = {
   assertExplanationBoundary,
   explainFieldChange,
+  explainChange,
 };

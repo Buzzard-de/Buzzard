@@ -126,8 +126,9 @@ Proposal research only. No supplier is connected.
 - `PHASE_14_BATCH_2_REPORT.md` — one draft lists only changed text; a changed price returns no record
 - `PHASE_14_BATCH_3_REPORT.md` — one changed row in a list reports that id and index; two changed rows return no record
 - `PHASE_14_FINAL_AUDIT.md` — Phase 14 complete; Phase 9 still not complete
-- `PHASE_15_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 and 2 are done, full-record explanation is not started
+- `PHASE_15_PROPOSED_PLAN.md` — four sub-phases and four batches; Batches 1 to 3 are done, closure is not started
 - `PHASE_15_BATCH_1_REPORT.md` — explanation boundary only, live catalog path refused, no field explained
 - `PHASE_15_BATCH_2_REPORT.md` — one approved review explains one text field; a second value returns no explanation
+- `PHASE_15_BATCH_3_REPORT.md` — every listed field names its review; an omitted approval returns no explanation
 - `ONBOARDING_ROADMAP.md` — later integration order
 - `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

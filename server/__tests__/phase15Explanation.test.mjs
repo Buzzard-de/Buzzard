@@ -7,7 +7,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
-const { assertExplanationBoundary, explainFieldChange } = require("../lib/pim/isolatedSuggestionExplanation.js");
+const { assertExplanationBoundary, explainFieldChange, explainChange } = require("../lib/pim/isolatedSuggestionExplanation.js");
 const { assertChangeBoundary } = require("../lib/pim/isolatedSuggestionChange.js");
 const { projectApprovedText } = require("../lib/pim/isolatedSuggestionProjection.js");
 
@@ -39,7 +39,7 @@ describe("Phase 15.1 explanation boundary", () => {
     expect(source).not.toMatch(/\bfetch\s*\(/);
     expect(source).toContain("function assertExplanationBoundary");
     expect(source).toContain("function explainFieldChange");
-    expect(source).not.toContain("function explainChange");
+    expect(source).toContain("function explainChange");
 
     const before = createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
     const child = spawnSync(process.execPath, [probePath], { encoding: "utf8" });
@@ -298,6 +298,233 @@ describe("Phase 15.2 one field explanation", () => {
     expect(() => explainFieldChange(change, product, [
       review("approved", "title_generation", titleSuggestion),
     ], { liveCatalog: true })).toThrow("Live catalog path is refused");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+  });
+});
+
+describe("Phase 15.3 full record explanation", () => {
+  const product = {
+    id: "p1",
+    title: "Old title",
+    description: "Old description",
+    category: "Old",
+    attributes: [{ name: "color", value: "red", unit: null }],
+    seo: { slug: "old", metaTitle: "Old", metaDescription: "Old description" },
+    price: 49,
+    stock: 3,
+  };
+
+  function review(state, task, suggestion, extra = {}) {
+    return {
+      state,
+      task,
+      suggestionId: extra.suggestionId,
+      productId: extra.productId === undefined ? product.id : extra.productId,
+      suggestion,
+    };
+  }
+
+  const titleReview = review("approved", "title_generation", {
+    field: "title",
+    value: "Brake pad ",
+    missing: false,
+  }, { suggestionId: "sug-title" });
+  const descriptionReview = review("approved", "description_generation", {
+    field: "description",
+    value: "A brake pad",
+    missing: false,
+  }, { suggestionId: "sug-description" });
+
+  function bothRecord() {
+    return {
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      changes: [
+        { field: "title", before: "Old title", after: "Brake pad " },
+        { field: "description", before: "Old description", after: "A brake pad" },
+      ],
+    };
+  }
+
+  it("explains every listed field from its approved review", () => {
+    const change = bothRecord();
+    const reviews = [
+      review("pending", "title_generation", titleReview.suggestion, { suggestionId: "sug-pending" }),
+      review("rejected", "description_generation", descriptionReview.suggestion, { suggestionId: "sug-rejected" }),
+      review("approved", "duplicate_detection", { field: "duplicate", outcome: "unmatched" }, { suggestionId: "sug-dup" }),
+      review("approved", "category_suggestion", { field: "category", value: "Old", missing: false }, { suggestionId: "sug-category" }),
+      titleReview,
+      descriptionReview,
+    ];
+    const request = {};
+    const beforeProduct = JSON.stringify(product);
+    const beforeRecord = JSON.stringify(change);
+    const beforeReviews = JSON.stringify(reviews);
+    const beforeRequest = JSON.stringify(request);
+    const titleText = projectApprovedText(titleReview, product, request);
+    const descriptionText = projectApprovedText(descriptionReview, product, request);
+    const explained = explainChange(change, product, reviews, request);
+    const again = explainChange(change, product, reviews, request);
+    expect(explained).toEqual(again);
+    expect(explained).not.toBe(again);
+    expect(explained).toEqual({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      id: "p1",
+      fields: [
+        {
+          field: "title",
+          suggestionId: "sug-title",
+          before: "Old title",
+          after: "Brake pad ",
+        },
+        {
+          field: "description",
+          suggestionId: "sug-description",
+          before: "Old description",
+          after: "A brake pad",
+        },
+      ],
+    });
+    expect(explained.fields[0].after).toBe(titleText.projected.title);
+    expect(explained.fields[1].after).toBe(descriptionText.projected.description);
+    expect(explained.fields[0].after.endsWith(" ")).toBe(true);
+    expect(projectApprovedText(reviews[2], product, {}).projected).toEqual({});
+    expect(JSON.stringify(explained)).not.toContain("49");
+    expect(JSON.stringify(product)).toBe(beforeProduct);
+    expect(JSON.stringify(change)).toBe(beforeRecord);
+    expect(JSON.stringify(reviews)).toBe(beforeReviews);
+    expect(JSON.stringify(request)).toBe(beforeRequest);
+    expect(explainChange(null, product, [
+      review("approved", "duplicate_detection", { field: "duplicate" }, { suggestionId: "sug-dup" }),
+      review("approved", "category_suggestion", { field: "category", value: "Old", missing: false }, { suggestionId: "sug-same" }),
+    ], {})).toBeNull();
+  });
+
+  it("refuses a partial record, a null record with a difference, and a mismatched list id", () => {
+    const reviews = [titleReview, descriptionReview];
+    const beforeProduct = JSON.stringify(product);
+    let partial = "not-called";
+    expect(() => {
+      partial = explainChange({
+        detached: true,
+        applied: false,
+        written: false,
+        published: false,
+        changes: [{ field: "title", before: "Old title", after: "Brake pad " }],
+      }, product, reviews, {});
+    }).toThrow("Approved text is missing from the record");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange(bothRecord(), product, [
+        review("pending", "title_generation", titleReview.suggestion, { suggestionId: "sug-pending" }),
+        descriptionReview,
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange(bothRecord(), product, [
+        review("rejected", "title_generation", titleReview.suggestion, { suggestionId: "sug-rejected" }),
+        descriptionReview,
+      ], {});
+    }).toThrow("Approved text does not match");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange(bothRecord(), product, [
+        titleReview,
+        review("approved", "title_generation", {
+          field: "title",
+          value: "Other pad",
+          missing: false,
+        }, { suggestionId: "sug-other" }),
+        descriptionReview,
+      ], {});
+    }).toThrow("Two approved values: title");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange(null, product, reviews, {});
+    }).toThrow("Approved text is missing from the record");
+    expect(partial).toBe("not-called");
+
+    const list = {
+      ...bothRecord(),
+      id: "p1",
+      index: 1,
+    };
+    expect(explainChange(list, product, reviews, {})).toEqual({
+      detached: true,
+      applied: false,
+      written: false,
+      published: false,
+      id: "p1",
+      index: 1,
+      fields: [
+        {
+          field: "title",
+          suggestionId: "sug-title",
+          before: "Old title",
+          after: "Brake pad ",
+        },
+        {
+          field: "description",
+          suggestionId: "sug-description",
+          before: "Old description",
+          after: "A brake pad",
+        },
+      ],
+    });
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange({ ...list, id: "other" }, product, reviews, {});
+    }).toThrow("Product id conflict");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange(bothRecord(), product, [
+        review("approved", "title_generation", titleReview.suggestion, {
+          suggestionId: "sug-title",
+          productId: "other",
+        }),
+        descriptionReview,
+      ], {});
+    }).toThrow("Review product conflict");
+    expect(partial).toBe("not-called");
+
+    partial = "not-called";
+    expect(() => {
+      partial = explainChange({
+        detached: true,
+        applied: false,
+        written: false,
+        published: false,
+        changes: [
+          { field: "title", before: "Old title", after: "Brake pad " },
+          { field: "price", before: 49, after: 50 },
+        ],
+      }, product, [titleReview], {});
+    }).toThrow("Protected field is not explained: price");
+    expect(partial).toBe("not-called");
+
+    expect(() => explainChange(bothRecord(), product, reviews, {
+      catalogPath: "server/data/buzzard.db",
+    })).toThrow("Live catalog path is refused");
+    expect(() => explainChange(bothRecord(), product, reviews, { liveCatalog: true })).toThrow(
+      "Live catalog path is refused",
+    );
     expect(JSON.stringify(product)).toBe(beforeProduct);
   });
 });

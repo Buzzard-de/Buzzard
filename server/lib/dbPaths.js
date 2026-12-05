@@ -65,8 +65,28 @@ function ensureDbDirectory(dbPath = resolveDbPath()) {
   return dbPath;
 }
 
-function getRenderDiskDiagnostics() {
-  const mountPath = "/var/data";
+const PRODUCTION_RENDER_DISK = "/var/data";
+
+function isProductionRenderDisk(mountPath) {
+  const resolved = path.resolve(String(mountPath || ""));
+  return resolved === PRODUCTION_RENDER_DISK || resolved.startsWith(`${PRODUCTION_RENDER_DISK}/`);
+}
+
+function syntheticRenderDiskPath() {
+  const worker = process.env.VITEST_POOL_ID || process.env.VITEST_WORKER_ID || String(process.pid);
+  const dir = path.join(os.tmpdir(), "buzzard-test-sqlite", `render-disk-${worker}`);
+  if (isProductionRenderDisk(dir)) throw new Error("SYNTHETIC_RENDER_DISK_IS_PRODUCTION");
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+function selectRenderDiskMount(requested = PRODUCTION_RENDER_DISK, testProcess = isAutomatedTestProcess()) {
+  const text = String(requested || PRODUCTION_RENDER_DISK);
+  if (testProcess && isProductionRenderDisk(text)) return syntheticRenderDiskPath();
+  return text;
+}
+
+function probeRenderDisk(mountPath) {
   let exists = false;
   let writable = false;
   try {
@@ -78,10 +98,24 @@ function getRenderDiskDiagnostics() {
   } catch {
     writable = false;
   }
+  return { exists, writable };
+}
+
+function getRenderDiskDiagnostics(input) {
+  const requested = input && typeof input.mountPath === "string" && input.mountPath
+    ? input.mountPath
+    : PRODUCTION_RENDER_DISK;
+  const mountPath = selectRenderDiskMount(requested);
+  if (isAutomatedTestProcess() && isProductionRenderDisk(mountPath)) {
+    const error = new Error("RENDER_DISK_PROBE_REFUSED");
+    error.code = "RENDER_DISK_PROBE_REFUSED";
+    throw error;
+  }
+  const probed = probeRenderDisk(mountPath);
   return {
     mountPath,
-    exists,
-    writable,
+    exists: probed.exists,
+    writable: probed.writable,
     envBuzzardDbPath: process.env.BUZZARD_DB_PATH || null,
     envBuzzardBackupDir: process.env.BUZZARD_BACKUP_DIR || null,
   };
@@ -137,6 +171,7 @@ module.exports = {
   resolveBackupDir,
   ensureDbDirectory,
   getRenderDiskDiagnostics,
+  selectRenderDiskMount,
   getPersistenceInfo,
   isAutomatedTestProcess,
 };

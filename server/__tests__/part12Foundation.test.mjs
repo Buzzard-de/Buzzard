@@ -22,7 +22,16 @@ describe("Part 12 P1 production hardening", () => {
     const dbPaths = await import("../lib/dbPaths.js");
     expect(dbPaths.resolveDbPath()).toMatch(/\.db$/);
     expect(dbPaths.resolveDbPath()).not.toBe(dbPaths.defaultDbPath);
-    expect(dbPaths.getPersistenceInfo().mode).toBeTruthy();
+    const info = dbPaths.getPersistenceInfo();
+    expect(info.mode).toBeTruthy();
+    expect(info.renderDisk.mountPath.startsWith("/var/data")).toBe(false);
+    expect(info.renderDisk.mountPath.includes(`${path.sep}buzzard-test-sqlite${path.sep}render-disk-`)).toBe(true);
+    expect(info.renderDisk.exists).toBe(true);
+    expect(info.renderDisk.writable).toBe(true);
+    expect(dbPaths.selectRenderDiskMount("/var/data", false)).toBe("/var/data");
+    expect(dbPaths.getPersistenceInfo("/var/data/buzzard.db").persistent).toBe(true);
+    expect(dbPaths.getPersistenceInfo("/var/data/buzzard.db").mode).toBe("render_persistent_disk");
+    expect(dbPaths.getPersistenceInfo("/tmp/buzzard.db").persistent).toBe(false);
   });
 
   it("53-category taxonomy validates", async () => {

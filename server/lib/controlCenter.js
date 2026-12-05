@@ -711,6 +711,7 @@ module.exports = {
   listAiTasks,
   updateTaskStatus,
   createApproval,
+  getApproval,
   listApprovals,
   expireDue,
   decideApproval,

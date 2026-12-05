@@ -35,6 +35,46 @@ describe("jobScheduler", () => {
     expect(jobQueue.countJobsByStatus().QUEUED || 0).toBe(before);
   });
 
+  it("releases one queued job after a person approves the pending record", () => {
+    const controlCenter = require("../lib/controlCenter.js");
+    const admission = require("../lib/controlCenterJobAdmission.js");
+    const schedule = jobScheduler.createSchedule({
+      name: "approval-chain",
+      jobType: "NOTIFICATION",
+      scheduleType: jobScheduler.SCHEDULE_TYPE.ONE_TIME,
+      nextRunAt: new Date(Date.now() - 1000).toISOString(),
+      createdBy: "synthetic-scheduler@example.test",
+      payload: { noticeType: "synthetic-ha", channel: "email" },
+    });
+    const admitted = jobScheduler.tickScheduler();
+    const mine = admitted.find((row) => row.approval?.resourceId === schedule.id);
+    const read = controlCenter.getApproval(mine.approval.id);
+    expect(read.status).toBe("PENDING");
+    expect(jobQueue.listJobs({}).filter((job) => job.scheduleId === schedule.id)).toEqual([]);
+
+    const decided = controlCenter.decideApproval(read.id, "approve", "synthetic-approver@example.test");
+    expect(decided.status).toBe("APPROVED");
+    const released = admission.releaseApprovedControlCenterJob({
+      approval: decided,
+      actor: "synthetic-approver@example.test",
+      deps: admission.productionDeps(),
+    });
+    expect(released.ok).toBe(true);
+    const job = jobQueue.getJob(released.job.id);
+    expect(job).toMatchObject({ status: "QUEUED", jobType: "NOTIFICATION", scheduleId: schedule.id });
+    expect(job.payload.dryRun).toBe(true);
+    expect(job.payload.approvalId).toBe(read.id);
+
+    const second = admission.releaseApprovedControlCenterJob({
+      approval: controlCenter.getApproval(read.id),
+      actor: "synthetic-approver@example.test",
+      deps: admission.productionDeps(),
+    });
+    expect(second.duplicate).toBe(true);
+    expect(second.job.id).toBe(job.id);
+    expect(jobQueue.listJobs({}).filter((row) => row.scheduleId === schedule.id)).toHaveLength(1);
+  });
+
   it("recurring schedule computes next run", () => {
     const next = jobScheduler.computeNextRun(
       { scheduleType: jobScheduler.SCHEDULE_TYPE.RECURRING, intervalMs: 3600_000 },

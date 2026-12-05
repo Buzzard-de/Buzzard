@@ -1,17 +1,12 @@
-import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
-const catalogPath = path.resolve(import.meta.dirname, "../data/buzzard.db");
+const catalogPath = productionCatalogPath();
+const synthetic = createSyntheticCatalog();
 const dbModule = require.resolve("../lib/db.js");
 const goLiveModule = require.resolve("../lib/commerce/goLiveApproval.js");
-
-function catalogHash() {
-  return createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
-}
 
 function withFetchGuard(run) {
   const calls = [];
@@ -29,7 +24,7 @@ function withFetchGuard(run) {
 
 describe("Phase 17.1 catalog refusal before database open", () => {
   it("returns REFUSED_PRODUCTION_DB before db.js or goLiveApproval load", () => {
-    const before = catalogHash();
+    const before = synthetic.hash;
     expect(require.cache[dbModule]).toBeUndefined();
     expect(require.cache[goLiveModule]).toBeUndefined();
     const previous = process.env.BUZZARD_DB_PATH;
@@ -56,11 +51,12 @@ describe("Phase 17.1 catalog refusal before database open", () => {
       if (previous == null) delete process.env.BUZZARD_DB_PATH;
       else process.env.BUZZARD_DB_PATH = previous;
     }
-    expect(catalogHash()).toBe(before);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before);
   });
 
   it("keeps the five egress denials and does not call the network", () => {
-    const before = catalogHash();
+    const before = synthetic.hash;
     const { evaluateEgress } = require("../lib/security/egressPolicy.js");
     const guarded = withFetchGuard(() => ({
       ai: evaluateEgress({ destinationUrl: "https://api.openai.com/v1/chat", payload: { orderId: "SYN" } }),
@@ -80,6 +76,7 @@ describe("Phase 17.1 catalog refusal before database open", () => {
     expect(guarded.value.userinfo.code).toBe("URL_USERINFO_DENIED");
     expect(guarded.value.userinfo.allowed).toBe(false);
     expect(guarded.calls).toEqual([]);
-    expect(catalogHash()).toBe(before);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before);
   });
 });

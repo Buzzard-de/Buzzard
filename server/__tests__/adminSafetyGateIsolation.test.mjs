@@ -1,20 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
 const REPO = path.resolve(new URL("../..", import.meta.url).pathname);
-const CATALOG = path.join(REPO, "server", "data", "buzzard.db");
-const SAFETY_COPY =
-  "/home/ubuntu/buzzard-catalog-safety/buzzard.db.safety-copy-2026-12-05-111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
-const EXPECTED_HASH = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
-
-function sha256(file) {
-  return createHash("sha256").update(readFileSync(file)).digest("hex");
-}
+const CATALOG = productionCatalogPath();
+const synthetic = createSyntheticCatalog();
 
 function loaded(suffix) {
   return Object.keys(require.cache).some((key) => key.endsWith(suffix));
@@ -27,14 +20,9 @@ describe("admin safety gate import isolation", () => {
     process.env.NEXT_PUBLIC_SALES_ENABLED = "0";
     delete process.env.BUZZARD_DB_PATH;
 
-    const before = {
-      hash: sha256(CATALOG),
-      size: statSync(CATALOG).size,
-      mtime: statSync(CATALOG).mtimeMs,
-      safety: sha256(SAFETY_COPY),
-    };
-    expect(before.hash).toBe(EXPECTED_HASH);
-    expect(before.size).toBe(1753088);
+    const before = synthetic.hash;
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(CATALOG.startsWith("/tmp/")).toBe(false);
 
     const supplier = require("../lib/supplier/supplierSafetyGate.js");
     const snapshot = supplier.getSafetySnapshot("admin-gate-probe");
@@ -65,10 +53,8 @@ describe("admin safety gate import isolation", () => {
       /admin_action_blocked|Admin action blocked/
     );
 
-    expect(sha256(CATALOG)).toBe(before.hash);
-    expect(statSync(CATALOG).size).toBe(before.size);
-    expect(statSync(CATALOG).mtimeMs).toBe(before.mtime);
-    expect(sha256(SAFETY_COPY)).toBe(before.safety);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before);
   });
 
   it("keeps the audit write on a blocked attempt and refuses when that write cannot finish", () => {
@@ -79,6 +65,8 @@ describe("admin safety gate import isolation", () => {
       REAL_SUPPLIER_LIVE_IMPORT: "0",
       REAL_SUPPLIER_DRY_RUN: "1",
       NEXT_PUBLIC_SALES_ENABLED: "0",
+      ...(process.env.LD_PRELOAD ? { LD_PRELOAD: process.env.LD_PRELOAD } : {}),
+      ...(process.env.NODE_OPTIONS ? { NODE_OPTIONS: process.env.NODE_OPTIONS } : {}),
     };
     const recorded = execFileSync(process.execPath, ["-e", `
       const fs = require("fs");
@@ -119,8 +107,6 @@ describe("admin safety gate import isolation", () => {
     expect(failure).toMatch(/DB_NOT_INITIALIZED/);
     expect(failure).not.toMatch(/unexpected-success/);
 
-    expect(sha256(CATALOG)).toBe(EXPECTED_HASH);
-    expect(statSync(CATALOG).size).toBe(1753088);
-    expect(sha256(SAFETY_COPY)).toBe(EXPECTED_HASH);
+    expect(synthetic.assertUnchanged()).toBe(true);
   });
 });

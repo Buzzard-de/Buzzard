@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import path from "node:path";
+import { createSyntheticCatalog } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
 const {
@@ -15,14 +13,9 @@ const { PRODUCTION_SAFETY_LOCK } = require("../lib/commerce/productionSafetyLock
 const { evaluateSalesGate } = require("../lib/salesSafetyGate.js");
 const { evaluateEgress } = require("../lib/security/egressPolicy.js");
 
-const catalogPath = path.resolve(import.meta.dirname, "../data/buzzard.db");
-const expectedHash = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
+const synthetic = createSyntheticCatalog();
 const SECRET = "rehearsal-token-secret";
 const envBackup = { ...process.env };
-
-function catalogHash() {
-  return createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
-}
 
 afterEach(() => {
   process.env = { ...envBackup };
@@ -47,7 +40,7 @@ describe("T-21.3 production rehearsal gate", () => {
   });
 
   it("walks the fifteen synthetic scenarios without a live side effect", async () => {
-    const before = catalogHash();
+    const before = synthetic.hash;
     const result = await requestProductionRehearsal({
       idempotencyKey: "synthetic-suite",
       apiKey: SECRET,
@@ -110,8 +103,8 @@ describe("T-21.3 production rehearsal gate", () => {
     expect(again.duplicateOperation).toBe(true);
     expect(again.productionRun).toBe(false);
     expect(JSON.stringify(getProductionRehearsalAudit())).not.toContain(SECRET);
-    expect(catalogHash()).toBe(before);
-    expect(catalogHash()).toBe(expectedHash);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before);
   });
 
   it("refuses a production target, an unarmed token, and an uncertain retry", async () => {

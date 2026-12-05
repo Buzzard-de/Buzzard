@@ -7,6 +7,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const { defaultDbPath } = require("../dbPaths");
 
 const DATA_AREAS = Object.freeze([
   "databases",
@@ -212,16 +213,26 @@ function localSources(repoRoot) {
   };
 }
 
+function refusalForSource(sourcePath) {
+  const resolved = path.resolve(String(sourcePath || ""));
+  if (resolved === "/var/data" || resolved.startsWith(`${path.sep}var${path.sep}data${path.sep}`)) {
+    return "REFUSE_PRODUCTION_PATH";
+  }
+  if (resolved === path.resolve(defaultDbPath)) return "LIVE_CATALOG_NOT_COPIED";
+  return null;
+}
+
 function snapshotLocalAreas({ repoRoot, workRoot } = {}) {
   const sources = localSources(repoRoot);
   const results = [];
   for (const [area, sourcePath] of Object.entries(sources)) {
-    if (!fs.existsSync(sourcePath)) {
-      results.push({ area, ok: false, code: "SOURCE_MISSING", sourcePath });
+    const refused = refusalForSource(sourcePath);
+    if (refused) {
+      results.push({ area, ok: false, code: refused, sourcePath });
       continue;
     }
-    if (String(sourcePath).startsWith("/var/data")) {
-      results.push({ area, ok: false, code: "REFUSE_PRODUCTION_PATH", sourcePath });
+    if (!fs.existsSync(sourcePath)) {
+      results.push({ area, ok: false, code: "SOURCE_MISSING", sourcePath });
       continue;
     }
     results.push({
@@ -254,4 +265,5 @@ module.exports = {
   statusOfScheme,
   snapshotLocalAreas,
   localSources,
+  refusalForSource,
 };

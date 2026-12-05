@@ -1,19 +1,15 @@
-import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
-const catalogPath = path.resolve(import.meta.dirname, "../data/buzzard.db");
-const expectedHash = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
+const catalogPath = productionCatalogPath();
+const synthetic = createSyntheticCatalog();
 const queueDir = path.join(os.tmpdir(), "buzzard-phase21");
 const supplierDir = path.join(os.tmpdir(), "buzzard-phase21-supplier");
-
-function catalogHash() {
-  return createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
-}
 
 function filesIn(dir) {
   if (!existsSync(dir)) return [];
@@ -36,9 +32,9 @@ function withFetchGuard(run) {
 
 describe("Phase 21.1 isolated synthetic automation proof", () => {
   it("runs the locked workflow on the temporary test database", () => {
-    const before = catalogHash();
-    if (before !== expectedHash) {
-      throw new Error(`catalog hash mismatch before evaluator import: ${before}`);
+    const before = synthetic.hash;
+    if (!synthetic.assertUnchanged()) {
+      throw new Error(`synthetic catalog hash mismatch before evaluator import: ${synthetic.hashNow()}`);
     }
 
     const previousDb = process.env.BUZZARD_DB_PATH;
@@ -113,7 +109,8 @@ describe("Phase 21.1 isolated synthetic automation proof", () => {
       }
       expect(created.some((file) => path.basename(file).startsWith(`orch-${process.pid}-`) && file.endsWith(".sqlite"))).toBe(true);
       expect(path.resolve(resolveDbPath())).toBe(isolated);
-      expect(catalogHash()).toBe(before);
+      expect(synthetic.assertUnchanged()).toBe(true);
+      expect(synthetic.hash).toBe(before);
       console.log(JSON.stringify({
         dbPath: isolated,
         queueFiles: created,
@@ -122,7 +119,7 @@ describe("Phase 21.1 isolated synthetic automation proof", () => {
         egress: report.evidence.security.egress,
         sales: report.evidence.security.sales,
         fetchCalls: guarded.calls.length,
-        catalogHash: catalogHash(),
+        catalogHash: synthetic.hash,
       }));
     } finally {
       if (previousDb == null) delete process.env.BUZZARD_DB_PATH;

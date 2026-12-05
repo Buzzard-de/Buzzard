@@ -5,8 +5,41 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
-const { createCopies, isKeyMaterial, statusOfScheme, snapshotLocalAreas } = require("../lib/survival/copies32110.js");
+const { createCopies, isKeyMaterial, statusOfScheme, snapshotLocalAreas, refusalForSource } = require("../lib/survival/copies32110.js");
 const { proveRestore, assertSafePath } = require("../lib/survival/proveBackupRestore.js");
+const { defaultDbPath } = require("../lib/dbPaths.js");
+const Database = require("better-sqlite3");
+
+const LIVE_CATALOG = path.resolve(defaultDbPath);
+const FS_METHODS = ["existsSync", "statSync", "lstatSync", "readFileSync", "copyFileSync", "openSync", "accessSync", "realpathSync", "createReadStream"];
+
+function forbidProductionIo(run) {
+  const hits = [];
+  const originals = new Map();
+  for (const name of FS_METHODS) {
+    const original = fs[name];
+    if (typeof original !== "function") continue;
+    originals.set(name, original);
+    function guarded(...args) {
+      const target = args[0];
+      if (typeof target === "string") {
+        const resolved = path.resolve(target);
+        if (resolved === LIVE_CATALOG || resolved === "/var/data" || resolved.startsWith(`${path.sep}var${path.sep}data${path.sep}`)) {
+          hits.push(`${name} ${resolved}`);
+          throw new Error(`production path reached fs.${name}`);
+        }
+      }
+      return original.apply(this, args);
+    }
+    if (original.native) guarded.native = original.native;
+    fs[name] = guarded;
+  }
+  try {
+    return { hits, value: run() };
+  } finally {
+    for (const [name, original] of originals) fs[name] = original;
+  }
+}
 
 describe("3-2-1-1-0 survival copies", () => {
   it("refuses production restore paths", () => {
@@ -34,10 +67,47 @@ describe("3-2-1-1-0 survival copies", () => {
 
   it("snapshots multiple local areas without touching /var/data", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "bz-areas-"));
-    const snap = snapshotLocalAreas({ repoRoot: process.cwd(), workRoot: root });
+    const watched = forbidProductionIo(() => snapshotLocalAreas({ repoRoot: process.cwd(), workRoot: root }));
+    const snap = watched.value;
+    expect(watched.hits).toEqual([]);
     expect(snap.offsiteConfigured).toBe(false);
-    expect(snap.areas.find((a) => a.area === "catalog")?.ok).toBe(true);
+    expect(snap.areas.find((area) => area.area === "databases")).toMatchObject({
+      ok: false,
+      code: "LIVE_CATALOG_NOT_COPIED",
+      sourcePath: LIVE_CATALOG,
+    });
+    expect(snap.areas.find((area) => area.area === "catalog")?.ok).toBe(true);
     expect(snap.note).toMatch(/Offsite remains unconfigured/);
+    expect(refusalForSource(LIVE_CATALOG)).toBe("LIVE_CATALOG_NOT_COPIED");
+    expect(refusalForSource("/var/data/buzzard.db")).toBe("REFUSE_PRODUCTION_PATH");
+    expect(refusalForSource("/var/data")).toBe("REFUSE_PRODUCTION_PATH");
+  });
+
+  it("copies a synthetic server/data tree and still refuses the live catalog path", () => {
+    fs.mkdirSync("/tmp/buzzard-test-sqlite", { recursive: true });
+    const repo = fs.mkdtempSync(path.join("/tmp/buzzard-test-sqlite", "bz-synthetic-repo-"));
+    const source = path.join(repo, "server", "data", "buzzard.db");
+    fs.mkdirSync(path.dirname(source), { recursive: true });
+    const db = new Database(source);
+    db.exec("CREATE TABLE synthetic_probe (id INTEGER PRIMARY KEY, marker TEXT NOT NULL)");
+    db.prepare("INSERT INTO synthetic_probe (marker) VALUES (?)").run("synthetic-copy");
+    db.close();
+    fs.mkdirSync(path.join(repo, "data"), { recursive: true });
+    fs.writeFileSync(path.join(repo, "data", "buzzard_products.json"), "{\"items\":[]}\n");
+    fs.writeFileSync(path.join(repo, "package.json"), "{\"name\":\"synthetic\"}\n");
+    fs.writeFileSync(path.join(repo, "render.yaml"), "services: []\n");
+    fs.mkdirSync(path.join(repo, "docs", "MASTER_COMMAND"), { recursive: true });
+    fs.writeFileSync(path.join(repo, "docs", "MASTER_COMMAND", "MASTER_TASKS.json"), "{\"tasks\":[]}\n");
+    const work = path.join(repo, "work");
+    const watched = forbidProductionIo(() => snapshotLocalAreas({ repoRoot: repo, workRoot: work }));
+    const snap = watched.value;
+    expect(watched.hits).toEqual([]);
+    expect(path.resolve(source)).not.toBe(LIVE_CATALOG);
+    expect(snap.areas.find((area) => area.area === "databases")?.ok).toBe(true);
+    expect(snap.areas.find((area) => area.area === "databases")?.verification?.zeroVerifyErrors).toBe(true);
+    const blocked = forbidProductionIo(() => snapshotLocalAreas({ repoRoot: "/var/data", workRoot: path.join(repo, "blocked") }));
+    expect(blocked.hits).toEqual([]);
+    expect(blocked.value.areas.every((area) => area.code === "REFUSE_PRODUCTION_PATH")).toBe(true);
   });
 
   it("copies offsite only when configured", () => {

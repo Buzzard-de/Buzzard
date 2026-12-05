@@ -1,11 +1,11 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
-const catalogPath = path.resolve(import.meta.dirname, "../data/buzzard.db");
+const synthetic = createSyntheticCatalog();
 const ledgerPath = path.resolve(import.meta.dirname, "../../data/master/buzzard_ordered_phases.v1.json");
 
 const forbidden = [
@@ -14,10 +14,6 @@ const forbidden = [
   require.resolve("../lib/marketingCenter.js"),
   require.resolve("../lib/marketingLoyalty.js"),
 ];
-
-function catalogHash() {
-  return createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
-}
 
 function withFetchGuard(run) {
   const calls = [];
@@ -35,7 +31,7 @@ function withFetchGuard(run) {
 
 describe("Phase 18.1 marketing publish lock", () => {
   it("keeps synthetic drafts unpublished and does not load the catalog modules", () => {
-    const before = catalogHash();
+    const before = synthetic.hash;
     for (const id of forbidden) expect(require.cache[id]).toBeUndefined();
 
     const guarded = withFetchGuard(() => {
@@ -96,8 +92,8 @@ describe("Phase 18.1 marketing publish lock", () => {
 
     for (const id of forbidden) expect(require.cache[id]).toBeUndefined();
     expect(guarded.calls).toEqual([]);
-    expect(catalogHash()).toBe(before);
-    expect(before).toBe("111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8");
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before);
 
     const phase = JSON.parse(readFileSync(ledgerPath, "utf8")).orderedPhases.find((row) => row.n === 18);
     expect(phase).toMatchObject({

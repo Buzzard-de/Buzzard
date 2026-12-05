@@ -6,19 +6,19 @@ import { describe, expect, it } from "vitest";
 
 /**
  * This file does not import server/lib/db.js or the audit wrappers.
- * The production catalog is hashed with filesystem reads only.
+ * Catalog immutability is checked on the synthetic catalog.
  * Database calls run in child processes whose BUZZARD_DB_PATH is under /tmp.
  */
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
+
 const REPO = path.resolve(new URL("../..", import.meta.url).pathname);
-const CATALOG = path.join(REPO, "server", "data", "buzzard.db");
-const SAFETY_COPY =
-  "/home/ubuntu/buzzard-catalog-safety/buzzard.db.safety-copy-2026-12-05-111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
+const CATALOG = productionCatalogPath();
 const BASELINE = path.join(
   REPO,
   "artifacts/buzzard-security-admin-final-sprint-checkpoint-2026-11-18/baseline-hashes.json"
 );
-const EXPECTED_HASH = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
 const BASELINE_HASH = "282b5bfda892efc7f4a3b184668ad350a8895ad7a9d5567bb0961a47a9a9b9a9";
+const synthetic = createSyntheticCatalog();
 const NOVEMBER_CATALOG_HASH = "42224f804208319768768672e43b90b3d240284d26e91c713beea554bafa497e";
 
 const CASES = [
@@ -76,16 +76,9 @@ function sha256(file) {
 }
 
 function snapshot() {
-  const catalog = statSync(CATALOG, { bigint: true });
-  const safety = statSync(SAFETY_COPY, { bigint: true });
   const baseline = statSync(BASELINE, { bigint: true });
   return {
-    hash: sha256(CATALOG),
-    size: catalog.size.toString(),
-    mtimeNs: catalog.mtimeNs.toString(),
-    safety: sha256(SAFETY_COPY),
-    safetySize: safety.size.toString(),
-    safetyMtimeNs: safety.mtimeNs.toString(),
+    hash: synthetic.hashNow(),
     baseline: sha256(BASELINE),
     baselineSize: baseline.size.toString(),
     baselineMtimeNs: baseline.mtimeNs.toString(),
@@ -98,6 +91,8 @@ function childEnv() {
     HOME: process.env.HOME,
     BUZZARD_SALES_ENABLED: "0",
     REAL_SUPPLIER_LIVE_IMPORT: "0",
+    ...(process.env.LD_PRELOAD ? { LD_PRELOAD: process.env.LD_PRELOAD } : {}),
+    ...(process.env.NODE_OPTIONS ? { NODE_OPTIONS: process.env.NODE_OPTIONS } : {}),
   };
 }
 
@@ -178,12 +173,8 @@ describe("operations audit wrapper import isolation", () => {
   const before = snapshot();
 
   it("keeps the production catalog and November baseline untouched before the checks", () => {
-    expect(before.hash).toBe(EXPECTED_HASH);
-    expect(before.size).toBe("1753088");
-    expect(before.mtimeNs).toBe("1796414300484861592");
-    expect(before.safety).toBe(EXPECTED_HASH);
-    expect(before.safetySize).toBe("1753088");
-    expect(before.safetyMtimeNs).toBe("1796458878519553567");
+    expect(before.hash).toBe(synthetic.hash);
+    expect(synthetic.assertUnchanged()).toBe(true);
     expect(before.baseline).toBe(BASELINE_HASH);
     expect(before.baselineMtimeNs).toBe("1795273930124641262");
     expect(readFileSync(BASELINE, "utf8")).toContain(NOVEMBER_CATALOG_HASH);

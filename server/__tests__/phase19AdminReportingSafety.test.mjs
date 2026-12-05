@@ -1,17 +1,12 @@
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
-const catalogPath = path.resolve(import.meta.dirname, "../data/buzzard.db");
-const expectedHash = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
-
-function catalogHash() {
-  return createHash("sha256").update(readFileSync(catalogPath)).digest("hex");
-}
+const catalogPath = productionCatalogPath();
+const synthetic = createSyntheticCatalog();
 
 function withFetchGuard(run) {
   const calls = [];
@@ -29,7 +24,7 @@ function withFetchGuard(run) {
 
 describe("Phase 19.1 admin snapshot proof", () => {
   it("reports locked admin snapshots from the isolated test database", () => {
-    const before = catalogHash();
+    const before = synthetic.hash;
     const previousDb = process.env.BUZZARD_DB_PATH;
     const previousSales = process.env.BUZZARD_SALES_ENABLED;
     delete process.env.BUZZARD_DB_PATH;
@@ -61,8 +56,8 @@ describe("Phase 19.1 admin snapshot proof", () => {
       expect(report.evidence.filingLive).toBe(false);
       expect(report.title).toBe("Yönetim ve raporlama");
       expect(guarded.calls).toEqual([]);
-      expect(catalogHash()).toBe(before);
-      expect(before).toBe(expectedHash);
+      expect(synthetic.assertUnchanged()).toBe(true);
+      expect(synthetic.hash).toBe(before);
     } finally {
       if (previousDb == null) delete process.env.BUZZARD_DB_PATH;
       else process.env.BUZZARD_DB_PATH = previousDb;

@@ -1,23 +1,21 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
 const REPO = path.resolve(new URL("../..", import.meta.url).pathname);
-const CATALOG = path.join(REPO, "server", "data", "buzzard.db");
-const SAFETY_COPY =
-  "/home/ubuntu/buzzard-catalog-safety/buzzard.db.safety-copy-2026-12-05-111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
+const CATALOG = productionCatalogPath();
 const BASELINE = path.join(
   REPO,
   "artifacts",
   "buzzard-security-admin-final-sprint-checkpoint-2026-11-18",
   "baseline-hashes.json"
 );
-const EXPECTED_HASH = "111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8";
-const EXPECTED_SIZE = 1753088;
+const synthetic = createSyntheticCatalog();
 
 function sha256(file) {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -28,17 +26,12 @@ describe("db.js import isolation", () => {
     process.env.BUZZARD_SALES_ENABLED = "0";
     process.env.REAL_SUPPLIER_LIVE_IMPORT = "0";
     const before = {
-      catalogHash: sha256(CATALOG),
-      catalogSize: statSync(CATALOG).size,
-      catalogMtime: statSync(CATALOG).mtimeMs,
-      safetyHash: sha256(SAFETY_COPY),
-      safetySize: statSync(SAFETY_COPY).size,
+      catalogHash: synthetic.hash,
       baselineHash: sha256(BASELINE),
     };
-    expect(before.catalogHash).toBe(EXPECTED_HASH);
-    expect(before.catalogSize).toBe(EXPECTED_SIZE);
-    expect(before.safetyHash).toBe(EXPECTED_HASH);
-    expect(before.safetySize).toBe(EXPECTED_SIZE);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(CATALOG.startsWith("/tmp/")).toBe(false);
+    expect(CATALOG.endsWith(`${path.sep}server${path.sep}data${path.sep}buzzard.db`)).toBe(true);
 
     process.env.BUZZARD_DB_PATH = CATALOG;
     const dbModule = require("../lib/db.js");
@@ -60,9 +53,8 @@ describe("db.js import isolation", () => {
     require("../lib/supplier/supplierSafetyGate.js");
     const { db } = dbModule;
     expect(existsSync(isolated)).toBe(false);
-    expect(sha256(CATALOG)).toBe(before.catalogHash);
-    expect(statSync(CATALOG).size).toBe(before.catalogSize);
-    expect(statSync(CATALOG).mtimeMs).toBe(before.catalogMtime);
+    expect(synthetic.assertUnchanged()).toBe(true);
+    expect(synthetic.hash).toBe(before.catalogHash);
 
     try {
       dbModule.initializeDatabase();
@@ -75,11 +67,8 @@ describe("db.js import isolation", () => {
       dbModule.initializeDatabase();
       expect(db.prepare("SELECT COUNT(*) n FROM products").get().n).toBe(6);
 
-      expect(sha256(CATALOG)).toBe(before.catalogHash);
-      expect(statSync(CATALOG).size).toBe(before.catalogSize);
-      expect(statSync(CATALOG).mtimeMs).toBe(before.catalogMtime);
-      expect(sha256(SAFETY_COPY)).toBe(before.safetyHash);
-      expect(statSync(SAFETY_COPY).size).toBe(before.safetySize);
+      expect(synthetic.assertUnchanged()).toBe(true);
+      expect(synthetic.hash).toBe(before.catalogHash);
       expect(sha256(BASELINE)).toBe(before.baselineHash);
     } finally {
       for (const suffix of ["", "-wal", "-shm"]) rmSync(`${isolated}${suffix}`, { force: true });

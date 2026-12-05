@@ -5,10 +5,14 @@
 const goLiveApproval = require("../commerce/goLiveApproval");
 const { getEffectiveFlags } = require("../commerce/commerceFeatureFlags");
 const { assertProductionSafety } = require("../pim/productionSafetyGate");
-const operationsAudit = require("./operationsAudit");
 const { AUDIT_ACTIONS } = require("../../core/operationsConstants");
 const { isTestOnlySupplier } = require("../supplier/supplierProductionGuard");
 const { isLiveImportEnabled } = require("../supplier/realSupplierConnector");
+
+function recordGateAudit(req, entry) {
+  const operationsAudit = require("./operationsAudit");
+  return operationsAudit.recordFromRequest(req, entry);
+}
 
 const CRITICAL_ACTIONS = new Set([
   "import",
@@ -38,7 +42,7 @@ function assertAdminAction(action, { req, body = {}, dryRun = true } = {}) {
 
   if (normalized.includes("sales") || body.enableSales || body.BUZZARD_SALES_ENABLED === "1") {
     issues.push({ gate: "sales", reason: "Sales activation requires explicit go-live approval" });
-    operationsAudit.recordFromRequest(req, {
+    recordGateAudit(req, {
       action: AUDIT_ACTIONS.SALES_ACTIVATION_ATTEMPT,
       resource: "sales",
       result: "blocked",
@@ -54,7 +58,7 @@ function assertAdminAction(action, { req, body = {}, dryRun = true } = {}) {
 
   if (normalized.includes("supplier_order") || body.submitOrder === true) {
     issues.push({ gate: "supplier_orders", reason: "Supplier orders blocked while SALES=0" });
-    operationsAudit.recordFromRequest(req, {
+    recordGateAudit(req, {
       action: AUDIT_ACTIONS.SUPPLIER_ORDER_ATTEMPT,
       resource: "supplier_order",
       result: "blocked",
@@ -79,7 +83,7 @@ function assertAdminAction(action, { req, body = {}, dryRun = true } = {}) {
 
   const ok = issues.length === 0;
   if (!ok && req) {
-    operationsAudit.recordFromRequest(req, {
+    recordGateAudit(req, {
       action: AUDIT_ACTIONS.SECURITY_GATE,
       resource: normalized,
       result: "blocked",

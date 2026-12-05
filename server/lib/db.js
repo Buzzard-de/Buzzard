@@ -2,7 +2,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const Database = require("better-sqlite3");
-const { resolveDbPath, ensureDbDirectory, getPersistenceInfo, defaultDbPath } = require("./dbPaths");
+const { resolveDbPath, ensureDbDirectory, getPersistenceInfo, defaultDbPath, isAutomatedTestProcess } = require("./dbPaths");
 
 let dbConnection = null;
 let dbMode = null;
@@ -16,32 +16,188 @@ function isProductionCatalog(dbFile) {
   return path.resolve(dbFile) === productionCatalogPath();
 }
 
-function isVitestProcess() {
-  return process.env.VITEST === "true";
+function sameOrInside(root, target) {
+  const rel = path.relative(root, target);
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
+}
+
+function isProductionPath(dbFile) {
+  const resolved = path.resolve(String(dbFile || ""));
+  if (isProductionCatalog(resolved)) return true;
+  if (resolved === "/var/data" || resolved.startsWith(`${path.sep}var${path.sep}data${path.sep}`)) return true;
+  const dataDir = path.resolve(path.dirname(defaultDbPath));
+  return resolved === dataDir || resolved.startsWith(`${dataDir}${path.sep}`);
+}
+
+function realTmpRoot() {
+  return fs.realpathSync(path.resolve(os.tmpdir()));
+}
+
+function directoryIsSafe(dir, tmpRoot) {
+  let st;
+  try {
+    st = fs.lstatSync(dir);
+  } catch {
+    return false;
+  }
+  let real = dir;
+  if (st.isSymbolicLink()) {
+    try {
+      real = fs.realpathSync(dir);
+    } catch {
+      return false;
+    }
+    if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) return false;
+    try {
+      st = fs.statSync(real);
+    } catch {
+      return false;
+    }
+  } else {
+    try {
+      real = fs.realpathSync(dir);
+    } catch {
+      return false;
+    }
+  }
+  if (!st.isDirectory() || !sameOrInside(tmpRoot, real) || isProductionPath(real)) return false;
+  try {
+    fs.accessSync(real, fs.constants.W_OK | fs.constants.X_OK);
+  } catch {
+    return false;
+  }
+  const worldWritable = (st.mode & 0o002) !== 0;
+  const sticky = (st.mode & 0o1000) !== 0;
+  if (worldWritable && !sticky) return false;
+  const uidOk = typeof process.getuid !== "function" || st.uid === process.getuid();
+  const stickyRoot = worldWritable && sticky && real === tmpRoot;
+  return uidOk || stickyRoot;
+}
+
+function fileIsSafe(file) {
+  let st;
+  try {
+    st = fs.lstatSync(file);
+  } catch {
+    return false;
+  }
+  if (st.isSymbolicLink() || !st.isFile() || st.nlink > 1) return false;
+  if ((st.mode & 0o002) !== 0) return false;
+  if (typeof process.getuid === "function" && st.uid !== process.getuid()) return false;
+  try {
+    fs.accessSync(file, fs.constants.W_OK);
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+function verifyIsolatedTestDatabase(dbFile) {
+  if (!isAutomatedTestProcess()) return { ok: false, code: "NOT_A_TEST_PROCESS" };
+  if (typeof dbFile !== "string" || dbFile.trim() === "") return { ok: false, code: "PATH_REQUIRED" };
+  let tmpRoot;
+  try {
+    tmpRoot = realTmpRoot();
+  } catch {
+    return { ok: false, code: "TMP_UNAVAILABLE" };
+  }
+  const lexicalTmp = path.resolve(os.tmpdir());
+  const resolved = path.resolve(dbFile);
+  if (isProductionPath(resolved)) return { ok: false, code: "PRODUCTION_DB_PROTECTED" };
+  if (resolved === lexicalTmp || !sameOrInside(lexicalTmp, resolved)) {
+    return { ok: false, code: "PATH_OUTSIDE_TMP" };
+  }
+  const parts = path.relative(lexicalTmp, resolved).split(path.sep).filter(Boolean);
+  let cursor = lexicalTmp;
+  for (let i = 0; i < parts.length; i += 1) {
+    const next = path.join(cursor, parts[i]);
+    const last = i === parts.length - 1;
+    let st;
+    try {
+      st = fs.lstatSync(next);
+    } catch (err) {
+      if (err.code !== "ENOENT") return { ok: false, code: "PATH_UNAVAILABLE" };
+      if (!directoryIsSafe(cursor, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+      return { ok: true, path: resolved, code: "TMP_TEST_DB" };
+    }
+    if (st.isSymbolicLink()) {
+      let real;
+      try {
+        real = fs.realpathSync(next);
+      } catch {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      if (last) return { ok: false, code: "SYMLINK_DB_FILE" };
+      if (!directoryIsSafe(real, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+      cursor = real;
+      continue;
+    }
+    if (last) {
+      if (!fileIsSafe(next)) return { ok: false, code: "TMP_FILE_PERMISSION" };
+      let real;
+      try {
+        real = fs.realpathSync(next);
+      } catch {
+        return { ok: false, code: "PATH_UNAVAILABLE" };
+      }
+      if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      return { ok: true, path: real, code: "TMP_TEST_DB" };
+    }
+    if (!st.isDirectory()) return { ok: false, code: "PATH_NOT_A_FILE" };
+    if (!directoryIsSafe(next, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+    cursor = next;
+  }
+  return { ok: false, code: "PATH_OUTSIDE_TMP" };
 }
 
 function isIsolatedTestPath(dbFile) {
-  const resolved = path.resolve(dbFile);
-  if (isProductionCatalog(resolved)) return false;
-  if (!isVitestProcess()) return false;
-  const tmp = path.resolve(os.tmpdir());
-  return resolved === tmp || resolved.startsWith(`${tmp}${path.sep}`);
+  return verifyIsolatedTestDatabase(dbFile).ok === true;
 }
 
 function assertWritableInitAllowed(dbFile, options) {
-  if (!isProductionCatalog(dbFile)) return;
-  if (isVitestProcess() || options.startup !== true) {
-    const error = new Error("PRODUCTION_DB_INIT_BLOCKED");
-    error.code = "PRODUCTION_DB_INIT_BLOCKED";
+  if (isProductionPath(dbFile) || isProductionCatalog(dbFile)) {
+    if (isAutomatedTestProcess() || options.startup !== true) {
+      const error = new Error("PRODUCTION_DB_INIT_BLOCKED");
+      error.code = "PRODUCTION_DB_INIT_BLOCKED";
+      throw error;
+    }
+    return;
+  }
+  if (!isAutomatedTestProcess()) return;
+  const verdict = verifyIsolatedTestDatabase(dbFile);
+  if (!verdict.ok) {
+    const error = new Error(verdict.code || "ISOLATED_DB_REQUIRED");
+    error.code = verdict.code || "ISOLATED_DB_REQUIRED";
     throw error;
   }
 }
 
 function openReadOnly(dbFile) {
-  if (isProductionCatalog(dbFile) && isVitestProcess()) {
+  const resolved = path.resolve(dbFile);
+  if (isAutomatedTestProcess() && (isProductionPath(resolved) || isProductionCatalog(resolved))) {
     const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
     error.code = "PRODUCTION_DB_OPEN_BLOCKED";
     throw error;
+  }
+  if (isAutomatedTestProcess() && fs.existsSync(resolved)) {
+    try {
+      const real = fs.realpathSync(resolved);
+      if (isProductionPath(real) || isProductionCatalog(real)) {
+        const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+        error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+        throw error;
+      }
+    } catch (err) {
+      if (err.code === "PRODUCTION_DB_OPEN_BLOCKED") throw err;
+      const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+      error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+      throw error;
+    }
   }
   if (!fs.existsSync(dbFile)) {
     const error = new Error("DB_NOT_INITIALIZED");

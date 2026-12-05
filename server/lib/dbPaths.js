@@ -18,6 +18,7 @@ function assertNotGuardianDb(dbPath) {
 
 function isAutomatedTestProcess() {
   if (process.env.VITEST === "true") return true;
+  if (process.env.NODE_TEST_CONTEXT) return true;
   const args = [...process.execArgv, ...process.argv];
   if (args.includes("--test")) return true;
   return process.argv.some((arg) => /(?:^|[\\/])__tests__[\\/].+\.test\.mjs$/.test(arg));
@@ -128,4 +129,5 @@ module.exports = {
   ensureDbDirectory,
   getRenderDiskDiagnostics,
   getPersistenceInfo,
+  isAutomatedTestProcess,
 };

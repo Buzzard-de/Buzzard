@@ -6,17 +6,50 @@ const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
+const { isAutomatedTestProcess } = require("./dbPaths");
 
-const DEFAULT_BACKUP_DIR = process.env.BUZZARD_BACKUP_DIR || "/var/data/backups";
+const PRODUCTION_BACKUP_ROOT = "/var/data";
 const RETENTION_DAYS = Number(process.env.BUZZARD_BACKUP_RETENTION_DAYS) || 14;
 const RETENTION_MIN_COUNT = Number(process.env.BUZZARD_BACKUP_MIN_KEEP) || 3;
 
-function resolveBackupDir() {
-  const dir = path.resolve(DEFAULT_BACKUP_DIR);
+function isProductionBackupPath(dir) {
+  const resolved = path.resolve(String(dir || ""));
+  return resolved === PRODUCTION_BACKUP_ROOT || resolved.startsWith(`${PRODUCTION_BACKUP_ROOT}/`);
+}
+
+function syntheticBackupDir() {
+  const worker = process.env.VITEST_POOL_ID || process.env.VITEST_WORKER_ID || String(process.pid);
+  const dir = path.join(os.tmpdir(), "buzzard-test-sqlite", `backups-${worker}`);
+  if (isProductionBackupPath(dir)) {
+    const error = new Error("SYNTHETIC_BACKUP_DIR_IS_PRODUCTION");
+    error.code = "SYNTHETIC_BACKUP_DIR_IS_PRODUCTION";
+    throw error;
+  }
+  fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
 
+function selectBackupDir(requested = "/var/data/backups", testProcess = isAutomatedTestProcess()) {
+  const text = path.resolve(String(requested || "/var/data/backups"));
+  if (testProcess && isProductionBackupPath(text)) return syntheticBackupDir();
+  return text;
+}
+
+function resolveBackupDir() {
+  const requested = process.env.BUZZARD_BACKUP_DIR || "/var/data/backups";
+  return selectBackupDir(requested);
+}
+
+function assertBackupProbeAllowed(dir) {
+  if (isAutomatedTestProcess() && isProductionBackupPath(dir)) {
+    const error = new Error("BACKUP_PROBE_REFUSED");
+    error.code = "BACKUP_PROBE_REFUSED";
+    throw error;
+  }
+}
+
 function listBackups(backupDir = resolveBackupDir()) {
+  assertBackupProbeAllowed(backupDir);
   if (!fs.existsSync(backupDir)) {
     return { ok: false, backups: [], error: "backup_dir_missing", path: backupDir };
   }
@@ -123,6 +156,7 @@ function isolatedChildEnv(sourcePath, backupDir) {
 
 function runBackup({ applyRetentionPolicy = true } = {}) {
   const backupDir = resolveBackupDir();
+  assertBackupProbeAllowed(backupDir);
   const source = classifyBackupSource(process.env.BUZZARD_DB_PATH);
   if (source.mode === "refused") {
     return { ok: false, code: source.code, path: source.path, backupDir };
@@ -358,6 +392,7 @@ function restoreIsolatedBackup({ backupPath, targetPath } = {}) {
 
 function getBackupReadiness() {
   const dir = resolveBackupDir();
+  assertBackupProbeAllowed(dir);
   const exists = fs.existsSync(dir);
   const validation = validateLatestBackup(dir);
   return {
@@ -377,6 +412,7 @@ function getBackupReadiness() {
 
 module.exports = {
   resolveBackupDir,
+  selectBackupDir,
   listBackups,
   validateLatestBackup,
   applyRetention,

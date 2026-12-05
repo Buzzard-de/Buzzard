@@ -1,9 +1,10 @@
 const smartMenu = require("../lib/embeddedSmartMenu48");
+const { redactPublicHealth } = require("../lib/publicHealthBody");
 
 module.exports = {
   register(app) {
     app.get("/api/smart-menu-48/health", (_req, res) => {
-      return res.json({ success: true, ...smartMenu.health() });
+      return res.json(redactPublicHealth({ success: true, ...smartMenu.health() }));
     });
 
     app.get("/api/smart-menu-48/taxonomy", (_req, res) => {

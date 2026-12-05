@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { createRequire } from "node:module";
 import crypto from "node:crypto";
+import path from "node:path";
 
 const require = createRequire(import.meta.url);
 
@@ -124,6 +125,12 @@ describe("Part 26 — final production hardening center", () => {
   });
 
   it("12. backup gate", async () => {
+    const backup = require("../lib/backupAutomation.js");
+    const readiness = backup.getBackupReadiness();
+    expect(readiness.backupDir.includes(`${path.sep}buzzard-test-sqlite${path.sep}backups-`)).toBe(true);
+    expect(readiness.dirExists).toBe(true);
+    expect(backup.selectBackupDir("/var/data/backups", false)).toBe(path.resolve("/var/data/backups"));
+    expect(() => backup.listBackups("/var/data/backups")).toThrow(expect.objectContaining({ code: "BACKUP_PROBE_REFUSED" }));
     const report = await require("../lib/release/finalProductionHardening.js").evaluateFinalProductionHardening();
     const g = report.FINAL_PRODUCTION_HARDENING.gates.find((x) => x.name === "backupReadiness");
     expect(g).toBeDefined();

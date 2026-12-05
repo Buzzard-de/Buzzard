@@ -129,8 +129,17 @@ describe("production with a complete configuration", () => {
     expect(openDiagnostics.text).not.toContain("catalog.sqlite");
     for (const route of ["/api/health/db", "/api/health/production", "/api/health/operations", "/api/health/go-live-readiness", "/api/smart-menu-48/health"]) {
       const res = await api.request("GET", route);
+      expect(res.status, route).toBe(200);
       expect(res.text, route).not.toContain(api.root);
+      expect(res.text, route).not.toContain(diagnostics.json.database.path);
       expect(res.text, route).not.toMatch(/\/tmp\/|\/workspace|\/home\//);
+      if (route === "/api/health/db") {
+        expect(res.json.database.enabled).toBe(true);
+        expect(res.json.database.version).toBe("0.3.0");
+        expect(res.json.database.persistence.mode).toBeTruthy();
+        expect(res.json.database).not.toHaveProperty("path");
+        expect(res.json.database.persistence).not.toHaveProperty("backupDir");
+      }
     }
 
     const stored = readdirSync(api.dataDir)

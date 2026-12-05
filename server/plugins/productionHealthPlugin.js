@@ -4,6 +4,7 @@
 const { requireAuth } = require("../lib/auth");
 const { requirePermission } = require("../lib/rbac");
 const productionHealth = require("../lib/productionHealth");
+const { redactPublicHealth } = require("../lib/publicHealthBody");
 const { getDeploymentDrift } = require("../lib/deploymentIdentity");
 
 function attachAdmin(req, res) {
@@ -57,19 +58,19 @@ module.exports = {
 
     app.get("/api/health/production", async (_req, res) => {
       const summary = await productionHealth.getProductionSummary();
-      res.json({ success: true, ...summary });
+      res.json(redactPublicHealth({ success: true, ...summary }));
     });
 
     app.get("/api/health/go-live-readiness", async (_req, res) => {
       const goLiveReadiness = require("../lib/operations/goLiveReadiness");
       const readiness = await goLiveReadiness.evaluateGoLiveReadiness();
-      res.json({ success: true, GO_LIVE_READINESS: readiness });
+      res.json(redactPublicHealth({ success: true, GO_LIVE_READINESS: readiness }));
     });
 
     app.get("/api/health/operations", async (_req, res) => {
       const monitoringReadiness = require("../lib/operations/monitoringReadiness");
       const snapshot = await monitoringReadiness.getMonitoringSnapshot();
-      res.json({ success: true, ...snapshot });
+      res.json(redactPublicHealth({ success: true, ...snapshot }));
     });
 
     app.get("/api/health/storefront-readiness", (_req, res) => {

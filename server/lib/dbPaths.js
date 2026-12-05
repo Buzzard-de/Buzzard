@@ -9,6 +9,14 @@ const serverDataDir = path.join(__dirname, "..", "data");
 const defaultDbPath = path.join(serverDataDir, "buzzard.db");
 const defaultBackupDir = path.join(serverDataDir, "backups");
 
+function isLiveCatalogPath(filePath) {
+  const text = String(filePath || "");
+  if (!text) return false;
+  const resolved = path.resolve(text);
+  if (resolved === path.resolve(defaultDbPath)) return true;
+  return resolved === "/var/data" || resolved.startsWith("/var/data/");
+}
+
 function assertNotGuardianDb(dbPath) {
   if (path.basename(String(dbPath || "")).startsWith("buzzard_guardian")) {
     throw new Error("GUARDIAN_SQLITE_FORBIDDEN");
@@ -124,6 +132,7 @@ module.exports = {
   serverDataDir,
   defaultDbPath,
   defaultBackupDir,
+  isLiveCatalogPath,
   resolveDbPath,
   resolveBackupDir,
   ensureDbDirectory,

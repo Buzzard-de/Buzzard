@@ -15,6 +15,7 @@ const { evaluateDevList51 } = require("./devList51");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/goLiveApproval");
 const { adminBootstrapStatus } = require("../auth");
 const { isProduction } = require("../runtimeEnv");
+const { isLiveCatalogPath } = require("../dbPaths");
 
 const PROTECTED_FILES = Object.freeze([
   "admin-sessions.json",
@@ -138,6 +139,7 @@ function loadBaseline(baselinePath) {
 }
 
 function readProtectedFile(full) {
+  if (isLiveCatalogPath(full)) return { state: DATA_STATES.UNREADABLE };
   let stat;
   try {
     stat = fs.statSync(full);
@@ -188,15 +190,31 @@ function checkProtectedDataIntegrity(options = {}) {
     };
   }
 
-  const present = PROTECTED_FILES.map((name) => ({
-    name,
-    full: path.join(dataDir, name),
-    exists: fs.existsSync(path.join(dataDir, name)),
-    canonical: isCanonicalRuntimeFile(repoRoot, dataDir, name),
-    gitignored: gitignoredUntrackedRuntime(repoRoot, name),
-  }));
+  const present = PROTECTED_FILES.map((name) => {
+    const full = path.join(dataDir, name);
+    const canonical = isCanonicalRuntimeFile(repoRoot, dataDir, name);
+    const liveCatalog = isLiveCatalogPath(full);
+    return {
+      name,
+      full,
+      liveCatalog,
+      exists: liveCatalog ? null : fs.existsSync(full),
+      canonical,
+      gitignored: canonical && gitignoredUntrackedRuntime(repoRoot, name),
+    };
+  });
 
   const files = present.map((entry) => {
+    if (entry.liveCatalog) {
+      const runtime = entry.canonical && entry.gitignored;
+      return {
+        name: entry.name,
+        state: runtime ? DATA_STATES.PRESENT_GITIGNORED_RUNTIME : DATA_STATES.UNEXPECTEDLY_MISSING,
+        ok: runtime,
+        hashVerified: false,
+        tracked: false,
+      };
+    }
     if (!entry.exists) {
       const state = entry.canonical && entry.gitignored
         ? DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT

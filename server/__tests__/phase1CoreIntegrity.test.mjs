@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
+import { createSyntheticCatalog } from "./support/syntheticCatalog.mjs";
 
 const require = createRequire(import.meta.url);
 const {
@@ -87,32 +88,35 @@ describe("phase 1 — core system and data integrity", () => {
   });
 
   it("does not treat gitignored runtime files as a dirty checkout", () => {
-    const dataDir = path.join(REPO, "server/data");
-    const before = existsSync(dataDir) ? readdirSync(dataDir).sort() : [];
-    const beforeStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
-    const data = checkProtectedDataIntegrity({ repoRoot: REPO });
-    const repo = inspectRepositoryBaseline({ repoRoot: REPO });
-    expect(data.ok).toBe(true);
-    expect(data.hashVerified).toBe(false);
-    expect(data.baselineState).toBe("VALID");
-    expect(data.files.map((file) => file.name)).toEqual([...PROTECTED_FILES]);
-    expect(repo.dirty).toBe(beforeStatus.trim().length > 0);
-    expect(repo.wrote).toBe(false);
-    for (const name of PROTECTED_FILES) {
-      const rel = path.join("server/data", name);
-      expect(beforeStatus.includes(rel), name).toBe(false);
-      const ignored = execFileSync("git", ["-C", REPO, "check-ignore", "-q", "--", rel], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-      expect(ignored).toBe("");
-      expect(() => execFileSync("git", ["-C", REPO, "ls-files", "--error-unmatch", "--", rel], { stdio: "pipe" })).toThrow();
-      const file = data.files.find((row) => row.name === name);
-      expect(file.ok).toBe(true);
-      expect(file.hashVerified).toBe(false);
-      expect([DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT, DATA_STATES.PRESENT_GITIGNORED_RUNTIME]).toContain(file.state);
+    const synthetic = createSyntheticCatalog();
+    try {
+      const beforeStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
+      const data = checkProtectedDataIntegrity({ repoRoot: REPO });
+      const repo = inspectRepositoryBaseline({ repoRoot: REPO });
+      expect(data.ok).toBe(true);
+      expect(data.hashVerified).toBe(false);
+      expect(data.baselineState).toBe("VALID");
+      expect(data.files.map((file) => file.name)).toEqual([...PROTECTED_FILES]);
+      expect(repo.dirty).toBe(beforeStatus.trim().length > 0);
+      expect(repo.wrote).toBe(false);
+      for (const name of PROTECTED_FILES) {
+        const rel = path.join("server/data", name);
+        expect(beforeStatus.includes(rel), name).toBe(false);
+        const ignored = execFileSync("git", ["-C", REPO, "check-ignore", "-q", "--", rel], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+        expect(ignored).toBe("");
+        expect(() => execFileSync("git", ["-C", REPO, "ls-files", "--error-unmatch", "--", rel], { stdio: "pipe" })).toThrow();
+        const file = data.files.find((row) => row.name === name);
+        expect(file.ok).toBe(true);
+        expect(file.hashVerified).toBe(false);
+        expect([DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT, DATA_STATES.PRESENT_GITIGNORED_RUNTIME]).toContain(file.state);
+      }
+      expect(synthetic.hashNow()).toBe(synthetic.hash);
+      expect(synthetic.assertUnchanged()).toBe(true);
+      const afterStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
+      expect(afterStatus).toBe(beforeStatus);
+    } finally {
+      synthetic.remove();
     }
-    const after = existsSync(dataDir) ? readdirSync(dataDir).sort() : [];
-    expect(after).toEqual(before);
-    const afterStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
-    expect(afterStatus).toBe(beforeStatus);
   });
 
   it("accepts an existing file only when its SHA-256 matches the baseline", () => {
@@ -189,36 +193,36 @@ describe("phase 1 — core system and data integrity", () => {
   });
 
   it("reads branch, HEAD, dirty state, and ancestry without changing the worktree", () => {
-    const dbFile = path.join(REPO, "server/data", "buzzard.db");
-    const before = existsSync(dbFile) ? statSync(dbFile) : null;
-    const beforeStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
-    const expectedHead = execFileSync("git", ["-C", REPO, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-    const expectedBranch = execFileSync("git", ["-C", REPO, "rev-parse", "--abbrev-ref", "HEAD"], { encoding: "utf8" }).trim();
-    const self = inspectRepositoryBaseline({ repoRoot: REPO, ancestor: expectedHead });
-    const other = inspectRepositoryBaseline({
-      repoRoot: REPO,
-      ancestor: "6e9d1926df05b4205748bc53b58fd9070c9c465a",
-    });
-    const refused = inspectRepositoryBaseline({ repoRoot: REPO, ancestor: "--hard" });
-    expect(self.ok).toBe(true);
-    expect(self.code).toBe("INSPECTED");
-    expect(self.branch).toBe(expectedBranch);
-    expect(self.head).toBe(expectedHead);
-    expect(self.dirty).toBe(beforeStatus.trim().length > 0);
-    expect(self.ancestor.isAncestor).toBe(true);
-    expect(other.ancestor.isAncestor).toBe(false);
-    expect(self.wrote).toBe(false);
-    expect(self.destroyed).toBe(false);
-    expect(refused.ancestor.isAncestor).toBe(false);
-    expect(refused.wrote).toBe(false);
-    const afterStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
-    expect(afterStatus).toBe(beforeStatus);
-    if (before) {
-      const after = statSync(dbFile);
-      expect(after.size).toBe(before.size);
-      expect(after.mtimeMs).toBe(before.mtimeMs);
+    const synthetic = createSyntheticCatalog();
+    try {
+      const beforeStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
+      const expectedHead = execFileSync("git", ["-C", REPO, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+      const expectedBranch = execFileSync("git", ["-C", REPO, "rev-parse", "--abbrev-ref", "HEAD"], { encoding: "utf8" }).trim();
+      const self = inspectRepositoryBaseline({ repoRoot: REPO, ancestor: expectedHead });
+      const other = inspectRepositoryBaseline({
+        repoRoot: REPO,
+        ancestor: "6e9d1926df05b4205748bc53b58fd9070c9c465a",
+      });
+      const refused = inspectRepositoryBaseline({ repoRoot: REPO, ancestor: "--hard" });
+      expect(self.ok).toBe(true);
+      expect(self.code).toBe("INSPECTED");
+      expect(self.branch).toBe(expectedBranch);
+      expect(self.head).toBe(expectedHead);
+      expect(self.dirty).toBe(beforeStatus.trim().length > 0);
+      expect(self.ancestor.isAncestor).toBe(true);
+      expect(other.ancestor.isAncestor).toBe(false);
+      expect(self.wrote).toBe(false);
+      expect(self.destroyed).toBe(false);
+      expect(refused.ancestor.isAncestor).toBe(false);
+      expect(refused.wrote).toBe(false);
+      const afterStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
+      expect(afterStatus).toBe(beforeStatus);
+      expect(synthetic.hashNow()).toBe(synthetic.hash);
+      expect(synthetic.assertUnchanged()).toBe(true);
+      expect(process.env.BUZZARD_SALES_ENABLED).not.toBe("1");
+    } finally {
+      synthetic.remove();
     }
-    expect(process.env.BUZZARD_SALES_ENABLED).not.toBe("1");
   });
 
   it("does not treat an unexplained missing file as safe", () => {

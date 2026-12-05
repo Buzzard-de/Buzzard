@@ -2,7 +2,9 @@
  * Part 16 — Backup automation service (local persistent path, no external storage required).
  */
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
 const DEFAULT_BACKUP_DIR = process.env.BUZZARD_BACKUP_DIR || "/var/data/backups";
@@ -134,6 +136,171 @@ function runBackup({ applyRetentionPolicy = true } = {}) {
   };
 }
 
+function productionCatalogPath() {
+  return path.resolve(__dirname, "..", "data", "buzzard.db");
+}
+
+function loadSqlite() {
+  return require("better-sqlite3");
+}
+
+function assertIsolatedFile(filePath) {
+  if (typeof filePath !== "string" || filePath.trim() === "") {
+    return { ok: false, code: "PATH_REQUIRED" };
+  }
+  const resolved = path.resolve(filePath);
+  const live = productionCatalogPath();
+  if (resolved === live || resolved.endsWith(`${path.sep}server${path.sep}data${path.sep}buzzard.db`)) {
+    return { ok: false, code: "REFUSE_LIVE_DB", path: resolved };
+  }
+  if (resolved === "/var/data" || resolved.startsWith(`${path.sep}var${path.sep}data${path.sep}`)) {
+    return { ok: false, code: "REFUSE_PRODUCTION_PATH", path: resolved };
+  }
+  const tmp = path.resolve(os.tmpdir());
+  if (resolved !== tmp && !resolved.startsWith(`${tmp}${path.sep}`)) {
+    return { ok: false, code: "REFUSE_PATH_OUTSIDE_TMP", path: resolved };
+  }
+  return { ok: true, path: resolved };
+}
+
+function refuseResolvedTarget(resolved) {
+  const gate = assertIsolatedFile(resolved);
+  if (!gate.ok) return gate;
+  let real = resolved;
+  try {
+    if (fs.existsSync(resolved)) real = fs.realpathSync(resolved);
+  } catch (err) {
+    return { ok: false, code: "PATH_UNAVAILABLE", error: err.message, path: resolved };
+  }
+  if (real !== resolved) {
+    const realGate = assertIsolatedFile(real);
+    if (!realGate.ok) return { ...realGate, code: realGate.code, path: real };
+  }
+  return { ok: true, path: real };
+}
+
+function integrityOf(file) {
+  let db = null;
+  try {
+    const Database = loadSqlite();
+    db = new Database(file, { readonly: true, fileMustExist: true });
+    const row = db.prepare("PRAGMA integrity_check").get();
+    const integrityCheck = row && row.integrity_check ? row.integrity_check : "unknown";
+    return { ok: integrityCheck === "ok", integrityCheck };
+  } catch (err) {
+    return { ok: false, integrityCheck: "error", error: err.message };
+  } finally {
+    if (db) db.close();
+  }
+}
+
+function createIsolatedBackup({ sourcePath, backupDir } = {}) {
+  const sourceGate = assertIsolatedFile(sourcePath);
+  if (!sourceGate.ok) return sourceGate;
+  const dirGate = assertIsolatedFile(backupDir);
+  if (!dirGate.ok) return dirGate;
+  const source = refuseResolvedTarget(sourceGate.path);
+  if (!source.ok) return source;
+  if (!fs.existsSync(source.path) || !fs.statSync(source.path).isFile()) {
+    return { ok: false, code: "SOURCE_MISSING", path: source.path };
+  }
+  fs.mkdirSync(dirGate.path, { recursive: true });
+  const stamp = `${new Date().toISOString().replace(/[:.]/g, "-")}-${crypto.randomBytes(4).toString("hex")}`;
+  const backupPath = path.join(dirGate.path, `buzzard-${stamp}.db`);
+  const backupGate = assertIsolatedFile(backupPath);
+  if (!backupGate.ok) return backupGate;
+  const tempCopy = `${backupPath}.partial`;
+  try {
+    fs.copyFileSync(source.path, tempCopy);
+    const integrity = integrityOf(tempCopy);
+    const sizeBytes = fs.statSync(tempCopy).size;
+    fs.renameSync(tempCopy, backupPath);
+    const meta = {
+      timestamp: new Date().toISOString(),
+      sourcePath: source.path,
+      backupPath,
+      sizeBytes,
+      integrityCheck: integrity.integrityCheck,
+      success: integrity.ok === true,
+    };
+    const metaPath = `${backupPath}.meta.json`;
+    fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+    return {
+      ok: meta.success,
+      code: meta.success ? "BACKUP_OK" : "BACKUP_INTEGRITY_FAILED",
+      backupPath,
+      metaPath,
+      meta,
+    };
+  } catch (err) {
+    try {
+      fs.rmSync(tempCopy, { force: true });
+    } catch {
+      /* The partial copy is best-effort. */
+    }
+    return { ok: false, code: "BACKUP_FAILED", error: err.message };
+  }
+}
+
+function restoreIsolatedBackup({ backupPath, targetPath } = {}) {
+  const backupGate = assertIsolatedFile(backupPath);
+  if (!backupGate.ok) return backupGate;
+  const targetGate = assertIsolatedFile(targetPath);
+  if (!targetGate.ok) return targetGate;
+  const backup = refuseResolvedTarget(backupGate.path);
+  if (!backup.ok) return backup;
+  if (backup.path === targetGate.path) {
+    return { ok: false, code: "SOURCE_TARGET_SAME", path: backup.path };
+  }
+  if (!fs.existsSync(backup.path) || !fs.statSync(backup.path).isFile()) {
+    return { ok: false, code: "BACKUP_MISSING", path: backup.path };
+  }
+  if (fs.existsSync(targetGate.path)) {
+    const existing = refuseResolvedTarget(targetGate.path);
+    if (!existing.ok) return existing;
+  }
+  const integrity = integrityOf(backup.path);
+  if (!integrity.ok) {
+    return {
+      ok: false,
+      code: "BACKUP_INTEGRITY_FAILED",
+      path: backup.path,
+      integrityCheck: integrity.integrityCheck,
+    };
+  }
+  const parentGate = assertIsolatedFile(path.dirname(targetGate.path));
+  if (!parentGate.ok) return parentGate;
+  let tempCopy = null;
+  try {
+    fs.mkdirSync(parentGate.path, { recursive: true });
+    tempCopy = path.join(parentGate.path, `.restore-${crypto.randomBytes(4).toString("hex")}.partial`);
+    fs.copyFileSync(backup.path, tempCopy);
+    const copied = integrityOf(tempCopy);
+    if (!copied.ok) {
+      fs.rmSync(tempCopy, { force: true });
+      return { ok: false, code: "BACKUP_INTEGRITY_FAILED", integrityCheck: copied.integrityCheck };
+    }
+    fs.renameSync(tempCopy, targetGate.path);
+    tempCopy = null;
+    return {
+      ok: true,
+      code: "RESTORE_OK",
+      targetPath: targetGate.path,
+      integrityCheck: "ok",
+      bytes: fs.statSync(targetGate.path).size,
+    };
+  } catch (err) {
+    if (tempCopy) {
+      try {
+        fs.rmSync(tempCopy, { force: true });
+      } catch {
+        /* Leave the original target untouched. */
+      }
+    }
+    return { ok: false, code: "RESTORE_FAILED", error: err.message };
+  }
+}
+
 function getBackupReadiness() {
   const dir = resolveBackupDir();
   const exists = fs.existsSync(dir);
@@ -160,4 +327,8 @@ module.exports = {
   applyRetention,
   runBackup,
   getBackupReadiness,
+  productionCatalogPath,
+  assertIsolatedFile,
+  createIsolatedBackup,
+  restoreIsolatedBackup,
 };

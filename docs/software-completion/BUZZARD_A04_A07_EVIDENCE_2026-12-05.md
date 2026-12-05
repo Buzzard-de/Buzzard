@@ -122,3 +122,15 @@ This section was added after the 20:43 Europe/Berlin Vitest package. It does not
 | A-07 | PARTIAL. The two `/tmp` audit JSON files still show 1 Critical and 14 Moderate. `fast-xml-parser` remains the production Moderate finding. No package was changed. |
 
 The 14:19 gaps in the list above stay as the record of that run. A-01’s later package passed the three files that failed at 14:19. That does not close A-04 or A-07.
+
+## Final A-04 run, 5 December 2026, 21:05 Europe/Berlin
+
+This section is a new record. The sections above stay as they were written.
+
+Measured HEAD: `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. Ten `node:test` files ran in order. Each exited 0. 221 tests passed, 0 failed, 0 skipped. Wall time 11 seconds, 21:05:32 to 21:05:43 Europe/Berlin. `npm run test:unit:heavy` then ran Vitest 3.2.7 with one worker and no file parallelism. 8 files passed, 34 tests passed, 0 failed. Duration 418.26s. Exit code 0. Start 21:06:02 Europe/Berlin.
+
+Node filesystem, libc, and inotify catalog access were 0 in both groups. `server/data/buzzard.db`, its WAL and SHM files, and `/var/data` were not reached. Synthetic catalog SHA-256 stayed `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` stayed false. `anyLive` stayed false.
+
+Raw output: `docs/software-completion/BUZZARD_A04_NODE_RAW_2026-12-05T2105.txt` and `docs/software-completion/BUZZARD_A04_HEAVY_RAW_2026-12-05T2106.txt`. The full table is `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`.
+
+**A-04 = VERIFIED** on this HEAD. A-07 stays PARTIAL. No package was changed. Phase percents were not changed.

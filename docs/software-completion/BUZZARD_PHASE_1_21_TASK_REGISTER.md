@@ -16,17 +16,16 @@ The conditional test in `testIsolation.test.mjs` passed. The 18 files negated by
 | A-01 | VERIFIED | Raw file, this register, Master Status, and `honestLedger.vitestServer` agree on Vitest 3.2.7, 268/268 files, 2432/2432 tests, 0 failed, 0 skipped, 228.90s, exit 0 |
 | A-02 | VERIFIED | Master Status and this register both keep 20:43 on `e32bac44` and 14:19 on `e4b89029` |
 | A-03 | VERIFIED | Ledger current object uses HEAD `e32bac4404682edf46ee12893ede72233e245e3e` and the 20:43 raw file. `history[0]` is the unchanged 14:19 result |
-| A-04 | PARTIAL | Heavy 8 files, 34 tests, exit 0 at 17:52 Europe/Berlin on committed HEAD `7d89d41e`. Ten `node:test` files, 221 tests, exit 0 at 18:07 Europe/Berlin on `14b79af8`. `db.js` and `dbPaths.js` changed again in `60062fe7`, `1cfcd73a`, and `6c8369dc`. Neither pass was repeated on `e32bac44`. 255 is not a current-HEAD result |
+| A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, HEAD `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files, 221 passed, each exit 0. 8 heavy files, 34 passed, exit 0, 418.26s. Monitors 0. `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The 17:52 and 18:07 passes stay historical |
 | A-05 | VERIFIED | `backupAutomationSafety.test.mjs` (3 tests), including `runBackup` on `/tmp`, passed in the 20:43 raw file |
 | A-06 | VERIFIED | `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests) passed in the 20:43 raw file |
 | A-07 | PARTIAL | 17:11 Europe/Berlin audit, lockfiles unchanged since: 1 Critical (`cross-spawn`, development) and 14 Moderate, including production `fast-xml-parser`. Not fixed |
 
-Five tasks are VERIFIED. Two are PARTIAL. No phase is `VERIFIED_COMPLETE`.
+Six tasks are VERIFIED. One is PARTIAL. No phase is `VERIFIED_COMPLETE`.
 
 Open because of this reconciliation:
 
-1. Re-run the 10 `node:test` files and the 8 heavy Vitest files on the measured code before A-04 can be VERIFIED. Save the raw output in git.
-2. Patch or accept the 1 Critical and 14 Moderate npm findings before A-07 can be VERIFIED. The raw audit JSON is still outside git.
+1. Patch or accept the 1 Critical and 14 Moderate npm findings before A-07 can be VERIFIED. The raw audit JSON is still outside git. A-04 is closed by the 21:05 Europe/Berlin run on `c6dc210c`.
 
 ## Current open work after the 20:43 A-01 run
 
@@ -54,7 +53,7 @@ A software gate that passes is not a completed live task. Human approval and ext
 | T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
 | T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
 
-Not in the 20:43 package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. A-04 is PARTIAL, not a pass of `e32bac44`. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git. A-07 stays PARTIAL. Inside the 20:43 package, `backupAutomationSafety.test.mjs` (3) and `jobScheduler.test.mjs` (4) plus `schedulerQueueHa.test.mjs` (3) passed, so A-05 and A-06 are VERIFIED on this measured code.
+Not in the 20:43 package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. Those 18 files passed later, on 5 December 2026 at 21:05 Europe/Berlin, HEAD `c6dc210c6f865cc4d394ef8a86126afd093ee39f`: 221 `node:test` and 34 heavy Vitest tests, 0 failed. A-04 is VERIFIED. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git. A-07 stays PARTIAL. Inside the 20:43 package, `backupAutomationSafety.test.mjs` (3) and `jobScheduler.test.mjs` (4) plus `schedulerQueueHa.test.mjs` (3) passed, so A-05 and A-06 are VERIFIED on this measured code.
 
 ## Earlier open work after the 14:19 A-01 run
 

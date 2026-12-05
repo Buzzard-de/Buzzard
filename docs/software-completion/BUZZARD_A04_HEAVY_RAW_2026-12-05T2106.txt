@@ -1,0 +1,44 @@
+
+> buzzard@1.0.0 test:unit:heavy
+> vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v3.2.7 /home/ubuntu/buzzard-worktrees/save-full-worktree-c293
+
+ ✓ server/__tests__/councilLive.test.mjs (6 tests) 220215ms
+   ✓ council live speech and media > recognizes natural speech in Turkish, German, and English  32805ms
+   ✓ council live speech and media > carries audio over a local WebRTC peer and a local SIP call  2835ms
+   ✓ council live speech and media > lets every specialist reason and speak through the existing council record  174085ms
+   ✓ council live speech and media > keeps a rejected answer in the meeting and speaks the engine sentence  3653ms
+   ✓ council live speech and media > stops a meeting on interrupt and keeps the fault off the spoken record  4784ms
+   ✓ council live speech and media > refuses a confident answer when no source was given  2050ms
+ ✓ server/__tests__/commandCatalog.test.mjs (3 tests) 78073ms
+   ✓ command catalog and member files > hears the first half of the catalog without rewriting it  35055ms
+   ✓ command catalog and member files > hears the rest of the catalog and routes an exact security command  43000ms
+ ✓ server/__tests__/councilSystem.test.mjs (3 tests) 53667ms
+   ✓ council system > keeps the verified language model in the persistent directory  1842ms
+   ✓ council system > measures Turkish, German, and English reasoning without hiding failed checks  49174ms
+   ✓ council system > runs Süleyman's task, the council meeting, and the safety gates  2649ms
+ ✓ server/__tests__/antaliaCommands.test.mjs (3 tests) 35704ms
+   ✓ turkish command understanding > hears the first Antalia commands without rewriting the transcript  12018ms
+   ✓ turkish command understanding > rejects an unclear Antalia command before Pusat runs it  23678ms
+ ✓ server/__tests__/councilCompletion.test.mjs (8 tests) 8867ms
+   ✓ council completion > pauses a meeting and resumes it from the engine record  2903ms
+   ✓ council completion > keeps catalog Turkish voices off personal member profiles  5410ms
+   ✓ council completion > runs a local TURN allocation without calling it an internet session  453ms
+ ✓ server/__tests__/councilFloor.test.mjs (1 test) 9153ms
+   ✓ council floor > runs the seventeen member floor on one shared engine  9152ms
+ ✓ server/__tests__/realLocalModel.test.mjs (4 tests) 8138ms
+   ✓ real local language model > keeps an already verified weight file and does not download it again  2829ms
+   ✓ real local language model > loads the local model, checks health, and answers English, German, and Turkish  4070ms
+   ✓ real local language model > records a validated Pusat answer and keeps rule tasks on the specialist engine  983ms
+ ✓ server/__tests__/personalVoice.test.mjs (6 tests) 2730ms
+   ✓ Pusat personal voice > records the approved reference and does not treat it as speech  346ms
+   ✓ Pusat personal voice > speaks Turkish with Antalia when the personal model is missing  589ms
+   ✓ Pusat personal voice > keeps the orchestrator on Antalia  1789ms
+
+ Test Files  8 passed (8)
+      Tests  34 passed (34)
+   Start at  20:06:02
+   Duration  418.26s (transform 121ms, setup 0ms, collect 606ms, tests 416.55s, environment 1ms, prepare 329ms)
+

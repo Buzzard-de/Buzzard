@@ -19,12 +19,12 @@ This reconciliation reads the saved evidence. It does not run tests, install pac
 | A-01 | VERIFIED | The raw file, this status, the task register, and `honestLedger.vitestServer` agree: Vitest 3.2.7, 268 files passed, 2432 tests passed, 0 failed, 0 skipped, 228.90s, exit 0, one worker, `BUZZARD_ISOLATED=1`. The conditional isolation test is one of the 8 passing tests in `testIsolation.test.mjs`. Node filesystem, libc, and inotify catalog access were 0. The synthetic catalog hash did not change. The 18 negated files are outside A-01. |
 | A-02 | VERIFIED | This file and the task register both keep the 20:43 result on `e32bac4404682edf46ee12893ede72233e245e3e` and the 14:19 result on `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. |
 | A-03 | VERIFIED | `honestLedger.vitestServer` points at the 20:43 HEAD and the raw file. `history[0]` is still the 14:19 result. Percents stay 59.8 and `completeClaim` stays false. |
-| A-04 | PARTIAL | Both later passes are real, and neither is a pass of the measured code `e32bac44`. See the A-04 section below. |
+| A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files: 221 passed, exit 0. 8 heavy files: 34 passed, 418.26s, exit 0. Monitors 0. See `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The older passes stay below and are not this result. |
 | A-05 | VERIFIED | `backupAutomationSafety.test.mjs` passed 3 tests in the 20:43 raw file, including `runBackup` on an explicit `/tmp` source. |
 | A-06 | VERIFIED | `jobScheduler.test.mjs` passed 4 tests and `schedulerQueueHa.test.mjs` passed 3 tests in the same raw file. |
 | A-07 | PARTIAL | The 17:11 Europe/Berlin audit still has 1 Critical and 14 Moderate findings. They are not fixed. |
 
-Five A-group tasks are VERIFIED: A-01, A-02, A-03, A-05, A-06. Two are PARTIAL: A-04 and A-07.
+Six A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06. One is PARTIAL: A-07.
 
 ## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
 
@@ -48,15 +48,19 @@ The 14:19 Europe/Berlin run on `e4b89029fb30ed11395a321d25b03fed2a45bbbe` stays 
 
 ## A-04, A-05, A-06, and A-07 on re-read
 
-### A-04 — PARTIAL
+### A-04 re-read, historical, before the 21:05 run
 
-The 18 files were excluded from the 20:43 package. Two later runs exist, on older trees.
+The 18 files were excluded from the 20:43 package. Two later runs exist, on older trees. This subsection is the state before the final run below.
 
 Heavy Vitest, 5 December 2026, 17:52 Europe/Berlin. Command `npm run test:unit:heavy`. Committed HEAD at that minute was `7d89d41ee2d43810fc70943e71795ab72458d78a`. The saved log `/tmp/buzzard-excluded-18/heavy/vitest.txt` is not in git. It records 8 files passed, 34 tests passed, 0 failed, duration 452.68s, and the timeline records exit 0. The eight files are `councilLive` (6), `commandCatalog` (3), `councilSystem` (3), `antaliaCommands` (3), `councilFloor` (1), `councilCompletion` (8), `realLocalModel` (4), and `personalVoice` (6).
 
 `node:test`, 5 December 2026, 18:07 Europe/Berlin, on the tree committed as `14b79af893c569d162670215fb8e2751309f1dd5`. Ten files, each exit 0: `part24` 10, `part27` 18, `part28` 24, `part29` 36, `part30` 22, `part31` 24, `part32` 15, `part33` 21, `part34` 26, `part35` 25. Total 221 passed, 0 failed, 0 skipped. That table is in the session log. It is not a file in git. An earlier batch the same evening, at 17:51 Europe/Berlin, exited 1 for `part28`, `part29`, `part33`, `part34`, and `part35`. The 18:07 batch is the one that passed.
 
-`server/lib/db.js` and `server/lib/dbPaths.js` changed again after `14b79af8`, in `60062fe7`, `1cfcd73a`, and `6c8369dc`. No `node:test` re-run and no heavy re-run is recorded on `e32bac44`. The sum 255 is the 17:52 heavy count plus the 18:07 node:test count. Those are two older HEADs. 255 is not a verification of the measured code.
+`server/lib/db.js` and `server/lib/dbPaths.js` changed again after `14b79af8`, in `60062fe7`, `1cfcd73a`, and `6c8369dc`. The 17:52 and 18:07 passes are not a verification of a later HEAD. The sum 255 from those two clocks is not the final result.
+
+### A-04 final, 5 December 2026, 21:05 Europe/Berlin
+
+Re-run on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. Ten `node:test` files, each exit 0: 221 passed, 0 failed, 0 skipped, wall 11s. Heavy command `npm run test:unit:heavy`, Vitest 3.2.7, one worker: 8 files, 34 passed, 0 failed, 418.26s, exit 0. Node filesystem, libc, and inotify catalog access: 0 for both groups. Synthetic catalog SHA-256 stayed `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`. Sales `LOCKED`. Egress `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` false. `anyLive` false. Raw logs: `docs/software-completion/BUZZARD_A04_NODE_RAW_2026-12-05T2105.txt` and `docs/software-completion/BUZZARD_A04_HEAVY_RAW_2026-12-05T2106.txt`. Detail: `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. A-04 is VERIFIED on this HEAD. A-07 stays PARTIAL. Phase percents were not changed.
 
 ### A-05 — VERIFIED
 

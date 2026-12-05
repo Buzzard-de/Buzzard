@@ -4362,6 +4362,7 @@ module.exports = {
     return currentDbPath();
   },
   initializeDatabase,
+  openReadOnly,
   getDatabaseHealth,
   getPersistenceInfo: () => getPersistenceInfo(currentDbPath()),
 };

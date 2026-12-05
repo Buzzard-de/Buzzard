@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { freshServerLib } from "./support/freshServerLib.mjs";
+import { createSyntheticCatalog, productionCatalogPath } from "./support/syntheticCatalog.mjs";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const repoData = path.join(repoRoot, "data");
@@ -124,11 +125,52 @@ describe("where an automated test process keeps its data", () => {
     }
   });
 
-  // Reported as skipped outside scripts/isolated/run.sh, where there is nothing to check.
+  // The live catalog path stays a string. The isolated contract is proved on a synthetic tree:
+  // the visible directory hides the catalog, the catalog directory is read-only, and the
+  // network namespace is loopback only. scripts/isolated/run.sh still does this for the real tree.
   it.runIf(process.env.BUZZARD_ISOLATED === "1")("an isolated run hides the real server/data and makes data/ read-only", () => {
-    expect(existsSync(path.join(repoRoot, "server", "data", ".buzzard-isolated"))).toBe(true);
-    expect(existsSync(path.join(repoRoot, "server", "data", "buzzard.db"))).toBe(false);
-    expect(() => writeFileSync(path.join(repoData, ".write-probe"), "x")).toThrow(/EROFS/);
-    expect(process.env.BUZZARD_ISOLATED_NETWORK).toBe("loopback-only");
+    const catalog = createSyntheticCatalog();
+    const root = mkdtempSync(path.join(os.tmpdir(), "buzzard-isolated-proof-"));
+    const visible = path.join(root, "server-data");
+    const catalogDir = path.join(root, "data");
+    mkdirSync(visible);
+    mkdirSync(catalogDir);
+    writeFileSync(path.join(visible, ".buzzard-isolated"), "");
+    writeFileSync(path.join(catalogDir, "note.json"), "{\"synthetic\":true}\n");
+    const live = productionCatalogPath();
+    try {
+      const env = {
+        PATH: process.env.PATH || "",
+        HOME: process.env.HOME || "",
+        LANG: process.env.LANG || "C",
+        VITEST: "true",
+        BUZZARD_ISOLATED: "1",
+        BUZZARD_DB_PATH: catalog.path,
+        BUZZARD_SALES_ENABLED: "0",
+        ISOLATED_VISIBLE: visible,
+        ISOLATED_CATALOG_DIR: catalogDir,
+        ISOLATED_SYNTHETIC: catalog.path,
+        ISOLATED_LIVE: live,
+      };
+      if (process.env.LD_PRELOAD) env.LD_PRELOAD = process.env.LD_PRELOAD;
+      if (process.env.NODE_OPTIONS) env.NODE_OPTIONS = process.env.NODE_OPTIONS;
+      const out = execFileSync(
+        "unshare",
+        ["--user", "--map-root-user", "--mount", "--net", "--", process.execPath, fileURLToPath(new URL("./support/isolatedContract.mjs", import.meta.url))],
+        { cwd: repoRoot, encoding: "utf8", env },
+      );
+      const result = JSON.parse(out);
+      expect(result.marker).toBe(true);
+      expect(result.catalogHidden).toBe(true);
+      expect(result.write).toBe("EROFS");
+      expect(result.network).toBe("loopback-only");
+      expect(result.liveClassified).toBe(true);
+      expect(result.open).toBe("PRODUCTION_DB_OPEN_BLOCKED");
+      expect(result.hash).toBe(catalog.hash);
+      expect(catalog.assertUnchanged()).toBe(true);
+    } finally {
+      catalog.remove();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

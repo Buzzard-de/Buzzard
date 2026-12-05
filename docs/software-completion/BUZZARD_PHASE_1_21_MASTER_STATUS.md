@@ -1,12 +1,51 @@
 # Buzzard — Phase 1–21 master status
 
-**Checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57`  
-**Branch:** `cursor/phases-33-50-completion-c293`  
-**Worktree:** `/home/ubuntu/buzzard-worktrees/save-full-worktree-c293`  
+**Current branch:** `cursor/phases-33-50-completion-c293`  
+**Code measured:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`  
+**PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
+**A-01 run:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7, one worker, no file parallelism.  
+**Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/a01-isolated.db`. `server/data/buzzard.db` was not opened. Its SHA-256 stayed `111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8`.  
+**Locks:** sales `LOCKED`, egress `DENY`, `productionReady` false, `live` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.
+
+## A-01 test evidence, 5 December 2026
+
+Command: `npx vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_SALES_ENABLED=0`, `REAL_SUPPLIER_LIVE_IMPORT=0`, and `SUPPLIER_HTTP_ARMED=0`. Scope is `vitest.config.ts`. Duration 206.72s. Exit code 1.
+
+| Result | Count |
+|---|---:|
+| Test files passed | 263 |
+| Test files failed | 3 |
+| Test files run | 266 |
+| Tests passed | 2413 |
+| Tests failed | 4 |
+| Tests skipped | 1 |
+| Tests run | 2418 |
+
+Failed, and left failed:
+
+| File | Test | Assertion |
+|---|---|---|
+| `server/__tests__/phase1CoreIntegrity.test.mjs` | reaches 100% on software-completable checks | `percentComplete` was 91.7, not 100 |
+| `server/__tests__/phase1CoreIntegrity.test.mjs` | classifies a clean checkout as absent runtime data | `checkProtectedDataIntegrity` returned `ok: false` because this worktree has `server/data` runtime files, including `buzzard.db` |
+| `server/__tests__/items69to86LocalCatalog.test.mjs` | keeps warehouse reservations apart from the software reservation table | `sqlite_master` names were `[]`, missing `wms_reservations` |
+| `server/__tests__/pusatTalk.test.mjs` | hears Antalia speech, asks Pusat, and speaks the answer | transcript was `Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.` and did not match `/buzzard/i` |
+
+Skipped: `server/__tests__/testIsolation.test.mjs`, “an isolated run hides the real server/data and makes data/ read-only”. It runs only when `BUZZARD_ISOLATED=1`. This run did not set that variable.
+
+Phase files in this run: `phase1CoreIntegrity.test.mjs` failed as above. These passed: `phase2CategoryInfrastructure`, `phase2L2SeoCopy`, `phase3ProductPim`, `phase4SupplierAutomation`, `phase5PricingProfit`, `phase6OrderManagement`, `phase6DryRehearsalRoute`, `phase7CaptureRoute`, `phase8Integration`, `phase9Integration`, `phase10Integration`, `phase11Integration`, `phases6to21Gate` (16), `phase16ElsterDry`, `phase16SanctionsPredicate`, `phase17Integration`, `phase17CatalogRefusal`, `phase18MarketingSafety`, `phase19AdminReportingSafety`, `phase19AdminRoute`, `phase20PerformanceSafety`, `phase21Integration`, `phase21E2eAutomationSafety`. Phases 12, 13, 14, and 15 are inside `phases6to21Gate.test.mjs`, which passed. A passing gate is not `VERIFIED_COMPLETE`.
+
+Software gates that passed while their live checks stay `BLOCKED_EXTERNAL`: `priceWriteGate`, `supplierOrderSubmission`, `pspCaptureRefundGate`, `carrierRateGate`, `marketplacePublishGate`, `mailboxGate`, `liveVoiceGate`, `liveCouncilGate`, `cdnWarmGate`, `taxConnectFilingGate`, `liveApiReloadGate`, `paidAdsGate`, `productionBiGate`, `loadHarnessGate`, `productionRehearsalGate`. Arm flags were not set. No supplier, marketplace, payment, or live API call was made.
+
+Not in this vitest run, so not claimed: the 18 excluded files in `vitest.config.ts` (`part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`), Playwright browser specs, and every live account. `phase33SalesSafety.test.mjs` passed and is not one of the official 21 phases.
+
+The sections below are the 21 November 2026 record. Where they say “uncommitted”, name checkpoint `98eb973`, or name branch `cursor/pim-catalog-foundation-c293`, that describes that earlier audit. It is not this HEAD.
+
+## Earlier record, 21 November 2026
+
+**Earlier checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57`  
+**Branch of that record:** `cursor/phases-33-50-completion-c293`  
 **PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (not merged)  
-**Phase 21 update:** 21.11.2026, 18:22 Avrupa/Berlin. Uncommitted. No push, no merge.  
-**Phase 10 update:** 21.11.2026, 18:53 Avrupa/Berlin. Uncommitted. No push, no merge.  
-**Workstream 17 → 11 → 8 → 9 → 15 → 20:** 21.11.2026, 19:50 Avrupa/Berlin. Uncommitted. No push, no merge. Every phase below stays PARTIAL.
+**Phase 21 note from that day:** 21.11.2026, 18:22 Avrupa/Berlin. Those edits are now contained in `e4b89029`. Every phase stays PARTIAL.
 
 ## Workstream status after phases 17, 11, 8, 9, 15, and 20
 

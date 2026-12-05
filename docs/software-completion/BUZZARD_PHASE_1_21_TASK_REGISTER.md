@@ -1,13 +1,51 @@
 # Buzzard — Phase 1–21 remaining task register
 
-**Checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57` on `cursor/phases-33-50-completion-c293`  
-**Worktree:** `/home/ubuntu/buzzard-worktrees/save-full-worktree-c293`  
+**Current branch:** `cursor/phases-33-50-completion-c293`  
+**Code measured:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`  
+**PR:** #519, open, not merged  
+**A-01:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7 on `/tmp/buzzard-test-sqlite/a01-isolated.db`. 266 files, 2413 passed, 4 failed, 1 skipped, exit 1. `server/data/buzzard.db` was not opened. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`.
+
+## Current open work after A-01
+
+A software gate that passes is not a completed live task. Human approval and external accounts stay open.
+
+| ID | Software on this HEAD | Live | Stays open because |
+|---|---|---|---|
+| T-2.1 | 321 of 330 L2 nodes have no reviewed non-German label | Copy was not invented | Human review. `docs/software-completion/T-2.1-unreviewed-l2-labels.json` |
+| T-1.2 | Running API on ports 3000 and 3001 was not inspected | Not verified | Human window. Ports were not restarted |
+| T-4.2 | GET gate stays closed unless armed | `SUP_LIVE_API` BLOCKED_EXTERNAL | Supplier account and owner arm |
+| T-5.2 | `priceWriteGate.test.mjs` passed, 9 tests | `PRICE_LIVE_WRITE` BLOCKED_EXTERNAL | Price-write approval |
+| T-6.4 | `supplierOrderSubmission.test.mjs` passed, 7 tests | `ORD_LIVE_SUBMIT` BLOCKED_EXTERNAL | Supplier account and owner arm |
+| T-7.2 | `pspCaptureRefundGate.test.mjs` passed, 7 tests | `PAY_LIVE_CAPTURE`, `PAY_LIVE_REFUND` BLOCKED_EXTERNAL | PSP account. No money moved |
+| T-8.2 | `carrierRateGate.test.mjs` passed, 5 tests | `LOG_LIVE_RATES` BLOCKED_EXTERNAL | Carrier accounts |
+| T-9.2 | Try-on stays `VISION_MODEL_BLOCKED` | `TEX_LIVE_TRYON` BLOCKED_EXTERNAL | Vision vendor |
+| T-10.3 | `marketplacePublishGate.test.mjs` passed, 6 tests | `MKT_LIVE_PUBLISH` BLOCKED_EXTERNAL | Marketplace OAuth |
+| T-12.2 | `mailboxGate.test.mjs` passed, 6 tests | `CS_LIVE_INBOX` BLOCKED_EXTERNAL | IMAP/SMTP account |
+| T-13.2 | `liveVoiceGate.test.mjs` passed, 4 tests | `PUSAT_LIVE_VOICE` BLOCKED_EXTERNAL | Telephony account |
+| T-14.2 | `liveCouncilGate.test.mjs` passed, 4 tests | `SPEC_LIVE_COUNCIL` BLOCKED_EXTERNAL | External LLM and egress exception |
+| T-15.3 | `cdnWarmGate.test.mjs` passed, 4 tests | `SF_LIVE_CDN` BLOCKED_EXTERNAL | CDN account |
+| T-16.3 | `taxConnectFilingGate.test.mjs` passed, 4 tests | `TAX_CONNECT_LIVE` BLOCKED_EXTERNAL | Tax authority |
+| T-17.3 | `liveApiReloadGate.test.mjs` passed, 3 tests | `SEC_LIVE_RESTART` BLOCKED_EXTERNAL | Human restart window. Same window as T-1.2 |
+| T-18.2 | `paidAdsGate.test.mjs` passed, 3 tests | `MKT_LIVE_ADS` BLOCKED_EXTERNAL | Ad account |
+| T-19.2 | `productionBiGate.test.mjs` passed, 3 tests | `ADM_LIVE_BI` BLOCKED_EXTERNAL | Warehouse |
+| T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
+| T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
+
+`phase1CoreIntegrity.test.mjs` did not pass on this worktree: `percentComplete` was 91.7, and protected runtime files are present, so the clean-checkout absence check is false. That does not close T-1.2 and does not make phase 1 `VERIFIED_COMPLETE`. `items69to86LocalCatalog.test.mjs` did not find `wms_reservations`. `pusatTalk.test.mjs` did not match `/buzzard/i`. Those three failures were not rewritten into passes.
+
+Not run, and not treated as passed: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. One test in `testIsolation.test.mjs` stayed skipped because `BUZZARD_ISOLATED` was not `1`.
+
+The November register below still uses the words “uncommitted” and checkpoint `98eb973`. Those sentences describe 21–22 November 2026. The code they added is in `e4b89029`. Their open and closed task ids remain the source for the table above.
+
+## Earlier register, 21–22 November 2026
+
+**Earlier checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57` on `cursor/phases-33-50-completion-c293`  
 **PR:** #519, not merged  
-**Phase 21 update:** 21.11.2026, 18:22 Avrupa/Berlin. Uncommitted.  
-**Phase 10 update:** 21.11.2026, 18:53 Avrupa/Berlin. Uncommitted.  
-**Workstream update:** 21.11.2026, 19:50 Avrupa/Berlin. Uncommitted.  
-**T-15.2 update:** 21.11.2026, 21:35 Avrupa/Berlin. Uncommitted. The 30 locale pages were opened. The task stays open because category and country labels still mix languages, and the phase 15 gate still has `SF_BROWSER` as `NOT_RUN`.  
-**T-15.2 close:** 21.11.2026, 22:23 Avrupa/Berlin. Uncommitted. The listed locale, textile, and country-selector checks passed in Chromium. `SF_BROWSER` is `PASS`. Phase 15 stays PARTIAL because `SF_LIVE_CDN` is blocked and `completeClaim` is false.  
+**Phase 21 note:** 21.11.2026, 18:22 Avrupa/Berlin. Now in `e4b89029`.  
+**Phase 10 note:** 21.11.2026, 18:53 Avrupa/Berlin. Now in `e4b89029`.  
+**Workstream note:** 21.11.2026, 19:50 Avrupa/Berlin. Now in `e4b89029`.  
+**T-15.2 update:** 21.11.2026, 21:35 Avrupa/Berlin. The 30 locale pages were opened. The task stayed open at that hour because category and country labels still mixed languages, and the phase 15 gate still had `SF_BROWSER` as `NOT_RUN`.  
+**T-15.2 close:** 21.11.2026, 22:23 Avrupa/Berlin. The listed locale, textile, and country-selector checks passed in Chromium. `SF_BROWSER` is `PASS`. Phase 15 stays PARTIAL because `SF_LIVE_CDN` is blocked and `completeClaim` is false.  
 **Rule:** A task is remaining until a test asserts the behavior. `percentComplete === 100` does not close a task. Phase 10 excludes `MKT_LIVE_PUBLISH`, phase 17 excludes `SEC_LIVE_RESTART`, phase 20 excludes `PERF_LOAD_TEST`, phase 21 excludes `E2E_PRODUCTION_RUN`, and phase 15 now excludes `SF_LIVE_CDN`, so a percent can read 100 without closing the blocked item. Phase 6 now uses the same rule for `ORD_LIVE_SUBMIT`.
 
 ## Local task updates

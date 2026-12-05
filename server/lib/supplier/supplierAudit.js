@@ -1,7 +1,6 @@
 /**
  * Part 23 — Supplier audit wrapper (Part 17 operationsAudit, no secrets).
  */
-const operationsAudit = require("../operations/operationsAudit");
 const { AUDIT_ACTIONS } = require("../../core/operationsConstants");
 const { redactSecrets } = require("./realSupplierConnector");
 
@@ -20,6 +19,7 @@ function recordSupplierAction(req, {
     blockedReason,
     ...(metadata || {}),
   });
+  const operationsAudit = require("../operations/operationsAudit");
 
   return operationsAudit.recordFromRequest(req, {
     action: action || AUDIT_ACTIONS.PRODUCT_IMPORT,
@@ -47,6 +47,7 @@ function recordSupplierSystemAction({
     blockedReason,
     ...(metadata || {}),
   });
+  const operationsAudit = require("../operations/operationsAudit");
 
   return operationsAudit.recordAudit({
     actor: "system",

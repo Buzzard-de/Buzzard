@@ -1,9 +1,10 @@
 # Buzzard — Phase 1–21 master status
 
 **Current branch:** `cursor/phases-33-50-completion-c293`  
-**Code measured:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`  
+**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 5 December Vitest run. It is not the later documentation HEAD.  
+**HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
 **PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
-**A-01 run:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7, one worker, no file parallelism.  
+**A-01 run:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7, one worker, no file parallelism. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1.  
 **Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/a01-isolated.db`. `server/data/buzzard.db` was not opened. Its SHA-256 stayed `111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8`.  
 **Locks:** sales `LOCKED`, egress `DENY`, `productionReady` false, `live` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.
 
@@ -37,6 +38,8 @@ Phase files in this run: `phase1CoreIntegrity.test.mjs` failed as above. These p
 Software gates that passed while their live checks stay `BLOCKED_EXTERNAL`: `priceWriteGate`, `supplierOrderSubmission`, `pspCaptureRefundGate`, `carrierRateGate`, `marketplacePublishGate`, `mailboxGate`, `liveVoiceGate`, `liveCouncilGate`, `cdnWarmGate`, `taxConnectFilingGate`, `liveApiReloadGate`, `paidAdsGate`, `productionBiGate`, `loadHarnessGate`, `productionRehearsalGate`. Arm flags were not set. No supplier, marketplace, payment, or live API call was made.
 
 Not in this vitest run, so not claimed: the 18 excluded files in `vitest.config.ts` (`part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`), Playwright browser specs, and every live account. `phase33SalesSafety.test.mjs` passed and is not one of the official 21 phases.
+
+The 18 excluded files were still not run when the evidence note was written. `runBackup` was not called. `jobScheduler.js` was not in the A-06 queue test. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git. Those gaps, and the separate 2 December heavy-process record, are in `docs/software-completion/BUZZARD_A04_A07_EVIDENCE_2026-12-05.md`. None of them is an A-01 pass. No official phase is `VERIFIED_COMPLETE`.
 
 The sections below are the 21 November 2026 record. Where they say “uncommitted”, name checkpoint `98eb973`, or name branch `cursor/pim-catalog-foundation-c293`, that describes that earlier audit. It is not this HEAD.
 

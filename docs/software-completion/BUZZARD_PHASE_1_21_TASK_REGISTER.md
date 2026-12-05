@@ -1,9 +1,10 @@
 # Buzzard — Phase 1–21 remaining task register
 
 **Current branch:** `cursor/phases-33-50-completion-c293`  
-**Code measured:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`  
+**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 5 December Vitest run. It is not the later documentation HEAD.  
+**HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
 **PR:** #519, open, not merged  
-**A-01:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7 on `/tmp/buzzard-test-sqlite/a01-isolated.db`. 266 files, 2413 passed, 4 failed, 1 skipped, exit 1. `server/data/buzzard.db` was not opened. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`.
+**A-01:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7 on `/tmp/buzzard-test-sqlite/a01-isolated.db`. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1. `server/data/buzzard.db` was not opened. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`.
 
 ## Current open work after A-01
 
@@ -34,6 +35,8 @@ A software gate that passes is not a completed live task. Human approval and ext
 `phase1CoreIntegrity.test.mjs` did not pass on this worktree: `percentComplete` was 91.7, and protected runtime files are present, so the clean-checkout absence check is false. That does not close T-1.2 and does not make phase 1 `VERIFIED_COMPLETE`. `items69to86LocalCatalog.test.mjs` did not find `wms_reservations`. `pusatTalk.test.mjs` did not match `/buzzard/i`. Those three failures were not rewritten into passes.
 
 Not run, and not treated as passed: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. One test in `testIsolation.test.mjs` stayed skipped because `BUZZARD_ISOLATED` was not `1`.
+
+Still open after that run, and not closed by later documentation: the 4 failed A-01 tests, those 18 excluded files, `runBackup` uncalled, `jobScheduler.js` outside the A-06 queue test, and the unfixed 1 Critical and 14 Moderate npm findings. The raw audit JSON is not in git. The measurement SHA above stays historical. Detail is in `docs/software-completion/BUZZARD_A04_A07_EVIDENCE_2026-12-05.md`.
 
 The November register below still uses the words “uncommitted” and checkpoint `98eb973`. Those sentences describe 21–22 November 2026. The code they added is in `e4b89029`. Their open and closed task ids remain the source for the table above.
 

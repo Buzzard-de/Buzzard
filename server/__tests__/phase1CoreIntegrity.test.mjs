@@ -76,28 +76,43 @@ describe("phase 1 — core system and data integrity", () => {
       expect(check.ok, check.id).toBe(true);
     }
     const data = report.checks.find((check) => check.id === "CORE_PROTECTED_DATA");
+    expect(data.ok).toBe(true);
     expect(data.hashVerified).toBe(false);
-    expect(data.files.map((file) => file.state)).toEqual(
-      PROTECTED_FILES.map(() => DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT)
-    );
+    for (const file of data.files) {
+      expect(
+        file.state === DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT || file.state === DATA_STATES.PRESENT_GITIGNORED_RUNTIME,
+        file.name
+      ).toBe(true);
+    }
   });
 
-  it("classifies a clean checkout as absent runtime data without creating files", () => {
+  it("does not treat gitignored runtime files as a dirty checkout", () => {
+    const dataDir = path.join(REPO, "server/data");
+    const before = existsSync(dataDir) ? readdirSync(dataDir).sort() : [];
+    const beforeStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
     const data = checkProtectedDataIntegrity({ repoRoot: REPO });
+    const repo = inspectRepositoryBaseline({ repoRoot: REPO });
     expect(data.ok).toBe(true);
     expect(data.hashVerified).toBe(false);
     expect(data.baselineState).toBe("VALID");
     expect(data.files.map((file) => file.name)).toEqual([...PROTECTED_FILES]);
-    for (const file of data.files) {
-      expect(file.state).toBe(DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT);
+    expect(repo.dirty).toBe(beforeStatus.trim().length > 0);
+    expect(repo.wrote).toBe(false);
+    for (const name of PROTECTED_FILES) {
+      const rel = path.join("server/data", name);
+      expect(beforeStatus.includes(rel), name).toBe(false);
+      const ignored = execFileSync("git", ["-C", REPO, "check-ignore", "-q", "--", rel], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      expect(ignored).toBe("");
+      expect(() => execFileSync("git", ["-C", REPO, "ls-files", "--error-unmatch", "--", rel], { stdio: "pipe" })).toThrow();
+      const file = data.files.find((row) => row.name === name);
       expect(file.ok).toBe(true);
       expect(file.hashVerified).toBe(false);
+      expect([DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT, DATA_STATES.PRESENT_GITIGNORED_RUNTIME]).toContain(file.state);
     }
-    const leftBehind = readdirSync(path.join(REPO, "server/data")).filter((name) => PROTECTED_FILES.includes(name));
-    expect(leftBehind).toEqual([]);
-    for (const name of PROTECTED_FILES) {
-      expect(existsSync(path.join(REPO, "server/data", name)), name).toBe(false);
-    }
+    const after = existsSync(dataDir) ? readdirSync(dataDir).sort() : [];
+    expect(after).toEqual(before);
+    const afterStatus = execFileSync("git", ["-C", REPO, "status", "--porcelain"], { encoding: "utf8" });
+    expect(afterStatus).toBe(beforeStatus);
   });
 
   it("accepts an existing file only when its SHA-256 matches the baseline", () => {

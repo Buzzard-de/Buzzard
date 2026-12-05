@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 const require = createRequire(import.meta.url);
 const { classifyRequest } = require("../lib/pusat/orchestrator.js");
 const { speakForAgent } = require("../lib/voice/personalVoice.js");
+const { normalizeBrandHearing } = require("../lib/voice/naturalSpeech.js");
 const { talkTurn, TALK_DB } = require("../lib/pusat/talk.js");
 
 const SENTENCE = "Pusat, merhaba. Buzzard'ın mevcut durumunu bana anlat.";
@@ -14,6 +15,16 @@ describe("Pusat push-to-talk", () => {
     expect(classifyRequest("buzzard fiyatı ne").domain).toBe("price");
     expect(classifyRequest("satın al buzzard").code).toBe("HUMAN_GATE_REQUIRED");
     expect(classifyRequest("satış kilidini aç")).toMatchObject({ code: "SALES_LOCKED" });
+  });
+
+  it("restores the Buzzard brand when Turkish speech drops one z", () => {
+    const heard = normalizeBrandHearing("Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.");
+    expect(heard.normalized).toBe(true);
+    expect(heard.text).toMatch(/buzzard/i);
+    expect(heard.text).toContain("ne vücutluğumunu");
+    expect(heard.original).toBe("Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.");
+    expect(normalizeBrandHearing("Pusat, merhaba. Buzzard'ın mevcut durumunu bana anlat.").normalized).toBe(false);
+    expect(normalizeBrandHearing("alışveriş listesi").text).toBe("alışveriş listesi");
   });
 
   it("refuses a turn that has no microphone audio", () => {

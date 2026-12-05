@@ -54,7 +54,12 @@ describe("items 69-86 local catalog boundaries", () => {
   });
 
   it("keeps warehouse reservations apart from the software reservation table", () => {
-    const db = new Database(process.env.BUZZARD_DB_PATH);
+    const dbPath = process.env.BUZZARD_DB_PATH;
+    expect(dbPath.startsWith(tmpdir() + path.sep)).toBe(true);
+    expect(path.basename(dbPath)).not.toBe("buzzard.db");
+    const { initializeDatabase } = require("../lib/db.js");
+    initializeDatabase({ isolated: true });
+    const db = new Database(dbPath);
     const names = db.prepare(`SELECT name FROM sqlite_master WHERE type = 'table'`).all().map((row) => row.name);
     expect(names).toContain("wms_reservations");
     expect(names).toContain("inventory_sot_reservations");

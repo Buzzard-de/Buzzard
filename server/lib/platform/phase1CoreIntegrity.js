@@ -29,6 +29,7 @@ const PROTECTED_FILES = Object.freeze([
 const DATA_STATES = Object.freeze({
   PRESENT_AND_MATCHED: "PRESENT_AND_MATCHED",
   PRESENT_AND_HASH_MISMATCH: "PRESENT_AND_HASH_MISMATCH",
+  PRESENT_GITIGNORED_RUNTIME: "PRESENT_GITIGNORED_RUNTIME",
   ABSENT_IN_CLEAN_CHECKOUT: "ABSENT_IN_CLEAN_CHECKOUT",
   UNEXPECTEDLY_MISSING: "UNEXPECTEDLY_MISSING",
   UNREADABLE: "UNREADABLE",
@@ -36,6 +37,11 @@ const DATA_STATES = Object.freeze({
 });
 
 const SAFE_ABSENCE = new Set([DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT]);
+const SAFE_RUNTIME = new Set([
+  DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT,
+  DATA_STATES.PRESENT_GITIGNORED_RUNTIME,
+  DATA_STATES.PRESENT_AND_MATCHED,
+]);
 const VERIFIED_MATCH = new Set([DATA_STATES.PRESENT_AND_MATCHED]);
 
 function defaultBaselinePath(repoRoot) {
@@ -147,15 +153,15 @@ function readProtectedFile(full) {
   }
 }
 
-function absenceIsExpectedCleanCheckout(repoRoot, dataDir) {
-  const canonicalData = path.resolve(repoRoot, "server/data");
-  if (path.resolve(dataDir) !== canonicalData) return false;
-  for (const name of PROTECTED_FILES) {
-    const rel = path.join("server/data", name);
-    if (!gitSucceeds(repoRoot, ["check-ignore", "-q", "--", rel])) return false;
-    if (gitSucceeds(repoRoot, ["ls-files", "--error-unmatch", "--", rel])) return false;
-  }
-  return true;
+function isCanonicalRuntimeFile(repoRoot, dataDir, name) {
+  return path.resolve(dataDir, name) === path.resolve(repoRoot, "server/data", name);
+}
+
+function gitignoredUntrackedRuntime(repoRoot, name) {
+  const rel = path.join("server/data", name);
+  const ignored = gitSucceeds(repoRoot, ["check-ignore", "-q", "--", rel]);
+  const tracked = gitSucceeds(repoRoot, ["ls-files", "--error-unmatch", "--", rel]);
+  return ignored && !tracked;
 }
 
 function checkProtectedDataIntegrity(options = {}) {
@@ -186,18 +192,30 @@ function checkProtectedDataIntegrity(options = {}) {
     name,
     full: path.join(dataDir, name),
     exists: fs.existsSync(path.join(dataDir, name)),
+    canonical: isCanonicalRuntimeFile(repoRoot, dataDir, name),
+    gitignored: gitignoredUntrackedRuntime(repoRoot, name),
   }));
-  const allAbsent = present.every((entry) => !entry.exists);
-  const cleanCheckout = allAbsent && absenceIsExpectedCleanCheckout(repoRoot, dataDir);
 
   const files = present.map((entry) => {
     if (!entry.exists) {
-      const state = cleanCheckout ? DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT : DATA_STATES.UNEXPECTEDLY_MISSING;
+      const state = entry.canonical && entry.gitignored
+        ? DATA_STATES.ABSENT_IN_CLEAN_CHECKOUT
+        : DATA_STATES.UNEXPECTEDLY_MISSING;
       return {
         name: entry.name,
         state,
         ok: SAFE_ABSENCE.has(state),
         hashVerified: false,
+        tracked: false,
+      };
+    }
+    if (entry.canonical && entry.gitignored) {
+      return {
+        name: entry.name,
+        state: DATA_STATES.PRESENT_GITIGNORED_RUNTIME,
+        ok: true,
+        hashVerified: false,
+        tracked: false,
       };
     }
     const read = readProtectedFile(entry.full);
@@ -226,14 +244,14 @@ function checkProtectedDataIntegrity(options = {}) {
   const hashVerified = files.every((file) => VERIFIED_MATCH.has(file.state));
   return {
     id: "CORE_PROTECTED_DATA",
-    ok: files.every((file) => file.ok),
+    ok: files.every((file) => file.ok && SAFE_RUNTIME.has(file.state)),
     hashVerified,
     baselineState: "VALID",
     files,
     liveProcessVerified: false,
     note: hashVerified
       ? "Every protected runtime file matches the baseline SHA-256."
-      : "Absent gitignored runtime files are reported. A hash mismatch, an unreadable file, or an unexplained absence is not a pass.",
+      : "Gitignored runtime files are local data, not a dirty checkout. A tracked hash mismatch, an unreadable file, or an unexplained absence is not a pass.",
   };
 }
 

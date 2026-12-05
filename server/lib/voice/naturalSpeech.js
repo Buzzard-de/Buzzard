@@ -104,6 +104,12 @@ function modelCard(file) {
   }
 }
 
+function normalizeBrandHearing(transcript) {
+  const original = String(transcript || "");
+  const text = original.replace(/\b([Bb])[uüUÜ]zard\b/g, (_, initial) => (initial === "B" ? "Buzzard" : "buzzard"));
+  return { text, original, normalized: text !== original };
+}
+
 function prepareTurkish(text) {
   const original = String(text || "");
   let next = original;
@@ -435,6 +441,9 @@ function recognizeNatural({ wav, lang = "tr", prompt, scores = false, modelFile 
   if (ran.status !== 0 || !transcript) {
     return { ok: false, code: "STT_FAILED", transcript: null, raw: transcript || null, replaced: false, uncertain: true, generalSpeech: false, paid: false, minTokenProbability, model: path.basename(model) };
   }
+  const brand = normalizeBrandHearing(transcript);
+  const raw = transcript;
+  transcript = brand.text;
   const heard = transcript.toLowerCase();
   const heardTerms = HEARD_TERMS.filter((term) => heard.includes(term));
   const samples = Math.max(0, Math.floor((wav.length - 44) / 2));
@@ -444,8 +453,8 @@ function recognizeNatural({ wav, lang = "tr", prompt, scores = false, modelFile 
     ok: !lowConfidence,
     code: lowConfidence ? "REPEAT_REQUIRED" : "NATURAL_STT",
     transcript,
-    raw: transcript,
-    replaced: false,
+    raw,
+    replaced: brand.normalized,
     uncertain: lowConfidence || (short && heardTerms.length === 0),
     heardTerms,
     minTokenProbability,
@@ -504,6 +513,7 @@ module.exports = {
   councilAssets,
   speakNatural,
   recognizeNatural,
+  normalizeBrandHearing,
   piperBin,
   whisperBin,
 };

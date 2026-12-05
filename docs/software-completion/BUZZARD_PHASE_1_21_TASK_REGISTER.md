@@ -5,7 +5,28 @@
 **PR:** #519, open, not merged  
 **A-01:** 5 December 2026, 20:43 Europe/Berlin. Vitest 3.2.7, one worker, files in sequence, `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`. 268 files passed. 2432 tests passed, 0 failed, 0 skipped. Duration 228.90s. Exit code 0. Node filesystem, libc, and inotify catalog access: 0. Synthetic catalog SHA-256 stayed `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`. Sales stay `LOCKED`. Egress stays `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stay false. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`. Raw output: `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.
 
-The conditional test in `testIsolation.test.mjs` passed. The 18 files negated by `vitest.config.ts` were not in this package. The 14:19 run remains the historical record below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, exit code 1, measured code `e4b89029fb30ed11395a321d25b03fed2a45bbbe`.
+The conditional test in `testIsolation.test.mjs` passed. The 18 files negated by `vitest.config.ts` were not in this package. Leaving them out is not an A-01 failure. The 14:19 run remains the historical record below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, exit code 1, measured code `e4b89029fb30ed11395a321d25b03fed2a45bbbe`.
+
+**A-01 record commit:** `4d85d0364704582317b2bce78c9714586f6eb69d`. That commit stores the 20:43 evidence. It is not the measured code.
+
+## A-group status, reconciled 5 December 2026
+
+| Task | Status | Evidence on this reconciliation |
+|---|---|---|
+| A-01 | VERIFIED | Raw file, this register, Master Status, and `honestLedger.vitestServer` agree on Vitest 3.2.7, 268/268 files, 2432/2432 tests, 0 failed, 0 skipped, 228.90s, exit 0 |
+| A-02 | VERIFIED | Master Status and this register both keep 20:43 on `e32bac44` and 14:19 on `e4b89029` |
+| A-03 | VERIFIED | Ledger current object uses HEAD `e32bac4404682edf46ee12893ede72233e245e3e` and the 20:43 raw file. `history[0]` is the unchanged 14:19 result |
+| A-04 | PARTIAL | Heavy 8 files, 34 tests, exit 0 at 17:52 Europe/Berlin on committed HEAD `7d89d41e`. Ten `node:test` files, 221 tests, exit 0 at 18:07 Europe/Berlin on `14b79af8`. `db.js` and `dbPaths.js` changed again in `60062fe7`, `1cfcd73a`, and `6c8369dc`. Neither pass was repeated on `e32bac44`. 255 is not a current-HEAD result |
+| A-05 | VERIFIED | `backupAutomationSafety.test.mjs` (3 tests), including `runBackup` on `/tmp`, passed in the 20:43 raw file |
+| A-06 | VERIFIED | `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests) passed in the 20:43 raw file |
+| A-07 | PARTIAL | 17:11 Europe/Berlin audit, lockfiles unchanged since: 1 Critical (`cross-spawn`, development) and 14 Moderate, including production `fast-xml-parser`. Not fixed |
+
+Five tasks are VERIFIED. Two are PARTIAL. No phase is `VERIFIED_COMPLETE`.
+
+Open because of this reconciliation:
+
+1. Re-run the 10 `node:test` files and the 8 heavy Vitest files on the measured code before A-04 can be VERIFIED. Save the raw output in git.
+2. Patch or accept the 1 Critical and 14 Moderate npm findings before A-07 can be VERIFIED. The raw audit JSON is still outside git.
 
 ## Current open work after the 20:43 A-01 run
 
@@ -33,7 +54,7 @@ A software gate that passes is not a completed live task. Human approval and ext
 | T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
 | T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
 
-Not in the 20:43 package, and not treated as passed: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git.
+Not in the 20:43 package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. A-04 is PARTIAL, not a pass of `e32bac44`. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git. A-07 stays PARTIAL. Inside the 20:43 package, `backupAutomationSafety.test.mjs` (3) and `jobScheduler.test.mjs` (4) plus `schedulerQueueHa.test.mjs` (3) passed, so A-05 and A-06 are VERIFIED on this measured code.
 
 ## Earlier open work after the 14:19 A-01 run
 

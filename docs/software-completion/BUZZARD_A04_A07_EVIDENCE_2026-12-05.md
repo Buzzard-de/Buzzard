@@ -105,3 +105,20 @@ These items are not done.
 5. The 1 Critical and 14 Moderate audit findings above are not fixed.
 6. The raw audit JSON stayed in `/tmp` and is not in this repository.
 7. The A-01 measurement HEAD `e4b89029fb30ed11395a321d25b03fed2a45bbbe` is historical. It is not the branch HEAD that received this note.
+
+## Reconciliation, 5 December 2026
+
+This section was added after the 20:43 Europe/Berlin Vitest package. It does not delete the sections above. Those sections describe the evidence note as it was written. No new test and no new `npm audit` was run for this section.
+
+**A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`  
+**A-01 record commit:** `4d85d0364704582317b2bce78c9714586f6eb69d`
+
+| Task | Status |
+|---|---|
+| A-01 | VERIFIED. Raw file `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`: Vitest 3.2.7, 268 files, 2432 tests, 0 failed, 0 skipped, 228.90s, exit 0. The 18 files in this note are outside that package. |
+| A-04 | PARTIAL. Heavy run at 17:52 Europe/Berlin: 8 files, 34 tests, exit 0, committed HEAD `7d89d41ee2d43810fc70943e71795ab72458d78a`, log left in `/tmp/buzzard-excluded-18/heavy/vitest.txt`. `node:test` run at 18:07 Europe/Berlin: 10 files, 221 passed, 0 failed, tree committed as `14b79af893c569d162670215fb8e2751309f1dd5`. `db.js` and `dbPaths.js` changed again after that commit. 255 is not a result on `e32bac44`. |
+| A-05 | VERIFIED on the 20:43 raw file: `backupAutomationSafety.test.mjs`, 3 tests, including `runBackup`. |
+| A-06 | VERIFIED on the 20:43 raw file: `jobScheduler.test.mjs`, 4 tests, and `schedulerQueueHa.test.mjs`, 3 tests. |
+| A-07 | PARTIAL. The two `/tmp` audit JSON files still show 1 Critical and 14 Moderate. `fast-xml-parser` remains the production Moderate finding. No package was changed. |
+
+The 14:19 gaps in the list above stay as the record of that run. A-01’s later package passed the three files that failed at 14:19. That does not close A-04 or A-07.

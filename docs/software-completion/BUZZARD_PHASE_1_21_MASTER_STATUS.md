@@ -7,7 +7,24 @@
 **Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`. Node filesystem calls on `server/data/buzzard.db`, its `-wal` and `-shm` files, and `/var/data`: 0. libc open/stat calls: 0. inotify recorded `watching-directory` and no catalog event.  
 **Synthetic catalog SHA-256:** `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`, unchanged.  
 **Locks:** sales `LOCKED`, egress `EXTERNAL_AI_EGRESS_DENIED`, `productionReady` false, `anyLive` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.  
-**Raw output:** `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.
+**Raw output:** `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.  
+**A-01 record commit:** `4d85d0364704582317b2bce78c9714586f6eb69d`. That commit stores the 20:43 evidence. It is not the measured code.
+
+## A-group status, reconciled 5 December 2026
+
+This reconciliation reads the saved evidence. It does not run tests, install packages, or change product code. No phase is `VERIFIED_COMPLETE`.
+
+| Task | Status | Why |
+|---|---|---|
+| A-01 | VERIFIED | The raw file, this status, the task register, and `honestLedger.vitestServer` agree: Vitest 3.2.7, 268 files passed, 2432 tests passed, 0 failed, 0 skipped, 228.90s, exit 0, one worker, `BUZZARD_ISOLATED=1`. The conditional isolation test is one of the 8 passing tests in `testIsolation.test.mjs`. Node filesystem, libc, and inotify catalog access were 0. The synthetic catalog hash did not change. The 18 negated files are outside A-01. |
+| A-02 | VERIFIED | This file and the task register both keep the 20:43 result on `e32bac4404682edf46ee12893ede72233e245e3e` and the 14:19 result on `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. |
+| A-03 | VERIFIED | `honestLedger.vitestServer` points at the 20:43 HEAD and the raw file. `history[0]` is still the 14:19 result. Percents stay 59.8 and `completeClaim` stays false. |
+| A-04 | PARTIAL | Both later passes are real, and neither is a pass of the measured code `e32bac44`. See the A-04 section below. |
+| A-05 | VERIFIED | `backupAutomationSafety.test.mjs` passed 3 tests in the 20:43 raw file, including `runBackup` on an explicit `/tmp` source. |
+| A-06 | VERIFIED | `jobScheduler.test.mjs` passed 4 tests and `schedulerQueueHa.test.mjs` passed 3 tests in the same raw file. |
+| A-07 | PARTIAL | The 17:11 Europe/Berlin audit still has 1 Critical and 14 Moderate findings. They are not fixed. |
+
+Five A-group tasks are VERIFIED: A-01, A-02, A-03, A-05, A-06. Two are PARTIAL: A-04 and A-07.
 
 ## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
 
@@ -25,9 +42,33 @@ Command: `vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_DB_PATH
 
 `server/__tests__/testIsolation.test.mjs` ran 8 tests. The conditional test “an isolated run hides the real server/data and makes data/ read-only” passed. `BUZZARD_ISOLATED=1` was set.
 
-The 18 files negated in `vitest.config.ts` were not in this package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, and `realLocalModel`.
+The 18 files negated in `vitest.config.ts` were not in this package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, and `realLocalModel`. Leaving them out is not an A-01 failure.
 
 The 14:19 Europe/Berlin run on `e4b89029fb30ed11395a321d25b03fed2a45bbbe` stays below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, 2418 total, exit code 1. Its raw numbers were not deleted.
+
+## A-04, A-05, A-06, and A-07 on re-read
+
+### A-04 — PARTIAL
+
+The 18 files were excluded from the 20:43 package. Two later runs exist, on older trees.
+
+Heavy Vitest, 5 December 2026, 17:52 Europe/Berlin. Command `npm run test:unit:heavy`. Committed HEAD at that minute was `7d89d41ee2d43810fc70943e71795ab72458d78a`. The saved log `/tmp/buzzard-excluded-18/heavy/vitest.txt` is not in git. It records 8 files passed, 34 tests passed, 0 failed, duration 452.68s, and the timeline records exit 0. The eight files are `councilLive` (6), `commandCatalog` (3), `councilSystem` (3), `antaliaCommands` (3), `councilFloor` (1), `councilCompletion` (8), `realLocalModel` (4), and `personalVoice` (6).
+
+`node:test`, 5 December 2026, 18:07 Europe/Berlin, on the tree committed as `14b79af893c569d162670215fb8e2751309f1dd5`. Ten files, each exit 0: `part24` 10, `part27` 18, `part28` 24, `part29` 36, `part30` 22, `part31` 24, `part32` 15, `part33` 21, `part34` 26, `part35` 25. Total 221 passed, 0 failed, 0 skipped. That table is in the session log. It is not a file in git. An earlier batch the same evening, at 17:51 Europe/Berlin, exited 1 for `part28`, `part29`, `part33`, `part34`, and `part35`. The 18:07 batch is the one that passed.
+
+`server/lib/db.js` and `server/lib/dbPaths.js` changed again after `14b79af8`, in `60062fe7`, `1cfcd73a`, and `6c8369dc`. No `node:test` re-run and no heavy re-run is recorded on `e32bac44`. The sum 255 is the 17:52 heavy count plus the 18:07 node:test count. Those are two older HEADs. 255 is not a verification of the measured code.
+
+### A-05 — VERIFIED
+
+`docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt` records `backupAutomationSafety.test.mjs` (3 tests) passed on `e32bac44`. The third test calls `runBackup` with an explicit `/tmp` source, checks integrity, and rejects a corrupt source, a symlink escape, and a partial publish. The 14:19 note that `runBackup` was not called stays true for that earlier run only.
+
+### A-06 — VERIFIED
+
+The same raw file records `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests) passed on `e32bac44`. The scheduler file creates a schedule, admits a due job without queueing it, reads `getApproval`, and releases one queued job after approval. The HA file retries, dead-letters, and fails over on a temporary SQLite file. `jobScheduler.js` has no commit after `32c01a4f`. The 14:19 note that `jobScheduler.js` was outside the queue test stays true for that earlier run only.
+
+### A-07 — PARTIAL
+
+`/tmp/a07-root-audit.json` and `/tmp/a07-server-audit.json` are still the 5 December 2026 17:11 Europe/Berlin scans. They are not in git. No lockfile commit exists after that scan. Root metadata: 1 Critical, 13 Moderate, 478 dependencies, and the Critical `cross-spawn` row is a development dependency. Server metadata: 1 Moderate, 68 production dependencies. That Moderate row is direct `fast-xml-parser` at a range `<=5.12.0`. Combined package count: 1 Critical and 14 Moderate. Nothing was installed or upgraded. A-07 is not VERIFIED while those findings remain.
 
 ## Earlier A-01, 5 December 2026, 14:19 Europe/Berlin
 

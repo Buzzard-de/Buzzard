@@ -267,6 +267,7 @@
     "liveIntegrationReadinessPercent": 24,
     "vitestServer": {
       "source": "A-01",
+      "status": "VERIFIED",
       "ranAt": "2026-12-05T20:43:34+01:00",
       "head": "e32bac4404682edf46ee12893ede72233e245e3e",
       "runner": "vitest 3.2.7",

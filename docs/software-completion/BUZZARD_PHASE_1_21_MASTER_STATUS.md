@@ -306,6 +306,8 @@ Executed on isolated synthetic data, 21.11.2026 18:22 Avrupa/Berlin:
 
 Not done: `E2E_PRODUCTION_RUN`. No live TecDoc, supplier order, payment capture, customer notification, refund, or carrier rate. `runConnected("happy")` can record a sandbox capture state inside the isolated order module; the journey evidence still requires `moneyMoved` false and does not treat that as money moved.
 
+Closure, 05.12.2026 08:50 Avrupa/Berlin: the local workflow, sales lock, queue recovery, and cross-module checks passed, and the production rehearsal stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 58. The full record is `docs/software-completion/BUZZARD_PHASE_21_FINAL_AUDIT.md`.
+
 ## External dependencies still required
 
 From the ledger’s critical six, and from the forced-false checks: live TecDoc, live supplier API, payment capture, money refund, Tax Connect filing, live carrier rates. Also live marketplace publish, live inbox, live voice, live vision try-on, live ads, live BI, CDN warm, and a production rehearsal. None of these were called.

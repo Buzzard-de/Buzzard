@@ -1,0 +1,32 @@
+
+> buzzard@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v4.1.12 /home/ubuntu/buzzard-worktrees/save-full-worktree-c293
+
+/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:205
+    throw error;
+    ^
+
+Error: DB_NOT_INITIALIZED
+    at openReadOnly (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:203:19)
+    at ensureConnection (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:222:10)
+    at Object.get (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:228:24)
+    at recordAudit (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/operationsAudit.js:28:6)
+    at Object.recordFromRequest (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/operationsAudit.js:64:10)
+    at recordGateAudit (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/adminSafetyGate.js:14:26)
+    at Object.assertAdminAction (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/adminSafetyGate.js:86:5)
+    at [eval]:4:29
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12 {
+  code: 'DB_NOT_INITIALIZED'
+}
+
+Node.js v22.23.4
+
+ Test Files  269 passed (269)
+      Tests  2438 passed | 1 skipped (2439)
+   Start at  20:53:44
+   Duration  87.37s (transform 2.35s, setup 0ms, import 7.72s, tests 230.31s, environment 18ms)
+

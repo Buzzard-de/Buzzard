@@ -1,0 +1,13 @@
+
+> buzzard@1.0.0 test:unit:heavy
+> vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v4.1.12 /home/ubuntu/buzzard-worktrees/save-full-worktree-c293
+
+
+ Test Files  8 passed (8)
+      Tests  34 passed (34)
+   Start at  20:55:26
+   Duration  409.00s (transform 110ms, setup 0ms, import 619ms, tests 407.59s, environment 0ms)
+

@@ -22,9 +22,9 @@ This reconciliation reads the saved evidence. It does not run tests, install pac
 | A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files: 221 passed, exit 0. 8 heavy files: 34 passed, 418.26s, exit 0. Monitors 0. See `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The older passes stay below and are not this result. |
 | A-05 | VERIFIED | `backupAutomationSafety.test.mjs` passed 3 tests in the 20:43 raw file, including `runBackup` on an explicit `/tmp` source. |
 | A-06 | VERIFIED | `jobScheduler.test.mjs` passed 4 tests and `schedulerQueueHa.test.mjs` passed 3 tests in the same raw file. |
-| A-07 | PARTIAL | The 17:11 Europe/Berlin audit still has 1 Critical and 14 Moderate findings. They are not fixed. |
+| A-07 | PARTIAL | Five package commits are on this HEAD and the 22:08 Europe/Berlin lockfile audit is 0 root and 0 server. The Vitest 4, heavy, lint, and typecheck logs do not contain a commit SHA, so they are not a verification of `77f012b8`. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. |
 
-Six A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06. One is PARTIAL: A-07.
+Six A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06. One is PARTIAL: A-07. A zero audit does not close A-07.
 
 ## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
 
@@ -73,6 +73,20 @@ The same raw file records `jobScheduler.test.mjs` (4 tests) and `schedulerQueueH
 ### A-07 — PARTIAL
 
 `/tmp/a07-root-audit.json` and `/tmp/a07-server-audit.json` are still the 5 December 2026 17:11 Europe/Berlin scans. They are not in git. No lockfile commit exists after that scan. Root metadata: 1 Critical, 13 Moderate, 478 dependencies, and the Critical `cross-spawn` row is a development dependency. Server metadata: 1 Moderate, 68 production dependencies. That Moderate row is direct `fast-xml-parser` at a range `<=5.12.0`. Combined package count: 1 Critical and 14 Moderate. Nothing was installed or upgraded. A-07 is not VERIFIED while those findings remain.
+
+The paragraph above is the 17:11 record. Later commits did change the lockfiles. The next section is the 22:08 reconciliation.
+
+### A-07 reconciliation, 5 December 2026, 22:08 Europe/Berlin
+
+Read on HEAD `77f012b830993db2205b077515a875e4b6e6742f`. No package was installed or changed in this pass.
+
+`e5fc053b` (cross-spawn 7.1.2), `3615af1c` (fast-xml-parser 5.12.1), `89291486` (TypeScript ESLint 8.74.0 and minimatch 11.0.10), `5678c18e` (ESLint 9.39.5), and `77f012b8` (Vitest 4.1.12, `@vitest/mocker` 4.1.12, vite 7.3.7) are ancestors. `npm ls` exited 0 in the root and in `server/`. minimatch 3.1.5 is still present. No peer-invalid line was printed.
+
+`npm audit --json --package-lock-only` at 22:08 Europe/Berlin: root 0 and server 0, across critical, high, moderate, low, and info. No new advisory. The 17:11 combined count of 1 Critical and 14 Moderate stays historical.
+
+The Vitest 4 summary text says 269 files, 2438 passed, 1 skipped, 2439 total, 87.37s. The heavy summary text says 8 files and 34 tests, 409.00s. Lint text says no ESLint warnings or errors. Typecheck text has no error line. Those four logs do not contain a commit SHA or an exit-code line. Copies are stored under `docs/software-completion/BUZZARD_A07_*SESSION*`. They stay UNVERIFIED as a proof of this HEAD. A-07 stays PARTIAL.
+
+A-05 stays VERIFIED on the 20:43 raw line `backupAutomationSafety.test.mjs` (3 tests). That file does not list 8 checks. A-06 stays VERIFIED on `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests). No saved artifact lists seven HA scenarios, so that claim stays UNVERIFIED. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false. Phase percents were not changed. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`.
 
 ## Earlier A-01, 5 December 2026, 14:19 Europe/Berlin
 

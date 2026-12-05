@@ -354,6 +354,15 @@
         }
       ]
     },
+    "a07DependencySecurity": {
+      "status": "PARTIAL",
+      "reconciledAt": "2026-12-05T22:08:00+01:00",
+      "head": "77f012b830993db2205b077515a875e4b6e6742f",
+      "rootAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+      "serverAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+      "reason": "Package commits and the 22:08 lockfile audit are verified. The Vitest 4, heavy, lint, and typecheck session logs do not embed this SHA or an exit code.",
+      "evidence": "docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md"
+    },
     "completeClaim": false,
     "note": "verifiedPercent per phase is independent audit; gate tests at 100% are not sufficient alone"
   }

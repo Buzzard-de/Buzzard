@@ -1,14 +1,15 @@
 # Buzzard — Phase 1–21 remaining task register
 
 **Current branch:** `cursor/phases-33-50-completion-c293`  
-**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 5 December Vitest run. It is not the later documentation HEAD.  
-**HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
+**A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  
-**A-01:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7 on `/tmp/buzzard-test-sqlite/a01-isolated.db`. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1. `server/data/buzzard.db` was not opened. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`.
+**A-01:** 5 December 2026, 20:43 Europe/Berlin. Vitest 3.2.7, one worker, files in sequence, `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`. 268 files passed. 2432 tests passed, 0 failed, 0 skipped. Duration 228.90s. Exit code 0. Node filesystem, libc, and inotify catalog access: 0. Synthetic catalog SHA-256 stayed `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`. Sales stay `LOCKED`. Egress stays `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stay false. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`. Raw output: `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.
 
-## Current open work after A-01
+The conditional test in `testIsolation.test.mjs` passed. The 18 files negated by `vitest.config.ts` were not in this package. The 14:19 run remains the historical record below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, exit code 1, measured code `e4b89029fb30ed11395a321d25b03fed2a45bbbe`.
 
-A software gate that passes is not a completed live task. Human approval and external accounts stay open.
+## Current open work after the 20:43 A-01 run
+
+A software gate that passes is not a completed live task. Human approval and external accounts stay open. The default Vitest package passing does not close the live rows below.
 
 | ID | Software on this HEAD | Live | Stays open because |
 |---|---|---|---|
@@ -32,11 +33,46 @@ A software gate that passes is not a completed live task. Human approval and ext
 | T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
 | T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
 
-`phase1CoreIntegrity.test.mjs` did not pass on this worktree: `percentComplete` was 91.7, and protected runtime files are present, so the clean-checkout absence check is false. That does not close T-1.2 and does not make phase 1 `VERIFIED_COMPLETE`. `items69to86LocalCatalog.test.mjs` did not find `wms_reservations`. `pusatTalk.test.mjs` did not match `/buzzard/i`. Those three failures were not rewritten into passes.
+Not in the 20:43 package, and not treated as passed: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git.
 
-Not run, and not treated as passed: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. One test in `testIsolation.test.mjs` stayed skipped because `BUZZARD_ISOLATED` was not `1`.
+## Earlier open work after the 14:19 A-01 run
 
-Still open after that run, and not closed by later documentation: the 4 failed A-01 tests, those 18 excluded files, `runBackup` uncalled, `jobScheduler.js` outside the A-06 queue test, and the unfixed 1 Critical and 14 Moderate npm findings. The raw audit JSON is not in git. The measurement SHA above stays historical. Detail is in `docs/software-completion/BUZZARD_A04_A07_EVIDENCE_2026-12-05.md`.
+**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 14:19 Europe/Berlin Vitest run.  
+**HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
+**PR:** #519, open, not merged  
+**A-01:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7 on `/tmp/buzzard-test-sqlite/a01-isolated.db`. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1. `server/data/buzzard.db` was not opened. Ledger percents were not changed. No phase is `VERIFIED_COMPLETE`.
+
+## Open work recorded after the 14:19 A-01 run
+
+A software gate that passes is not a completed live task. Human approval and external accounts stay open. The sentences in this section describe the 14:19 run.
+
+| ID | Software on this HEAD | Live | Stays open because |
+|---|---|---|---|
+| T-2.1 | 321 of 330 L2 nodes have no reviewed non-German label | Copy was not invented | Human review. `docs/software-completion/T-2.1-unreviewed-l2-labels.json` |
+| T-1.2 | Running API on ports 3000 and 3001 was not inspected | Not verified | Human window. Ports were not restarted |
+| T-4.2 | GET gate stays closed unless armed | `SUP_LIVE_API` BLOCKED_EXTERNAL | Supplier account and owner arm |
+| T-5.2 | `priceWriteGate.test.mjs` passed, 9 tests | `PRICE_LIVE_WRITE` BLOCKED_EXTERNAL | Price-write approval |
+| T-6.4 | `supplierOrderSubmission.test.mjs` passed, 7 tests | `ORD_LIVE_SUBMIT` BLOCKED_EXTERNAL | Supplier account and owner arm |
+| T-7.2 | `pspCaptureRefundGate.test.mjs` passed, 7 tests | `PAY_LIVE_CAPTURE`, `PAY_LIVE_REFUND` BLOCKED_EXTERNAL | PSP account. No money moved |
+| T-8.2 | `carrierRateGate.test.mjs` passed, 5 tests | `LOG_LIVE_RATES` BLOCKED_EXTERNAL | Carrier accounts |
+| T-9.2 | Try-on stays `VISION_MODEL_BLOCKED` | `TEX_LIVE_TRYON` BLOCKED_EXTERNAL | Vision vendor |
+| T-10.3 | `marketplacePublishGate.test.mjs` passed, 6 tests | `MKT_LIVE_PUBLISH` BLOCKED_EXTERNAL | Marketplace OAuth |
+| T-12.2 | `mailboxGate.test.mjs` passed, 6 tests | `CS_LIVE_INBOX` BLOCKED_EXTERNAL | IMAP/SMTP account |
+| T-13.2 | `liveVoiceGate.test.mjs` passed, 4 tests | `PUSAT_LIVE_VOICE` BLOCKED_EXTERNAL | Telephony account |
+| T-14.2 | `liveCouncilGate.test.mjs` passed, 4 tests | `SPEC_LIVE_COUNCIL` BLOCKED_EXTERNAL | External LLM and egress exception |
+| T-15.3 | `cdnWarmGate.test.mjs` passed, 4 tests | `SF_LIVE_CDN` BLOCKED_EXTERNAL | CDN account |
+| T-16.3 | `taxConnectFilingGate.test.mjs` passed, 4 tests | `TAX_CONNECT_LIVE` BLOCKED_EXTERNAL | Tax authority |
+| T-17.3 | `liveApiReloadGate.test.mjs` passed, 3 tests | `SEC_LIVE_RESTART` BLOCKED_EXTERNAL | Human restart window. Same window as T-1.2 |
+| T-18.2 | `paidAdsGate.test.mjs` passed, 3 tests | `MKT_LIVE_ADS` BLOCKED_EXTERNAL | Ad account |
+| T-19.2 | `productionBiGate.test.mjs` passed, 3 tests | `ADM_LIVE_BI` BLOCKED_EXTERNAL | Warehouse |
+| T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
+| T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
+
+On the 14:19 run, `phase1CoreIntegrity.test.mjs` did not pass on this worktree: `percentComplete` was 91.7, and protected runtime files are present, so the clean-checkout absence check is false. That does not close T-1.2 and does not make phase 1 `VERIFIED_COMPLETE`. `items69to86LocalCatalog.test.mjs` did not find `wms_reservations`. `pusatTalk.test.mjs` did not match `/buzzard/i`. Those three failures were not rewritten into passes in that run. The 20:43 package later passed those three files.
+
+Not run in the 14:19 package, and not treated as passed there: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. One test in `testIsolation.test.mjs` stayed skipped because `BUZZARD_ISOLATED` was not `1`. The 20:43 run set that variable and the conditional test passed. Those 18 files stayed outside both default packages.
+
+Still recorded from the 14:19 run: the 4 failed tests named above, those 18 excluded files, `runBackup` uncalled in that run, `jobScheduler.js` outside the A-06 queue test, and the unfixed 1 Critical and 14 Moderate npm findings. The raw audit JSON is not in git. The 14:19 measurement SHA stays historical. Detail is in `docs/software-completion/BUZZARD_A04_A07_EVIDENCE_2026-12-05.md`.
 
 The November register below still uses the words “uncommitted” and checkpoint `98eb973`. Those sentences describe 21–22 November 2026. The code they added is in `e4b89029`. Their open and closed task ids remain the source for the table above.
 

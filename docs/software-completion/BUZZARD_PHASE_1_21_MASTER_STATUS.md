@@ -1,14 +1,44 @@
 # Buzzard — Phase 1–21 master status
 
 **Current branch:** `cursor/phases-33-50-completion-c293`  
-**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 5 December Vitest run. It is not the later documentation HEAD.  
+**A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run. The commit that adds this paragraph is the record, not a second test run.  
+**PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
+**A-01 run:** 5 December 2026, 20:43 Europe/Berlin. Vitest 3.2.7, one worker, files in sequence. 268 files passed. 2432 tests passed, 0 failed, 0 skipped. Duration 228.90s. Exit code 0.  
+**Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`. Node filesystem calls on `server/data/buzzard.db`, its `-wal` and `-shm` files, and `/var/data`: 0. libc open/stat calls: 0. inotify recorded `watching-directory` and no catalog event.  
+**Synthetic catalog SHA-256:** `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`, unchanged.  
+**Locks:** sales `LOCKED`, egress `EXTERNAL_AI_EGRESS_DENIED`, `productionReady` false, `anyLive` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.  
+**Raw output:** `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.
+
+## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
+
+Command: `vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, and `BUZZARD_ISOLATED=1`. Scope is `vitest.config.ts`. Start 20:43:34 Europe/Berlin. Duration 228.90s. Exit code 0.
+
+| Result | Count |
+|---|---:|
+| Test files passed | 268 |
+| Test files failed | 0 |
+| Test files run | 268 |
+| Tests passed | 2432 |
+| Tests failed | 0 |
+| Tests skipped | 0 |
+| Tests run | 2432 |
+
+`server/__tests__/testIsolation.test.mjs` ran 8 tests. The conditional test “an isolated run hides the real server/data and makes data/ read-only” passed. `BUZZARD_ISOLATED=1` was set.
+
+The 18 files negated in `vitest.config.ts` were not in this package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, and `realLocalModel`.
+
+The 14:19 Europe/Berlin run on `e4b89029fb30ed11395a321d25b03fed2a45bbbe` stays below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, 2418 total, exit code 1. Its raw numbers were not deleted.
+
+## Earlier A-01, 5 December 2026, 14:19 Europe/Berlin
+
+**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 14:19 Europe/Berlin Vitest run. It is not the 20:43 measurement.  
 **HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
 **PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
 **A-01 run:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7, one worker, no file parallelism. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1.  
 **Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/a01-isolated.db`. `server/data/buzzard.db` was not opened. Its SHA-256 stayed `111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8`.  
 **Locks:** sales `LOCKED`, egress `DENY`, `productionReady` false, `live` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.
 
-## A-01 test evidence, 5 December 2026
+## A-01 test evidence, 5 December 2026, 14:19 Europe/Berlin
 
 Command: `npx vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_SALES_ENABLED=0`, `REAL_SUPPLIER_LIVE_IMPORT=0`, and `SUPPLIER_HTTP_ARMED=0`. Scope is `vitest.config.ts`. Duration 206.72s. Exit code 1.
 

@@ -267,55 +267,91 @@
     "liveIntegrationReadinessPercent": 24,
     "vitestServer": {
       "source": "A-01",
-      "ranAt": "2026-12-05T14:19:00+01:00",
+      "ranAt": "2026-12-05T20:43:34+01:00",
+      "head": "e32bac4404682edf46ee12893ede72233e245e3e",
       "runner": "vitest 3.2.7",
-      "exitCode": 1,
-      "files": 266,
-      "filesPassed": 263,
-      "filesFailed": 3,
-      "passed": 2413,
-      "failed": 4,
-      "skipped": 1,
-      "total": 2418,
-      "failedFiles": [
-        {
-          "file": "server/__tests__/phase1CoreIntegrity.test.mjs",
-          "tests": [
-            {
-              "name": "reaches 100% on software-completable checks",
-              "reason": "percentComplete was 91.7, not 100"
-            },
-            {
-              "name": "classifies a clean checkout as absent runtime data",
-              "reason": "checkProtectedDataIntegrity returned ok: false because this worktree has server/data runtime files, including buzzard.db"
-            }
-          ]
-        },
-        {
-          "file": "server/__tests__/items69to86LocalCatalog.test.mjs",
-          "tests": [
-            {
-              "name": "keeps warehouse reservations apart from the software reservation table",
-              "reason": "sqlite_master names were [], missing wms_reservations"
-            }
-          ]
-        },
-        {
-          "file": "server/__tests__/pusatTalk.test.mjs",
-          "tests": [
-            {
-              "name": "hears Antalia speech, asks Pusat, and speaks the answer",
-              "reason": "transcript was 'Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.' and did not match /buzzard/i"
-            }
-          ]
-        }
-      ],
-      "skippedTest": {
+      "command": "vitest run --maxWorkers=1 --no-file-parallelism",
+      "dbPath": "/tmp/buzzard-test-sqlite/buzzard-test-a01.db",
+      "buzzardSalesEnabled": "0",
+      "buzzardIsolated": "1",
+      "exitCode": 0,
+      "durationSeconds": "228.90",
+      "files": 268,
+      "filesPassed": 268,
+      "filesFailed": 0,
+      "passed": 2432,
+      "failed": 0,
+      "skipped": 0,
+      "total": 2432,
+      "failedFiles": [],
+      "skippedTests": [],
+      "isolatedTest": {
         "file": "server/__tests__/testIsolation.test.mjs",
         "name": "an isolated run hides the real server/data and makes data/ read-only",
-        "reason": "runs only when BUZZARD_ISOLATED=1, which this A-01 run did not set"
+        "status": "passed"
       },
-      "scope": "A-01 vitest.config.ts run only. The 18 excluded files reviewed in A-04, tests added in A-06, and the A-07 npm audit are not part of these counts."
+      "access": {
+        "nodeFilesystem": 0,
+        "libc": 0,
+        "inotifyCatalogEvents": 0
+      },
+      "syntheticCatalogSha256": "b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e",
+      "rawOutput": "docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt",
+      "scope": "A-01 vitest.config.ts default package. The 18 negated files stay outside this count.",
+      "history": [
+        {
+          "source": "A-01",
+          "ranAt": "2026-12-05T14:19:00+01:00",
+          "runner": "vitest 3.2.7",
+          "exitCode": 1,
+          "files": 266,
+          "filesPassed": 263,
+          "filesFailed": 3,
+          "passed": 2413,
+          "failed": 4,
+          "skipped": 1,
+          "total": 2418,
+          "failedFiles": [
+            {
+              "file": "server/__tests__/phase1CoreIntegrity.test.mjs",
+              "tests": [
+                {
+                  "name": "reaches 100% on software-completable checks",
+                  "reason": "percentComplete was 91.7, not 100"
+                },
+                {
+                  "name": "classifies a clean checkout as absent runtime data",
+                  "reason": "checkProtectedDataIntegrity returned ok: false because this worktree has server/data runtime files, including buzzard.db"
+                }
+              ]
+            },
+            {
+              "file": "server/__tests__/items69to86LocalCatalog.test.mjs",
+              "tests": [
+                {
+                  "name": "keeps warehouse reservations apart from the software reservation table",
+                  "reason": "sqlite_master names were [], missing wms_reservations"
+                }
+              ]
+            },
+            {
+              "file": "server/__tests__/pusatTalk.test.mjs",
+              "tests": [
+                {
+                  "name": "hears Antalia speech, asks Pusat, and speaks the answer",
+                  "reason": "transcript was 'Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.' and did not match /buzzard/i"
+                }
+              ]
+            }
+          ],
+          "skippedTest": {
+            "file": "server/__tests__/testIsolation.test.mjs",
+            "name": "an isolated run hides the real server/data and makes data/ read-only",
+            "reason": "runs only when BUZZARD_ISOLATED=1, which this A-01 run did not set"
+          },
+          "scope": "A-01 vitest.config.ts run only. The 18 excluded files reviewed in A-04, tests added in A-06, and the A-07 npm audit are not part of these counts."
+        }
+      ]
     },
     "completeClaim": false,
     "note": "verifiedPercent per phase is independent audit; gate tests at 100% are not sufficient alone"

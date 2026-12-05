@@ -1,8 +1,8 @@
 # Buzzard — Phase 1–21 remaining task register
 
-**Checkpoint:** `9b86c1b7` on `cursor/save-full-worktree-c293`  
+**Checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57` on `cursor/phases-33-50-completion-c293`  
 **Worktree:** `/home/ubuntu/buzzard-worktrees/save-full-worktree-c293`  
-**PR:** #509, not merged  
+**PR:** #519, not merged  
 **Phase 21 update:** 21.11.2026, 18:22 Avrupa/Berlin. Uncommitted.  
 **Phase 10 update:** 21.11.2026, 18:53 Avrupa/Berlin. Uncommitted.  
 **Workstream update:** 21.11.2026, 19:50 Avrupa/Berlin. Uncommitted.  

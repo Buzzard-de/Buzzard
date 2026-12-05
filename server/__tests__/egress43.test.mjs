@@ -8,13 +8,38 @@ const { evaluateEgress, isRebindLookalike } = require("../lib/security/egressPol
 const { evaluateBrowserConnect } = require("../../lib/security/browserConnect.js");
 const { guardedFetch, resetEgressAudit, setDnsLookup } = require("../lib/security/egressGuard.js");
 
+const SOURCE_FILE = /\.(js|mjs|cjs)$/;
+
+/** Text-only. Runtime data and database files are never passed to stat or read. */
+function outsideSourceScope(dir, name) {
+  const resolved = path.resolve(dir, name);
+  if (resolved === "/var/data" || resolved.startsWith("/var/data/")) return true;
+  const parts = path.relative(process.cwd(), resolved).split(path.sep);
+  if (parts[0] === "server" && parts[1] === "data") return true;
+  if (name === "buzzard.db" || /\.(?:db|sqlite|sqlite3)$/i.test(name)) return true;
+  return name.endsWith("-wal") || name.endsWith("-shm") || name.endsWith(".wal") || name.endsWith(".shm");
+}
+
 function walkJs(dir, acc = []) {
-  for (const name of readdirSync(dir)) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const name = entry.name;
     if (name === "node_modules" || name === "exports") continue;
+    if (outsideSourceScope(dir, name)) continue;
     const full = path.join(dir, name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) {
+      walkJs(full, acc);
+      continue;
+    }
+    if (entry.isFile()) {
+      if (SOURCE_FILE.test(name)) acc.push(full);
+      continue;
+    }
+    // DT_UNKNOWN: stat a source name or an extension-less directory, never a database name.
+    if (!SOURCE_FILE.test(name) && name.includes(".")) continue;
     const st = statSync(full);
     if (st.isDirectory()) walkJs(full, acc);
-    else if (/\.(js|mjs|cjs)$/.test(name)) acc.push(full);
+    else if (st.isFile() && SOURCE_FILE.test(name)) acc.push(full);
   }
   return acc;
 }

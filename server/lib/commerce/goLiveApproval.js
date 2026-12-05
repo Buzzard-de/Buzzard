@@ -2,22 +2,30 @@
  * Part 8 — Go-Live approval foundation (does NOT enable SALES in Part 8)
  */
 const crypto = require("crypto");
-const { db } = require("../db");
-const commerceReadiness = require("./commerceReadiness");
 const { logSecurityEvent } = require("../securityLog");
-const orderService = require("./orderService");
+const { PRODUCTION_SAFETY_LOCK } = require("./productionSafetyLock");
 
-const PRODUCTION_SAFETY_LOCK = true;
+function database() {
+  return require("../db").db;
+}
+
+function runReadinessGate() {
+  return require("./commerceReadiness").runReadinessGate();
+}
+
+function auditCommerceAction(action, actor, detail) {
+  return require("./orderService").auditCommerceAction(action, actor, detail);
+}
 
 function newId() {
   return `gl_${crypto.randomBytes(8).toString("hex")}`;
 }
 
 function requestGoLive({ requestedBy, notes } = {}) {
-  const readiness = commerceReadiness.runReadinessGate();
+  const readiness = runReadinessGate();
   const id = newId();
 
-  db.prepare(`
+  database().prepare(`
     INSERT INTO commerce_go_live(id, requested_by, status, readiness_snapshot_json, admin_approval, production_lock, notes)
     VALUES (?, ?, 'PENDING', ?, 0, 1, ?)
   `).run(id, requestedBy || null, JSON.stringify(readiness), notes || null);
@@ -33,10 +41,10 @@ function requestGoLive({ requestedBy, notes } = {}) {
 }
 
 function approveGoLive({ requestId, decidedBy } = {}) {
-  const row = db.prepare("SELECT * FROM commerce_go_live WHERE id = ?").get(requestId);
+  const row = database().prepare("SELECT * FROM commerce_go_live WHERE id = ?").get(requestId);
   if (!row) return { error: "request_not_found", status: 404 };
 
-  db.prepare(`
+  database().prepare(`
     UPDATE commerce_go_live SET status = 'APPROVED', admin_approval = 1, decided_at = CURRENT_TIMESTAMP, decided_by = ?
     WHERE id = ?
   `).run(decidedBy || null, requestId);
@@ -48,7 +56,7 @@ function approveGoLive({ requestId, decidedBy } = {}) {
     detail: { requestId, salesActivated: false, productionSafetyLock: PRODUCTION_SAFETY_LOCK },
   });
 
-  orderService.auditCommerceAction("go_live_approved", { type: "admin", id: decidedBy }, { requestId });
+  auditCommerceAction("go_live_approved", { type: "admin", id: decidedBy }, { requestId });
 
   return {
     id: requestId,
@@ -61,10 +69,10 @@ function approveGoLive({ requestId, decidedBy } = {}) {
 }
 
 function rejectGoLive({ requestId, decidedBy, reason } = {}) {
-  const row = db.prepare("SELECT * FROM commerce_go_live WHERE id = ?").get(requestId);
+  const row = database().prepare("SELECT * FROM commerce_go_live WHERE id = ?").get(requestId);
   if (!row) return { error: "request_not_found", status: 404 };
 
-  db.prepare(`
+  database().prepare(`
     UPDATE commerce_go_live SET status = 'REJECTED', decided_at = CURRENT_TIMESTAMP, decided_by = ?, notes = COALESCE(?, notes)
     WHERE id = ?
   `).run(decidedBy || null, reason || null, requestId);
@@ -73,14 +81,14 @@ function rejectGoLive({ requestId, decidedBy, reason } = {}) {
 }
 
 function listGoLiveRequests(limit = 20) {
-  return db
+  return database()
     .prepare("SELECT id, requested_by, status, admin_approval, production_lock, created_at, decided_at FROM commerce_go_live ORDER BY created_at DESC LIMIT ?")
     .all(limit);
 }
 
 function canActivateSales() {
-  const readiness = commerceReadiness.runReadinessGate();
-  const latest = db.prepare("SELECT * FROM commerce_go_live WHERE status = 'APPROVED' ORDER BY decided_at DESC LIMIT 1").get();
+  const readiness = runReadinessGate();
+  const latest = database().prepare("SELECT * FROM commerce_go_live WHERE status = 'APPROVED' ORDER BY decided_at DESC LIMIT 1").get();
 
   if (PRODUCTION_SAFETY_LOCK) {
     return {

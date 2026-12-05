@@ -267,27 +267,34 @@ function calculateTaxSync(countryCode, netAmount, shipping = 0) {
       tax: null,
       source: "provider_required",
       status: "tax_provider_configured",
+      liveService: false,
+      taxAdvice: false,
     };
   }
 
-  const indicativeRates = {
-    DE: 0.19,
-    FR: 0.2,
-    NL: 0.21,
-    PL: 0.23,
-    ES: 0.21,
-    IT: 0.22,
-    GB: 0.2,
-    CH: 0.081,
-    TR: 0.2,
-  };
-  const rate = indicativeRates[countryCode] ?? 0.19;
   const taxable = Number(netAmount || 0) + Number(shipping || 0);
+  const table = require("./commerce/taxProvider").calculateTax({
+    country: countryCode,
+    subtotal: taxable,
+  });
+  if (!table.ok) {
+    return {
+      countryCode,
+      rate: null,
+      tax: null,
+      source: "tax_table",
+      status: table.code,
+      liveService: false,
+      taxAdvice: false,
+    };
+  }
   return {
-    countryCode,
-    rate,
-    tax: Number((taxable * rate).toFixed(2)),
-    source: "placeholder",
+    countryCode: table.country,
+    rate: table.rate / 100,
+    tax: table.tax,
+    source: "tax_table",
+    liveService: false,
+    taxAdvice: false,
   };
 }
 
@@ -315,6 +322,9 @@ async function checkTecDocCompatibility({ vehicle, productSku }) {
     productSku,
     vehicle,
     compatible: null,
+    live: false,
+    sandbox: true,
+    compatibilityVerified: false,
     status: process.env.TECDOC_API_KEY ? "configured" : "license_and_api_required",
   };
 }

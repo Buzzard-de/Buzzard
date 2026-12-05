@@ -48,6 +48,8 @@
     "backup:prove": "node scripts/prove-backup-restore.mjs",
     "test:master-ecosystem": "vitest run server/__tests__/survivalCopies32110.test.mjs server/__tests__/isolatedDisasterDrill.test.mjs server/__tests__/pusatCouncil.test.mjs server/__tests__/ab27Commerce.test.mjs server/__tests__/ecosystemSecurity.test.mjs server/__tests__/ecosystemScorecard.test.mjs server/__tests__/special16Phase4.test.mjs server/__tests__/esatBey.test.mjs server/__tests__/remainingLocks.test.mjs server/__tests__/egress42.test.mjs server/__tests__/egress43.test.mjs server/__tests__/egress44.test.mjs server/__tests__/masterCommand.test.mjs lib/i18n/languages.test.ts lib/i18n/catalog.test.ts lib/i18n/routing.test.ts lib/categories/i18n.test.ts",
     "test:unit": "vitest run",
+    "test:unit:heavy": "vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism",
+    "test:full": "vitest run && echo BUZZARD_HEAVY_TESTS_START && vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism",
     "product:sot:validate": "node scripts/product-sot-validate.mjs",
     "test:unit:ci": "vitest run server/__tests__/masterIntegrationFoundation.test.mjs server/__tests__/masterIntegrationPhase2.test.mjs server/__tests__/masterIntegrationPhase3.test.mjs server/__tests__/pusatIdempotency.test.mjs server/__tests__/survivalCopies32110.test.mjs server/__tests__/pusatCouncil.test.mjs server/__tests__/ab27Commerce.test.mjs server/__tests__/ecosystemSecurity.test.mjs lib/backgrounds lib/market/languageIndependence.test.ts lib/market/resolveInitialCountry.test.ts lib/i18n/catalog.test.ts lib/i18n/languages.test.ts lib/categories/i18n.test.ts",
     "test:unit:watch": "vitest",

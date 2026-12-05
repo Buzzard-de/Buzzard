@@ -1,11 +1,11 @@
 /**
  * Part 20 — Admin action audit helper (wraps Part 17 operationsAudit).
  */
-const operationsAudit = require("./operationsAudit");
 const { AUDIT_ACTIONS } = require("../../core/operationsConstants");
 const { redactForLog } = require("../security");
 
 function recordAdminAction(req, { action, resource, resourceId, result = "success", reason, metadata } = {}) {
+  const operationsAudit = require("./operationsAudit");
   const actor = req.adminUser?.email || req.adminUser?.userId || "admin";
   return operationsAudit.recordAudit({
     actor,

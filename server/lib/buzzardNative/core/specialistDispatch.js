@@ -72,10 +72,18 @@ function dispatch({ agentId, kind = "THINK", input = {} } = {}) {
     if (kind === "PRICE_CALCULATE") return wrap(kind, quote({ actorId: "pricing_ai", ...input }));
     if (kind === "STOCK_READ") return wrap(kind, inspectFeeds({ actorId: "stock_ai", feeds: input.feeds || [] }));
     if (kind === "STOCK_BUY") {
+      const purchaseGate = require("../../commerce/commerceRiskGates").buyStockBeforeOrder({
+        orderId: input.orderId,
+        actorId: nativeId,
+      });
       if (input.humanApproved) {
-        return wrap(kind, { ...buyStock(), ok: true, purchased: false, live: false, dryRun: true }, { ok: true, code: "APPROVED_DRY_RUN" });
+        return wrap(
+          kind,
+          { ...buyStock(), ok: true, purchased: false, live: false, dryRun: true, purchaseGate },
+          { ok: true, code: "APPROVED_DRY_RUN" }
+        );
       }
-      return wrap(kind, buyStock(), { ok: false, code: "HUMAN_GATE_REQUIRED" });
+      return wrap(kind, { ...buyStock(), purchaseGate }, { ok: false, code: "HUMAN_GATE_REQUIRED" });
     }
     if (kind === "CATEGORY_READ") return wrap(kind, inspectTree({ actorId: "category_ai", ...input }));
     if (kind === "CUSTOMER_REPLY" || kind === "CUSTOMER_READ") {
@@ -87,7 +95,20 @@ function dispatch({ agentId, kind = "THINK", input = {} } = {}) {
     if (kind === "SALES_REPORT") return wrap(kind, report({ actorId: "sales_analysis_ai", ...input }));
     if (kind === "SEO_DRAFT") return wrap(kind, draft({ actorId: "seo_ai", ...input }));
     if (kind === "ANALYZE_CODE") return wrap(kind, analyze({ actorId: "sinan_bey", ...input }));
-    if (kind === "SANCTIONS_SCREEN") return wrap(kind, screen(input));
+    if (kind === "SANCTIONS_SCREEN") {
+      if (input.requestType === "legal") {
+        return wrap(kind, require("../../compliance/legalRequest").acceptLegalRequest(input), {
+          ok: false,
+          code: "HUMAN_APPROVAL_REQUIRED",
+        });
+      }
+      const screened = screen(input);
+      return wrap(
+        kind,
+        { ...screened, dataReleased: false, customerDataReleased: false },
+        { ok: false, code: "HUMAN_APPROVAL_REQUIRED" }
+      );
+    }
     if (kind === "TAX_SPLIT") return wrap(kind, { ok: true, ...split(input) });
     if (kind === "BANK_TRANSFER") return wrap(kind, initiateTransfer(), { ok: false, code: "HUMAN_GATE_REQUIRED" });
     if (kind === "SECURITY_STATUS") return wrap(kind, { ok: true, ...esat.status() });

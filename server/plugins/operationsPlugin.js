@@ -4,7 +4,6 @@
 const { requireAuth } = require("../lib/auth");
 const { requirePermission } = require("../lib/rbac");
 const operationsControl = require("../lib/operations/operationsControl");
-const operationsAudit = require("../lib/operations/operationsAudit");
 const { evaluateGoLiveReadiness } = require("../lib/operations/goLiveReadiness");
 const adminReadiness = require("../lib/operations/adminReadiness");
 const incidentReadiness = require("../lib/operations/incidentReadiness");
@@ -41,6 +40,7 @@ module.exports = {
         result: "success",
         metadata: { correlationId: req.query.correlationId || null },
       });
+      const operationsAudit = require("../lib/operations/operationsAudit");
       res.json({
         success: true,
         audit: operationsAudit.listAudit({

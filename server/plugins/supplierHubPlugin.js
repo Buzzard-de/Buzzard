@@ -173,7 +173,13 @@ module.exports = {
     });
 
     app.get("/api/tecdoc/compatibility/:sku", (req, res) => {
-      return res.json(supplierHub.listCompatibilityForSku(req.params.sku));
+      return res.json({
+        matches: supplierHub.listCompatibilityForSku(req.params.sku),
+        live: false,
+        sandbox: true,
+        compatibilityVerified: false,
+        externalDependency: process.env.TECDOC_API_KEY ? "CONFIGURED_NOT_LIVE" : "EXTERNAL_DEPENDENCY",
+      });
     });
   },
 };

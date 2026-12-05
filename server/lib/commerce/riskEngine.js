@@ -2,6 +2,7 @@
  * Part 8 — Simple fraud/risk foundation (no external provider)
  */
 const { MAX_CART_QUANTITY } = require("../../core/commerceConstants");
+const { fraudScreen } = require("../finance/bankingAdapter");
 
 const velocityStore = new Map();
 
@@ -51,6 +52,15 @@ function assessCheckoutRisk({ items = [], clientIp, sessionId, clientTotals }) {
     score += 25;
   }
 
+  const amount = items.reduce(
+    (sum, item) => sum + Number(item.priceSnapshot || 0) * Number(item.quantity || 0),
+    0
+  );
+  const fraud = fraudScreen({ amount, country: "DE" });
+  if (fraud.decision === "REVIEW") {
+    signals.push({ type: "amount_review", amount, liveProvider: false });
+  }
+
   const level = score >= 70 ? "HIGH" : score >= 35 ? "MEDIUM" : score > 0 ? "LOW" : "NONE";
   return {
     score,
@@ -58,6 +68,8 @@ function assessCheckoutRisk({ items = [], clientIp, sessionId, clientTotals }) {
     signals,
     blocked: score >= 90,
     dryRun: true,
+    fraud,
+    liveProvider: false,
   };
 }
 

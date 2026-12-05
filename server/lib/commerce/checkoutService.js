@@ -96,6 +96,8 @@ function transitionCheckout(checkoutId, toState) {
 }
 
 function startCheckout({ cartId, customerId, orderType, idempotencyKey, req } = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return stopped;
   if (req) {
     const credential = assertCommerceCredential(req);
     if (!credential || credential.blocked) {
@@ -140,6 +142,8 @@ function startCheckout({ cartId, customerId, orderType, idempotencyKey, req } = 
 }
 
 function validateCheckout(checkoutId, body = {}, ctx = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return stopped;
   const checkout = getCheckout(checkoutId, ctx);
   if (checkout.error) return checkout;
 
@@ -276,6 +280,8 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
 
 function completeCheckout(checkoutId, body = {}, ctx = {}) {
   const run = () => {
+    const stopped = require("../salesMode").emergencyStopBlock();
+    if (stopped) return stopped;
     const checkout = getCheckout(checkoutId, ctx);
     if (checkout.error) return checkout;
     if (checkout.state !== CHECKOUT_STATE.READY) {

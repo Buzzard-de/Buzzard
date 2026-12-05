@@ -1,7 +1,6 @@
 /**
  * Part 23 — Supplier operation safety gate (dry-run / blocked by default).
  */
-const adminSafetyGate = require("../operations/adminSafetyGate");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
 const { canAttemptLiveFetch, areCredentialsConfigured } = require("./realSupplierConnector");
 const { createSupplierError } = require("./supplierErrors");
@@ -18,6 +17,7 @@ function assertSupplierOperation(operation, { req, body = {}, dryRun = true, sup
   const normalized = String(operation || "").toLowerCase();
 
   try {
+    const adminSafetyGate = require("../operations/adminSafetyGate");
     adminSafetyGate.assertAdminAction(normalized.includes("order") ? "supplier_order" : "import", {
       req,
       body: { ...body, supplierId },

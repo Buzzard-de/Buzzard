@@ -80,7 +80,8 @@ function getDeploymentIdentity() {
     branch,
     buildTime,
     version: pkg.version || "1.0.0",
-    salesEnabled: process.env.BUZZARD_SALES_ENABLED === "1",
+    salesEnabled: require("./salesMode").isSalesEnabled() === true,
+    emergencyStop: require("./salesMode").isEmergencyStop() === true,
   };
 }
 

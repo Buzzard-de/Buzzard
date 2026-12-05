@@ -1,7 +1,6 @@
 /**
  * Part 25 — Release audit wrapper (Part 17 operationsAudit, no secrets).
  */
-const operationsAudit = require("../operations/operationsAudit");
 const { AUDIT_ACTIONS } = require("../../core/operationsConstants");
 const { redactSecrets } = require("../supplier/realSupplierConnector");
 
@@ -17,6 +16,7 @@ function recordReleaseAction(req, {
     blockedReason,
     ...(metadata || {}),
   });
+  const operationsAudit = require("../operations/operationsAudit");
 
   return operationsAudit.recordFromRequest(req, {
     action: action || AUDIT_ACTIONS.ADMIN_CHANGE,

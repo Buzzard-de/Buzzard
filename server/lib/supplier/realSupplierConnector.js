@@ -2,8 +2,9 @@
  * Part 15 — Real supplier connector abstraction.
  *
  * Production-ready interface for B2B automotive supplier integration.
- * Does NOT call live endpoints until credentials are explicitly configured
- * and REAL_SUPPLIER_LIVE_IMPORT=1 (still subject to production safety gate).
+ * Does NOT call live endpoints until credentials, an allowlist entry,
+ * SUPPLIER_HTTP_ARMED=1, and REAL_SUPPLIER_LIVE_IMPORT=1 are all set
+ * (still subject to the production safety gate and egress DENY).
  *
  * Default mode: dry-run (no outbound HTTP).
  */
@@ -17,8 +18,6 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_MAX_RETRIES = 3;
 const DEFAULT_RATE_LIMIT_RPM = 60;
 
-const rateLimitState = new Map();
-
 function envFlag(name, defaultValue = "0") {
   const raw = process.env[name];
   if (raw === undefined || raw === "") return defaultValue === "1";
@@ -28,6 +27,11 @@ function envFlag(name, defaultValue = "0") {
 function envInt(name, fallback) {
   const n = Number(process.env[name]);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
+
+function parseAllowlist(value) {
+  const source = Array.isArray(value) ? value : String(value || "").split(",");
+  return source.map((item) => String(item || "").trim().toUpperCase()).filter(Boolean);
 }
 
 function resolveConfig(overrides = {}) {
@@ -58,9 +62,12 @@ function resolveConfig(overrides = {}) {
     feedFormat: overrides.feedFormat || process.env.REAL_SUPPLIER_FEED_FORMAT || "json",
     timeoutMs: overrides.timeoutMs ?? envInt("REAL_SUPPLIER_TIMEOUT_MS", DEFAULT_TIMEOUT_MS),
     maxRetries: overrides.maxRetries ?? envInt("REAL_SUPPLIER_MAX_RETRIES", DEFAULT_MAX_RETRIES),
+    retryDelayMs: overrides.retryDelayMs,
     rateLimitRpm: overrides.rateLimitRpm ?? envInt("REAL_SUPPLIER_RATE_LIMIT_RPM", DEFAULT_RATE_LIMIT_RPM),
     dryRun: overrides.dryRun ?? envFlag("REAL_SUPPLIER_DRY_RUN", "1"),
     liveImportEnabled: overrides.liveImportEnabled ?? envFlag("REAL_SUPPLIER_LIVE_IMPORT", "0"),
+    httpArmed: overrides.httpArmed !== undefined ? overrides.httpArmed === true : process.env.SUPPLIER_HTTP_ARMED === "1",
+    allowlist: parseAllowlist(overrides.allowlist !== undefined ? overrides.allowlist : process.env.SUPPLIER_HTTP_ALLOWLIST),
     _apiKeyRaw: apiKey,
   };
 }
@@ -152,27 +159,6 @@ function buildAuthHeaders(config) {
   return headers;
 }
 
-function checkRateLimit(supplierCode, limitRpm) {
-  const key = String(supplierCode || "default");
-  const now = Date.now();
-  const windowMs = 60_000;
-  const state = rateLimitState.get(key) || { windowStart: now, count: 0 };
-
-  if (now - state.windowStart >= windowMs) {
-    state.windowStart = now;
-    state.count = 0;
-  }
-
-  state.count += 1;
-  rateLimitState.set(key, state);
-
-  if (state.count > limitRpm) {
-    const err = new Error(`Rate limit exceeded for supplier ${key} (${limitRpm} req/min)`);
-    err.code = "rate_limit_exceeded";
-    throw err;
-  }
-}
-
 function areCredentialsConfigured(config) {
   return Boolean(config.supplierCode && config.apiUrl && config._apiKeyRaw);
 }
@@ -194,47 +180,17 @@ function canAttemptLiveFetch(config) {
   if (isTestOnlySupplier({ supplierId: config.supplierCode, apiUrl: config.apiUrl })) {
     return { ok: false, reason: "test_only_supplier" };
   }
-  return { ok: true };
-}
-
-async function fetchWithRetry(url, options = {}, config) {
-  checkRateLimit(config.supplierCode, config.rateLimitRpm);
-
-  let lastError;
-  for (let attempt = 1; attempt <= config.maxRetries; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), config.timeoutMs);
-
-    try {
-      const { guardedFetch } = require("../security/egressGuard");
-      const gated = await guardedFetch(url, { ...options, signal: controller.signal }, { ping: true });
-      clearTimeout(timer);
-      if (gated.blocked) {
-        const err = new Error(gated.decision.code || "EGRESS_DENIED");
-        err.code = "supplier_egress_denied";
-        throw err;
-      }
-      const response = gated.response;
-
-      if (response.ok) return response;
-
-      lastError = new Error(`HTTP ${response.status} from supplier API`);
-      lastError.code = "supplier_http_error";
-      lastError.status = response.status;
-
-      if (response.status < 500) break;
-    } catch (err) {
-      clearTimeout(timer);
-      lastError = err;
-      lastError.code = err.name === "AbortError" ? "supplier_timeout" : "supplier_fetch_failed";
-    }
-
-    if (attempt < config.maxRetries) {
-      await new Promise((r) => setTimeout(r, Math.min(1000 * 2 ** (attempt - 1), 8000)));
-    }
+  if (config.httpArmed !== true) {
+    return { ok: false, reason: "http_not_armed" };
   }
-
-  throw lastError;
+  const allowlist = Array.isArray(config.allowlist)
+    ? config.allowlist.map((item) => String(item || "").trim().toUpperCase()).filter(Boolean)
+    : [];
+  const supplierCode = String(config.supplierCode || "").trim().toUpperCase();
+  if (!supplierCode || !allowlist.includes(supplierCode)) {
+    return { ok: false, reason: "supplier_not_allowlisted" };
+  }
+  return { ok: true };
 }
 
 function normalizeSupplierProduct(raw, supplierCode) {
@@ -293,6 +249,9 @@ class RealSupplierConnector {
       productionSafetyOk: safety.ok,
       goLiveLockActive: safety.goLiveLock,
       salesEnabled: safety.salesEnabled,
+      httpArmed: this.config.httpArmed === true,
+      supplierAllowlisted: (this.config.allowlist || []).includes(String(this.config.supplierCode || "").trim().toUpperCase()),
+      liveConnectionVerified: false,
       canConnectLive: liveAllowed.ok,
       blockedReason: liveAllowed.ok ? null : liveAllowed.reason,
       config: redactSecrets(this.config),
@@ -358,27 +317,28 @@ class RealSupplierConnector {
 
     this.assertCanConnect();
 
-    const headers = buildAuthHeaders(this.config);
-    const url = new URL(this.config.apiUrl);
-    if (limit) url.searchParams.set("limit", String(limit));
-
-    const response = await fetchWithRetry(
-      url.toString(),
-      { method: "GET", headers },
-      this.config
-    );
-
-    const payload = await response.json();
-    const rawRecords = Array.isArray(payload) ? payload : payload?.products || payload?.records || [];
-    const records = rawRecords.slice(0, limit).map((row) => normalizeSupplierProduct(row, this.config.supplierCode));
+    const { executeSupplierCatalogRead } = require("./supplierHttpIntegration");
+    const read = await executeSupplierCatalogRead(this.config, {
+      limit,
+      transport: options.transport,
+    });
 
     return {
-      ok: true,
+      ok: read.ok === true,
       dryRun: false,
-      live: true,
-      records,
-      total: rawRecords.length,
+      live: false,
+      liveConnectionVerified: false,
+      purchased: false,
+      orderSubmitted: false,
+      pricesChanged: false,
+      published: false,
+      message: read.message,
+      error: read.ok ? undefined : read.code,
+      records: read.records || [],
+      total: Array.isArray(read.records) ? read.records.length : 0,
       fetchedAt: new Date().toISOString(),
+      operationId: read.operationId,
+      networkAttempted: read.networkAttempted === true,
       status: this.getStatus(),
     };
   }
@@ -403,6 +363,22 @@ function isLiveImportEnabled() {
   return envFlag("REAL_SUPPLIER_LIVE_IMPORT", "0");
 }
 
+function liveRequirements() {
+  const missing = [];
+  if (!process.env.REAL_SUPPLIER_CODE && !process.env.SUPPLIER_CODE) missing.push("REAL_SUPPLIER_CODE");
+  if (!process.env.REAL_SUPPLIER_API_URL && !process.env.SUPPLIER_API_URL) missing.push("REAL_SUPPLIER_API_URL");
+  if (!process.env.REAL_SUPPLIER_API_KEY && !process.env.SUPPLIER_API_KEY) missing.push("REAL_SUPPLIER_API_KEY");
+  if (process.env.REAL_SUPPLIER_LIVE_IMPORT !== "1") missing.push("REAL_SUPPLIER_LIVE_IMPORT");
+  if (process.env.SUPPLIER_HTTP_ARMED !== "1") missing.push("SUPPLIER_HTTP_ARMED");
+  if (!String(process.env.SUPPLIER_HTTP_ALLOWLIST || "").trim()) missing.push("SUPPLIER_HTTP_ALLOWLIST");
+  return {
+    live: false,
+    called: false,
+    externalDependency: "EXTERNAL_DEPENDENCY",
+    missing,
+  };
+}
+
 module.exports = {
   RealSupplierConnector,
   createConnectorFromEnv,
@@ -416,5 +392,6 @@ module.exports = {
   areCredentialsConfigured,
   canAttemptLiveFetch,
   isLiveImportEnabled,
+  liveRequirements,
   redactSecrets,
 };

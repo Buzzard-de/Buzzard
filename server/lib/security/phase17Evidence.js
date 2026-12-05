@@ -4,7 +4,6 @@
  */
 const os = require("os");
 const path = require("path");
-const { db } = require("../db");
 const { resolveDbPath } = require("../dbPaths");
 const { evaluateEgress } = require("./egressPolicy");
 const esat = require("./esatBey");
@@ -183,6 +182,7 @@ function expireEvidence() {
 }
 
 function auditEvidence() {
+  const { db } = require("../db");
   const event = esat.inspect({
     type: "PHASE17_SYNTHETIC_AUDIT",
     details: { note: "'); DROP TABLE esat_security_events;--", password: "not-returned" },
@@ -290,4 +290,4 @@ function runPhase17Evidence() {
   };
 }
 
-module.exports = { runPhase17Evidence };
+module.exports = { runPhase17Evidence, writesAllowed };

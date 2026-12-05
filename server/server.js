@@ -292,6 +292,16 @@ app.get('/api/status', (req, res) => {
   });
 });
 
+if (require.main === module) {
+  try {
+    const { initializeDatabase } = require("./lib/db");
+    initializeDatabase({ startup: true });
+  } catch (error) {
+    console.error("[db-startup] initialization failed:", error.message);
+    process.exit(1);
+  }
+}
+
 loadPlugins();
 
 const { isProduction } = require("./lib/runtimeEnv");

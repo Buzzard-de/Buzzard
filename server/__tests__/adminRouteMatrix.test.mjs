@@ -142,6 +142,7 @@ const OTHER_WRITES = {
   "POST /api/commerce/checkout/:id/validate": "signed-in",
   "POST /api/commerce/checkout/:id/complete": "signed-in",
   "POST /api/commerce/checkout/attempt": "signed-in",
+  "POST /api/commerce/orders/:id/cancel": "signed-in",
   "POST /api/tecdoc/compatibility": "guest",
   "POST /api/contact": "guest",
   "POST /api/customer/coupons/validate": "guest",

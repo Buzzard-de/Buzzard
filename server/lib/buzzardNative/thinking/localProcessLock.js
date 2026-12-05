@@ -6,7 +6,11 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const lockFile = path.join(os.tmpdir(), "buzzard-heavy-process.lock");
+function lockFilePath() {
+  const override = process.env.BUZZARD_HEAVY_PROCESS_LOCK;
+  if (override && String(override).trim()) return path.resolve(String(override));
+  return path.join(os.tmpdir(), "buzzard-heavy-process.lock");
+}
 
 function holderAlive(pid) {
   if (!Number.isInteger(pid) || pid <= 0) return false;
@@ -20,15 +24,15 @@ function holderAlive(pid) {
 
 function tryAcquire() {
   try {
-    const fd = fs.openSync(lockFile, "wx");
+    const fd = fs.openSync(lockFilePath(), "wx");
     fs.writeSync(fd, String(process.pid));
     return fd;
   } catch (error) {
     if (error.code !== "EEXIST") throw error;
     let pid = 0;
-    try { pid = Number(fs.readFileSync(lockFile, "utf8")); } catch { pid = 0; }
+    try { pid = Number(fs.readFileSync(lockFilePath(), "utf8")); } catch { pid = 0; }
     if (!holderAlive(pid)) {
-      try { fs.unlinkSync(lockFile); } catch { /* another worker took it */ }
+      try { fs.unlinkSync(lockFilePath()); } catch { /* another worker took it */ }
     }
     return null;
   }
@@ -37,8 +41,8 @@ function tryAcquire() {
 function release(fd) {
   try { fs.closeSync(fd); } catch { /* closed */ }
   try {
-    const pid = Number(fs.readFileSync(lockFile, "utf8"));
-    if (pid === process.pid) fs.unlinkSync(lockFile);
+    const pid = Number(fs.readFileSync(lockFilePath(), "utf8"));
+    if (pid === process.pid) fs.unlinkSync(lockFilePath());
   } catch { /* already released */ }
 }
 

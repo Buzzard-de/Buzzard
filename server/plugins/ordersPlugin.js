@@ -249,13 +249,17 @@ module.exports = {
       if (bypassCatalog) {
         const lines = Array.isArray(body.lines) ? body.lines : [];
         const subtotal = lines.reduce((sum, line) => sum + (Number(line.unitPrice) || 40) * (Number(line.qty) || 1), 0);
+        const taxResult = require("../lib/commerce/taxProvider").calculateTax({ country, subtotal });
+        if (taxResult.tax == null) {
+          return res.status(400).json({ success: false, errorKey: "tax_rate_unknown", code: "tax_rate_unknown" });
+        }
         quote = {
           currency: "EUR",
           lines,
           subtotal,
           shipping: 6,
           discount: 0,
-          vatAmount: Math.round(subtotal * 0.19 * 100) / 100,
+          vatAmount: taxResult.tax,
           total: Math.round((subtotal + 6) * 100) / 100,
         };
       } else {

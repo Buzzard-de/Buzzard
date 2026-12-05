@@ -31,6 +31,12 @@ function createShippingConnector(carrierId) {
   };
 }
 
+function missingCredentials() {
+  return CARRIER_IDS.filter((id) => !configuredEnv(id)).map(
+    (id) => `CARRIER_${String(id).toUpperCase()}_API_KEY`
+  );
+}
+
 function snapshot() {
   const contract = contractSnapshot();
   const matrix = inventory();
@@ -42,6 +48,8 @@ function snapshot() {
     matrixRows: matrix.length,
     anyLive: false,
     liveShipment: false,
+    externalDependency: "EXTERNAL_DEPENDENCY",
+    missingEnv: missingCredentials(),
     credentialsStored: contract.credentialsStored,
     connectors: CARRIER_IDS.map((id) => ({
       id,
@@ -51,4 +59,4 @@ function snapshot() {
   };
 }
 
-module.exports = { createShippingConnector, snapshot, NETWORKS };
+module.exports = { createShippingConnector, snapshot, missingCredentials, NETWORKS };

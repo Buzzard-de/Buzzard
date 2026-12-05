@@ -1,17 +1,6 @@
 const crypto = require("crypto");
 const { db } = require("./db");
 
-const VAT_RATES = {
-  DE: 19,
-  AT: 20,
-  FR: 20,
-  IT: 22,
-  ES: 21,
-  BE: 21,
-  NL: 21,
-  PL: 23,
-};
-
 function isEnabled() {
   return process.env.BUZZARD_CART_CHECKOUT !== "0" && process.env.BUZZARD_DB_ENABLED !== "0";
 }
@@ -21,7 +10,7 @@ function cartToken() {
 }
 
 function vatRate(country) {
-  return VAT_RATES[String(country || "DE").toUpperCase()] || 19;
+  return require("./commerce/taxProvider").getTaxRate(country);
 }
 
 function getActiveCart(token) {
@@ -47,7 +36,22 @@ function computeTotals(cart) {
   }
 
   const taxBase = Math.max(0, subtotal - discount);
-  const tax = (taxBase * vatRate(cart.country)) / 100;
+  const percent = vatRate(cart.country);
+  if (percent == null) {
+    return {
+      items,
+      subtotal,
+      discount,
+      shipping: 0,
+      tax: null,
+      total: null,
+      currency: cart.currency,
+      taxRate: null,
+      taxBlocked: true,
+      code: "tax_rate_unknown",
+    };
+  }
+  const tax = (taxBase * percent) / 100;
 
   return {
     items,
@@ -167,7 +171,11 @@ function createCheckoutSession(body = {}) {
 
   const shipping = shippingRate?.price || 0;
   const base = Math.max(0, totals.subtotal - totals.discount + shipping);
-  const tax = (base * vatRate(cart.country)) / 100;
+  const percent = vatRate(cart.country);
+  if (percent == null || totals.taxBlocked) {
+    return { error: "tax_rate_unknown", code: "tax_rate_unknown", status: 400 };
+  }
+  const tax = (base * percent) / 100;
   const total = base + tax;
   const checkoutToken = cartToken();
 

@@ -8,37 +8,10 @@ const SNAPSHOT = Object.freeze({
   retrievedAt: "2026-10-22",
   source: "https://taxation-customs.ec.europa.eu/vat-rates_en",
   note: "Standard rates only. Reduced rates and filings require a licensed tax engine + human review.",
+  table: "data/standard-vat.json",
 });
 
-const STANDARD_VAT = Object.freeze({
-  AT: 20,
-  BE: 21,
-  BG: 20,
-  CY: 19,
-  CZ: 21,
-  DE: 19,
-  DK: 25,
-  EE: 24,
-  EL: 24,
-  ES: 21,
-  FI: 25.5,
-  FR: 20,
-  HR: 25,
-  HU: 27,
-  IE: 23,
-  IT: 22,
-  LT: 21,
-  LU: 17,
-  LV: 21,
-  MT: 18,
-  NL: 21,
-  PL: 23,
-  PT: 23,
-  RO: 21,
-  SE: 25,
-  SI: 22,
-  SK: 23,
-});
+const STANDARD_VAT = Object.freeze(require("../../../data/standard-vat.json"));
 
 const AB27 = Object.freeze(Object.keys(STANDARD_VAT));
 

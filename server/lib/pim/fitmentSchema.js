@@ -21,7 +21,8 @@ function normalizeFitmentEntry(entry) {
     oemNumber: String(entry.oem_number || entry.oemNumber || entry.part_reference || "").trim() || null,
     tecdocReference: String(entry.tecdoc_reference || entry.tecdocArticle || entry.tecdoc_article || "").trim() || null,
     source: entry.source || "supplier_feed",
-    verified: Boolean(entry.verified),
+    verified: false,
+    liveVerification: false,
   };
 }
 

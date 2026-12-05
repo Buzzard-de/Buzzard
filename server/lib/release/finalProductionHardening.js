@@ -28,7 +28,6 @@ const catalogReadService = require("../storefront/catalogReadService");
 const { createConnectorFromEnv } = require("../supplier/realSupplierConnector");
 const { getDeploymentIdentity } = require("../deploymentIdentity");
 const operationsControl = require("../operations/operationsControl");
-const operationsAudit = require("../operations/operationsAudit");
 const { redactSecrets } = require("../supplier/realSupplierConnector");
 
 const FALSE_VALUES = new Set(["0", "false", "off", "disabled"]);
@@ -221,7 +220,9 @@ async function evaluateFinalProductionHardening({ adminDetail = false } = {}) {
     ),
     gate(
       FINAL_HARDENING_GATE.AUDIT,
-      typeof operationsAudit.listAudit === "function" ? FINAL_GATE_STATUS.PASS : FINAL_GATE_STATUS.BLOCKED,
+      typeof require("../operations/operationsAudit").listAudit === "function"
+        ? FINAL_GATE_STATUS.PASS
+        : FINAL_GATE_STATUS.BLOCKED,
       "operationsAudit + adminActionAudit available"
     ),
     gate(

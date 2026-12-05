@@ -564,12 +564,14 @@ module.exports = {
         configured: row.configured === true,
         rejected: row.rejected === true,
       }));
+      const readiness = require("../lib/masterCompletion/readiness").publicReadiness();
       return res.json({
         success: true,
         ok: true,
         live: false,
         isolated: info.isolated === true,
         adminData: { mode: info.mode, isolated: info.isolated === true },
+        readiness,
         commercial: {
           webhooks: {
             configured: scopes.every((row) => row.configured),

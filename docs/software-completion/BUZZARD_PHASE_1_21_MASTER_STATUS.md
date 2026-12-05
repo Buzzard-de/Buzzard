@@ -22,9 +22,9 @@ This reconciliation reads the saved evidence. It does not run tests, install pac
 | A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files: 221 passed, exit 0. 8 heavy files: 34 passed, 418.26s, exit 0. Monitors 0. See `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The older passes stay below and are not this result. |
 | A-05 | VERIFIED | `backupAutomationSafety.test.mjs` passed 3 tests in the 20:43 raw file, including `runBackup` on an explicit `/tmp` source. |
 | A-06 | VERIFIED | `jobScheduler.test.mjs` passed 4 tests and `schedulerQueueHa.test.mjs` passed 3 tests in the same raw file. |
-| A-07 | PARTIAL | Five package commits are on this HEAD and the 22:08 Europe/Berlin lockfile audit is 0 root and 0 server. The Vitest 4, heavy, lint, and typecheck logs do not contain a commit SHA, so they are not a verification of `77f012b8`. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. |
+| A-07 | VERIFIED | 5 December 2026, 22:14 Europe/Berlin, on `f667bd920db7bee83fc980f2845b49465a7f4b08`. Unit 269 files, 2439 passed, exit 0. Heavy 8 files, 34 passed, exit 0. Lint exit 0. Typecheck exit 0. Both lockfile audits 0. The 22:08 PARTIAL note stays below. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. |
 
-Six A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06. One is PARTIAL: A-07. A zero audit does not close A-07.
+Seven A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06, A-07. The 22:08 reading left A-07 PARTIAL because those logs had no commit SHA. The 22:14 run is the one that closes it.
 
 ## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
 
@@ -87,6 +87,14 @@ Read on HEAD `77f012b830993db2205b077515a875e4b6e6742f`. No package was installe
 The Vitest 4 summary text says 269 files, 2438 passed, 1 skipped, 2439 total, 87.37s. The heavy summary text says 8 files and 34 tests, 409.00s. Lint text says no ESLint warnings or errors. Typecheck text has no error line. Those four logs do not contain a commit SHA or an exit-code line. Copies are stored under `docs/software-completion/BUZZARD_A07_*SESSION*`. They stay UNVERIFIED as a proof of this HEAD. A-07 stays PARTIAL.
 
 A-05 stays VERIFIED on the 20:43 raw line `backupAutomationSafety.test.mjs` (3 tests). That file does not list 8 checks. A-06 stays VERIFIED on `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests). No saved artifact lists seven HA scenarios, so that claim stays UNVERIFIED. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false. Phase percents were not changed. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`.
+
+### A-07 HEAD-matched run, 5 December 2026, 22:14 Europe/Berlin
+
+Run on `f667bd920db7bee83fc980f2845b49465a7f4b08`. The HEAD was the same at the start and end of each command. No package was installed. `BUZZARD_SALES_ENABLED=0`. `BUZZARD_ISOLATED=1`. The database stayed under `/tmp/buzzard-test-sqlite`. Production path guards logged 0 calls.
+
+`npm run test:unit` exit 0, 83s wall, 82.36s in Vitest: 269 files passed, 2439 tests passed. `npm run test:unit:heavy` exit 0, 382s wall, 381.61s in Vitest: 8 files, 34 tests passed. `npm run lint` exit 0. `npm run typecheck` exit 0. The unit log contains a `DB_NOT_INITIALIZED` stack from a child `node -e`; the suite summary after it is the pass above.
+
+`npm ls` exited 0 with no peer-invalid line. The five package versions were unchanged. Root and server lockfile audits were both 0, with no advisory name. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false. Every engine `live` stayed false. A-07 is VERIFIED on this HEAD. Phase percents were not changed. Raw logs: `docs/software-completion/BUZZARD_A07_UNIT_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_HEAVY_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_LINT_HEAD_MATCHED_2026-12-05.txt`, and `BUZZARD_A07_TYPECHECK_HEAD_MATCHED_2026-12-05.txt`.
 
 ## Earlier A-01, 5 December 2026, 14:19 Europe/Berlin
 

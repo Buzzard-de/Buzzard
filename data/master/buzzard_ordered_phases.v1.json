@@ -355,13 +355,27 @@
       ]
     },
     "a07DependencySecurity": {
-      "status": "PARTIAL",
-      "reconciledAt": "2026-12-05T22:08:00+01:00",
-      "head": "77f012b830993db2205b077515a875e4b6e6742f",
+      "status": "VERIFIED",
+      "reconciledAt": "2026-12-05T22:23:08+01:00",
+      "head": "f667bd920db7bee83fc980f2845b49465a7f4b08",
+      "unit": { "command": "npm run test:unit", "exitCode": 0, "filesPassed": 269, "passed": 2439, "failed": 0, "durationSeconds": 83, "rawOutput": "docs/software-completion/BUZZARD_A07_UNIT_HEAD_MATCHED_2026-12-05.txt" },
+      "heavy": { "command": "npm run test:unit:heavy", "exitCode": 0, "filesPassed": 8, "passed": 34, "failed": 0, "durationSeconds": 382, "rawOutput": "docs/software-completion/BUZZARD_A07_HEAVY_HEAD_MATCHED_2026-12-05.txt" },
+      "lint": { "command": "npm run lint", "exitCode": 0, "rawOutput": "docs/software-completion/BUZZARD_A07_LINT_HEAD_MATCHED_2026-12-05.txt" },
+      "typecheck": { "command": "npm run typecheck", "exitCode": 0, "rawOutput": "docs/software-completion/BUZZARD_A07_TYPECHECK_HEAD_MATCHED_2026-12-05.txt" },
       "rootAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
       "serverAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
-      "reason": "Package commits and the 22:08 lockfile audit are verified. The Vitest 4, heavy, lint, and typecheck session logs do not embed this SHA or an exit code.",
-      "evidence": "docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md"
+      "reason": "The four commands ran on this HEAD with the SHA at both ends of each raw log. Package versions and both lockfile audits stayed at the post-update zero.",
+      "evidence": "docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md",
+      "history": [
+        {
+          "status": "PARTIAL",
+          "reconciledAt": "2026-12-05T22:08:00+01:00",
+          "head": "77f012b830993db2205b077515a875e4b6e6742f",
+          "rootAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+          "serverAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+          "reason": "Package commits and the 22:08 lockfile audit are verified. The Vitest 4, heavy, lint, and typecheck session logs do not embed this SHA or an exit code."
+        }
+      ]
     },
     "completeClaim": false,
     "note": "verifiedPercent per phase is independent audit; gate tests at 100% are not sufficient alone"

@@ -1,8 +1,29 @@
 # Buzzard A-07 — final evidence reconciliation, 5 December 2026
 
+**A-07 status: VERIFIED** on `f667bd920db7bee83fc980f2845b49465a7f4b08`. The four commands in the next section ran on that HEAD. No package was installed or changed. The 22:08 note stays below and is not this result.
+
+## HEAD-matched run, 5 December 2026, 22:14 Europe/Berlin
+
+Branch `cursor/phases-33-50-completion-c293`. Start HEAD and end HEAD of every command: `f667bd920db7bee83fc980f2845b49465a7f4b08`. Environment: `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`, no `BUZZARD_DB_PATH`, so Vitest used `/tmp/buzzard-test-sqlite`. `LD_PRELOAD` and the Node filesystem guard blocked `server/data/buzzard.db`, its `-wal` and `-shm` files, and `/var/data`. Both guard logs were empty after every command.
+
+| Command | Start | End | Wall | Exit | Result |
+|---|---|---|---|---:|---|
+| `npm run test:unit` | 22:14:48 | 22:16:11 | 83s | 0 | 269 files passed. 2439 tests passed. Vitest duration 82.36s. |
+| `npm run test:unit:heavy` | 22:16:26 | 22:22:48 | 382s | 0 | 8 files passed. 34 tests passed. Vitest duration 381.61s. |
+| `npm run lint` | 22:23:00 | 22:23:02 | 2s | 0 | No ESLint warnings or errors. |
+| `npm run typecheck` | 22:23:06 | 22:23:08 | 2s | 0 | `tsc --noEmit` printed no error. |
+
+Times are Europe/Berlin. The unit log also prints a `DB_NOT_INITIALIZED` stack from a child `node -e` at `[eval]:4:29`. The suite summary after that stack is 269 passed and 2439 passed, and the process exit is 0. `BUZZARD_ISOLATED=1` ran the conditional isolation test, so this total is 2439 rather than the earlier 2438 with 1 skipped.
+
+Raw logs: `docs/software-completion/BUZZARD_A07_UNIT_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_HEAVY_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_LINT_HEAD_MATCHED_2026-12-05.txt`, and `BUZZARD_A07_TYPECHECK_HEAD_MATCHED_2026-12-05.txt`. Each file repeats the branch, HEAD, command, start, end, exit code, and result at both ends.
+
+After these four commands, still on the same HEAD: `npm ls` exited 0 in the root and in `server/` with no peer-invalid line. Versions stayed cross-spawn 7.1.2, TypeScript ESLint 8.74.0, minimatch 11.0.10 and 3.1.5, ESLint 9.39.5, Vitest 4.1.12, `@vitest/mocker` 4.1.12, Vite 7.3.7, and server fast-xml-parser 5.12.1. Root and server `npm audit --json --package-lock-only` were both 0 critical, 0 high, 0 moderate, 0 low, 0 info. No advisory name was returned. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` stayed false. `anyLive` stayed false. Every engine `live` stayed false.
+
+## Earlier reconciliation, 22:08 Europe/Berlin
+
 Reconciled at 22:08 Europe/Berlin on branch `cursor/phases-33-50-completion-c293`, HEAD `77f012b830993db2205b077515a875e4b6e6742f`. This note records what was checked. It does not install packages, change a lockfile, or re-run the test suites.
 
-**A-07 status: PARTIAL.** A zero audit is not enough. The Vitest, heavy, lint, and typecheck session logs do not contain a commit SHA, so they are not a HEAD-matched verification of `77f012b8`.
+**A-07 status at 22:08: PARTIAL.** A zero audit is not enough. The Vitest, heavy, lint, and typecheck session logs do not contain a commit SHA, so they are not a HEAD-matched verification of `77f012b8`.
 
 ## Package commits
 

@@ -19,13 +19,13 @@ The conditional test in `testIsolation.test.mjs` passed. The 18 files negated by
 | A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, HEAD `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files, 221 passed, each exit 0. 8 heavy files, 34 passed, exit 0, 418.26s. Monitors 0. `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The 17:52 and 18:07 passes stay historical |
 | A-05 | VERIFIED | `backupAutomationSafety.test.mjs` (3 tests), including `runBackup` on `/tmp`, passed in the 20:43 raw file |
 | A-06 | VERIFIED | `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests) passed in the 20:43 raw file |
-| A-07 | PARTIAL | 22:08 Europe/Berlin on `77f012b8`: the five package commits are in history and both lockfile audits are 0. The Vitest 4, heavy, lint, and typecheck logs have no commit SHA, so they are not a verification. The 17:11 scan (1 Critical and 14 Moderate) stays historical |
+| A-07 | VERIFIED | 22:14 Europe/Berlin on `f667bd920db7bee83fc980f2845b49465a7f4b08`. Unit 269/2439 exit 0. Heavy 8/34 exit 0. Lint exit 0. Typecheck exit 0. Both audits 0. The 22:08 PARTIAL note and the 17:11 scan stay historical |
 
-Six tasks are VERIFIED. One is PARTIAL. No phase is `VERIFIED_COMPLETE`.
+Seven tasks are VERIFIED. No phase is `VERIFIED_COMPLETE`.
 
 Open because of this reconciliation:
 
-1. The 17:11 Europe/Berlin finding list (1 Critical and 14 Moderate) was the open item at that time. The 22:08 Europe/Berlin lockfile audit on `77f012b8` is 0 root and 0 server. A-07 still cannot be VERIFIED: the Vitest 4, heavy, lint, and typecheck session logs do not contain that SHA or an exit code. A-04 stays closed by the 21:05 Europe/Berlin run on `c6dc210c`. A counted list of 8 backup checks, and a list of seven HA scenarios, are not in the saved raw files.
+1. The 17:11 Europe/Berlin finding list (1 Critical and 14 Moderate) was the open item at that time. The 22:08 Europe/Berlin note left A-07 PARTIAL because the session logs had no commit SHA. The 22:14 Europe/Berlin run on `f667bd920db7bee83fc980f2845b49465a7f4b08` closed that gap: unit, heavy, lint, and typecheck each exited 0 with that SHA at both ends. A-04 stays closed by the 21:05 Europe/Berlin run on `c6dc210c`. A counted list of 8 backup checks, and a list of seven HA scenarios, are not in the saved raw files.
 
 ## Current open work after the 20:43 A-01 run
 
@@ -53,7 +53,7 @@ A software gate that passes is not a completed live task. Human approval and ext
 | T-20.2 | `loadHarnessGate.test.mjs` passed, 3 tests | `PERF_LOAD_TEST` BLOCKED_EXTERNAL | External load target |
 | T-21.3 | `productionRehearsalGate.test.mjs` passed, 3 tests | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL | Production rehearsal approval |
 
-Not in the 20:43 package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. Those 18 files passed later, on 5 December 2026 at 21:05 Europe/Berlin, HEAD `c6dc210c6f865cc4d394ef8a86126afd093ee39f`: 221 `node:test` and 34 heavy Vitest tests, 0 failed. A-04 is VERIFIED. The 17:11 Europe/Berlin npm audit left 1 Critical and 14 Moderate findings unfixed, and that raw JSON is not in git. Later package commits and the 22:08 Europe/Berlin audit are recorded in `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. A-07 stays PARTIAL because the test logs are not stamped with `77f012b8`. Inside the 20:43 package, `backupAutomationSafety.test.mjs` (3) and `jobScheduler.test.mjs` (4) plus `schedulerQueueHa.test.mjs` (3) passed, so A-05 and A-06 are VERIFIED on this measured code.
+Not in the 20:43 package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`, and Playwright. Those 18 files passed later, on 5 December 2026 at 21:05 Europe/Berlin, HEAD `c6dc210c6f865cc4d394ef8a86126afd093ee39f`: 221 `node:test` and 34 heavy Vitest tests, 0 failed. A-04 is VERIFIED. The 17:11 Europe/Berlin npm audit left 1 Critical and 14 Moderate findings unfixed, and that raw JSON is not in git. Later package commits, the 22:08 Europe/Berlin audit, and the 22:14 Europe/Berlin HEAD-matched run are recorded in `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. A-07 is VERIFIED on `f667bd920db7bee83fc980f2845b49465a7f4b08`. Inside the 20:43 package, `backupAutomationSafety.test.mjs` (3) and `jobScheduler.test.mjs` (4) plus `schedulerQueueHa.test.mjs` (3) passed, so A-05 and A-06 are VERIFIED on this measured code.
 
 ## Earlier open work after the 14:19 A-01 run
 

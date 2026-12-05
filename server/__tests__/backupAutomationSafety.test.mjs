@@ -1,4 +1,6 @@
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -113,6 +115,81 @@ describe("isolated backup and restore", () => {
       symlinkSync("/etc/hostname", link);
       expect(backup.createIsolatedBackup({ sourcePath: link, backupDir }).code).toBe("REFUSE_PATH_OUTSIDE_TMP");
       expect(readFileSync(sentinelPath, "utf8")).toBe("sentinel-bytes");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("runBackup publishes only an integrity-checked copy of an explicit /tmp source", () => {
+    const root = mkdtempSync(path.join(os.tmpdir(), "buzzard-a05-run-"));
+    const sourcePath = path.join(root, "source.sqlite");
+    const backupDir = path.join(root, "backups");
+    const corruptPath = path.join(root, "corrupt.sqlite");
+    mkdirSync(backupDir);
+    const db = new Database(sourcePath);
+    db.exec("CREATE TABLE probe (marker TEXT NOT NULL)");
+    db.prepare("INSERT INTO probe (marker) VALUES (?)").run("synthetic-a05");
+    db.close();
+    const modulePath = path.resolve("server/lib/backupAutomation.js");
+    const childEnv = (dbPath) => {
+      const env = {
+        PATH: process.env.PATH || "",
+        HOME: process.env.HOME || "",
+        LANG: process.env.LANG || "C",
+        NODE_ENV: "test",
+        BUZZARD_DB_PATH: dbPath,
+        BUZZARD_BACKUP_DIR: backupDir,
+      };
+      if (process.env.LD_LIBRARY_PATH) env.LD_LIBRARY_PATH = process.env.LD_LIBRARY_PATH;
+      return env;
+    };
+    const invoke = (dbPath) => spawnSync(process.execPath, ["-e", `
+      const { runBackup } = require(${JSON.stringify(modulePath)});
+      const result = runBackup({ applyRetentionPolicy: false });
+      process.stdout.write(JSON.stringify({
+        ok: result.ok === true,
+        code: result.code || (result.areaSnapshot && result.areaSnapshot.code) || null,
+        source: result.backup && result.backup.meta ? result.backup.meta.sourcePath : null,
+        integrity: result.backup && result.backup.meta ? result.backup.meta.integrityCheck : null,
+        childEnv: process.env.BUZZARD_DB_PATH,
+      }));
+    `], { env: childEnv(dbPath), encoding: "utf8" });
+
+    try {
+      expect(sourcePath.startsWith(`${os.tmpdir()}${path.sep}`)).toBe(true);
+      const created = invoke(sourcePath);
+      expect(created.status).toBe(0);
+      const parsed = JSON.parse(created.stdout);
+      expect(parsed).toMatchObject({
+        ok: true,
+        code: "LIVE_CATALOG_NOT_COPIED",
+        source: sourcePath,
+        integrity: "ok",
+        childEnv: sourcePath,
+      });
+      const files = readdirSync(backupDir).filter((name) => name.endsWith(".db"));
+      expect(files).toHaveLength(1);
+      const backupPath = path.join(backupDir, files[0]);
+      const hash = createHash("sha256").update(readFileSync(backupPath)).digest("hex");
+      const saved = new Database(backupPath, { readonly: true, fileMustExist: true });
+      expect(saved.prepare("SELECT marker FROM probe").get().marker).toBe("synthetic-a05");
+      expect(saved.prepare("PRAGMA integrity_check").get().integrity_check).toBe("ok");
+      saved.close();
+
+      writeFileSync(corruptPath, Buffer.alloc(4096, 9));
+      const corrupt = invoke(corruptPath);
+      expect(corrupt.status).toBe(0);
+      expect(JSON.parse(corrupt.stdout).ok).toBe(false);
+      expect(readdirSync(backupDir).filter((name) => name.endsWith(".db"))).toEqual(files);
+      expect(readdirSync(backupDir).some((name) => name.endsWith(".partial"))).toBe(false);
+      expect(createHash("sha256").update(readFileSync(backupPath)).digest("hex")).toBe(hash);
+
+      const link = path.join(root, "escape.sqlite");
+      symlinkSync("/etc/hostname", link);
+      const escaped = invoke(link);
+      expect(escaped.status).toBe(0);
+      expect(JSON.parse(escaped.stdout)).toMatchObject({ ok: false, code: "REFUSE_PATH_OUTSIDE_TMP" });
+      expect(createHash("sha256").update(readFileSync(backupPath)).digest("hex")).toBe(hash);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

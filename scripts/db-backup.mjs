@@ -2,6 +2,7 @@
 /**
  * Part 13 — Production-safe SQLite backup with metadata sidecar
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,17 +32,21 @@ if (!fs.existsSync(dbPath)) {
 }
 
 fs.mkdirSync(backupDir, { recursive: true });
-const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+const stamp = `${new Date().toISOString().replace(/[:.]/g, "-")}-${crypto.randomBytes(4).toString("hex")}`;
 const target = path.join(backupDir, `buzzard-${stamp}.db`);
 const metaPath = `${target}.meta.json`;
+const partial = `${target}.partial`;
 
-fs.copyFileSync(dbPath, target);
-const stat = fs.statSync(target);
+if (fs.existsSync(target) || fs.existsSync(metaPath)) {
+  console.error(`Refusing to overwrite backup: ${target}`);
+  process.exit(1);
+}
 
 let integrityCheck = "skipped";
 try {
+  fs.copyFileSync(dbPath, partial);
   const Database = loadSqlite();
-  const backupDb = new Database(target, { readonly: true });
+  const backupDb = new Database(partial, { readonly: true });
   const row = backupDb.prepare("PRAGMA integrity_check").get();
   integrityCheck = row?.integrity_check || "unknown";
   backupDb.close();
@@ -49,16 +54,35 @@ try {
   integrityCheck = `error:${err.message}`;
 }
 
+if (integrityCheck !== "ok") {
+  fs.rmSync(partial, { force: true });
+  console.log(JSON.stringify({
+    ok: false,
+    code: "BACKUP_INTEGRITY_FAILED",
+    sourcePath: dbPath,
+    integrityCheck,
+  }));
+  process.exit(1);
+}
+
+try {
+  fs.renameSync(partial, target);
+} catch (err) {
+  fs.rmSync(partial, { force: true });
+  console.error(err.message);
+  process.exit(1);
+}
+const stat = fs.statSync(target);
 const meta = {
   timestamp: new Date().toISOString(),
   sourcePath: dbPath,
   backupPath: target,
   sizeBytes: stat.size,
   integrityCheck,
-  success: integrityCheck === "ok",
+  success: true,
   environment: process.env.NODE_ENV || "development",
 };
 
 fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
-console.log(JSON.stringify({ ok: meta.success, backup: target, meta }, null, 2));
-process.exit(meta.success ? 0 : 1);
+console.log(JSON.stringify({ ok: true, backup: target, meta }, null, 2));
+process.exit(0);

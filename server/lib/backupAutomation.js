@@ -93,21 +93,67 @@ function applyRetention(backupDir = resolveBackupDir()) {
   return { removed, kept, retentionDays: RETENTION_DAYS, minKeep: RETENTION_MIN_COUNT };
 }
 
+function classifyBackupSource(rawPath) {
+  if (typeof rawPath !== "string" || rawPath.trim() === "") {
+    return { mode: "production-default", path: productionCatalogPath() };
+  }
+  const resolved = path.resolve(rawPath);
+  const lexical = assertIsolatedFile(resolved);
+  const real = refuseResolvedTarget(resolved);
+  if (lexical.ok && real.ok) return { mode: "isolated", path: real.path };
+  if (lexical.ok && !real.ok) return { mode: "refused", code: real.code, path: real.path || resolved };
+  if (!lexical.ok && (lexical.code === "REFUSE_LIVE_DB" || lexical.code === "REFUSE_PRODUCTION_PATH")) {
+    return { mode: "production", path: resolved, code: lexical.code };
+  }
+  return { mode: "refused", code: lexical.code || real.code || "REFUSE_PATH_OUTSIDE_TMP", path: resolved };
+}
+
+function isolatedChildEnv(sourcePath, backupDir) {
+  const env = {
+    PATH: process.env.PATH || "",
+    HOME: process.env.HOME || "",
+    LANG: process.env.LANG || "C",
+    NODE_ENV: "test",
+    BUZZARD_DB_PATH: sourcePath,
+    BUZZARD_BACKUP_DIR: backupDir,
+  };
+  if (process.env.LD_LIBRARY_PATH) env.LD_LIBRARY_PATH = process.env.LD_LIBRARY_PATH;
+  return env;
+}
+
 function runBackup({ applyRetentionPolicy = true } = {}) {
   const backupDir = resolveBackupDir();
+  const source = classifyBackupSource(process.env.BUZZARD_DB_PATH);
+  if (source.mode === "refused") {
+    return { ok: false, code: source.code, path: source.path, backupDir };
+  }
+  let childEnv;
+  if (source.mode === "isolated") {
+    const dirGate = refuseResolvedTarget(backupDir);
+    if (!dirGate.ok) return { ok: false, code: dirGate.code, path: backupDir };
+    childEnv = isolatedChildEnv(source.path, dirGate.path);
+  } else {
+    childEnv = { ...process.env, BUZZARD_BACKUP_DIR: backupDir };
+  }
   fs.mkdirSync(backupDir, { recursive: true });
 
   const script = path.join(__dirname, "..", "..", "scripts", "db-backup.mjs");
   let result;
   try {
     const output = execFileSync(process.execPath, [script], {
-      env: { ...process.env, BUZZARD_BACKUP_DIR: backupDir },
+      env: childEnv,
       encoding: "utf8",
       timeout: 120000,
     });
-    result = JSON.parse(output.trim().split("\n").pop());
+    const text = output.trim();
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start < 0 || end < start) {
+      throw new Error("BACKUP_OUTPUT_INVALID");
+    }
+    result = JSON.parse(text.slice(start, end + 1));
   } catch (err) {
-    return { ok: false, error: err.message, path: backupDir };
+    return { ok: false, error: err.message, path: backupDir, sourcePath: source.path };
   }
 
   let retention = null;
@@ -116,15 +162,24 @@ function runBackup({ applyRetentionPolicy = true } = {}) {
   }
 
   let areaSnapshot = null;
-  try {
-    const { snapshotLocalAreas } = require("./survival/copies32110");
-    const workRoot = path.join(backupDir, "areas-32110");
-    areaSnapshot = snapshotLocalAreas({
-      repoRoot: path.join(__dirname, "..", ".."),
-      workRoot,
-    });
-  } catch (err) {
-    areaSnapshot = { ok: false, error: err.message };
+  if (source.mode === "isolated") {
+    areaSnapshot = {
+      ok: true,
+      skipped: true,
+      code: "LIVE_CATALOG_NOT_COPIED",
+      note: "An isolated /tmp backup does not read server/data/buzzard.db.",
+    };
+  } else {
+    try {
+      const { snapshotLocalAreas } = require("./survival/copies32110");
+      const workRoot = path.join(backupDir, "areas-32110");
+      areaSnapshot = snapshotLocalAreas({
+        repoRoot: path.join(__dirname, "..", ".."),
+        workRoot,
+      });
+    } catch (err) {
+      areaSnapshot = { ok: false, error: err.message };
+    }
   }
 
   return {

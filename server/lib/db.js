@@ -1,16 +1,120 @@
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const Database = require("better-sqlite3");
-const { resolveDbPath, ensureDbDirectory, getPersistenceInfo } = require("./dbPaths");
+const { resolveDbPath, ensureDbDirectory, getPersistenceInfo, defaultDbPath } = require("./dbPaths");
 
-const dataDir = path.join(__dirname, "..", "data");
-fs.mkdirSync(dataDir, { recursive: true });
+let dbConnection = null;
+let dbMode = null;
+let activePath = null;
 
-const dbPath = ensureDbDirectory(resolveDbPath());
-const db = new Database(dbPath);
-db.pragma("busy_timeout = 8000");
-db.pragma("foreign_keys = ON");
+function productionCatalogPath() {
+  return path.resolve(defaultDbPath);
+}
 
+function isProductionCatalog(dbFile) {
+  return path.resolve(dbFile) === productionCatalogPath();
+}
+
+function isVitestProcess() {
+  return process.env.VITEST === "true";
+}
+
+function isIsolatedTestPath(dbFile) {
+  const resolved = path.resolve(dbFile);
+  if (isProductionCatalog(resolved)) return false;
+  if (!isVitestProcess()) return false;
+  const tmp = path.resolve(os.tmpdir());
+  return resolved === tmp || resolved.startsWith(`${tmp}${path.sep}`);
+}
+
+function assertWritableInitAllowed(dbFile, options) {
+  if (!isProductionCatalog(dbFile)) return;
+  if (isVitestProcess() || options.startup !== true) {
+    const error = new Error("PRODUCTION_DB_INIT_BLOCKED");
+    error.code = "PRODUCTION_DB_INIT_BLOCKED";
+    throw error;
+  }
+}
+
+function openReadOnly(dbFile) {
+  if (isProductionCatalog(dbFile) && isVitestProcess()) {
+    const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+    error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+    throw error;
+  }
+  if (!fs.existsSync(dbFile)) {
+    const error = new Error("DB_NOT_INITIALIZED");
+    error.code = "DB_NOT_INITIALIZED";
+    throw error;
+  }
+  const database = new Database(dbFile, { readonly: true, fileMustExist: true });
+  dbConnection = database;
+  dbMode = "readonly";
+  activePath = path.resolve(dbFile);
+  return database;
+}
+
+function currentDbPath() {
+  return activePath || resolveDbPath();
+}
+
+function ensureConnection() {
+  if (dbConnection) return dbConnection;
+  const dbFile = resolveDbPath();
+  if (isIsolatedTestPath(dbFile)) return initializeDatabase({ isolated: true });
+  return openReadOnly(dbFile);
+}
+
+const db = new Proxy(Object.create(null), {
+  get(_target, prop) {
+    if (prop === "then" || typeof prop === "symbol") return undefined;
+    const connection = ensureConnection();
+    const value = connection[prop];
+    return typeof value === "function" ? value.bind(connection) : value;
+  },
+  set(_target, prop, value) {
+    const connection = ensureConnection();
+    connection[prop] = value;
+    return true;
+  },
+});
+
+function initializeDatabase(options = {}) {
+  if (dbConnection && (dbMode === "migrated" || dbMode === "migrating")) return dbConnection;
+  if (dbConnection) {
+    const error = new Error("DB_ALREADY_OPEN");
+    error.code = "DB_ALREADY_OPEN";
+    throw error;
+  }
+  const dbFile = resolveDbPath();
+  assertWritableInitAllowed(dbFile, options);
+  const prepared = ensureDbDirectory(dbFile);
+  const database = new Database(prepared);
+  database.pragma("busy_timeout = 8000");
+  database.pragma("foreign_keys = ON");
+  dbConnection = database;
+  activePath = path.resolve(prepared);
+  dbMode = "migrating";
+  try {
+    applyCoreSchema(database);
+    runMigrationsAndSeed();
+    dbMode = "migrated";
+    return database;
+  } catch (error) {
+    try {
+      database.close();
+    } catch {
+      /* already closed */
+    }
+    dbConnection = null;
+    dbMode = null;
+    activePath = null;
+    throw error;
+  }
+}
+
+function applyCoreSchema(db) {
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -242,6 +346,7 @@ CREATE TABLE IF NOT EXISTS tax_rates (
  rate REAL NOT NULL
 );
 `);
+}
 
 function slugify(value) {
   return String(value || "")
@@ -296,7 +401,6 @@ function migrateCatalogSeo() {
   `);
 }
 
-migrateCatalogSeo();
 
 const DEFAULT_LOCALES = [
   ["de-DE", "Deutsch", "EUR", "DE"],
@@ -393,7 +497,6 @@ function migrateLocalizationFeeds() {
   }
 }
 
-migrateLocalizationFeeds();
 
 function migrateCustomerCheckout() {
   ensureColumn("addresses", "phone", "TEXT DEFAULT ''");
@@ -485,7 +588,6 @@ function migrateCustomerCheckout() {
   }
 }
 
-migrateCustomerCheckout();
 
 function migrateCustomerSupport() {
   ensureColumn("notifications", "channel", "TEXT DEFAULT 'in_app'");
@@ -543,7 +645,6 @@ function migrateCustomerSupport() {
   }
 }
 
-migrateCustomerSupport();
 
 function migrateCrmLoyalty() {
   db.exec(`
@@ -656,7 +757,6 @@ function migrateCrmLoyalty() {
   }
 }
 
-migrateCrmLoyalty();
 
 function migrateAnalyticsDashboard() {
   db.exec(`
@@ -740,7 +840,6 @@ function migrateAnalyticsDashboard() {
   }
 }
 
-migrateAnalyticsDashboard();
 
 function migrateMarketingCenter() {
   db.exec(`
@@ -875,7 +974,6 @@ function migrateMarketingCenter() {
   }
 }
 
-migrateMarketingCenter();
 
 function migrateMarketplaceHub() {
   db.exec(`
@@ -999,7 +1097,6 @@ function migrateMarketplaceHub() {
   }
 }
 
-migrateMarketplaceHub();
 
 function migrateSupplierHubV16() {
   [
@@ -1104,7 +1201,6 @@ function migrateSupplierHubV16() {
   }
 }
 
-migrateSupplierHubV16();
 
 function migrateLogisticsFulfillmentV17() {
   db.exec(`
@@ -1206,7 +1302,6 @@ function migrateLogisticsFulfillmentV17() {
   }
 }
 
-migrateLogisticsFulfillmentV17();
 
 function migrateWmsInventoryV18() {
   db.exec(`
@@ -1327,7 +1422,6 @@ function migrateWmsInventoryV18() {
   }
 }
 
-migrateWmsInventoryV18();
 
 function migratePimCatalogV19() {
   db.exec(`
@@ -1500,7 +1594,6 @@ function migratePimCatalogV19() {
   }
 }
 
-migratePimCatalogV19();
 
 function migrateIdentitySecurityV20() {
   [
@@ -1589,7 +1682,6 @@ function migrateIdentitySecurityV20() {
   db.prepare("UPDATE users SET updated_at = CURRENT_TIMESTAMP WHERE updated_at IS NULL OR updated_at = ''").run();
 }
 
-migrateIdentitySecurityV20();
 
 function migratePaymentsFinanceV21() {
   db.exec(`
@@ -1719,7 +1811,6 @@ function migratePaymentsFinanceV21() {
   }
 }
 
-migratePaymentsFinanceV21();
 
 function migrateOrderManagementV22() {
   db.exec(`
@@ -1826,7 +1917,6 @@ function migrateOrderManagementV22() {
   }
 }
 
-migrateOrderManagementV22();
 
 function migrateCartCheckoutV23() {
   db.exec(`
@@ -1930,7 +2020,6 @@ function migrateCartCheckoutV23() {
   }
 }
 
-migrateCartCheckoutV23();
 
 function migrateCrmCustomerServiceV24() {
   db.exec(`
@@ -2042,7 +2131,6 @@ function migrateCrmCustomerServiceV24() {
   }
 }
 
-migrateCrmCustomerServiceV24();
 
 function migrateReturnsRmaV25() {
   db.exec(`
@@ -2155,7 +2243,6 @@ function migrateReturnsRmaV25() {
   }
 }
 
-migrateReturnsRmaV25();
 
 function migrateMarketingLoyaltyV26() {
   db.exec(`
@@ -2270,7 +2357,6 @@ function migrateMarketingLoyaltyV26() {
   }
 }
 
-migrateMarketingLoyaltyV26();
 
 function migrateReviewsRatingsV27() {
   db.exec(`
@@ -2375,7 +2461,6 @@ function migrateReviewsRatingsV27() {
   }
 }
 
-migrateReviewsRatingsV27();
 
 function migrateAiCenterV28() {
   db.exec(`
@@ -2446,7 +2531,6 @@ function migrateAiCenterV28() {
   }
 }
 
-migrateAiCenterV28();
 
 function migrateAdvancedSearchV29() {
   db.exec(`
@@ -2559,7 +2643,6 @@ function migrateAdvancedSearchV29() {
   }
 }
 
-migrateAdvancedSearchV29();
 
 function migrateProductCatalogPimV30() {
   db.exec(`
@@ -2751,7 +2834,6 @@ function migrateProductCatalogPimV30() {
   }
 }
 
-migrateProductCatalogPimV30();
 
 function migrateSupplierIntegrationHubV31() {
   db.exec(`
@@ -2892,7 +2974,6 @@ function migrateSupplierIntegrationHubV31() {
   }
 }
 
-migrateSupplierIntegrationHubV31();
 function migrateOrderManagementV32() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS oms32_records(
@@ -2928,7 +3009,6 @@ function migrateOrderManagementV32() {
   }
 }
 
-migrateOrderManagementV32();
 
 
 function migrateFulfillmentV33() {
@@ -2966,7 +3046,6 @@ function migrateFulfillmentV33() {
   }
 }
 
-migrateFulfillmentV33();
 
 
 function migrateLogisticsV34() {
@@ -3004,7 +3083,6 @@ function migrateLogisticsV34() {
   }
 }
 
-migrateLogisticsV34();
 
 
 function migrateMarketplaceV35() {
@@ -3042,7 +3120,6 @@ function migrateMarketplaceV35() {
   }
 }
 
-migrateMarketplaceV35();
 
 
 function migratePaymentsV36() {
@@ -3080,7 +3157,6 @@ function migratePaymentsV36() {
   }
 }
 
-migratePaymentsV36();
 
 
 function migrateInternationalV37() {
@@ -3118,7 +3194,6 @@ function migrateInternationalV37() {
   }
 }
 
-migrateInternationalV37();
 
 
 function migrateSecurityV38() {
@@ -3156,7 +3231,6 @@ function migrateSecurityV38() {
   }
 }
 
-migrateSecurityV38();
 
 
 function migrateAnalyticsV39() {
@@ -3194,7 +3268,6 @@ function migrateAnalyticsV39() {
   }
 }
 
-migrateAnalyticsV39();
 
 
 function migrateMasterAdminV40() {
@@ -3232,7 +3305,6 @@ function migrateMasterAdminV40() {
   }
 }
 
-migrateMasterAdminV40();
 
 function migrateCoreFoundationPart2() {
   db.exec(`
@@ -3864,16 +3936,6 @@ function migrateCoreFoundationPart17() {
   }
 }
 
-migrateCoreFoundationPart2();
-migrateCoreFoundationPart5();
-migrateCoreFoundationPart6();
-migrateCoreFoundationPart8();
-migrateCoreFoundationPart10();
-migrateCoreFoundationPart16();
-migrateCoreFoundationPart17();
-migrateMasterIntegrationFoundation();
-migrateMasterIntegrationPhase2();
-migrateMasterIntegrationPhase3();
 
 function migrateMasterIntegrationFoundation() {
   db.exec(`
@@ -4048,9 +4110,9 @@ function seed() {
   }
 }
 
-seed();
 
 function getDatabaseHealth() {
+  const dbPath = currentDbPath();
   try {
     const users = db.prepare("SELECT COUNT(*) n FROM users").get().n;
     const products = db.prepare("SELECT COUNT(*) n FROM products").get().n;
@@ -4090,9 +4152,60 @@ function getDatabaseHealth() {
   }
 }
 
+
+function runMigrationsAndSeed() {
+  migrateCatalogSeo();
+  migrateLocalizationFeeds();
+  migrateCustomerCheckout();
+  migrateCustomerSupport();
+  migrateCrmLoyalty();
+  migrateAnalyticsDashboard();
+  migrateMarketingCenter();
+  migrateMarketplaceHub();
+  migrateSupplierHubV16();
+  migrateLogisticsFulfillmentV17();
+  migrateWmsInventoryV18();
+  migratePimCatalogV19();
+  migrateIdentitySecurityV20();
+  migratePaymentsFinanceV21();
+  migrateOrderManagementV22();
+  migrateCartCheckoutV23();
+  migrateCrmCustomerServiceV24();
+  migrateReturnsRmaV25();
+  migrateMarketingLoyaltyV26();
+  migrateReviewsRatingsV27();
+  migrateAiCenterV28();
+  migrateAdvancedSearchV29();
+  migrateProductCatalogPimV30();
+  migrateSupplierIntegrationHubV31();
+  migrateOrderManagementV32();
+  migrateFulfillmentV33();
+  migrateLogisticsV34();
+  migrateMarketplaceV35();
+  migratePaymentsV36();
+  migrateInternationalV37();
+  migrateSecurityV38();
+  migrateAnalyticsV39();
+  migrateMasterAdminV40();
+  migrateCoreFoundationPart2();
+  migrateCoreFoundationPart5();
+  migrateCoreFoundationPart6();
+  migrateCoreFoundationPart8();
+  migrateCoreFoundationPart10();
+  migrateCoreFoundationPart16();
+  migrateCoreFoundationPart17();
+  migrateMasterIntegrationFoundation();
+  migrateMasterIntegrationPhase2();
+  migrateMasterIntegrationPhase3();
+  seed();
+}
+
 module.exports = {
   db,
-  dbPath,
+  get dbPath() {
+    return currentDbPath();
+  },
+  initializeDatabase,
   getDatabaseHealth,
-  getPersistenceInfo: () => getPersistenceInfo(dbPath),
+  getPersistenceInfo: () => getPersistenceInfo(currentDbPath()),
 };

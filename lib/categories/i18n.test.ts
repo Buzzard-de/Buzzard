@@ -43,6 +43,21 @@ describe("category labels", () => {
     expect(master.some((c) => /lebensmittel|schmuck|getraenke/.test(c.slug))).toBe(false);
   });
 
+  it("does not present a Turkish copy as English or Arabic", () => {
+    const haut = { id: "cat-02-01", name: "Hautpflege" };
+    expect(getCategoryLabel(haut, "en")).toBe("Hautpflege");
+    expect(getCategoryLabel(haut, "ar")).toBe("Hautpflege");
+    expect(getCategoryLabel(haut, "tr")).toBe("Cilt Bakımı");
+    expect(getCategoryLabel({ id: "cat-04-01", name: "Schule Materialien" }, "en")).toBe("Schule Materialien");
+    expect(getCategoryLabel({ id: "cat-14-01", name: "Fitness" }, "en")).toBe("Fitness");
+  });
+
+  it("keeps catalog text ahead of the generated file", () => {
+    expect(getCategoryLabel({ id: "cat-01-01", name: "Damenbekleidung" }, "en")).toBe("Women's Clothing");
+    expect(getCategoryLabel({ id: "cat-01-01", name: "Damenbekleidung" }, "ar")).toBe("ملابس نسائية");
+    expect(getCategoryLabel({ id: "cat-01-08", name: "Taschen & Accessoires" }, "tr")).toBe("Çanta ve Aksesuar");
+  });
+
   it("keeps German and English catalogs", () => {
     expect(getCategoryLabel({ id: "cat-01", name: "Textil" }, "de")).toBe("Textil");
     expect(getCategoryLabel({ id: "cat-01", name: "Textil" }, "en")).toBe("Textiles");

@@ -1,0 +1,35 @@
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run test:unit:heavy
+START 2026-12-05T22:16:26+01:00
+END 2026-12-05T22:22:48+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 382
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 database=/tmp/buzzard-test-sqlite via Vitest LD_PRELOAD and fs-guard on production paths
+
+
+> buzzard@1.0.0 test:unit:heavy
+> vitest run --config vitest.heavy.config.ts --maxWorkers=1 --no-file-parallelism
+
+
+ RUN  v4.1.12 /home/ubuntu/buzzard-worktrees/save-full-worktree-c293
+
+
+ Test Files  8 passed (8)
+      Tests  34 passed (34)
+   Start at  21:16:26
+   Duration  381.61s (transform 104ms, setup 0ms, import 582ms, tests 380.22s, environment 0ms)
+
+
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run test:unit:heavy
+START 2026-12-05T22:16:26+01:00
+END 2026-12-05T22:22:48+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 382
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 database=/tmp/buzzard-test-sqlite via Vitest LD_PRELOAD and fs-guard on production paths

@@ -18,6 +18,7 @@ import { isLocalizationFeedsEnabled } from "@/lib/api/config";
 import type { LocalizationCountryConfig } from "@/lib/localizationFeeds/types";
 import type { MarketCountry } from "./types";
 import { persistCountryCode } from "./storage";
+import { standardVatPercent } from "@/lib/tax/standardVat";
 import { resolveBootCountryCode } from "./resolveInitialCountry";
 
 interface MarketContextValue {
@@ -67,7 +68,11 @@ export function MarketProvider({ children }: { children: ReactNode }) {
       country,
       currency: apiCountryConfig?.locale?.currency || country.currency,
       deliveryDays: country.deliveryDays,
-      taxRate: apiCountryConfig?.taxRate ?? country.taxRate,
+      taxRate: (() => {
+        const percent = standardVatPercent(country.code);
+        if (percent != null) return percent / 100;
+        return apiCountryConfig?.taxRate ?? country.taxRate;
+      })(),
       setCountryCode,
     }),
     [country, setCountryCode, apiCountryConfig]

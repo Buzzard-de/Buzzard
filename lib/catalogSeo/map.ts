@@ -1,4 +1,5 @@
 import type { CatalogProduct } from "./types";
+import { requiredStandardVat } from "@/lib/tax/standardVat";
 import type { PublicProduct, StockStatus } from "@/lib/products/types";
 
 function stockStatus(stock: number): StockStatus {
@@ -32,7 +33,7 @@ export function mapCatalogProductToPublic(product: CatalogProduct): PublicProduc
     },
     variants: [],
     price: product.price_eur,
-    vatRate: 19,
+    vatRate: requiredStandardVat("DE"),
     stock: product.stock,
     stockStatus: stockStatus(product.stock),
     shipping: {

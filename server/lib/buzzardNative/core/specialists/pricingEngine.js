@@ -1,8 +1,24 @@
 const { check } = require("../permissionEngine");
+const {
+  MIN_NET_PROFIT_EUR,
+  MARKET_UNDERCUT_EUR,
+  CATEGORY_TARGET_MARGIN,
+} = require("../../../commerce/pricingPolicy");
 
-const MIN_NET = 0.5;
-const UNDERCUT = 0.1;
-const MARGIN = { automotive: 0.11, other: 0.07 };
+const MIN_NET = MIN_NET_PROFIT_EUR;
+const UNDERCUT = MARKET_UNDERCUT_EUR;
+const MARGIN = {
+  automotive: CATEGORY_TARGET_MARGIN.automotive,
+  drinks: CATEGORY_TARGET_MARGIN.drinks,
+  other: CATEGORY_TARGET_MARGIN.other,
+};
+
+function targetMarginFor(category) {
+  const value = String(category || "other").toLowerCase();
+  if (value === "automotive" || value === "bz.01" || value === "cat-05") return MARGIN.automotive;
+  if (value === "drinks" || value === "getraenke" || value === "cat-46" || value === "bz.26") return MARGIN.drinks;
+  return MARGIN.other;
+}
 
 function quote({
   actorId = "pricing_ai",
@@ -24,7 +40,7 @@ function quote({
   const landed =
     (Number(supplierCost) + Number(shipping) + Number(marketplaceCommission) + Number(vat) + Number(returnReserve) + Number(paymentFees)) *
     Number(fx || 1);
-  const targetMargin = category === "automotive" || category === "bz.01" ? MARGIN.automotive : MARGIN.other;
+  const targetMargin = targetMarginFor(category);
   let price = landed / (1 - targetMargin);
   if (price - landed < MIN_NET) price = landed + MIN_NET;
   if (marketPrice != null) {

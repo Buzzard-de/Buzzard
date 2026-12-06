@@ -266,10 +266,116 @@
     "softwareCompletionPercent": 59.8,
     "liveIntegrationReadinessPercent": 24,
     "vitestServer": {
-      "passed": 1949,
+      "source": "A-01",
+      "status": "VERIFIED",
+      "ranAt": "2026-12-05T20:43:34+01:00",
+      "head": "e32bac4404682edf46ee12893ede72233e245e3e",
+      "runner": "vitest 3.2.7",
+      "command": "vitest run --maxWorkers=1 --no-file-parallelism",
+      "dbPath": "/tmp/buzzard-test-sqlite/buzzard-test-a01.db",
+      "buzzardSalesEnabled": "0",
+      "buzzardIsolated": "1",
+      "exitCode": 0,
+      "durationSeconds": "228.90",
+      "files": 268,
+      "filesPassed": 268,
+      "filesFailed": 0,
+      "passed": 2432,
       "failed": 0,
-      "skipped": 1,
-      "files": 159
+      "skipped": 0,
+      "total": 2432,
+      "failedFiles": [],
+      "skippedTests": [],
+      "isolatedTest": {
+        "file": "server/__tests__/testIsolation.test.mjs",
+        "name": "an isolated run hides the real server/data and makes data/ read-only",
+        "status": "passed"
+      },
+      "access": {
+        "nodeFilesystem": 0,
+        "libc": 0,
+        "inotifyCatalogEvents": 0
+      },
+      "syntheticCatalogSha256": "b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e",
+      "rawOutput": "docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt",
+      "scope": "A-01 vitest.config.ts default package. The 18 negated files stay outside this count.",
+      "history": [
+        {
+          "source": "A-01",
+          "ranAt": "2026-12-05T14:19:00+01:00",
+          "runner": "vitest 3.2.7",
+          "exitCode": 1,
+          "files": 266,
+          "filesPassed": 263,
+          "filesFailed": 3,
+          "passed": 2413,
+          "failed": 4,
+          "skipped": 1,
+          "total": 2418,
+          "failedFiles": [
+            {
+              "file": "server/__tests__/phase1CoreIntegrity.test.mjs",
+              "tests": [
+                {
+                  "name": "reaches 100% on software-completable checks",
+                  "reason": "percentComplete was 91.7, not 100"
+                },
+                {
+                  "name": "classifies a clean checkout as absent runtime data",
+                  "reason": "checkProtectedDataIntegrity returned ok: false because this worktree has server/data runtime files, including buzzard.db"
+                }
+              ]
+            },
+            {
+              "file": "server/__tests__/items69to86LocalCatalog.test.mjs",
+              "tests": [
+                {
+                  "name": "keeps warehouse reservations apart from the software reservation table",
+                  "reason": "sqlite_master names were [], missing wms_reservations"
+                }
+              ]
+            },
+            {
+              "file": "server/__tests__/pusatTalk.test.mjs",
+              "tests": [
+                {
+                  "name": "hears Antalia speech, asks Pusat, and speaks the answer",
+                  "reason": "transcript was 'Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.' and did not match /buzzard/i"
+                }
+              ]
+            }
+          ],
+          "skippedTest": {
+            "file": "server/__tests__/testIsolation.test.mjs",
+            "name": "an isolated run hides the real server/data and makes data/ read-only",
+            "reason": "runs only when BUZZARD_ISOLATED=1, which this A-01 run did not set"
+          },
+          "scope": "A-01 vitest.config.ts run only. The 18 excluded files reviewed in A-04, tests added in A-06, and the A-07 npm audit are not part of these counts."
+        }
+      ]
+    },
+    "a07DependencySecurity": {
+      "status": "VERIFIED",
+      "reconciledAt": "2026-12-05T22:23:08+01:00",
+      "head": "f667bd920db7bee83fc980f2845b49465a7f4b08",
+      "unit": { "command": "npm run test:unit", "exitCode": 0, "filesPassed": 269, "passed": 2439, "failed": 0, "durationSeconds": 83, "rawOutput": "docs/software-completion/BUZZARD_A07_UNIT_HEAD_MATCHED_2026-12-05.txt" },
+      "heavy": { "command": "npm run test:unit:heavy", "exitCode": 0, "filesPassed": 8, "passed": 34, "failed": 0, "durationSeconds": 382, "rawOutput": "docs/software-completion/BUZZARD_A07_HEAVY_HEAD_MATCHED_2026-12-05.txt" },
+      "lint": { "command": "npm run lint", "exitCode": 0, "rawOutput": "docs/software-completion/BUZZARD_A07_LINT_HEAD_MATCHED_2026-12-05.txt" },
+      "typecheck": { "command": "npm run typecheck", "exitCode": 0, "rawOutput": "docs/software-completion/BUZZARD_A07_TYPECHECK_HEAD_MATCHED_2026-12-05.txt" },
+      "rootAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+      "serverAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+      "reason": "The four commands ran on this HEAD with the SHA at both ends of each raw log. Package versions and both lockfile audits stayed at the post-update zero.",
+      "evidence": "docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md",
+      "history": [
+        {
+          "status": "PARTIAL",
+          "reconciledAt": "2026-12-05T22:08:00+01:00",
+          "head": "77f012b830993db2205b077515a875e4b6e6742f",
+          "rootAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+          "serverAudit": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "info": 0, "total": 0 },
+          "reason": "Package commits and the 22:08 lockfile audit are verified. The Vitest 4, heavy, lint, and typecheck session logs do not embed this SHA or an exit code."
+        }
+      ]
     },
     "completeClaim": false,
     "note": "verifiedPercent per phase is independent audit; gate tests at 100% are not sufficient alone"

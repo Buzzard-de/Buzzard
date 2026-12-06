@@ -1,0 +1,18 @@
+{
+  "source": "https://taxation-customs.ec.europa.eu/vat-rates_en",
+  "retrievedAt": "2026-10-22",
+  "standardTable": "data/standard-vat.json",
+  "standard": {
+    "status": "UNVERIFIED_SNAPSHOT",
+    "validFrom": null,
+    "validUntil": null,
+    "verified": false
+  },
+  "reduced": {
+    "status": "MISSING",
+    "validFrom": null,
+    "validUntil": null,
+    "verified": false,
+    "rate": null
+  }
+}

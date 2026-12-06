@@ -32,8 +32,18 @@ describe("staff completion", () => {
     expect(locked.stockBuy.code).toBe("HUMAN_GATE_REQUIRED");
     expect(locked.sales).toBe(false);
     const ran = ids().map((id) => runDuty({ agentId: id }));
-    expect(ran.every((row) => row.ok && row.model.code === "MODEL_NOT_CONFIGURED" && row.llmCompleted === false)).toBe(true);
-    expect(ran.every((row) => row.actionStartedByModel === false)).toBe(true);
+    expect(ran.every((row) => row.model.code === "MODEL_NOT_CONFIGURED" && row.llmCompleted === false && row.actionStartedByModel === false)).toBe(true);
+    const held = ran.filter((row) => row.ok !== true);
+    expect(held.map((row) => row.agentId)).toEqual(["tuncay_bey"]);
+    expect(held[0].result.code).toBe("HUMAN_APPROVAL_REQUIRED");
+    expect(held[0].result.result).toMatchObject({
+      decision: "UNKNOWN",
+      clear: false,
+      dataReleased: false,
+      customerDataReleased: false,
+      liveLists: false,
+    });
+    expect(ran.filter((row) => row.agentId !== "tuncay_bey").every((row) => row.ok === true)).toBe(true);
     expect(runDuty({ agentId: "stock_ai", speak: true }).voice.code).toBe("CAPABILITY_DENIED");
     const memory = createMultiMemory();
     memory.put({ actorId: "nedim_bey", ownerId: "nedim_bey", type: "personal", key: "note", value: "tax" });

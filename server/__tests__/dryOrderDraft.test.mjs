@@ -138,6 +138,8 @@ describe("dry order draft from catalog review", () => {
 
   it("does not touch the protected commerce sqlite", () => {
     const before = protectedDbState();
+    expect(before.protectedPath.endsWith("/server/data/buzzard.db")).toBe(true);
+    expect(before.syntheticHash).toMatch(/^[a-f0-9]{64}$/);
     const result = readyRun();
     const store = createDraftStore();
     draftOrdersFromDryRun(result, { customerId: "SYN-CUST", store });

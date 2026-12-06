@@ -1,9 +1,32 @@
-const { evaluateSecurityReadiness } = require("../security/securityReadiness");
-const { runSecurityAudit } = require("../security/securityAudit");
-const { runPhase17Evidence } = require("../security/phase17Evidence");
 const { finalizePhase } = require("./phaseGateFinalize");
+const { writesAllowed } = require("../security/phase17Evidence");
+
+function refusedProductionDb() {
+  const checks = [
+    { id: "SEC_LIVE_RESTART", ok: false, status: "BLOCKED_EXTERNAL", note: "No live API :3001 restart" },
+  ];
+  return {
+    ...finalizePhase(17, "Güvenlik", checks, ["SEC_LIVE_RESTART"]),
+    ok: false,
+    code: "REFUSED_PRODUCTION_DB",
+    live: false,
+    completeClaim: false,
+    softwareCompleteClaim: false,
+    evidence: {
+      ok: false,
+      code: "REFUSED_PRODUCTION_DB",
+      live: false,
+      productionReady: false,
+    },
+  };
+}
 
 function evaluatePhase17Security() {
+  if (!writesAllowed()) return refusedProductionDb();
+
+  const { evaluateSecurityReadiness } = require("../security/securityReadiness");
+  const { runSecurityAudit } = require("../security/securityAudit");
+  const { runPhase17Evidence } = require("../security/phase17Evidence");
   const readiness = evaluateSecurityReadiness();
   const gates = readiness.SECURITY_READINESS?.gates || [];
   const prod = gates.find((g) => g.gate === "PRODUCTION_SAFETY");

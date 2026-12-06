@@ -359,6 +359,8 @@ function internetCallStatus() {
     reason: "TWO_SEPARATE_INTERNET_ENDPOINTS_REQUIRED",
     paidTurn: false,
     carrier: false,
+    externalDependency: "EXTERNAL_DEPENDENCY",
+    missingAccounts: ["TURN_REACHABLE_ADDRESS", "TURN_LONG_TERM_CREDENTIAL", "PHONE_CARRIER_ACCOUNT"],
   };
 }
 

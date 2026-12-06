@@ -105,6 +105,8 @@ function getProviderHealth() {
 }
 
 function authorizePayment(input = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return { ...stopped, captured: false };
   return {
     ...createPaymentIntent({ ...input, dryRun: true }),
     captured: false,
@@ -113,6 +115,8 @@ function authorizePayment(input = {}) {
 }
 
 function capturePayment(input = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return { ...stopped, captured: false };
   const gate = require("../software/control").enforce({
     engine: "payment",
     method: "capturePayment",

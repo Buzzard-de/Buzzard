@@ -1,8 +1,6 @@
 /**
  * Part 26 — Final production hardening audit wrapper (Part 17 operationsAudit).
  */
-const operationsAudit = require("../operations/operationsAudit");
-const { listAudit } = operationsAudit;
 const { AUDIT_ACTIONS } = require("../../core/operationsConstants");
 const { redactSecrets } = require("../supplier/realSupplierConnector");
 
@@ -18,6 +16,7 @@ function recordFinalHardeningAction(req, {
     blockedReason,
     ...(metadata || {}),
   });
+  const operationsAudit = require("../operations/operationsAudit");
 
   return operationsAudit.recordFromRequest(req, {
     action: action || AUDIT_ACTIONS.ADMIN_CHANGE,
@@ -30,6 +29,7 @@ function recordFinalHardeningAction(req, {
 }
 
 function listRecentFinalHardeningAudit(limit = 25) {
+  const { listAudit } = require("../operations/operationsAudit");
   return listAudit({ resource: "final-hardening", limit }).map((row) => ({
     ...row,
     metadata: row.metadata ? redactSecrets(row.metadata) : null,

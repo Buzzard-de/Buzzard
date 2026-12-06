@@ -1,6 +1,8 @@
 # Buzzard master completion
 
-Phase 32 is complete. The closeout is `02_PHASE_32_CLOSEOUT.md`. The historical Phase 31 audit stays in `docs/buzzard-phase31-audit-2026-12-01/` and is not rewritten. Phase 33 was not started.
+Phase 32 remains complete. Its closeout is `02_PHASE_32_CLOSEOUT.md`. Phases 33–50 continue on `cursor/phases-33-50-completion-c293` from `e709d68e`. The consolidated record is `docs/BUZZARD_MASTER_COMPLETION_REPORT.md`. Sales stay closed. PR #518 and PR #515 were not merged.
+
+The sections below are the Phase 32 working log. They are not the current failure list.
 
 ## Baseline check
 

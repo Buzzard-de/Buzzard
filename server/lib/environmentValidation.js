@@ -70,7 +70,15 @@ function validateEnvironment() {
         message: "BUZZARD_SALES_ENABLED=1 — commercial sales active",
       });
     }
-    const jwtSecret = String(process.env.JWT_SECRET || process.env.AUTH_SECRET || "");
+    const jwtValue = String(process.env.JWT_SECRET || "");
+    const authValue = String(process.env.AUTH_SECRET || "");
+    if (jwtValue && authValue && jwtValue !== authValue) {
+      errors.push({
+        code: "signing_key_conflict",
+        message: "JWT_SECRET and AUTH_SECRET disagree",
+      });
+    }
+    const jwtSecret = jwtValue || authValue;
     if (!jwtSecret) {
       errors.push({
         code: "jwt_secret_missing",

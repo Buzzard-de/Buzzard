@@ -47,7 +47,7 @@ function getCompatibility(articleOrSku) {
   const key = String(articleOrSku || "").toLowerCase();
   return MOCK_COMPATIBILITY.filter((row) => row.article.toLowerCase() === key).map((row) => {
     const vehicle = MOCK_VEHICLES.find((v) => v.id === row.vehicle_id);
-    return { ...row, vehicle };
+    return { ...row, vehicle, verified: false, live: false, sandbox: true };
   });
 }
 

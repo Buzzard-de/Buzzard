@@ -1,0 +1,32 @@
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run lint
+START 2026-12-05T22:23:00+01:00
+END 2026-12-05T22:23:02+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 2
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 LD_PRELOAD and fs-guard on production paths
+
+
+> buzzard@1.0.0 lint
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+✔ No ESLint warnings or errors
+
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run lint
+START 2026-12-05T22:23:00+01:00
+END 2026-12-05T22:23:02+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 2
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 LD_PRELOAD and fs-guard on production paths

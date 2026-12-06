@@ -11,6 +11,13 @@ const { validateFitmentRecord } = require("./fitmentSchema");
 const { isDemoOrTestProduct } = require("./demoProductGuard");
 const { isTestOnlySupplier } = require("../supplier/supplierProductionGuard");
 
+function conflictingIdentifiers(raw = {}) {
+  const values = [raw.ean, raw.gtin, raw.ean_gtin]
+    .map((value) => String(value || "").replace(/\s/g, ""))
+    .filter(Boolean);
+  return new Set(values).size > 1;
+}
+
 function deriveLifecycleStatus(quality, { duplicateBlocked = false } = {}) {
   if (duplicateBlocked) return STAGING_LIFECYCLE.BLOCKED;
   if (quality.blockingReasons.includes(BLOCKING_CODES.DEMO_PRODUCT)) return STAGING_LIFECYCLE.REJECTED;
@@ -88,6 +95,10 @@ function runValidationPipeline(raw, options = {}) {
   );
 
   const fitment = validateFitmentRecord(normalized, { requireFitment: false });
+  const identifierConflict = conflictingIdentifiers(raw);
+  if (identifierConflict) quality.blockingReasons.push("IDENTIFIER_CONFLICT");
+  const machinery = require("./machineryAttributes").validateMachineryAttributes(raw);
+  if (!machinery.ok) quality.blockingReasons.push(...machinery.issues);
 
   const blockingReasons = [...quality.blockingReasons];
   if (!duplicateCheck.ok) {
@@ -106,6 +117,8 @@ function runValidationPipeline(raw, options = {}) {
     provenance,
     quality,
     fitment,
+    identifierConflict,
+    machinery,
     duplicates: duplicateCheck,
     stages: [
       { stage: "normalization", status: "PASS" },

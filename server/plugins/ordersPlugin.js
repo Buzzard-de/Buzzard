@@ -84,8 +84,11 @@ function resolveLine(productId, variantIds, qty) {
 
   const variantLabel = selected.map((v) => `${v.label}: ${v.value}`).join(", ");
   const lineTotal = Math.round(unitPrice * safeQty * 100) / 100;
-  const vatRate = product.vat_rate;
-  const vatAmount = Math.round((lineTotal - lineTotal / (1 + vatRate / 100)) * 100) / 100;
+  const vatRate = Number(product.vat_rate);
+  const verified = product.vatChargeable === true && product.vatRateVerified === true && Number.isFinite(vatRate) && vatRate >= 0;
+  const vatAmount = verified
+    ? Math.round((lineTotal - lineTotal / (1 + vatRate / 100)) * 100) / 100
+    : null;
 
   return {
     productId: product.id,
@@ -98,8 +101,10 @@ function resolveLine(productId, variantIds, qty) {
     qty: safeQty,
     unitPrice,
     lineTotal,
-    vatRate,
+    vatRate: verified ? vatRate : null,
     vatAmount,
+    chargeable: verified,
+    taxCode: verified ? "VERIFIED" : "RATE_WAITING",
     imageKey: product.attributes?.image_key,
   };
 }
@@ -143,8 +148,12 @@ function calculateQuote(lines, shippingMethodId, couponCode, country = "DE") {
   });
   if (shippingResult.errorKey) return { errorKey: shippingResult.errorKey };
   const shipping = shippingResult.shipping ?? 0;
-  const vatAmount = Math.round(resolved.reduce((sum, line) => sum + line.vatAmount, 0) * 100) / 100;
-  const total = Math.round((discountedSubtotal + shipping) * 100) / 100;
+  const chargeable = resolved.every((line) => line.chargeable === true);
+  const vatAmount = chargeable
+    ? Math.round(resolved.reduce((sum, line) => sum + line.vatAmount, 0) * 100) / 100
+    : null;
+  const merchandise = Math.round((discountedSubtotal + shipping) * 100) / 100;
+  const total = chargeable ? merchandise : null;
 
   return {
     currency: "EUR",
@@ -154,6 +163,10 @@ function calculateQuote(lines, shippingMethodId, couponCode, country = "DE") {
     discount,
     vatAmount,
     total,
+    payable: total,
+    gross: total,
+    chargeable,
+    taxCode: chargeable ? "VERIFIED" : "RATE_WAITING",
     freeShippingRemaining: shippingResult.freeShippingRemaining ?? 0,
     shippingMethodId,
     couponCode: coupon.valid ? coupon.normalizedCode : undefined,
@@ -249,14 +262,28 @@ module.exports = {
       if (bypassCatalog) {
         const lines = Array.isArray(body.lines) ? body.lines : [];
         const subtotal = lines.reduce((sum, line) => sum + (Number(line.unitPrice) || 40) * (Number(line.qty) || 1), 0);
+        const taxResult = require("../lib/commerce/taxProvider").calculateTax({ country, subtotal });
+        if (taxResult.tax == null) {
+          return res.status(400).json({ success: false, errorKey: "tax_rate_unknown", code: "tax_rate_unknown" });
+        }
         quote = {
           currency: "EUR",
           lines,
           subtotal,
           shipping: 6,
           discount: 0,
-          vatAmount: Math.round(subtotal * 0.19 * 100) / 100,
-          total: Math.round((subtotal + 6) * 100) / 100,
+          vatAmount: taxResult.chargeable === true ? taxResult.tax : null,
+          payable: null,
+          gross: null,
+          total: null,
+          chargeable: false,
+          taxCode: "RATE_WAITING",
+          estimate: {
+            label: "UNVERIFIED_SNAPSHOT",
+            vat: taxResult.tax,
+            rate: taxResult.rate,
+            chargeable: false,
+          },
         };
       } else {
         quote = calculateQuote(body.lines, body.shippingMethodId || "standard", body.couponCode, country);

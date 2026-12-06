@@ -59,6 +59,56 @@ describe("JWT signing key", () => {
   it("honours AUTH_SECRET when JWT_SECRET is absent", () => {
     lib = freshServerLib({ JWT_SECRET: undefined, AUTH_SECRET: "unit-auth-secret-0123456789abcdef0123456789abcdef" });
     expect(lib.load("dbAuth.js").isDefaultJwtSecret()).toBe(false);
+    const evidence = lib.load("jwtSecret.js").signingModuleEvidence();
+    expect(evidence).toMatchObject({ source: "AUTH_SECRET", ephemeral: false, compatibilityOnly: true, valueIncluded: false });
+    expect(JSON.stringify(evidence)).not.toContain("unit-auth-secret-0123456789abcdef0123456789abcdef");
+  });
+
+  it("refuses to start when JWT_SECRET and AUTH_SECRET disagree", () => {
+    const jwtValue = "unit-test-secret-0123456789abcdef0123456789abcdef";
+    const authValue = "unit-auth-secret-0123456789abcdef0123456789abcdef";
+    lib = freshServerLib({ JWT_SECRET: jwtValue, AUTH_SECRET: authValue });
+    let caught = null;
+    try {
+      lib.load("jwtSecret.js");
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught?.code).toBe("SIGNING_KEY_CONFLICT");
+    expect(String(caught?.message || "")).not.toContain(jwtValue);
+    expect(String(caught?.message || "")).not.toContain(authValue);
+  });
+
+  it("keeps an access token valid in a later load with the same JWT_SECRET", () => {
+    const secret = "unit-test-secret-0123456789abcdef0123456789abcdef";
+    lib = freshServerLib({ JWT_SECRET: secret, AUTH_SECRET: secret });
+    const first = lib.load("jwtSecret.js");
+    expect(first.source).toBe("JWT_SECRET");
+    const token = lib.load("dbAuth.js").signUser({ id: 7, email: "customer@unit.buzzard.test", role: "customer", name: "Synthetic" });
+    const keyIdentity = first.signingModuleEvidence().keyIdentity;
+    expect(keyIdentity).toMatch(/^[a-f0-9]{16}$/);
+    expect(JSON.stringify(first.signingModuleEvidence())).not.toContain(secret);
+    lib.restore();
+    lib = freshServerLib({ JWT_SECRET: secret, AUTH_SECRET: undefined });
+    expect(lib.load("jwtSecret.js").signingModuleEvidence().keyIdentity).toBe(keyIdentity);
+    expect(lib.load("dbAuth.js").verifyToken(token).email).toBe("customer@unit.buzzard.test");
+    lib.restore();
+    lib = freshServerLib({ JWT_SECRET: `${secret}-other-key`, AUTH_SECRET: undefined });
+    expect(() => lib.load("dbAuth.js").verifyToken(token)).toThrow();
+  });
+
+  it("refuses a production process when the signing secret is missing", () => {
+    lib = freshServerLib({ NODE_ENV: "production", JWT_SECRET: undefined, AUTH_SECRET: undefined, RENDER: undefined, BUZZARD_ENV: undefined });
+    expect(() => lib.load("jwtSecret.js")).toThrow(/JWT_SECRET must be set/);
+  });
+
+  it("keeps the development process key out of the evidence report", () => {
+    lib = freshServerLib({ NODE_ENV: "development", JWT_SECRET: undefined, AUTH_SECRET: undefined, RENDER: undefined, BUZZARD_ENV: undefined });
+    const evidence = lib.load("jwtSecret.js").signingModuleEvidence();
+    expect(evidence).toMatchObject({ source: "EPHEMERAL_PROCESS", ephemeral: true, keyIdentity: null, valueIncluded: false });
+    expect(evidence.codeIdentity).toMatch(/^[a-f0-9]{16}$/);
+    expect(evidence.sessionEffect).toMatch(/fail in the next process/);
+    expect(JSON.stringify(evidence)).not.toContain(lib.load("jwtSecret.js").secret);
   });
 });
 
@@ -82,9 +132,22 @@ describe("production environment validation", () => {
   }
 
   it("fails without a JWT secret", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     const result = validate({ JWT_SECRET: undefined });
     expect(result.ok).toBe(false);
     expect(result.errors.map((error) => error.code)).toContain("jwt_secret_missing");
+  });
+
+  it("fails when JWT_SECRET and AUTH_SECRET disagree and does not echo either", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const jwt = "unit-test-secret-0123456789abcdef0123456789abcdef";
+    const auth = "unit-auth-secret-0123456789abcdef0123456789abcdef";
+    const result = validate({ JWT_SECRET: jwt, AUTH_SECRET: auth, ADMIN_EMAIL: "owner@unit.buzzard.test", ADMIN_PASSWORD: "Unit-Bootstrap-Value-4711" });
+    expect(result.ok).toBe(false);
+    expect(result.errors.map((error) => error.code)).toContain("signing_key_conflict");
+    const encoded = JSON.stringify(result);
+    expect(encoded).not.toContain(jwt);
+    expect(encoded).not.toContain(auth);
   });
 
   it.each([FORMER_BUILT_IN_SECRET, "dev-secret-change-me", "short-secret"])("fails with the weak secret %s", (secret) => {

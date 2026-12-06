@@ -9,6 +9,10 @@ const path = require("path");
 const { createRequire } = require("module");
 const { calculate, applyCustomerRefund, MIN_NET } = require("../finance/unifiedPricing");
 const { buyStock } = require("./engineRegistry");
+const { AB27 } = require("./ab27Tax");
+const { quoteCommercialPrice } = require("./commercialCore");
+const { vatCollectionDecision } = require("./ab27Tax");
+const { POSTCODE } = require("../logistics/carrierContract");
 const { paymentStatus, initiateTransfer } = require("../finance/bankingAdapter");
 const { getAdapter } = require("../logistics/carrierContract");
 const { screen } = require("../compliance/sanctionsAdapter");
@@ -92,7 +96,7 @@ function createStore({ dbPath } = {}) {
         JSON.stringify(order.stages?.supplierReceivable || null),
         JSON.stringify(order.ledger || []),
         JSON.stringify(order),
-        order.orderId,
+        order.idempotencyKey || order.orderId,
         now
       );
       db.prepare(`INSERT INTO iso_audit (order_id, event, at) VALUES (?,?,?)`).run(order.orderId, "PUT", now);
@@ -106,11 +110,16 @@ function createStore({ dbPath } = {}) {
     return row ? JSON.parse(row.body_json) : null;
   }
 
+  function findByKey(key) {
+    const row = db.prepare(`SELECT body_json FROM iso_orders WHERE idempotency_key = ?`).get(key);
+    return row ? JSON.parse(row.body_json) : null;
+  }
+
   function close() {
     db.close();
   }
 
-  return { put, get, close, dbPath: resolved, durable: true, inMemory: false };
+  return { put, get, findByKey, close, dbPath: resolved, durable: true, inMemory: false };
 }
 
 function baseOrder({ orderId, scenario }) {
@@ -287,4 +296,172 @@ function runAll() {
   return Object.fromEntries(SCENARIOS.map((name) => [name, runIsolatedOrder({ scenario: name, store, orderId: `SYN-${name}` })]));
 }
 
-module.exports = { createStore, runIsolatedOrder, runConnected, runAll, SCENARIOS };
+function countryOf(value) {
+  const code = String(value || "").trim().toUpperCase();
+  return code === "GR" ? "EL" : code;
+}
+
+function stamp(order, type, extra = {}) {
+  order.events.push({ type, at: new Date().toISOString(), live: false, ...extra });
+}
+
+function placeCustomerOrder(store, input = {}) {
+  const key = String(input.idempotencyKey || "").trim();
+  if (key) {
+    const existing = store.findByKey(key);
+    if (existing) return { ...existing, created: false, duplicate: true, live: false, supplierOrderSubmitted: false };
+  }
+  const customerId = String(input.customer?.id || "").trim();
+  const country = countryOf(input.customer?.country);
+  const postalCode = String(input.customer?.postalCode || "").trim();
+  if (!customerId) return { ok: false, code: "CUSTOMER_REQUIRED", live: false, stockPurchased: false, supplierOrderSubmitted: false };
+  if (!AB27.includes(country) || !POSTCODE[country]?.test(postalCode)) {
+    return { ok: false, code: "DELIVERY_INVALID", live: false, stockPurchased: false, supplierOrderSubmitted: false };
+  }
+  if (input.currency && input.currency !== "EUR") {
+    return { ok: false, code: "CURRENCY_INVALID", live: false, stockPurchased: false, supplierOrderSubmitted: false };
+  }
+  const lines = Array.isArray(input.lines) ? input.lines : [];
+  if (lines.length === 0) return { ok: false, code: "LINES_REQUIRED", live: false, stockPurchased: false, supplierOrderSubmitted: false };
+
+  const snapshots = [];
+  for (const line of lines) {
+    const sku = String(line.sku || "").trim();
+    const quantity = Number(line.quantity);
+    if (!sku || !Number.isInteger(quantity) || quantity < 1) {
+      return { ok: false, code: "LINE_INVALID", live: false, stockPurchased: false, supplierOrderSubmitted: false };
+    }
+    const quote = quoteCommercialPrice({ ...line, country });
+    if (!quote.ok) {
+      return {
+        ok: false,
+        code: quote.code,
+        sku,
+        unknown: quote.unknown,
+        invalid: quote.invalid,
+        live: false,
+        stockPurchased: false,
+        supplierOrderSubmitted: false,
+        supplierSelected: false,
+      };
+    }
+    const tax = vatCollectionDecision(quote);
+    snapshots.push({
+      sku,
+      quantity,
+      productSnapshot: { sku, title: line.title || null },
+      priceSnapshot: {
+        currency: "EUR",
+        rounding: "HALF_UP_CENT",
+        grossCents: Math.round(quote.finalRecommendedPrice * 100),
+        netCents: Math.round(quote.sellNet * 100),
+        vatCents: tax.collectable ? Math.round(Number(tax.vat) * 100) : null,
+        vatRate: tax.collectable ? quote.vatRate : null,
+        collectableCents: tax.collectable ? Math.round(Number(tax.gross) * 100) : null,
+        chargeable: tax.chargeable === true,
+        vatRateVerified: tax.vatRateVerified === true,
+        rateStatus: tax.rateStatus,
+        taxCode: tax.code,
+        netProfit: quote.netProfit,
+      },
+    });
+  }
+
+  const order = {
+    orderId: `ord_${crypto.randomBytes(6).toString("hex")}`,
+    ok: true,
+    created: true,
+    duplicate: false,
+    status: "CREATED",
+    live: false,
+    currency: "EUR",
+    customerId,
+    customer: { id: customerId, country, postalCode },
+    lines: snapshots,
+    supplierId: null,
+    supplierSelected: false,
+    stockPurchased: false,
+    supplierOrderSubmitted: false,
+    payableCents: snapshots.every((line) => line.priceSnapshot.collectableCents != null)
+      ? snapshots.reduce((sum, line) => sum + line.priceSnapshot.collectableCents, 0)
+      : null,
+    taxChargeable: snapshots.every((line) => line.priceSnapshot.chargeable === true),
+    returnRequest: null,
+    idempotencyKey: key || null,
+    events: [],
+    stages: {},
+    ledger: [],
+    history: [],
+    scenario: "customer_order",
+  };
+  stamp(order, "ORDER_CREATED");
+  return store.put(order);
+}
+
+function selectSupplierAfterOrder(store, orderId, supplierId) {
+  const order = store.get(orderId);
+  if (!order) return { ok: false, code: "ORDER_NOT_FOUND", live: false, stockPurchased: false };
+  if (!order.supplierSelected && order.status !== "CREATED") {
+    return { ok: false, code: "ORDER_NOT_SELECTABLE", status: order.status, live: false, stockPurchased: false };
+  }
+  if (order.supplierSelected) return { ...order, ok: true, duplicate: true, stockPurchased: false };
+  const supplier = String(supplierId || "").trim();
+  if (!supplier) return { ok: false, code: "SUPPLIER_REQUIRED", live: false, stockPurchased: false };
+  const purchase = buyStock();
+  order.supplierId = supplier;
+  order.supplierSelected = true;
+  order.stockPurchased = purchase.ok === true;
+  order.stages.inventory = { buy: purchase.code, purchased: false };
+  stamp(order, "SUPPLIER_SELECTED", { supplierId: supplier, stockPurchased: false, buy: purchase.code });
+  return { ...store.put(order), ok: true, stockPurchased: false };
+}
+
+function cancelCustomerOrder(store, orderId) {
+  const order = store.get(orderId);
+  if (!order) return { ok: false, code: "ORDER_NOT_FOUND", refundIssued: false, live: false };
+  if (order.status === "CANCELLED") return { ...order, ok: true, idempotent: true, refundIssued: false, realMoneyMovement: false };
+  order.status = "CANCELLED";
+  stamp(order, "ORDER_CANCELLED", { refundIssued: false });
+  return { ...store.put(order), ok: true, refundIssued: false, realMoneyMovement: false };
+}
+
+function requestCustomerReturn(store, orderId, reason = "defective") {
+  const order = store.get(orderId);
+  if (!order) return { ok: false, code: "ORDER_NOT_FOUND", refundIssued: false, live: false };
+  if (order.status === "CANCELLED") return { ok: false, code: "ORDER_CANCELLED", refundIssued: false, live: false };
+  if (order.returnRequest) return { ok: true, ...order.returnRequest, duplicate: true, refundIssued: false, live: false };
+  order.returnRequest = {
+    id: `rma_${crypto.randomBytes(4).toString("hex")}`,
+    reason: String(reason || "unspecified"),
+    status: "REQUESTED",
+    refundIssued: false,
+    moneyMovement: false,
+  };
+  stamp(order, "RETURN_REQUESTED", { returnId: order.returnRequest.id, refundIssued: false });
+  store.put(order);
+  return { ok: true, ...order.returnRequest, orderId, live: false };
+}
+
+function submitSupplierLive(orderId) {
+  return {
+    ok: false,
+    code: "ORD_LIVE_SUBMIT",
+    orderId: orderId || null,
+    transmitted: false,
+    supplierOrderSubmitted: false,
+    live: false,
+  };
+}
+
+module.exports = {
+  createStore,
+  runIsolatedOrder,
+  runConnected,
+  runAll,
+  SCENARIOS,
+  placeCustomerOrder,
+  selectSupplierAfterOrder,
+  cancelCustomerOrder,
+  requestCustomerReturn,
+  submitSupplierLive,
+};

@@ -39,11 +39,12 @@ function runImportToEuCustomer({ sku = "cotton_tshirt", origin = "TR", destinati
     goodsNet: net,
     kind: "B2C",
   });
+  const collectable = tax.chargeable === true && tax.vatRateVerified === true;
   const finance = netIncomeReport({
     actorId: "nedim_bey",
     incomeCountry: destination,
-    gross: net + (tax.vat || 0),
-    vat: tax.vat || 0,
+    gross: collectable ? net + tax.vat : null,
+    vat: collectable ? tax.vat : null,
     commission: 0,
     logistics: 0,
     supplierCost: 40,

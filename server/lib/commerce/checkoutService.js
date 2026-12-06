@@ -96,6 +96,8 @@ function transitionCheckout(checkoutId, toState) {
 }
 
 function startCheckout({ cartId, customerId, orderType, idempotencyKey, req } = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return stopped;
   if (req) {
     const credential = assertCommerceCredential(req);
     if (!credential || credential.blocked) {
@@ -140,6 +142,8 @@ function startCheckout({ cartId, customerId, orderType, idempotencyKey, req } = 
 }
 
 function validateCheckout(checkoutId, body = {}, ctx = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return stopped;
   const checkout = getCheckout(checkoutId, ctx);
   if (checkout.error) return checkout;
 
@@ -222,9 +226,47 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
     items: stock.cart.items,
     shipping: shipping.price,
     taxRate: tax.rate,
+    country: shippingAddr.country || "DE",
+    taxClass: tax.taxClass,
+    taxChargeable: tax.chargeable,
+    vatRateVerified: tax.vatRateVerified,
+    rateStatus: tax.rateStatus,
     discount: stock.cart.discount || 0,
     currency: stock.cart.cart.currency,
   });
+  if (totals.chargeable !== true || totals.payable == null) {
+    transitionCheckout(checkoutId, CHECKOUT_STATE.BLOCKED);
+    db.prepare(`
+      UPDATE commerce_checkouts SET
+        billing_json = ?, shipping_json = ?, totals_json = ?, metadata_json = ?, updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `).run(
+      JSON.stringify(billing),
+      JSON.stringify({ address: shippingAddr, method: shipping }),
+      JSON.stringify({
+        subtotal: totals.subtotal,
+        tax: null,
+        gross: null,
+        payable: null,
+        chargeable: false,
+        code: "RATE_WAITING",
+        estimate: totals.estimate,
+      }),
+      JSON.stringify({ validatedAt: new Date().toISOString(), taxCode: "RATE_WAITING" }),
+      checkoutId
+    );
+    return {
+      error: "RATE_WAITING",
+      code: "RATE_WAITING",
+      status: 409,
+      checkoutId,
+      state: CHECKOUT_STATE.BLOCKED,
+      chargeable: false,
+      totals: { subtotal: totals.subtotal, tax: null, gross: null, payable: null, estimate: totals.estimate },
+      dryRun: getEffectiveFlags().checkoutDryRunOnly,
+      salesEnabled: getEffectiveFlags().salesEnabled,
+    };
+  }
 
   const risk = assessCheckoutRisk({
     items: stock.cart.items,
@@ -276,6 +318,8 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
 
 function completeCheckout(checkoutId, body = {}, ctx = {}) {
   const run = () => {
+    const stopped = require("../salesMode").emergencyStopBlock();
+    if (stopped) return stopped;
     const checkout = getCheckout(checkoutId, ctx);
     if (checkout.error) return checkout;
     if (checkout.state !== CHECKOUT_STATE.READY) {

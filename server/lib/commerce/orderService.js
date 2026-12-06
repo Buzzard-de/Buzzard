@@ -300,7 +300,62 @@ function transitionOrderStatus(orderId, toStatus, { actorId = null } = {}) {
   }
 
   db.prepare("UPDATE commerce_orders SET status = ? WHERE id = ?").run(toStatus, orderId);
-  return getOrder(orderId);
+  return getOrder(orderId, { internal: true, skipAccessCheck: true });
+}
+
+function cancelOrder(orderId, ctx = {}) {
+  const order = getOrder(orderId, ctx);
+  if (order.error) return { ...order, refundIssued: false, captured: false, realMoneyMovement: false };
+  if (order.status === ORDER_STATUS.CANCELLED) {
+    return {
+      ok: true,
+      code: "ALREADY_CANCELLED",
+      idempotent: true,
+      order,
+      refundIssued: false,
+      captured: false,
+      realMoneyMovement: false,
+      salesEnabled: require("../salesMode").isSalesEnabled(),
+    };
+  }
+  const moneyStatuses = new Set([
+    ORDER_STATUS.PAID,
+    ORDER_STATUS.PROCESSING,
+    ORDER_STATUS.FULFILLING,
+    ORDER_STATUS.SHIPPED,
+    ORDER_STATUS.DELIVERED,
+    ORDER_STATUS.REFUNDED,
+  ]);
+  if (moneyStatuses.has(order.status)) {
+    return {
+      ok: false,
+      error: "REFUND_NOT_LIVE",
+      code: "REFUND_NOT_LIVE",
+      status: 403,
+      from: order.status,
+      refundIssued: false,
+      captured: false,
+      realMoneyMovement: false,
+    };
+  }
+  logSecurityEvent({
+    type: "order_dry_cancel",
+    success: true,
+    detail: { orderId, from: order.status, refundIssued: false, captured: false },
+  });
+  const moved = transitionOrderStatus(orderId, ORDER_STATUS.CANCELLED, { actorId: ctx.actorId || null });
+  if (moved.error) {
+    return { ...moved, refundIssued: false, captured: false, realMoneyMovement: false };
+  }
+  return {
+    ok: true,
+    code: "DRY_CANCEL",
+    order: moved,
+    refundIssued: false,
+    captured: false,
+    realMoneyMovement: false,
+    salesEnabled: require("../salesMode").isSalesEnabled(),
+  };
 }
 
 function submitSupplierOrder(orderId, { req } = {}) {
@@ -373,6 +428,7 @@ module.exports = {
   createOrderFromCheckout,
   getOrder,
   transitionOrderStatus,
+  cancelOrder,
   submitSupplierOrder,
   countOrdersByType,
   getCommercialOrderCount,

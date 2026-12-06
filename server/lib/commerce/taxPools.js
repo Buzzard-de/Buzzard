@@ -43,7 +43,16 @@ function postNetIncome({ country, netIncome = 0, period = "2026-Q4" } = {}) {
   return {
     ok: true,
     period,
-    entry: { country: key, net, reserve, spendable, vat: vat.ok ? vat.vat : null },
+    entry: {
+      country: key,
+      net,
+      reserve,
+      spendable,
+      vat: vat.ok ? vat.vat : null,
+      chargeable: vat.chargeable === true,
+      vatRateVerified: vat.vatRateVerified === true,
+      rateStatus: vat.rateStatus || null,
+    },
     pool: snapshot(key),
     paymentAuthority: false,
   };

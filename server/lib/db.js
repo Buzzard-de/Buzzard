@@ -1,16 +1,276 @@
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const Database = require("better-sqlite3");
-const { resolveDbPath, ensureDbDirectory, getPersistenceInfo } = require("./dbPaths");
+const { resolveDbPath, ensureDbDirectory, getPersistenceInfo, defaultDbPath, isAutomatedTestProcess } = require("./dbPaths");
 
-const dataDir = path.join(__dirname, "..", "data");
-fs.mkdirSync(dataDir, { recursive: true });
+let dbConnection = null;
+let dbMode = null;
+let activePath = null;
 
-const dbPath = ensureDbDirectory(resolveDbPath());
-const db = new Database(dbPath);
-db.pragma("busy_timeout = 8000");
-db.pragma("foreign_keys = ON");
+function productionCatalogPath() {
+  return path.resolve(defaultDbPath);
+}
 
+function isProductionCatalog(dbFile) {
+  return path.resolve(dbFile) === productionCatalogPath();
+}
+
+function sameOrInside(root, target) {
+  const rel = path.relative(root, target);
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
+}
+
+function isProductionPath(dbFile) {
+  const resolved = path.resolve(String(dbFile || ""));
+  if (isProductionCatalog(resolved)) return true;
+  if (resolved === "/var/data" || resolved.startsWith(`${path.sep}var${path.sep}data${path.sep}`)) return true;
+  const dataDir = path.resolve(path.dirname(defaultDbPath));
+  return resolved === dataDir || resolved.startsWith(`${dataDir}${path.sep}`);
+}
+
+function realTmpRoot() {
+  return fs.realpathSync(path.resolve(os.tmpdir()));
+}
+
+function directoryIsSafe(dir, tmpRoot) {
+  let st;
+  try {
+    st = fs.lstatSync(dir);
+  } catch {
+    return false;
+  }
+  let real = dir;
+  if (st.isSymbolicLink()) {
+    try {
+      real = fs.realpathSync(dir);
+    } catch {
+      return false;
+    }
+    if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) return false;
+    try {
+      st = fs.statSync(real);
+    } catch {
+      return false;
+    }
+  } else {
+    try {
+      real = fs.realpathSync(dir);
+    } catch {
+      return false;
+    }
+  }
+  if (!st.isDirectory() || !sameOrInside(tmpRoot, real) || isProductionPath(real)) return false;
+  try {
+    fs.accessSync(real, fs.constants.W_OK | fs.constants.X_OK);
+  } catch {
+    return false;
+  }
+  const worldWritable = (st.mode & 0o002) !== 0;
+  const sticky = (st.mode & 0o1000) !== 0;
+  if (worldWritable && !sticky) return false;
+  const uidOk = typeof process.getuid !== "function" || st.uid === process.getuid();
+  const stickyRoot = worldWritable && sticky && real === tmpRoot;
+  return uidOk || stickyRoot;
+}
+
+function fileIsSafe(file) {
+  let st;
+  try {
+    st = fs.lstatSync(file);
+  } catch {
+    return false;
+  }
+  if (st.isSymbolicLink() || !st.isFile() || st.nlink > 1) return false;
+  if ((st.mode & 0o002) !== 0) return false;
+  if (typeof process.getuid === "function" && st.uid !== process.getuid()) return false;
+  try {
+    fs.accessSync(file, fs.constants.W_OK);
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+function verifyIsolatedTestDatabase(dbFile) {
+  if (!isAutomatedTestProcess()) return { ok: false, code: "NOT_A_TEST_PROCESS" };
+  if (typeof dbFile !== "string" || dbFile.trim() === "") return { ok: false, code: "PATH_REQUIRED" };
+  let tmpRoot;
+  try {
+    tmpRoot = realTmpRoot();
+  } catch {
+    return { ok: false, code: "TMP_UNAVAILABLE" };
+  }
+  const lexicalTmp = path.resolve(os.tmpdir());
+  const resolved = path.resolve(dbFile);
+  if (isProductionPath(resolved)) return { ok: false, code: "PRODUCTION_DB_PROTECTED" };
+  if (resolved === lexicalTmp || !sameOrInside(lexicalTmp, resolved)) {
+    return { ok: false, code: "PATH_OUTSIDE_TMP" };
+  }
+  const parts = path.relative(lexicalTmp, resolved).split(path.sep).filter(Boolean);
+  let cursor = lexicalTmp;
+  for (let i = 0; i < parts.length; i += 1) {
+    const next = path.join(cursor, parts[i]);
+    const last = i === parts.length - 1;
+    let st;
+    try {
+      st = fs.lstatSync(next);
+    } catch (err) {
+      if (err.code !== "ENOENT") return { ok: false, code: "PATH_UNAVAILABLE" };
+      if (!directoryIsSafe(cursor, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+      return { ok: true, path: resolved, code: "TMP_TEST_DB" };
+    }
+    if (st.isSymbolicLink()) {
+      let real;
+      try {
+        real = fs.realpathSync(next);
+      } catch {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      if (last) return { ok: false, code: "SYMLINK_DB_FILE" };
+      if (!directoryIsSafe(real, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+      cursor = real;
+      continue;
+    }
+    if (last) {
+      if (!fileIsSafe(next)) return { ok: false, code: "TMP_FILE_PERMISSION" };
+      let real;
+      try {
+        real = fs.realpathSync(next);
+      } catch {
+        return { ok: false, code: "PATH_UNAVAILABLE" };
+      }
+      if (!sameOrInside(tmpRoot, real) || isProductionPath(real)) {
+        return { ok: false, code: "SYMLINK_ESCAPE" };
+      }
+      return { ok: true, path: real, code: "TMP_TEST_DB" };
+    }
+    if (!st.isDirectory()) return { ok: false, code: "PATH_NOT_A_FILE" };
+    if (!directoryIsSafe(next, tmpRoot)) return { ok: false, code: "TMP_DIR_PERMISSION" };
+    cursor = next;
+  }
+  return { ok: false, code: "PATH_OUTSIDE_TMP" };
+}
+
+function isIsolatedTestPath(dbFile) {
+  return verifyIsolatedTestDatabase(dbFile).ok === true;
+}
+
+function assertWritableInitAllowed(dbFile, options) {
+  if (isProductionPath(dbFile) || isProductionCatalog(dbFile)) {
+    if (isAutomatedTestProcess() || options.startup !== true) {
+      const error = new Error("PRODUCTION_DB_INIT_BLOCKED");
+      error.code = "PRODUCTION_DB_INIT_BLOCKED";
+      throw error;
+    }
+    return;
+  }
+  if (!isAutomatedTestProcess()) return;
+  const verdict = verifyIsolatedTestDatabase(dbFile);
+  if (!verdict.ok) {
+    const error = new Error(verdict.code || "ISOLATED_DB_REQUIRED");
+    error.code = verdict.code || "ISOLATED_DB_REQUIRED";
+    throw error;
+  }
+}
+
+function openReadOnly(dbFile) {
+  const resolved = path.resolve(dbFile);
+  if (isAutomatedTestProcess() && (isProductionPath(resolved) || isProductionCatalog(resolved))) {
+    const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+    error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+    throw error;
+  }
+  if (isAutomatedTestProcess() && fs.existsSync(resolved)) {
+    try {
+      const real = fs.realpathSync(resolved);
+      if (isProductionPath(real) || isProductionCatalog(real)) {
+        const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+        error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+        throw error;
+      }
+    } catch (err) {
+      if (err.code === "PRODUCTION_DB_OPEN_BLOCKED") throw err;
+      const error = new Error("PRODUCTION_DB_OPEN_BLOCKED");
+      error.code = "PRODUCTION_DB_OPEN_BLOCKED";
+      throw error;
+    }
+  }
+  if (!fs.existsSync(dbFile)) {
+    const error = new Error("DB_NOT_INITIALIZED");
+    error.code = "DB_NOT_INITIALIZED";
+    throw error;
+  }
+  const database = new Database(dbFile, { readonly: true, fileMustExist: true });
+  dbConnection = database;
+  dbMode = "readonly";
+  activePath = path.resolve(dbFile);
+  return database;
+}
+
+function currentDbPath() {
+  return activePath || resolveDbPath();
+}
+
+function ensureConnection() {
+  if (dbConnection) return dbConnection;
+  const dbFile = resolveDbPath();
+  if (isIsolatedTestPath(dbFile)) return initializeDatabase({ isolated: true });
+  return openReadOnly(dbFile);
+}
+
+const db = new Proxy(Object.create(null), {
+  get(_target, prop) {
+    if (prop === "then" || typeof prop === "symbol") return undefined;
+    const connection = ensureConnection();
+    const value = connection[prop];
+    return typeof value === "function" ? value.bind(connection) : value;
+  },
+  set(_target, prop, value) {
+    const connection = ensureConnection();
+    connection[prop] = value;
+    return true;
+  },
+});
+
+function initializeDatabase(options = {}) {
+  if (dbConnection && (dbMode === "migrated" || dbMode === "migrating")) return dbConnection;
+  if (dbConnection) {
+    const error = new Error("DB_ALREADY_OPEN");
+    error.code = "DB_ALREADY_OPEN";
+    throw error;
+  }
+  const dbFile = resolveDbPath();
+  assertWritableInitAllowed(dbFile, options);
+  const prepared = ensureDbDirectory(dbFile);
+  const database = new Database(prepared);
+  database.pragma("busy_timeout = 8000");
+  database.pragma("foreign_keys = ON");
+  dbConnection = database;
+  activePath = path.resolve(prepared);
+  dbMode = "migrating";
+  try {
+    applyCoreSchema(database);
+    runMigrationsAndSeed();
+    dbMode = "migrated";
+    return database;
+  } catch (error) {
+    try {
+      database.close();
+    } catch {
+      /* already closed */
+    }
+    dbConnection = null;
+    dbMode = null;
+    activePath = null;
+    throw error;
+  }
+}
+
+function applyCoreSchema(db) {
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -242,6 +502,7 @@ CREATE TABLE IF NOT EXISTS tax_rates (
  rate REAL NOT NULL
 );
 `);
+}
 
 function slugify(value) {
   return String(value || "")
@@ -296,7 +557,6 @@ function migrateCatalogSeo() {
   `);
 }
 
-migrateCatalogSeo();
 
 const DEFAULT_LOCALES = [
   ["de-DE", "Deutsch", "EUR", "DE"],
@@ -321,28 +581,13 @@ const DEFAULT_LOCALES = [
   ["es-ES", "Español", "EUR", "ES"],
 ];
 
-const DEFAULT_TAX_RATES = [
-  ["DE", 0.19],
-  ["FR", 0.2],
-  ["NL", 0.21],
-  ["PL", 0.23],
-  ["GB", 0.2],
-  ["TR", 0.2],
-  ["RS", 0.2],
-  ["BA", 0.17],
-  ["AL", 0.2],
-  ["MK", 0.18],
-  ["BG", 0.2],
-  ["RO", 0.21],
-  ["GR", 0.24],
-  ["HR", 0.25],
-  ["HU", 0.27],
-  ["CZ", 0.21],
-  ["SK", 0.23],
-  ["SI", 0.22],
-  ["IT", 0.22],
-  ["ES", 0.21],
-];
+function standardTaxSeedRows() {
+  const rates = require("../../data/standard-vat.json");
+  return Object.entries(rates).map(([code, percent]) => [
+    code === "EL" ? "GR" : code,
+    Number(percent) / 100,
+  ]);
+}
 
 function migrateLocalizationFeeds() {
   const insertLocale = db.prepare(
@@ -351,7 +596,7 @@ function migrateLocalizationFeeds() {
   for (const row of DEFAULT_LOCALES) insertLocale.run(...row);
 
   const insertTax = db.prepare("INSERT OR IGNORE INTO tax_rates(country_code, rate) VALUES(?,?)");
-  for (const row of DEFAULT_TAX_RATES) insertTax.run(...row);
+  for (const row of standardTaxSeedRows()) insertTax.run(...row);
 
   const shippingCount = db.prepare("SELECT COUNT(*) n FROM shipping_rates").get().n;
   if (shippingCount === 0) {
@@ -408,7 +653,6 @@ function migrateLocalizationFeeds() {
   }
 }
 
-migrateLocalizationFeeds();
 
 function migrateCustomerCheckout() {
   ensureColumn("addresses", "phone", "TEXT DEFAULT ''");
@@ -500,7 +744,6 @@ function migrateCustomerCheckout() {
   }
 }
 
-migrateCustomerCheckout();
 
 function migrateCustomerSupport() {
   ensureColumn("notifications", "channel", "TEXT DEFAULT 'in_app'");
@@ -558,7 +801,6 @@ function migrateCustomerSupport() {
   }
 }
 
-migrateCustomerSupport();
 
 function migrateCrmLoyalty() {
   db.exec(`
@@ -671,7 +913,6 @@ function migrateCrmLoyalty() {
   }
 }
 
-migrateCrmLoyalty();
 
 function migrateAnalyticsDashboard() {
   db.exec(`
@@ -755,7 +996,6 @@ function migrateAnalyticsDashboard() {
   }
 }
 
-migrateAnalyticsDashboard();
 
 function migrateMarketingCenter() {
   db.exec(`
@@ -890,7 +1130,6 @@ function migrateMarketingCenter() {
   }
 }
 
-migrateMarketingCenter();
 
 function migrateMarketplaceHub() {
   db.exec(`
@@ -1014,7 +1253,6 @@ function migrateMarketplaceHub() {
   }
 }
 
-migrateMarketplaceHub();
 
 function migrateSupplierHubV16() {
   [
@@ -1119,7 +1357,6 @@ function migrateSupplierHubV16() {
   }
 }
 
-migrateSupplierHubV16();
 
 function migrateLogisticsFulfillmentV17() {
   db.exec(`
@@ -1221,7 +1458,6 @@ function migrateLogisticsFulfillmentV17() {
   }
 }
 
-migrateLogisticsFulfillmentV17();
 
 function migrateWmsInventoryV18() {
   db.exec(`
@@ -1342,7 +1578,6 @@ function migrateWmsInventoryV18() {
   }
 }
 
-migrateWmsInventoryV18();
 
 function migratePimCatalogV19() {
   db.exec(`
@@ -1515,7 +1750,6 @@ function migratePimCatalogV19() {
   }
 }
 
-migratePimCatalogV19();
 
 function migrateIdentitySecurityV20() {
   [
@@ -1533,6 +1767,7 @@ function migrateIdentitySecurityV20() {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER,
       refresh_hash TEXT UNIQUE,
+      family_id TEXT,
       user_agent TEXT,
       ip_hash TEXT,
       expires_at TEXT,
@@ -1591,6 +1826,13 @@ function migrateIdentitySecurityV20() {
       FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
     );
   `);
+  ensureColumn("identity_sessions", "family_id", "TEXT");
+  db.prepare(`
+    UPDATE identity_sessions
+    SET family_id = 'session-' || id
+    WHERE family_id IS NULL OR family_id = ''
+  `).run();
+  db.exec("CREATE INDEX IF NOT EXISTS idx_identity_sessions_family ON identity_sessions(family_id)");
 
   const admin = db.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get();
   if (admin) {
@@ -1604,7 +1846,6 @@ function migrateIdentitySecurityV20() {
   db.prepare("UPDATE users SET updated_at = CURRENT_TIMESTAMP WHERE updated_at IS NULL OR updated_at = ''").run();
 }
 
-migrateIdentitySecurityV20();
 
 function migratePaymentsFinanceV21() {
   db.exec(`
@@ -1734,7 +1975,6 @@ function migratePaymentsFinanceV21() {
   }
 }
 
-migratePaymentsFinanceV21();
 
 function migrateOrderManagementV22() {
   db.exec(`
@@ -1841,7 +2081,6 @@ function migrateOrderManagementV22() {
   }
 }
 
-migrateOrderManagementV22();
 
 function migrateCartCheckoutV23() {
   db.exec(`
@@ -1945,7 +2184,6 @@ function migrateCartCheckoutV23() {
   }
 }
 
-migrateCartCheckoutV23();
 
 function migrateCrmCustomerServiceV24() {
   db.exec(`
@@ -2057,7 +2295,6 @@ function migrateCrmCustomerServiceV24() {
   }
 }
 
-migrateCrmCustomerServiceV24();
 
 function migrateReturnsRmaV25() {
   db.exec(`
@@ -2170,7 +2407,6 @@ function migrateReturnsRmaV25() {
   }
 }
 
-migrateReturnsRmaV25();
 
 function migrateMarketingLoyaltyV26() {
   db.exec(`
@@ -2285,7 +2521,6 @@ function migrateMarketingLoyaltyV26() {
   }
 }
 
-migrateMarketingLoyaltyV26();
 
 function migrateReviewsRatingsV27() {
   db.exec(`
@@ -2390,7 +2625,6 @@ function migrateReviewsRatingsV27() {
   }
 }
 
-migrateReviewsRatingsV27();
 
 function migrateAiCenterV28() {
   db.exec(`
@@ -2461,7 +2695,6 @@ function migrateAiCenterV28() {
   }
 }
 
-migrateAiCenterV28();
 
 function migrateAdvancedSearchV29() {
   db.exec(`
@@ -2574,7 +2807,6 @@ function migrateAdvancedSearchV29() {
   }
 }
 
-migrateAdvancedSearchV29();
 
 function migrateProductCatalogPimV30() {
   db.exec(`
@@ -2766,7 +2998,6 @@ function migrateProductCatalogPimV30() {
   }
 }
 
-migrateProductCatalogPimV30();
 
 function migrateSupplierIntegrationHubV31() {
   db.exec(`
@@ -2907,7 +3138,6 @@ function migrateSupplierIntegrationHubV31() {
   }
 }
 
-migrateSupplierIntegrationHubV31();
 function migrateOrderManagementV32() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS oms32_records(
@@ -2943,7 +3173,6 @@ function migrateOrderManagementV32() {
   }
 }
 
-migrateOrderManagementV32();
 
 
 function migrateFulfillmentV33() {
@@ -2981,7 +3210,6 @@ function migrateFulfillmentV33() {
   }
 }
 
-migrateFulfillmentV33();
 
 
 function migrateLogisticsV34() {
@@ -3019,7 +3247,6 @@ function migrateLogisticsV34() {
   }
 }
 
-migrateLogisticsV34();
 
 
 function migrateMarketplaceV35() {
@@ -3057,7 +3284,6 @@ function migrateMarketplaceV35() {
   }
 }
 
-migrateMarketplaceV35();
 
 
 function migratePaymentsV36() {
@@ -3095,7 +3321,6 @@ function migratePaymentsV36() {
   }
 }
 
-migratePaymentsV36();
 
 
 function migrateInternationalV37() {
@@ -3133,7 +3358,6 @@ function migrateInternationalV37() {
   }
 }
 
-migrateInternationalV37();
 
 
 function migrateSecurityV38() {
@@ -3171,7 +3395,6 @@ function migrateSecurityV38() {
   }
 }
 
-migrateSecurityV38();
 
 
 function migrateAnalyticsV39() {
@@ -3209,7 +3432,6 @@ function migrateAnalyticsV39() {
   }
 }
 
-migrateAnalyticsV39();
 
 
 function migrateMasterAdminV40() {
@@ -3247,7 +3469,6 @@ function migrateMasterAdminV40() {
   }
 }
 
-migrateMasterAdminV40();
 
 function migrateCoreFoundationPart2() {
   db.exec(`
@@ -3879,16 +4100,6 @@ function migrateCoreFoundationPart17() {
   }
 }
 
-migrateCoreFoundationPart2();
-migrateCoreFoundationPart5();
-migrateCoreFoundationPart6();
-migrateCoreFoundationPart8();
-migrateCoreFoundationPart10();
-migrateCoreFoundationPart16();
-migrateCoreFoundationPart17();
-migrateMasterIntegrationFoundation();
-migrateMasterIntegrationPhase2();
-migrateMasterIntegrationPhase3();
 
 function migrateMasterIntegrationFoundation() {
   db.exec(`
@@ -4063,9 +4274,9 @@ function seed() {
   }
 }
 
-seed();
 
 function getDatabaseHealth() {
+  const dbPath = currentDbPath();
   try {
     const users = db.prepare("SELECT COUNT(*) n FROM users").get().n;
     const products = db.prepare("SELECT COUNT(*) n FROM products").get().n;
@@ -4105,9 +4316,189 @@ function getDatabaseHealth() {
   }
 }
 
+
+function runMigrationsAndSeed() {
+  migrateCatalogSeo();
+  migrateLocalizationFeeds();
+  migrateCustomerCheckout();
+  migrateCustomerSupport();
+  migrateCrmLoyalty();
+  migrateAnalyticsDashboard();
+  migrateMarketingCenter();
+  migrateMarketplaceHub();
+  migrateSupplierHubV16();
+  migrateLogisticsFulfillmentV17();
+  migrateWmsInventoryV18();
+  migratePimCatalogV19();
+  migrateIdentitySecurityV20();
+  migratePaymentsFinanceV21();
+  migrateOrderManagementV22();
+  migrateCartCheckoutV23();
+  migrateCrmCustomerServiceV24();
+  migrateReturnsRmaV25();
+  migrateMarketingLoyaltyV26();
+  migrateReviewsRatingsV27();
+  migrateAiCenterV28();
+  migrateAdvancedSearchV29();
+  migrateProductCatalogPimV30();
+  migrateSupplierIntegrationHubV31();
+  migrateOrderManagementV32();
+  migrateFulfillmentV33();
+  migrateLogisticsV34();
+  migrateMarketplaceV35();
+  migratePaymentsV36();
+  migrateInternationalV37();
+  migrateSecurityV38();
+  migrateAnalyticsV39();
+  migrateMasterAdminV40();
+  migrateCoreFoundationPart2();
+  migrateCoreFoundationPart5();
+  migrateCoreFoundationPart6();
+  migrateCoreFoundationPart8();
+  migrateCoreFoundationPart10();
+  migrateCoreFoundationPart16();
+  migrateCoreFoundationPart17();
+  migrateMasterIntegrationFoundation();
+  migrateMasterIntegrationPhase2();
+  migrateMasterIntegrationPhase3();
+  seed();
+}
+
+function rotateIdentityRefresh(input = {}) {
+  const database = ensureConnection();
+  const hash = typeof input.hash === "string" ? input.hash : "";
+  const nextHash = typeof input.nextHash === "string" ? input.nextHash : "";
+  const expiresIn = typeof input.expiresIn === "string" && /^\+\d+ days$/.test(input.expiresIn) ? input.expiresIn : "+30 days";
+  const run = database.transaction(() => {
+    const updated = database.prepare(`
+      UPDATE identity_sessions
+      SET revoked = 1
+      WHERE refresh_hash = ? AND revoked = 0 AND expires_at > datetime('now')
+    `).run(hash);
+    if (updated.changes === 1) {
+      const current = database.prepare(`
+        SELECT user_id, family_id, user_agent, ip_hash
+        FROM identity_sessions
+        WHERE refresh_hash = ?
+      `).get(hash);
+      if (!current) {
+        const error = new Error("refresh_not_current");
+        error.code = "REFRESH_NOT_CURRENT";
+        throw error;
+      }
+      const user = database.prepare("SELECT status FROM users WHERE id = ?").get(current.user_id);
+      if (!user || (user.status || "active") !== "active") {
+        const error = new Error("refresh_not_current");
+        error.code = "REFRESH_NOT_CURRENT";
+        throw error;
+      }
+      database.prepare(`
+        INSERT INTO identity_sessions(user_id, refresh_hash, family_id, user_agent, ip_hash, expires_at, revoked)
+        VALUES(?,?,?,?,?,datetime('now', ?),0)
+      `).run(
+        current.user_id,
+        nextHash,
+        current.family_id,
+        current.user_agent || "",
+        current.ip_hash || "",
+        expiresIn
+      );
+      return { ok: true, reuse: false, revoked: false, userId: current.user_id, familyId: current.family_id, changes: 1 };
+    }
+    if (updated.changes !== 0) {
+      const error = new Error("refresh_not_current");
+      error.code = "REFRESH_NOT_CURRENT";
+      throw error;
+    }
+    const row = database.prepare(`
+      SELECT user_id, family_id, revoked
+      FROM identity_sessions
+      WHERE refresh_hash = ?
+    `).get(hash);
+    if (!row || row.revoked !== 1) {
+      const error = new Error("refresh_not_current");
+      error.code = "REFRESH_NOT_CURRENT";
+      throw error;
+    }
+    const familyId = typeof row.family_id === "string" ? row.family_id.trim() : "";
+    if (!familyId) {
+      const error = new Error("family_id_missing");
+      error.code = "FAMILY_ID_MISSING";
+      throw error;
+    }
+    const owner = database.prepare("SELECT id FROM users WHERE id = ?").get(row.user_id);
+    if (!owner) {
+      const error = new Error("family_owner_missing");
+      error.code = "FAMILY_OWNER_MISSING";
+      throw error;
+    }
+    const pending = database.prepare(`
+      SELECT COUNT(*) AS n
+      FROM identity_sessions
+      WHERE family_id = ? AND user_id = ? AND revoked = 0
+    `).get(familyId, row.user_id).n;
+    const revoked = database.prepare(`
+      UPDATE identity_sessions
+      SET revoked = 1
+      WHERE family_id = ? AND user_id = ? AND revoked = 0
+    `).run(familyId, row.user_id);
+    if (revoked.changes !== pending) {
+      const error = new Error("family_revoke_failed");
+      error.code = "FAMILY_REVOKE_FAILED";
+      throw error;
+    }
+    return {
+      ok: false,
+      reuse: true,
+      revoked: true,
+      userId: row.user_id,
+      familyId,
+      changes: revoked.changes,
+    };
+  });
+  try {
+    return run.immediate();
+  } catch (error) {
+    if (!error || error.code === "REFRESH_NOT_CURRENT") {
+      return { ok: false, reuse: false, revoked: false, code: error && error.code ? error.code : "REFRESH_NOT_CURRENT" };
+    }
+    if (error.code === "FAMILY_ID_MISSING" || error.code === "FAMILY_OWNER_MISSING" || error.code === "FAMILY_REVOKE_FAILED") {
+      return { ok: false, reuse: true, revoked: false, code: error.code, changes: 0 };
+    }
+    throw error;
+  }
+}
+
+function revokeIdentityFamily(familyId, userId) {
+  if (!familyId) return { changes: 0 };
+  const database = ensureConnection();
+  const run = database.transaction(() => database.prepare(`
+    UPDATE identity_sessions
+    SET revoked = 1
+    WHERE family_id = ? AND user_id = ? AND revoked = 0
+  `).run(familyId, userId));
+  return run.immediate();
+}
+
+function closeDatabaseIfOpen() {
+  if (!dbConnection) return { closed: false, reason: "not_open" };
+  dbConnection.close();
+  dbConnection = null;
+  dbMode = null;
+  activePath = null;
+  return { closed: true };
+}
+
 module.exports = {
   db,
-  dbPath,
+  closeDatabaseIfOpen,
+  get dbPath() {
+    return currentDbPath();
+  },
+  initializeDatabase,
+  rotateIdentityRefresh,
+  revokeIdentityFamily,
+  openReadOnly,
   getDatabaseHealth,
-  getPersistenceInfo: () => getPersistenceInfo(dbPath),
+  getPersistenceInfo: () => getPersistenceInfo(currentDbPath()),
 };

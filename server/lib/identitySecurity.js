@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
-const { db } = require("./db");
+const { db, rotateIdentityRefresh, revokeIdentityFamily } = require("./db");
 const { hashPassword: legacyHashPassword } = require("./dbAuth");
 
 const { secret } = require("./jwtSecret");
@@ -162,12 +162,14 @@ function loginUser(body = {}, req) {
   if (!ok) return { error: "Invalid email or password", status: 401 };
 
   const refreshRaw = crypto.randomBytes(48).toString("hex");
+  const familyId = crypto.randomBytes(16).toString("hex");
   db.prepare(`
-    INSERT INTO identity_sessions(user_id, refresh_hash, user_agent, ip_hash, expires_at)
-    VALUES(?,?,?,?,datetime('now', ?))
+    INSERT INTO identity_sessions(user_id, refresh_hash, family_id, user_agent, ip_hash, expires_at)
+    VALUES(?,?,?,?,?,datetime('now', ?))
   `).run(
     user.id,
     sha256(refreshRaw),
+    familyId,
     req.headers["user-agent"] || "",
     ipHash(req),
     `+${refreshDays} days`
@@ -181,35 +183,52 @@ function loginUser(body = {}, req) {
   };
 }
 
-function refreshAccessToken(body = {}) {
-  const session = db
-    .prepare(`
-      SELECT s.*, u.email, u.role, u.status
-      FROM identity_sessions s
-      JOIN users u ON u.id = s.user_id
-      WHERE s.refresh_hash = ? AND s.revoked = 0 AND s.expires_at > datetime('now')
-    `)
-    .get(sha256(tokenText(body.refreshToken)));
-
-  if (!session || session.status !== "active") {
+function refreshAccessToken(body = {}, req = {}) {
+  const presented = tokenText(body.refreshToken);
+  if (!presented) return { error: "Invalid refresh token", status: 401 };
+  const nextRaw = crypto.randomBytes(48).toString("hex");
+  let rotated;
+  try {
+    rotated = rotateIdentityRefresh({
+      hash: sha256(presented),
+      nextHash: sha256(nextRaw),
+      expiresIn: `+${refreshDays} days`,
+    });
+  } catch {
     return { error: "Invalid refresh token", status: 401 };
   }
-
+  if (!rotated.ok) {
+    return { error: "Invalid refresh token", status: 401 };
+  }
+  const user = db.prepare("SELECT id, email, role, status FROM users WHERE id = ?").get(rotated.userId);
+  if (!user || (user.status || "active") !== "active") {
+    revokeIdentityFamily(rotated.familyId, rotated.userId);
+    return { error: "Invalid refresh token", status: 401 };
+  }
+  audit(user.id, "refresh", req, { rotated: true });
   return {
     accessToken: jwt.sign(
-      require("./dbAuth").buildClaims({ id: session.user_id, email: session.email, role: session.role }),
+      require("./dbAuth").buildClaims({ id: user.id, email: user.email, role: user.role }),
       secret,
       { expiresIn: `${accessMinutes}m`, algorithm: "HS256" }
     ),
+    refreshToken: nextRaw,
   };
 }
 
 function logoutUser(userId, body = {}, req) {
-  if (body.refreshToken) {
-    db.prepare("UPDATE identity_sessions SET revoked = 1 WHERE refresh_hash = ? AND user_id = ?").run(
-      sha256(tokenText(body.refreshToken)),
-      userId
-    );
+  const presented = tokenText(body.refreshToken);
+  if (presented) {
+    const row = db.prepare(`
+      SELECT family_id FROM identity_sessions WHERE refresh_hash = ? AND user_id = ?
+    `).get(sha256(presented), userId);
+    if (row && row.family_id) revokeIdentityFamily(row.family_id, userId);
+    else if (row) {
+      db.prepare("UPDATE identity_sessions SET revoked = 1 WHERE refresh_hash = ? AND user_id = ?").run(
+        sha256(presented),
+        userId
+      );
+    }
   }
   audit(userId, "logout", req);
   return { ok: true };

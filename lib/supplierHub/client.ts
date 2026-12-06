@@ -116,14 +116,24 @@ export async function linkTecDocCompatibility(body: {
   });
 }
 
-export async function fetchTecDocCompatibility(sku: string): Promise<SupplierHubCompatibility[]> {
+export async function fetchTecDocCompatibility(sku: string): Promise<{
+  rows: SupplierHubCompatibility[];
+  live: boolean;
+  sandbox: boolean;
+}> {
   const base = apiBase();
   if (!base) throw new Error("supplierHub.apiUnavailable");
   const res = await browserFetch(`${base}/api/tecdoc/compatibility/${encodeURIComponent(sku)}`, {
     headers: { Accept: "application/json" },
   });
   if (!res.ok) throw new Error("supplierHub.requestFailed");
-  return (await res.json()) as SupplierHubCompatibility[];
+  const body = await res.json();
+  const rows = Array.isArray(body) ? body : Array.isArray(body?.matches) ? body.matches : [];
+  return {
+    rows,
+    live: body?.live === true && body?.compatibilityVerified === true,
+    sandbox: body?.sandbox === true || body?.live !== true,
+  };
 }
 
 export async function fetchCompatibleSkusForVehicle(vehicleId: number): Promise<string[]> {

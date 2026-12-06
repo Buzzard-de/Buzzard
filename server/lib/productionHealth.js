@@ -160,6 +160,7 @@ function getBackupHealthSummary() {
     const backupAutomation = require("./backupAutomation");
     return backupAutomation.getBackupReadiness();
   } catch (err) {
+    if (err && (err.code === "BACKUP_PROBE_REFUSED" || err.code === "SYNTHETIC_BACKUP_DIR_IS_PRODUCTION")) throw err;
     return { error: err.message };
   }
 }

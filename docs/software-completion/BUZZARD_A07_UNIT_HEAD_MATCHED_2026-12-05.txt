@@ -1,0 +1,54 @@
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run test:unit
+START 2026-12-05T22:14:48+01:00
+END 2026-12-05T22:16:11+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 83
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 database=/tmp/buzzard-test-sqlite via Vitest LD_PRELOAD and fs-guard on production paths
+
+
+> buzzard@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v4.1.12 /home/ubuntu/buzzard-worktrees/save-full-worktree-c293
+
+/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:205
+    throw error;
+    ^
+
+Error: DB_NOT_INITIALIZED
+    at openReadOnly (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:203:19)
+    at ensureConnection (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:222:10)
+    at Object.get (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/db.js:228:24)
+    at recordAudit (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/operationsAudit.js:28:6)
+    at Object.recordFromRequest (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/operationsAudit.js:64:10)
+    at recordGateAudit (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/adminSafetyGate.js:14:26)
+    at Object.assertAdminAction (/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/operations/adminSafetyGate.js:86:5)
+    at [eval]:4:29
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12 {
+  code: 'DB_NOT_INITIALIZED'
+}
+
+Node.js v22.23.4
+
+ Test Files  269 passed (269)
+      Tests  2439 passed (2439)
+   Start at  21:14:48
+   Duration  82.36s (transform 2.55s, setup 0ms, import 7.89s, tests 215.01s, environment 18ms)
+
+
+BRANCH cursor/phases-33-50-completion-c293
+HEAD f667bd920db7bee83fc980f2845b49465a7f4b08
+COMMAND npm run test:unit
+START 2026-12-05T22:14:48+01:00
+END 2026-12-05T22:16:11+01:00
+EXIT_CODE 0
+HEAD_END f667bd920db7bee83fc980f2845b49465a7f4b08
+DURATION_SECONDS 83
+RESULT passed
+ENVIRONMENT BUZZARD_SALES_ENABLED=0 BUZZARD_ISOLATED=1 database=/tmp/buzzard-test-sqlite via Vitest LD_PRELOAD and fs-guard on production paths

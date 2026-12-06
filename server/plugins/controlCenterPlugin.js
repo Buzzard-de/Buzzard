@@ -12,6 +12,7 @@ const { logAuditFromRequest } = require("../lib/coreAudit");
 const controlCenter = require("../lib/controlCenter");
 const { enqueueTaskProcessing, resumeAfterApproval } = require("../lib/aiOrchestrator");
 const { getDatabaseHealth } = require("../lib/db");
+const { redactPublicHealth } = require("../lib/publicHealthBody");
 const { getOrchestratorStatus } = require("../lib/orchestratorBridge");
 const { getGuardianStatus } = require("../lib/guardianBridge");
 
@@ -36,7 +37,7 @@ function requirePerm(req, res, permission) {
 module.exports = {
   register(app) {
     app.get("/api/health/db", (_req, res) => {
-      res.json({ success: true, database: getDatabaseHealth() });
+      res.json(redactPublicHealth({ success: true, database: getDatabaseHealth() }));
     });
 
     app.get("/api/health/ai", async (_req, res) => {

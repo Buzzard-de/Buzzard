@@ -2,7 +2,7 @@
  * Part 15 — Production safety gate before catalog import/publish writes.
  * Stops if commercial sales, payments, or go-live lock preconditions are violated.
  */
-const goLiveApproval = require("../commerce/goLiveApproval");
+const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 
 function checkProductionSafety() {
   const issues = [];
@@ -22,7 +22,7 @@ function checkProductionSafety() {
   if (process.env.BUZZARD_SUPPLIER_ORDERS_ENABLED === "1") {
     issues.push("Supplier orders must remain blocked");
   }
-  if (!goLiveApproval.PRODUCTION_SAFETY_LOCK) {
+  if (!PRODUCTION_SAFETY_LOCK) {
     issues.push("Go-Live Lock must remain ACTIVE");
   }
 
@@ -30,7 +30,7 @@ function checkProductionSafety() {
     ok: issues.length === 0,
     issues,
     salesEnabled: process.env.BUZZARD_SALES_ENABLED === "1",
-    goLiveLock: goLiveApproval.PRODUCTION_SAFETY_LOCK,
+    goLiveLock: PRODUCTION_SAFETY_LOCK,
   };
 }
 

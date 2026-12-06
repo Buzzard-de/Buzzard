@@ -1,12 +1,151 @@
 # Buzzard — Phase 1–21 master status
 
-**Checkpoint:** `9b86c1b7` (`9b86c1b70159c32d644f2596f61ae8388ad401ec`)  
-**Branch:** `cursor/save-full-worktree-c293`  
-**Worktree:** `/home/ubuntu/buzzard-worktrees/save-full-worktree-c293`  
-**PR:** https://github.com/Buzzard-de/Buzzard/pull/509 (not merged)  
-**Phase 21 update:** 21.11.2026, 18:22 Avrupa/Berlin. Uncommitted. No push, no merge.  
-**Phase 10 update:** 21.11.2026, 18:53 Avrupa/Berlin. Uncommitted. No push, no merge.  
-**Workstream 17 → 11 → 8 → 9 → 15 → 20:** 21.11.2026, 19:50 Avrupa/Berlin. Uncommitted. No push, no merge. Every phase below stays PARTIAL.
+**Current branch:** `cursor/phases-33-50-completion-c293`  
+**A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run. The commit that adds this paragraph is the record, not a second test run.  
+**PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
+**A-01 run:** 5 December 2026, 20:43 Europe/Berlin. Vitest 3.2.7, one worker, files in sequence. 268 files passed. 2432 tests passed, 0 failed, 0 skipped. Duration 228.90s. Exit code 0.  
+**Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, `BUZZARD_ISOLATED=1`. Node filesystem calls on `server/data/buzzard.db`, its `-wal` and `-shm` files, and `/var/data`: 0. libc open/stat calls: 0. inotify recorded `watching-directory` and no catalog event.  
+**Synthetic catalog SHA-256:** `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`, unchanged.  
+**Locks:** sales `LOCKED`, egress `EXTERNAL_AI_EGRESS_DENIED`, `productionReady` false, `anyLive` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.  
+**Raw output:** `docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt`.  
+**A-01 record commit:** `4d85d0364704582317b2bce78c9714586f6eb69d`. That commit stores the 20:43 evidence. It is not the measured code.
+
+## A-group status, reconciled 5 December 2026
+
+This reconciliation reads the saved evidence. It does not run tests, install packages, or change product code. No phase is `VERIFIED_COMPLETE`.
+
+| Task | Status | Why |
+|---|---|---|
+| A-01 | VERIFIED | The raw file, this status, the task register, and `honestLedger.vitestServer` agree: Vitest 3.2.7, 268 files passed, 2432 tests passed, 0 failed, 0 skipped, 228.90s, exit 0, one worker, `BUZZARD_ISOLATED=1`. The conditional isolation test is one of the 8 passing tests in `testIsolation.test.mjs`. Node filesystem, libc, and inotify catalog access were 0. The synthetic catalog hash did not change. The 18 negated files are outside A-01. |
+| A-02 | VERIFIED | This file and the task register both keep the 20:43 result on `e32bac4404682edf46ee12893ede72233e245e3e` and the 14:19 result on `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. |
+| A-03 | VERIFIED | `honestLedger.vitestServer` points at the 20:43 HEAD and the raw file. `history[0]` is still the 14:19 result. Percents stay 59.8 and `completeClaim` stays false. |
+| A-04 | VERIFIED | 5 December 2026, 21:05 Europe/Berlin, on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. 10 `node:test` files: 221 passed, exit 0. 8 heavy files: 34 passed, 418.26s, exit 0. Monitors 0. See `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. The older passes stay below and are not this result. |
+| A-05 | VERIFIED | `backupAutomationSafety.test.mjs` passed 3 tests in the 20:43 raw file, including `runBackup` on an explicit `/tmp` source. |
+| A-06 | VERIFIED | `jobScheduler.test.mjs` passed 4 tests and `schedulerQueueHa.test.mjs` passed 3 tests in the same raw file. |
+| A-07 | VERIFIED | 5 December 2026, 22:14 Europe/Berlin, on `f667bd920db7bee83fc980f2845b49465a7f4b08`. Unit 269 files, 2439 passed, exit 0. Heavy 8 files, 34 passed, exit 0. Lint exit 0. Typecheck exit 0. Both lockfile audits 0. The 22:08 PARTIAL note stays below. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`. |
+
+Seven A-group tasks are VERIFIED: A-01, A-02, A-03, A-04, A-05, A-06, A-07. The 22:08 reading left A-07 PARTIAL because those logs had no commit SHA. The 22:14 run is the one that closes it.
+
+## A-01 test evidence, 5 December 2026, 20:43 Europe/Berlin
+
+Command: `vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/buzzard-test-a01.db`, `BUZZARD_SALES_ENABLED=0`, and `BUZZARD_ISOLATED=1`. Scope is `vitest.config.ts`. Start 20:43:34 Europe/Berlin. Duration 228.90s. Exit code 0.
+
+| Result | Count |
+|---|---:|
+| Test files passed | 268 |
+| Test files failed | 0 |
+| Test files run | 268 |
+| Tests passed | 2432 |
+| Tests failed | 0 |
+| Tests skipped | 0 |
+| Tests run | 2432 |
+
+`server/__tests__/testIsolation.test.mjs` ran 8 tests. The conditional test “an isolated run hides the real server/data and makes data/ read-only” passed. `BUZZARD_ISOLATED=1` was set.
+
+The 18 files negated in `vitest.config.ts` were not in this package: `part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, and `realLocalModel`. Leaving them out is not an A-01 failure.
+
+The 14:19 Europe/Berlin run on `e4b89029fb30ed11395a321d25b03fed2a45bbbe` stays below: 266 files, 263 passed and 3 failed, 2413 passed tests, 4 failed, 1 skipped, 2418 total, exit code 1. Its raw numbers were not deleted.
+
+## A-04, A-05, A-06, and A-07 on re-read
+
+### A-04 re-read, historical, before the 21:05 run
+
+The 18 files were excluded from the 20:43 package. Two later runs exist, on older trees. This subsection is the state before the final run below.
+
+Heavy Vitest, 5 December 2026, 17:52 Europe/Berlin. Command `npm run test:unit:heavy`. Committed HEAD at that minute was `7d89d41ee2d43810fc70943e71795ab72458d78a`. The saved log `/tmp/buzzard-excluded-18/heavy/vitest.txt` is not in git. It records 8 files passed, 34 tests passed, 0 failed, duration 452.68s, and the timeline records exit 0. The eight files are `councilLive` (6), `commandCatalog` (3), `councilSystem` (3), `antaliaCommands` (3), `councilFloor` (1), `councilCompletion` (8), `realLocalModel` (4), and `personalVoice` (6).
+
+`node:test`, 5 December 2026, 18:07 Europe/Berlin, on the tree committed as `14b79af893c569d162670215fb8e2751309f1dd5`. Ten files, each exit 0: `part24` 10, `part27` 18, `part28` 24, `part29` 36, `part30` 22, `part31` 24, `part32` 15, `part33` 21, `part34` 26, `part35` 25. Total 221 passed, 0 failed, 0 skipped. That table is in the session log. It is not a file in git. An earlier batch the same evening, at 17:51 Europe/Berlin, exited 1 for `part28`, `part29`, `part33`, `part34`, and `part35`. The 18:07 batch is the one that passed.
+
+`server/lib/db.js` and `server/lib/dbPaths.js` changed again after `14b79af8`, in `60062fe7`, `1cfcd73a`, and `6c8369dc`. The 17:52 and 18:07 passes are not a verification of a later HEAD. The sum 255 from those two clocks is not the final result.
+
+### A-04 final, 5 December 2026, 21:05 Europe/Berlin
+
+Re-run on `c6dc210c6f865cc4d394ef8a86126afd093ee39f`. Ten `node:test` files, each exit 0: 221 passed, 0 failed, 0 skipped, wall 11s. Heavy command `npm run test:unit:heavy`, Vitest 3.2.7, one worker: 8 files, 34 passed, 0 failed, 418.26s, exit 0. Node filesystem, libc, and inotify catalog access: 0 for both groups. Synthetic catalog SHA-256 stayed `b74bfba15ae2b43a695d4db81fc68913aaf74f4f0dcbe069af4793d7ef17516e`. Sales `LOCKED`. Egress `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` false. `anyLive` false. Raw logs: `docs/software-completion/BUZZARD_A04_NODE_RAW_2026-12-05T2105.txt` and `docs/software-completion/BUZZARD_A04_HEAVY_RAW_2026-12-05T2106.txt`. Detail: `docs/software-completion/BUZZARD_A04_FINAL_EVIDENCE_2026-12-05.md`. A-04 is VERIFIED on this HEAD. A-07 stays PARTIAL. Phase percents were not changed.
+
+### A-05 — VERIFIED
+
+`docs/software-completion/BUZZARD_A01_VITEST_RAW_2026-12-05T2043.txt` records `backupAutomationSafety.test.mjs` (3 tests) passed on `e32bac44`. The third test calls `runBackup` with an explicit `/tmp` source, checks integrity, and rejects a corrupt source, a symlink escape, and a partial publish. The 14:19 note that `runBackup` was not called stays true for that earlier run only.
+
+### A-06 — VERIFIED
+
+The same raw file records `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests) passed on `e32bac44`. The scheduler file creates a schedule, admits a due job without queueing it, reads `getApproval`, and releases one queued job after approval. The HA file retries, dead-letters, and fails over on a temporary SQLite file. `jobScheduler.js` has no commit after `32c01a4f`. The 14:19 note that `jobScheduler.js` was outside the queue test stays true for that earlier run only.
+
+### A-07 — PARTIAL
+
+`/tmp/a07-root-audit.json` and `/tmp/a07-server-audit.json` are still the 5 December 2026 17:11 Europe/Berlin scans. They are not in git. No lockfile commit exists after that scan. Root metadata: 1 Critical, 13 Moderate, 478 dependencies, and the Critical `cross-spawn` row is a development dependency. Server metadata: 1 Moderate, 68 production dependencies. That Moderate row is direct `fast-xml-parser` at a range `<=5.12.0`. Combined package count: 1 Critical and 14 Moderate. Nothing was installed or upgraded. A-07 is not VERIFIED while those findings remain.
+
+The paragraph above is the 17:11 record. Later commits did change the lockfiles. The next section is the 22:08 reconciliation.
+
+### A-07 reconciliation, 5 December 2026, 22:08 Europe/Berlin
+
+Read on HEAD `77f012b830993db2205b077515a875e4b6e6742f`. No package was installed or changed in this pass.
+
+`e5fc053b` (cross-spawn 7.1.2), `3615af1c` (fast-xml-parser 5.12.1), `89291486` (TypeScript ESLint 8.74.0 and minimatch 11.0.10), `5678c18e` (ESLint 9.39.5), and `77f012b8` (Vitest 4.1.12, `@vitest/mocker` 4.1.12, vite 7.3.7) are ancestors. `npm ls` exited 0 in the root and in `server/`. minimatch 3.1.5 is still present. No peer-invalid line was printed.
+
+`npm audit --json --package-lock-only` at 22:08 Europe/Berlin: root 0 and server 0, across critical, high, moderate, low, and info. No new advisory. The 17:11 combined count of 1 Critical and 14 Moderate stays historical.
+
+The Vitest 4 summary text says 269 files, 2438 passed, 1 skipped, 2439 total, 87.37s. The heavy summary text says 8 files and 34 tests, 409.00s. Lint text says no ESLint warnings or errors. Typecheck text has no error line. Those four logs do not contain a commit SHA or an exit-code line. Copies are stored under `docs/software-completion/BUZZARD_A07_*SESSION*`. They stay UNVERIFIED as a proof of this HEAD. A-07 stays PARTIAL.
+
+A-05 stays VERIFIED on the 20:43 raw line `backupAutomationSafety.test.mjs` (3 tests). That file does not list 8 checks. A-06 stays VERIFIED on `jobScheduler.test.mjs` (4 tests) and `schedulerQueueHa.test.mjs` (3 tests). No saved artifact lists seven HA scenarios, so that claim stays UNVERIFIED. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false. Phase percents were not changed. Detail: `docs/software-completion/BUZZARD_A07_FINAL_EVIDENCE_2026-12-05.md`.
+
+### A-07 HEAD-matched run, 5 December 2026, 22:14 Europe/Berlin
+
+Run on `f667bd920db7bee83fc980f2845b49465a7f4b08`. The HEAD was the same at the start and end of each command. No package was installed. `BUZZARD_SALES_ENABLED=0`. `BUZZARD_ISOLATED=1`. The database stayed under `/tmp/buzzard-test-sqlite`. Production path guards logged 0 calls.
+
+`npm run test:unit` exit 0, 83s wall, 82.36s in Vitest: 269 files passed, 2439 tests passed. `npm run test:unit:heavy` exit 0, 382s wall, 381.61s in Vitest: 8 files, 34 tests passed. `npm run lint` exit 0. `npm run typecheck` exit 0. The unit log contains a `DB_NOT_INITIALIZED` stack from a child `node -e`; the suite summary after it is the pass above.
+
+`npm ls` exited 0 with no peer-invalid line. The five package versions were unchanged. Root and server lockfile audits were both 0, with no advisory name. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false. Every engine `live` stayed false. A-07 is VERIFIED on this HEAD. Phase percents were not changed. Raw logs: `docs/software-completion/BUZZARD_A07_UNIT_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_HEAVY_HEAD_MATCHED_2026-12-05.txt`, `BUZZARD_A07_LINT_HEAD_MATCHED_2026-12-05.txt`, and `BUZZARD_A07_TYPECHECK_HEAD_MATCHED_2026-12-05.txt`.
+
+## Earlier A-01, 5 December 2026, 14:19 Europe/Berlin
+
+**A-01 measured code:** `e4b89029fb30ed11395a321d25b03fed2a45bbbe`. That SHA is the code under the 14:19 Europe/Berlin Vitest run. It is not the 20:43 measurement.  
+**HEAD when the A-04/A-07 evidence note started:** `6ae39192afb92ac9e4a306cb011c888802cacd9b`. The commit that adds this paragraph is documentation only and is not a new test run.  
+**PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (open, not merged)  
+**A-01 run:** 5 December 2026, 14:19 Europe/Berlin. Vitest 3.2.7, one worker, no file parallelism. 266 files: 263 passed, 3 failed. 2413 passed tests, 4 failed tests, 1 skipped test, 2418 total. Exit code 1.  
+**Database:** `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/a01-isolated.db`. `server/data/buzzard.db` was not opened. Its SHA-256 stayed `111b338cbdf7b95b0fc388e34d477ec1fe98dc0e72fb09900c14228b2e6a05c8`.  
+**Locks:** sales `LOCKED`, egress `DENY`, `productionReady` false, `live` false. No phase is `VERIFIED_COMPLETE`. Ledger percents were not changed.
+
+## A-01 test evidence, 5 December 2026, 14:19 Europe/Berlin
+
+Command: `npx vitest run --maxWorkers=1 --no-file-parallelism` with `BUZZARD_SALES_ENABLED=0`, `REAL_SUPPLIER_LIVE_IMPORT=0`, and `SUPPLIER_HTTP_ARMED=0`. Scope is `vitest.config.ts`. Duration 206.72s. Exit code 1.
+
+| Result | Count |
+|---|---:|
+| Test files passed | 263 |
+| Test files failed | 3 |
+| Test files run | 266 |
+| Tests passed | 2413 |
+| Tests failed | 4 |
+| Tests skipped | 1 |
+| Tests run | 2418 |
+
+Failed, and left failed:
+
+| File | Test | Assertion |
+|---|---|---|
+| `server/__tests__/phase1CoreIntegrity.test.mjs` | reaches 100% on software-completable checks | `percentComplete` was 91.7, not 100 |
+| `server/__tests__/phase1CoreIntegrity.test.mjs` | classifies a clean checkout as absent runtime data | `checkProtectedDataIntegrity` returned `ok: false` because this worktree has `server/data` runtime files, including `buzzard.db` |
+| `server/__tests__/items69to86LocalCatalog.test.mjs` | keeps warehouse reservations apart from the software reservation table | `sqlite_master` names were `[]`, missing `wms_reservations` |
+| `server/__tests__/pusatTalk.test.mjs` | hears Antalia speech, asks Pusat, and speaks the answer | transcript was `Pusat merhaba. Buzardın ne vücutluğumunu bana anlat.` and did not match `/buzzard/i` |
+
+Skipped: `server/__tests__/testIsolation.test.mjs`, “an isolated run hides the real server/data and makes data/ read-only”. It runs only when `BUZZARD_ISOLATED=1`. This run did not set that variable.
+
+Phase files in this run: `phase1CoreIntegrity.test.mjs` failed as above. These passed: `phase2CategoryInfrastructure`, `phase2L2SeoCopy`, `phase3ProductPim`, `phase4SupplierAutomation`, `phase5PricingProfit`, `phase6OrderManagement`, `phase6DryRehearsalRoute`, `phase7CaptureRoute`, `phase8Integration`, `phase9Integration`, `phase10Integration`, `phase11Integration`, `phases6to21Gate` (16), `phase16ElsterDry`, `phase16SanctionsPredicate`, `phase17Integration`, `phase17CatalogRefusal`, `phase18MarketingSafety`, `phase19AdminReportingSafety`, `phase19AdminRoute`, `phase20PerformanceSafety`, `phase21Integration`, `phase21E2eAutomationSafety`. Phases 12, 13, 14, and 15 are inside `phases6to21Gate.test.mjs`, which passed. A passing gate is not `VERIFIED_COMPLETE`.
+
+Software gates that passed while their live checks stay `BLOCKED_EXTERNAL`: `priceWriteGate`, `supplierOrderSubmission`, `pspCaptureRefundGate`, `carrierRateGate`, `marketplacePublishGate`, `mailboxGate`, `liveVoiceGate`, `liveCouncilGate`, `cdnWarmGate`, `taxConnectFilingGate`, `liveApiReloadGate`, `paidAdsGate`, `productionBiGate`, `loadHarnessGate`, `productionRehearsalGate`. Arm flags were not set. No supplier, marketplace, payment, or live API call was made.
+
+Not in this vitest run, so not claimed: the 18 excluded files in `vitest.config.ts` (`part24`, `part27` through `part35`, `antaliaCommands`, `commandCatalog`, `councilCompletion`, `councilFloor`, `councilLive`, `councilSystem`, `personalVoice`, `realLocalModel`), Playwright browser specs, and every live account. `phase33SalesSafety.test.mjs` passed and is not one of the official 21 phases.
+
+The 18 excluded files were still not run when the evidence note was written. `runBackup` was not called. `jobScheduler.js` was not in the A-06 queue test. The 5 December npm audit left 1 Critical and 14 Moderate findings unfixed, and its raw JSON is not in git. Those gaps, and the separate 2 December heavy-process record, are in `docs/software-completion/BUZZARD_A04_A07_EVIDENCE_2026-12-05.md`. None of them is an A-01 pass. No official phase is `VERIFIED_COMPLETE`.
+
+The sections below are the 21 November 2026 record. Where they say “uncommitted”, name checkpoint `98eb973`, or name branch `cursor/pim-catalog-foundation-c293`, that describes that earlier audit. It is not this HEAD.
+
+## Earlier record, 21 November 2026
+
+**Earlier checkpoint:** `98eb973346da735b526d5299f7808dddcf283d57`  
+**Branch of that record:** `cursor/phases-33-50-completion-c293`  
+**PR:** https://github.com/Buzzard-de/Buzzard/pull/519 (not merged)  
+**Phase 21 note from that day:** 21.11.2026, 18:22 Avrupa/Berlin. Those edits are now contained in `e4b89029`. Every phase stays PARTIAL.
 
 ## Workstream status after phases 17, 11, 8, 9, 15, and 20
 
@@ -254,25 +393,35 @@ T-15.2 continuation, 21.11.2026 21:35 Avrupa/Berlin: each of the 30 supported lo
 
 Purpose: sanctions screen, AB27 VAT, German posting, Elster dry, no live filing. Sanctions passes if `ok` or `blocked === false` or `status` is not null. Elster passes if not live or not filed. Test did not run.
 
+Closure, 04.12.2026 20:58 Avrupa/Berlin: the local sanctions and ELSTER checks are proven, and Tax Connect stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 64. The full record is `docs/software-completion/BUZZARD_PHASE_16_FINAL_AUDIT.md`.
+
 ### 17 — PARTIAL
 
 Purpose: security readiness without restarting the API. `SEC_EGRESS` passes when `egress.api` and `egress.storefront` are truthy, not when a forbidden host is denied. JWT static fallback is absent in this commit; that was read from the file, not proven by this test run. Live process on port 3001 was not restarted and was not probed. Test did not run.
 
 Later run, 21.11.2026 19:50 Avrupa/Berlin: `SEC_EGRESS` requires `EXTERNAL_AI_EGRESS_DENIED` for `api.openai.com`, plus Stripe, loopback, non-HTTPS, and userinfo denials. Approval expiry is `EXPIRED`. A second human decision is `ALREADY_DECIDED`. The audit row stores the SQL-looking note and redacts the password. `SEC_LIVE_RESTART` remains blocked. `npm audit` was not run. Ports 3000 and 3001 were not restarted.
 
+Closure, 04.12.2026 21:24 Avrupa/Berlin: the catalog is refused before it is opened, the security regression passed, and the live restart stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 72. The full record is `docs/software-completion/BUZZARD_PHASE_17_FINAL_AUDIT.md`.
+
 ### 18 — PARTIAL
 
 Purpose: brand disclosure and a campaign draft that cannot publish. Gate passed. Paid ads are forced false.
 
+Closure, 04.12.2026 21:39 Avrupa/Berlin: synthetic identities and the publish lock are proven, and paid ads stay blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 32. The full record is `docs/software-completion/BUZZARD_PHASE_18_FINAL_AUDIT.md`.
+
 ### 19 — PARTIAL
 
 Purpose: admin integration status with sales off, plus finance and SEO snapshots. `operational` **or** `connectors` is enough. Live BI is forced false. Test did not run.
+
+Closure, 04.12.2026 22:10 Avrupa/Berlin: the three local reporting checks and the admin route passed, and production BI stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 58. The full record is `docs/software-completion/BUZZARD_PHASE_19_FINAL_AUDIT.md`.
 
 ### 20 — SCAFFOLD_ONLY
 
 Purpose on the ledger: performance and resilience. The code sorts 2,000 plain objects and checks the clock. Gate passed. There is no HTTP, database, or load harness. The load-test id is forced false.
 
 Later run, 21.11.2026 19:50 Avrupa/Berlin: the same 2,000 rows go through `searchAndSort` 20 times. p50 0.500 ms, p95 1.392 ms, max 2.331 ms. Pricing quote p95 0.138 ms. `SELECT COUNT(*) FROM sqlite_master` p95 0.011 ms. Heap 7,189,856 then 8,306,904 bytes. One queue fault returns to `QUEUED`. Concurrency is 1. Failures 0. `productionVerification` is false. `PERF_LOAD_TEST` remains blocked. This is a synthetic single-process measurement.
+
+Closure, 04.12.2026 22:25 Avrupa/Berlin: the seven local checks and the filtered gate passed, and the production load harness stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 38. The full record is `docs/software-completion/BUZZARD_PHASE_20_FINAL_AUDIT.md`.
 
 ### 21 — PARTIAL
 
@@ -295,6 +444,8 @@ Executed on isolated synthetic data, 21.11.2026 18:22 Avrupa/Berlin:
 - Egress to `https://api.openai.com/v1/chat` returns `EXTERNAL_AI_EGRESS_DENIED`.
 
 Not done: `E2E_PRODUCTION_RUN`. No live TecDoc, supplier order, payment capture, customer notification, refund, or carrier rate. `runConnected("happy")` can record a sandbox capture state inside the isolated order module; the journey evidence still requires `moneyMoved` false and does not treat that as money moved.
+
+Closure, 05.12.2026 08:50 Avrupa/Berlin: the local workflow, sales lock, queue recovery, and cross-module checks passed, and the production rehearsal stays blocked. The phase stays PARTIAL. `completeClaim` is false. The ledger stays `SOFTWARE_PARTIAL` with `verifiedPercent` 58. The full record is `docs/software-completion/BUZZARD_PHASE_21_FINAL_AUDIT.md`.
 
 ## External dependencies still required
 

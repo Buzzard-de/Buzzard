@@ -1,6 +1,7 @@
+import fs from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { protectedDbState } from "./support/protectedDb.mjs";
+import { PROTECTED_DB, protectedDbState } from "./support/protectedDb.mjs";
 
 const require = createRequire(import.meta.url);
 const { bindProductCategory } = require("../lib/pim/productCategoryBind.js");
@@ -151,6 +152,8 @@ describe("dev-list 51 remainder", () => {
 
   it("closes the 51-item remainder without enabling sales or touching the protected db", () => {
     const before = protectedDbState();
+    expect(before.protectedPath.endsWith("/server/data/buzzard.db")).toBe(true);
+    expect(before.syntheticHash).toMatch(/^[a-f0-9]{64}$/);
     expect(evaluateSalesGate().status).toBe("LOCKED");
     const report = evaluateDevList51();
     expect(report.listed).toBe(51);
@@ -166,5 +169,17 @@ describe("dev-list 51 remainder", () => {
     expect(report.items.filter((item) => item.status === "CODE_COMPLETE" || item.status === "ALREADY_COMPLETE")).toHaveLength(45);
     expect(report.items.every((item) => item.live === false)).toBe(true);
     expect(protectedDbState()).toEqual(before);
+  });
+
+  it("fails closed when a filesystem call names the protected database", () => {
+    const before = protectedDbState();
+    expect(() => fs.statSync(PROTECTED_DB)).toThrow(/PROTECTED_DB_ACCESS/);
+    expect(() => fs.existsSync(PROTECTED_DB)).toThrow(/PROTECTED_DB_ACCESS/);
+    expect(() => fs.readFileSync(PROTECTED_DB)).toThrow(/PROTECTED_DB_ACCESS/);
+    expect(() => fs.statSync(`${PROTECTED_DB}-wal`)).toThrow(/PROTECTED_DB_ACCESS/);
+    expect(() => fs.statSync("/var/data/buzzard.db")).toThrow(/PROTECTED_DB_ACCESS/);
+    const after = protectedDbState();
+    expect(after.syntheticHash).toBe(before.syntheticHash);
+    expect(after.accessAttempts).toBe(before.accessAttempts + 5);
   });
 });

@@ -35,6 +35,7 @@ function getWorkerState() {
 
 function setWorkerState(partial) {
   const current = getWorkerState();
+  const value = (key, currentValue) => (Object.prototype.hasOwnProperty.call(partial, key) ? partial[key] : currentValue);
   db.prepare(`
     UPDATE core_worker_state SET
       status = ?,
@@ -46,12 +47,12 @@ function setWorkerState(partial) {
       updated_at = CURRENT_TIMESTAMP
     WHERE id = 'default'
   `).run(
-    partial.status ?? current.status,
-    partial.workerId ?? current.workerId,
-    partial.jobsProcessed ?? current.jobsProcessed,
-    partial.lastTickAt ?? current.lastTickAt ?? null,
-    partial.pausedAt ?? current.pausedAt ?? null,
-    partial.startedAt ?? current.startedAt ?? null
+    value("status", current.status),
+    value("workerId", current.workerId),
+    value("jobsProcessed", current.jobsProcessed),
+    value("lastTickAt", current.lastTickAt ?? null),
+    value("pausedAt", current.pausedAt ?? null),
+    value("startedAt", current.startedAt ?? null)
   );
 }
 
@@ -199,12 +200,9 @@ function stopWorker() {
 }
 
 function setupGracefulShutdown() {
-  const shutdown = () => {
-    stopWorker();
-    process.exit(0);
-  };
-  process.once("SIGINT", shutdown);
-  process.once("SIGTERM", shutdown);
+  // The HTTP server owns SIGTERM and SIGINT. A worker signal handler would
+  // exit before open requests finish.
+  return { owner: "http_server", exitsProcess: false };
 }
 
 module.exports = {

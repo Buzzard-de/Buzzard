@@ -1,0 +1,1439 @@
+HEAD c6dc210c6f865cc4d394ef8a86126afd093ee39f
+START 2026-12-05T21:05:32+01:00
+END 2026-12-05T21:05:43+01:00
+===== part24ProductionReleaseReadiness =====
+TAP version 13
+# Subtest: release safety passes with safe defaults
+ok 1 - release safety passes with safe defaults
+  ---
+  duration_ms: 0.885607
+  type: 'test'
+  ...
+# Subtest: release safety fails when sales are enabled
+ok 2 - release safety fails when sales are enabled
+  ---
+  duration_ms: 0.187499
+  type: 'test'
+  ...
+# Subtest: release safety fails when live supplier import is enabled
+ok 3 - release safety fails when live supplier import is enabled
+  ---
+  duration_ms: 0.106784
+  type: 'test'
+  ...
+# Subtest: release readiness never auto activates
+ok 4 - release readiness never auto activates
+  ---
+  duration_ms: 0.262099
+  type: 'test'
+  ...
+# Subtest: go-live remains blocked pending human approval
+ok 5 - go-live remains blocked pending human approval
+  ---
+  duration_ms: 0.229608
+  type: 'test'
+  ...
+# Subtest: rollback requires a previous release
+ok 6 - rollback requires a previous release
+  ---
+  duration_ms: 0.11929
+  type: 'test'
+  ...
+# Subtest: rollback is ready with a previous release
+ok 7 - rollback is ready with a previous release
+  ---
+  duration_ms: 0.153533
+  type: 'test'
+  ...
+# Subtest: release manifest disables live actions
+ok 8 - release manifest disables live actions
+  ---
+  duration_ms: 0.751932
+  type: 'test'
+  ...
+# Subtest: readiness exposes twelve gates
+ok 9 - readiness exposes twelve gates
+  ---
+  duration_ms: 0.352451
+  type: 'test'
+  ...
+# Subtest: supplier remains disconnected
+ok 10 - supplier remains disconnected
+  ---
+  duration_ms: 0.309981
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.315098
+===== part27OperationalFinalization =====
+TAP version 13
+# Subtest: Part 27 readiness is diagnostic only
+ok 1 - Part 27 readiness is diagnostic only
+  ---
+  duration_ms: 1.505762
+  type: 'test'
+  ...
+# Subtest: sales remain disabled
+ok 2 - sales remain disabled
+  ---
+  duration_ms: 0.216279
+  type: 'test'
+  ...
+# Subtest: supplier live import remains disabled
+ok 3 - supplier live import remains disabled
+  ---
+  duration_ms: 0.19299
+  type: 'test'
+  ...
+# Subtest: publish remains disabled
+ok 4 - publish remains disabled
+  ---
+  duration_ms: 0.14561
+  type: 'test'
+  ...
+# Subtest: payments remain disabled
+ok 5 - payments remain disabled
+  ---
+  duration_ms: 0.159212
+  type: 'test'
+  ...
+# Subtest: supplier orders remain blocked
+ok 6 - supplier orders remain blocked
+  ---
+  duration_ms: 0.11172
+  type: 'test'
+  ...
+# Subtest: safe environment passes with defaults
+ok 7 - safe environment passes with defaults
+  ---
+  duration_ms: 0.12152
+  type: 'test'
+  ...
+# Subtest: sales activation is blocked
+ok 8 - sales activation is blocked
+  ---
+  duration_ms: 0.064508
+  type: 'test'
+  ...
+# Subtest: live supplier import is blocked
+ok 9 - live supplier import is blocked
+  ---
+  duration_ms: 0.197237
+  type: 'test'
+  ...
+# Subtest: audit never exposes secrets
+ok 10 - audit never exposes secrets
+  ---
+  duration_ms: 0.351692
+  type: 'test'
+  ...
+# Subtest: readiness is never automatically activated
+ok 11 - readiness is never automatically activated
+  ---
+  duration_ms: 0.16303
+  type: 'test'
+  ...
+# Subtest: part number is 27
+ok 12 - part number is 27
+  ---
+  duration_ms: 0.182201
+  type: 'test'
+  ...
+# Subtest: all 15 gates returned
+ok 13 - all 15 gates returned
+  ---
+  duration_ms: 0.122698
+  type: 'test'
+  ...
+# Subtest: go-live approval gate is BLOCKED
+ok 14 - go-live approval gate is BLOCKED
+  ---
+  duration_ms: 0.077105
+  type: 'test'
+  ...
+# Subtest: supplier safety gate is READY without credentials
+ok 15 - supplier safety gate is READY without credentials
+  ---
+  duration_ms: 0.103213
+  type: 'test'
+  ...
+# Subtest: commerce safety gate is READY with sales OFF
+ok 16 - commerce safety gate is READY with sales OFF
+  ---
+  duration_ms: 0.066598
+  type: 'test'
+  ...
+# Subtest: RBAC public route is public
+ok 17 - RBAC public route is public
+  ---
+  duration_ms: 0.68109
+  type: 'test'
+  ...
+# Subtest: RBAC admin routes require permissions
+ok 18 - RBAC admin routes require permissions
+  ---
+  duration_ms: 1.205676
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.089564
+===== part28FinalGoLiveReadiness =====
+TAP version 13
+# Subtest: Part 28 returns BLOCKED before human approval
+ok 1 - Part 28 returns BLOCKED before human approval
+  ---
+  duration_ms: 386.540522
+  type: 'test'
+  ...
+# Subtest: Part 28 is diagnostic only
+ok 2 - Part 28 is diagnostic only
+  ---
+  duration_ms: 1.030972
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 3 - Sales remain disabled
+  ---
+  duration_ms: 0.972408
+  type: 'test'
+  ...
+# Subtest: Supplier remains disconnected
+ok 4 - Supplier remains disconnected
+  ---
+  duration_ms: 0.976785
+  type: 'test'
+  ...
+# Subtest: Supplier API is not called
+ok 5 - Supplier API is not called
+  ---
+  duration_ms: 1.16146
+  type: 'test'
+  ...
+# Subtest: Live import remains disabled
+ok 6 - Live import remains disabled
+  ---
+  duration_ms: 0.82399
+  type: 'test'
+  ...
+# Subtest: Dry run remains enabled
+ok 7 - Dry run remains enabled
+  ---
+  duration_ms: 0.96753
+  type: 'test'
+  ...
+# Subtest: Stripe remains disabled
+ok 8 - Stripe remains disabled
+  ---
+  duration_ms: 0.796185
+  type: 'test'
+  ...
+# Subtest: PayPal remains disabled
+ok 9 - PayPal remains disabled
+  ---
+  duration_ms: 1.244622
+  type: 'test'
+  ...
+# Subtest: Publishing remains disabled
+ok 10 - Publishing remains disabled
+  ---
+  duration_ms: 1.142075
+  type: 'test'
+  ...
+# Subtest: Human approval is required
+ok 11 - Human approval is required
+  ---
+  duration_ms: 0.872838
+  type: 'test'
+  ...
+# Subtest: Human approval gate is blocking
+ok 12 - Human approval gate is blocking
+  ---
+  duration_ms: 0.854377
+  type: 'test'
+  ...
+# Subtest: Environment safety gate passes in safe state
+ok 13 - Environment safety gate passes in safe state
+  ---
+  duration_ms: 0.745255
+  type: 'test'
+  ...
+# Subtest: Security readiness gate exists
+ok 14 - Security readiness gate exists
+  ---
+  duration_ms: 0.769208
+  type: 'test'
+  ...
+# Subtest: Product quality readiness gate exists
+ok 15 - Product quality readiness gate exists
+  ---
+  duration_ms: 0.719686
+  type: 'test'
+  ...
+# Subtest: Supplier integration readiness remains non-live
+ok 16 - Supplier integration readiness remains non-live
+  ---
+  duration_ms: 0.760578
+  type: 'test'
+  ...
+# Subtest: Validation performs no mutation
+ok 17 - Validation performs no mutation
+  ---
+  duration_ms: 0.706265
+  type: 'test'
+  ...
+# Subtest: Audit never exposes secrets
+ok 18 - Audit never exposes secrets
+  ---
+  duration_ms: 0.796428
+  type: 'test'
+  ...
+# Subtest: Audit remains blocked before approval
+ok 19 - Audit remains blocked before approval
+  ---
+  duration_ms: 0.737947
+  type: 'test'
+  ...
+# Subtest: Final activation is never allowed automatically
+ok 20 - Final activation is never allowed automatically
+  ---
+  duration_ms: 2.530918
+  type: 'test'
+  ...
+# Subtest: Part 28 has no supplier activation capability
+ok 21 - Part 28 has no supplier activation capability
+  ---
+  duration_ms: 0.584774
+  type: 'test'
+  ...
+# Subtest: Final result is fail-closed
+ok 22 - Final result is fail-closed
+  ---
+  duration_ms: 0.459495
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 23 - RBAC public health route is public
+  ---
+  duration_ms: 0.84934
+  type: 'test'
+  ...
+# Subtest: RBAC admin final go-live routes require system.read
+ok 24 - RBAC admin final go-live routes require system.read
+  ---
+  duration_ms: 0.624171
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 476.973592
+===== part29FinalPreLaunchAudit =====
+TAP version 13
+# Subtest: Part 29 returns BLOCKED before human approval
+ok 1 - Part 29 returns BLOCKED before human approval
+  ---
+  duration_ms: 555.104717
+  type: 'test'
+  ...
+# Subtest: Part 29 is diagnostic only
+ok 2 - Part 29 is diagnostic only
+  ---
+  duration_ms: 146.374154
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 3 - Sales remain disabled
+  ---
+  duration_ms: 147.20933
+  type: 'test'
+  ...
+# Subtest: Supplier remains disconnected
+ok 4 - Supplier remains disconnected
+  ---
+  duration_ms: 138.72664
+  type: 'test'
+  ...
+# Subtest: Supplier API is not called
+ok 5 - Supplier API is not called
+  ---
+  duration_ms: 146.582118
+  type: 'test'
+  ...
+# Subtest: Live import remains disabled
+ok 6 - Live import remains disabled
+  ---
+  duration_ms: 147.981531
+  type: 'test'
+  ...
+# Subtest: Dry run remains enabled
+ok 7 - Dry run remains enabled
+  ---
+  duration_ms: 143.447527
+  type: 'test'
+  ...
+# Subtest: Stripe remains disabled
+ok 8 - Stripe remains disabled
+  ---
+  duration_ms: 145.89582
+  type: 'test'
+  ...
+# Subtest: PayPal remains disabled
+ok 9 - PayPal remains disabled
+  ---
+  duration_ms: 145.872814
+  type: 'test'
+  ...
+# Subtest: Publishing remains disabled
+ok 10 - Publishing remains disabled
+  ---
+  duration_ms: 149.081585
+  type: 'test'
+  ...
+# Subtest: Human approval is required
+ok 11 - Human approval is required
+  ---
+  duration_ms: 145.81108
+  type: 'test'
+  ...
+# Subtest: Human pre-launch approval gate is blocking
+ok 12 - Human pre-launch approval gate is blocking
+  ---
+  duration_ms: 149.205941
+  type: 'test'
+  ...
+# Subtest: Configuration gate exists
+ok 13 - Configuration gate exists
+  ---
+  duration_ms: 151.461768
+  type: 'test'
+  ...
+# Subtest: Security readiness gate exists
+ok 14 - Security readiness gate exists
+  ---
+  duration_ms: 148.27523
+  type: 'test'
+  ...
+# Subtest: Monitoring readiness gate exists
+ok 15 - Monitoring readiness gate exists
+  ---
+  duration_ms: 147.466415
+  type: 'test'
+  ...
+# Subtest: Incident readiness gate exists
+ok 16 - Incident readiness gate exists
+  ---
+  duration_ms: 148.811394
+  type: 'test'
+  ...
+# Subtest: Backup readiness gate exists
+ok 17 - Backup readiness gate exists
+  ---
+  duration_ms: 145.289459
+  type: 'test'
+  ...
+# Subtest: Database readiness gate exists
+ok 18 - Database readiness gate exists
+  ---
+  duration_ms: 148.622791
+  type: 'test'
+  ...
+# Subtest: Worker readiness gate exists
+ok 19 - Worker readiness gate exists
+  ---
+  duration_ms: 148.200134
+  type: 'test'
+  ...
+# Subtest: Product quality gate exists
+ok 20 - Product quality gate exists
+  ---
+  duration_ms: 150.74444
+  type: 'test'
+  ...
+# Subtest: Supplier readiness remains verification only
+ok 21 - Supplier readiness remains verification only
+  ---
+  duration_ms: 149.922495
+  type: 'test'
+  ...
+# Subtest: Payment readiness remains verification only
+ok 22 - Payment readiness remains verification only
+  ---
+  duration_ms: 149.281074
+  type: 'test'
+  ...
+# Subtest: Commerce readiness gate exists
+ok 23 - Commerce readiness gate exists
+  ---
+  duration_ms: 148.284084
+  type: 'test'
+  ...
+# Subtest: Release readiness gate exists
+ok 24 - Release readiness gate exists
+  ---
+  duration_ms: 151.749762
+  type: 'test'
+  ...
+# Subtest: Rollback readiness gate exists
+ok 25 - Rollback readiness gate exists
+  ---
+  duration_ms: 145.620541
+  type: 'test'
+  ...
+# Subtest: Operational finalization gate exists
+ok 26 - Operational finalization gate exists
+  ---
+  duration_ms: 148.347412
+  type: 'test'
+  ...
+# Subtest: Final go-live readiness gate exists
+ok 27 - Final go-live readiness gate exists
+  ---
+  duration_ms: 144.673068
+  type: 'test'
+  ...
+# Subtest: Part 29 defines all required gates
+ok 28 - Part 29 defines all required gates
+  ---
+  duration_ms: 141.523797
+  type: 'test'
+  ...
+# Subtest: Validation performs no mutation
+ok 29 - Validation performs no mutation
+  ---
+  duration_ms: 152.891774
+  type: 'test'
+  ...
+# Subtest: Audit never exposes secrets
+ok 30 - Audit never exposes secrets
+  ---
+  duration_ms: 151.901011
+  type: 'test'
+  ...
+# Subtest: Audit remains blocked before approval
+ok 31 - Audit remains blocked before approval
+  ---
+  duration_ms: 150.584159
+  type: 'test'
+  ...
+# Subtest: Final activation is never allowed automatically
+ok 32 - Final activation is never allowed automatically
+  ---
+  duration_ms: 146.269789
+  type: 'test'
+  ...
+# Subtest: Part 29 has no supplier activation capability
+ok 33 - Part 29 has no supplier activation capability
+  ---
+  duration_ms: 144.864653
+  type: 'test'
+  ...
+# Subtest: Final result is fail-closed
+ok 34 - Final result is fail-closed
+  ---
+  duration_ms: 147.329217
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 35 - RBAC public health route is public
+  ---
+  duration_ms: 1.101248
+  type: 'test'
+  ...
+# Subtest: RBAC admin final prelaunch routes require system.read
+ok 36 - RBAC admin final prelaunch routes require system.read
+  ---
+  duration_ms: 0.555663
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5545.259113
+===== part30FinalOperationalReadiness =====
+TAP version 13
+# Subtest: Part 30 exposes all required gates
+ok 1 - Part 30 exposes all required gates
+  ---
+  duration_ms: 0.768446
+  type: 'test'
+  ...
+# Subtest: Part 30 is fail-closed without input
+ok 2 - Part 30 is fail-closed without input
+  ---
+  duration_ms: 0.350622
+  type: 'test'
+  ...
+# Subtest: Human operational approval is mandatory
+ok 3 - Human operational approval is mandatory
+  ---
+  duration_ms: 0.209619
+  type: 'test'
+  ...
+# Subtest: Human approval does not enable activation automatically
+ok 4 - Human approval does not enable activation automatically
+  ---
+  duration_ms: 0.115127
+  type: 'test'
+  ...
+# Subtest: Sales enabled is blocked
+ok 5 - Sales enabled is blocked
+  ---
+  duration_ms: 0.139464
+  type: 'test'
+  ...
+# Subtest: Supplier live is blocked
+ok 6 - Supplier live is blocked
+  ---
+  duration_ms: 0.08526
+  type: 'test'
+  ...
+# Subtest: Live import is blocked
+ok 7 - Live import is blocked
+  ---
+  duration_ms: 0.074394
+  type: 'test'
+  ...
+# Subtest: Publish is blocked
+ok 8 - Publish is blocked
+  ---
+  duration_ms: 0.078399
+  type: 'test'
+  ...
+# Subtest: Auto activation is always false
+ok 9 - Auto activation is always false
+  ---
+  duration_ms: 0.202487
+  type: 'test'
+  ...
+# Subtest: Missing upstream gate is blocked
+ok 10 - Missing upstream gate is blocked
+  ---
+  duration_ms: 0.26361
+  type: 'test'
+  ...
+# Subtest: Invalid upstream gate status is blocked
+ok 11 - Invalid upstream gate status is blocked
+  ---
+  duration_ms: 0.147635
+  type: 'test'
+  ...
+# Subtest: Condition propagates without becoming ready
+ok 12 - Condition propagates without becoming ready
+  ---
+  duration_ms: 0.086822
+  type: 'test'
+  ...
+# Subtest: Blocked gate dominates conditions
+ok 13 - Blocked gate dominates conditions
+  ---
+  duration_ms: 0.161509
+  type: 'test'
+  ...
+# Subtest: Safety state remains disabled
+ok 14 - Safety state remains disabled
+  ---
+  duration_ms: 0.575795
+  type: 'test'
+  ...
+# Subtest: Supplier cannot become live through readiness
+ok 15 - Supplier cannot become live through readiness
+  ---
+  duration_ms: 0.077478
+  type: 'test'
+  ...
+# Subtest: Sales cannot become enabled through readiness
+ok 16 - Sales cannot become enabled through readiness
+  ---
+  duration_ms: 0.058368
+  type: 'test'
+  ...
+# Subtest: Diagnostic-only invariant is permanent
+ok 17 - Diagnostic-only invariant is permanent
+  ---
+  duration_ms: 0.048414
+  type: 'test'
+  ...
+# Subtest: Audit is read-only
+ok 18 - Audit is read-only
+  ---
+  duration_ms: 0.220268
+  type: 'test'
+  ...
+# Subtest: Audit redacts secret-like fields
+ok 19 - Audit redacts secret-like fields
+  ---
+  duration_ms: 0.093075
+  type: 'test'
+  ...
+# Subtest: Final state cannot authorize activation
+ok 20 - Final state cannot authorize activation
+  ---
+  duration_ms: 0.046565
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 21 - RBAC public health route is public
+  ---
+  duration_ms: 0.755744
+  type: 'test'
+  ...
+# Subtest: RBAC admin final operational routes require system.read
+ok 22 - RBAC admin final operational routes require system.read
+  ---
+  duration_ms: 0.493422
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.909555
+===== part31FinalLaunchGovernance =====
+TAP version 13
+# Subtest: Part 31 exposes all required gates
+ok 1 - Part 31 exposes all required gates
+  ---
+  duration_ms: 0.777374
+  type: 'test'
+  ...
+# Subtest: Part 31 is fail-closed without input
+ok 2 - Part 31 is fail-closed without input
+  ---
+  duration_ms: 1.176662
+  type: 'test'
+  ...
+# Subtest: Part 31 is diagnostic only
+ok 3 - Part 31 is diagnostic only
+  ---
+  duration_ms: 0.333858
+  type: 'test'
+  ...
+# Subtest: Human launch approval is mandatory
+ok 4 - Human launch approval is mandatory
+  ---
+  duration_ms: 0.296624
+  type: 'test'
+  ...
+# Subtest: Human approval does not enable activation
+ok 5 - Human approval does not enable activation
+  ---
+  duration_ms: 0.178013
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 6 - Sales remain disabled
+  ---
+  duration_ms: 0.291102
+  type: 'test'
+  ...
+# Subtest: Supplier remains disconnected
+ok 7 - Supplier remains disconnected
+  ---
+  duration_ms: 0.138488
+  type: 'test'
+  ...
+# Subtest: Supplier API is not called
+ok 8 - Supplier API is not called
+  ---
+  duration_ms: 0.149252
+  type: 'test'
+  ...
+# Subtest: Live import remains disabled
+ok 9 - Live import remains disabled
+  ---
+  duration_ms: 0.240541
+  type: 'test'
+  ...
+# Subtest: Stripe and PayPal remain disabled
+ok 10 - Stripe and PayPal remain disabled
+  ---
+  duration_ms: 0.317203
+  type: 'test'
+  ...
+# Subtest: Publishing remains disabled
+ok 11 - Publishing remains disabled
+  ---
+  duration_ms: 0.160347
+  type: 'test'
+  ...
+# Subtest: Environment safety gate passes in safe state
+ok 12 - Environment safety gate passes in safe state
+  ---
+  duration_ms: 0.200996
+  type: 'test'
+  ...
+# Subtest: Sales activation in safety input is blocked
+ok 13 - Sales activation in safety input is blocked
+  ---
+  duration_ms: 0.109068
+  type: 'test'
+  ...
+# Subtest: Supplier live in safety input is blocked
+ok 14 - Supplier live in safety input is blocked
+  ---
+  duration_ms: 0.080112
+  type: 'test'
+  ...
+# Subtest: Missing upstream gate is blocked
+ok 15 - Missing upstream gate is blocked
+  ---
+  duration_ms: 0.088943
+  type: 'test'
+  ...
+# Subtest: Invalid upstream gate status is blocked
+ok 16 - Invalid upstream gate status is blocked
+  ---
+  duration_ms: 0.08021
+  type: 'test'
+  ...
+# Subtest: Condition propagates without becoming ready
+ok 17 - Condition propagates without becoming ready
+  ---
+  duration_ms: 0.080018
+  type: 'test'
+  ...
+# Subtest: Blocked gate dominates conditions
+ok 18 - Blocked gate dominates conditions
+  ---
+  duration_ms: 0.08782
+  type: 'test'
+  ...
+# Subtest: Final operational readiness gate exists
+ok 19 - Final operational readiness gate exists
+  ---
+  duration_ms: 0.093606
+  type: 'test'
+  ...
+# Subtest: Validation performs no mutation
+ok 20 - Validation performs no mutation
+  ---
+  duration_ms: 0.100292
+  type: 'test'
+  ...
+# Subtest: Audit is read-only and redacts secrets
+ok 21 - Audit is read-only and redacts secrets
+  ---
+  duration_ms: 0.320214
+  type: 'test'
+  ...
+# Subtest: Final state cannot authorize activation
+ok 22 - Final state cannot authorize activation
+  ---
+  duration_ms: 0.109093
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 23 - RBAC public health route is public
+  ---
+  duration_ms: 0.676209
+  type: 'test'
+  ...
+# Subtest: RBAC admin governance routes require system.read
+ok 24 - RBAC admin governance routes require system.read
+  ---
+  duration_ms: 0.492352
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.690991
+===== part32FinalControlRecovery =====
+TAP version 13
+# Subtest: Part 32 defines 20 gates
+ok 1 - Part 32 defines 20 gates
+  ---
+  duration_ms: 0.685658
+  type: 'test'
+  ...
+# Subtest: Part 32 is diagnostic only
+ok 2 - Part 32 is diagnostic only
+  ---
+  duration_ms: 0.140217
+  type: 'test'
+  ...
+# Subtest: Part 32 cannot auto activate
+ok 3 - Part 32 cannot auto activate
+  ---
+  duration_ms: 0.101134
+  type: 'test'
+  ...
+# Subtest: Final decision is always BLOCKED
+ok 4 - Final decision is always BLOCKED
+  ---
+  duration_ms: 0.209092
+  type: 'test'
+  ...
+# Subtest: Human approval remains mandatory
+ok 5 - Human approval remains mandatory
+  ---
+  duration_ms: 0.152522
+  type: 'test'
+  ...
+# Subtest: Supplier remains offline
+ok 6 - Supplier remains offline
+  ---
+  duration_ms: 0.07151
+  type: 'test'
+  ...
+# Subtest: Sales remains disabled
+ok 7 - Sales remains disabled
+  ---
+  duration_ms: 0.10053
+  type: 'test'
+  ...
+# Subtest: Payment activation remains disabled
+ok 8 - Payment activation remains disabled
+  ---
+  duration_ms: 0.083484
+  type: 'test'
+  ...
+# Subtest: Publish remains disabled
+ok 9 - Publish remains disabled
+  ---
+  duration_ms: 0.210383
+  type: 'test'
+  ...
+# Subtest: Sensitive audit values are redacted
+ok 10 - Sensitive audit values are redacted
+  ---
+  duration_ms: 0.285832
+  type: 'test'
+  ...
+# Subtest: Audit remains diagnostic-only
+ok 11 - Audit remains diagnostic-only
+  ---
+  duration_ms: 0.137393
+  type: 'test'
+  ...
+# Subtest: Gate evaluation is fail-closed for missing context
+ok 12 - Gate evaluation is fail-closed for missing context
+  ---
+  duration_ms: 0.062764
+  type: 'test'
+  ...
+# Subtest: All gates expose deterministic status
+ok 13 - All gates expose deterministic status
+  ---
+  duration_ms: 0.100055
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 14 - RBAC public health route is public
+  ---
+  duration_ms: 1.599992
+  type: 'test'
+  ...
+# Subtest: RBAC admin control recovery routes require system.read
+ok 15 - RBAC admin control recovery routes require system.read
+  ---
+  duration_ms: 0.58206
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.020222
+===== part33FinalPreLaunchControl =====
+TAP version 13
+# Subtest: Part 33 defines 21 gates
+ok 1 - Part 33 defines 21 gates
+  ---
+  duration_ms: 0.677797
+  type: 'test'
+  ...
+# Subtest: Part 33 policy is diagnostic only
+ok 2 - Part 33 policy is diagnostic only
+  ---
+  duration_ms: 0.127658
+  type: 'test'
+  ...
+# Subtest: Final state is always BLOCKED
+ok 3 - Final state is always BLOCKED
+  ---
+  duration_ms: 375.637686
+  type: 'test'
+  ...
+# Subtest: Human approval cannot unlock activation
+ok 4 - Human approval cannot unlock activation
+  ---
+  duration_ms: 1.126952
+  type: 'test'
+  ...
+# Subtest: Human final pre-launch approval gate is blocking
+ok 5 - Human final pre-launch approval gate is blocking
+  ---
+  duration_ms: 9.824998
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 6 - Sales remain disabled
+  ---
+  duration_ms: 5.771457
+  type: 'test'
+  ...
+# Subtest: Supplier remains offline
+ok 7 - Supplier remains offline
+  ---
+  duration_ms: 6.607337
+  type: 'test'
+  ...
+# Subtest: Supplier cannot be activated via safety input
+ok 8 - Supplier cannot be activated via safety input
+  ---
+  duration_ms: 0.918794
+  type: 'test'
+  ...
+# Subtest: Live import blocked via safety input
+ok 9 - Live import blocked via safety input
+  ---
+  duration_ms: 0.885383
+  type: 'test'
+  ...
+# Subtest: Publish blocked via safety input
+ok 10 - Publish blocked via safety input
+  ---
+  duration_ms: 0.888978
+  type: 'test'
+  ...
+# Subtest: Payment activation remains disabled
+ok 11 - Payment activation remains disabled
+  ---
+  duration_ms: 8.097249
+  type: 'test'
+  ...
+# Subtest: Audit redacts secrets
+ok 12 - Audit redacts secrets
+  ---
+  duration_ms: 0.171534
+  type: 'test'
+  ...
+# Subtest: Audit is read-only and exposes no secrets
+ok 13 - Audit is read-only and exposes no secrets
+  ---
+  duration_ms: 5.68906
+  type: 'test'
+  ...
+# Subtest: Validate is dry-run with no side effects
+ok 14 - Validate is dry-run with no side effects
+  ---
+  duration_ms: 5.85103
+  type: 'test'
+  ...
+# Subtest: Parts 28-32 upstream integration is present
+ok 15 - Parts 28-32 upstream integration is present
+  ---
+  duration_ms: 7.966478
+  type: 'test'
+  ...
+# Subtest: Launch governance gate integrates Part 31
+ok 16 - Launch governance gate integrates Part 31
+  ---
+  duration_ms: 5.344142
+  type: 'test'
+  ...
+# Subtest: Operational readiness gate integrates Part 30
+ok 17 - Operational readiness gate integrates Part 30
+  ---
+  duration_ms: 5.253045
+  type: 'test'
+  ...
+# Subtest: Human approval required flag is set
+ok 18 - Human approval required flag is set
+  ---
+  duration_ms: 7.884043
+  type: 'test'
+  ...
+# Subtest: Fail-closed when upstream gate missing
+ok 19 - Fail-closed when upstream gate missing
+  ---
+  duration_ms: 0.784849
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 20 - RBAC public health route is public
+  ---
+  duration_ms: 0.73411
+  type: 'test'
+  ...
+# Subtest: RBAC admin routes require system.read
+ok 21 - RBAC admin routes require system.read
+  ---
+  duration_ms: 0.565144
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 521.413621
+===== part34FinalLaunchControl =====
+TAP version 13
+# Subtest: Part 34 defines 23 gates
+ok 1 - Part 34 defines 23 gates
+  ---
+  duration_ms: 0.684642
+  type: 'test'
+  ...
+# Subtest: Part 34 policy is diagnostic only
+ok 2 - Part 34 policy is diagnostic only
+  ---
+  duration_ms: 0.123722
+  type: 'test'
+  ...
+# Subtest: Final state is always BLOCKED
+ok 3 - Final state is always BLOCKED
+  ---
+  duration_ms: 355.072351
+  type: 'test'
+  ...
+# Subtest: Upstream READY states cannot unlock Part 34
+ok 4 - Upstream READY states cannot unlock Part 34
+  ---
+  duration_ms: 1.327443
+  type: 'test'
+  ...
+# Subtest: Human approval cannot unlock activation
+ok 5 - Human approval cannot unlock activation
+  ---
+  duration_ms: 1.469725
+  type: 'test'
+  ...
+# Subtest: Human final launch approval gate is blocking
+ok 6 - Human final launch approval gate is blocking
+  ---
+  duration_ms: 74.291221
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 7 - Sales remain disabled
+  ---
+  duration_ms: 68.503254
+  type: 'test'
+  ...
+# Subtest: Supplier remains offline
+ok 8 - Supplier remains offline
+  ---
+  duration_ms: 66.473807
+  type: 'test'
+  ...
+# Subtest: Supplier cannot be activated via safety input
+ok 9 - Supplier cannot be activated via safety input
+  ---
+  duration_ms: 1.180499
+  type: 'test'
+  ...
+# Subtest: Live import blocked via safety input
+ok 10 - Live import blocked via safety input
+  ---
+  duration_ms: 1.178717
+  type: 'test'
+  ...
+# Subtest: Publish blocked via safety input
+ok 11 - Publish blocked via safety input
+  ---
+  duration_ms: 1.000263
+  type: 'test'
+  ...
+# Subtest: Payment activation remains disabled
+ok 12 - Payment activation remains disabled
+  ---
+  duration_ms: 67.607006
+  type: 'test'
+  ...
+# Subtest: Sales activation remains disabled
+ok 13 - Sales activation remains disabled
+  ---
+  duration_ms: 0.914461
+  type: 'test'
+  ...
+# Subtest: Audit redacts secrets
+ok 14 - Audit redacts secrets
+  ---
+  duration_ms: 0.146856
+  type: 'test'
+  ...
+# Subtest: Audit is read-only and exposes no secrets
+ok 15 - Audit is read-only and exposes no secrets
+  ---
+  duration_ms: 65.498611
+  type: 'test'
+  ...
+# Subtest: Validate is dry-run with no side effects
+ok 16 - Validate is dry-run with no side effects
+  ---
+  duration_ms: 69.356252
+  type: 'test'
+  ...
+# Subtest: Parts 28-33 upstream integration is present
+ok 17 - Parts 28-33 upstream integration is present
+  ---
+  duration_ms: 66.468002
+  type: 'test'
+  ...
+# Subtest: Pre-launch control gate integrates Part 33
+ok 18 - Pre-launch control gate integrates Part 33
+  ---
+  duration_ms: 66.283502
+  type: 'test'
+  ...
+# Subtest: Final control recovery gate integrates Part 32
+ok 19 - Final control recovery gate integrates Part 32
+  ---
+  duration_ms: 64.992932
+  type: 'test'
+  ...
+# Subtest: Launch governance gate integrates Part 31
+ok 20 - Launch governance gate integrates Part 31
+  ---
+  duration_ms: 65.228541
+  type: 'test'
+  ...
+# Subtest: Operational readiness gate integrates Part 30
+ok 21 - Operational readiness gate integrates Part 30
+  ---
+  duration_ms: 69.40152
+  type: 'test'
+  ...
+# Subtest: Human approval required flag is set
+ok 22 - Human approval required flag is set
+  ---
+  duration_ms: 64.535847
+  type: 'test'
+  ...
+# Subtest: Fail-closed when upstream gate missing
+ok 23 - Fail-closed when upstream gate missing
+  ---
+  duration_ms: 1.129647
+  type: 'test'
+  ...
+# Subtest: Public health summary is diagnostic only
+ok 24 - Public health summary is diagnostic only
+  ---
+  duration_ms: 61.440894
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 25 - RBAC public health route is public
+  ---
+  duration_ms: 5.161082
+  type: 'test'
+  ...
+# Subtest: RBAC admin routes require system.read
+ok 26 - RBAC admin routes require system.read
+  ---
+  duration_ms: 0.579281
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1310.522039
+===== part35FinalProductionGovernance =====
+TAP version 13
+# Subtest: Part 35 defines 24 gates
+ok 1 - Part 35 defines 24 gates
+  ---
+  duration_ms: 0.693656
+  type: 'test'
+  ...
+# Subtest: Part 35 policy is diagnostic only
+ok 2 - Part 35 policy is diagnostic only
+  ---
+  duration_ms: 0.122059
+  type: 'test'
+  ...
+# Subtest: Final state is always BLOCKED
+ok 3 - Final state is always BLOCKED
+  ---
+  duration_ms: 385.379073
+  type: 'test'
+  ...
+# Subtest: Upstream READY states cannot unlock Part 35
+ok 4 - Upstream READY states cannot unlock Part 35
+  ---
+  duration_ms: 3.642222
+  type: 'test'
+  ...
+# Subtest: Human approval cannot unlock activation
+ok 5 - Human approval cannot unlock activation
+  ---
+  duration_ms: 2.262567
+  type: 'test'
+  ...
+# Subtest: Human final production governance approval gate is blocking
+ok 6 - Human final production governance approval gate is blocking
+  ---
+  duration_ms: 78.283186
+  type: 'test'
+  ...
+# Subtest: Sales remain disabled
+ok 7 - Sales remain disabled
+  ---
+  duration_ms: 69.010985
+  type: 'test'
+  ...
+# Subtest: Supplier remains offline
+ok 8 - Supplier remains offline
+  ---
+  duration_ms: 71.38785
+  type: 'test'
+  ...
+# Subtest: Supplier cannot be activated via safety input
+ok 9 - Supplier cannot be activated via safety input
+  ---
+  duration_ms: 1.919618
+  type: 'test'
+  ...
+# Subtest: Live import blocked via safety input
+ok 10 - Live import blocked via safety input
+  ---
+  duration_ms: 1.889118
+  type: 'test'
+  ...
+# Subtest: Publish blocked via safety input
+ok 11 - Publish blocked via safety input
+  ---
+  duration_ms: 1.693508
+  type: 'test'
+  ...
+# Subtest: Payment activation remains disabled
+ok 12 - Payment activation remains disabled
+  ---
+  duration_ms: 69.33452
+  type: 'test'
+  ...
+# Subtest: Sales activation remains disabled
+ok 13 - Sales activation remains disabled
+  ---
+  duration_ms: 1.622971
+  type: 'test'
+  ...
+# Subtest: Audit redacts secrets
+ok 14 - Audit redacts secrets
+  ---
+  duration_ms: 0.15221
+  type: 'test'
+  ...
+# Subtest: Audit is read-only and exposes no secrets
+ok 15 - Audit is read-only and exposes no secrets
+  ---
+  duration_ms: 72.836942
+  type: 'test'
+  ...
+# Subtest: Validate is dry-run with no side effects
+ok 16 - Validate is dry-run with no side effects
+  ---
+  duration_ms: 68.644571
+  type: 'test'
+  ...
+# Subtest: Parts 28-34 upstream integration is present
+ok 17 - Parts 28-34 upstream integration is present
+  ---
+  duration_ms: 73.816424
+  type: 'test'
+  ...
+# Subtest: Final launch control gate integrates Part 34
+ok 18 - Final launch control gate integrates Part 34
+  ---
+  duration_ms: 62.31921
+  type: 'test'
+  ...
+# Subtest: Pre-launch control gate integrates Part 33
+ok 19 - Pre-launch control gate integrates Part 33
+  ---
+  duration_ms: 67.193283
+  type: 'test'
+  ...
+# Subtest: Launch governance gate integrates Part 31
+ok 20 - Launch governance gate integrates Part 31
+  ---
+  duration_ms: 69.050007
+  type: 'test'
+  ...
+# Subtest: Human approval required flag is set
+ok 21 - Human approval required flag is set
+  ---
+  duration_ms: 62.654794
+  type: 'test'
+  ...
+# Subtest: Fail-closed when upstream gate missing
+ok 22 - Fail-closed when upstream gate missing
+  ---
+  duration_ms: 1.662801
+  type: 'test'
+  ...
+# Subtest: Public health summary is diagnostic only
+ok 23 - Public health summary is diagnostic only
+  ---
+  duration_ms: 66.32536
+  type: 'test'
+  ...
+# Subtest: RBAC public health route is public
+ok 24 - RBAC public health route is public
+  ---
+  duration_ms: 0.777798
+  type: 'test'
+  ...
+# Subtest: RBAC admin routes require system.read
+ok 25 - RBAC admin routes require system.read
+  ---
+  duration_ms: 0.564715
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1308.344776

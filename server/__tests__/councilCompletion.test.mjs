@@ -179,7 +179,17 @@ describe("council completion", () => {
   });
 
   it("releases the heavy process lock after each local job", () => {
-    expect(withHeavyProcess(() => "first")).toBe("first");
-    expect(withHeavyProcess(() => "second")).toBe("second");
+    const previous = process.env.BUZZARD_HEAVY_PROCESS_LOCK;
+    const file = path.join(os.tmpdir(), `buzzard-heavy-process-release-${process.pid}.lock`);
+    process.env.BUZZARD_HEAVY_PROCESS_LOCK = file;
+    try {
+      expect(withHeavyProcess(() => "first")).toBe("first");
+      expect(withHeavyProcess(() => "second")).toBe("second");
+      expect(require("node:fs").existsSync(file)).toBe(false);
+    } finally {
+      if (previous === undefined) delete process.env.BUZZARD_HEAVY_PROCESS_LOCK;
+      else process.env.BUZZARD_HEAVY_PROCESS_LOCK = previous;
+      try { require("node:fs").unlinkSync(file); } catch { /* already released */ }
+    }
   });
 });

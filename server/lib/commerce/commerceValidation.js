@@ -74,22 +74,79 @@ function computeLineTotal(price, quantity) {
   return roundMoney(Number(price) * Number(quantity));
 }
 
-function computeOrderTotals({ items = [], shipping = 0, taxRate = 19, discount = 0, currency = "EUR" }) {
+function computeOrderTotals({
+  items = [],
+  shipping = 0,
+  taxRate,
+  discount = 0,
+  currency = "EUR",
+  country,
+  taxClass,
+  taxChargeable,
+  vatRateVerified,
+  rateStatus,
+} = {}) {
   const subtotal = roundMoney(items.reduce((sum, item) => sum + computeLineTotal(item.priceSnapshot, item.quantity), 0));
   const discountAmt = roundMoney(Math.min(Number(discount) || 0, subtotal));
   const taxBase = roundMoney(Math.max(0, subtotal - discountAmt));
   const shippingAmt = roundMoney(Math.max(0, Number(shipping) || 0));
-  const tax = roundMoney((taxBase * Number(taxRate)) / 100);
+  const germanySeparate = String(country || "").toUpperCase() === "DE";
+  const rate = taxRate == null || taxRate === "" ? null : Number(taxRate);
+  const verified = taxChargeable === true
+    && vatRateVerified === true
+    && rateStatus === "VERIFIED"
+    && Boolean(country)
+    && Boolean(taxClass)
+    && Number.isFinite(rate)
+    && rate >= 0;
+  const estimate = Number.isFinite(rate)
+    ? {
+        label: "UNVERIFIED_SNAPSHOT",
+        taxRate: rate,
+        tax: roundMoney((taxBase * rate) / 100),
+        total: roundMoney(taxBase + roundMoney((taxBase * rate) / 100) + shippingAmt),
+        chargeable: false,
+      }
+    : null;
+  if (!verified) {
+    return {
+      ok: false,
+      code: "RATE_WAITING",
+      subtotal,
+      discount: discountAmt,
+      shipping: shippingAmt,
+      tax: null,
+      taxRate: null,
+      total: null,
+      payable: null,
+      gross: null,
+      currency,
+      chargeable: false,
+      vatRateVerified: false,
+      germanySeparate,
+      treatedMissingAsZero: false,
+      estimate,
+    };
+  }
+  const tax = roundMoney((taxBase * rate) / 100);
   const total = roundMoney(taxBase + tax + shippingAmt);
-
   return {
+    ok: true,
+    code: "VERIFIED",
     subtotal,
     discount: discountAmt,
     shipping: shippingAmt,
     tax,
-    taxRate: Number(taxRate),
+    taxRate: rate,
     total,
+    payable: total,
+    gross: total,
     currency,
+    chargeable: true,
+    vatRateVerified: true,
+    germanySeparate,
+    treatedMissingAsZero: false,
+    estimate: null,
   };
 }
 

@@ -55,6 +55,17 @@ Full-task completion stays 34 of 52, 65.4%. These 17 rows are not added to the 3
 
 **Local feed parse, 6 December 2026, 12:06 Europe/Berlin.** `XmlSupplierAdapter.parseLocalFeed` and `CsvSupplierAdapter.parseLocalFeed` read a local XML or CSV string into the existing normalized product shape. A URL is refused with `network_blocked` and `networkAttempted: false`. An empty feed, a feed with no sku column, and a row without a sku do not become products. `fetchProducts` still throws the network block. `SUP_LIVE_API` stays BLOCKED_EXTERNAL. T-4.2 is not `VERIFIED_COMPLETE`. Evidence: `server/__tests__/supplierLocalFeedParse.test.mjs`, plus `supplierImportFeed.test.mjs` and `phase4SupplierAutomation.test.mjs`, 3 files, 10 tests, exit 0, database `/tmp/buzzard-test-sqlite/local-feed.sqlite`. The first XML assertion failed because the parser returned the GTIN as a number; the adapter now stores it as a string, and the same three files passed. C-01 was not rescanned. No translation was written.
 
+**Local engines T-5.2 through T-8.2, 6 December 2026, 12:14 Europe/Berlin.** Full-task completion stays 34 of 52, 65.4%. The live half of each row stays BLOCKED_EXTERNAL.
+
+| Task | Local software | Live integration | Evidence |
+| --- | --- | --- | --- |
+| T-5.2 | VERIFIED_COMPLETE | `PRICE_LIVE_WRITE` BLOCKED_EXTERNAL | `priceQuoteHistory.test.mjs`, `commercialCore.test.mjs`, `autonomousContinuationV3.test.mjs`: 3 files, 21 tests, exit 0. First history assertion failed because a higher market ceiling did not change the quote. The second quote now changes supplier cost. Database `/tmp/buzzard-test-sqlite/price-quote.sqlite` |
+| T-6.4 | VERIFIED_COMPLETE | `ORD_LIVE_SUBMIT` BLOCKED_EXTERNAL | `localCustomerOrder.test.mjs`, `remainingSoftwareGaps.test.mjs`, `masterSoftwareCompletion.test.mjs`: 3 files, 18 tests, exit 0 |
+| T-7.2 | VERIFIED_COMPLETE | `PAY_LIVE_CAPTURE`, `PAY_LIVE_REFUND` BLOCKED_EXTERNAL | `localPaymentLedger.test.mjs`: 1 file, 2 tests, exit 0. No money moved |
+| T-8.2 | VERIFIED_COMPLETE | `LOG_LIVE_RATES` BLOCKED_EXTERNAL | `localShipmentRecord.test.mjs`, `carrierRateGate.test.mjs`: 2 files, 7 tests, exit 0. No label and no tracking number |
+
+T-5.2 reads automotive 11%, drinks 15%, and other 7% from `pricingPolicy`, with minimum net profit 0.50 EUR and market undercut 0.10 EUR. A missing cost stays null. The quote explanation and product history do not write `price_overrides`. T-6.4 creates `ord_` with a price snapshot before supplier selection. Stock purchase stays `HUMAN_GATE_REQUIRED`. Cancel and return record no refund. T-7.2 keeps accounting `UNPOSTED`. Capture stays `CAPTURE_WAITING`. A refund without a PSP capture stays `REFUND_WITHOUT_CAPTURE`. T-8.2 records DHL, DPD, GLS, Hermes, and UPS locally. Delivery cost stays null with `CARRIER_ACCOUNT_REQUIRED`. Customer tracking has no number.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

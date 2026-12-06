@@ -93,8 +93,21 @@ function quoteCommercialPrice(input = {}) {
     targetMargin,
     unknown,
     invalid,
+    currency: "EUR",
+    rounding: "HALF_UP_CENT",
     salesEnabled: false,
     livePriceWrite: false,
+    explanation: {
+      currency: "EUR",
+      rounding: "HALF_UP_CENT",
+      treatedMissingAsZero: false,
+      targetMargin,
+      minNetProfitEur: MIN_NET_PROFIT_EUR,
+      marketUndercutEur: MARKET_UNDERCUT_EUR,
+      unknown,
+      invalid,
+      steps: [],
+    },
   };
 
   if (invalid.length) return { ok: false, code: DECISIONS.PRICE_NOT_VIABLE, ...base };
@@ -143,22 +156,48 @@ function quoteCommercialPrice(input = {}) {
     supplierReimbursedReturn: input.supplierReimbursedReturn === true,
   });
 
+  const ready = viable && profitResult.realized != null;
   return {
-    ok: viable && profitResult.realized != null,
-    code: viable && profitResult.realized != null ? "PRICE_READY" : DECISIONS.PRICE_NOT_VIABLE,
+    ok: ready,
+    code: ready ? "PRICE_READY" : DECISIONS.PRICE_NOT_VIABLE,
     ...base,
     vat: vatEstimate.vat,
     vatRate: vatEstimate.rate,
+    country,
     netProfit,
     estimatedProfit: profitResult.estimated,
     realizedProfit: profitResult.realized,
     profitMargin: roundMoney(marginRate * 100),
     lowestComparableMarketPrice: market,
-    finalRecommendedPrice: viable ? vatEstimate.gross : null,
+    finalRecommendedPrice: ready ? vatEstimate.gross : null,
     sellNet,
     costBasis,
     undercutGross,
     unknown: [],
+    explanation: {
+      currency: "EUR",
+      rounding: "HALF_UP_CENT",
+      treatedMissingAsZero: false,
+      targetMargin,
+      minNetProfitEur: MIN_NET_PROFIT_EUR,
+      marketUndercutEur: MARKET_UNDERCUT_EUR,
+      country,
+      vatRate: vatEstimate.rate,
+      steps: [
+        { step: "supplier_cost", amount: fields.supplierCost },
+        { step: "shipping_cost", amount: fields.shippingCost },
+        { step: "marketplace_fee", amount: fields.marketplaceFee },
+        { step: "payment_fee", amount: fields.paymentFee },
+        { step: "return_reserve", amount: fields.returnReserve },
+        { step: "other_cost", amount: fields.otherCost },
+        { step: "landed_cost", amount: costBasis },
+        { step: "target_margin", rate: targetMargin },
+        { step: "minimum_net_profit", amount: MIN_NET_PROFIT_EUR },
+        { step: "vat", country, rate: vatEstimate.rate, vat: vatEstimate.vat, gross: vatEstimate.gross },
+        { step: "market_comparison", market, undercutEur: MARKET_UNDERCUT_EUR, ceilingGross: undercutGross },
+        { step: "net_profit", amount: netProfit, viable: ready },
+      ],
+    },
   };
 }
 

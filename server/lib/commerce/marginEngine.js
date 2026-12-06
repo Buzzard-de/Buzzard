@@ -37,7 +37,17 @@ function stackCosts({
 
 function profit({ sellGross, costs, supplierReimbursedReturn = false, returnOccurred = false } = {}) {
   const gross = roundMoney(sellGross);
-  const vat = costs?.vat?.vat || 0;
+  const vat = costs?.vat?.vat;
+  if (vat == null) {
+    return {
+      estimated: null,
+      realized: null,
+      treatedMissingAsZero: false,
+      returnOccurred,
+      supplierReimbursedReturn,
+      note: "Missing VAT is not zero.",
+    };
+  }
   const netSell = roundMoney(gross - vat);
   const spent = costs?.netBeforeVat || 0;
   const estimated = roundMoney(netSell - spent);

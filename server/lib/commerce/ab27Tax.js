@@ -45,7 +45,40 @@ function estimateVat({ country, netAmount = 0 } = {}) {
     verified: false,
     verifiedLive: false,
     chargeable: false,
+    vatRateVerified: false,
     filingReady: false,
+  };
+}
+
+function vatCollectionDecision(source = {}) {
+  const chargeable = source.chargeable === true;
+  const vatRateVerified = source.vatRateVerified === true;
+  const rateStatus = source.rateStatus || "UNVERIFIED_SNAPSHOT";
+  if (!chargeable || !vatRateVerified || rateStatus !== "VERIFIED") {
+    return {
+      ok: false,
+      code: source.code === "VAT_UNKNOWN" ? "VAT_UNKNOWN" : "RATE_WAITING",
+      chargeable: false,
+      vatRateVerified: false,
+      rateStatus,
+      vat: null,
+      gross: null,
+      advantageApplied: false,
+      treatedMissingAsZero: false,
+      collectable: false,
+    };
+  }
+  return {
+    ok: true,
+    code: "VERIFIED",
+    chargeable: true,
+    vatRateVerified: true,
+    rateStatus,
+    vat: source.vat,
+    gross: source.gross,
+    advantageApplied: source.advantageApplied === true,
+    treatedMissingAsZero: false,
+    collectable: true,
   };
 }
 
@@ -200,6 +233,7 @@ module.exports = {
   AB27,
   getStandardVat,
   estimateVat,
+  vatCollectionDecision,
   assessRateWindow,
   calculateVatAmount,
   rateRecord,

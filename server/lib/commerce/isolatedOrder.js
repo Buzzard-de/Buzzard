@@ -11,6 +11,7 @@ const { calculate, applyCustomerRefund, MIN_NET } = require("../finance/unifiedP
 const { buyStock } = require("./engineRegistry");
 const { AB27 } = require("./ab27Tax");
 const { quoteCommercialPrice } = require("./commercialCore");
+const { vatCollectionDecision } = require("./ab27Tax");
 const { POSTCODE } = require("../logistics/carrierContract");
 const { paymentStatus, initiateTransfer } = require("../finance/bankingAdapter");
 const { getAdapter } = require("../logistics/carrierContract");
@@ -344,6 +345,7 @@ function placeCustomerOrder(store, input = {}) {
         supplierSelected: false,
       };
     }
+    const tax = vatCollectionDecision(quote);
     snapshots.push({
       sku,
       quantity,
@@ -353,8 +355,13 @@ function placeCustomerOrder(store, input = {}) {
         rounding: "HALF_UP_CENT",
         grossCents: Math.round(quote.finalRecommendedPrice * 100),
         netCents: Math.round(quote.sellNet * 100),
-        vatCents: Math.round(quote.vat * 100),
-        vatRate: quote.vatRate,
+        vatCents: tax.collectable ? Math.round(Number(tax.vat) * 100) : null,
+        vatRate: tax.collectable ? quote.vatRate : null,
+        collectableCents: tax.collectable ? Math.round(Number(tax.gross) * 100) : null,
+        chargeable: tax.chargeable === true,
+        vatRateVerified: tax.vatRateVerified === true,
+        rateStatus: tax.rateStatus,
+        taxCode: tax.code,
         netProfit: quote.netProfit,
       },
     });
@@ -375,6 +382,10 @@ function placeCustomerOrder(store, input = {}) {
     supplierSelected: false,
     stockPurchased: false,
     supplierOrderSubmitted: false,
+    payableCents: snapshots.every((line) => line.priceSnapshot.collectableCents != null)
+      ? snapshots.reduce((sum, line) => sum + line.priceSnapshot.collectableCents, 0)
+      : null,
+    taxChargeable: snapshots.every((line) => line.priceSnapshot.chargeable === true),
     returnRequest: null,
     idempotencyKey: key || null,
     events: [],

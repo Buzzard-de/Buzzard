@@ -90,6 +90,10 @@ function seal(extra = {}) {
     dutyAsserted: false,
     sanctionsLive: false,
     legalClassification: false,
+    chargeable: false,
+    vatRateVerified: false,
+    finalized: false,
+    advantageApplied: false,
     duplicateOperation: false,
     retryAllowed: false,
     uncertain: false,
@@ -109,6 +113,10 @@ function seal(extra = {}) {
     dutyAsserted: false,
     sanctionsLive: false,
     legalClassification: false,
+    chargeable: false,
+    vatRateVerified: false,
+    finalized: false,
+    advantageApplied: false,
   };
 }
 
@@ -158,7 +166,10 @@ function filingFigures(request) {
   if (!cart.ok) return { ok: false, code: "tax_rate_unknown", country };
   if (cart.rate !== estimate.rate) return { ok: false, code: "tax_inconsistent" };
   if (!request.discount && cart.tax !== estimate.vat) return { ok: false, code: "tax_inconsistent" };
-  return { ok: true, country, period, estimate, cart };
+  if (estimate.chargeable !== true || estimate.vatRateVerified !== true) {
+    return { ok: true, country, period, estimate, cart, collectable: false, chargeable: false, finalized: false };
+  }
+  return { ok: true, country, period, estimate, cart, collectable: true, chargeable: true, finalized: true };
 }
 
 function tradeCheck(request, country) {

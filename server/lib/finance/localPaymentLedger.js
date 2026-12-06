@@ -123,6 +123,18 @@ function recordPayment(store, input = {}) {
     const existing = store.byKey(key);
     if (existing) return { ...existing, duplicate: true, moneyMoved: false, captured: false, refundIssued: false };
   }
+  if (input.taxGoverned === true || input.priceSnapshot) {
+    const snap = input.priceSnapshot || {};
+    const verified = input.taxChargeable === true
+      && input.vatRateVerified === true
+      && input.rateStatus === "VERIFIED"
+      && snap.chargeable !== false
+      && snap.vatRateVerified !== false
+      && snap.rateStatus !== "UNVERIFIED_SNAPSHOT"
+      && snap.rateStatus !== "RATE_WAITING"
+      && (snap.collectableCents != null || input.collectableCents != null);
+    if (!verified) return refused("TAX_NOT_CHARGEABLE", { chargeable: false });
+  }
   const amountCents = wholeCents(input.amountCents);
   const orderTotalCents = wholeCents(input.orderTotalCents);
   if (amountCents == null || orderTotalCents == null) return refused("INVALID_AMOUNT");

@@ -262,6 +262,75 @@ async function requestLiveApiReload(request = {}, options = {}) {
   return remember(request, key, seal({ code: "human_decision_required", ...shared }));
 }
 
+function presence(value) {
+  if (value === "SET" || value === "UNSET") return value;
+  if (value == null || value === "") return "UNSET";
+  return "SET";
+}
+
+function prepareLiveReload(observation = {}) {
+  const safety = evaluateLiveReloadSafety();
+  const jwtSecret = presence(observation.jwtSecret);
+  const authSecret = presence(observation.authSecret);
+  const stableSigningKey = jwtSecret === "SET" || authSecret === "SET";
+  const processes = Array.isArray(observation.processes) ? observation.processes.map((row) => ({
+    port: row.port,
+    pid: row.pid,
+    cwd: row.cwd || null,
+    startedAt: row.startedAt || null,
+    loadedCommit: row.loadedCommit || null,
+  })) : [];
+  const currentCommit = observation.currentCommit || null;
+  const codeMatches = processes.length > 0 && processes.every((row) => row.loadedCommit && row.loadedCommit === currentCommit);
+  const plan = {
+    ok: safety.ok === true,
+    code: !safety.ok ? safety.code : (stableSigningKey ? "RELOAD_PLAN_READY" : "RELOAD_BLOCKED_UNSTABLE_SECRET"),
+    reloadAllowed: false,
+    reloadExecuted: false,
+    restarted: false,
+    reloaded: false,
+    processSpawned: false,
+    portsTouched: false,
+    signalsSent: false,
+    networkAttempted: false,
+    deployed: false,
+    salesEnabled: false,
+    closeOldBeforeHealthy: false,
+    stableSigningKey,
+    jwtSecret,
+    authSecret,
+    sessionRisk: stableSigningKey ? "SIGNING_KEY_REUSED" : "SIGNING_KEY_ROTATES_ON_RESTART",
+    codeMatchesHead: codeMatches,
+    currentCommit,
+    processes,
+    steps: [
+      "preflight_safety",
+      "secret_presence",
+      "process_health",
+      "keep_old_process",
+      "start_replacement_only_after_human_approval",
+      "health_check_replacement",
+      "switch_port_only_after_health",
+      "rollback_by_leaving_old_process",
+    ],
+    rollback: "The listening process stays up. A failed replacement is not promoted. No signal is sent by this plan.",
+  };
+  recordAudit({
+    code: plan.code,
+    restarted: false,
+    portsTouched: false,
+    stableSigningKey,
+  }, "");
+  const encoded = JSON.stringify(plan);
+  if (observation.jwtSecret && observation.jwtSecret !== "SET" && observation.jwtSecret !== "UNSET" && encoded.includes(String(observation.jwtSecret))) {
+    return { ok: false, code: "SECRET_LEAK_BLOCKED", reloadExecuted: false, portsTouched: false };
+  }
+  if (observation.authSecret && observation.authSecret !== "SET" && observation.authSecret !== "UNSET" && encoded.includes(String(observation.authSecret))) {
+    return { ok: false, code: "SECRET_LEAK_BLOCKED", reloadExecuted: false, portsTouched: false };
+  }
+  return plan;
+}
+
 function getLiveApiReloadAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -277,6 +346,7 @@ module.exports = {
   HOST_FLAG,
   PROTECTED_PORTS,
   requestLiveApiReload,
+  prepareLiveReload,
   evaluateLiveReloadSafety,
   getLiveApiReloadAudit,
   clearLiveApiReloadState,

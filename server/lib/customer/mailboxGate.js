@@ -4,6 +4,7 @@
  */
 const crypto = require("crypto");
 const { processInboundEmail } = require("./incomingEmailProcessor");
+const { classify, detectLocale, draftEmail } = require("./banuDesk");
 const { decideCustomerNotice, evaluateSupportReply, callProvider } = require("../notificationAdmission");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
@@ -235,6 +236,40 @@ async function receiveMailboxMessage(message = {}, options = {}) {
   return result;
 }
 
+function acceptLocalMessage(message = {}) {
+  const safety = evaluateMailboxSafety();
+  if (!safety.ok) return block(message, safety.code);
+  const raw = textOf(message).trim();
+  if (!raw) return block(message, "EMPTY_INPUT");
+  const key = messageKey(message);
+  if (pending.has(key) || terminal.has(key)) {
+    const prior = pending.get(key) || terminal.get(key);
+    return { ...prior, duplicateOperation: true, sent: false, retryAllowed: false, networkAttempted: false };
+  }
+  const locale = detectLocale(raw);
+  const intent = classify(raw);
+  const sensitive = SENSITIVE.test(raw) || ["refund_status", "return_status", "complaint"].includes(intent);
+  const draft = draftEmail({
+    locale: ["de", "en", "tr", "ar"].includes(locale) ? locale : "de",
+    intent,
+    facts: { orderId: message.orderId || null },
+  });
+  const order = associateOrder(message, { disclosePii: message.disclosePii === true });
+  return remember(message, key, baseResult(message, sensitive ? "human_review" : "local_queued", {
+    ok: true,
+    idempotencyKey: key,
+    intent,
+    locale,
+    responseState: sensitive ? "waiting_human" : "ai_draft",
+    escalated: sensitive,
+    autoSendAuthorized: false,
+    template: draft.template,
+    orderId: order.orderId,
+    orderAssociated: order.associated,
+    orderCode: order.code || null,
+  }));
+}
+
 function listLocalMailboxQueue() {
   return localQueue.map((row) => ({ ...row }));
 }
@@ -254,6 +289,7 @@ module.exports = {
   ARM_FLAG,
   HOST_FLAG,
   receiveMailboxMessage,
+  acceptLocalMessage,
   listLocalMailboxQueue,
   evaluateMailboxSafety,
   getMailboxAudit,

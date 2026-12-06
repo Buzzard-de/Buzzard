@@ -19,6 +19,7 @@ const SECRET_KEYS = /api.?key|authorization|secret|token|password|oauth|email|na
 const terminal = new Map();
 const pending = new Map();
 const auditLog = [];
+const localListings = new Map();
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -317,6 +318,74 @@ async function previewMarketplacePublication(request = {}, options = {}) {
   }));
 }
 
+async function recordLocalListing(request = {}, options = {}) {
+  const preview = await previewMarketplacePublication(request, options);
+  const listingId = preview.idempotencyKey || `lst_${crypto.randomBytes(4).toString("hex")}`;
+  const event = { type: "PREVIEW", code: preview.code, at: new Date().toISOString() };
+  const prior = localListings.get(listingId);
+  if (prior) {
+    prior.events.push(event);
+    return { ...preview, listingId, localStatus: prior.status, duplicateLocal: true, listingCreated: false, convertedAmount: null };
+  }
+  const row = {
+    listingId,
+    channel: preview.channel,
+    country: preview.country,
+    productId: preview.productId,
+    status: preview.code === "dry_run" && preview.ok === true ? "PREVIEW" : "BLOCKED",
+    code: preview.code,
+    currency: request.product?.currency || null,
+    convertedAmount: null,
+    retries: 0,
+    listingCreated: false,
+    listingModified: false,
+    listingDeleted: false,
+    live: false,
+    events: [event],
+  };
+  localListings.set(listingId, row);
+  return { ...preview, listingId, localStatus: row.status, convertedAmount: null, listingCreated: false };
+}
+
+function updateLocalListing(listingId) {
+  const row = localListings.get(listingId);
+  if (!row) return { ok: false, code: "LISTING_NOT_FOUND", listingModified: false, live: false, networkAttempted: false };
+  row.status = "UPDATE_WAITING";
+  row.listingModified = false;
+  row.events.push({ type: "UPDATE_REQUESTED", at: new Date().toISOString() });
+  return { ok: true, code: "UPDATE_WAITING", listingId, channel: row.channel, listingModified: false, live: false, networkAttempted: false };
+}
+
+function cancelLocalListing(listingId) {
+  const row = localListings.get(listingId);
+  if (!row) return { ok: false, code: "LISTING_NOT_FOUND", listingDeleted: false, live: false, networkAttempted: false };
+  row.status = "CANCEL_WAITING";
+  row.listingDeleted = false;
+  row.events.push({ type: "CANCEL_REQUESTED", at: new Date().toISOString() });
+  return { ok: true, code: "CANCEL_WAITING", listingId, channel: row.channel, listingDeleted: false, live: false, networkAttempted: false };
+}
+
+function holdLocalRetry(listingId) {
+  const row = localListings.get(listingId);
+  if (!row) return { ok: false, code: "LISTING_NOT_FOUND", retryAllowed: false, networkAttempted: false, live: false };
+  row.retries += 1;
+  row.events.push({ type: "RETRY_HELD", at: new Date().toISOString() });
+  return { ok: false, code: "RETRY_HELD", listingId, retries: row.retries, retryAllowed: false, networkAttempted: false, live: false };
+}
+
+function marketplaceLocalReport() {
+  const channels = {};
+  for (const row of localListings.values()) {
+    const bucket = channels[row.channel] || { preview: 0, blocked: 0, updateWaiting: 0, cancelWaiting: 0 };
+    if (row.status === "PREVIEW") bucket.preview += 1;
+    else if (row.status === "UPDATE_WAITING") bucket.updateWaiting += 1;
+    else if (row.status === "CANCEL_WAITING") bucket.cancelWaiting += 1;
+    else bucket.blocked += 1;
+    channels[row.channel] = bucket;
+  }
+  return { live: false, published: 0, channels };
+}
+
 function getMarketplacePublishAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -325,12 +394,18 @@ function clearMarketplacePublishState() {
   terminal.clear();
   pending.clear();
   auditLog.length = 0;
+  localListings.clear();
 }
 
 module.exports = {
   ARM_FLAG,
   HOST_FLAG,
   previewMarketplacePublication,
+  recordLocalListing,
+  updateLocalListing,
+  cancelLocalListing,
+  holdLocalRetry,
+  marketplaceLocalReport,
   listSandboxCoverage,
   evaluatePublishSafety,
   getMarketplacePublishAudit,

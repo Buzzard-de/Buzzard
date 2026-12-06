@@ -25,6 +25,7 @@ const INCOMPATIBLE = Object.freeze({
 });
 const SECRET_KEYS = /path|url|email|name|street|address|phone|token|secret|photo|imagebytes|customer/i;
 const auditLog = [];
+const sessions = new Map();
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -270,12 +271,72 @@ function recommendProductOutfit(input = {}) {
   });
 }
 
+function runLocalTryOnSession(input = {}) {
+  const safety = evaluateTextileSafety();
+  if (!safety.ok) return closed(safety.code);
+  if (input.consentPhoto !== true) return closed("CONSENT_REQUIRED", { stored: false });
+  if (input.remoteUrl || input.modelUrl || input.product?.imageUrl) return closed("remote_fetch_denied", { stored: false });
+  const fit = recommendProductFit(input);
+  if (fit.ok !== true) return fit;
+  let image = null;
+  if (input.buffer) {
+    image = validateTryOnImage({ ...input, garmentId: input.garmentId || input.product?.id });
+    if (image.code !== "model_not_configured") return image;
+  }
+  const outfit = Array.isArray(input.products) ? recommendProductOutfit(input) : null;
+  const sessionId = `try_${crypto.randomBytes(6).toString("hex")}`;
+  const session = {
+    ok: true,
+    code: image ? "TRYON_RECORDED" : "MEASUREMENT_ONLY",
+    sessionId,
+    garmentId: input.product.id,
+    categoryId: input.product.categoryId,
+    size: fit.size,
+    estimatedFit: true,
+    guaranteedFit: false,
+    imageGenerated: false,
+    resultImage: null,
+    visionRan: false,
+    live: false,
+    stored: false,
+    storedBytes: false,
+    image: image ? { mime: image.mime, width: image.width, height: image.height } : null,
+    model: imageModelAdapter(),
+    outfit: outfit?.ok ? outfit.products : [],
+    consent: true,
+    deleted: false,
+  };
+  sessions.set(sessionId, { ...session, productId: input.product.id });
+  recordAudit({ code: session.code, stored: false }, input.secret || "");
+  return scrub(session, input.secret || "");
+}
+
+function deleteTryOnSession(sessionId) {
+  const session = sessions.get(sessionId);
+  if (!session) return closed("SESSION_NOT_FOUND", { stored: false });
+  sessions.delete(sessionId);
+  recordAudit({ code: "TRYON_DELETED", stored: false });
+  return {
+    ok: true,
+    code: "DELETED",
+    sessionId,
+    deleted: ["session"],
+    retainedBytes: false,
+    storedBytes: false,
+    imageGenerated: false,
+    resultImage: null,
+    live: false,
+    trainingUse: false,
+  };
+}
+
 function getTextileAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
 
 function clearTextileState() {
   auditLog.length = 0;
+  sessions.clear();
 }
 
 module.exports = {
@@ -285,6 +346,8 @@ module.exports = {
   validateTryOnImage,
   recommendProductFit,
   recommendProductOutfit,
+  runLocalTryOnSession,
+  deleteTryOnSession,
   evaluateTextileSafety,
   getTextileAudit,
   clearTextileState,

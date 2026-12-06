@@ -13,6 +13,7 @@ const {
 const { createMemoryStore } = require("../pusat/memory");
 const { authorizeOutbound } = require("./councilVoice");
 const { assessVoice } = require("./voiceReadiness");
+const { createRoom, postSignal, dropRoom } = require("./signaling");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
 const { evaluateEgress } = require("../security/egressPolicy");
@@ -45,6 +46,8 @@ const SECRET_KEYS = /password|token|secret|api.?key|authorization|phone|destinat
 const terminal = new Map();
 const pending = new Map();
 const auditLog = [];
+const sessions = new Map();
+const SESSION_LOCALES = new Set(["de", "en", "tr", "ar"]);
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -313,6 +316,104 @@ async function requestStaffTask(request = {}, options = {}) {
   }));
 }
 
+function openLocalVoiceSession(request = {}) {
+  const safety = evaluateVoiceSafety();
+  if (!safety.ok) return block(request, null, safety.code);
+  if (request.placeCall === true || request.taskKind === "voice_call") {
+    return block(request, routeFor({ taskKind: "voice_call" }), "live_voice_not_verified");
+  }
+  if (!SESSION_LOCALES.has(request.locale)) return block(request, null, "LOCALE_UNSUPPORTED");
+  const actorId = request.actorId || "pusat";
+  const room = createRoom({ participants: [actorId, "local_loopback"] });
+  const signal = postSignal({ roomId: room.room.id, kind: "offer", fromId: actorId, payload: { type: "offer", local: true } });
+  const session = {
+    ok: true,
+    code: "SESSION_OPEN",
+    sessionId: `vox_${crypto.randomBytes(5).toString("hex")}`,
+    roomId: room.room.id,
+    state: "LISTENING",
+    locale: request.locale,
+    turns: [],
+    callPlaced: false,
+    live: false,
+    providerCalled: false,
+    networkAttempted: false,
+    stt: { provider: "none", code: "STT_NOT_CONFIGURED", transcript: null },
+    tts: { provider: "none", code: "TTS_NOT_CONFIGURED", audio: null },
+    signal: { ok: signal.ok === true, liveMedia: false },
+    recording: { storedAudio: false, audit: true },
+  };
+  sessions.set(session.sessionId, session);
+  recordAudit({ code: "SESSION_OPEN", callPlaced: false });
+  return session;
+}
+
+function sessionOrMissing(sessionId) {
+  const session = sessions.get(sessionId);
+  if (!session) return { error: { ok: false, code: "SESSION_NOT_FOUND", callPlaced: false, live: false, providerCalled: false } };
+  if (session.state === "CLOSED" || session.state === "FAILED") {
+    return { error: { ok: false, code: "SESSION_CLOSED", state: session.state, callPlaced: false, live: false } };
+  }
+  return { session };
+}
+
+function hearLocalUtterance(sessionId, text) {
+  const found = sessionOrMissing(sessionId);
+  if (found.error) return found.error;
+  const utterance = String(text || "").trim();
+  if (!utterance) return { ok: false, code: "EMPTY_UTTERANCE", transcript: null, audio: null, callPlaced: false, providerCalled: false };
+  found.session.turns.push({ role: "caller", text: utterance, at: new Date().toISOString(), source: "SIMULATED_TEXT" });
+  found.session.state = "LISTENING";
+  const route = routeFor({ taskKind: "customer_read" });
+  return {
+    ok: true,
+    code: "UTTERANCE_SIMULATED",
+    sessionId,
+    state: "LISTENING",
+    transcript: utterance,
+    audio: null,
+    stt: "SIMULATED_TEXT",
+    tts: "TTS_NOT_CONFIGURED",
+    assigneeId: route.assigneeId,
+    callPlaced: false,
+    live: false,
+    providerCalled: false,
+  };
+}
+
+function interruptLocalSession(sessionId) {
+  const found = sessionOrMissing(sessionId);
+  if (found.error) return found.error;
+  found.session.turns.push({ role: "system", text: "interrupted", at: new Date().toISOString() });
+  found.session.state = "LISTENING";
+  return { ok: true, code: "INTERRUPTED", sessionId, state: "LISTENING", callPlaced: false, live: false, providerCalled: false };
+}
+
+function handoffLocalSession(sessionId) {
+  const found = sessionOrMissing(sessionId);
+  if (found.error) return found.error;
+  found.session.state = "HANDOFF_WAITING";
+  found.session.turns.push({ role: "system", text: "handoff", at: new Date().toISOString() });
+  return { ok: true, code: "HANDOFF_WAITING", sessionId, state: "HANDOFF_WAITING", connected: false, callPlaced: false, live: false, providerCalled: false };
+}
+
+function failLocalSession(sessionId) {
+  const session = sessions.get(sessionId);
+  if (!session) return { ok: false, code: "SESSION_NOT_FOUND", callPlaced: false, live: false };
+  session.state = "FAILED";
+  dropRoom(session.roomId);
+  return { ok: false, code: "DISCONNECTED", sessionId, state: "FAILED", callPlaced: false, live: false, providerCalled: false };
+}
+
+function closeLocalSession(sessionId) {
+  const session = sessions.get(sessionId);
+  if (!session) return { ok: false, code: "SESSION_NOT_FOUND", callPlaced: false };
+  const turns = session.turns.length;
+  session.state = "CLOSED";
+  dropRoom(session.roomId);
+  return { ok: true, code: "CLOSED", sessionId, turns, storedAudio: false, callPlaced: false, live: false };
+}
+
 function getVoiceAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -321,12 +422,20 @@ function clearVoiceState() {
   terminal.clear();
   pending.clear();
   auditLog.length = 0;
+  for (const session of sessions.values()) dropRoom(session.roomId);
+  sessions.clear();
 }
 
 module.exports = {
   ARM_FLAG,
   HOST_FLAG,
   requestStaffTask,
+  openLocalVoiceSession,
+  hearLocalUtterance,
+  interruptLocalSession,
+  handoffLocalSession,
+  failLocalSession,
+  closeLocalSession,
   evaluateVoiceSafety,
   getVoiceAudit,
   clearVoiceState,

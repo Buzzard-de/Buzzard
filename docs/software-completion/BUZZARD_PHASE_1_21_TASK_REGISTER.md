@@ -66,6 +66,17 @@ Full-task completion stays 34 of 52, 65.4%. These 17 rows are not added to the 3
 
 T-5.2 reads automotive 11%, drinks 15%, and other 7% from `pricingPolicy`, with minimum net profit 0.50 EUR and market undercut 0.10 EUR. A missing cost stays null. The quote explanation and product history do not write `price_overrides`. T-6.4 creates `ord_` with a price snapshot before supplier selection. Stock purchase stays `HUMAN_GATE_REQUIRED`. Cancel and return record no refund. T-7.2 keeps accounting `UNPOSTED`. Capture stays `CAPTURE_WAITING`. A refund without a PSP capture stays `REFUND_WITHOUT_CAPTURE`. T-8.2 records DHL, DPD, GLS, Hermes, and UPS locally. Delivery cost stays null with `CARRIER_ACCOUNT_REQUIRED`. Customer tracking has no number.
 
+**Local engines T-9.2, T-10.3, T-12.2, and T-13.2, 6 December 2026, 12:21 Europe/Berlin.** Full-task completion stays 34 of 52, 65.4%. The live half of each row stays BLOCKED_EXTERNAL.
+
+| Task | Local software | Live integration | Evidence |
+| --- | --- | --- | --- |
+| T-9.2 | VERIFIED_COMPLETE | `VISION_MODEL` BLOCKED_EXTERNAL | `localTryOnSession.test.mjs`, `textileReadiness.test.mjs`: 2 files, 8 tests, exit 0. No image was generated and no photo bytes were kept |
+| T-10.3 | VERIFIED_COMPLETE | `MKT_LIVE_PUBLISH` BLOCKED_EXTERNAL | `localMarketplaceListing.test.mjs`, `marketplacePublishGate.test.mjs`: 2 files, 8 tests, exit 0. No listing was created |
+| T-12.2 | VERIFIED_COMPLETE | `MAIL_LIVE` BLOCKED_EXTERNAL | `localMailboxMessage.test.mjs`, `mailboxGate.test.mjs`, `autonomousContinuationV3.test.mjs`: 3 files, 20 tests, exit 0. No message was sent |
+| T-13.2 | VERIFIED_COMPLETE | `VOICE_LIVE` BLOCKED_EXTERNAL | `localVoiceSession.test.mjs`, `liveVoiceGate.test.mjs`: 2 files, 6 tests, exit 0. No call was placed |
+
+T-9.2 runs one session over the existing size chart, outfit rules, and image check. The model adapter stays `BLOCKED`. Deleting the session removes metadata. T-10.3 records an Amazon preview, an update wait, a cancel wait, and a held retry. A non-euro price is not converted. Published count stays 0. T-12.2 classifies German, English, Turkish, and Arabic, drafts from a template, and holds returns and refunds for a person. Duplicate messages stay one queue row. T-13.2 opens a loopback session through the existing signaling room. STT and TTS stay unconfigured. A `voice_call` task stays `live_voice_not_verified`. Audio is not stored.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

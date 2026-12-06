@@ -331,6 +331,152 @@ function prepareLiveReload(observation = {}) {
   return plan;
 }
 
+function signingKeyIdentity(value) {
+  const text = String(value || "");
+  if (!text) return null;
+  return crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
+}
+
+function describeSigningKeySource(observation = {}) {
+  const jwtSecret = presence(observation.jwtSecret);
+  const authSecret = presence(observation.authSecret);
+  const production = observation.production === true;
+  const file = observation.file || null;
+  let source = "NONE";
+  let behavior = production ? "REFUSE_START" : "RANDOM_PER_PROCESS";
+  let stable = false;
+  if (jwtSecret === "SET") {
+    source = "JWT_SECRET";
+    behavior = "STABLE_ENV";
+    stable = true;
+  } else if (authSecret === "SET") {
+    source = "AUTH_SECRET";
+    behavior = "STABLE_ENV";
+    stable = true;
+  } else if (file && file.approved === true) {
+    const mode = String(file.mode || "");
+    const modeOk = mode === "0600" || mode === "600";
+    const ownershipOk = file.ownerMatchesServiceUser === true && file.samePathForBothServers === true;
+    const exposureOk = file.worldReadable !== true && file.inRepository !== true;
+    if (modeOk && ownershipOk && exposureOk) {
+      source = "APPROVED_FILE";
+      behavior = "STABLE_FILE";
+      stable = true;
+    } else {
+      source = "FILE_REJECTED";
+    }
+  }
+  const left = observation.fingerprintA || null;
+  const right = observation.fingerprintB || null;
+  const compared = Boolean(left && right);
+  const secretIdentityMatch = compared ? left === right : null;
+  return {
+    source,
+    behavior,
+    stable,
+    sharedAcrossServers: stable && secretIdentityMatch !== false,
+    secretIdentityMatch,
+    jwtSecret,
+    authSecret,
+    production,
+    valueIncluded: false,
+    reloadBlockedUntilStable: !stable,
+    fileRequirements: {
+      createNow: false,
+      pathOutsideRepository: true,
+      mode: "0600",
+      owner: "the account that runs both server processes",
+      worldReadable: false,
+      samePathForBothServers: true,
+      logContents: false,
+    },
+  };
+}
+
+function planSafeReload(observation = {}) {
+  const plan = prepareLiveReload(observation);
+  if (plan.code === "SECRET_LEAK_BLOCKED") {
+    return {
+      ok: false,
+      code: "SECRET_LEAK_BLOCKED",
+      reloadExecuted: false,
+      portsTouched: false,
+      signalsSent: false,
+      processSpawned: false,
+      oldProcessKept: true,
+      newProcessPromoted: false,
+      closeOldBeforeHealthy: false,
+    };
+  }
+  const humanApproved = observation.humanApproved === true;
+  const healthOk = observation.health?.ok === true;
+  const ports = [3000, 3001].map((port) => {
+    let code = "HUMAN_APPROVAL_REQUIRED";
+    let rollback = false;
+    if (!humanApproved) code = "HUMAN_APPROVAL_REQUIRED";
+    else if (plan.stableSigningKey !== true) code = "RELOAD_BLOCKED_UNSTABLE_SECRET";
+    else if (observation.secretIdentityMatch === false) {
+      code = "SECRET_IDENTITY_MISMATCH";
+      rollback = true;
+    } else if (!healthOk) {
+      code = "HEALTH_CHECK_FAILED";
+      rollback = true;
+    } else code = "READY_FOR_HUMAN_SWITCH";
+    return {
+      port,
+      code,
+      reloadExecuted: false,
+      signalsSent: false,
+      processSpawned: false,
+      portsTouched: false,
+      oldProcessKept: true,
+      newProcessPromoted: false,
+      closeOldBeforeHealthy: false,
+      rollback,
+      listensUntilReplacementHealthy: true,
+    };
+  });
+  const result = {
+    ok: plan.ok === true,
+    code: ports.every((row) => row.code === "READY_FOR_HUMAN_SWITCH") ? "READY_FOR_HUMAN_SWITCH" : ports[0].code,
+    reloadAllowed: false,
+    reloadExecuted: false,
+    restarted: false,
+    reloaded: false,
+    processSpawned: false,
+    portsTouched: false,
+    signalsSent: false,
+    networkAttempted: false,
+    deployed: false,
+    salesEnabled: false,
+    humanApproved,
+    healthOk,
+    oldProcessKept: true,
+    newProcessPromoted: false,
+    closeOldBeforeHealthy: false,
+    stableSigningKey: plan.stableSigningKey === true,
+    jwtSecret: plan.jwtSecret,
+    authSecret: plan.authSecret,
+    sessionRisk: plan.sessionRisk,
+    ports,
+  };
+  const encoded = JSON.stringify(result);
+  for (const key of ["jwtSecret", "authSecret"]) {
+    const value = observation[key];
+    if (value && value !== "SET" && value !== "UNSET" && encoded.includes(String(value))) {
+      return {
+        ok: false,
+        code: "SECRET_LEAK_BLOCKED",
+        reloadExecuted: false,
+        portsTouched: false,
+        oldProcessKept: true,
+        newProcessPromoted: false,
+      };
+    }
+  }
+  return result;
+}
+
 function getLiveApiReloadAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -347,6 +493,9 @@ module.exports = {
   PROTECTED_PORTS,
   requestLiveApiReload,
   prepareLiveReload,
+  planSafeReload,
+  describeSigningKeySource,
+  signingKeyIdentity,
   evaluateLiveReloadSafety,
   getLiveApiReloadAudit,
   clearLiveApiReloadState,

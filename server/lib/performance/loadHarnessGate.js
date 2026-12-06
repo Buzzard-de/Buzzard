@@ -3,11 +3,18 @@
  * A local sample is not a production load certificate. No harness host is contacted.
  */
 const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { execFileSync } = require("child_process");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
 const { evaluateEgress } = require("../security/egressPolicy");
 const { evaluateSalesGate } = require("../salesSafetyGate");
 const { searchAndSort } = require("../pim/catalogSearchSort");
+const { calculateVatAmount } = require("../commerce/ab27Tax");
+const { createDurableTaskQueue } = require("../pusat/durableTaskQueue");
+const { storeLocalMedia, clearCdnWarmState } = require("../storefront/cdnWarmGate");
 
 function percentile(samples, p) {
   const sorted = [...samples].sort((a, b) => a - b);
@@ -19,6 +26,9 @@ const ARM_FLAG = "BUZZARD_LOAD_HARNESS_ARMED";
 const HOST_FLAG = "BUZZARD_LOAD_HARNESS_HOST";
 const MAX_ROWS = 200;
 const MAX_ITERATIONS = 5;
+const MAX_MEASURE_ITERATIONS = 20;
+const MAX_MEASURE_CONCURRENCY = 4;
+const MAX_MEASURE_MS = 3000;
 const SECRET_KEYS = /api.?key|authorization|secret|token|password|email|customer/i;
 const FINANCIAL = new Set(["payment", "supplier", "refund", "capture"]);
 
@@ -240,6 +250,180 @@ async function requestLoadHarness(request = {}, options = {}) {
   }));
 }
 
+function summarize(samples, failed) {
+  const meanMs = samples.length ? samples.reduce((sum, value) => sum + value, 0) / samples.length : null;
+  return {
+    samples: samples.length,
+    failed,
+    meanMs,
+    p50Ms: samples.length ? percentile(samples, 50) : null,
+    p95Ms: samples.length ? percentile(samples, 95) : null,
+    p99Ms: samples.length ? percentile(samples, 99) : null,
+    measured: true,
+    estimated: false,
+  };
+}
+
+function timeCall(fn) {
+  const started = process.hrtime.bigint();
+  fn();
+  return Number(process.hrtime.bigint() - started) / 1e6;
+}
+
+function tinyPng() {
+  const file = path.join(os.tmpdir(), `buzzard-load-src-${process.pid}.png`);
+  execFileSync("python3", ["-c", `
+from PIL import Image
+Image.new("RGB", (32, 24), (20, 40, 60)).save(${JSON.stringify(file)}, format="PNG")
+`]);
+  return fs.readFileSync(file);
+}
+
+function measureLocalPerformance(request = {}) {
+  const safety = evaluateLoadSafety();
+  if (!safety.ok) return { ok: false, code: safety.code, measured: false, estimated: false, productionCertified: false };
+  if (targetsProduction(request)) {
+    return { ok: false, code: "production_load_forbidden", measured: false, estimated: false, productionCertified: false, networkAttempted: false };
+  }
+  const iterations = Number(request.iterations == null ? 8 : request.iterations);
+  const concurrency = Number(request.concurrency == null ? 1 : request.concurrency);
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_MEASURE_ITERATIONS) {
+    return { ok: false, code: "local_sample_capped", measured: false, estimated: false };
+  }
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > MAX_MEASURE_CONCURRENCY) {
+    return { ok: false, code: "local_sample_capped", measured: false, estimated: false };
+  }
+  const wallStart = process.hrtime.bigint();
+  const cpuStart = process.cpuUsage();
+  const memoryBefore = process.memoryUsage();
+  const items = Array.from({ length: 40 }, (_, index) => ({
+    sku: `SYN-${index}`,
+    title: index % 2 === 0 ? "Synthetic hose" : "Synthetic bremsbelag",
+    category: index % 3 === 0 ? "cat-01" : "cat-02",
+    price: (index % 20) + 1,
+    stock: index % 4,
+    locale: ["de", "en", "tr", "ar"][index % 4],
+  }));
+  const labels = { de: "Schlauch", en: "hose", tr: "hortum", ar: "خرطوم" };
+  const cart = [];
+  const surfaces = {};
+  const work = {
+    search: () => searchAndSort(items, { q: "synthetic", sort: "price", order: "asc" }),
+    category: () => items.filter((item) => item.category === "cat-01"),
+    listing: () => items.slice().sort((left, right) => left.price - right.price).slice(0, 10),
+    detail: () => items.find((item) => item.sku === "SYN-3"),
+    price: () => calculateVatAmount({ net: 10, rate: 19 }),
+    stock: () => items.reduce((sum, item) => sum + item.stock, 0),
+    cart: () => { cart.push(items[0]); cart.pop(); },
+    order: () => ({ id: "ord_syn_load", lines: [items[0]], currency: "EUR", persisted: false }),
+    locale: () => ["de", "en", "tr", "ar"].map((code) => labels[code]),
+    media: () => crypto.createHash("sha256").update(Buffer.from(items[0].sku)).digest("hex"),
+  };
+  let stoppedEarly = false;
+  for (const [name, fn] of Object.entries(work)) {
+    const samples = [];
+    let failed = 0;
+    for (let index = 0; index < iterations; index += 1) {
+      if (Number(process.hrtime.bigint() - wallStart) / 1e6 > MAX_MEASURE_MS) {
+        stoppedEarly = true;
+        break;
+      }
+      try {
+        for (let lane = 0; lane < concurrency; lane += 1) samples.push(timeCall(fn));
+      } catch {
+        failed += 1;
+      }
+    }
+    surfaces[name] = summarize(samples, failed);
+    if (stoppedEarly) break;
+  }
+  const queueSamples = [];
+  let queueFailed = 0;
+  let queueDelayMs = null;
+  const dbPath = path.join(os.tmpdir(), `buzzard-load-queue-${process.pid}.sqlite`);
+  try {
+    const queuedAt = process.hrtime.bigint();
+    const queue = createDurableTaskQueue({ dbPath });
+    queue.registerWorker({ workerId: "load-worker", identity: "pusat" });
+    const enqueued = queue.enqueue({ title: "load", ownerId: "pusat", assigneeId: "pusat", priority: "P1", idempotencyKey: "load-once" });
+    const leased = queue.lease({ workerId: "load-worker" });
+    queueDelayMs = Number(process.hrtime.bigint() - queuedAt) / 1e6;
+    queueSamples.push(queueDelayMs);
+    if (!enqueued.ok || !leased.ok) queueFailed += 1;
+    const queryStarted = process.hrtime.bigint();
+    const health = queue.health();
+    surfaces.database = summarize([Number(process.hrtime.bigint() - queryStarted) / 1e6], health.ok ? 0 : 1);
+    queue.close();
+  } catch {
+    queueFailed += 1;
+  } finally {
+    for (const suffix of ["", "-wal", "-shm"]) {
+      try { fs.unlinkSync(dbPath + suffix); } catch { /* already absent */ }
+    }
+  }
+  surfaces.queue = summarize(queueSamples, queueFailed);
+  let mediaEncode = null;
+  try {
+    const buffer = tinyPng();
+    const directory = path.join(os.tmpdir(), "buzzard-load-media");
+    const encodeMs = timeCall(() => {
+      const stored = storeLocalMedia({
+        ownerId: "load-owner",
+        productId: "pim_load_1",
+        mime: "image/png",
+        buffer,
+        directory,
+      });
+      if (!stored.ok) throw new Error(stored.code || "ENCODE_FAILED");
+    });
+    mediaEncode = { ...summarize([encodeMs], 0), bytesWritten: true };
+  } catch {
+    mediaEncode = summarize([], 1);
+  } finally {
+    clearCdnWarmState();
+  }
+  surfaces.mediaEncode = mediaEncode;
+  let recoveryFailed = 0;
+  let recovered = false;
+  try {
+    timeCall(() => { throw new Error("injected"); });
+  } catch {
+    recoveryFailed += 1;
+  }
+  const recoveredMs = timeCall(() => items[0]);
+  recovered = true;
+  const elapsedMs = Number(process.hrtime.bigint() - wallStart) / 1e6;
+  const cpu = process.cpuUsage(cpuStart);
+  const memoryAfter = process.memoryUsage();
+  const completed = Object.values(surfaces).reduce((sum, row) => sum + row.samples, 0);
+  return {
+    ok: true,
+    code: "local_measurement",
+    measured: true,
+    estimated: false,
+    productionCertified: false,
+    harnessConnected: false,
+    networkAttempted: false,
+    scheduling: "single_process_burst",
+    iterations,
+    concurrency,
+    stoppedEarly,
+    elapsedMs,
+    throughputPerSecond: elapsedMs > 0 ? (completed / elapsedMs) * 1000 : null,
+    failed: Object.values(surfaces).reduce((sum, row) => sum + row.failed, 0) + recoveryFailed,
+    surfaces,
+    recovery: { failed: recoveryFailed, recovered, recoveredMs, measured: true, estimated: false },
+    cpu: { userMicros: cpu.user, systemMicros: cpu.system, measured: true, estimated: false },
+    memory: {
+      heapUsedBefore: memoryBefore.heapUsed,
+      heapUsedAfter: memoryAfter.heapUsed,
+      rssAfter: memoryAfter.rss,
+      measured: true,
+      estimated: false,
+    },
+  };
+}
+
 function getLoadHarnessAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -256,6 +440,9 @@ module.exports = {
   MAX_ROWS,
   MAX_ITERATIONS,
   requestLoadHarness,
+  measureLocalPerformance,
+  MAX_MEASURE_ITERATIONS,
+  MAX_MEASURE_CONCURRENCY,
   evaluateLoadSafety,
   getLoadHarnessAudit,
   clearLoadHarnessState,

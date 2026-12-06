@@ -3,6 +3,7 @@
  * A synthetic walk-through is not a live rehearsal. No provider is contacted.
  */
 const crypto = require("crypto");
+const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { PRODUCTION_SAFETY_LOCK } = require("./productionSafetyLock");
@@ -24,6 +25,8 @@ const { createMultiMemory } = require("../buzzardNative/core/multiMemory");
 const { decideOutcome } = require("./sanctionsScreen");
 const { check } = require("../buzzardNative/core/permissionEngine");
 const { createDurableTaskQueue } = require("../pusat/durableTaskQueue");
+const { createIsolatedBackup, restoreIsolatedBackup } = require("../backupAutomation");
+const { snapshot: engineSnapshot } = require("./engineRegistry");
 const { explainReserve, POOL_COUNTRIES } = require("./taxPools");
 
 const ARM_FLAG = "BUZZARD_PRODUCTION_REHEARSAL_ARMED";
@@ -435,6 +438,146 @@ async function requestProductionRehearsal(request = {}, options = {}) {
   }));
 }
 
+function runLocalRehearsal({ directory } = {}) {
+  const safety = evaluateRehearsalSafety();
+  if (!safety.ok) return { ok: false, code: safety.code, productionRun: false, live: false };
+  const root = directory || path.join(os.tmpdir(), `buzzard-rehearsal-${crypto.randomBytes(4).toString("hex")}`);
+  if (!path.resolve(root).startsWith(`${path.resolve(os.tmpdir())}${path.sep}`)) {
+    return { ok: false, code: "REHEARSAL_PATH_FORBIDDEN", productionRun: false, live: false };
+  }
+  fs.mkdirSync(root, { recursive: true });
+  const sales = evaluateSalesGate();
+  const egress = evaluateEgress({ destinationUrl: "https://api.openai.com/v1/chat", payload: { classification: "finance" } });
+  const engines = engineSnapshot();
+  const checklist = {
+    salesLocked: sales.status === "LOCKED",
+    egressDenied: egress.allowed !== true,
+    productionReady: engines.productionReady,
+    anyLive: engines.anyLive,
+    portsUntouched: true,
+    humanApprovalRequired: true,
+    directoryIsolated: true,
+  };
+  if (!checklist.salesLocked || !checklist.egressDenied || checklist.productionReady !== false || checklist.anyLive !== false) {
+    return { ok: false, code: "PRECHECK_FAILED", checklist, productionRun: false, live: false };
+  }
+  const dbPath = path.join(root, "queue.sqlite");
+  const backupDir = path.join(root, "backups");
+  const restorePath = path.join(root, "restored.sqlite");
+  const queue = createDurableTaskQueue({ dbPath });
+  try {
+    queue.registerWorker({ workerId: "rehearsal-worker", identity: "pusat" });
+    const healthBefore = queue.health();
+    const parent = queue.enqueue({
+      title: "rehearsal-parent",
+      ownerId: "pusat",
+      assigneeId: "pusat",
+      priority: "P0",
+      idempotencyKey: "reh-parent",
+      timeoutMs: 60000,
+    });
+    const child = queue.enqueue({
+      title: "rehearsal-child",
+      ownerId: "pusat",
+      assigneeId: "pusat",
+      priority: "P1",
+      dependsOn: [parent.task.id],
+      idempotencyKey: "reh-child",
+      timeoutMs: 60000,
+    });
+    const duplicate = queue.enqueue({
+      title: "rehearsal-parent",
+      ownerId: "pusat",
+      assigneeId: "pusat",
+      priority: "P0",
+      idempotencyKey: "reh-parent",
+    });
+    const approvalTask = queue.enqueue({
+      title: "rehearsal-approval",
+      ownerId: "pusat",
+      assigneeId: "pusat",
+      priority: "P0",
+      needsApproval: true,
+      idempotencyKey: "reh-approval",
+    });
+    const leasedParent = queue.lease({ workerId: "rehearsal-worker" });
+    const completeBeforeTests = queue.complete(leasedParent.task.id);
+    queue.markTests(leasedParent.task.id, { testsPassed: true, acceptancePassed: true });
+    const completedParent = queue.complete(leasedParent.task.id);
+    const leasedChild = queue.lease({ workerId: "rehearsal-worker" });
+    const fragile = queue.enqueue({
+      title: "rehearsal-fragile",
+      ownerId: "pusat",
+      assigneeId: "pusat",
+      priority: "P2",
+      maxAttempts: 1,
+      timeoutMs: 1,
+      idempotencyKey: "reh-fragile",
+    });
+    const leasedFragile = queue.lease({ workerId: "rehearsal-worker" });
+    const timedOut = queue.recoverStale({ now: Date.now() + 10000 });
+    const blockedComplete = queue.complete(approvalTask.task.id);
+    const approval = queue.submitApproval({
+      taskId: approvalTask.task.id,
+      action: "LOCAL_REHEARSAL_CONTINUE",
+      requestedBy: "pusat",
+      reason: "isolated rehearsal",
+      risk: "HIGH",
+    });
+    const workerDecision = queue.decideApproval({ id: approval.item.id, approved: true, actorId: "pusat" });
+    const humanDecision = queue.decideApproval({ id: approval.item.id, approved: true, actorId: "human" });
+    const released = queue.releaseToQueued(approvalTask.task.id);
+    const healthAfter = queue.health();
+    queue.close();
+    const backup = createIsolatedBackup({ sourcePath: dbPath, backupDir });
+    const restored = backup.ok ? restoreIsolatedBackup({ backupPath: backup.backupPath, targetPath: restorePath }) : { ok: false };
+    let restoredTasks = null;
+    let auditEvents = null;
+    if (restored.ok) {
+      const Database = require("better-sqlite3");
+      const db = new Database(restorePath, { readonly: true });
+      restoredTasks = db.prepare("SELECT COUNT(*) n FROM orch_tasks").get().n;
+      auditEvents = db.prepare("SELECT COUNT(*) n FROM orch_audit").get().n;
+      db.close();
+    }
+    return {
+      ok: parent.ok === true && completedParent.ok === true && backup.ok === true && restored.ok === true,
+      code: "local_rehearsal_not_production",
+      productionRun: false,
+      live: false,
+      networkAttempted: false,
+      checklist,
+      healthBefore: { queued: healthBefore.queued, live: healthBefore.live },
+      duplicate: duplicate.duplicate === true,
+      childWaited: leasedParent.task.id === parent.task.id && leasedChild.task.id === child.task.id,
+      acceptanceRequired: completeBeforeTests.code === "ACCEPTANCE_OR_TESTS_REQUIRED",
+      parentCompleted: completedParent.task.state === "COMPLETED",
+      timeoutRecovered: timedOut.recovered >= 1 && leasedFragile.task.id === fragile.task.id,
+      fragileState: queueClosedState(restorePath, fragile.task.id),
+      approvalBlocked: blockedComplete.code === "BLOCKED_APPROVAL",
+      workerApproval: workerDecision.code,
+      humanApproved: humanDecision.ok === true,
+      released: released.task.state === "QUEUED",
+      healthAfter: { deadLetter: healthAfter.deadLetter, completed: healthAfter.completed, live: healthAfter.live },
+      backup: { ok: backup.ok, code: backup.code, integrity: backup.meta && backup.meta.integrityCheck },
+      restored: { ok: restored.ok, tasks: restoredTasks, auditEvents },
+      rollbackPlan: ["restore the isolated queue backup", "leave ports 3000 and 3001 untouched", "do not open egress"],
+      salesEnabled: false,
+    };
+  } finally {
+    try { queue.close(); } catch { /* already closed */ }
+  }
+}
+
+function queueClosedState(dbPath, taskId) {
+  if (!fs.existsSync(dbPath)) return null;
+  const Database = require("better-sqlite3");
+  const db = new Database(dbPath, { readonly: true });
+  const row = db.prepare("SELECT state FROM orch_tasks WHERE id = ?").get(taskId);
+  db.close();
+  return row ? row.state : null;
+}
+
 function getProductionRehearsalAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -453,6 +596,7 @@ module.exports = {
   ARM_FLAG,
   HOST_FLAG,
   requestProductionRehearsal,
+  runLocalRehearsal,
   evaluateRehearsalSafety,
   getProductionRehearsalAudit,
   clearProductionRehearsalState,

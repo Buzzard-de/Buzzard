@@ -27,6 +27,32 @@
 
 B and D are not tasks in this register. No phase is `VERIFIED_COMPLETE`. The 21 phases stay `SOFTWARE_PARTIAL`. Ledger percents were not raised. The rows below this note that still call T-1.2 unverified are the earlier record.
 
+**Local infrastructure pass, 6 December 2026, 12:02 Europe/Berlin.** Started at HEAD `a5ff2621e12f13d9db0c00361169a37e7fd56cce`. Eighteen existing gate files were run with sales off and `BUZZARD_ISOLATED=1`. Seventeen files passed on the first run. `loadHarnessGate.test.mjs` failed once because `BUZZARD_DB_PATH` was `/tmp/buzzard-local-gates.sqlite`, outside `/tmp/buzzard-test-sqlite`. The same file then passed with `BUZZARD_DB_PATH=/tmp/buzzard-test-sqlite/local-gates.sqlite`: 3 tests, exit 0. Product code was not changed. Combined result: 18 files, 83 tests, 0 failed. No translation was written. The 113 wording pairs and 12 repeated German names were not changed. C-01 stays PARTIAL.
+
+Local software and the live id are separate. A passing local gate does not make the task `VERIFIED_COMPLETE`.
+
+| ID | Local software | Live integration |
+|---|---|---|
+| T-4.2 | Dry API, XML, and CSV adapters stay `networkBlocked`. Phase 4 test passed | `SUP_LIVE_API` BLOCKED_EXTERNAL. Supplier account |
+| T-5.2 | Quote and armed-write refusal. `priceWriteGate` passed | `PRICE_LIVE_WRITE` BLOCKED_EXTERNAL. Sales stay locked |
+| T-6.4 | Dry submit refusal. `supplierOrderSubmission` passed | `ORD_LIVE_SUBMIT` BLOCKED_EXTERNAL. Supplier account |
+| T-7.2 | Capture and refund refusal. `pspCaptureRefundGate` passed | `PAY_LIVE_CAPTURE`, `PAY_LIVE_REFUND` BLOCKED_EXTERNAL. PSP account |
+| T-8.2 | Dry carrier quote, no checkout change. `carrierRateGate` passed | `LOG_LIVE_RATES` BLOCKED_EXTERNAL. Carrier account |
+| T-9.2 | Demo try-on stays off. `textileReadiness` passed | `TEX_LIVE_TRYON` BLOCKED_EXTERNAL. Vision vendor. Live call NOT_STARTED |
+| T-10.3 | Sandbox publish refusal. `marketplacePublishGate` passed | `MKT_LIVE_PUBLISH` BLOCKED_EXTERNAL. Marketplace OAuth |
+| T-12.2 | Local mailbox refusal. `mailboxGate` passed | `CS_LIVE_INBOX` BLOCKED_EXTERNAL. IMAP/SMTP |
+| T-13.2 | Local voice refusal. `liveVoiceGate` passed | `PUSAT_LIVE_VOICE` BLOCKED_EXTERNAL. Telephony account |
+| T-14.2 | Local council refusal. `liveCouncilGate` passed | `SPEC_LIVE_COUNCIL` BLOCKED_EXTERNAL. External model and egress exception |
+| T-15.3 | CDN warm refusal. `cdnWarmGate` passed | `SF_LIVE_CDN` BLOCKED_EXTERNAL. CDN account |
+| T-16.3 | Tax filing refusal. `taxConnectFilingGate` passed | `TAX_CONNECT_LIVE` BLOCKED_EXTERNAL. Tax authority |
+| T-17.3 | Reload refusal, ports untouched. `liveApiReloadGate` passed | `SEC_LIVE_RESTART` BLOCKED_EXTERNAL. NOT_STARTED |
+| T-18.2 | Ad publish refusal. `paidAdsGate` passed | `MKT_LIVE_ADS` BLOCKED_EXTERNAL. Ad account |
+| T-19.2 | BI export refusal. `productionBiGate` passed | `ADM_LIVE_BI` BLOCKED_EXTERNAL. Warehouse |
+| T-20.2 | One synthetic queue recovery, external harness refused. `loadHarnessGate` passed | `PERF_LOAD_TEST` BLOCKED_EXTERNAL. Load target |
+| T-21.3 | Rehearsal refusal. `productionRehearsalGate` passed | `E2E_PRODUCTION_RUN` BLOCKED_EXTERNAL. Production approval |
+
+Full-task completion stays 34 of 52, 65.4%. These 17 rows are not added to the 34. T-2.1 stays the one PARTIAL task.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

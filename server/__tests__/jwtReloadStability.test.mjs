@@ -6,6 +6,7 @@ import { freshServerLib, tempDataDir } from "./support/freshServerLib.mjs";
 const require = createRequire(import.meta.url);
 const {
   describeSigningKeySource,
+  classifySigningKeyPair,
   planSafeReload,
   prepareLiveReload,
   requestLiveApiReload,
@@ -235,7 +236,14 @@ describe("JWT reload stability", () => {
       production: true,
       file: { approved: true, mode: "0644", worldReadable: true, inRepository: true },
     });
-    expect(rejected).toMatchObject({ source: "FILE_REJECTED", behavior: "REFUSE_START", stable: false });
+    expect(rejected).toMatchObject({
+      architecture: "ENV_JWT_SECRET",
+      source: "NONE",
+      behavior: "REFUSE_START",
+      stable: false,
+      fileSelected: false,
+    });
+    expect(rejected.fileComparison).toMatchObject({ selected: false, accepted: false, reason: "FILE_REJECTED" });
     const accepted = describeSigningKeySource({
       jwtSecret: "UNSET",
       authSecret: "UNSET",
@@ -247,14 +255,117 @@ describe("JWT reload stability", () => {
         worldReadable: false,
         inRepository: false,
       },
-      fingerprintA: "same",
-      fingerprintB: "same",
     });
     expect(accepted).toMatchObject({
-      source: "APPROVED_FILE",
-      behavior: "STABLE_FILE",
-      sharedAcrossServers: true,
+      architecture: "ENV_JWT_SECRET",
+      source: "NONE",
+      behavior: "RANDOM_PER_PROCESS",
+      fileSelected: false,
     });
-    expect(accepted.fileRequirements).toMatchObject({ createNow: false, mode: "0600", logContents: false });
+    expect(accepted.fileComparison).toMatchObject({ selected: false, accepted: true, reason: "FILE_NOT_SELECTED" });
+  });
+
+  it("keeps JWT_SECRET primary and rejects a different AUTH_SECRET", () => {
+    expect(classifySigningKeyPair(TEST_SECRET, undefined)).toMatchObject({
+      source: "JWT_SECRET",
+      stable: true,
+      accepted: true,
+      valueIncluded: false,
+    });
+    expect(classifySigningKeyPair(undefined, TEST_SECRET)).toMatchObject({
+      source: "AUTH_SECRET",
+      compatibilityOnly: true,
+      stable: true,
+    });
+    expect(classifySigningKeyPair(TEST_SECRET, TEST_SECRET)).toMatchObject({
+      source: "JWT_SECRET",
+      compatibilityAlias: true,
+    });
+    const conflict = classifySigningKeyPair(TEST_SECRET, OTHER_SECRET, { production: true });
+    expect(conflict).toMatchObject({ source: "SIGNING_KEY_CONFLICT", accepted: false, stable: false });
+    expect(JSON.stringify(conflict)).not.toContain(TEST_SECRET);
+    expect(JSON.stringify(conflict)).not.toContain(OTHER_SECRET);
+    const described = describeSigningKeySource({
+      jwtSecret: "SET",
+      authSecret: "SET",
+      fingerprintA: identity(TEST_SECRET),
+      fingerprintB: identity(OTHER_SECRET),
+    });
+    expect(described).toMatchObject({ source: "SIGNING_KEY_CONFLICT", behavior: "CONFLICT", stable: false });
+    const same = describeSigningKeySource({
+      jwtSecret: "SET",
+      authSecret: "SET",
+      fingerprintA: identity(TEST_SECRET),
+      fingerprintB: identity(TEST_SECRET),
+    });
+    expect(same).toMatchObject({ source: "JWT_SECRET", behavior: "STABLE_ENV", compatibilityAlias: true, stable: true });
+    const unverified = describeSigningKeySource({ jwtSecret: "SET", authSecret: "SET" });
+    expect(unverified.behavior).toBe("CONFLICT_UNVERIFIED");
+    const plan = planSafeReload({
+      jwtSecret: "SET",
+      authSecret: "SET",
+      fingerprintA: identity(TEST_SECRET),
+      fingerprintB: identity(OTHER_SECRET),
+      humanApproved: true,
+      health: { ok: true },
+    });
+    expect(plan).toMatchObject({
+      code: "SIGNING_KEY_CONFLICT",
+      reloadExecuted: false,
+      oldProcessKept: true,
+      newProcessPromoted: false,
+      portsTouched: false,
+    });
+    expect(JSON.stringify(plan)).not.toContain(TEST_SECRET);
+  });
+
+  it("keeps a development process unsigned and a test secret inside the test process", () => {
+    const before = process.env.JWT_SECRET;
+    lib = freshServerLib({
+      NODE_ENV: "development",
+      JWT_SECRET: undefined,
+      AUTH_SECRET: undefined,
+      RENDER: undefined,
+      BUZZARD_ENV: undefined,
+      BUZZARD_DATA_DIR: tempDataDir("jwt-dev"),
+      BUZZARD_DB_PATH: "/tmp/buzzard-test-sqlite/jwt-reload.sqlite",
+    });
+    const validation = lib.load("environmentValidation.js").validateEnvironment();
+    expect(validation.errors.map((error) => error.code)).not.toContain("jwt_secret_missing");
+    expect(lib.load("jwtSecret.js").isConfigured).toBe(false);
+    expect(classifySigningKeyPair("", "", { production: false }).developmentRandomKey).toBe(true);
+    lib.restore();
+    lib = freshServerLib({
+      NODE_ENV: "test",
+      JWT_SECRET: TEST_SECRET,
+      AUTH_SECRET: undefined,
+      BUZZARD_DB_PATH: "/tmp/buzzard-test-sqlite/jwt-reload.sqlite",
+      BUZZARD_DATA_DIR: tempDataDir("jwt-test-env"),
+    });
+    expect(lib.load("jwtSecret.js").isConfigured).toBe(true);
+    const report = lib.load("environmentValidation.js").validateEnvironment();
+    expect(JSON.stringify(report)).not.toContain(TEST_SECRET);
+    lib.restore();
+    lib = null;
+    expect(process.env.JWT_SECRET).toBe(before);
+  });
+
+  it("rejects the local example placeholder in production without repeating it", () => {
+    const placeholder = "dev-jwt-secret-change-me";
+    lib = freshServerLib({
+      NODE_ENV: "production",
+      JWT_SECRET: placeholder,
+      AUTH_SECRET: undefined,
+      RENDER: undefined,
+      BUZZARD_ENV: undefined,
+      BUZZARD_DATA_DIR: tempDataDir("jwt-placeholder"),
+      BUZZARD_DB_PATH: "/tmp/buzzard-test-sqlite/jwt-reload.sqlite",
+      ADMIN_EMAIL: undefined,
+      ADMIN_PASSWORD: undefined,
+    });
+    const result = lib.load("environmentValidation.js").validateEnvironment();
+    expect(result.ok).toBe(false);
+    expect(result.errors.map((error) => error.code)).toContain("jwt_secret_weak");
+    expect(JSON.stringify(result)).not.toContain(placeholder);
   });
 });

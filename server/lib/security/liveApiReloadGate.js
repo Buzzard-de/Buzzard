@@ -337,15 +337,64 @@ function signingKeyIdentity(value) {
   return crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
 }
 
+function classifySigningKeyPair(jwtValue, authValue, options = {}) {
+  const jwt = typeof jwtValue === "string" ? jwtValue : "";
+  const auth = typeof authValue === "string" ? authValue : "";
+  const production = options.production === true;
+  const base = { valueIncluded: false, architecture: "ENV_JWT_SECRET" };
+  if (jwt && auth && jwt !== auth) {
+    return { ...base, code: "SIGNING_KEY_CONFLICT", source: "SIGNING_KEY_CONFLICT", stable: false, accepted: false };
+  }
+  if (jwt) {
+    return { ...base, code: "JWT_SECRET", source: "JWT_SECRET", stable: true, accepted: true, compatibilityAlias: Boolean(auth) };
+  }
+  if (auth) {
+    return { ...base, code: "AUTH_SECRET_COMPAT", source: "AUTH_SECRET", stable: true, accepted: true, compatibilityOnly: true };
+  }
+  return {
+    ...base,
+    code: production ? "REFUSE_START" : "RANDOM_PER_PROCESS",
+    source: "NONE",
+    stable: false,
+    accepted: false,
+    developmentRandomKey: !production,
+  };
+}
+
+function compareSigningFile(file) {
+  if (!file) return { present: false, selected: false, accepted: false, reason: "NO_FILE" };
+  const mode = String(file.mode || "");
+  const accepted = file.approved === true
+    && (mode === "0600" || mode === "600")
+    && file.ownerMatchesServiceUser === true
+    && file.samePathForBothServers === true
+    && file.worldReadable !== true
+    && file.inRepository !== true;
+  return { present: true, selected: false, accepted, reason: accepted ? "FILE_NOT_SELECTED" : "FILE_REJECTED" };
+}
+
 function describeSigningKeySource(observation = {}) {
   const jwtSecret = presence(observation.jwtSecret);
   const authSecret = presence(observation.authSecret);
   const production = observation.production === true;
-  const file = observation.file || null;
+  const left = observation.fingerprintA || null;
+  const right = observation.fingerprintB || null;
+  const compared = Boolean(left && right);
+  const secretIdentityMatch = compared ? left === right : null;
   let source = "NONE";
   let behavior = production ? "REFUSE_START" : "RANDOM_PER_PROCESS";
   let stable = false;
-  if (jwtSecret === "SET") {
+  let compatibilityOnly = false;
+  let compatibilityAlias = false;
+  if (jwtSecret === "SET" && authSecret === "SET") {
+    source = "SIGNING_KEY_CONFLICT";
+    behavior = compared && secretIdentityMatch ? "STABLE_ENV" : (compared ? "CONFLICT" : "CONFLICT_UNVERIFIED");
+    if (compared && secretIdentityMatch) {
+      source = "JWT_SECRET";
+      stable = true;
+      compatibilityAlias = true;
+    }
+  } else if (jwtSecret === "SET") {
     source = "JWT_SECRET";
     behavior = "STABLE_ENV";
     stable = true;
@@ -353,27 +402,17 @@ function describeSigningKeySource(observation = {}) {
     source = "AUTH_SECRET";
     behavior = "STABLE_ENV";
     stable = true;
-  } else if (file && file.approved === true) {
-    const mode = String(file.mode || "");
-    const modeOk = mode === "0600" || mode === "600";
-    const ownershipOk = file.ownerMatchesServiceUser === true && file.samePathForBothServers === true;
-    const exposureOk = file.worldReadable !== true && file.inRepository !== true;
-    if (modeOk && ownershipOk && exposureOk) {
-      source = "APPROVED_FILE";
-      behavior = "STABLE_FILE";
-      stable = true;
-    } else {
-      source = "FILE_REJECTED";
-    }
+    compatibilityOnly = true;
   }
-  const left = observation.fingerprintA || null;
-  const right = observation.fingerprintB || null;
-  const compared = Boolean(left && right);
-  const secretIdentityMatch = compared ? left === right : null;
+  const fileComparison = compareSigningFile(observation.file);
   return {
+    architecture: "ENV_JWT_SECRET",
     source,
     behavior,
     stable,
+    compatibilityOnly,
+    compatibilityAlias,
+    developmentRandomKey: !production && !stable,
     sharedAcrossServers: stable && secretIdentityMatch !== false,
     secretIdentityMatch,
     jwtSecret,
@@ -381,14 +420,12 @@ function describeSigningKeySource(observation = {}) {
     production,
     valueIncluded: false,
     reloadBlockedUntilStable: !stable,
-    fileRequirements: {
-      createNow: false,
-      pathOutsideRepository: true,
-      mode: "0600",
-      owner: "the account that runs both server processes",
-      worldReadable: false,
-      samePathForBothServers: true,
-      logContents: false,
+    fileSelected: false,
+    fileComparison,
+    tokenEffect: {
+      accessToken: "fails verification when the signing key changes",
+      refreshToken: "its database hash remains and the next access token uses the current key",
+      adminCredentialVersion: "follows the password hash, not the signing key",
     },
   };
 }
@@ -410,11 +447,13 @@ function planSafeReload(observation = {}) {
   }
   const humanApproved = observation.humanApproved === true;
   const healthOk = observation.health?.ok === true;
+  const described = describeSigningKeySource(observation);
   const ports = [3000, 3001].map((port) => {
     let code = "HUMAN_APPROVAL_REQUIRED";
     let rollback = false;
-    if (!humanApproved) code = "HUMAN_APPROVAL_REQUIRED";
-    else if (plan.stableSigningKey !== true) code = "RELOAD_BLOCKED_UNSTABLE_SECRET";
+    if (described.source === "SIGNING_KEY_CONFLICT") code = "SIGNING_KEY_CONFLICT";
+    else if (!humanApproved) code = "HUMAN_APPROVAL_REQUIRED";
+    else if (plan.stableSigningKey !== true || described.stable !== true) code = "RELOAD_BLOCKED_UNSTABLE_SECRET";
     else if (observation.secretIdentityMatch === false) {
       code = "SECRET_IDENTITY_MISMATCH";
       rollback = true;
@@ -495,6 +534,7 @@ module.exports = {
   prepareLiveReload,
   planSafeReload,
   describeSigningKeySource,
+  classifySigningKeyPair,
   signingKeyIdentity,
   evaluateLiveReloadSafety,
   getLiveApiReloadAudit,

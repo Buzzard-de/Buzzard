@@ -223,7 +223,7 @@ describe("JWT reload stability", () => {
       health: { ok: true },
       secretIdentityMatch: true,
     });
-    expect(ready.code).toBe("READY_FOR_HUMAN_SWITCH");
+    expect(ready.code).toBe("PROCESS_NOT_BOUND");
     expect(ready.reloadExecuted).toBe(false);
     expect(ready.newProcessPromoted).toBe(false);
     expect(ready.oldProcessKept).toBe(true);

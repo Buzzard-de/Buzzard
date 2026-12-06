@@ -430,6 +430,43 @@ function describeSigningKeySource(observation = {}) {
   };
 }
 
+function publicProcess(row) {
+  return {
+    port: row.port,
+    pid: row.pid,
+    ppid: row.ppid || null,
+    cwd: row.cwd || null,
+    startedAt: row.startedAt || null,
+    startedCommit: row.startedCommit || row.loadedCommit || null,
+    command: row.command || null,
+  };
+}
+
+function reloadDecision(observation, plan, described) {
+  const processes = Array.isArray(observation.processes) ? observation.processes.map(publicProcess) : [];
+  const expected = Array.isArray(observation.expectedProcesses) ? observation.expectedProcesses : [];
+  const watch = observation.watchRestart === true || observation.restartCause === "watch";
+  const refused = { approvedReload: false, processes };
+  if (watch) return { ...refused, code: "WATCH_RESTART", rollback: false };
+  if (described.source === "SIGNING_KEY_CONFLICT") return { ...refused, code: "SIGNING_KEY_CONFLICT", rollback: true };
+  if (observation.humanApproved !== true) return { ...refused, code: "HUMAN_APPROVAL_REQUIRED", rollback: false };
+  if (plan.stableSigningKey !== true || described.stable !== true) return { ...refused, code: "RELOAD_BLOCKED_UNSTABLE_SECRET", rollback: false };
+  if (observation.secretIdentityMatch === false || described.secretIdentityMatch === false) {
+    return { ...refused, code: "SECRET_IDENTITY_MISMATCH", rollback: true };
+  }
+  for (const want of expected) {
+    const got = processes.find((row) => Number(row.port) === Number(want.port));
+    if (!got || Number(got.pid) !== Number(want.pid)) return { ...refused, code: "WRONG_PID", rollback: true, port: want.port };
+    if (!want.startedCommit || String(got.startedCommit || "") !== String(want.startedCommit)) {
+      return { ...refused, code: "START_COMMIT_CHANGED", rollback: true, port: want.port };
+    }
+  }
+  if (observation.health?.ok !== true) return { ...refused, code: "HEALTH_CHECK_FAILED", rollback: true };
+  if (!expected.length || !processes.length) return { ...refused, code: "PROCESS_NOT_BOUND", rollback: false };
+  if (observation.gracefulShutdownComplete !== true) return { ...refused, code: "GRACEFUL_SHUTDOWN_REQUIRED", rollback: true };
+  return { ...refused, code: "PLAN_BOUND", rollback: false };
+}
+
 function planSafeReload(observation = {}) {
   const plan = prepareLiveReload(observation);
   if (plan.code === "SECRET_LEAK_BLOCKED") {
@@ -443,27 +480,18 @@ function planSafeReload(observation = {}) {
       oldProcessKept: true,
       newProcessPromoted: false,
       closeOldBeforeHealthy: false,
+      approvedReload: false,
+      portHandoverExecuted: false,
     };
   }
   const humanApproved = observation.humanApproved === true;
   const healthOk = observation.health?.ok === true;
   const described = describeSigningKeySource(observation);
+  const decision = reloadDecision(observation, plan, described);
   const ports = [3000, 3001].map((port) => {
-    let code = "HUMAN_APPROVAL_REQUIRED";
-    let rollback = false;
-    if (described.source === "SIGNING_KEY_CONFLICT") code = "SIGNING_KEY_CONFLICT";
-    else if (!humanApproved) code = "HUMAN_APPROVAL_REQUIRED";
-    else if (plan.stableSigningKey !== true || described.stable !== true) code = "RELOAD_BLOCKED_UNSTABLE_SECRET";
-    else if (observation.secretIdentityMatch === false) {
-      code = "SECRET_IDENTITY_MISMATCH";
-      rollback = true;
-    } else if (!healthOk) {
-      code = "HEALTH_CHECK_FAILED";
-      rollback = true;
-    } else code = "READY_FOR_HUMAN_SWITCH";
     return {
       port,
-      code,
+      code: decision.code,
       reloadExecuted: false,
       signalsSent: false,
       processSpawned: false,
@@ -471,13 +499,21 @@ function planSafeReload(observation = {}) {
       oldProcessKept: true,
       newProcessPromoted: false,
       closeOldBeforeHealthy: false,
-      rollback,
+      rollback: decision.rollback,
       listensUntilReplacementHealthy: true,
+      approvedReload: false,
+      portHandoverExecuted: false,
     };
   });
   const result = {
     ok: plan.ok === true,
-    code: ports.every((row) => row.code === "READY_FOR_HUMAN_SWITCH") ? "READY_FOR_HUMAN_SWITCH" : ports[0].code,
+    code: decision.code,
+    rollback: decision.rollback,
+    approvedReload: false,
+    portHandoverSupported: false,
+    portHandoverExecuted: false,
+    portHandoverPlan: "A replacement may listen on a different port. The current listener stays. Clients move only after a human sees a healthy replacement and a finished drain.",
+    processes: decision.processes,
     reloadAllowed: false,
     reloadExecuted: false,
     restarted: false,

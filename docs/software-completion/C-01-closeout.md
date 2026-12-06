@@ -48,14 +48,9 @@ Bunlar tamamlanmış iş değildir. Sorumlu, metni veya adı seçecek kişidir. 
 
 T-1.3 kapalıdır. T-2.1 bu kapanıştan sonra da `PARTIAL` kalır. Kayıtta B-01 adında bir görev yoktur.
 
-Sıradaki kayıtlı iş T-1.2’dir.
+T-1.2, 6 Aralık 2026 11:44 Europe/Berlin kaydında dosya yüklemesi için `VERIFIED_COMPLETE` oldu. Süreçler yeniden başlatılmadı.
 
-- Ad: T-1.2. Çalışan API’nin `jwtSecret.js` yükleyip yüklemediğini doğrulamak.
-- Durum: `BLOCKED_EXTERNAL`. Port 3000 ve 3001 yeniden başlatılmadan hangi commit’in yüklü olduğu kanıtlanamaz.
-- Hedef: Çalışan sürecin beklenen kilidi yüklediğini göstermek.
-- İlk uygulanabilir görev: İnsan penceresi açılmadan portlara dokunulmaz. Bu kapanış T-1.2’yi başlatmaz.
-
-T-17.3 aynı pencereye bağlıdır. T-4.2 ve sonraki canlı satırlar dış hesap bekler. Bunlar da başlatılmadı.
+Sıradaki kayıtlı iş T-17.3’tür. Statü `NOT_STARTED` ve `BLOCKED_EXTERNAL`. `SEC_LIVE_RESTART` kapalı kalır. Port 3000 ve 3001’e bu kapanış dokunmadı. T-4.2 ve sonraki canlı satırlar dış hesap bekler.
 
 ## Kilitler
 

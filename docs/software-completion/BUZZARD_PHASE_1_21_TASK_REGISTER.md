@@ -2,6 +2,31 @@
 
 **T-1.2, 6 December 2026, 11:44 Europe/Berlin.** The API on port 3001 is PID 1811423, started 08:27 Europe/Berlin, cwd `server/` of this worktree, command `node server.js` under `node --watch`. `server/lib/jwtSecret.js` was last committed in `9b86c1b70159c32d644f2596f61ae8388ad401ec`. Its blob `ed40105a6bf3f7b85e1ae34bec1fd58831b63662` matches the worktree, HEAD, and the commit checked out when the process started. The file mtime is 21 November 2026, 16:12 Europe/Berlin, before that start. `JWT_SECRET` and `AUTH_SECRET` are unset in that process, so the loaded file uses its random per-process key. The secret value was not read. Port 3000 is `next-server` and does not load this file. T-1.2 is VERIFIED_COMPLETE for that file load. T-17.3 was not started.
 
+**Execution pass, 6 December 2026, 11:57 Europe/Berlin.** HEAD `f63049fd55a5083d71bc6819cdf226147412dfea`. No task gained `VERIFIED_COMPLETE` in this pass. `server/` has no diff against `e3c6652f`, the commit at API start, so PID 1811423 already has this tree’s server code. Ports 3000 and 3001 were still listening and were not restarted. `npx vitest run server/__tests__/liveApiReloadGate.test.mjs server/__tests__/phases6to21Gate.test.mjs server/__tests__/phase2L2SeoCopy.test.mjs` passed: 3 files, 23 tests, exit 0, database `/tmp/buzzard-exec-gates.sqlite`. Sales stayed `LOCKED`. Egress stayed `EXTERNAL_AI_EGRESS_DENIED`. `productionReady` and `anyLive` stayed false.
+
+| ID | Status after this pass | Why it is not VERIFIED_COMPLETE |
+|---|---|---|
+| T-2.1 / C-01 | PARTIAL | 8,466 empty slots, 469 wrong-language rows, 374 unapproved texts, 113 wording pairs, and 12 repeated German names. No same-id source. New strings were not invented. German names were not stored as translations. The 20 approvals and 135 alignments stay. `reviewed` stays 0 |
+| T-17.3 | NOT_STARTED, BLOCKED_EXTERNAL | `SEC_LIVE_RESTART` stays blocked. `requestLiveApiReload` on ports 3000 and 3001 returns `live_port_restart_forbidden` and `restarted: false`. A restart would interrupt the dev API and rotate its unconfigured signing key without loading newer server code |
+| T-4.2 | BLOCKED_EXTERNAL | Supplier account and owner arm. `SUP_LIVE_API` |
+| T-5.2 | BLOCKED_EXTERNAL | Price-write approval. Sales stay locked. `PRICE_LIVE_WRITE` |
+| T-6.4 | BLOCKED_EXTERNAL | Supplier account and owner arm. `ORD_LIVE_SUBMIT` |
+| T-7.2 | BLOCKED_EXTERNAL | PSP account. No money moved. `PAY_LIVE_CAPTURE`, `PAY_LIVE_REFUND` |
+| T-8.2 | BLOCKED_EXTERNAL | Carrier accounts. `LOG_LIVE_RATES` |
+| T-9.2 | NOT_STARTED, BLOCKED_EXTERNAL | Vision vendor. `TEX_LIVE_TRYON` |
+| T-10.3 | BLOCKED_EXTERNAL | Marketplace OAuth. `MKT_LIVE_PUBLISH` |
+| T-12.2 | BLOCKED_EXTERNAL | IMAP/SMTP account. `CS_LIVE_INBOX` |
+| T-13.2 | BLOCKED_EXTERNAL | Telephony account. `PUSAT_LIVE_VOICE` |
+| T-14.2 | BLOCKED_EXTERNAL | External LLM and an egress exception. `SPEC_LIVE_COUNCIL` |
+| T-15.3 | BLOCKED_EXTERNAL | CDN account. `SF_LIVE_CDN` |
+| T-16.3 | BLOCKED_EXTERNAL | Tax authority. `TAX_CONNECT_LIVE` |
+| T-18.2 | BLOCKED_EXTERNAL | Ad account. `MKT_LIVE_ADS` |
+| T-19.2 | BLOCKED_EXTERNAL | Warehouse. `ADM_LIVE_BI` |
+| T-20.2 | BLOCKED_EXTERNAL | External load target. `PERF_LOAD_TEST` |
+| T-21.3 | BLOCKED_EXTERNAL | Production rehearsal approval. `E2E_PRODUCTION_RUN` |
+
+B and D are not tasks in this register. No phase is `VERIFIED_COMPLETE`. The 21 phases stay `SOFTWARE_PARTIAL`. Ledger percents were not raised. The rows below this note that still call T-1.2 unverified are the earlier record.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  
@@ -230,5 +255,5 @@ The 19:50 run closed T-8.1, T-9.1, and T-20.1 for the local synthetic scope only
 ## Suggested order
 
 1. T-1.3 is closed. Each of the 51 items has its own behavior assertion.  
-2. T-2.1 stays PARTIAL. 321 of 330 L2 nodes have no reviewed non-German label. Do not invent that copy. T-1.2 and T-17.3 stay blocked because ports 3000 and 3001 must not be restarted.  
-3. Leave every P3 item locked, including T-8.2, T-9.2, T-10.3, T-12.2, T-13.2, T-14.2, T-15.3, T-16.3, T-17.3, T-18.2, T-19.2, T-20.2, and T-21.3. Sales stays locked. Egress stays DENY. `productionReady` stays false. `live` stays false.
+2. T-2.1 stays PARTIAL. 321 of 330 L2 nodes have no reviewed non-German label. Do not invent that copy. T-1.2 is VERIFIED_COMPLETE for the `jwtSecret.js` file load recorded above. T-17.3 stays NOT_STARTED and BLOCKED_EXTERNAL.  
+3. Leave every P3 item locked, including T-4.2, T-5.2, T-6.4, T-7.2, T-8.2, T-9.2, T-10.3, T-12.2, T-13.2, T-14.2, T-15.3, T-16.3, T-17.3, T-18.2, T-19.2, T-20.2, and T-21.3. Sales stays locked. Egress stays DENY. `productionReady` stays false. `live` stays false.

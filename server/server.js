@@ -332,11 +332,12 @@ try {
   if (isProduction()) process.exit(1);
 }
 
+let backgroundWorker = null;
 if (process.env.BUZZARD_WORKER_ENABLED === "1") {
-  const jobWorker = require("./lib/jobWorker");
+  backgroundWorker = require("./lib/jobWorker");
   const jobScheduler = require("./lib/jobScheduler");
-  jobWorker.setupGracefulShutdown();
-  jobWorker.startWorker({ pollIntervalMs: Number(process.env.BUZZARD_WORKER_POLL_MS) || 3000 });
+  backgroundWorker.setupGracefulShutdown();
+  backgroundWorker.startWorker({ pollIntervalMs: Number(process.env.BUZZARD_WORKER_POLL_MS) || 3000 });
   jobScheduler.startSchedulerLoop();
 }
 
@@ -504,7 +505,23 @@ function sendRequestError(req, res, error) {
 
 // One malformed request must not end the process: every failure, including a
 // rejected async route handler, is answered here.
+const { createRequestDrain, shutdownHttpServer } = require("./lib/httpGracefulShutdown");
+const requestDrain = createRequestDrain();
+const openSockets = new Set();
 const server = http.createServer((req, res) => {
+  if (!requestDrain.enter()) {
+    res.writeHead(503, { Connection: "close", "Retry-After": "1" });
+    res.end();
+    return;
+  }
+  let left = false;
+  const leave = () => {
+    if (left) return;
+    left = true;
+    requestDrain.leave();
+  };
+  res.on("finish", leave);
+  res.on("close", leave);
   attachResponseHelpers(res);
   setCommonHeaders(res);
   handleRequest(req, res).catch((error) => {
@@ -516,6 +533,10 @@ const server = http.createServer((req, res) => {
     }
   });
 });
+server.on("connection", (socket) => {
+  openSockets.add(socket);
+  socket.on("close", () => openSockets.delete(socket));
+});
 
 const bindHost = process.env.BUZZARD_BIND_HOST || "0.0.0.0";
 server.listen(port, bindHost, () => {
@@ -526,3 +547,28 @@ server.on("error", (err) => {
   console.error("Buzzard API server failed to start:", err.message);
   process.exit(1);
 });
+
+let shutdownStarted = false;
+function onShutdownSignal(signal) {
+  if (shutdownStarted) return;
+  shutdownStarted = true;
+  const timeoutMs = Number(process.env.BUZZARD_SHUTDOWN_TIMEOUT_MS || 10000);
+  shutdownHttpServer({
+    server,
+    drain: requestDrain,
+    timeoutMs: Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 10000,
+    stopBackground: () => (backgroundWorker ? backgroundWorker.stopWorker() : { checked: true, running: false }),
+    closeDatabase: () => require("./lib/db").closeDatabaseIfOpen(),
+    destroySockets: () => {
+      for (const socket of openSockets) socket.destroy();
+    },
+  }).then((result) => {
+    console.error(`[shutdown] ${signal} clean=${result.clean} timedOut=${result.timedOut}`);
+    process.exit(result.clean ? 0 : 1);
+  }).catch((error) => {
+    console.error("[shutdown] failed:", error.code || error.name || "shutdown_failed");
+    process.exit(1);
+  });
+}
+process.once("SIGTERM", () => onShutdownSignal("SIGTERM"));
+process.once("SIGINT", () => onShutdownSignal("SIGINT"));

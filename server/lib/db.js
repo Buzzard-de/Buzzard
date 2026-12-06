@@ -4356,8 +4356,18 @@ function runMigrationsAndSeed() {
   seed();
 }
 
+function closeDatabaseIfOpen() {
+  if (!dbConnection) return { closed: false, reason: "not_open" };
+  dbConnection.close();
+  dbConnection = null;
+  dbMode = null;
+  activePath = null;
+  return { closed: true };
+}
+
 module.exports = {
   db,
+  closeDatabaseIfOpen,
   get dbPath() {
     return currentDbPath();
   },

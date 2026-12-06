@@ -200,12 +200,9 @@ function stopWorker() {
 }
 
 function setupGracefulShutdown() {
-  const shutdown = () => {
-    stopWorker();
-    process.exit(0);
-  };
-  process.once("SIGINT", shutdown);
-  process.once("SIGTERM", shutdown);
+  // The HTTP server owns SIGTERM and SIGINT. A worker signal handler would
+  // exit before open requests finish.
+  return { owner: "http_server", exitsProcess: false };
 }
 
 module.exports = {

@@ -115,22 +115,53 @@ describe("live process compatibility", () => {
     });
   });
 
-  it("refuses the port move until a drain is finished", () => {
+  it("keeps the old listener until a different port proves health, memory, and the same key", () => {
     const waiting = planSafeReload(bound());
     expect(waiting).toMatchObject({
-      code: "GRACEFUL_SHUTDOWN_REQUIRED",
+      code: "REPLACEMENT_PORT_REQUIRED",
       portHandoverSupported: false,
       portHandoverExecuted: false,
       oldProcessKept: true,
+      closeOldBeforeHealthy: false,
       rollback: true,
+      approvedReload: false,
     });
-    const drained = planSafeReload(bound({ gracefulShutdownComplete: true }));
-    expect(drained.code).toBe("PLAN_BOUND");
-    expect(drained.portHandoverExecuted).toBe(false);
-    expect(drained.reloadExecuted).toBe(false);
-    expect(drained.approvedReload).toBe(false);
-    expect(drained.oldProcessKept).toBe(true);
-    expect(drained.processes.map((row) => [row.port, row.pid, row.startedCommit])).toEqual([
+    const samePort = planSafeReload(bound({
+      replacement: { port: 3001, pid: 9, health: { ok: true }, memoryProof: true, codeIdentity: "a".repeat(16), sessionContinuity: "SAME_KEY", startedCommit: "abc" },
+    }));
+    expect(samePort.code).toBe("REPLACEMENT_PORT_REQUIRED");
+    const closedFirst = planSafeReload(bound({ oldProcessClosed: true }));
+    expect(closedFirst).toMatchObject({ code: "CLOSE_BEFORE_HEALTHY", oldProcessKept: true, approvedReload: false });
+    const fileOnly = planSafeReload(bound({
+      replacement: { port: 3011, pid: 9, health: { ok: true }, fileHash: "b".repeat(16), sessionContinuity: "SAME_KEY", startedCommit: "abc" },
+    }));
+    expect(fileOnly.code).toBe("FILE_HASH_NOT_MEMORY_PROOF");
+    const unhealthy = planSafeReload(bound({
+      replacement: { port: 3011, pid: 9, health: { ok: false }, memoryProof: true, codeIdentity: "a".repeat(16), sessionContinuity: "SAME_KEY", startedCommit: "abc" },
+    }));
+    expect(unhealthy).toMatchObject({ code: "REPLACEMENT_HEALTH_FAILED", rollback: true, oldProcessKept: true, newProcessPromoted: false });
+    const ready = planSafeReload(bound({
+      replacement: {
+        port: 3011,
+        pid: 9,
+        startedCommit: "5f8812c7216bb2dce1c6d18cc50214b460d69ce3",
+        health: { ok: true },
+        memoryProof: true,
+        codeIdentity: "a".repeat(16),
+        fileHash: "b".repeat(16),
+        keyIdentity: "c".repeat(16),
+        sessionContinuity: "SAME_KEY",
+      },
+    }));
+    expect(ready.code).toBe("PLAN_BOUND");
+    expect(ready.portHandoverExecuted).toBe(false);
+    expect(ready.reloadExecuted).toBe(false);
+    expect(ready.approvedReload).toBe(false);
+    expect(ready.oldProcessKept).toBe(true);
+    expect(ready.closeOldBeforeHealthy).toBe(false);
+    expect(ready.sessionContinuity).toBe("SAME_KEY");
+    expect(ready.replacement).toMatchObject({ port: 3011, memoryProof: true, codeIdentity: "a".repeat(16), keyIdentity: "c".repeat(16) });
+    expect(ready.processes.map((row) => [row.port, row.pid, row.startedCommit])).toEqual([
       [3000, WEB.pid, WEB.startedCommit],
       [3001, API.pid, API.startedCommit],
     ]);

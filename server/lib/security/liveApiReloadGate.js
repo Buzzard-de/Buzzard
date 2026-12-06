@@ -463,8 +463,41 @@ function reloadDecision(observation, plan, described) {
   }
   if (observation.health?.ok !== true) return { ...refused, code: "HEALTH_CHECK_FAILED", rollback: true };
   if (!expected.length || !processes.length) return { ...refused, code: "PROCESS_NOT_BOUND", rollback: false };
-  if (observation.gracefulShutdownComplete !== true) return { ...refused, code: "GRACEFUL_SHUTDOWN_REQUIRED", rollback: true };
-  return { ...refused, code: "PLAN_BOUND", rollback: false };
+  if (observation.oldProcessClosed === true) return { ...refused, code: "CLOSE_BEFORE_HEALTHY", rollback: false };
+  const replacement = publicReplacement(observation.replacement);
+  if (!replacement) return { ...refused, code: "REPLACEMENT_PORT_REQUIRED", rollback: true };
+  if (replacement.healthOk !== true) return { ...refused, code: "REPLACEMENT_HEALTH_FAILED", rollback: true, replacement };
+  if (!replacement.startedCommit) return { ...refused, code: "START_COMMIT_CHANGED", rollback: true, replacement };
+  if (!replacement.memoryProof) {
+    return { ...refused, code: replacement.fileHashPresent ? "FILE_HASH_NOT_MEMORY_PROOF" : "CODE_IDENTITY_REQUIRED", rollback: true, replacement };
+  }
+  if (replacement.sessionContinuity !== "SAME_KEY") {
+    return { ...refused, code: "SESSION_CONTINUITY_UNVERIFIED", rollback: true, replacement };
+  }
+  return { ...refused, code: "PLAN_BOUND", rollback: false, replacement };
+}
+
+function publicReplacement(row) {
+  if (!row || typeof row !== "object") return null;
+  const port = Number(row.port);
+  if (!Number.isInteger(port) || port === 3000 || port === 3001 || port < 1 || port > 65535) return null;
+  const codeIdentity = typeof row.codeIdentity === "string" && /^[a-f0-9]{16}$/.test(row.codeIdentity) ? row.codeIdentity : null;
+  const fileHash = typeof row.fileHash === "string" && row.fileHash ? row.fileHash : null;
+  const keyIdentity = typeof row.keyIdentity === "string" && /^[a-f0-9]{16}$/.test(row.keyIdentity) ? row.keyIdentity : null;
+  const memoryProof = row.memoryProof === true && Boolean(codeIdentity) && codeIdentity !== fileHash;
+  return {
+    port,
+    pid: row.pid ?? null,
+    startedCommit: row.startedCommit || null,
+    startedAt: row.startedAt || null,
+    healthOk: row.health?.ok === true,
+    codeIdentity: memoryProof ? codeIdentity : null,
+    keyIdentity,
+    memoryProof,
+    fileHashPresent: Boolean(fileHash),
+    sessionContinuity: row.sessionContinuity === "SAME_KEY" ? "SAME_KEY" : null,
+    valueIncluded: false,
+  };
 }
 
 function planSafeReload(observation = {}) {
@@ -533,6 +566,8 @@ function planSafeReload(observation = {}) {
     jwtSecret: plan.jwtSecret,
     authSecret: plan.authSecret,
     sessionRisk: plan.sessionRisk,
+    sessionContinuity: decision.replacement?.sessionContinuity || null,
+    replacement: decision.replacement || null,
     ports,
   };
   const encoded = JSON.stringify(result);

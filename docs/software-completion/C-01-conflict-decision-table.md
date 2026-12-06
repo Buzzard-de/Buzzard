@@ -1,5 +1,7 @@
 # C-01 — 20 çelişkili etiket karar tablosu
 
+Güncel kapanış `docs/software-completion/C-01-closeout.md` içindedir. Bu dosyadaki 20 satır `ONAYLANDI` ve üretilmiş dosyalarda durur. Aşağıdaki ilk paragraflar hazırlık anıdır.
+
 Hazırlandı 5 Aralık 2026, 22:48 Europe/Berlin. Branch `cursor/phases-33-50-completion-c293`. HEAD `d2f8676e9b1c554843efd00c0aa77008808782e2`. PR #519 açık, birleştirilmemiş ve bu HEAD ile aynı.
 
 Bu dosya yalnızca C-01 raporundaki 20 çelişkili yuva içindir. Kaynaklar salt okundu: `docs/software-completion/C-01-human-label-review.json`, `docs/software-completion/C-01-human-label-review.md`, `lib/categories/translations/catalog-locale.json`, `en.generated.ts`, `tr.generated.ts`, `ar.generated.ts`.

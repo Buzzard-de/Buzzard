@@ -1,5 +1,7 @@
 # C-01 — insan kategori etiketi inceleme listesi
 
+Güncel kapanış `docs/software-completion/C-01-closeout.md` içindedir. Aşağıdaki metin 5 Aralık 2026 kuyruk anıdır. 20 çelişki sonra onaylandı ve üretilmiş dosyalara yazıldı. 9.309 satırın güncel kararı `C-01-human-decision-table.md` içindedir.
+
 Hazırlandı 5 Aralık 2026, 22:30 Europe/Berlin, branch `cursor/phases-33-50-completion-c293`, HEAD `460e027f7b059c84bc83cd031310e5e708eb7455`. Bu dosya inceleme kuyruğudur. Kategori metinleri, çeviri dosyaları ve kategori ağacı değiştirilmedi. Hiçbir etiket `reviewed: true` yapılmadı. B-01 başlatılmadı.
 
 Tam tablo: `docs/software-completion/C-01-human-label-review.json`. Her kayıtta kategori kimliği, kategori adı, dil, mevcut metin, reviewed, fallback, insan kararı `BEKLEMEDE` ve insan notu vardır.

@@ -1,5 +1,7 @@
 # C-01 — son insan onayı
 
+Durum kaynağı `docs/software-completion/C-01-closeout.md`. Bu dosya onay satırlarının dökümüdür.
+
 Hazırlandı 6 Aralık 2026, Europe/Berlin. Dal `cursor/phases-33-50-completion-c293`. HEAD `474bf7a4a9f5fd4d4c26a7afc8979f9f20e890e8`. PR #519 açık ve birleştirilmemiş.
 
 Kaynak: `docs/software-completion/C-01-bulk-human-decisions.md`. Satırlar o dosyadan alındı.

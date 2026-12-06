@@ -1,5 +1,7 @@
 # C-01 — toplu insan kararları
 
+Durum kaynağı `docs/software-completion/C-01-closeout.md`. Bu dosya grup dökümüdür.
+
 Hazırlandı 6 Aralık 2026, 11:12 Europe/Berlin. Dal `cursor/phases-33-50-completion-c293`. HEAD `7f432ef0f9c18d0a0e30c5f190a408d317eb6882`. PR #519 açık ve birleştirilmemiş.
 
 Kaynak tablo: `docs/software-completion/C-01-human-decision-table.md`. Bu dosya o tablodaki 9.434 satırı yeniden hesaplamaz. Satırlar oradan gruplandı. 8.466 ve 469 satır burada tekrar edilmedi.

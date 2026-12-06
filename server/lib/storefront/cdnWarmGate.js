@@ -3,6 +3,9 @@
  * A warm plan stays local. No CDN host is contacted and nothing is deployed.
  */
 const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const nodePath = require("path");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
 const { evaluateEgress } = require("../security/egressPolicy");
@@ -15,6 +18,8 @@ const SECRET_KEYS = /api.?key|authorization|secret|token|password|email|customer
 const terminal = new Map();
 const pending = new Map();
 const auditLog = [];
+const localMedia = new Map();
+const MAX_MEDIA_BYTES = 2 * 1024 * 1024;
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -179,6 +184,106 @@ async function requestCdnWarm(request = {}, options = {}) {
   }));
 }
 
+function encodeAdapter(format) {
+  if (format === "webp" || format === "avif") {
+    return { ok: false, code: "ENCODER_NOT_CONFIGURED", format, output: null, thumbnail: null, liveCdn: false };
+  }
+  return { ok: false, code: "UNSUPPORTED_FORMAT", format: format || null, output: null, liveCdn: false };
+}
+
+function readPng(buffer) {
+  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (!Buffer.isBuffer(buffer) || buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) return null;
+  if (buffer.toString("ascii", 12, 16) !== "IHDR") return null;
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20), mime: "image/png" };
+}
+
+function storeLocalMedia(input = {}) {
+  const safety = evaluateCdnSafety();
+  if (!safety.ok) return { ok: false, code: safety.code, liveCdn: false, stored: false };
+  if (input.remoteUrl) return { ok: false, code: "remote_fetch_denied", liveCdn: false, stored: false };
+  const ownerId = String(input.ownerId || "").trim();
+  const productId = String(input.productId || "").trim();
+  if (!ownerId || !productId.startsWith("pim_")) return { ok: false, code: "MEDIA_OWNER_REQUIRED", liveCdn: false, stored: false };
+  if (input.format) {
+    const encoded = encodeAdapter(input.format);
+    if (!encoded.ok) return { ...encoded, stored: false };
+  }
+  if (input.mime !== "image/png" || !Buffer.isBuffer(input.buffer)) return { ok: false, code: "invalid_media_format", liveCdn: false, stored: false };
+  if (input.buffer.length <= 0 || input.buffer.length > MAX_MEDIA_BYTES) return { ok: false, code: "media_too_large", liveCdn: false, stored: false };
+  const parsed = readPng(input.buffer);
+  if (!parsed || parsed.width < 16 || parsed.height < 16 || parsed.width > 4096 || parsed.height > 4096) {
+    return { ok: false, code: "invalid_dimensions", liveCdn: false, stored: false };
+  }
+  const sha256 = crypto.createHash("sha256").update(input.buffer).digest("hex");
+  if (input.expectedSha256 && input.expectedSha256 !== sha256) return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false, stored: false };
+  const directory = input.directory || nodePath.join(os.tmpdir(), "buzzard-local-media");
+  if (nodePath.basename(directory).startsWith("buzzard_guardian")) return { ok: false, code: "GUARDIAN_PATH_FORBIDDEN", stored: false };
+  fs.mkdirSync(directory, { recursive: true });
+  const id = `med_${sha256.slice(0, 16)}`;
+  const fileName = `${id}.png`;
+  if (fileName.includes("..") || fileName.includes("/")) return { ok: false, code: "UNSAFE_NAME", stored: false };
+  const file = nodePath.join(directory, fileName);
+  fs.writeFileSync(file, input.buffer, { mode: 0o600 });
+  const row = {
+    id,
+    productId,
+    ownerId,
+    mime: "image/png",
+    width: parsed.width,
+    height: parsed.height,
+    bytes: input.buffer.length,
+    sha256,
+    cacheGeneration: 1,
+    public: input.public === true,
+    thumbnail: { width: 128, height: 128, bytes: null, code: "ENCODER_NOT_CONFIGURED" },
+    file,
+    liveCdn: false,
+  };
+  localMedia.set(id, row);
+  return {
+    ok: true,
+    code: "STORED_LOCAL",
+    id,
+    productId,
+    mime: row.mime,
+    width: row.width,
+    height: row.height,
+    bytes: row.bytes,
+    sha256,
+    cacheGeneration: 1,
+    thumbnail: row.thumbnail,
+    liveCdn: false,
+    stored: true,
+  };
+}
+
+function readLocalMedia({ id, readerId } = {}) {
+  const row = localMedia.get(id);
+  if (!row) return { ok: false, code: "MEDIA_NOT_FOUND", liveCdn: false };
+  if (!row.public && readerId !== row.ownerId) return { ok: false, code: "ACCESS_DENIED", liveCdn: false };
+  const buffer = fs.readFileSync(row.file);
+  const sha256 = crypto.createHash("sha256").update(buffer).digest("hex");
+  if (sha256 !== row.sha256) return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false };
+  return { ok: true, id, productId: row.productId, sha256, bytes: buffer.length, cacheGeneration: row.cacheGeneration, liveCdn: false };
+}
+
+function invalidateLocalMedia(id) {
+  const row = localMedia.get(id);
+  if (!row) return { ok: false, code: "MEDIA_NOT_FOUND", cdnPurged: false };
+  row.cacheGeneration += 1;
+  return { ok: true, id, cacheGeneration: row.cacheGeneration, cdnPurged: false, liveCdn: false };
+}
+
+function deleteLocalMedia({ id, ownerId } = {}) {
+  const row = localMedia.get(id);
+  if (!row) return { ok: false, code: "MEDIA_NOT_FOUND", liveCdn: false };
+  if (ownerId !== row.ownerId) return { ok: false, code: "ACCESS_DENIED", deleted: false };
+  fs.unlinkSync(row.file);
+  localMedia.delete(id);
+  return { ok: true, code: "DELETED", id, deleted: true, liveCdn: false };
+}
+
 function getCdnWarmAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -187,12 +292,21 @@ function clearCdnWarmState() {
   terminal.clear();
   pending.clear();
   auditLog.length = 0;
+  for (const row of localMedia.values()) {
+    try { fs.unlinkSync(row.file); } catch { /* already absent */ }
+  }
+  localMedia.clear();
 }
 
 module.exports = {
   ARM_FLAG,
   HOST_FLAG,
   requestCdnWarm,
+  encodeAdapter,
+  storeLocalMedia,
+  readLocalMedia,
+  invalidateLocalMedia,
+  deleteLocalMedia,
   evaluateCdnSafety,
   getCdnWarmAudit,
   clearCdnWarmState,

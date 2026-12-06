@@ -77,6 +77,17 @@ T-5.2 reads automotive 11%, drinks 15%, and other 7% from `pricingPolicy`, with 
 
 T-9.2 runs one session over the existing size chart, outfit rules, and image check. The model adapter stays `BLOCKED`. Deleting the session removes metadata. T-10.3 records an Amazon preview, an update wait, a cancel wait, and a held retry. A non-euro price is not converted. Published count stays 0. T-12.2 classifies German, English, Turkish, and Arabic, drafts from a template, and holds returns and refunds for a person. Duplicate messages stay one queue row. T-13.2 opens a loopback session through the existing signaling room. STT and TTS stay unconfigured. A `voice_call` task stays `live_voice_not_verified`. Audio is not stored.
 
+**Local engines T-14.2, T-15.3, T-16.3, and T-18.2, 6 December 2026, 12:28 Europe/Berlin.** Full-task completion stays 34 of 52, 65.4%. The live half of each row stays BLOCKED_EXTERNAL.
+
+| Task | Local software | Live integration | Evidence |
+| --- | --- | --- | --- |
+| T-14.2 | VERIFIED_COMPLETE | `SPEC_LIVE_COUNCIL` BLOCKED_EXTERNAL | `localCouncilWork.test.mjs`, `liveCouncilGate.test.mjs`: 2 files, 6 tests, exit 0. No hosted model was called |
+| T-15.3 | VERIFIED_COMPLETE | `SF_LIVE_CDN` BLOCKED_EXTERNAL | `localMediaStore.test.mjs`, `cdnWarmGate.test.mjs`: 2 files, 6 tests, exit 0. Files under `/tmp/buzzard-test-sqlite/local-media`. No CDN publish |
+| T-16.3 | VERIFIED_COMPLETE | `TAX_CONNECT_LIVE` BLOCKED_EXTERNAL | `localTaxQuote.test.mjs`: 1 file, 2 tests, exit 0. No filing and no payment |
+| T-18.2 | VERIFIED_COMPLETE | `MKT_LIVE_ADS` BLOCKED_EXTERNAL | `localCampaignPlan.test.mjs`: 1 file, 2 tests, exit 0. No ad account was charged |
+
+T-14.2 assigns work through the existing Pusat board. Priority is the board rank, then the original step order. Esat Bey, Doğu Bey, customs, price, stock, SEO, customer, sales analysis, and category stay the registered members. Stock purchase and payment return `AUTHORITY_DENIED` and are not dispatched. A customs screen without a person stays `human_approval_required`. A personal memory read by another member stays `memory_denied`. T-15.3 stores a PNG under a `med_` name with mode `0600`, checks SHA-256, and keeps the owner gate. WebP, AVIF, and the 128-pixel thumbnail stay `ENCODER_NOT_CONFIGURED` with null bytes. Cache invalidation raises `cacheGeneration` and does not purge a CDN. T-16.3 reads standard rates from `data/standard-vat.json` through the existing snapshot dated 2026-10-22. Germany stays a separate count from the other countries. A reduced class stays `REDUCED_RATE_UNVERIFIED` with a null rate. B2B stays `VIES_UNVERIFIED`. A missing net is not treated as zero. The existing reserve split stays unpaid. T-18.2 drafts Mira, Leon, Amelia, and Adrian on the existing cast check. A paper reserve does not spend. Human approval changes the code to `APPROVED_NOT_PUBLISHED` and leaves `published` false. Conversion rows stay uncounted. Voice and digital-human status are not reported as live.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

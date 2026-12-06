@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const { dispatch, AGENT_KINDS } = require("./specialistDispatch");
 const { modelGate } = require("../thinking/modelGate");
 const { createMemoryStore } = require("../../pusat/memory");
-const { CLASSIFICATION } = require("../../pusat/council");
+const { CLASSIFICATION, getMember } = require("../../pusat/council");
 const { PRODUCTION_SAFETY_LOCK } = require("../../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../../pim/productionSafetyGate");
 const { evaluateEgress } = require("../../security/egressPolicy");
@@ -30,6 +30,20 @@ const SECRET_KEYS = /api.?key|authorization|secret|token|password|email|customer
 const terminal = new Map();
 const pending = new Map();
 const auditLog = [];
+const workHistory = [];
+const LOCAL_BOARD = Object.freeze({
+  price_read: { memberId: "price_ai", agentId: "pricing_ai", kind: "PRICE_CALCULATE", priority: 2 },
+  stock_read: { memberId: "stock_ai", agentId: "stock_ai", kind: "STOCK_READ", priority: 2 },
+  seo_draft: { memberId: "seo_ai", agentId: "seo_ai", kind: "SEO_DRAFT", priority: 3 },
+  customer_read: { memberId: "customer_ai", agentId: "banu_hanim", kind: "CUSTOMER_READ", priority: 2 },
+  sales_report: { memberId: "sales_analysis_ai", agentId: "sales_analysis_ai", kind: "SALES_REPORT", priority: 3 },
+  category_read: { memberId: "automotive_ai", agentId: "category_ai", kind: "CATEGORY_READ", priority: 3 },
+  customs_screen: { memberId: "customs_ai", agentId: "tuncay_bey", kind: "SANCTIONS_SCREEN", priority: 1, sensitive: true },
+  security_status: { memberId: "esat_bey", agentId: "esat_bey", kind: "SECURITY_STATUS", priority: 1 },
+  research: { memberId: "dogu_bey", agentId: "dogu_bey", kind: "RESEARCH_REQUEST", priority: 2 },
+  stock_buy: { memberId: "stock_ai", agentId: "stock_ai", kind: "STOCK_BUY", priority: 1, forbidden: true },
+  payment: { memberId: "finance_ai", agentId: "nedim_bey", kind: "BANK_TRANSFER", priority: 1, forbidden: true },
+});
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -260,6 +274,78 @@ async function requestSpecialistCouncil(request = {}, options = {}) {
   }));
 }
 
+function assignLocalCouncilWork(request = {}) {
+  const safety = evaluateCouncilSafety();
+  if (!safety.ok) return block(request, null, safety.code);
+  if ((request.actorId || "pusat") !== "pusat") return block(request, null, "role_not_authorized");
+  const memory = memoryDecision(request);
+  if (request.memory && memory.allowed !== true) {
+    return block(request, null, "memory_denied", { memoryAllowed: false, memoryCode: memory.code || "SHARE_DENIED" });
+  }
+  const steps = Array.isArray(request.steps) ? request.steps : [];
+  if (steps.length === 0) return block(request, null, "EMPTY_WORK");
+  const ordered = steps
+    .map((step, index) => ({ ...step, index, board: LOCAL_BOARD[step.taskKind] || null }))
+    .sort((left, right) => (left.board?.priority || 9) - (right.board?.priority || 9) || left.index - right.index);
+  const results = ordered.map((step) => {
+    if (!step.board) return { taskKind: step.taskKind, ok: false, code: "route_not_authorized", providerCalled: false };
+    const member = getMember(step.board.memberId);
+    if (!member) return { taskKind: step.taskKind, ok: false, code: "UNKNOWN_MEMBER", providerCalled: false };
+    if (step.board.forbidden) {
+      return {
+        taskKind: step.taskKind,
+        memberId: member.id,
+        ok: false,
+        code: "AUTHORITY_DENIED",
+        purchased: false,
+        paymentChanged: false,
+        providerCalled: false,
+      };
+    }
+    if (step.board.sensitive && request.humanApproved !== true) {
+      return { taskKind: step.taskKind, memberId: member.id, ok: false, code: "human_approval_required", providerCalled: false };
+    }
+    const specialist = dispatch({ agentId: step.board.agentId, kind: step.board.kind, input: step.input || {} });
+    const rejected = specialist.purchased === true || specialist.result?.purchased === true || specialist.paymentChanged === true;
+    return {
+      taskKind: step.taskKind,
+      memberId: member.id,
+      agentId: step.board.agentId,
+      ok: specialist.ok === true && !rejected,
+      code: rejected ? "RESULT_REJECTED" : specialist.code,
+      llmCompleted: false,
+      providerCalled: false,
+    };
+  });
+  const work = {
+    ok: results.every((row) => row.ok),
+    code: results.every((row) => row.ok) ? "COORDINATED" : "PARTIAL",
+    workId: `work_${crypto.randomBytes(4).toString("hex")}`,
+    actorId: "pusat",
+    results,
+    live: false,
+    llmCompleted: false,
+    providerCalled: false,
+    purchased: false,
+    paymentChanged: false,
+    salesEnabled: false,
+    memoryAllowed: memory.allowed,
+    memoryChecked: memory.checked,
+  };
+  workHistory.push({ workId: work.workId, at: new Date().toISOString(), code: work.code, tasks: results.map((row) => row.taskKind) });
+  return work;
+}
+
+function councilWorkReport() {
+  return {
+    live: false,
+    llmCompleted: false,
+    providerCalled: false,
+    count: workHistory.length,
+    works: workHistory.map((row) => ({ ...row, tasks: [...row.tasks] })),
+  };
+}
+
 function getCouncilAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -268,6 +354,7 @@ function clearCouncilState() {
   terminal.clear();
   pending.clear();
   auditLog.length = 0;
+  workHistory.length = 0;
 }
 
 module.exports = {
@@ -275,6 +362,9 @@ module.exports = {
   HOST_FLAG,
   TASKS,
   requestSpecialistCouncil,
+  assignLocalCouncilWork,
+  councilWorkReport,
+  LOCAL_BOARD,
   evaluateCouncilSafety,
   getCouncilAudit,
   clearCouncilState,

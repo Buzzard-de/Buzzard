@@ -25,6 +25,7 @@ const SECRET_KEYS = /api.?key|authorization|secret|token|password|email|customer
 const terminal = new Map();
 const pending = new Map();
 const auditLog = [];
+const localCampaigns = [];
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -250,6 +251,96 @@ async function requestPaidAds(request = {}, options = {}) {
   }));
 }
 
+function planLocalCampaign(request = {}) {
+  const safety = evaluatePaidAdsSafety();
+  if (!safety.ok) return block(request, safety.code);
+  const brand = brandCheck(request);
+  if (!brand.ok) return block(request, brand.code);
+  const cast = castCheck(request);
+  if (!cast.ok) return block(request, cast.code);
+  const productId = String(request.productId || "");
+  const categoryId = String(request.categoryId || "");
+  if (!productId.startsWith("pim_") || !categoryId) return block(request, "PRODUCT_REQUIRED");
+  const locale = String(request.locale || "");
+  if (!["de", "en", "tr", "ar"].includes(locale)) return block(request, "LOCALE_UNSUPPORTED");
+  const country = String(request.country || "").toUpperCase();
+  if (!/^[A-Z]{2}$/.test(country)) return block(request, "COUNTRY_REQUIRED");
+  const start = Date.parse(request.startsAt || "");
+  const end = Date.parse(request.endsAt || "");
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return block(request, "CALENDAR_INVALID");
+  const copy = copyCheck({ locale, copy: String(request.copy || productId) });
+  if (!copy.ok) return block(request, copy.code);
+  const plan = planBudget({ channel: request.channel, currency: "EUR", limitCents: request.limitCents });
+  if (!plan.ok) return block(request, plan.code);
+  const reserved = reserve(plan, request.amountCents);
+  if (!reserved.ok) return block(request, reserved.code);
+  const spend = captureSpend();
+  const drafted = seo.draft({ titleFacts: [String(request.copy || productId)], lang: locale });
+  const campaign = {
+    ok: true,
+    code: request.humanApproved === true ? "APPROVED_NOT_PUBLISHED" : "DRAFT",
+    campaignId: `cmp_${crypto.randomBytes(4).toString("hex")}`,
+    actorId: cast.actor.agent_id,
+    role: cast.actor.role,
+    development: {
+      liveDigitalHuman: false,
+      voiceStatus: cast.actor.voice_profile?.status || "NOT_LIVE",
+      reportedAsReal: false,
+    },
+    productId,
+    categoryId,
+    country,
+    locale,
+    startsAt: request.startsAt,
+    endsAt: request.endsAt,
+    limitCents: plan.limitCents,
+    reservedCents: reserved.reservedCents,
+    spentCents: 0,
+    spendCode: spend.code,
+    copy: drafted.title || null,
+    seoLive: drafted.livePublish === true,
+    conversions: [],
+    published: false,
+    charged: false,
+    networkAttempted: false,
+  };
+  localCampaigns.push(campaign);
+  return campaign;
+}
+
+function recordLocalConversion(campaignId, conversion = {}) {
+  const campaign = localCampaigns.find((row) => row.campaignId === campaignId);
+  if (!campaign) return { ok: false, code: "CAMPAIGN_NOT_FOUND", spentCents: 0, published: false };
+  const orderId = String(conversion.orderId || "");
+  const revenueCents = conversion.revenueCents;
+  if (!orderId.startsWith("ord_") || !Number.isInteger(revenueCents) || revenueCents < 0) {
+    return { ok: false, code: "CONVERSION_INVALID", spentCents: 0, published: false };
+  }
+  campaign.conversions.push({ orderId, revenueCents, counted: false, live: false });
+  return { ok: true, code: "CONVERSION_RECORDED", counted: false, spentCents: 0, published: false, charged: false };
+}
+
+function campaignReport() {
+  return {
+    published: 0,
+    spentCents: 0,
+    charged: false,
+    count: localCampaigns.length,
+    campaigns: localCampaigns.map((row) => ({
+      campaignId: row.campaignId,
+      actorId: row.actorId,
+      role: row.role,
+      code: row.code,
+      country: row.country,
+      locale: row.locale,
+      reservedCents: row.reservedCents,
+      spentCents: 0,
+      conversions: row.conversions.length,
+      published: false,
+    })),
+  };
+}
+
 function getPaidAdsAudit() {
   return auditLog.map((entry) => ({ ...entry }));
 }
@@ -258,6 +349,7 @@ function clearPaidAdsState() {
   terminal.clear();
   pending.clear();
   auditLog.length = 0;
+  localCampaigns.length = 0;
 }
 
 module.exports = {
@@ -265,6 +357,9 @@ module.exports = {
   HOST_FLAG,
   LOGO_PATH,
   requestPaidAds,
+  planLocalCampaign,
+  recordLocalConversion,
+  campaignReport,
   evaluatePaidAdsSafety,
   getPaidAdsAudit,
   clearPaidAdsState,

@@ -53,6 +53,8 @@ Local software and the live id are separate. A passing local gate does not make 
 
 Full-task completion stays 34 of 52, 65.4%. These 17 rows are not added to the 34. T-2.1 stays the one PARTIAL task.
 
+**Local feed parse, 6 December 2026, 12:06 Europe/Berlin.** `XmlSupplierAdapter.parseLocalFeed` and `CsvSupplierAdapter.parseLocalFeed` read a local XML or CSV string into the existing normalized product shape. A URL is refused with `network_blocked` and `networkAttempted: false`. An empty feed, a feed with no sku column, and a row without a sku do not become products. `fetchProducts` still throws the network block. `SUP_LIVE_API` stays BLOCKED_EXTERNAL. T-4.2 is not `VERIFIED_COMPLETE`. Evidence: `server/__tests__/supplierLocalFeedParse.test.mjs`, plus `supplierImportFeed.test.mjs` and `phase4SupplierAutomation.test.mjs`, 3 files, 10 tests, exit 0, database `/tmp/buzzard-test-sqlite/local-feed.sqlite`. The first XML assertion failed because the parser returned the GTIN as a number; the adapter now stores it as a string, and the same three files passed. C-01 was not rescanned. No translation was written.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

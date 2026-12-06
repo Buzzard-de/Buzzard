@@ -35,6 +35,47 @@ class CsvSupplierAdapter extends DryRunSupplierAdapter {
       feedType: "CSV",
     };
   }
+
+  parseLocalFeed(csvText) {
+    const inspected = this.inspectLocalPayload(csvText);
+    if (inspected.ok !== true) return inspected;
+    const lines = inspected.body.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const header = lines[0]?.split(",").map((cell) => cell.trim().toLowerCase()) || [];
+    if (!header.includes("sku") && !header.includes("supplier_sku")) {
+      return this.sealLocalFeed({ ok: false, code: "malformed_feed", format: "csv", records: [], rejected: [] });
+    }
+    const records = [];
+    const rejected = [];
+    lines.slice(1).forEach((line, index) => {
+      const cells = line.split(",").map((cell) => cell.trim());
+      if (cells.length !== header.length) {
+        rejected.push({ index, code: "column_mismatch" });
+        return;
+      }
+      const row = Object.fromEntries(header.map((name, cell) => [name, cells[cell]]));
+      const sku = String(row.sku || row.supplier_sku || "").trim();
+      if (!sku) {
+        rejected.push({ index, code: "sku_required" });
+        return;
+      }
+      const amount = Number(row.price);
+      records.push(this.normalizeProduct({
+        supplier_sku: sku,
+        name: row.name || row.title || "",
+        ean_gtin: row.gtin || row.ean ? String(row.gtin || row.ean) : null,
+        mpn: row.mpn || null,
+        brand: row.brand || null,
+        supplier_category: row.category || null,
+        supplier_price: { amount: Number.isFinite(amount) ? amount : null, currency: row.currency || "EUR" },
+        stock: row.stock,
+        images: [],
+      }));
+    });
+    if (records.length === 0) {
+      return this.sealLocalFeed({ ok: false, code: "no_valid_rows", format: "csv", records: [], rejected });
+    }
+    return this.sealLocalFeed({ ok: true, code: "parsed", format: "csv", records, rejected });
+  }
 }
 
 module.exports = { CsvSupplierAdapter };

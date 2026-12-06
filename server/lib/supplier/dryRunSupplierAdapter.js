@@ -138,6 +138,24 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
     };
   }
 
+  inspectLocalPayload(text) {
+    const body = String(text ?? "").trim();
+    if (!body) return this.sealLocalFeed({ ok: false, code: "empty_feed", format: this.adapterFormat, records: [], rejected: [] });
+    if (/^https?:\/\//i.test(body)) {
+      return this.sealLocalFeed({ ok: false, code: "network_blocked", format: this.adapterFormat, records: [], rejected: [] });
+    }
+    return { ok: true, body };
+  }
+
+  sealLocalFeed(extra) {
+    return {
+      live: false,
+      dryRun: true,
+      networkAttempted: false,
+      ...extra,
+    };
+  }
+
   async healthCheck() {
     const config = this.validateConfiguration();
     return {

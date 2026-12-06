@@ -79,11 +79,15 @@ function snapshotProduct(product) {
     title: product.catalog?.productTitle || null,
     price: product.price
       ? {
-          gross: product.price.finalRecommendedPrice,
+          gross: product.price.chargeable === true && product.price.vatRateVerified === true
+            ? product.price.finalRecommendedPrice
+            : null,
+          estimateGross: product.price.finalRecommendedPrice,
           sellNet: product.price.sellNet,
-          vat: product.price.vat,
+          vat: product.price.chargeable === true ? product.price.vat : null,
           netProfit: product.price.netProfit,
           margin: product.price.profitMargin,
+          chargeable: product.price.chargeable === true,
           livePriceWrite: false,
         }
       : null,
@@ -120,9 +124,11 @@ function draftOne({ product, customerId = "SYN-CUST", qty = 1, store } = {}) {
     };
   }
   const catalog = product.catalog || {};
-  const unit = Number(product.price?.finalRecommendedPrice);
+  const estimateUnit = Number(product.price?.finalRecommendedPrice);
+  const collectable = product.price?.chargeable === true && product.price?.vatRateVerified === true;
+  const unit = collectable ? estimateUnit : null;
   const available = Number(product.stock?.availableStock);
-  if (!(unit > 0) || product.price?.salesEnabled === true) {
+  if (!(estimateUnit > 0) || product.price?.salesEnabled === true) {
     return { ok: false, code: "PRICE_NOT_READY", sku: catalog.sku, paymentCaptured: false, live: false };
   }
   if (!(available >= qty) || product.stock?.sync?.mode !== "DRY_RUN") {
@@ -130,7 +136,7 @@ function draftOne({ product, customerId = "SYN-CUST", qty = 1, store } = {}) {
   }
 
   const orderId = `DRY-ORD-${crypto.randomBytes(5).toString("hex")}`;
-  const lineTotal = roundMoney(unit * qty);
+  const lineTotal = unit == null ? null : roundMoney(unit * qty);
   const payload = {
     orderId,
     status: "DRAFT",
@@ -139,6 +145,10 @@ function draftOne({ product, customerId = "SYN-CUST", qty = 1, store } = {}) {
     qty,
     unitPrice: unit,
     lineTotal,
+    payable: unit,
+    estimateUnit,
+    chargeable: collectable,
+    taxCode: collectable ? "VERIFIED" : "RATE_WAITING",
     currency: catalog.currency || "EUR",
     catalog: snapshotProduct(product),
     payment: {

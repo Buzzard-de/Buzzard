@@ -67,7 +67,10 @@ describe("local marketplace listing record", () => {
       marketplaceCategoryId: "amz-brake-pads",
       product: product(),
     });
-    expect(listed.localStatus).toBe("PREVIEW");
+    expect(listed.code).toBe("RATE_WAITING");
+    expect(listed.localStatus).toBe("BLOCKED");
+    expect(listed.finalPrice).toBeNull();
+    expect(listed.payable).toBeNull();
     expect(listed.listingCreated).toBe(false);
     expect(listed.live).toBe(false);
     expect(listed.convertedAmount).toBeNull();

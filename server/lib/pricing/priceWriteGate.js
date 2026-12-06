@@ -210,6 +210,16 @@ async function executeControlledPriceWrite(payload = {}, options = {}) {
 
   const safety = evaluatePriceWriteSafety();
   if (!safety.ok) return blocked(payload, safety.code, { quote: publicCopy(quote) });
+  if (quote.chargeable !== true || quote.vatRateVerified !== true) {
+    return blocked(payload, "RATE_WAITING", {
+      quote: publicCopy(quote),
+      finalPrice: null,
+      estimatePrice: Number(quote.finalRecommendedPrice),
+      netProfit: quote.netProfit,
+      targetMargin: quote.targetMargin,
+      chargeable: false,
+    });
+  }
 
   const armed = priceWriteArmed(payload);
   const dryRun = dryRunRequested(payload);

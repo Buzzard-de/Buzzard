@@ -308,12 +308,24 @@ async function previewMarketplacePublication(request = {}, options = {}) {
     image_link: request.product.images[0],
     country,
   });
-  return remember(request, key, scope, baseResult(request, "dry_run", {
-    ok: decision.live !== true && decision.code !== "HUMAN_APPROVAL_REQUIRED",
+  const publishCode = commercial.quote.chargeable === true && commercial.quote.vatRateVerified === true
+    ? "dry_run"
+    : "RATE_WAITING";
+  return remember(request, key, scope, baseResult(request, publishCode, {
+    ok: commercial.quote.chargeable === true
+      && commercial.quote.vatRateVerified === true
+      && decision.live !== true
+      && decision.code !== "HUMAN_APPROVAL_REQUIRED",
     idempotencyKey: key,
     connectorCode: decision.code,
-    status: "preview",
-    quote: commercial.quote.finalRecommendedPrice,
+    status: commercial.quote.chargeable === true ? "preview" : "RATE_WAITING",
+    quote: commercial.quote.chargeable === true && commercial.quote.vatRateVerified === true
+      ? commercial.quote.finalRecommendedPrice
+      : null,
+    estimatePrice: commercial.quote.finalRecommendedPrice,
+    finalPrice: null,
+    payable: null,
+    chargeable: commercial.quote.chargeable === true,
     availableStock: commercial.stock.availableStock,
   }));
 }

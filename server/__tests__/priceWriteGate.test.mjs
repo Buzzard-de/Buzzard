@@ -66,7 +66,8 @@ describe("T-5.2 controlled price write", () => {
     expect(result.written).toBe(false);
     expect(result.liveVerified).toBe(false);
     expect(result.customerPriceChanged).toBe(false);
-    expect(result.code).toBe("price_write_not_armed");
+    expect(result.code).toBe("RATE_WAITING");
+    expect(result.finalPrice).toBeNull();
     expect(JSON.stringify(result)).not.toContain(SECRET);
     expect(JSON.stringify(getPriceWriteAudit())).not.toContain(SECRET);
     const report = evaluatePhase5PricingProfit();
@@ -89,15 +90,16 @@ describe("T-5.2 controlled price write", () => {
       returnReserve: auto.components.returnReserve,
     }), { adapter: sandboxAdapter(calls) });
     expect(auto.quote.ok).toBe(true);
-    expect(result.ok).toBe(true);
-    expect(result.code).toBe("dry_run");
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe("RATE_WAITING");
     expect(result.written).toBe(false);
     expect(result.externalWriteAttempted).toBe(false);
     expect(result.live).toBe(false);
-    expect(result.finalPrice).toBe(auto.quote.finalRecommendedPrice);
+    expect(result.finalPrice).toBeNull();
+    expect(result.estimatePrice).toBe(auto.quote.finalRecommendedPrice);
     expect(result.netProfit).toBe(auto.quote.netProfit);
     expect(result.targetMargin).toBe(auto.quote.targetMargin);
-    expect(calls.count).toBe(1);
+    expect(calls.count).toBe(0);
   });
 
   it("rejects a loss, a zero price, and an incomplete payload", async () => {
@@ -150,7 +152,8 @@ describe("T-5.2 controlled price write", () => {
     process.env.BUZZARD_SALES_ENABLED = "0";
     clearPriceWriteState();
     const unarmed = await executeControlledPriceWrite(validPayload({ dryRun: false }), { adapter: sandboxAdapter(calls) });
-    expect(unarmed.code).toBe("price_write_not_armed");
+    expect(unarmed.code).toBe("RATE_WAITING");
+    expect(unarmed.finalPrice).toBeNull();
     expect(calls.count).toBe(0);
   });
 
@@ -160,7 +163,8 @@ describe("T-5.2 controlled price write", () => {
     const calls = { count: 0 };
     const result = await executeControlledPriceWrite(validPayload(), { adapter: sandboxAdapter(calls) });
     expect(result.written).toBe(false);
-    expect(result.code).toBe("price_write_not_armed");
+    expect(result.code).toBe("RATE_WAITING");
+    expect(result.finalPrice).toBeNull();
     expect(calls.count).toBe(0);
   });
 
@@ -176,7 +180,8 @@ describe("T-5.2 controlled price write", () => {
       dryRun: false,
       apiKey: SECRET,
     }), { adapter: sandboxAdapter(calls) });
-    expect(result.code).toBe("egress_denied");
+    expect(result.code).toBe("RATE_WAITING");
+    expect(result.finalPrice).toBeNull();
     expect(result.externalWriteAttempted).toBe(false);
     expect(result.liveVerified).toBe(false);
     expect(result.customerPriceChanged).toBe(false);
@@ -190,10 +195,11 @@ describe("T-5.2 controlled price write", () => {
     const adapter = sandboxAdapter(calls);
     const first = await executeControlledPriceWrite(payload, { adapter });
     const second = await executeControlledPriceWrite(payload, { adapter });
-    expect(first.code).toBe("dry_run");
-    expect(second.duplicateOperation).toBe(true);
+    expect(first.code).toBe("RATE_WAITING");
+    expect(first.finalPrice).toBeNull();
+    expect(second.code).toBe("RATE_WAITING");
     expect(second.externalWriteAttempted).toBe(false);
-    expect(calls.count).toBe(1);
+    expect(calls.count).toBe(0);
   });
 
   it("blocks an armed write while supplier live import is on", async () => {

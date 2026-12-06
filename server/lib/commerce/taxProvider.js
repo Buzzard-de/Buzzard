@@ -35,6 +35,10 @@ function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {
     dryRun: true,
     taxAdvice: false,
     liveService: false,
+    chargeable: false,
+    vatRateVerified: false,
+    rateStatus: "UNVERIFIED_SNAPSHOT",
+    estimateOnly: true,
   };
 }
 

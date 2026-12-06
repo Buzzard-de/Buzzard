@@ -53,7 +53,11 @@ describe("commerceValidation", () => {
       taxRate: 19,
     });
     expect(totals.subtotal).toBe(20);
-    expect(totals.total).toBeGreaterThan(20);
+    expect(totals.payable).toBeNull();
+    expect(totals.tax).toBeNull();
+    expect(totals.code).toBe("RATE_WAITING");
+    expect(totals.estimate.total).toBeGreaterThan(20);
+    expect(totals.estimate.chargeable).toBe(false);
   });
 });
 

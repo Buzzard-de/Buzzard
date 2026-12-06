@@ -144,13 +144,16 @@ describe("T-10.3 marketplace publish readiness", () => {
   it("previews one dry-run listing and does not send it twice", async () => {
     const first = await previewMarketplacePublication(request());
     const second = await previewMarketplacePublication(request());
-    expect(first.ok).toBe(true);
-    expect(first.code).toBe("dry_run");
+    expect(first.ok).toBe(false);
+    expect(first.code).toBe("RATE_WAITING");
+    expect(first.quote).toBeNull();
+    expect(first.finalPrice).toBeNull();
+    expect(first.payable).toBeNull();
     expect(first.connectorCode).toBe("LIVE_CONNECTION_BLOCKED");
     expect(first.listingCreated).toBe(false);
     expect(first.liveVerified).toBe(false);
     expect(first.price).toBeUndefined();
-    expect(first.quote).toBe(product().price);
+    expect(first.estimatePrice).toBe(product().price);
     expect(second.duplicateOperation).toBe(true);
     expect(second.listingCreated).toBe(false);
     const direct = await createConnector("amazon").publishListing({

@@ -6,6 +6,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const nodePath = require("path");
+const { spawnSync } = require("child_process");
 const { PRODUCTION_SAFETY_LOCK } = require("../commerce/productionSafetyLock");
 const { checkProductionSafety } = require("../pim/productionSafetyGate");
 const { evaluateEgress } = require("../security/egressPolicy");
@@ -20,6 +21,15 @@ const pending = new Map();
 const auditLog = [];
 const localMedia = new Map();
 const MAX_MEDIA_BYTES = 2 * 1024 * 1024;
+const ENCODE_SCRIPT = nodePath.join(__dirname, "localImageEncode.py");
+const MIME_BY_KIND = Object.freeze({
+  png: "image/png",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  avif: "image/avif",
+});
+const EXT_BY_KIND = Object.freeze({ png: "png", jpeg: "jpg", webp: "webp", avif: "avif" });
+let encoderProbe = null;
 
 function scrub(value, secret) {
   if (!secret || value == null) return value;
@@ -184,18 +194,54 @@ async function requestCdnWarm(request = {}, options = {}) {
   }));
 }
 
-function encodeAdapter(format) {
-  if (format === "webp" || format === "avif") {
-    return { ok: false, code: "ENCODER_NOT_CONFIGURED", format, output: null, thumbnail: null, liveCdn: false };
-  }
-  return { ok: false, code: "UNSUPPORTED_FORMAT", format: format || null, output: null, liveCdn: false };
+function detectKind(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;
+  const png = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buffer.subarray(0, 8).equals(png)) return "png";
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "jpeg";
+  if (buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP") return "webp";
+  const head = buffer.subarray(0, Math.min(buffer.length, 32)).toString("ascii");
+  if (head.includes("ftyp") && (head.includes("avif") || head.includes("avis"))) return "avif";
+  return null;
 }
 
-function readPng(buffer) {
-  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  if (!Buffer.isBuffer(buffer) || buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) return null;
-  if (buffer.toString("ascii", 12, 16) !== "IHDR") return null;
-  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20), mime: "image/png" };
+function runEncoder(payload) {
+  const result = spawnSync("python3", [ENCODE_SCRIPT], {
+    input: JSON.stringify(payload),
+    encoding: "utf8",
+    timeout: 20000,
+    maxBuffer: 1024 * 1024,
+  });
+  if (result.error && result.error.code === "ENOENT") return { ok: false, code: "ENCODER_NOT_CONFIGURED", liveCdn: false };
+  let parsed = null;
+  try { parsed = JSON.parse(result.stdout || ""); } catch { parsed = null; }
+  if (parsed && (parsed.ok === true || parsed.code)) return parsed;
+  return { ok: false, code: "ENCODE_FAILED", liveCdn: false };
+}
+
+function probeEncoder() {
+  if (encoderProbe) return encoderProbe;
+  const result = runEncoder({ probe: true });
+  encoderProbe = result.ok === true ? result : { ok: false, webp: false, avif: false };
+  return encoderProbe;
+}
+
+function encodeAdapter(format, buffer) {
+  if (format !== "webp" && format !== "avif") {
+    return { ok: false, code: "UNSUPPORTED_FORMAT", format: format || null, output: null, liveCdn: false };
+  }
+  const probe = probeEncoder();
+  if (!probe.ok || probe[format] !== true) {
+    return { ok: false, code: "ENCODER_NOT_CONFIGURED", format, output: null, thumbnail: null, liveCdn: false };
+  }
+  return { ok: true, code: "ENCODER_READY", format, output: null, receivedBytes: Buffer.isBuffer(buffer), liveCdn: false };
+}
+
+function unlinkQuiet(file) {
+  if (!file) return;
+  try { fs.unlinkSync(file); } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
 }
 
 function storeLocalMedia(input = {}) {
@@ -205,67 +251,126 @@ function storeLocalMedia(input = {}) {
   const ownerId = String(input.ownerId || "").trim();
   const productId = String(input.productId || "").trim();
   if (!ownerId || !productId.startsWith("pim_")) return { ok: false, code: "MEDIA_OWNER_REQUIRED", liveCdn: false, stored: false };
-  if (input.format) {
-    const encoded = encodeAdapter(input.format);
-    if (!encoded.ok) return { ...encoded, stored: false };
+  if (input.format && input.format !== "webp" && input.format !== "avif") {
+    return { ok: false, code: "UNSUPPORTED_FORMAT", format: input.format, output: null, liveCdn: false, stored: false };
   }
-  if (input.mime !== "image/png" || !Buffer.isBuffer(input.buffer)) return { ok: false, code: "invalid_media_format", liveCdn: false, stored: false };
+  if (!Buffer.isBuffer(input.buffer)) return { ok: false, code: "invalid_media_format", liveCdn: false, stored: false };
   if (input.buffer.length <= 0 || input.buffer.length > MAX_MEDIA_BYTES) return { ok: false, code: "media_too_large", liveCdn: false, stored: false };
-  const parsed = readPng(input.buffer);
-  if (!parsed || parsed.width < 16 || parsed.height < 16 || parsed.width > 4096 || parsed.height > 4096) {
-    return { ok: false, code: "invalid_dimensions", liveCdn: false, stored: false };
-  }
+  const kind = detectKind(input.buffer);
+  if (!kind || !MIME_BY_KIND[kind]) return { ok: false, code: "invalid_media_format", liveCdn: false, stored: false };
+  if (input.mime !== MIME_BY_KIND[kind]) return { ok: false, code: "MIME_MISMATCH", liveCdn: false, stored: false };
   const sha256 = crypto.createHash("sha256").update(input.buffer).digest("hex");
   if (input.expectedSha256 && input.expectedSha256 !== sha256) return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false, stored: false };
-  const directory = input.directory || nodePath.join(os.tmpdir(), "buzzard-local-media");
+  const probe = probeEncoder();
+  if (!probe.ok || probe.webp !== true || probe.avif !== true) {
+    return { ok: false, code: "ENCODER_NOT_CONFIGURED", liveCdn: false, stored: false };
+  }
+  const directory = nodePath.resolve(input.directory || nodePath.join(os.tmpdir(), "buzzard-local-media"));
   if (nodePath.basename(directory).startsWith("buzzard_guardian")) return { ok: false, code: "GUARDIAN_PATH_FORBIDDEN", stored: false };
-  fs.mkdirSync(directory, { recursive: true });
   const id = `med_${sha256.slice(0, 16)}`;
-  const fileName = `${id}.png`;
-  if (fileName.includes("..") || fileName.includes("/")) return { ok: false, code: "UNSAFE_NAME", stored: false };
-  const file = nodePath.join(directory, fileName);
-  fs.writeFileSync(file, input.buffer, { mode: 0o600 });
-  const row = {
-    id,
-    productId,
-    ownerId,
-    mime: "image/png",
-    width: parsed.width,
-    height: parsed.height,
-    bytes: input.buffer.length,
-    sha256,
-    cacheGeneration: 1,
-    public: input.public === true,
-    thumbnail: { width: 128, height: 128, bytes: null, code: "ENCODER_NOT_CONFIGURED" },
-    file,
-    liveCdn: false,
+  if (!/^med_[a-f0-9]{16}$/.test(id)) return { ok: false, code: "UNSAFE_NAME", stored: false };
+  const originalName = `${id}.${EXT_BY_KIND[kind]}`;
+  const original = nodePath.join(directory, originalName);
+  const partial = `${original}.partial`;
+  const created = [];
+  const cleanup = () => {
+    [partial, original, nodePath.join(directory, `${id}.webp`), nodePath.join(directory, `${id}.avif`), nodePath.join(directory, `${id}.thumb.webp`)]
+      .forEach(unlinkQuiet);
   };
-  localMedia.set(id, row);
-  return {
-    ok: true,
-    code: "STORED_LOCAL",
-    id,
-    productId,
-    mime: row.mime,
-    width: row.width,
-    height: row.height,
-    bytes: row.bytes,
-    sha256,
-    cacheGeneration: 1,
-    thumbnail: row.thumbnail,
-    liveCdn: false,
-    stored: true,
-  };
+  try {
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(partial, input.buffer, { mode: 0o600 });
+    created.push(partial);
+    const encoded = runEncoder({ source: partial, directory, stem: id });
+    if (!encoded.ok) {
+      cleanup();
+      return { ok: false, code: encoded.code || "ENCODE_FAILED", liveCdn: false, stored: false };
+    }
+    fs.renameSync(partial, original);
+    created[0] = original;
+    const rooted = fs.realpathSync(directory);
+    const derivatives = encoded.derivatives || {};
+    for (const role of ["webp", "avif", "thumbnail"]) {
+      const item = derivatives[role];
+      if (!item || !item.file || !item.sha256 || nodePath.dirname(fs.realpathSync(item.file)) !== rooted) {
+        cleanup();
+        return { ok: false, code: "ENCODE_FAILED", liveCdn: false, stored: false };
+      }
+      const body = fs.readFileSync(item.file);
+      const hash = crypto.createHash("sha256").update(body).digest("hex");
+      if (hash !== item.sha256 || body.length !== item.bytes || body.length <= 0) {
+        cleanup();
+        return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false, stored: false };
+      }
+      created.push(item.file);
+    }
+    const thumb = derivatives.thumbnail;
+    if (thumb.width !== 128 || thumb.height !== 128) {
+      cleanup();
+      return { ok: false, code: "ENCODE_FAILED", liveCdn: false, stored: false };
+    }
+    const row = {
+      id,
+      productId,
+      ownerId,
+      mime: MIME_BY_KIND[kind],
+      width: encoded.width,
+      height: encoded.height,
+      bytes: input.buffer.length,
+      sha256,
+      cacheGeneration: 1,
+      public: input.public === true,
+      file: original,
+      files: created.slice(),
+      derivatives,
+      thumbnail: thumb,
+      liveCdn: false,
+    };
+    localMedia.set(id, row);
+    return {
+      ok: true,
+      code: "STORED_LOCAL",
+      id,
+      productId,
+      mime: row.mime,
+      width: row.width,
+      height: row.height,
+      bytes: row.bytes,
+      sha256,
+      cacheGeneration: 1,
+      thumbnail: thumb,
+      derivatives,
+      liveCdn: false,
+      stored: true,
+    };
+  } catch {
+    cleanup();
+    return { ok: false, code: "ENCODE_FAILED", liveCdn: false, stored: false };
+  }
 }
 
-function readLocalMedia({ id, readerId } = {}) {
+function readLocalMedia({ id, readerId, variant = "original" } = {}) {
   const row = localMedia.get(id);
   if (!row) return { ok: false, code: "MEDIA_NOT_FOUND", liveCdn: false };
   if (!row.public && readerId !== row.ownerId) return { ok: false, code: "ACCESS_DENIED", liveCdn: false };
-  const buffer = fs.readFileSync(row.file);
+  const target = variant === "original"
+    ? { file: row.file, sha256: row.sha256, bytes: row.bytes }
+    : row.derivatives?.[variant];
+  if (!target) return { ok: false, code: "MEDIA_NOT_FOUND", liveCdn: false };
+  const buffer = fs.readFileSync(target.file);
   const sha256 = crypto.createHash("sha256").update(buffer).digest("hex");
-  if (sha256 !== row.sha256) return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false };
-  return { ok: true, id, productId: row.productId, sha256, bytes: buffer.length, cacheGeneration: row.cacheGeneration, liveCdn: false };
+  if (sha256 !== target.sha256) return { ok: false, code: "INTEGRITY_FAILED", liveCdn: false };
+  return {
+    ok: true,
+    id,
+    variant,
+    productId: row.productId,
+    sha256,
+    bytes: buffer.length,
+    file: target.file,
+    cacheGeneration: row.cacheGeneration,
+    liveCdn: false,
+  };
 }
 
 function invalidateLocalMedia(id) {
@@ -279,7 +384,14 @@ function deleteLocalMedia({ id, ownerId } = {}) {
   const row = localMedia.get(id);
   if (!row) return { ok: false, code: "MEDIA_NOT_FOUND", liveCdn: false };
   if (ownerId !== row.ownerId) return { ok: false, code: "ACCESS_DENIED", deleted: false };
-  fs.unlinkSync(row.file);
+  const files = row.files || [row.file];
+  try {
+    files.forEach(unlinkQuiet);
+  } catch {
+    return { ok: false, code: "DELETE_FAILED", deleted: false, liveCdn: false };
+  }
+  const left = files.filter((file) => fs.existsSync(file));
+  if (left.length > 0) return { ok: false, code: "DELETE_FAILED", deleted: false, liveCdn: false };
   localMedia.delete(id);
   return { ok: true, code: "DELETED", id, deleted: true, liveCdn: false };
 }
@@ -293,7 +405,7 @@ function clearCdnWarmState() {
   pending.clear();
   auditLog.length = 0;
   for (const row of localMedia.values()) {
-    try { fs.unlinkSync(row.file); } catch { /* already absent */ }
+    for (const file of row.files || [row.file]) unlinkQuiet(file);
   }
   localMedia.clear();
 }

@@ -3,15 +3,18 @@
  * Snapshot is not a live tax authority feed.
  */
 const { roundMoney } = require("./commerceValidation");
+const { checkVatId, liveViesAdapter } = require("./viesAdapter");
 
 const SNAPSHOT = Object.freeze({
   retrievedAt: "2026-10-22",
   source: "https://taxation-customs.ec.europa.eu/vat-rates_en",
   note: "Standard rates only. Reduced rates and filings require a licensed tax engine + human review.",
   table: "data/standard-vat.json",
+  status: "data/vat-rate-status.json",
 });
 
 const STANDARD_VAT = Object.freeze(require("../../../data/standard-vat.json"));
+const RATE_STATUS = Object.freeze(require("../../../data/vat-rate-status.json"));
 
 const AB27 = Object.freeze(Object.keys(STANDARD_VAT));
 const quoteHistory = [];
@@ -38,7 +41,72 @@ function estimateVat({ country, netAmount = 0 } = {}) {
     gross: roundMoney(net + vat),
     currency: "EUR",
     snapshot: SNAPSHOT,
+    rateStatus: "UNVERIFIED_SNAPSHOT",
+    verified: false,
+    verifiedLive: false,
+    chargeable: false,
     filingReady: false,
+  };
+}
+
+function assessRateWindow({ validFrom, validUntil, onDate } = {}) {
+  if (!validFrom || !validUntil) return { ok: false, code: "RATE_WINDOW_MISSING", chargeable: false };
+  const day = String(onDate || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, code: "RATE_DATE_INVALID", chargeable: false };
+  if (day < validFrom) return { ok: false, code: "RATE_NOT_YET_VALID", chargeable: false };
+  if (day > validUntil) return { ok: false, code: "RATE_EXPIRED", chargeable: false };
+  return { ok: true, code: "RATE_WINDOW_OPEN", chargeable: false };
+}
+
+function calculateVatAmount({ net, rate } = {}) {
+  const netAmount = Number(net);
+  const rateAmount = Number(rate);
+  if (!Number.isFinite(netAmount) || netAmount < 0 || !Number.isFinite(rateAmount) || rateAmount < 0) {
+    return { ok: false, code: "AMOUNT_INVALID", vat: null, gross: null, treatedMissingAsZero: false, appliesCountryRate: false };
+  }
+  const roundedNet = roundMoney(netAmount);
+  const vat = roundMoney((roundedNet * rateAmount) / 100);
+  return {
+    ok: true,
+    code: "ROUNDED",
+    rounding: "HALF_UP_CENT",
+    net: roundedNet,
+    vat,
+    gross: roundMoney(roundedNet + vat),
+    currency: "EUR",
+    appliesCountryRate: false,
+    verifiedLive: false,
+  };
+}
+
+function rateRecord(country, taxClass) {
+  if (taxClass === "reduced") {
+    return {
+      country,
+      taxClass,
+      rate: null,
+      snapshotRate: null,
+      status: RATE_STATUS.reduced.status,
+      source: RATE_STATUS.source,
+      retrievedAt: RATE_STATUS.retrievedAt,
+      validFrom: RATE_STATUS.reduced.validFrom,
+      validUntil: RATE_STATUS.reduced.validUntil,
+      verified: false,
+      chargeable: false,
+    };
+  }
+  return {
+    country,
+    taxClass: "standard",
+    rate: null,
+    snapshotRate: getStandardVat(country),
+    status: RATE_STATUS.standard.status,
+    source: RATE_STATUS.source,
+    retrievedAt: RATE_STATUS.retrievedAt,
+    validFrom: RATE_STATUS.standard.validFrom,
+    validUntil: RATE_STATUS.standard.validUntil,
+    verified: RATE_STATUS.standard.verified === true,
+    chargeable: false,
   };
 }
 
@@ -60,45 +128,52 @@ function quoteLocalTax(input = {}) {
     return { ok: false, code: "MISSING_NET", rate: null, verifiedLive: false, filed: false, treatedMissingAsZero: false };
   }
   if (!input.taxClass) return { ok: false, code: "TAX_CLASS_REQUIRED", rate: null, verifiedLive: false, filed: false };
-  if (input.taxClass === "reduced") {
-    return {
-      ok: false,
-      code: "REDUCED_RATE_UNVERIFIED",
-      country,
-      rate: null,
-      source: SNAPSHOT.source,
-      retrievedAt: SNAPSHOT.retrievedAt,
-      verifiedLive: false,
-      filed: false,
-      elsterLive: false,
-    };
+  if (input.productClass && input.productClass !== input.taxClass) {
+    return { ok: false, code: "CLASS_MISMATCH", country, rate: null, verifiedLive: false, filed: false, chargeable: false };
   }
-  if (input.customerType === "B2B") {
-    return { ok: false, code: "VIES_UNVERIFIED", country, vat: null, rate: null, verifiedLive: false, filed: false, elsterLive: false };
+  if (input.taxClass !== "standard" && input.taxClass !== "reduced") {
+    return { ok: false, code: "TAX_CLASS_UNKNOWN", rate: null, verifiedLive: false, filed: false };
   }
-  if (input.taxClass !== "standard") return { ok: false, code: "TAX_CLASS_UNKNOWN", rate: null, verifiedLive: false, filed: false };
-  const estimate = estimateVat({ country, netAmount: input.netAmount });
+  const record = rateRecord(country, input.taxClass);
+  const window = assessRateWindow({ validFrom: record.validFrom, validUntil: record.validUntil, onDate: input.onDate });
+  const customerType = input.customerType === "B2B" ? "B2B" : "B2C";
+  let vies = null;
+  if (customerType === "B2B") {
+    vies = checkVatId({ country, vatId: input.vatId, adapter: input.adapter || liveViesAdapter(), at: input.onDate });
+  }
+  const waiting = record.taxClass === "reduced" || record.status !== "VERIFIED" || record.verified !== true || window.code !== "RATE_WINDOW_OPEN";
   const row = {
-    ok: estimate.ok,
-    code: "SNAPSHOT_ESTIMATE",
+    ok: false,
+    code: record.taxClass === "reduced" ? "REDUCED_RATE_UNVERIFIED" : (window.code === "RATE_EXPIRED" ? "RATE_EXPIRED" : "RATE_WAITING"),
     country,
     germanySeparate: country === "DE",
-    customerType: "B2C",
-    taxClass: "standard",
-    rate: estimate.rate,
-    rateStatus: "UNVERIFIED_SNAPSHOT",
-    source: SNAPSHOT.source,
-    retrievedAt: SNAPSHOT.retrievedAt,
-    net: estimate.net,
-    vat: estimate.vat,
-    gross: estimate.gross,
+    customerType,
+    taxClass: record.taxClass,
+    productClass: input.productClass || null,
+    rate: null,
+    snapshotRate: record.snapshotRate,
+    rateStatus: record.status,
+    source: record.source,
+    retrievedAt: record.retrievedAt,
+    validFrom: record.validFrom,
+    validUntil: record.validUntil,
+    windowCode: window.code,
+    net: roundMoney(Number(input.netAmount)),
+    vat: null,
+    gross: null,
     currency: "EUR",
+    chargeable: false,
+    verified: false,
     verifiedLive: false,
     filed: false,
     elsterLive: false,
     paymentAuthority: false,
+    viesCode: vies ? vies.code : null,
+    advantageApplied: false,
+    vatIdVerified: false,
   };
-  quoteHistory.push({ country, code: row.code, net: row.net, vat: row.vat, at: new Date().toISOString() });
+  if (waiting) row.chargeable = false;
+  quoteHistory.push({ country, code: row.code, customerType, net: row.net, vat: null, at: new Date().toISOString() });
   return row;
 }
 
@@ -125,7 +200,11 @@ module.exports = {
   AB27,
   getStandardVat,
   estimateVat,
+  assessRateWindow,
+  calculateVatAmount,
+  rateRecord,
   quoteLocalTax,
   taxQuoteReport,
   clearTaxQuotes,
+  RATE_STATUS,
 };

@@ -1767,6 +1767,7 @@ function migrateIdentitySecurityV20() {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER,
       refresh_hash TEXT UNIQUE,
+      family_id TEXT,
       user_agent TEXT,
       ip_hash TEXT,
       expires_at TEXT,
@@ -1825,6 +1826,13 @@ function migrateIdentitySecurityV20() {
       FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
     );
   `);
+  ensureColumn("identity_sessions", "family_id", "TEXT");
+  db.prepare(`
+    UPDATE identity_sessions
+    SET family_id = 'session-' || id
+    WHERE family_id IS NULL OR family_id = ''
+  `).run();
+  db.exec("CREATE INDEX IF NOT EXISTS idx_identity_sessions_family ON identity_sessions(family_id)");
 
   const admin = db.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get();
   if (admin) {
@@ -4356,6 +4364,122 @@ function runMigrationsAndSeed() {
   seed();
 }
 
+function rotateIdentityRefresh(input = {}) {
+  const database = ensureConnection();
+  const hash = typeof input.hash === "string" ? input.hash : "";
+  const nextHash = typeof input.nextHash === "string" ? input.nextHash : "";
+  const expiresIn = typeof input.expiresIn === "string" && /^\+\d+ days$/.test(input.expiresIn) ? input.expiresIn : "+30 days";
+  const run = database.transaction(() => {
+    const updated = database.prepare(`
+      UPDATE identity_sessions
+      SET revoked = 1
+      WHERE refresh_hash = ? AND revoked = 0 AND expires_at > datetime('now')
+    `).run(hash);
+    if (updated.changes === 1) {
+      const current = database.prepare(`
+        SELECT user_id, family_id, user_agent, ip_hash
+        FROM identity_sessions
+        WHERE refresh_hash = ?
+      `).get(hash);
+      if (!current) {
+        const error = new Error("refresh_not_current");
+        error.code = "REFRESH_NOT_CURRENT";
+        throw error;
+      }
+      const user = database.prepare("SELECT status FROM users WHERE id = ?").get(current.user_id);
+      if (!user || (user.status || "active") !== "active") {
+        const error = new Error("refresh_not_current");
+        error.code = "REFRESH_NOT_CURRENT";
+        throw error;
+      }
+      database.prepare(`
+        INSERT INTO identity_sessions(user_id, refresh_hash, family_id, user_agent, ip_hash, expires_at, revoked)
+        VALUES(?,?,?,?,?,datetime('now', ?),0)
+      `).run(
+        current.user_id,
+        nextHash,
+        current.family_id,
+        current.user_agent || "",
+        current.ip_hash || "",
+        expiresIn
+      );
+      return { ok: true, reuse: false, revoked: false, userId: current.user_id, familyId: current.family_id, changes: 1 };
+    }
+    if (updated.changes !== 0) {
+      const error = new Error("refresh_not_current");
+      error.code = "REFRESH_NOT_CURRENT";
+      throw error;
+    }
+    const row = database.prepare(`
+      SELECT user_id, family_id, revoked
+      FROM identity_sessions
+      WHERE refresh_hash = ?
+    `).get(hash);
+    if (!row || row.revoked !== 1) {
+      const error = new Error("refresh_not_current");
+      error.code = "REFRESH_NOT_CURRENT";
+      throw error;
+    }
+    const familyId = typeof row.family_id === "string" ? row.family_id.trim() : "";
+    if (!familyId) {
+      const error = new Error("family_id_missing");
+      error.code = "FAMILY_ID_MISSING";
+      throw error;
+    }
+    const owner = database.prepare("SELECT id FROM users WHERE id = ?").get(row.user_id);
+    if (!owner) {
+      const error = new Error("family_owner_missing");
+      error.code = "FAMILY_OWNER_MISSING";
+      throw error;
+    }
+    const pending = database.prepare(`
+      SELECT COUNT(*) AS n
+      FROM identity_sessions
+      WHERE family_id = ? AND user_id = ? AND revoked = 0
+    `).get(familyId, row.user_id).n;
+    const revoked = database.prepare(`
+      UPDATE identity_sessions
+      SET revoked = 1
+      WHERE family_id = ? AND user_id = ? AND revoked = 0
+    `).run(familyId, row.user_id);
+    if (revoked.changes !== pending) {
+      const error = new Error("family_revoke_failed");
+      error.code = "FAMILY_REVOKE_FAILED";
+      throw error;
+    }
+    return {
+      ok: false,
+      reuse: true,
+      revoked: true,
+      userId: row.user_id,
+      familyId,
+      changes: revoked.changes,
+    };
+  });
+  try {
+    return run.immediate();
+  } catch (error) {
+    if (!error || error.code === "REFRESH_NOT_CURRENT") {
+      return { ok: false, reuse: false, revoked: false, code: error && error.code ? error.code : "REFRESH_NOT_CURRENT" };
+    }
+    if (error.code === "FAMILY_ID_MISSING" || error.code === "FAMILY_OWNER_MISSING" || error.code === "FAMILY_REVOKE_FAILED") {
+      return { ok: false, reuse: true, revoked: false, code: error.code, changes: 0 };
+    }
+    throw error;
+  }
+}
+
+function revokeIdentityFamily(familyId, userId) {
+  if (!familyId) return { changes: 0 };
+  const database = ensureConnection();
+  const run = database.transaction(() => database.prepare(`
+    UPDATE identity_sessions
+    SET revoked = 1
+    WHERE family_id = ? AND user_id = ? AND revoked = 0
+  `).run(familyId, userId));
+  return run.immediate();
+}
+
 function closeDatabaseIfOpen() {
   if (!dbConnection) return { closed: false, reason: "not_open" };
   dbConnection.close();
@@ -4372,6 +4496,8 @@ module.exports = {
     return currentDbPath();
   },
   initializeDatabase,
+  rotateIdentityRefresh,
+  revokeIdentityFamily,
   openReadOnly,
   getDatabaseHealth,
   getPersistenceInfo: () => getPersistenceInfo(currentDbPath()),

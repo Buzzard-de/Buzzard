@@ -10,6 +10,8 @@ const explicitLabels: Record<string, Record<string, string>> = {
   ...catalogLocale.textile,
 };
 
+const ARABIC_SCRIPT = /[\u0600-\u06FF]/;
+
 export function getCategoryLabel(
   category: { id: string; name: string },
   locale: BuzzardLocale = "de"
@@ -17,8 +19,17 @@ export function getCategoryLabel(
   const explicit = explicitLabels[category.id]?.[locale];
   if (explicit) return explicit;
   if (locale === "de") return categoryLabelsDe[category.id] ?? category.name;
-  if (locale === "en") return categoryLabelsEn[category.id] ?? category.name;
-  if (locale === "ar") return categoryLabelsAr[category.id] ?? category.name;
+  if (locale === "en") {
+    const generated = categoryLabelsEn[category.id];
+    // A generated English row that copies the Turkish row is not an English label.
+    if (generated && generated !== categoryLabelsTr[category.id]) return generated;
+    return category.name;
+  }
+  if (locale === "ar") {
+    const generated = categoryLabelsAr[category.id];
+    if (generated && ARABIC_SCRIPT.test(generated)) return generated;
+    return category.name;
+  }
   if (locale === "tr") return categoryLabelsTr[category.id] ?? category.name;
   return category.name;
 }

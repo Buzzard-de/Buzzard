@@ -8,6 +8,8 @@ Bu dosya C-01’in durum kaynağıdır. Satır dökümü `docs/software-completi
 
 `PARTIAL`. Teknik olarak bitirilebilen kısım kapandı. Açık bağımlılıklar duruyor.
 
+6 Aralık 2026, 11:44 Europe/Berlin: `getCategoryLabel` artık katalogda karşılığı olmayan İngilizce üretilmiş satırı, o satır Türkçe kopyaysa Almanca ada düşürür. Arapça üretilmiş satırda Arap harfi yoksa yine Almanca ada düşer. Katalog metni durur. 8.466, 469, 374, 113 ve 12 veri kaydı değişmedi. Bu gösterim düzeltmesi çeviri tamamlanması değildir.
+
 `VERIFIED_COMPLETE` değildir. Açık bağımlılık varken tamamlandı sayılmaz. Aynı tarama yeniden başlatılmayacak.
 
 Plan karşılığı T-2.1’dir. T-2.1 `PARTIAL` kalır. 321 düğümün incelenmiş Almanca dışı etiketi yoktur. Metin uydurulmadı.

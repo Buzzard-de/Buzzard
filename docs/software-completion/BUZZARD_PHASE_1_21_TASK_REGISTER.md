@@ -1,5 +1,7 @@
 # Buzzard — Phase 1–21 remaining task register
 
+**T-1.2, 6 December 2026, 11:44 Europe/Berlin.** The API on port 3001 is PID 1811423, started 08:27 Europe/Berlin, cwd `server/` of this worktree, command `node server.js` under `node --watch`. `server/lib/jwtSecret.js` was last committed in `9b86c1b70159c32d644f2596f61ae8388ad401ec`. Its blob `ed40105a6bf3f7b85e1ae34bec1fd58831b63662` matches the worktree, HEAD, and the commit checked out when the process started. The file mtime is 21 November 2026, 16:12 Europe/Berlin, before that start. `JWT_SECRET` and `AUTH_SECRET` are unset in that process, so the loaded file uses its random per-process key. The secret value was not read. Port 3000 is `next-server` and does not load this file. T-1.2 is VERIFIED_COMPLETE for that file load. T-17.3 was not started.
+
 **Current branch:** `cursor/phases-33-50-completion-c293`  
 **A-01 measured code:** `e32bac4404682edf46ee12893ede72233e245e3e`. That SHA is the code under the 5 December 20:43 Europe/Berlin Vitest run.  
 **PR:** #519, open, not merged  

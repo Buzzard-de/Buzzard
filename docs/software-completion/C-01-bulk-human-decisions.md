@@ -4,24 +4,22 @@ Hazırlandı 6 Aralık 2026, 11:12 Europe/Berlin. Dal `cursor/phases-33-50-compl
 
 Kaynak tablo: `docs/software-completion/C-01-human-decision-table.md`. Bu dosya o tablodaki 9.434 satırı yeniden hesaplamaz. Satırlar oradan gruplandı. 8.466 ve 469 satır burada tekrar edilmedi.
 
-Hiçbir metin değiştirilmedi. Hiçbir karar uygulanmadı. Hiçbir kayıt `reviewed` yapılmadı. Onaylı 20 karar ve önceki 135 eşitleme bu listenin dışında tutuldu.
+Uygulama 6 Aralık 2026, Europe/Berlin. Kullanıcı kararları kaydedildi. Uygulama yazmamaktır. Etiket metni değişmedi. `reviewed` yazılmadı. Onaylı 20 karar (G) ve önceki 135 eşitleme (H) korundu. C-01 `VERIFIED_COMPLETE` değildir.
 
-Durum sütunu her grupta `BEKLEMEDE`.
+## Kaydedilen kararlar
 
-## Sizin vereceğiniz kararlar
-
-1. **E.** 8.466 boş yuva boş kalsın mı?
-2. **F-ar.** 281 Arapça yuvadaki Latin veya Türkçe metin Arapça sayılmasın ve yerine metin yazılmasın mı?
-3. **F-en.** 188 İngilizce yuvadaki Türkçe metin İngilizce sayılmasın ve yerine metin yazılmasın mı?
-4. **G.** 374 mevcut metin onaysız kalsın mı? Anlam onayı kayıt kayıt mı kalsın?
-5. **C1.** Yedi kayıtta yalnız `&` ve `ve` farkı var. Katalogdaki `ve`, üretilmiş dosyadaki `&`, yoksa beklemeye devam mı?
-6. **C2.** Üç İngilizce kayıtta `Jean` ve `Jeans`. Hangisi, yoksa bekleme mi?
-7. **C3.** Üç Türkçe kayıtta `Jean` ve `Kot Pantolon`. Hangisi, yoksa bekleme mi?
-8. **C4.** Dört kayıtta `Aksesuarlar` ve `Aksesuar`. Hangisi, yoksa bekleme mi?
-9. **C5.** İki kayıtta `Bebek Kazak` ve `Bebek Kazağı`. Hangisi, yoksa bekleme mi?
-10. **C6.** Aşağıdaki tekil üçüncü seviye farklar. Her satır ayrı.
-11. **C7.** Birinci seviye farklar. Her kategori kimliği ayrı. Aynı kimliğin dil satırları birlikte.
-12. **D.** On iki tekrarlanan Almanca ad. Kimlik ve ad aynı kalsın mı, yoksa hangi çift değişsin?
+1. **A, önceki E.** 8.466 boş yuva boş kaldı. Almanca ad yazılmadı. Çeviri açık.
+2. **B, önceki F-ar.** 281 kayıt geçerli Arapça sayılmadı. Yeni metin yazılmadı. Yanlış dil açık.
+3. **C, önceki F-en.** 188 kayıt geçerli İngilizce sayılmadı. Yeni metin yazılmadı. Yanlış dil açık.
+4. **D, önceki G.** 374 metin onaysız kaldı. `reviewed` yazılmadı. Anlam onayı açık.
+5. **E, C1.** 7 kayıtta taraf seçilmedi. `&` ve `ve` duruyor.
+6. **E, C2.** 3 kayıtta `Jean` ve `Jeans` duruyor.
+7. **E, C3.** 3 kayıtta `Jean` ve `Kot Pantolon` duruyor.
+8. **E, C4.** 4 kayıtta `Aksesuarlar` ve `Aksesuar` duruyor.
+9. **E, C5.** 2 kayıtta `Bebek Kazak` ve `Bebek Kazağı` duruyor.
+10. **E, C6.** 5 tekil satırda taraf seçilmedi.
+11. **E, C7.** 33 kategoride ve 89 satırda taraf seçilmedi.
+12. **F, önceki D.** 12 Almanca ad ve kimlikler korundu. Tekrar açık.
 
 ## A — Aynı karar bütün kayıtlara güvenle uyar
 
@@ -31,25 +29,25 @@ Bu gruplarda karar bir metin seçmez. Karar, yazmama kuralıdır. Anlamlar birbi
 
 - Kayıt: 8.466. Dil dağılımı tabloda: 26 dilde 321’er kayıt, ayrıca en 40, tr 40, ar 40.
 - Ortak sorun: Aynı kimlik ve dilde katalog, üretilmiş dosya, hub etiketi ve onay kaydı yok.
-- Önerilen karar: Yuva boş kalsın. Almanca kategori adı bu yuvalara yazılmasın.
-- Neden: Yazılacak doğrulanmış metin yok. Ortak işlem her kayıtta aynıdır: dosyaya dokunmamak.
-- Uygulanacak dosya: Yok. İleride bir kaynak bulunursa yalnızca o kimlik ve o dil yazılır.
+- Kullanıcı kararı: A ONAYLANDI, boş kalsın. Uygulama sonucu: boş bırakıldı. Almanca ad yazılmadı. Tamamlanmış sayılmadı.
+- Gerekçe: Yazılacak doğrulanmış metin yok.
+- Açık kalan eksiklik: çeviri yok.
 - Etki: Başka kategori kimliği ve başka dil değişmez. Onaylı 20 karar ve 135 eşitleme etkilenmez.
 
 ### F-ar — 281 yanlış dil
 
 - Kayıt: 281. Dil: ar.
 - Ortak sorun: Arapça yuvada Latin veya Türkçe metin var. Aynı kimlik için Arapça kaynak yok.
-- Önerilen karar: Bu metin Arapça çeviri sayılmasın. Yerine metin üretilmesin ve başka kimlikten kopyalanmasın.
-- Neden: Ret kararı 281 kayıtta aynıdır. Doğru Arapça metin kayıt kayıt farklı olacağı için bu grup yeni metin seçmez.
-- Uygulanacak dosya: Yok. Mevcut üretilmiş Arapça satır silinmez ve kataloga yazılmaz.
+- Kullanıcı kararı: B ONAYLANDI, geçerli Arapça sayılmasın. Uygulama sonucu: metin değiştirilmedi, yeni Arapça yazılmadı.
+- Gerekçe: Latin veya Türkçe metin Arapça çeviri değildir. Doğru Arapça kaynak yok.
+- Açık kalan eksiklik: yanlış dil.
 - Etki: en ve tr yuvaları değişmez. Başka kimliklerin Arapça metni değişmez.
 
 ### F-en — 188 yanlış dil
 
 - Kayıt: 188. Dil: en.
 - Ortak sorun: İngilizce yuvada Türkçe metin var. Aynı kimlik için İngilizce kaynak yok.
-- Önerilen karar: Bu metin İngilizce çeviri sayılmasın. Yerine metin üretilmesin ve başka kimlikten kopyalanmasın.
+- Kullanıcı kararı: C ONAYLANDI, geçerli İngilizce sayılmasın. Uygulama sonucu: metin değiştirilmedi, yeni İngilizce yazılmadı. Açık kalan eksiklik: yanlış dil. Gerekçe: Türkçe metin İngilizce çeviri değildir.
 - Neden: Ret kararı 188 kayıtta aynıdır. Doğru İngilizce metin bu grupta seçilmez.
 - Uygulanacak dosya: Yok.
 - Etki: ar ve tr yuvaları değişmez.
@@ -58,7 +56,7 @@ Bu gruplarda karar bir metin seçmez. Karar, yazmama kuralıdır. Anlamlar birbi
 
 - Kayıt: 374. Dil: tr 281, en 93.
 - Ortak sorun: Metin duruyor. Onay kaydı yok.
-- Önerilen karar: Hiçbiri `reviewed` yapılmasın. Üretilmiş metin kataloga kopyalanmasın.
+- Kullanıcı kararı: D ONAYLANDI, onaysız kalsın. Uygulama sonucu: metin korundu, reviewed yazılmadı. Açık kalan eksiklik: anlam onayı. Gerekçe: metinler farklı anlam taşır.
 - Neden: Bu işlem bütün kayıtlarda aynıdır ve bir anlamı doğru ilan etmez. Metnin kendisini onaylamak B grubundadır.
 - Uygulanacak dosya: Yok. İleride tek bir metin onaylanırsa yazılacak yer o kimlik ve dilin `catalog-locale.json` kaydıdır. O yazım bu belgede yapılmaz.
 - Etki: Başka dillere yayılmaz.
@@ -104,8 +102,8 @@ Aynı kelimeler. Fark bağlaçtadır. Yedi kayıt için tek tercih yeter. Başka
 | cat-01-01-14 | tr | Takım & Kombin | Takım ve Kombin |
 | cat-01-03-07 | tr | Elbise & Etek | Elbise ve Etek |
 
-- Önerilen karar: Bekleme. Tercih sizden: katalog `ve`, üretilmiş `&`, ya da bekleme.
-- Uygulanacak dosya, tercih gelirse: yalnız bu yedi satır, `tr.generated.ts` veya `catalog-locale.json`. Bu belgede yazılmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: iki metin korundu. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Kelimeler aynı, bağlaç farklı. İkisi de Türkçe. Dosyaya yazılmadı.
 - Etki: en ve ar değişmez. Onaylı `cat-01-08` ve `cat-01-09` değişmez.
 
 ### C2 — `Jean` ve `Jeans`, 3 kayıt
@@ -116,7 +114,7 @@ Aynı kelimeler. Fark bağlaçtadır. Yedi kayıt için tek tercih yeter. Başka
 | cat-01-02-08 | en | Jean | Jeans |
 | cat-01-03-05 | en | Jean | Jeans |
 
-- Önerilen karar: Bekleme. Üç kayıt aynı çift olduğu için tek tercih yeter.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: iki metin korundu. Açık kalan eksiklik: ifade farkı.
 - Etki: Bu kimliklerin Türkçe `Jean` / `Kot Pantolon` satırı C3’tedir ve bu kararla değişmez.
 
 ### C3 — `Jean` ve `Kot Pantolon`, 3 kayıt
@@ -127,7 +125,7 @@ Aynı kelimeler. Fark bağlaçtadır. Yedi kayıt için tek tercih yeter. Başka
 | cat-01-02-08 | tr | Jean | Kot Pantolon |
 | cat-01-03-05 | tr | Jean | Kot Pantolon |
 
-- Önerilen karar: Bekleme. Üç kayıt aynı çift olduğu için tek tercih yeter.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: iki metin korundu. Açık kalan eksiklik: ifade farkı.
 - Etki: İngilizce C2 değişmez.
 
 ### C4 — `Aksesuarlar` ve `Aksesuar`, 4 kayıt
@@ -139,7 +137,7 @@ Aynı kelimeler. Fark bağlaçtadır. Yedi kayıt için tek tercih yeter. Başka
 | cat-01-08-04 | tr | Aksesuarlar | Aksesuar |
 | cat-01-09-04 | tr | Aksesuarlar | Aksesuar |
 
-- Önerilen karar: Bekleme. Dört kayıt aynı çift olduğu için tek tercih yeter. Çoğul ve tekil anlam farkı bu tercihin içindedir.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: iki metin korundu. Açık kalan eksiklik: ifade farkı. Gerekçe: çoğul ve tekil duruyor.
 - Etki: Başka diller ve başka kimlikler değişmez.
 
 ### C5 — `Bebek Kazak` ve `Bebek Kazağı`, 2 kayıt
@@ -149,7 +147,7 @@ Aynı kelimeler. Fark bağlaçtadır. Yedi kayıt için tek tercih yeter. Başka
 | cat-01-04-06 | tr | Bebek Kazak | Bebek Kazağı |
 | cat-17-01-06 | tr | Bebek Kazak | Bebek Kazağı |
 
-- Önerilen karar: Bekleme. İki kayıt aynı çift olduğu için tek tercih yeter.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: iki metin korundu. Açık kalan eksiklik: ifade farkı.
 - Etki: Almanca ad `Baby Kazak` değişmez. Kimlikler birleştirilmez.
 
 ### C6 — tekil üçüncü seviye farklar, 5 kayıt
@@ -164,13 +162,13 @@ Her satır ayrı anlam taşır.
 | cat-01-04-08 | tr | Bebek Mont | Bebek Montu | yok |
 | cat-01-05-05 | tr | Termal İçlik | Termal İç Giyim | yok |
 
-- Önerilen karar: Her satır `BEKLEMEDE`. Toplu taraf seçilmez.
-- Uygulanacak dosya, satır onaylanırsa: yalnız o kimlik ve tr.
+- Kullanıcı kararı: E ONAYLANDI, her satır ayrı, taraf seçilmesin. Uygulama sonucu: metinler korundu. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Beş satırın kelimeleri farklıdır. Dosyaya yazılmadı.
 - Etki: Diğer satırlar değişmez.
 
 ### C7 — birinci seviye, kategori başına karar
 
-89 satır, 33 kategori kimliği. Aynı kimliğin en, tr ve ar satırları aynı adlandırma tercihinin dillere yayılmış hâlidir. Karar kimlik bazında verilir. Bir kimliğin tercihi başka kimliğe uygulanmaz.
+89 satır, 33 kategori kimliği. Kullanıcı kararı E ONAYLANDI: taraf seçilmesin. Uygulama sonucu: satırlar korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı. Bir kimliğin satırları birlikte durur. Başka kimliğe uygulanmaz.
 
 `cat-25` emekli üst kategoridir. Buradaki üç satır onun birinci seviye etiket farkıdır. Altındaki 15 düğüm aktif kuyruğa eklenmez.
 
@@ -498,23 +496,23 @@ Bu kimliğin dil satırları birlikte değerlendirilir. Başka kategoriye uygula
 
 Her çift ayrı karardır. Aynı ad, aynı ürün anlamına gelmez. Otomatik birleştirme yok.
 
-| Ad | Kimlikler | Önerilen karar |
+| Ad | Kimlikler | Kullanıcı kararı |
 |---|---|---|
-| Arbeit Schuhe | cat-08-01, cat-15-06 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Babybekleidung | cat-01-04, cat-17-01 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Büro Möbel | cat-11-03, cat-28-01 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Filter | cat-05-02, cat-23-05 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Garten Möbel | cat-07-08, cat-11-04 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Haarpflege | cat-02-02, cat-44-01 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Koffer | cat-16-05, cat-32-01 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Puzzle | cat-18-04, cat-19-05 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Reise Taschen | cat-16-03, cat-32-02 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Sicherheit Kameras | cat-12-07, cat-31-01 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Spielzeug | cat-06-08, cat-17-05 | Kimlik ve ad aynı kalsın. Bekleme. |
-| Werkstatt Ausrüstung | cat-09-08, cat-30-03 | Kimlik ve ad aynı kalsın. Bekleme. |
+| Arbeit Schuhe | cat-08-01, cat-15-06 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Babybekleidung | cat-01-04, cat-17-01 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Büro Möbel | cat-11-03, cat-28-01 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Filter | cat-05-02, cat-23-05 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Garten Möbel | cat-07-08, cat-11-04 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Haarpflege | cat-02-02, cat-44-01 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Koffer | cat-16-05, cat-32-01 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Puzzle | cat-18-04, cat-19-05 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Reise Taschen | cat-16-03, cat-32-02 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Sicherheit Kameras | cat-12-07, cat-31-01 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Spielzeug | cat-06-08, cat-17-05 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
+| Werkstatt Ausrüstung | cat-09-08, cat-30-03 | F ONAYLANDI: kimlik ve ad korundu. Tekrar açık. |
 
-- Neden: Hangi kimliğin adının değişeceği ürün kararıdır. Mevcut tablo bunu çözmez.
-- Uygulanacak dosya, bir çift için ad kararı gelirse: `data/buzzard_categories.json` içindeki ilgili `name`. Bu belgede yazılmadı.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: ad dosyasına yazılmadı. Açık kalan eksiklik: tekrar.
+- Gerekçe: Hangi kimliğin adının değişeceği ayrıca seçilmeden yazılmaz.
 - Etki: Çeviri yuvaları ve diğer çiftler kendiliğinden değişmez.
 
 ## Korunanlar

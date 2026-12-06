@@ -2,15 +2,17 @@
 
 Hazırlandı 6 Aralık 2026, Europe/Berlin. Dal `cursor/phases-33-50-completion-c293`. HEAD `474bf7a4a9f5fd4d4c26a7afc8979f9f20e890e8`. PR #519 açık ve birleştirilmemiş.
 
-Kaynak: `docs/software-completion/C-01-bulk-human-decisions.md`. Satırlar o dosyadan alındı. Yeni tarama yapılmadı. Çeviri üretilmedi. Kategori metni değiştirilmedi. Karar uygulanmadı. `reviewed` yazılmadı. Onaylı 20 karar ve önceki 135 eşitleme değiştirilmedi.
+Kaynak: `docs/software-completion/C-01-bulk-human-decisions.md`. Satırlar o dosyadan alındı.
+
+Uygulama 6 Aralık 2026, Europe/Berlin. Kullanıcı A–H kararlarını onayladı. Uygulama yazmamaktır. Çeviri üretilmedi. Kategori metni değiştirilmedi. `reviewed` yazılmadı. Onaylı 20 karar (G) ve önceki 135 eşitleme (H) korundu. C-01 `VERIFIED_COMPLETE` değildir. Eksikler açıktır.
 
 Mevcut metin üretilmiş dosyadaki metindir. Alternatif metin katalogdaki metindir.
 
-## Onay metni — genel kararlar
+## Uygulama kaydı — genel kararlar
 
-Aşağıdaki beş madde birbirinden ayrıdır. Onay, yalnızca yazdığınız madde için geçerlidir. Onay, metin yazımı veya `reviewed` değildir. Bu belgede hiçbir madde uygulanmamıştır.
+Kullanıcı aşağıdaki kararları onayladı. Onay, metin yazımı veya `reviewed` değildir. Her madde kaydedildi. Etiket dosyasına yazılmadı.
 
-Onay cümleleri:
+Kaydedilen onay cümleleri:
 
 1. `E onaylıyorum. 8.466 eksik çeviri boş kalsın. Almanca kategori adı çeviri yazılmasın.`
 2. `F-ar onaylıyorum. 281 Arapça yuvadaki Latin veya Türkçe metin geçerli Arapça çeviri sayılmasın. Yerine metin yazılmasın.`
@@ -18,26 +20,29 @@ Onay cümleleri:
 4. `G onaylıyorum. 374 onaysız metin onaysız kalsın. Anlam onayı kayıt kayıt verilsin.`
 5. `D-koru onaylıyorum. 12 tekrarlanan Almanca ad ve kimlikleri şimdilik değişmesin.`
 
-| Kod | Kayıt | Önerilen karar | Gerekçe | Uygulama |
-|---|---|---|---|---|
-| E | 8.466 | Boş kalsın. Almanca ad çeviri sayılmasın. | Aynı kimlik ve dilde kaynak yok. | Yok |
-| F-ar | 281 | Geçerli Arapça çeviri sayılmasın. Yerine metin yazılmasın. | Yuva Arapça, metin Latin veya Türkçe. Aynı kimlik için Arapça kaynak yok. | Yok |
-| F-en | 188 | Geçerli İngilizce çeviri sayılmasın. Yerine metin yazılmasın. | Yuva İngilizce, metin Türkçe. Aynı kimlik için İngilizce kaynak yok. | Yok |
-| G | 374 | Onaysız kalsın. | Metin duruyor. Anlamlar farklı. Toplu anlam onayı yok. | Yok |
-| D | 12 | Ad ve kimlik şimdilik korunsun. | Aynı ad farklı kimliklerde. Birleştirme ürün kararıdır. | Yok |
+| Kod | Kayıt | Kullanıcı kararı | Kapsam | Uygulama sonucu | Açık kalan eksiklik | Gerekçe |
+|---|---|---|---|---|---|---|
+| A, önceki E | 8.466 | ONAYLANDI: boş kalsın | Eksik çeviri | Boş bırakıldı. Almanca ad yazılmadı. Tamamlanmış sayılmadı. | Çeviri yok | Aynı kimlik ve dilde kaynak yok. Almanca fallback çeviri değildir. |
+| B, önceki F-ar | 281 | ONAYLANDI: geçerli Arapça sayılmasın | Yanlış dil, ar | Metin değiştirilmedi. Yeni Arapça yazılmadı. | Yanlış dil açık | Latin veya Türkçe metin Arapça çeviri değildir. |
+| C, önceki F-en | 188 | ONAYLANDI: geçerli İngilizce sayılmasın | Yanlış dil, en | Metin değiştirilmedi. Yeni İngilizce yazılmadı. | Yanlış dil açık | Türkçe metin İngilizce çeviri değildir. |
+| D, önceki G | 374 | ONAYLANDI: onaysız kalsın | Mevcut metin | Metin korundu. reviewed yazılmadı. | Anlam onayı açık | Metin duruyor. Anlamlar farklıdır. |
+| E, C1–C7 | 113 | ONAYLANDI: taraf seçilmesin | İfade farkı | İki metin korundu. Eşitleme yapılmadı. | İfade farkı açık | İki metin de hedef dilde geçerlidir. |
+| F, önceki D-koru | 12 | ONAYLANDI: kimlik ve ad korunsun | Tekrarlanan Almanca ad | İki kimlik korundu. Ad değiştirilmedi. | Tekrar açık | Aynı ad iki kimliği birleştirmez. |
+| G | 20 | KORUNDU | Önceden onaylı çelişki | Metinler aynı bırakıldı. | Yok | Kullanıcı bu 20 kararı yeniden açmadı. |
+| H | 135 | KORUNDU | Önceki kaynak eşitlemesi | Eşitlenmiş satırlar aynı bırakıldı. | Yok | Bu işlem o satırları geri almaz. |
 
 ## C1–C7
 
-113 satırın tamamı aşağıdadır. Önerilen tercih her grupta taraf seçmemektir. İki metin de hedef dilde geçerlidir. Hub etiketinin üretilmiş metinle aynı olması katalog metnini elemez. Runtime katalogu önce okur. Bu belgede katalog da üretilmiş dosya da değiştirilmedi.
+113 satırın tamamı aşağıdadır. Kullanıcı kararı E: taraf seçilmesin. Uygulama sonucu: mevcut metin ve alternatif metin korundu. Katalog ile üretilmiş dosya eşitlenmedi. Açık kalan eksiklik: ifade farkı. Hub etiketinin üretilmiş metinle aynı olması katalog metnini elemez. Runtime katalogu önce okur.
 
 Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 
 ### C1 — yalnız `&` ve `ve`
 
 - Kayıt sayısı: 7
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Yedi kayıtta kelimeler aynıdır. Fark yalnız `&` ve `ve` bağlacındadır. İkisi de Türkçedir. Önceki 20 onay bu kimlikleri kapsamaz.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Yedi kayıtta kelimeler aynıdır. Fark yalnız `&` ve `ve` bağlacındadır. İkisi de Türkçedir. Önceki 20 onay bu kimlikleri kapsamaz.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin |
 | --- | --- | --- | --- |
@@ -52,9 +57,9 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 ### C2 — İngilizce Jean / Jeans
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Üç kimlikte mevcut metin `Jean`, alternatif `Jeans`. Almanca düğüm adı da `Jean`. İkisi de etiket olarak duruyor. Türkçe satırlar C3’tedir ve bu tercihle değişmez.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Üç kimlikte mevcut metin `Jean`, alternatif `Jeans`. Almanca düğüm adı da `Jean`. İkisi de etiket olarak duruyor. Türkçe satırlar C3’tedir ve bu tercihle değişmez.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin |
 | --- | --- | --- | --- |
@@ -65,9 +70,9 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 ### C3 — Türkçe Jean / Kot Pantolon
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Üç kimlikte mevcut metin `Jean`, alternatif `Kot Pantolon`. İkisi de Türkçedir ve farklı kelimelerdir. İngilizce C2 bu tercihle değişmez.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Üç kimlikte mevcut metin `Jean`, alternatif `Kot Pantolon`. İkisi de Türkçedir ve farklı kelimelerdir. İngilizce C2 bu tercihle değişmez.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin |
 | --- | --- | --- | --- |
@@ -78,9 +83,9 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 ### C4 — Aksesuarlar / Aksesuar
 
 - Kayıt sayısı: 4
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Dört kimlikte aynı çift vardır. Mevcut metin çoğul, alternatif tekildir. Anlam farkı bu tercihin içindedir. Başka dile uygulanmaz.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Dört kimlikte aynı çift vardır. Mevcut metin çoğul, alternatif tekildir. Anlam farkı bu tercihin içindedir. Başka dile uygulanmaz.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin |
 | --- | --- | --- | --- |
@@ -92,9 +97,9 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 ### C5 — Bebek Kazak / Bebek Kazağı
 
 - Kayıt sayısı: 2
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: İki kimlikte aynı çifttir. Fark çekim ekidir. Kimlikler birleştirilmez. Almanca ad değişmez.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: İki kimlikte aynı çifttir. Fark çekim ekidir. Kimlikler birleştirilmez. Almanca ad değişmez.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin |
 | --- | --- | --- | --- |
@@ -104,9 +109,9 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 ### C6 — tekil üçüncü seviye farklar
 
 - Kayıt sayısı: 5
-- Önerilen tercih: Her satır ayrı kalsın. Taraf seçilmesin.
-- Tercihin gerekçesi: Beş satırın kelimeleri birbirinden farklıdır. Bir satırın tercihi diğerine uygulanmaz.
-- Durum: BEKLEMEDE. Uygulanmadı.
+- Kullanıcı kararı: E ONAYLANDI, her satır ayrı kalsın, taraf seçilmesin. Uygulama sonucu: metinler korundu. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Beş satırın kelimeleri birbirinden farklıdır. Bir satırın tercihi diğerine uygulanmaz.
+- Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -120,17 +125,17 @@ Onaylı 20 karardaki `ve` yazımı C1’e kendiliğinden uygulanmaz.
 
 Her kategori kimliği ayrı karardır. Aynı kimliğin dil satırları birlikte gösterilir. Bir kimliğin tercihi başka kimliğe uygulanmaz.
 
-Önerilen tercih, 33 kimliğin hepsinde aynıdır: taraf seçilmesin. Gerekçe: üretilmiş metin ve katalog metni hedef dilde geçerlidir ve farklı anlam veya kapsam taşır.
+Kullanıcı kararı, 33 kimliğin hepsinde E ONAYLANDI: taraf seçilmesin. Gerekçe: üretilmiş metin ve katalog metni hedef dilde geçerlidir ve farklı anlam veya kapsam taşır. Uygulama sonucu: 89 satır korundu. Açık kalan eksiklik: ifade farkı.
 
 `cat-25` emekli üst kategoridir. Aşağıdaki üç satır onun birinci seviye etiket farkıdır. Altındaki 15 düğüm aktif kuyruğa eklenmez.
 
-Durum: BEKLEMEDE. Uygulanmadı.
+Durum: karar kaydedildi. Metin yazılmadı. Eksiklik açık. Tamamlanmış veya çevrilmiş değildir.
 
 #### cat-02
 
 - Kayıt sayısı: 1
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -139,8 +144,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-03
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -151,8 +156,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-04
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -163,8 +168,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-06
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -175,8 +180,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-07
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -187,8 +192,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-08
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -199,8 +204,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-09
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -211,8 +216,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-10
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -223,8 +228,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-11
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -235,8 +240,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-12
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -247,8 +252,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-16
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -259,8 +264,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-17
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -271,8 +276,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-18
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -283,8 +288,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-19
 
 - Kayıt sayısı: 1
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -293,8 +298,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-20
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -305,8 +310,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-21
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -317,8 +322,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-22
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -329,8 +334,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-24
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -341,8 +346,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-25
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -353,8 +358,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-28
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -365,8 +370,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-30
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -377,8 +382,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-31
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -389,8 +394,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-32
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -401,8 +406,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-33
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -413,8 +418,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-34
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -425,8 +430,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-35
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -437,8 +442,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-36
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -449,8 +454,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-37
 
 - Kayıt sayısı: 1
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -459,8 +464,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-38
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -471,8 +476,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-40
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -483,8 +488,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-41
 
 - Kayıt sayısı: 3
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -495,8 +500,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-44
 
 - Kayıt sayısı: 1
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -505,8 +510,8 @@ Durum: BEKLEMEDE. Uygulanmadı.
 #### cat-45
 
 - Kayıt sayısı: 1
-- Önerilen tercih: Taraf seçilmesin. Bekleme.
-- Tercihin gerekçesi: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
+- Kullanıcı kararı: E ONAYLANDI, taraf seçilmesin. Uygulama sonucu: metinler korundu, eşitleme yapılmadı. Açık kalan eksiklik: ifade farkı.
+- Gerekçe: Bu kimliğin dil satırları aynı adlandırma farkının çevirileridir. Başka kategori kimliğine uygulanmaz.
 
 | Kategori kimliği | Dil | Mevcut metin | Alternatif metin | Hub |
 | --- | --- | --- | --- | --- |
@@ -514,9 +519,9 @@ Durum: BEKLEMEDE. Uygulanmadı.
 
 ## Almanca ad tekrarları — 12
 
-Önerilen karar, on iki adın hepsi için: kimlik ve ad değişmesin. Bu öneri uygulanmadı. Onay cümlesi yukarıdaki `D-koru` maddesidir. Bir çifti ayırmak isterseniz çiftin adını ayrıca yazın.
+Kullanıcı kararı F, önceki `D-koru`: on iki adın hepsi için kimlik ve ad değişmesin. Bu koruma kaydedildi. Ad dosyasına yazılmadı. Bir çifti ayırmak sonraki insan kararıdır.
 
-Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
+Mevcut durum: kimlik ve ad duruyor. Tekrar açık. Tamamlanmış değildir.
 
 ### 1. Babybekleidung
 
@@ -525,9 +530,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Babybekleidung
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 2. Haarpflege
 
@@ -536,9 +541,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Haarpflege
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 3. Filter
 
@@ -547,9 +552,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Filter
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 4. Spielzeug
 
@@ -558,9 +563,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Spielzeug
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 5. Garten Möbel
 
@@ -569,9 +574,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Garten Möbel
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 6. Arbeit Schuhe
 
@@ -580,9 +585,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Arbeit Schuhe
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 7. Werkstatt Ausrüstung
 
@@ -591,9 +596,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Werkstatt Ausrüstung
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 8. Büro Möbel
 
@@ -602,9 +607,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Büro Möbel
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 9. Sicherheit Kameras
 
@@ -613,9 +618,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Sicherheit Kameras
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 10. Reise Taschen
 
@@ -624,9 +629,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Reise Taschen
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 11. Koffer
 
@@ -635,9 +640,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Koffer
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ### 12. Puzzle
 
@@ -646,9 +651,9 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 - Mevcut ad: Puzzle
 - Alternatif: yok
 - Kayıt sayısı: 1 çift, 2 kimlik
-- Mevcut durum: BEKLEMEDE. İki kimlik aynı Almanca adı taşıyor. Birleştirilmedi.
-- Önerilen tercih: Kimlik ve ad değişmesin.
-- Tercihin gerekçesi: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
+- Kullanıcı kararı: F ONAYLANDI, kimlik ve ad korunsun. Uygulama sonucu: iki kimlik ve ad duruyor. Açık kalan eksiklik: tekrar.
+- Gerekçe: Aynı ad iki kimliği birleştirmez.
+- Gerekçe: Aynı ad, iki kimliğin aynı ürün olduğu anlamına gelmez. Hangi adın değişeceği ayrıca seçilmeden yazılmaz.
 
 ## Sayılar
 
@@ -667,6 +672,16 @@ Mevcut durum: karar tablosunda BEKLEMEDE. Kimlik ve ad değiştirilmedi.
 | F-ar | 281 |
 | F-en | 188 |
 | G | 374 |
+
+## C-01 durum ayrımı
+
+- İnsan kararları: onaylandı ve kaydedildi. A–F yazmama kararları ile G ve H korumaları bu dosyadadır.
+- Teknik doğruluk: etiket dosyaları bu kayıtla değişmedi. İlgili testler ayrıca çalıştırılır.
+- Çeviri eksikleri: açık. 8.466.
+- Yanlış dil kayıtları: açık. 469. Bunların 281’i Arapça yuvada, 188’i İngilizce yuvadadır.
+- İnsan kararı bekleyen ifade farkları: açık. 113.
+- Tekrarlanan Almanca adlar: açık. 12.
+- C-01 `VERIFIED_COMPLETE` değildir. Kararların kaydı çeviriyi bitirmez.
 
 ## Korunanlar
 

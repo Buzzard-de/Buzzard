@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const { createWorkforce } = require("../index");
 const { assertTestPath } = require("../catalogWriter");
+const { attachAutonomy } = require("./autonomyBridge");
 
 function readJson(file, fallback) {
   if (!fs.existsSync(file)) return fallback;
@@ -14,7 +15,15 @@ function sleep(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
-function createRunner({ home, crashAfterCompletions = 0, holdMs = 0, idlePolls = 0, idlePollMs = 0, deadlineAt = null } = {}) {
+function createRunner({
+  home,
+  crashAfterCompletions = 0,
+  holdMs = 0,
+  idlePolls = 0,
+  idlePollMs = 0,
+  deadlineAt = null,
+  autonomy = false,
+} = {}) {
   const root = path.resolve(home || "");
   const queuePath = path.join(root, "queue.json");
   const gate = assertTestPath(queuePath);
@@ -43,6 +52,7 @@ function createRunner({ home, crashAfterCompletions = 0, holdMs = 0, idlePolls =
     state: "PENDING",
     code: null,
   }));
+  const autonomyBridge = attachAutonomy(root, autonomy === true);
   const events = [];
 
   function journal(event) {
@@ -223,6 +233,25 @@ function createRunner({ home, crashAfterCompletions = 0, holdMs = 0, idlePolls =
       if (pastDeadline()) return stopForDeadline();
       loadNewTasks();
       if (finished()) {
+        const bridged = autonomyBridge.tick();
+        if (bridged.code === "TICK") {
+          journal({
+            event: "AUTONOMY_STEP",
+            taskId: bridged.taskId,
+            qa: bridged.qa?.status || null,
+            code: bridged.qa?.code || null,
+            stopped: bridged.stopped === true,
+            catalogWrite: false,
+            commercialStarted: false,
+          });
+          heartbeat("AUTONOMY");
+          continue;
+        }
+        if (bridged.code === "RESOURCE_WAIT" || bridged.code === "CAPACITY") {
+          journal({ event: bridged.code, catalogWrite: false, commercialStarted: false });
+          heartbeat(bridged.code);
+          break;
+        }
         let extended = false;
         for (let poll = 0; poll < idlePolls; poll += 1) {
           if (pastDeadline()) return stopForDeadline();

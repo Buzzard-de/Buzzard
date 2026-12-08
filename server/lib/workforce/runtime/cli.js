@@ -46,6 +46,7 @@ if (command === "supervise") {
     idlePolls: Number(process.env.IDLE_POLLS || 0),
     idlePollMs: Number(process.env.IDLE_POLL_MS || 0),
     deadlineAt: Number.isFinite(deadlineAt) ? deadlineAt : null,
+    autonomy: process.env.BUZZARD_AUTONOMY === "1",
   });
 
   if (!runner.ok) {

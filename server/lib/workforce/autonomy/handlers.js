@@ -19,13 +19,34 @@ function verifyLine(home, taskId) {
   return { name: `unit:side-effect:${taskId}`, passed: child.status === 0 };
 }
 
+function moduleFile(home, taskId) {
+  const safe = String(taskId).replace(/[^a-z0-9-]/gi, "");
+  if (!safe) return null;
+  return path.join(home, "src", `${safe}.js`);
+}
+
+function verifyModule(file, taskId) {
+  const child = spawnSync(process.execPath, [
+    "-e",
+    "const loaded=require(process.argv[1]); process.exit(loaded.id===process.argv[2]?0:1);",
+    file,
+    taskId,
+  ], { encoding: "utf8" });
+  return { name: `unit:module:${taskId}`, passed: child.status === 0 };
+}
+
 function work(task, { home }) {
   fs.appendFileSync(workLog(home), `${task.id}\n`);
-  return {
-    ok: true,
-    files: ["work.log"],
-    tests: [verifyLine(home, task.id)],
-  };
+  const file = moduleFile(home, task.id);
+  const files = ["work.log"];
+  const tests = [verifyLine(home, task.id)];
+  if (file) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `"use strict";\nmodule.exports = { id: ${JSON.stringify(task.id)} };\n`);
+    files.push(path.relative(home, file));
+    tests.push(verifyModule(file, task.id));
+  }
+  return { ok: true, files, tests };
 }
 
 function defect() {

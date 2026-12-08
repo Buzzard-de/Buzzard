@@ -7,6 +7,7 @@ const forbidden = new Set(FORBIDDEN_GRANTS);
 
 function createAgentFactory({ security, maxDefined = 500, maxConcurrent = 6 }) {
   const agents = [];
+  const busy = new Set();
 
   function create(caller, spec) {
     const auth = security.authorize(caller, "agent.create");
@@ -86,7 +87,26 @@ function createAgentFactory({ security, maxDefined = 500, maxConcurrent = 6 }) {
     return { ok: true, previous: current, agent: created.agent };
   }
 
-  function recordResult(agentId, outcome) {
+  function assign({ specialty, department, taskKind, permissions = ["task.execute"] } = {}) {
+  if (busy.size >= maxConcurrent) return { ok: false, code: "CAPACITY", maxConcurrent, busy: busy.size };
+  const agent = list({ specialty, activeOnly: true }).find((item) => {
+    if (busy.has(item.id)) return false;
+    if (department && item.department !== department) return false;
+    if (!permissions.every((permission) => item.permissions.includes(permission))) return false;
+    if (item.permissions.includes("qa.review") && item.department === department) return false;
+    return true;
+  });
+  if (!agent) return { ok: false, code: "NO_AGENT", taskKind: taskKind || null };
+  busy.add(agent.id);
+  return { ok: true, agent: { ...agent, kind: "agent" }, taskKind: taskKind || null, busy: busy.size };
+}
+
+function release(agentId) {
+  const held = busy.delete(agentId);
+  return { ok: held, code: held ? "RELEASED" : "NOT_HELD", busy: busy.size };
+}
+
+function recordResult(agentId, outcome) {
     const agent = agents.find((item) => item.id === agentId);
     if (!agent) return { ok: false, code: "UNKNOWN_AGENT" };
     if (outcome === "completed") agent.performance.completed += 1;
@@ -104,6 +124,8 @@ function createAgentFactory({ security, maxDefined = 500, maxConcurrent = 6 }) {
     create,
     list,
     pick,
+    assign,
+    release,
     setActive,
     replace,
     recordResult,
@@ -111,6 +133,7 @@ function createAgentFactory({ security, maxDefined = 500, maxConcurrent = 6 }) {
     maxDefined,
     maxConcurrent,
     definedCount: () => agents.length,
+    busyCount: () => busy.size,
   };
 }
 

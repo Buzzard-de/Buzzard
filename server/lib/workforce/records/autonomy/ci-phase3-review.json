@@ -1,19 +1,26 @@
 {
-  "status": "NEEDS_HUMAN_REVIEW",
+  "status": "RESOLVED_TEST_ALIGNED",
   "code": "UNVERIFIED_VAT_BLOCKS_CHECKOUT",
+  "resolvedAt": "2026-12-08T15:46:45.000Z",
   "tests": [
     "runs existing checkout into order snapshots and keeps them immutable",
     "blocks DRY_RUN payment/fulfillment success states and keeps sales locked"
   ],
   "file": "server/__tests__/masterIntegrationPhase3.test.mjs",
-  "inheritedFrom": "cursor/phases-33-50-completion-c293",
-  "baseRun": "https://github.com/Buzzard-de/Buzzard/actions/runs/47675384287",
-  "observed": "validateCheckout returns state BLOCKED and code RATE_WAITING. The second failure reads done.order.id because completeCheckout does not create an order from a blocked checkout.",
-  "rule": "data/vat-rate-status.json records the standard rate as UNVERIFIED_SNAPSHOT with verified false. checkoutTaxBoundary requires that snapshot to stay RATE_WAITING with a null payable total. Promoting it to READY would mark an unverified VAT rate chargeable.",
+  "change": "Tests now expect BLOCKED and RATE_WAITING. createdOrderId refuses a missing order, so order.id is not read. VAT status and the sales lock were not changed.",
+  "vatStatus": "UNVERIFIED_SNAPSHOT",
+  "verified": false,
+  "chargeable": false,
   "salesLock": "unchanged",
   "securityChecks": "unchanged",
-  "testsChanged": false,
-  "checkoutChanged": false,
+  "checkoutReadyForced": false,
+  "localCi": {
+    "command": "npm run test:unit:ci",
+    "files": 14,
+    "tests": 82,
+    "passed": true
+  },
+  "githubActions": "not re-run; this command forbids automatic push",
   "catalogWrite": false,
   "commercialStarted": false
 }

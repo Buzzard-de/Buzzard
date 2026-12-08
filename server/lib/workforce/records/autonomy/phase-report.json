@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-12-08T15:50:50.000Z",
+  "branch": "cursor/autonomous-dev-system-c293",
+  "headCommit": "c175d2ee177a804b0ca391d97e37199b691305d4",
+  "ciFixOnHeadCommit": false,
+  "ciFixInWorkingTree": true,
+  "localUnitCi": {
+    "command": "npm run test:unit:ci",
+    "when": "2026-12-08T15:46:45.000Z",
+    "tree": "uncommitted working tree, not head c175d2ee",
+    "files": 14,
+    "tests": 82,
+    "passed": true
+  },
+  "githubActions": {
+    "run": "https://github.com/Buzzard-de/Buzzard/actions/runs/48094243521",
+    "commit": "c175d2ee177a804b0ca391d97e37199b691305d4",
+    "conclusion": "failure",
+    "rerun": false,
+    "reason": "commit and push are not authorized"
+  },
+  "liveProcesses": {
+    "shell": 2113478,
+    "watchdog": 2113730,
+    "runner": 2118777,
+    "restarted": false
+  },
+  "liveSnapshot": "server/lib/workforce/records/autonomy/live-snapshot",
+  "liveRestore": "LIVE_HOME_LOCKED",
+  "seoSchema": {
+    "file": "server/lib/buzzardNative/core/specialists/seoEngine.js",
+    "test": "server/__tests__/seoSchemaDraft.test.mjs",
+    "result": "2 passed",
+    "chargeable": false,
+    "livePublish": false
+  },
+  "areasNotChanged": [
+    "product engine",
+    "category engine",
+    "supplier purchase",
+    "price collection",
+    "stock purchase",
+    "customer mailbox",
+    "customs bridge",
+    "multilingual UI",
+    "security gates",
+    "tablet layout",
+    "reporting"
+  ],
+  "developmentIdleAreas": "DEVELOPMENT_IDLE",
+  "catalogWrite": false,
+  "commercialStarted": false,
+  "pushed": false
+}

@@ -81,9 +81,10 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     return { ok: true, duplicate: false, task };
   }
 
-  function lease({ agentId, now = Date.now(), ttlMs = 30_000 } = {}) {
+  function lease({ agentId, taskId = null, now = Date.now(), ttlMs = 30_000 } = {}) {
     if (runningCount() >= maxConcurrent) return { ok: false, code: "CAPACITY" };
     const next = [...tasks.values()].find((task) => {
+      if (taskId && task.id !== taskId) return false;
       if (task.state !== "QUEUED") return false;
       if (task.assignee && task.assignee !== agentId) return false;
       if (!dependenciesReady(task)) return false;

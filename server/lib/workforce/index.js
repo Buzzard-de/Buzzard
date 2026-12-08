@@ -18,7 +18,7 @@ const { productionWrite } = require("./catalogWriter");
 const HUMAN = { id: "human_operator", kind: "human" };
 
 const SEED_AGENTS = [
-  { id: "translator_1", specialty: "translation", department: "translation", permissions: ["task.execute", "translation.propose", "memory.write", "memory.read"], scopes: ["translation.glossary"] },
+  { id: "translator_1", specialty: "translation", department: "translation", permissions: ["task.execute", "translation.propose", "memory.write", "memory.read"], scopes: ["translation.glossary", "department.chain"] },
   { id: "grammar_1", specialty: "grammar", department: "translation", permissions: ["task.execute", "translation.review"], scopes: ["translation.glossary"] },
   { id: "meaning_1", specialty: "meaning", department: "translation", permissions: ["task.execute", "translation.review"], scopes: ["translation.glossary"] },
   { id: "local_1", specialty: "local", department: "translation", permissions: ["task.execute", "translation.review"], scopes: ["translation.glossary"] },
@@ -58,8 +58,8 @@ function createWorkforce(options = {}) {
       id: `${department.id}_profile`,
       specialty: department.specialty,
       department: department.id,
-      permissions: ["task.execute"],
-      scopes: [`${department.id}.read`],
+      permissions: ["task.execute", "memory.read"],
+      scopes: [`${department.id}.read`, "department.chain"],
     });
   }
 

@@ -55,7 +55,7 @@ describe("autonomous development", () => {
     expect(audit.failed).toEqual([{ id: "d8-translation-gate", code: "MODEL_NOT_INSTALLED" }]);
     expect(audit.modelInstall).toBe("BLOCKED_EXTERNAL_DEPENDENCY");
     expect(audit.repeats).toEqual([]);
-    expect(ROLES).toHaveLength(17);
+    expect(ROLES).toHaveLength(18);
     expect(MAX_CONCURRENT).toBe(6);
     expect(grant("dev_worker", "catalog.write").code).toBe("GRANT_FORBIDDEN");
     expect(grant("dev_worker", "qa.review").code).toBe("SELF_ESCALATION_DENIED");

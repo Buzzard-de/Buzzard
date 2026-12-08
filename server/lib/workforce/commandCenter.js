@@ -1,9 +1,14 @@
 "use strict";
 
 const { chain, evaluate } = require("./translation/quality");
+const path = require("path");
+const { createOrchestratedChain, scanDepartmentGaps } = require("./departments/orchestratedChain");
+const { createArmyDesk } = require("./armies");
 
 function createCommandCenter({ security, queue, factory, departments, approval, languages, reviewQueues, registry, memory }) {
   const log = [];
+  const orchestrated = createOrchestratedChain({ security, queue, factory, memory });
+  const armies = createArmyDesk({ security, queue, factory, memory, root: path.resolve(__dirname, "../../..") });
 
   function note(event) {
     log.push({ at: new Date().toISOString(), ...event });
@@ -156,7 +161,42 @@ function createCommandCenter({ security, queue, factory, departments, approval, 
     };
   }
 
-  return { submit, work, reassign, handoff, propose, audit, compare, log };
+  function runChain(caller, input) {
+    const result = orchestrated.run(caller, input);
+    note({ type: "CHAIN_FINISHED", code: result.code });
+    return result;
+  }
+
+  function continueArmies(caller, input) {
+    const result = armies.continueCampaign(caller, input);
+    note({ type: "ARMY_CONTINUED", code: result.code, created: Array.isArray(result.created) ? result.created.length : 0 });
+    return result;
+  }
+
+  function advanceArmies(caller, input) {
+    const result = armies.advance(caller, input);
+    note({ type: "ARMY_ADVANCED", code: result.code, created: Array.isArray(result.created) ? result.created.length : 0 });
+    return result;
+  }
+
+  function runArmies(caller, input) {
+    const result = armies.run(caller, input);
+    note({
+      type: "ARMY_REPORT",
+      completed: Array.isArray(result.completed) ? result.completed.length : 0,
+      expert: Array.isArray(result.expert) ? result.expert.length : 0,
+      peak: result.peakConcurrent || 0,
+    });
+    return result;
+  }
+
+  function scanGaps(caller, gaps) {
+    const result = scanDepartmentGaps({ security, queue }, caller, gaps);
+    note({ type: "GAPS_SCANNED", created: result.created ? result.created.length : 0 });
+    return result;
+  }
+
+  return { submit, work, reassign, handoff, propose, audit, compare, runChain, runArmies, advanceArmies, continueArmies, scanGaps, log };
 }
 
 module.exports = { createCommandCenter };

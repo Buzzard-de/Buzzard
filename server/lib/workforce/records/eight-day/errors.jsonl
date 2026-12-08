@@ -1,3 +1,4 @@
 {"at":"2026-12-07T20:03:56.338Z","pid":2113737,"code":null,"signal":"SIGKILL","crashNumber":1,"backoffMs":1000}
 {"at":"2026-12-08T07:00:17.506Z","pid":2113867,"code":null,"signal":"SIGKILL","crashNumber":2,"backoffMs":2000}
 {"at":"2026-12-08T14:59:15.128Z","pid":2115771,"code":null,"signal":"SIGKILL","crashNumber":3,"backoffMs":4000}
+{"at":"2026-12-08T19:30:56.827Z","pid":2118777,"code":null,"signal":"SIGKILL","crashNumber":4,"backoffMs":8000}

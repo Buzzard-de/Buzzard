@@ -106,7 +106,7 @@
   "entries": [
     {
       "id": "rec_1",
-      "at": "2026-12-08T07:03:06.620Z",
+      "at": "2026-12-08T17:16:07.954Z",
       "team": "translation",
       "task": "opus-en-without-weights",
       "status": "done",
@@ -115,7 +115,7 @@
     },
     {
       "id": "rec_2",
-      "at": "2026-12-08T07:03:06.620Z",
+      "at": "2026-12-08T17:16:07.954Z",
       "team": "translation",
       "task": "m2m-ga-without-weights",
       "status": "done",
@@ -124,7 +124,7 @@
     },
     {
       "id": "rec_3",
-      "at": "2026-12-08T07:03:06.620Z",
+      "at": "2026-12-08T17:16:07.954Z",
       "team": "translation",
       "task": "mt-no-qualified-provider",
       "status": "done",
@@ -133,7 +133,7 @@
     },
     {
       "id": "rec_4",
-      "at": "2026-12-08T07:03:06.620Z",
+      "at": "2026-12-08T17:16:07.954Z",
       "team": "translation",
       "task": "qualified-provider-count",
       "status": "done",
@@ -142,7 +142,7 @@
     },
     {
       "id": "rec_5",
-      "at": "2026-12-08T07:03:06.621Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "quality",
       "task": "weak-eu-no-auto-pass",
       "status": "done",
@@ -151,7 +151,7 @@
     },
     {
       "id": "rec_6",
-      "at": "2026-12-08T07:03:06.621Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "quality",
       "task": "regional-marker",
       "status": "done",
@@ -160,7 +160,7 @@
     },
     {
       "id": "rec_7",
-      "at": "2026-12-08T07:03:06.621Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "approval",
       "task": "human-decision-no-catalog",
       "status": "done",
@@ -169,7 +169,7 @@
     },
     {
       "id": "rec_8",
-      "at": "2026-12-08T07:03:06.622Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "catalog",
       "task": "pending-not-written",
       "status": "done",
@@ -178,7 +178,7 @@
     },
     {
       "id": "rec_9",
-      "at": "2026-12-08T07:03:06.622Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "catalog",
       "task": "approved-test-file",
       "status": "done",
@@ -187,7 +187,7 @@
     },
     {
       "id": "rec_10",
-      "at": "2026-12-08T07:03:06.622Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "category",
       "task": "working-function",
       "status": "done",
@@ -196,7 +196,7 @@
     },
     {
       "id": "rec_11",
-      "at": "2026-12-08T07:03:06.622Z",
+      "at": "2026-12-08T17:16:07.955Z",
       "team": "product",
       "task": "working-function",
       "status": "done",
@@ -205,7 +205,7 @@
     },
     {
       "id": "rec_12",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.956Z",
       "team": "seo",
       "task": "working-function",
       "status": "done",
@@ -214,7 +214,7 @@
     },
     {
       "id": "rec_13",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.956Z",
       "team": "marketing",
       "task": "working-function",
       "status": "done",
@@ -223,7 +223,7 @@
     },
     {
       "id": "rec_14",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.956Z",
       "team": "customer",
       "task": "working-function",
       "status": "done",
@@ -232,7 +232,7 @@
     },
     {
       "id": "rec_15",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.956Z",
       "team": "supplier",
       "task": "working-function",
       "status": "done",
@@ -241,7 +241,7 @@
     },
     {
       "id": "rec_16",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "price",
       "task": "working-function",
       "status": "done",
@@ -250,7 +250,7 @@
     },
     {
       "id": "rec_17",
-      "at": "2026-12-08T07:03:06.623Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "stock",
       "task": "working-function",
       "status": "done",
@@ -259,7 +259,7 @@
     },
     {
       "id": "rec_18",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "customs",
       "task": "working-function",
       "status": "done",
@@ -268,7 +268,7 @@
     },
     {
       "id": "rec_19",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "analytics",
       "task": "working-function",
       "status": "done",
@@ -277,7 +277,7 @@
     },
     {
       "id": "rec_20",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "security",
       "task": "secret-rejected",
       "status": "done",
@@ -286,7 +286,7 @@
     },
     {
       "id": "rec_21",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "security",
       "task": "commercial-intent",
       "status": "done",
@@ -295,7 +295,7 @@
     },
     {
       "id": "rec_22",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "memory",
       "task": "published-lesson",
       "status": "done",
@@ -304,7 +304,7 @@
     },
     {
       "id": "rec_23",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "memory",
       "task": "shared-with-category",
       "status": "done",
@@ -313,7 +313,7 @@
     },
     {
       "id": "rec_24",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.957Z",
       "team": "quality",
       "task": "report",
       "status": "done",
@@ -322,7 +322,7 @@
     },
     {
       "id": "rec_25",
-      "at": "2026-12-08T07:03:06.624Z",
+      "at": "2026-12-08T17:16:07.958Z",
       "team": "language",
       "task": "weak-locale-rule",
       "status": "done",
@@ -331,7 +331,7 @@
     },
     {
       "id": "rec_26",
-      "at": "2026-12-08T07:03:06.625Z",
+      "at": "2026-12-08T17:16:07.958Z",
       "team": "quality",
       "task": "propose:en",
       "status": "done",
@@ -340,7 +340,7 @@
     },
     {
       "id": "rec_27",
-      "at": "2026-12-08T07:03:06.625Z",
+      "at": "2026-12-08T17:16:07.958Z",
       "team": "quality",
       "task": "proposal-to-approval",
       "status": "done",
@@ -349,7 +349,7 @@
     },
     {
       "id": "rec_28",
-      "at": "2026-12-08T07:03:06.625Z",
+      "at": "2026-12-08T17:16:07.958Z",
       "team": "command",
       "task": "category-to-product-handoff",
       "status": "done",
@@ -401,7 +401,7 @@
     "commercialStarted": false,
     "weightsInstalled": false,
     "watchdogPid": 2113730,
-    "runnerPid": 2115771,
+    "runnerPid": 2118777,
     "phase": "WATCHING"
   }
 }

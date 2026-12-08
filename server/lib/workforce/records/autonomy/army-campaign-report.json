@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-08T17:38:19.654Z",
+  "zone": "Europe/Berlin",
+  "isolatedFromLiveRunner": true,
+  "secondOrchestrator": false,
+  "translation": {
+    "guard": {
+      "ok": true,
+      "code": "TRANSLATION_GUARD_PASS",
+      "qa": "PASS",
+      "security": "ESAT_PASS",
+      "catalogWrite": false
+    },
+    "keptQueue": "QUEUED",
+    "catalogWrite": false,
+    "approvedTextRewritten": false
+  },
+  "advance": {
+    "code": "ARMY_ADVANCED",
+    "ok": true,
+    "created": [
+      "product",
+      "supplier",
+      "price",
+      "stock",
+      "order",
+      "finance",
+      "logistics",
+      "customs",
+      "customer",
+      "marketing",
+      "security",
+      "website"
+    ],
+    "peakConcurrent": 6,
+    "busyAfter": 0,
+    "stepCodes": [
+      {
+        "army": "product",
+        "code": "TECDOC_ARTICLE_SANDBOX",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "supplier",
+        "code": "SUPPLIER_FEED_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "price",
+        "code": "VAT_UNVERIFIED",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "stock",
+        "code": "STOCK_SYNC_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "order",
+        "code": "ORDER_SIMULATION",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "finance",
+        "code": "JOURNAL_SIMULATION",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "logistics",
+        "code": "RETURN_PLAN",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "customs",
+        "code": "VAT_UNVERIFIED",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "customer",
+        "code": "SERVICE_CASE_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "marketing",
+        "code": "PRODUCT_COPY_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "security",
+        "code": "ANOMALY_CLEAR",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      },
+      {
+        "army": "website",
+        "code": "TABLET_LAYOUT_READY",
+        "qa": "PASS",
+        "security": "ESAT_PASS"
+      }
+    ],
+    "expert": []
+  },
+  "rescan": {
+    "code": "SCAN_IDLE",
+    "created": [],
+    "rescanCreated": []
+  },
+  "locks": {
+    "hashes": {
+      "lib/categories/translations/catalog-locale.json": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+      "docs/software-completion/C-01-human-label-review.json": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+      "data/vat-rate-status.json": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+    },
+    "hashesMatchPreviousReport": true,
+    "commercial": "closed",
+    "liveCutover": false
+  },
+  "tests": {
+    "armyDesk": "7 passed",
+    "departmentChainPhase3OrchestratorAuthority": "23 passed",
+    "unitCi": "82 passed",
+    "workforceSample": "39 passed",
+    "failed": []
+  },
+  "files": [
+    "server/lib/workforce/armies/campaign.js",
+    "server/lib/workforce/armies.js",
+    "server/lib/workforce/commandCenter.js",
+    "server/lib/workforce/departments/supplierIntake.js",
+    "styles/storefront-responsive.css",
+    "server/__tests__/armyDesk.test.mjs"
+  ]
+}

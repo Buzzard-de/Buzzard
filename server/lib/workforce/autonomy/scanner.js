@@ -29,6 +29,10 @@ function planGaps(gaps, hasId) {
       priority: Number.isFinite(gap.priority) ? gap.priority : 0,
       dependsOn: gap.dependsOn || [],
       code: gap.code || null,
+      acceptance: gap.acceptance || null,
+      testPlan: gap.testPlan || null,
+      risk: gap.risk || "low",
+      owner: gap.owner || null,
     };
     if (isHumanGap(gap)) human.push({ ...task, status: "NEEDS_HUMAN_REVIEW", code: gap.code || "NEEDS_HUMAN_REVIEW" });
     else created.push({ ...task, status: "READY", attempts: 0 });

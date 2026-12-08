@@ -9,6 +9,7 @@ const ROLES = Object.freeze([
   { id: "category", title: "Category AI", permissions: ["task.execute"] },
   { id: "product", title: "Product AI", permissions: ["task.execute"] },
   { id: "translation", title: "Translation AI", permissions: ["translation.propose"] },
+  { id: "language_reviewer", title: "Language Reviewer", permissions: ["translation.review"] },
   { id: "seo", title: "SEO AI", permissions: ["task.execute"] },
   { id: "marketing", title: "Marketing AI", permissions: ["task.execute"] },
   { id: "customer", title: "Customer Service AI", permissions: ["task.execute"] },

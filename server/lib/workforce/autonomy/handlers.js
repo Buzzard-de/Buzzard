@@ -3,6 +3,9 @@
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const { runDepartmentChain, sampleChain } = require("../departments/flow");
+
+const LIVE_HOME = path.resolve(__dirname, "../records/eight-day");
 
 function workLog(home) {
   return path.join(home, "work.log");
@@ -57,6 +60,39 @@ function defect() {
   };
 }
 
-const HANDLERS = { work, defect };
+function department(task, { home }) {
+  const root = path.resolve(home || "");
+  if (root === LIVE_HOME) {
+    return {
+      ok: false,
+      code: "LIVE_HOME_LOCKED",
+      files: [],
+      tests: [{ name: "unit:live-lock", passed: true }],
+      catalogWrite: false,
+      commercialStarted: false,
+    };
+  }
+  if (task?.payload?.forceFail === true) {
+    return { ok: false, files: [], tests: [{ name: "unit:forced", passed: false }], catalogWrite: false, commercialStarted: false };
+  }
+  const result = runDepartmentChain(task?.payload?.chain || sampleChain());
+  fs.mkdirSync(root, { recursive: true });
+  fs.writeFileSync(path.join(root, "department-result.json"), `${JSON.stringify({
+    id: task.id,
+    code: result.code,
+    catalogWrite: false,
+    commercialStarted: false,
+  }, null, 2)}\n`);
+  return {
+    ok: result.ok === true,
+    code: result.code,
+    files: ["department-result.json"],
+    tests: result.tests,
+    catalogWrite: false,
+    commercialStarted: false,
+  };
+}
+
+const HANDLERS = { work, defect, department };
 
 module.exports = { HANDLERS, verifyLine };

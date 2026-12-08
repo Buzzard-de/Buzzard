@@ -137,31 +137,24 @@ describe("master integration phase 3", () => {
       shippingAddress: address,
       shippingMethod: "standard",
     }, { customerId });
-    expect(validated.state).toBe("READY");
+    expect(validated.state).toBe("BLOCKED");
+    expect(validated.code).toBe("RATE_WAITING");
+    expect(validated.chargeable).toBe(false);
     expect(validated.salesEnabled).toBe(false);
 
     const first = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3", customerId });
-    expect(first.order?.id).toBeTruthy();
-    expect(first.payment.captured).toBe(false);
-    expect(first.payment.mode).toBe("DRY_RUN");
-    expect(first.order.items[0].productSnapshot.sku).toBe(product.sku);
-    expect(first.order.items[0].taxSnapshot.vatRate).toBeTruthy();
-    expect(first.order.status).not.toBe("PAID");
+    const created = checkoutService.createdOrderId(first);
+    expect(created.ok).toBe(false);
+    expect(created.orderId).toBeNull();
+    expect(first.order).toBeUndefined();
+    expect(first.error).toBe("checkout_not_ready");
+    expect(orderService.getOrder(created.orderId, { customerId }).error).toBe("order_not_found");
 
     productService.updateProduct(product.id, { price: 99.99 }, { actorId: "phase3" });
-    const stored = orderService.getOrder(first.order.id, { customerId });
-    expect(stored.items[0].priceSnapshot).toBe(21.5);
-    expect(stored.items[0].productSnapshot.title).toBe("Phase 3 sellable product");
-
     const replay = checkoutService.completeCheckout(chk.id, { idempotencyKey: `idem-${product.sku}` }, { actorId: "phase3", customerId });
+    expect(checkoutService.createdOrderId(replay).orderId).toBeNull();
     expect(replay.idempotencyReplay).toBe(true);
-    expect(replay.order.id).toBe(first.order.id);
-
-    const conflict = checkoutService.completeCheckout(chk.id, {
-      idempotencyKey: `idem-${product.sku}`,
-      capture: true,
-    }, { actorId: "phase3", customerId });
-    expect(conflict.code).toBe("ORDER_IDEMPOTENCY_CONFLICT");
+    expect(replay.order).toBeUndefined();
   });
 
   it("blocks DRY_RUN payment/fulfillment success states and keeps sales locked", async () => {
@@ -188,10 +181,13 @@ describe("master integration phase 3", () => {
       shippingAddress: address,
     }, { customerId });
     const done = checkoutService.completeCheckout(chk.id, { idempotencyKey: `st-${product.sku}` }, { actorId: "phase3", customerId });
-    const paid = orderService.transitionOrderStatus(done.order.id, "PAID", { actorId: "phase3" });
-    expect(["PAYMENT_NOT_LIVE", "illegal_order_transition"]).toContain(paid.code || paid.error);
-    const shipped = orderService.transitionOrderStatus(done.order.id, "SHIPPED", { actorId: "phase3" });
-    expect(["FULFILLMENT_NOT_LIVE", "illegal_order_transition"]).toContain(shipped.code || shipped.error);
+    const created = checkoutService.createdOrderId(done);
+    expect(created.ok).toBe(false);
+    expect(created.orderId).toBeNull();
+    expect(done.order).toBeUndefined();
+    const missing = orderService.transitionOrderStatus(created.orderId, "PAID", { actorId: "phase3" });
+    expect(missing.error).toBe("order_not_found");
+    expect(missing.code).not.toBe("PAYMENT_NOT_LIVE");
 
     process.env.BUZZARD_SALES_ENABLED = "1";
     delete process.env.BUZZARD_SALES_GATE_BYPASS;

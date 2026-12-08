@@ -2,6 +2,7 @@
 
 const { isRetiredCategory } = require("./contract");
 const { translate } = require("./translation/engine");
+const { runDepartmentChain } = require("./departments/flow");
 
 const DEPARTMENTS = [
   { id: "translation", specialty: "translation", commercial: false, live: "WORKING" },
@@ -15,6 +16,10 @@ const DEPARTMENTS = [
   { id: "price", specialty: "price", commercial: false, live: "WORKING" },
   { id: "stock", specialty: "stock", commercial: false, live: "WORKING" },
   { id: "security", specialty: "security", commercial: false, live: "WORKING" },
+  { id: "order", specialty: "order", commercial: false, live: "WORKING" },
+  { id: "finance", specialty: "finance", commercial: false, live: "WORKING" },
+  { id: "logistics", specialty: "logistics", commercial: false, live: "WORKING" },
+  { id: "website", specialty: "website", commercial: false, live: "WORKING" },
   { id: "analytics", specialty: "analytics", commercial: false, live: "WORKING" },
 ];
 
@@ -186,6 +191,46 @@ function handleSecurity(payload, security) {
   };
 }
 
+function simulation(code, proposal) {
+  return {
+    executed: true,
+    performed: true,
+    commercialStarted: false,
+    code,
+    proposal: { ...proposal, catalogWrite: false },
+  };
+}
+
+function handleFinance() {
+  return simulation("FINANCE_SIMULATION", { method: "SEPA", moved: false, captured: false });
+}
+
+function handleLogistics() {
+  return simulation("LOGISTICS_SIMULATION", { liveShipment: false, labelCreated: false });
+}
+
+function handleWebsite() {
+  return simulation("WEBSITE_DRAFT", { livePublish: false });
+}
+
+function handleOrder() {
+  return {
+    executed: true,
+    performed: true,
+    commercialStarted: false,
+    code: "ORDER_SIMULATION",
+    proposal: {
+      realOrder: false,
+      chargeable: false,
+      orderSent: false,
+      purchaseStarted: false,
+      paymentStarted: false,
+      shipmentCreated: false,
+      catalogWrite: false,
+    },
+  };
+}
+
 function handleAnalytics(payload) {
   const events = Array.isArray(payload.events) ? payload.events : [];
   const byDepartment = {};
@@ -215,6 +260,10 @@ function createDepartments({ languages, adapter: defaultAdapter = null, security
     stock: handleStock,
     customs: handleCustoms,
     analytics: handleAnalytics,
+    order: handleOrder,
+    finance: handleFinance,
+    logistics: handleLogistics,
+    website: handleWebsite,
   };
 
   function handle(departmentId, task, adapter) {
@@ -229,6 +278,22 @@ function createDepartments({ languages, adapter: defaultAdapter = null, security
         profileReady: true,
         commercialStarted: false,
         code: "DEPARTMENT_PROFILE_ONLY",
+      });
+    }
+    if (payload.engine === "full") {
+      const chain = runDepartmentChain(payload.chain || payload);
+      return finish(department.id, {
+        executed: true,
+        performed: chain.ok === true,
+        commercialStarted: false,
+        code: chain.code,
+        proposal: {
+          code: chain.code,
+          qa: chain.qa.status,
+          security: chain.security.code,
+          catalogWrite: false,
+          chargeable: false,
+        },
       });
     }
     if (department.id === "translation") {

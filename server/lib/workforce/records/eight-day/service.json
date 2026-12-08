@@ -4,9 +4,9 @@
   "startedAt": "2026-12-07T20:03:36.898Z",
   "deadlineAt": "2026-12-15T19:58:00.000Z",
   "phase": "WATCHING",
-  "runnerPid": 2118777,
-  "generations": 3,
-  "crashes": 3,
+  "runnerPid": 2180300,
+  "generations": 4,
+  "crashes": 4,
   "catalogWrite": false,
   "commercialStarted": false
 }

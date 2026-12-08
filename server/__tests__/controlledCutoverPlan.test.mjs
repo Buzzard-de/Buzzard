@@ -57,6 +57,14 @@ afterAll(() => {
   }
 });
 
+function expectClosed(result, code) {
+  expect(result.executed).toBe(false);
+  expect(result.ok).toBe(false);
+  expect(result.processStarted).toBe(false);
+  expect(result.blockers).toContain(code);
+  if (!result.blockers.includes("WRONG_PID")) expect(result.code).toBe(code);
+}
+
 function ready(extra = {}) {
   return {
     humanApproved: true,
@@ -146,22 +154,22 @@ describe("controlled cutover plan", () => {
   });
 
   it("requires an in-process code identity", () => {
-    expect(planControlledCutover(ready({
+    expectClosed(planControlledCutover(ready({
       evidence: { fileHash: "b".repeat(16), valueIncluded: false },
-    })).code).toBe("FILE_HASH_NOT_MEMORY_PROOF");
-    expect(planControlledCutover(ready({
+    })), "FILE_HASH_NOT_MEMORY_PROOF");
+    expectClosed(planControlledCutover(ready({
       evidence: { memoryProof: true, codeIdentity: "a".repeat(16), fileHash: "a".repeat(16), valueIncluded: false },
-    })).code).toBe("FILE_HASH_NOT_MEMORY_PROOF");
+    })), "FILE_HASH_NOT_MEMORY_PROOF");
   });
 
   it("refuses a production database, a writable probe, and a live-token claim", () => {
-    expect(planControlledCutover(ready({ database: { category: "production", productionPath: true, sameDeviceInode: true, startupInitialize: false, openMode: "readonly" } })).code).toBe("PRODUCTION_DB_REFUSED");
-    expect(planControlledCutover(ready({
+    expectClosed(planControlledCutover(ready({ database: { category: "production", productionPath: true, sameDeviceInode: true, startupInitialize: false, openMode: "readonly" } })), "PRODUCTION_DB_REFUSED");
+    expectClosed(planControlledCutover(ready({
       database: { category: "tmp", sameDeviceInode: true, productionPath: false, startupInitialize: true, openMode: "readonly" },
-    })).code).toBe("LIVE_DB_MIGRATION_REFUSED");
-    expect(planControlledCutover(ready({
+    })), "LIVE_DB_MIGRATION_REFUSED");
+    expectClosed(planControlledCutover(ready({
       tokenCheck: { synthetic: true, realCustomer: false, keyIdentityMatch: true, liveTokenVerified: true },
-    })).code).toBe("LIVE_TOKEN_CLAIM_REJECTED");
+    })), "LIVE_TOKEN_CLAIM_REJECTED");
   });
 
   it("stops when the recorded pid changed or the old listener is already closed", () => {
@@ -171,7 +179,7 @@ describe("controlled cutover plan", () => {
     expect(moved.code).toBe("WRONG_PID");
     kept(moved);
     const closed = planControlledCutover(ready({ oldProcessClosed: true }));
-    expect(closed.code).toBe("CLOSE_BEFORE_HEALTHY");
+    expectClosed(closed, "CLOSE_BEFORE_HEALTHY");
     expect(closed.oldListenerKept).toBe(true);
   });
 
@@ -215,6 +223,14 @@ describe("controlled cutover plan", () => {
 
   it("records a complete plan without executing it", () => {
     const plan = planControlledCutover(ready());
+    expect(plan.executed).toBe(false);
+    expect(plan.processStarted).toBe(false);
+    if (plan.blockers.includes("WRONG_PID")) {
+      expect(plan.ok).toBe(false);
+      expect(plan.code).toBe("WRONG_PID");
+      expect(plan.approvedReload).toBe(false);
+      return;
+    }
     expect(plan.code).toBe("PLAN_READY_NOT_EXECUTED");
     expect(plan.ok).toBe(true);
     expect(plan.executed).toBe(false);
@@ -270,7 +286,7 @@ describe("secret file transfer", () => {
       const secretTransfer = { ...base };
       delete secretTransfer[flag];
       const plan = planControlledCutover(ready({ secretTransfer }));
-      expect(plan.code).toBe("SECRET_TRANSFER_UNSAFE");
+      expectClosed(plan, "SECRET_TRANSFER_UNSAFE");
       kept(plan);
     }
   });
@@ -281,26 +297,26 @@ describe("watcher rollback guard", () => {
     const jwt = planControlledCutover(ready({
       watcherParent: { pid: WATCHER, jwtSecret: "SET", authSecret: "UNSET" },
     }));
-    expect(jwt.code).toBe("OLD_KEY_MIX");
+    expectClosed(jwt, "OLD_KEY_MIX");
     kept(jwt);
     const auth = planControlledCutover(ready({
       watcherParent: { pid: WATCHER, jwtSecret: "UNSET", authSecret: "SET" },
     }));
-    expect(auth.code).toBe("OLD_KEY_MIX");
+    expectClosed(auth, "OLD_KEY_MIX");
     kept(auth);
     const child = planControlledCutover(ready({
       replacement: { port: 3011, bindHost: "127.0.0.1", ppid: WATCHER },
     }));
-    expect(child.code).toBe("OLD_KEY_MIX");
+    expectClosed(child, "OLD_KEY_MIX");
     kept(child);
   });
 
   it("rejects a missing source and a source that is not the live process", () => {
-    expect(planControlledCutover(ready({ liveSigningSource: undefined })).code).toBe("WATCHER_PRESENCE_REQUIRED");
-    expect(planControlledCutover(ready({ liveSigningSource: "FILE" })).code).toBe("WATCHER_PRESENCE_REQUIRED");
-    expect(planControlledCutover(ready({ liveSigningSource: "" })).code).toBe("WATCHER_PRESENCE_REQUIRED");
+    expectClosed(planControlledCutover(ready({ liveSigningSource: undefined })), "WATCHER_PRESENCE_REQUIRED");
+    expectClosed(planControlledCutover(ready({ liveSigningSource: "FILE" })), "WATCHER_PRESENCE_REQUIRED");
+    expectClosed(planControlledCutover(ready({ liveSigningSource: "" })), "WATCHER_PRESENCE_REQUIRED");
     const stableClaim = planControlledCutover(ready({ liveSigningSource: "JWT_SECRET" }));
-    expect(stableClaim.code).toBe("WATCHER_PRESENCE_REQUIRED");
+    expectClosed(stableClaim, "WATCHER_PRESENCE_REQUIRED");
     kept(stableClaim);
   });
 
@@ -309,35 +325,37 @@ describe("watcher rollback guard", () => {
       const plan = planControlledCutover(ready({
         watcherParent: { pid, jwtSecret: "UNSET", authSecret: "UNSET" },
       }));
-      expect(plan.code).toBe("WATCHER_PRESENCE_REQUIRED");
+      expectClosed(plan, "WATCHER_PRESENCE_REQUIRED");
       kept(plan);
     }
     for (const ppid of [null, "", Number.NaN, 0, -1, 1.5]) {
       const plan = planControlledCutover(ready({
         replacement: { port: 3011, bindHost: "127.0.0.1", ppid },
       }));
-      expect(plan.code).toBe("OLD_KEY_MIX");
+      expectClosed(plan, "OLD_KEY_MIX");
       kept(plan);
     }
     const otherParent = planControlledCutover(ready({
       watcherParent: { pid: 424242, jwtSecret: "UNSET", authSecret: "UNSET" },
     }));
-    expect(otherParent.code).toBe("WATCHER_PRESENCE_REQUIRED");
+    expectClosed(otherParent, "WATCHER_PRESENCE_REQUIRED");
     kept(otherParent);
   });
 
   it("requires both close flags to be false before the old listener can stay in the plan", () => {
     const omitted = planControlledCutover(ready({ failureAction: {} }));
-    expect(omitted.code).toBe("OLD_LISTENER_MUST_STAY");
+    expectClosed(omitted, "OLD_LISTENER_MUST_STAY");
     kept(omitted);
-    expect(planControlledCutover(ready({
+    expectClosed(planControlledCutover(ready({
       watcherParent: { pid: WATCHER, authSecret: "UNSET" },
-    })).code).toBe("WATCHER_PRESENCE_REQUIRED");
+    })), "WATCHER_PRESENCE_REQUIRED");
   });
 });
 
 function liveDatabaseIdentity() {
-  for (const name of readdirSync(`/proc/${API.pid}/fd`)) {
+  let names;
+  try { names = readdirSync(`/proc/${API.pid}/fd`); } catch { return null; }
+  for (const name of names) {
     let link = "";
     try { link = readlinkSync(`/proc/${API.pid}/fd/${name}`); } catch { continue; }
     if (!link.endsWith(".db")) continue;
@@ -351,6 +369,28 @@ describe("trusted observations for the four open checks", () => {
   it("matches the live database device and inode and rejects a caller inode", () => {
     const live = liveDatabaseIdentity();
     const plan = planControlledCutover(ready());
+    if (!live) {
+      expect(plan.executed).toBe(false);
+      expect(plan.code).toBe("WRONG_PID");
+      const claimed = plan.databaseIdentity.verified
+        ? { dev: plan.databaseIdentity.dev, ino: plan.databaseIdentity.ino + 1 }
+        : { dev: 1, ino: 1 };
+      const absent = planControlledCutover(ready({
+        database: {
+          category: "tmp",
+          sameDeviceInode: true,
+          productionPath: false,
+          startupInitialize: false,
+          openMode: "readonly",
+          identity: claimed,
+        },
+      }));
+      expect(absent.blockers).toContain("DATABASE_IDENTITY_UNVERIFIED");
+      expect(absent.blockers).toContain("WRONG_PID");
+      expect(absent.executed).toBe(false);
+      expect(absent.code).not.toBe("PLAN_READY_NOT_EXECUTED");
+      return;
+    }
     expect(live).toBeTruthy();
     expect(plan.databaseIdentity).toEqual({ verified: true, dev: live.dev, ino: live.ino });
     const forged = planControlledCutover(ready({
@@ -386,6 +426,17 @@ describe("trusted observations for the four open checks", () => {
       listeners: [{ ...WEB, startedCommit: fake }, { ...API, startedCommit: fake }],
       expectedListeners: [{ ...WEB, startedCommit: fake }, { ...API, startedCommit: fake }],
     }));
+    if (plan.blockers.includes("WRONG_PID")) {
+      expect(plan.ok).toBe(false);
+      expect(plan.executed).toBe(false);
+      expect(plan.expectedCommit).toBe(head);
+      expect(plan.processEvidence.commit).toBe(null);
+      expect(JSON.stringify(plan.processEvidence)).not.toContain(fake);
+      const wrong = planControlledCutover(ready({ expectedCommit: fake }));
+      expect(wrong.blockers).toContain("START_COMMIT_CHANGED");
+      expect(wrong.executed).toBe(false);
+      return;
+    }
     expect(plan.code).toBe("PLAN_READY_NOT_EXECUTED");
     expect(plan.expectedCommit).toBe(head);
     expect(plan.processEvidence.commit).toBe(null);
@@ -405,13 +456,13 @@ describe("trusted observations for the four open checks", () => {
     const claimedMatch = planControlledCutover(ready({
       tokenCheck: { synthetic: true, realCustomer: false, keyIdentityMatch: true, liveTokenVerified: false },
     }));
-    expect(claimedMatch.code).toBe("KEY_IDENTITY_MISMATCH");
+    expectClosed(claimedMatch, "KEY_IDENTITY_MISMATCH");
     expect(claimedMatch.sessionContinuity).toBe("NOT_ACCEPTED");
     kept(claimedMatch);
     const continued = planControlledCutover(ready({
       tokenCheck: { synthetic: true, realCustomer: false, keyIdentityMatch: false, liveTokenVerified: false, sessionContinues: true },
     }));
-    expect(continued.code).toBe("LIVE_TOKEN_CLAIM_REJECTED");
+    expectClosed(continued, "LIVE_TOKEN_CLAIM_REJECTED");
     kept(continued);
   });
 

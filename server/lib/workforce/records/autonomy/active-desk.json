@@ -1,0 +1,173 @@
+{
+  "code": "ACTIVE_DESK",
+  "at": "2026-12-08T18:30:25.295Z",
+  "environment": "isolated node on the KVM guest; live runner and watchdog were not attached",
+  "prior": {
+    "desk": "NOT_STARTED",
+    "film": "FILM_DRAFT",
+    "waveCap": "policy 6 only"
+  },
+  "progress": [
+    "cap-4 drain of the existing three waves",
+    "lane identity tokens",
+    "unsent WhatsApp outbox",
+    "local ffmpeg slate"
+  ],
+  "regression": [],
+  "parallel": 4,
+  "policyCap": 6,
+  "active": 0,
+  "defined": 22,
+  "runnable": 22,
+  "queued": 0,
+  "lanes": {
+    "translation": {
+      "defined": 7,
+      "runnable": 7,
+      "active": 0,
+      "waiting": 7,
+      "completedTasks": 1
+    },
+    "product": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "category": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 0
+    },
+    "seo": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 0
+    },
+    "marketing": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "customer": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "supplier": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "customs": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "price": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "stock": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "security": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "order": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "finance": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "logistics": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "website": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 3
+    },
+    "analytics": {
+      "defined": 1,
+      "runnable": 1,
+      "active": 0,
+      "waiting": 1,
+      "completedTasks": 0
+    }
+  },
+  "cursor": {
+    "code": "ACCEPTED",
+    "networkConnected": false
+  },
+  "chatgpt": {
+    "code": "BLOCKED_EXTERNAL_DEPENDENCY",
+    "networkConnected": false,
+    "backgroundSession": false
+  },
+  "whatsapp": {
+    "code": "WHATSAPP_SEND_DENIED",
+    "sent": false,
+    "state": "UNSENT"
+  },
+  "film": {
+    "code": "LOCAL_SLATE",
+    "rendered": true,
+    "music": "LOCAL_TONE",
+    "voiceover": "LOCAL_ESPEAK",
+    "edit": "LOCAL_FFMPEG",
+    "blocked": [
+      "amelia",
+      "adrian",
+      "mira",
+      "leon"
+    ],
+    "charactersComposited": false,
+    "spend": false
+  },
+  "review": {
+    "qa": "PASS",
+    "security": "ESAT_PASS",
+    "at": "2026-12-08T18:30:25.294Z"
+  },
+  "liveRunner": false,
+  "catalogWrite": false
+}

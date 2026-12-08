@@ -1,0 +1,21 @@
+{
+  "auditedAt": "2026-12-08T15:10:41.146Z",
+  "source": "records/eight-day",
+  "processesLeftRunning": true,
+  "planEdited": false,
+  "queueExhausted": true,
+  "reason": "FINITE_PLAN_NO_RESCAN",
+  "completed": 11,
+  "failed": [
+    {
+      "id": "d8-translation-gate",
+      "code": "MODEL_NOT_INSTALLED"
+    }
+  ],
+  "repeats": [],
+  "rescans": 0,
+  "modelInstall": "BLOCKED_EXTERNAL_DEPENDENCY",
+  "calendarLimit": "2026-12-15T19:58:00.000Z",
+  "catalogWrite": false,
+  "recommendation": "SCAN_WHEN_EMPTY"
+}

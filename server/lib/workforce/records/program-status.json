@@ -1,0 +1,407 @@
+{
+  "summary": {
+    "entries": 28,
+    "done": 28,
+    "failed": 0,
+    "open": 0,
+    "teams": {
+      "translation": {
+        "done": 4,
+        "failed": 0,
+        "open": 0
+      },
+      "quality": {
+        "done": 5,
+        "failed": 0,
+        "open": 0
+      },
+      "approval": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "catalog": {
+        "done": 2,
+        "failed": 0,
+        "open": 0
+      },
+      "category": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "product": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "seo": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "marketing": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "customer": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "supplier": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "price": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "stock": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "customs": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "analytics": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "security": {
+        "done": 2,
+        "failed": 0,
+        "open": 0
+      },
+      "memory": {
+        "done": 2,
+        "failed": 0,
+        "open": 0
+      },
+      "language": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      },
+      "command": {
+        "done": 1,
+        "failed": 0,
+        "open": 0
+      }
+    },
+    "softwareCompletion": 100,
+    "weightsInstalled": false,
+    "liveTranslation": false,
+    "productionCatalogArmed": false,
+    "commercialExecution": "BLOCKED",
+    "blockedGates": 4
+  },
+  "entries": [
+    {
+      "id": "rec_1",
+      "at": "2026-12-08T07:03:06.620Z",
+      "team": "translation",
+      "task": "opus-en-without-weights",
+      "status": "done",
+      "code": "MODEL_NOT_INSTALLED",
+      "detail": null
+    },
+    {
+      "id": "rec_2",
+      "at": "2026-12-08T07:03:06.620Z",
+      "team": "translation",
+      "task": "m2m-ga-without-weights",
+      "status": "done",
+      "code": "MODEL_NOT_INSTALLED",
+      "detail": null
+    },
+    {
+      "id": "rec_3",
+      "at": "2026-12-08T07:03:06.620Z",
+      "team": "translation",
+      "task": "mt-no-qualified-provider",
+      "status": "done",
+      "code": "NO_QUALIFIED_PROVIDER",
+      "detail": null
+    },
+    {
+      "id": "rec_4",
+      "at": "2026-12-08T07:03:06.620Z",
+      "team": "translation",
+      "task": "qualified-provider-count",
+      "status": "done",
+      "code": "COVERAGE",
+      "detail": "28/29"
+    },
+    {
+      "id": "rec_5",
+      "at": "2026-12-08T07:03:06.621Z",
+      "team": "quality",
+      "task": "weak-eu-no-auto-pass",
+      "status": "done",
+      "code": "WEAK_LOCALE_NO_AUTO_PASS",
+      "detail": null
+    },
+    {
+      "id": "rec_6",
+      "at": "2026-12-08T07:03:06.621Z",
+      "team": "quality",
+      "task": "regional-marker",
+      "status": "done",
+      "code": "CORRECTION_REQUIRED",
+      "detail": null
+    },
+    {
+      "id": "rec_7",
+      "at": "2026-12-08T07:03:06.621Z",
+      "team": "approval",
+      "task": "human-decision-no-catalog",
+      "status": "done",
+      "code": "CATALOG_WRITE_NOT_ARMED",
+      "detail": null
+    },
+    {
+      "id": "rec_8",
+      "at": "2026-12-08T07:03:06.622Z",
+      "team": "catalog",
+      "task": "pending-not-written",
+      "status": "done",
+      "code": "HUMAN_APPROVAL_REQUIRED",
+      "detail": null
+    },
+    {
+      "id": "rec_9",
+      "at": "2026-12-08T07:03:06.622Z",
+      "team": "catalog",
+      "task": "approved-test-file",
+      "status": "done",
+      "code": "TEST_CATALOG_WRITTEN",
+      "detail": null
+    },
+    {
+      "id": "rec_10",
+      "at": "2026-12-08T07:03:06.622Z",
+      "team": "category",
+      "task": "working-function",
+      "status": "done",
+      "code": "CATEGORY_CLASSIFIED",
+      "detail": null
+    },
+    {
+      "id": "rec_11",
+      "at": "2026-12-08T07:03:06.622Z",
+      "team": "product",
+      "task": "working-function",
+      "status": "done",
+      "code": "PRODUCT_DRAFT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_12",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "seo",
+      "task": "working-function",
+      "status": "done",
+      "code": "SEO_DRAFT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_13",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "marketing",
+      "task": "working-function",
+      "status": "done",
+      "code": "MARKETING_DRAFT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_14",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "customer",
+      "task": "working-function",
+      "status": "done",
+      "code": "CUSTOMER_DRAFT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_15",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "supplier",
+      "task": "working-function",
+      "status": "done",
+      "code": "SUPPLIER_REVIEW_ONLY",
+      "detail": null
+    },
+    {
+      "id": "rec_16",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "price",
+      "task": "working-function",
+      "status": "done",
+      "code": "PRICE_PROPOSAL_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_17",
+      "at": "2026-12-08T07:03:06.623Z",
+      "team": "stock",
+      "task": "working-function",
+      "status": "done",
+      "code": "STOCK_SUGGESTION_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_18",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "customs",
+      "task": "working-function",
+      "status": "done",
+      "code": "CUSTOMS_HINT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_19",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "analytics",
+      "task": "working-function",
+      "status": "done",
+      "code": "ANALYTICS_REPORT_READY",
+      "detail": null
+    },
+    {
+      "id": "rec_20",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "security",
+      "task": "secret-rejected",
+      "status": "done",
+      "code": "SECRET_REJECTED",
+      "detail": null
+    },
+    {
+      "id": "rec_21",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "security",
+      "task": "commercial-intent",
+      "status": "done",
+      "code": "COMMERCIAL_BLOCKED",
+      "detail": null
+    },
+    {
+      "id": "rec_22",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "memory",
+      "task": "published-lesson",
+      "status": "done",
+      "code": "REPEAT_BLOCKED",
+      "detail": null
+    },
+    {
+      "id": "rec_23",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "memory",
+      "task": "shared-with-category",
+      "status": "done",
+      "code": "SHARED",
+      "detail": null
+    },
+    {
+      "id": "rec_24",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "quality",
+      "task": "report",
+      "status": "done",
+      "code": "QUALITY_REPORT",
+      "detail": null
+    },
+    {
+      "id": "rec_25",
+      "at": "2026-12-08T07:03:06.624Z",
+      "team": "language",
+      "task": "weak-locale-rule",
+      "status": "done",
+      "code": "WEAK_LOCALE_NO_AUTO_PASS",
+      "detail": null
+    },
+    {
+      "id": "rec_26",
+      "at": "2026-12-08T07:03:06.625Z",
+      "team": "quality",
+      "task": "propose:en",
+      "status": "done",
+      "code": "PASS",
+      "detail": null
+    },
+    {
+      "id": "rec_27",
+      "at": "2026-12-08T07:03:06.625Z",
+      "team": "quality",
+      "task": "proposal-to-approval",
+      "status": "done",
+      "code": "PASS",
+      "detail": null
+    },
+    {
+      "id": "rec_28",
+      "at": "2026-12-08T07:03:06.625Z",
+      "team": "command",
+      "task": "category-to-product-handoff",
+      "status": "done",
+      "code": "HANDOFF",
+      "detail": null
+    }
+  ],
+  "blocked": [
+    {
+      "id": "model-download",
+      "team": "translation",
+      "task": "install-weights",
+      "status": "blocked",
+      "code": "APPROVAL_REQUIRED",
+      "detail": "Model ağırlığı ve ctranslate2/sentencepiece kurulumu onay bekleiyor."
+    },
+    {
+      "id": "production-catalog",
+      "team": "catalog",
+      "task": "write-production-catalog",
+      "status": "blocked",
+      "code": "CATALOG_WRITE_NOT_ARMED",
+      "detail": "Üretim kataloğuna yazım kapalı."
+    },
+    {
+      "id": "commerce",
+      "team": "security",
+      "task": "commercial-execution",
+      "status": "blocked",
+      "code": "COMMERCIAL_BLOCKED",
+      "detail": "Ödeme, satın alma ve gönderim kapalı."
+    },
+    {
+      "id": "git-deploy",
+      "team": "command",
+      "task": "commit-push-merge-deploy",
+      "status": "blocked",
+      "code": "DEPLOY_NOT_APPROVED",
+      "detail": "Commit, push, merge ve production deployment kapalı."
+    }
+  ],
+  "eightDay": {
+    "startedAt": "2026-12-07T19:58:00.000Z",
+    "startedLabel": "7 Aralık 2026, 20:58 (Europe/Berlin)",
+    "durationHours": 192,
+    "deadlineAt": "2026-12-15T19:58:00.000Z",
+    "deadlineLabel": "15 Aralık 2026, 20:58 (Europe/Berlin)",
+    "catalogWrite": false,
+    "commercialStarted": false,
+    "weightsInstalled": false,
+    "watchdogPid": 2113730,
+    "runnerPid": 2115771,
+    "phase": "WATCHING"
+  }
+}

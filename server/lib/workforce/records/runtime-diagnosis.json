@@ -1,0 +1,30 @@
+{
+  "measuredAt": "2026-12-08T07:02:47.175Z",
+  "selfStart": false,
+  "crashResume": true,
+  "generations": [
+    {
+      "generation": 1,
+      "pid": 2116520,
+      "code": 86,
+      "signal": null
+    },
+    {
+      "generation": 2,
+      "pid": 2116527,
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "completionOrder": [
+    "classify",
+    "draft",
+    "count"
+  ],
+  "completionPids": {
+    "classify": 2116520,
+    "draft": 2116527,
+    "count": 2116527
+  },
+  "catalogWrite": false
+}

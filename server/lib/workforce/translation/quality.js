@@ -179,12 +179,14 @@ function evaluate({
 function createReviewQueues() {
   const correction = [];
   const expert = [];
+  const hold = [];
 
   function accept(entry) {
     if (!entry || !entry.status) return { ok: false, code: "QUEUE_INPUT_REQUIRED" };
     if (entry.status === "CORRECTION_REQUIRED") correction.push(entry);
     else if (entry.status === "EXPERT_REVIEW") expert.push(entry);
-    return { ok: true, correction: correction.length, expert: expert.length };
+    else if (entry.status === "HUMAN_APPROVAL_REQUIRED" || entry.status === "MODEL_NOT_INSTALLED") hold.push(entry);
+    return { ok: true, correction: correction.length, expert: expert.length, hold: hold.length };
   }
 
   function report(entries = []) {
@@ -194,12 +196,13 @@ function createReviewQueues() {
       counts,
       correctionQueue: correction.length,
       expertQueue: expert.length,
+      holdQueue: hold.length,
       weakLocaleAutoPass: entries.filter((entry) => entry.weakLocale && entry.status === "PASS").length,
       catalogWrite: false,
     };
   }
 
-  return { accept, report, correction, expert };
+  return { accept, report, correction, expert, hold };
 }
 
 module.exports = {

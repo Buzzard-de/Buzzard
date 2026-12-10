@@ -4,15 +4,24 @@ const fs = require("fs");
 const path = require("path");
 const { createWorkforce } = require("../index");
 const { assertTestPath } = require("../catalogWriter");
-const { attachAutonomy } = require("./autonomyBridge");
+const { attachAutonomy, LIVE_HOME } = require("./autonomyBridge");
+const { keepWorking } = require("../keepWorking");
+const { loadedBuild, memoryMatchesDisk } = require("./buildInfo");
+const { decideHome, isLiveHome } = require("./homeLock");
+const { admitRunner, releaseOwnedSlot } = require("./runnerSlot");
+const { redactValue } = require("./redact");
+const { claimDelegatedRunner, matchingGrant } = require("./liveCutover");
 
 function readJson(file, fallback) {
   if (!fs.existsSync(file)) return fallback;
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-function sleep(ms) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function pause(ms) {
+  if (!(ms > 0)) return null;
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 function createRunner({
@@ -23,15 +32,54 @@ function createRunner({
   idlePollMs = 0,
   deadlineAt = null,
   autonomy = false,
+  records = [],
+  tree = null,
+  armyInput = {},
+  root: repoRoot = path.resolve(__dirname, "../../../.."),
+  protectedHome = false,
+  permit = null,
+  now = Date.now(),
+  releaseSlotOnReturn = true,
 } = {}) {
   const root = path.resolve(home || "");
+  const grantPath = process.env.BUZZARD_LIVE_CUTOVER_GRANT || null;
+  const grant = matchingGrant(grantPath, root);
+  const delegatedHome = isLiveHome(root) || Boolean(grant && grant.protectHome === true);
+  if (delegatedHome) {
+    const claimed = claimDelegatedRunner({ grantPath, home: root });
+    if (!claimed.ok) return { ok: false, code: claimed.code || "LIVE_HOME_LOCKED", catalogWrite: false, processTouched: false, cutoverAllowed: false };
+  } else {
+    const decision = decideHome({ home: root, permit, protectedHome, now });
+    if (!decision.ok) return { ok: false, code: decision.code, catalogWrite: false, processTouched: false, cutoverAllowed: false };
+  }
+  if (fs.existsSync(path.join(root, "dispatch.pause"))) {
+    return { ok: false, code: "DISPATCH_PAUSED", catalogWrite: false, processTouched: false, cutoverAllowed: false };
+  }
   const queuePath = path.join(root, "queue.json");
   const gate = assertTestPath(queuePath);
   if (!gate.ok) return { ok: false, code: gate.code, catalogWrite: false };
+  if (fs.existsSync(queuePath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(queuePath, "utf8"));
+      if (!parsed || !Array.isArray(parsed.tasks)) return { ok: false, code: "QUEUE_UNREADABLE", catalogWrite: false, processTouched: false, cutoverAllowed: false };
+    } catch (error) {
+      return { ok: false, code: "QUEUE_UNREADABLE", catalogWrite: false, processTouched: false, cutoverAllowed: false };
+    }
+  }
 
   const plan = readJson(path.join(root, "plan.json"), null);
   if (!plan || !Array.isArray(plan.tasks) || plan.tasks.length === 0) {
     return { ok: false, code: "PLAN_REQUIRED", catalogWrite: false };
+  }
+  const admission = admitRunner(root, delegatedHome ? { delegated: true } : null);
+  if (!admission.ok) {
+    return { ok: false, code: admission.code, catalogWrite: false, processTouched: false, cutoverAllowed: false, spawned: false };
+  }
+  let slotOwned = admission.release === "owned";
+  function releaseSlot() {
+    if (!slotOwned || releaseSlotOnReturn === false) return;
+    slotOwned = false;
+    releaseOwnedSlot(root);
   }
 
   const stateFile = path.join(root, "plan-state.json");
@@ -43,38 +91,123 @@ function createRunner({
     queueStore: gate.path,
     maxConcurrent: plan.maxConcurrent || 6,
   });
-  const items = plan.tasks.map((task) => ({
-    planId: task.planId,
-    department: task.department,
-    payload: task.payload || {},
-    dependsOn: task.dependsOn || [],
-    taskId: null,
-    state: "PENDING",
-    code: null,
-  }));
+  const items = [];
+  const seenPlan = new Set();
+  for (const task of plan.tasks) {
+    if (seenPlan.has(task.planId)) continue;
+    seenPlan.add(task.planId);
+    items.push({
+      planId: task.planId,
+      department: task.department,
+      payload: task.payload || {},
+      dependsOn: task.dependsOn || [],
+      taskId: null,
+      state: "PENDING",
+      code: null,
+    });
+  }
   const autonomyBridge = attachAutonomy(root, autonomy === true);
   const events = [];
+  const startedAt = new Date().toISOString();
+  let lastScanAt = null;
+  let lastTaskAt = null;
+  let lastCycle = { called: false, active: false, code: "NOT_SCANNED", invented: false, catalogWrite: false };
+
+  function pidExists(pid) {
+    const numeric = Number(pid);
+    if (!Number.isInteger(numeric) || numeric <= 0) return false;
+    return fs.existsSync(`/proc/${numeric}/status`);
+  }
+
+  function takeLock() {
+    const lockFile = path.join(root, "runner.lock");
+    if (fs.existsSync(lockFile)) {
+      const owner = Number(String(fs.readFileSync(lockFile, "utf8")).trim());
+      if (pidExists(owner) && owner !== process.pid) return { ok: false, code: "RUNNER_ALREADY_RUNNING", catalogWrite: false };
+    }
+    fs.writeFileSync(lockFile, `${process.pid}\n`);
+    return { ok: true };
+  }
+
+  function releaseLock() {
+    const lockFile = path.join(root, "runner.lock");
+    try {
+      if (fs.existsSync(lockFile) && Number(String(fs.readFileSync(lockFile, "utf8")).trim()) === process.pid) fs.unlinkSync(lockFile);
+    } catch (error) {
+      return;
+    }
+  }
 
   function journal(event) {
-    const row = { at: new Date().toISOString(), pid: process.pid, ...event };
+    const row = redactValue({ at: new Date().toISOString(), pid: process.pid, ...event });
     events.push(row);
     fs.appendFileSync(journalFile, `${JSON.stringify(row)}\n`);
     return row;
   }
 
   function heartbeat(phase) {
+    const tasks = workforce.queue.list();
+    const byStatus = {};
+    for (const task of tasks) byStatus[task.state] = (byStatus[task.state] || 0) + 1;
     const body = {
       pid: process.pid,
+      ppid: process.ppid,
       at: Date.now(),
+      startedAt,
       phase,
       states: Object.fromEntries(items.map((item) => [item.planId, item.state])),
+      build: loadedBuild(),
+      memoryMatchesDisk: memoryMatchesDisk(),
+      keepWorking: {
+        active: lastCycle.active === true,
+        called: lastCycle.called === true,
+        code: lastCycle.code || null,
+      },
+      lastScanAt,
+      lastTaskAt,
+      queue: byStatus,
+      activeArmies: lastCycle.running || 0,
+      errors: lastCycle.errors ? lastCycle.errors.length : 0,
+      restarts: 0,
     };
-    fs.writeFileSync(heartFile, `${JSON.stringify(body)}\n`);
+    fs.writeFileSync(heartFile, `${JSON.stringify(redactValue(body))}\n`);
     return body;
   }
 
+  function scanContinuous() {
+    if (path.resolve(root) === LIVE_HOME) {
+      lastCycle = { ok: false, code: "LIVE_HOME_LOCKED", called: false, active: false, invented: false, catalogWrite: false, commercialStarted: false, running: 0 };
+      return lastCycle;
+    }
+    try {
+      const cycle = keepWorking(workforce, {
+        root: repoRoot,
+        records,
+        tree,
+        armyInput,
+        waveCap: 4,
+        now: Date.now(),
+      });
+      lastScanAt = Date.now();
+      if (cycle.code && cycle.code !== "IDLE_SCANNED") lastTaskAt = lastScanAt;
+      lastCycle = { ...cycle, called: true, active: true };
+    } catch (error) {
+      lastScanAt = Date.now();
+      lastCycle = { ok: false, code: "KEEP_WORKING_ERROR", called: true, active: false, invented: false, catalogWrite: false, commercialStarted: false, running: 0, errors: [{ code: "KEEP_WORKING_ERROR" }] };
+    }
+    journal({
+      event: "KEEP_WORKING",
+      code: lastCycle.code,
+      called: lastCycle.called === true,
+      invented: lastCycle.invented === true,
+      catalogWrite: false,
+      commercialStarted: false,
+    });
+    return lastCycle;
+  }
+
   function persistState() {
-    fs.writeFileSync(stateFile, `${JSON.stringify({ pid: process.pid, items }, null, 2)}\n`);
+    fs.writeFileSync(stateFile, `${JSON.stringify(redactValue({ pid: process.pid, items }), null, 2)}\n`);
   }
 
   function refresh() {
@@ -89,8 +222,13 @@ function createRunner({
 
   function loadNewTasks() {
     const fresh = readJson(path.join(root, "plan.json"), null);
+    const lists = [fresh?.tasks || []];
+    if (path.resolve(root) !== LIVE_HOME) {
+      const backlog = readJson(path.join(root, "backlog.json"), null);
+      if (Array.isArray(backlog?.tasks)) lists.push(backlog.tasks);
+    }
     let added = 0;
-    for (const task of fresh?.tasks || []) {
+    for (const task of lists.flat()) {
       if (items.some((item) => item.planId === task.planId)) continue;
       items.push({
         planId: task.planId,
@@ -133,7 +271,7 @@ function createRunner({
       const screen = workforce.security.screen(payloadText, workforce.human);
       const intent = workforce.security.intent(payloadText);
       if (!screen.safe || !intent.ok) {
-        item.state = "FAILED";
+        item.state = "BLOCKED";
         item.code = screen.code || intent.code;
         journal({
           event: "TASK_BLOCKED",
@@ -194,7 +332,11 @@ function createRunner({
   }
 
   function finished() {
-    return items.every((item) => item.state === "COMPLETED" || item.state === "FAILED");
+    return items.every((item) => item.state === "COMPLETED" || item.state === "FAILED" || item.state === "BLOCKED");
+  }
+
+  function succeeded() {
+    return items.length > 0 && items.every((item) => item.state === "COMPLETED");
   }
 
   function pastDeadline() {
@@ -215,6 +357,35 @@ function createRunner({
   }
 
   function run() {
+    const held = takeLock();
+    if (!held.ok) {
+      releaseSlot();
+      return held;
+    }
+    try {
+      const outcome = runLocked();
+      if (outcome && typeof outcome.then === "function") {
+        return outcome.then((value) => {
+          releaseLock();
+          releaseSlot();
+          return value;
+        }, (error) => {
+          releaseLock();
+          releaseSlot();
+          throw error;
+        });
+      }
+      releaseLock();
+      releaseSlot();
+      return outcome;
+    } catch (error) {
+      releaseLock();
+      releaseSlot();
+      throw error;
+    }
+  }
+
+  function runLocked() {
     fs.mkdirSync(root, { recursive: true });
     const recovered = workforce.queue.recover(Date.now(), { force: true });
     bindExisting();
@@ -224,10 +395,50 @@ function createRunner({
     if (holdMs > 0 && !fs.existsSync(heldFlag)) {
       fs.writeFileSync(heldFlag, `${process.pid}\n`);
       heartbeat("HOLD");
-      sleep(holdMs);
+      const waiting = pause(holdMs);
+      if (waiting) return waiting.then(() => runAfterHold(0));
     }
-    let finishedThisProcess = 0;
-    let ticks = 0;
+    return runAfterHold(0);
+  }
+
+  function finishPlan() {
+    const code = finished() ? (succeeded() ? "PLAN_DONE" : "PLAN_SETTLED") : "TICK_LIMIT";
+    heartbeat(code);
+    journal({ event: code });
+    return {
+      ok: code === "PLAN_DONE",
+      code,
+      failed: items.filter((item) => item.state === "FAILED").map((item) => item.planId),
+      blocked: items.filter((item) => item.state === "BLOCKED").map((item) => item.planId),
+      items,
+      events,
+      pid: process.pid,
+      continuous: lastCycle,
+      catalogWrite: false,
+    };
+  }
+
+  function runIdle(poll, finishedThisProcess, ticks) {
+    if (poll >= idlePolls) return { extended: false, finishedThisProcess, ticks };
+    if (pastDeadline()) return { stop: stopForDeadline() };
+    heartbeat("IDLE");
+    const step = () => {
+      scanContinuous();
+      if (loadNewTasks() > 0) return { extended: true, finishedThisProcess, ticks };
+      return runIdle(poll + 1, finishedThisProcess, ticks);
+    };
+    const waiting = pause(idlePollMs);
+    if (!waiting) return step();
+    return waiting.then(() => {
+      const next = step();
+      if (next && typeof next.then === "function") return next;
+      if (next && next.stop) return next.stop;
+      if (next && next.extended) return runAfterHold(finishedThisProcess, ticks);
+      return finishPlan();
+    });
+  }
+
+  function runAfterHold(finishedThisProcess, ticks = 0) {
     while (ticks < 40) {
       ticks += 1;
       if (pastDeadline()) return stopForDeadline();
@@ -252,17 +463,17 @@ function createRunner({
           heartbeat(bridged.code);
           break;
         }
-        let extended = false;
-        for (let poll = 0; poll < idlePolls; poll += 1) {
-          if (pastDeadline()) return stopForDeadline();
-          heartbeat("IDLE");
-          sleep(idlePollMs);
-          if (loadNewTasks() > 0) {
-            extended = true;
-            break;
-          }
+        scanContinuous();
+        heartbeat(lastCycle.code === "IDLE_SCANNED" ? "IDLE" : "WORKING");
+        const idle = runIdle(0, finishedThisProcess, ticks);
+        if (idle && idle.then) return idle;
+        if (idle && idle.stop) return idle.stop;
+        if (idle && idle.extended) {
+          finishedThisProcess = idle.finishedThisProcess;
+          ticks = idle.ticks;
+          continue;
         }
-        if (!extended) break;
+        if (!idle || idle.extended !== true) break;
       }
       if (pastDeadline()) return stopForDeadline();
       heartbeat("TICK");
@@ -274,7 +485,22 @@ function createRunner({
       if (step.item && step.item.state === "COMPLETED") finishedThisProcess += 1;
       const after = progressKey();
       if (before === after && !submitted.submitted) {
-        return { ok: false, code: step.code || "STALLED", items, events, catalogWrite: false };
+        if (finished()) break;
+        journal({ event: "STALLED", catalogWrite: false, commercialStarted: false });
+        scanContinuous();
+        heartbeat("STALLED");
+        persistState();
+        return {
+          ok: false,
+          code: "STALLED",
+          failed: items.filter((item) => item.state === "FAILED").map((item) => item.planId),
+          blocked: items.filter((item) => item.state === "BLOCKED").map((item) => item.planId),
+          items,
+          events,
+          pid: process.pid,
+          continuous: lastCycle,
+          catalogWrite: false,
+        };
       }
       if (crashAfterCompletions > 0 && !fs.existsSync(crashFlag) && finishedThisProcess >= crashAfterCompletions) {
         fs.writeFileSync(crashFlag, `${process.pid}\n`);
@@ -284,13 +510,29 @@ function createRunner({
         process.exit(86);
       }
     }
-    const code = finished() ? "PLAN_DONE" : "TICK_LIMIT";
+    const code = finished() ? (succeeded() ? "PLAN_DONE" : "PLAN_SETTLED") : "TICK_LIMIT";
     heartbeat(code);
     journal({ event: code });
-    return { ok: finished(), code, items, events, pid: process.pid, catalogWrite: false };
+    return {
+      ok: code === "PLAN_DONE",
+      code,
+      failed: items.filter((item) => item.state === "FAILED").map((item) => item.planId),
+      blocked: items.filter((item) => item.state === "BLOCKED").map((item) => item.planId),
+      items,
+      events,
+      pid: process.pid,
+      continuous: lastCycle,
+      catalogWrite: false,
+    };
   }
 
   return { ok: true, run, items, events, workforce, catalogWrite: false };
 }
 
-module.exports = { createRunner };
+function runnerExitCode(result) {
+  if (!result) return 1;
+  if (result.code === "DEADLINE_REACHED" || result.code === "PLAN_DONE" || result.code === "PLAN_SETTLED") return 0;
+  return 1;
+}
+
+module.exports = { createRunner, runnerExitCode };

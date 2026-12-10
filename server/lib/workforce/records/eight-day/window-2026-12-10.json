@@ -1,0 +1,43 @@
+{
+  "code": "EIGHT_HOUR_WINDOW_CLOSED",
+  "closedAt": "2026-12-10T15:35:57.012Z",
+  "closedLabel": "10 Aralık 2026, 16:35 (Europe/Berlin)",
+  "startedAt": "2026-12-10T07:35:22.813Z",
+  "startedLabel": "10 Aralık 2026, 08:35 (Europe/Berlin)",
+  "endsAt": "2026-12-10T15:35:22.813Z",
+  "endsLabel": "10 Aralık 2026, 16:35 (Europe/Berlin)",
+  "reportAllowed": true,
+  "supervisorPid": 2368076,
+  "runnerPid": 2368084,
+  "supervisorStartTicks": "61444676",
+  "runnerStartTicks": "61444681",
+  "salesEnabled": "0",
+  "catalogWrite": false,
+  "commercialStarted": false,
+  "processRestarted": false,
+  "secondRunner": false,
+  "commit": false,
+  "completedThisWindow": [
+    {
+      "id": "exception-classification",
+      "status": "TESTED",
+      "evidence": "armyDesk.test.mjs 10/10 at 2026-12-10T07:36:38Z. MODEL_NOT_INSTALLED parks BLOCKED and is not requeued. Unknown exceptions retry only under 3 attempts."
+    },
+    {
+      "id": "repeat-blocked-lesson",
+      "status": "TESTED",
+      "evidence": "armyDesk.test.mjs 11/11 at 2026-12-10T10:36:40Z. A MODEL_NOT_INSTALLED lesson skips the army run. An ARMY_EXCEPTION lesson does not. Live PIDs unchanged."
+    }
+  ],
+  "examinedNotChanged": [
+    {
+      "id": "digital-human",
+      "status": "KISMİ",
+      "ready": ["separate_profile"],
+      "labelOnly": ["expression"],
+      "notImplemented": ["speech_out", "speech_in", "tts", "lip_sync", "arm_gesture", "full_body_animation", "stand_and_walk", "sit_and_stand", "object_interaction", "wardrobe"],
+      "reason": "Existing tests require digitalHuman false and lipSyncPass false. Photoreal, microphone, body motion, and live devices stay absent. No model download."
+    }
+  ],
+  "notRetried": ["d8-translation-gate"]
+}

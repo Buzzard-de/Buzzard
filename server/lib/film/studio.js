@@ -50,6 +50,7 @@ function draft(input = {}, root = process.cwd()) {
     orchestrator: "workforce",
     separateFromDigitalHuman: true,
     rendered: false,
+    charactersComposited: false,
     voiceover: "NOT_STARTED",
     music: "NOT_STARTED",
     edit: "NOT_STARTED",

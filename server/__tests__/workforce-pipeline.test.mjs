@@ -136,8 +136,10 @@ describe("department pipeline", () => {
     expect(fresh).toMatchObject({ kill: false, reason: "FRESH" });
     const grace = staleAction({ heartAt: 1000, now: 2500, staleMs: 1000, graceMs: 1000, staleSince: null, pidAlive: true });
     expect(grace).toMatchObject({ kill: false, reason: "GRACE", staleSince: 2500 });
-    const kill = staleAction({ heartAt: 1000, now: 3600, staleMs: 1000, graceMs: 1000, staleSince: 2500, pidAlive: true });
-    expect(kill).toMatchObject({ kill: true, reason: "STALE" });
+    const stop = staleAction({ heartAt: 1000, now: 3600, staleMs: 1000, graceMs: 1000, staleSince: 2500, pidAlive: true });
+    expect(stop).toMatchObject({ kill: false, action: "REQUEST_STOP", reason: "STALE" });
+    const last = staleAction({ heartAt: 1000, now: 5000, staleMs: 1000, graceMs: 1000, lastResortMs: 1000, staleSince: 2500, stopRequestedAt: 3600, pidAlive: true });
+    expect(last).toMatchObject({ kill: true, action: "LAST_RESORT", reason: "LAST_RESORT" });
     const dead = staleAction({ heartAt: 1000, now: 1100, staleMs: 1000, graceMs: 1000, staleSince: null, pidAlive: false });
     expect(dead).toMatchObject({ kill: true, reason: "PID_DEAD" });
   });

@@ -155,10 +155,18 @@ function createArmyDesk({ security, queue, factory, memory, root = process.cwd()
       if (!wave.length) break;
       for (const item of wave) {
         let output;
-        try {
-          output = item.army.run(input);
-        } catch (error) {
-          output = { ok: false, code: "ARMY_EXCEPTION", catalogWrite: false, commercialStarted: false, chargeable: false };
+        const lesson = memory && typeof memory.repeatBlocked === "function"
+          ? memory.repeatBlocked(caller, { scope: "department.chain", key: item.task.idempotencyKey })
+          : null;
+        const repeated = repeatDecision(lesson);
+        if (repeated.skip) {
+          output = classifyException({ code: repeated.code }, item.task.attempts);
+        } else {
+          try {
+            output = item.army.run(input);
+          } catch (error) {
+            output = classifyException(error, item.task.attempts);
+          }
         }
         const locks = output.catalogWrite !== true && output.commercialStarted !== true && output.chargeable !== true && output.posted !== true && output.moved !== true && output.liveShipment !== true && output.labelCreated !== true && output.filed !== true && output.sent !== true && output.applied !== true;
         const qa = review({ producerId: item.agent.id, reviewerId: "qa_independent", result: { tests: [{ name: `unit:${item.army.id}`, passed: output.ok === true && locks }], catalogWrite: false } });
@@ -166,13 +174,27 @@ function createArmyDesk({ security, queue, factory, memory, root = process.cwd()
         const passed = output.ok === true && locks && qa.status === "PASS" && securityReview.ok === true;
         if (!passed) {
           if (memory) memory.recordFailure(caller, { scope: "department.chain", key: item.task.idempotencyKey, reason: output.code, department: item.army.id });
-          queue.fail(item.agent.id, item.task.id, output.code);
+          if (output.retry === false && typeof queue.park === "function") {
+            const status = output.code === "HUMAN_APPROVAL_REQUIRED" || output.code === "COMMERCIAL_BLOCKED" ? "WAITING_APPROVAL" : "BLOCKED";
+            const parked = queue.park(item.agent.id, item.task.id, status, output.code);
+            if (!parked.ok) queue.fail(item.agent.id, item.task.id, output.code);
+          } else {
+            queue.fail(item.agent.id, item.task.id, output.code);
+          }
         } else {
           queue.complete(item.agent.id, item.task.id, { code: output.code, catalogWrite: false, commercialStarted: false, chargeable: false });
         }
         factory.recordResult(item.agent.id, passed ? "completed" : "failed");
         factory.release(item.agent.id);
-        finished.push({ army: item.army.id, task: item.task.id, code: passed ? output.code : queue.get(item.task.id).state === "FAILED" ? "EXPERT_QUEUE" : "RETRY", qa: qa.status, security: securityReview.code, passed });
+        const settledState = queue.get(item.task.id)?.state;
+        const settledCode = passed
+          ? output.code
+          : settledState === "FAILED"
+            ? "EXPERT_QUEUE"
+            : settledState === "BLOCKED" || settledState === "WAITING_APPROVAL"
+              ? settledState
+              : "RETRY";
+        finished.push({ army: item.army.id, task: item.task.id, code: settledCode, qa: qa.status, security: securityReview.code, passed });
       }
     }
     return { finished, peak };
@@ -355,7 +377,7 @@ function createArmyDesk({ security, queue, factory, memory, root = process.cwd()
     };
   }
 
-  function drain(caller, { waveCap = 4 } = {}) {
+  function drain(caller, { waveCap = 4, input = {} } = {}) {
     const auth = security.authorize(caller, "task.assign");
     if (!auth.ok) return { ok: false, code: auth.code, catalogWrite: false, commercialStarted: false, chargeable: false };
     const cap = Math.max(1, Math.min(6, Number(waveCap) || 4));
@@ -381,7 +403,7 @@ function createArmyDesk({ security, queue, factory, memory, root = process.cwd()
           if (!queued.ok) return { ok: false, code: queued.code, steps, catalogWrite: false };
         }
       }
-      const settled = settle(caller, {}, registry, cap);
+      const settled = settle(caller, input, registry, cap);
       peak = Math.max(peak, settled.peak);
       steps.push(...settled.finished);
       const open = stages.some((stage) => stage.specs.some((task) => queue.list().find((item) => item.idempotencyKey === stage.key(task))?.state !== "COMPLETED"));
@@ -422,4 +444,35 @@ function createArmyDesk({ security, queue, factory, memory, root = process.cwd()
   return { run, advance, continueCampaign, drain, tasks, tecdocReadiness, stockAlert, simulateSepa, quoteCarriers, readViewport };
 }
 
-module.exports = { createArmyDesk, CARRIERS };
+const BLOCKED_EXCEPTIONS = new Set([
+  "MODEL_NOT_INSTALLED",
+  "COMMERCIAL_BLOCKED",
+  "LIVE_PID_FORBIDDEN",
+  "CATALOG_WRITE_NOT_ARMED",
+  "HUMAN_APPROVAL_REQUIRED",
+]);
+
+function repeatDecision(lesson) {
+  const code = String(lesson && lesson.lesson || "");
+  if (!lesson || lesson.blocked !== true || !BLOCKED_EXCEPTIONS.has(code)) return { skip: false };
+  return { skip: true, code };
+}
+
+function classifyException(error, attempts = 1) {
+  const token = String(error && error.code || "").trim();
+  const known = BLOCKED_EXCEPTIONS.has(token);
+  const count = Number.isInteger(attempts) && attempts > 0 ? attempts : 1;
+  return {
+    ok: false,
+    code: known ? token : "ARMY_EXCEPTION",
+    rootCause: known ? token : "UNCLASSIFIED",
+    attempts: count,
+    retry: !known && count < 3,
+    catalogWrite: false,
+    commercialStarted: false,
+    chargeable: false,
+    processTouched: false,
+  };
+}
+
+module.exports = { createArmyDesk, classifyException, repeatDecision, CARRIERS };

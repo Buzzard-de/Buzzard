@@ -3,6 +3,10 @@
 const { isRetiredCategory } = require("./contract");
 const { translate } = require("./translation/engine");
 const { runDepartmentChain } = require("./departments/flow");
+const { reviewLocaleBoard } = require("./translation/localeBoard");
+const { redact } = require("./departments/customerDraft");
+const { scriptOf, pageMarkupContract } = require("./armies/continue");
+const { postJournal, advanceOrder, planCarrierReturn, tabletContract } = require("./armies/campaign");
 
 const DEPARTMENTS = [
   { id: "translation", specialty: "translation", commercial: false, live: "WORKING" },
@@ -27,7 +31,7 @@ const COMMERCIAL_ACTIONS = new Set(["buy", "purchase", "pay", "charge", "checkou
 
 function blockedCommerce(payload) {
   const action = String(payload?.action || "").toLowerCase();
-  if (COMMERCIAL_ACTIONS.has(action) || payload?.purchase === true || payload?.charge === true || payload?.send === true) {
+  if (COMMERCIAL_ACTIONS.has(action) || payload?.purchase === true || payload?.buy === true || payload?.charge === true || payload?.send === true) {
     return {
       executed: true,
       performed: false,
@@ -74,6 +78,19 @@ function handleCategory(payload) {
 function handleProduct(payload) {
   const required = ["sku", "title", "categoryId"];
   const missing = required.filter((field) => !String(payload[field] || "").trim());
+  const locales = payload.locales && typeof payload.locales === "object" ? payload.locales : {};
+  for (const [locale, value] of Object.entries(locales)) {
+    const script = scriptOf(locale, value, payload.rtl);
+    if (!script.ok) {
+      return {
+        executed: true,
+        performed: false,
+        commercialStarted: false,
+        code: script.code,
+        proposal: { sku: payload.sku || null, locale, catalogWrite: false },
+      };
+    }
+  }
   return {
     executed: true,
     performed: missing.length === 0,
@@ -84,6 +101,9 @@ function handleProduct(payload) {
 }
 
 function handleSeo(payload) {
+  if (payload.publish === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "SEO_PUBLISH_BLOCKED", proposal: { published: false } };
+  }
   const title = String(payload.title || payload.text || "").trim();
   if (!title) return { executed: true, performed: false, commercialStarted: false, code: "SEO_INPUT_REQUIRED", proposal: null };
   const description = String(payload.description || title).trim().slice(0, 160);
@@ -111,16 +131,20 @@ function handleMarketing(payload) {
 function handleCustomer(payload) {
   const question = String(payload.text || payload.question || "").trim();
   if (!question) return { executed: true, performed: false, commercialStarted: false, code: "CUSTOMER_INPUT_REQUIRED", proposal: null };
+  const redacted = redact(question);
   return {
     executed: true,
     performed: true,
     commercialStarted: false,
     code: "CUSTOMER_DRAFT_READY",
-    proposal: { status: "OPEN", reply: `Konu alındı: ${question}`, sent: false },
+    proposal: { status: "OPEN", reply: `Konu alındı: ${redacted}`, sent: false, containsEmail: redacted.includes("@") },
   };
 }
 
 function handleSupplier(payload) {
+  if (payload.order === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "COMMERCIAL_BLOCKED", proposal: { orderPlaced: false } };
+  }
   const fields = ["name", "country", "categoryId"];
   const missing = fields.filter((field) => !String(payload[field] || "").trim());
   return {
@@ -168,6 +192,9 @@ function handleStock(payload) {
 }
 
 function handleCustoms(payload) {
+  if (payload.file === true || payload.submit === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "FILING_BLOCKED", proposal: { filed: false, legalFiling: false } };
+  }
   const description = String(payload.description || payload.text || "").trim();
   if (!description) return { executed: true, performed: false, commercialStarted: false, code: "CUSTOMS_INPUT_REQUIRED", proposal: null };
   const hint = /öl|oil|filter|filtre/i.test(description) ? "8421" : null;
@@ -201,19 +228,66 @@ function simulation(code, proposal) {
   };
 }
 
-function handleFinance() {
+function handleFinance(payload = {}) {
+  if (payload.post === true || payload.transfer === true || payload.execute === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "COMMERCIAL_BLOCKED", proposal: { posted: false, moved: false, captured: false } };
+  }
+  if (Array.isArray(payload.lines)) {
+    const journal = postJournal(payload);
+    return { executed: true, performed: journal.ok === true, commercialStarted: false, code: journal.code, proposal: journal };
+  }
   return simulation("FINANCE_SIMULATION", { method: "SEPA", moved: false, captured: false });
 }
 
-function handleLogistics() {
+function handleLogistics(payload = {}) {
+  if (payload.label === true || payload.ship === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "SHIPMENT_BLOCKED", proposal: { liveShipment: false, labelCreated: false } };
+  }
+  if (payload.carrier) {
+    const plan = planCarrierReturn(payload);
+    return { executed: true, performed: plan.ok === true, commercialStarted: false, code: plan.code, proposal: plan };
+  }
   return simulation("LOGISTICS_SIMULATION", { liveShipment: false, labelCreated: false });
 }
 
-function handleWebsite() {
+function handleWebsite(payload = {}) {
+  if (payload.publish === true) {
+    return { executed: true, performed: false, commercialStarted: false, code: "WEBSITE_PUBLISH_BLOCKED", proposal: { livePublish: false, published: false } };
+  }
+  if (typeof payload.css === "string") {
+    const tablet = tabletContract(payload.css);
+    return {
+      executed: true,
+      performed: tablet.ok === true,
+      commercialStarted: false,
+      code: tablet.code,
+      proposal: { missing: tablet.missing, livePublish: false, published: false },
+    };
+  }
+  if (payload.pages && typeof payload.pages === "object") {
+    const pages = pageMarkupContract(payload.pages);
+    return {
+      executed: true,
+      performed: pages.ok === true,
+      commercialStarted: false,
+      code: pages.code,
+      proposal: { missing: pages.missing, livePublish: false, published: false },
+    };
+  }
   return simulation("WEBSITE_DRAFT", { livePublish: false });
 }
 
-function handleOrder() {
+function handleOrder(payload = {}) {
+  if (payload.event) {
+    const moved = advanceOrder({ status: payload.status || "DRAFT" }, payload.event);
+    return {
+      executed: true,
+      performed: moved.ok === true,
+      commercialStarted: false,
+      code: moved.code,
+      proposal: moved,
+    };
+  }
   return {
     executed: true,
     performed: true,
@@ -296,6 +370,16 @@ function createDepartments({ languages, adapter: defaultAdapter = null, security
         },
       });
     }
+    if (department.id === "translation" && payload.mode === "script-board") {
+      const board = reviewLocaleBoard(payload.slots || {});
+      return finish(department.id, {
+        executed: true,
+        performed: board.ok === true,
+        commercialStarted: false,
+        code: board.code,
+        proposal: board,
+      });
+    }
     if (department.id === "translation") {
       const proposal = translate(
         {
@@ -310,12 +394,15 @@ function createDepartments({ languages, adapter: defaultAdapter = null, security
       if (!screen.safe) {
         return finish(department.id, { executed: false, performed: false, commercialStarted: false, code: screen.code || "ESAT_HOLD", proposal: null });
       }
+      const withBoard = proposal.code === "MODEL_NOT_INSTALLED"
+        ? { ...proposal, meaningApproved: false, scriptBoard: reviewLocaleBoard(payload.slots || {}) }
+        : proposal;
       return finish(department.id, {
         executed: proposal.performed === true,
         performed: proposal.performed,
         commercialStarted: false,
         code: proposal.code,
-        proposal,
+        proposal: withBoard,
         languageProfile: language ? language.id : null,
       });
     }

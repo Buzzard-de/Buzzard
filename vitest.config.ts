@@ -29,7 +29,6 @@ export default defineConfig({
       "!server/__tests__/councilFloor.test.mjs",
       "!server/__tests__/councilLive.test.mjs",
       "!server/__tests__/councilSystem.test.mjs",
-      "!server/__tests__/personalVoice.test.mjs",
       "!server/__tests__/realLocalModel.test.mjs",
       "server/__tests__/ecosystemScorecard.test.mjs",
       "lib/categories/i18n.test.ts",

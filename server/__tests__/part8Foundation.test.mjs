@@ -107,13 +107,32 @@ describe("cartService", () => {
   });
 });
 
+function cartReadyForDryRun(cartService) {
+  const catalogReadService = require("../lib/storefront/catalogReadService.js");
+  const catalogCache = require("../lib/storefront/catalogCache.js");
+  catalogCache.invalidate();
+  const products = [ensureVisibleProduct(), ...catalogReadService.listProducts({ page: 1, limit: 20 }).items];
+  const seen = new Set();
+  for (const product of products) {
+    if (!product?.id || seen.has(product.id)) continue;
+    seen.add(product.id);
+    const cart = cartService.createCart({
+      sessionId: `state-${crypto.randomBytes(3).toString("hex")}`,
+      customerId: "cust_vitest_chk",
+    });
+    const added = cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1, customerId: "cust_vitest_chk" });
+    if (!added.error && (added.items?.length || added.cart?.items?.length)) return { cart, added };
+  }
+  return { error: "no_saleable_visible_product" };
+}
+
 describe("checkoutService state machine", () => {
   it("blocks illegal transitions", () => {
     const checkoutService = require("../lib/commerce/checkoutService.js");
     const cartService = require("../lib/commerce/cartService.js");
-    const product = ensureVisibleProduct();
-    const cart = cartService.createCart({ sessionId: "state-test", customerId: "cust_vitest_chk" });
-    cartService.addItem(cart.cart.id, { productId: product.id, quantity: 1, customerId: "cust_vitest_chk" });
+    const ready = cartReadyForDryRun(cartService);
+    expect(ready.error).toBeUndefined();
+    const cart = ready.cart;
 
     const chk = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN", customerId: "cust_vitest_chk" });
     expect(chk.id || chk.checkout?.id).toBeTruthy();

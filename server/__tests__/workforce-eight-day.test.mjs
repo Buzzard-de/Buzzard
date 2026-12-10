@@ -74,7 +74,7 @@ describe("eight day workforce clock", () => {
         },
       ]);
       const result = createRunner({ home }).run();
-      expect(result.code).toBe("PLAN_DONE");
+      expect(result).toMatchObject({ ok: false, code: "PLAN_SETTLED", failed: ["translate"] });
       expect(result.items.find((item) => item.planId === "translate")).toMatchObject({
         state: "FAILED",
         code: "MODEL_NOT_INSTALLED",
@@ -107,8 +107,8 @@ describe("eight day workforce clock", () => {
         },
       ]);
       const result = createRunner({ home }).run();
-      expect(result.code).toBe("PLAN_DONE");
-      expect(result.items.find((item) => item.planId === "buy").code).toBe("COMMERCIAL_BLOCKED");
+      expect(result).toMatchObject({ ok: false, code: "PLAN_SETTLED", blocked: ["buy"] });
+      expect(result.items.find((item) => item.planId === "buy")).toMatchObject({ state: "BLOCKED", code: "COMMERCIAL_BLOCKED" });
       expect(result.items.find((item) => item.planId === "count").state).toBe("COMPLETED");
     } finally {
       rmSync(home, { recursive: true, force: true });

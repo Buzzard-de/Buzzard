@@ -231,6 +231,10 @@ function createHub({ storePath, safeCap = 4, approval = null, workforce = null, 
         sent: false,
         code: "WHATSAPP_SEND_DENIED",
       });
+      holdOutbound({
+        idempotencyKey: `wa:${id}`,
+        body: { messageId: id, from: message.from, text: "durum", sent: false },
+      });
     }
     finishFlight(message);
     save();

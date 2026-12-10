@@ -152,19 +152,29 @@ function ownLocaleCopy(slots = {}) {
 }
 
 function scriptOf(locale, text, rtl) {
-  if (!String(text || "").trim()) return { ok: false, code: "TEXT_REQUIRED" };
+  const value = String(text || "");
+  if (!value.trim()) return { ok: false, code: "TEXT_REQUIRED" };
+  const arabic = /[\u0600-\u06FF]/.test(value);
+  const greek = /[\u0370-\u03FF]/.test(value);
+  const cyrillic = /[\u0400-\u04FF]/.test(value);
   if (locale === "ar") {
-    if (!/[\u0600-\u06FF]/.test(text)) return { ok: false, code: "ARABIC_SCRIPT_REQUIRED" };
+    if (!arabic) return { ok: false, code: "ARABIC_SCRIPT_REQUIRED" };
     if (rtl === false) return { ok: false, code: "ARABIC_RTL_REQUIRED" };
+    if (greek || cyrillic) return { ok: false, code: "SCRIPT_OWNERSHIP" };
     return { ok: true, code: "SCRIPT_OK" };
   }
-  if (locale === "el" && !/[\u0370-\u03FF]/.test(text)) return { ok: false, code: "GREEK_SCRIPT_REQUIRED" };
-  if (locale === "bg" && !/[\u0400-\u04FF]/.test(text)) return { ok: false, code: "CYRILLIC_SCRIPT_REQUIRED" };
-  if (locale !== "el" && locale !== "bg") {
-    const foreign = /[\u0600-\u06FF\u0400-\u04FF\u0370-\u03FF]/.test(text);
-    if (foreign && !LATIN.test(text)) return { ok: false, code: "SCRIPT_OWNERSHIP" };
-    if (!LATIN.test(text)) return { ok: false, code: "LATIN_SCRIPT_REQUIRED" };
+  if (locale === "el") {
+    if (!greek) return { ok: false, code: "GREEK_SCRIPT_REQUIRED" };
+    if (arabic || cyrillic) return { ok: false, code: "SCRIPT_OWNERSHIP" };
+    return { ok: true, code: "SCRIPT_OK" };
   }
+  if (locale === "bg") {
+    if (!cyrillic) return { ok: false, code: "CYRILLIC_SCRIPT_REQUIRED" };
+    if (arabic || greek) return { ok: false, code: "SCRIPT_OWNERSHIP" };
+    return { ok: true, code: "SCRIPT_OK" };
+  }
+  if (arabic || greek || cyrillic) return { ok: false, code: "SCRIPT_OWNERSHIP" };
+  if (!LATIN.test(value)) return { ok: false, code: "LATIN_SCRIPT_REQUIRED" };
   return { ok: true, code: "SCRIPT_OK" };
 }
 

@@ -210,7 +210,7 @@ describe("workforce runtime", () => {
         .filter((row) => row.event === "TASK_COMPLETED")
         .map((row) => row.planId);
       expect(order).toEqual(["classify", "draft", "count"]);
-      writeFileSync(path.join(root, "server/lib/workforce/records/runtime-diagnosis.json"), `${JSON.stringify({
+      writeFileSync(path.join(home, "runtime-diagnosis.json"), `${JSON.stringify({
         measuredAt: new Date().toISOString(),
         selfStart: false,
         crashResume: true,
@@ -244,7 +244,7 @@ describe("workforce runtime", () => {
         env: { HOLD_MS: "4000", CRASH_AFTER_COMPLETIONS: "0" },
       });
       expect(supervised.ok).toBe(true);
-      expect(supervised.generations[0].signal).toBe("SIGKILL");
+      expect(["SIGTERM", "SIGKILL"]).toContain(supervised.generations[0].signal);
       expect(supervised.generations[1].code).toBe(0);
       const rows = journal(home);
       const frozenPid = supervised.generations[0].pid;

@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { assertTestPath } = require("./catalogWriter");
+const { redactValue } = require("./runtime/redact");
 
 function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
   const tasks = new Map();
@@ -19,10 +20,11 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
   function persist() {
     if (!persistence.enabled) return { ok: false, code: persistence.code || "PERSISTENCE_OFF" };
     fs.mkdirSync(path.dirname(persistence.path), { recursive: true });
-    fs.writeFileSync(persistence.path, `${JSON.stringify({
+    const stored = redactValue({
       tasks: [...tasks.values()],
       messages,
-    }, null, 2)}\n`);
+    });
+    fs.writeFileSync(persistence.path, `${JSON.stringify(stored, null, 2)}\n`);
     return { ok: true, path: persistence.path };
   }
 
@@ -57,6 +59,7 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     if (input.idempotencyKey && byKey.has(input.idempotencyKey)) {
       return { ok: true, duplicate: true, task: tasks.get(byKey.get(input.idempotencyKey)) };
     }
+    if (input.id && tasks.has(input.id)) return { ok: false, code: "DUPLICATE_TASK", catalogWrite: false };
     const task = {
       id: input.id || `task_${crypto.randomBytes(4).toString("hex")}`,
       kind: input.kind,
@@ -74,6 +77,12 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
       leaseUntil: 0,
       output: null,
       producerId: null,
+      discoveredAt: new Date().toISOString(),
+      startedAt: null,
+      lastRunAt: null,
+      progress: 0,
+      owner: input.assignee || null,
+      result: null,
     };
     tasks.set(task.id, task);
     if (task.idempotencyKey) byKey.set(task.idempotencyKey, task.id);
@@ -86,6 +95,7 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     const next = [...tasks.values()].find((task) => {
       if (taskId && task.id !== taskId) return false;
       if (task.state !== "QUEUED") return false;
+      if (task.leaseOwner) return false;
       if (task.assignee && task.assignee !== agentId) return false;
       if (!dependenciesReady(task)) return false;
       if (fileConflict(task)) return false;
@@ -100,6 +110,9 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     next.leaseUntil = now + ttlMs;
     next.attempts += 1;
     next.producerId = next.producerId || agentId;
+    next.owner = agentId;
+    if (!next.startedAt) next.startedAt = new Date(now).toISOString();
+    next.lastRunAt = new Date(now).toISOString();
     persist();
     return { ok: true, task: next };
   }
@@ -108,9 +121,15 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     const task = tasks.get(taskId);
     if (!task) return { ok: false, code: "UNKNOWN_TASK" };
     if (task.state !== "LEASED" || task.leaseOwner !== agentId) return { ok: false, code: "LOCK_MISMATCH" };
+    if (output && output.translationComplete === true && output.verified !== true) {
+      return { ok: false, code: "UNVERIFIED" };
+    }
     task.state = "COMPLETED";
     task.output = output;
+    task.result = output || null;
     task.leaseOwner = null;
+    task.lastRunAt = new Date().toISOString();
+    task.progress = output && Number.isFinite(output.progress) ? output.progress : 100;
     persist();
     return { ok: true, task };
   }
@@ -123,14 +142,33 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     task.lastError = reason || "FAILED";
     task.leaseOwner = null;
     task.assignee = null;
+    task.lastRunAt = new Date().toISOString();
+    task.result = { code: reason || "FAILED", approved: false };
+    persist();
+    return { ok: true, task };
+  }
+
+  function park(agentId, taskId, status, reason) {
+    const task = tasks.get(taskId);
+    if (!task) return { ok: false, code: "UNKNOWN_TASK" };
+    if (task.state !== "LEASED" || task.leaseOwner !== agentId) return { ok: false, code: "LOCK_MISMATCH" };
+    if (status !== "WAITING_APPROVAL" && status !== "BLOCKED") return { ok: false, code: "PARK_STATUS" };
+    task.state = status;
+    task.lastError = reason || status;
+    task.leaseOwner = null;
+    task.lastRunAt = new Date().toISOString();
+    task.progress = 0;
+    task.result = { code: reason || status, approved: false, verified: false, translationComplete: false, catalogWrite: false };
     persist();
     return { ok: true, task };
   }
 
   function recover(now = Date.now(), options = {}) {
     const force = Boolean(options && options.force);
+    const department = options && options.department ? String(options.department) : "";
     let recovered = 0;
     for (const task of tasks.values()) {
+      if (department && task.department !== department) continue;
       if (task.state === "LEASED" && (force || task.leaseUntil <= now)) {
         task.state = task.attempts >= task.maxAttempts ? "FAILED" : "QUEUED";
         task.leaseOwner = null;
@@ -146,6 +184,9 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     const task = tasks.get(taskId);
     if (!task) return { ok: false, code: "UNKNOWN_TASK" };
     if (task.state === "COMPLETED") return { ok: false, code: "ALREADY_COMPLETE" };
+    if (task.state === "LEASED" && task.leaseOwner && task.leaseUntil > Date.now()) {
+      return { ok: false, code: "LEASE_HELD", catalogWrite: false };
+    }
     task.assignee = agentId;
     task.state = "QUEUED";
     task.leaseOwner = null;
@@ -176,6 +217,7 @@ function createQueue({ maxConcurrent = 6, storePath = null } = {}) {
     lease,
     complete,
     fail,
+    park,
     recover,
     reassign,
     postMessage,

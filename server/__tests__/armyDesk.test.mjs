@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const { createWorkforce } = require("../lib/workforce");
-const { createArmyDesk } = require("../lib/workforce/armies");
+const { createArmyDesk, classifyException, repeatDecision } = require("../lib/workforce/armies");
 const campaign = require("../lib/workforce/armies/campaign");
 const nextWave = require("../lib/workforce/armies/continue");
 const { auditLocaleScripts } = require("../lib/workforce/translation/gapScan");
@@ -260,5 +260,45 @@ describe("twelve army desk", () => {
     expect(workforce.departments.handle("website", { payload: {} }).code).toBe("WEBSITE_DRAFT");
     expect(workforce.departments.handle("finance", { payload: { action: "pay" } })).toMatchObject({ code: "COMMERCIAL_BLOCKED", commercialStarted: false, catalogWrite: false });
     for (const file of protectedFiles) expect(hash(file)).toBe(before[file]);
+  });
+
+  it("parks a known blocked exception and retries an unknown one at most three times", () => {
+    expect(classifyException({ code: "MODEL_NOT_INSTALLED" }, 3)).toMatchObject({
+      code: "MODEL_NOT_INSTALLED",
+      rootCause: "MODEL_NOT_INSTALLED",
+      attempts: 3,
+      retry: false,
+      catalogWrite: false,
+      commercialStarted: false,
+      processTouched: false,
+    });
+    expect(classifyException(new Error("boom"), 1)).toMatchObject({ code: "ARMY_EXCEPTION", rootCause: "UNCLASSIFIED", retry: true, attempts: 1 });
+    expect(classifyException(new Error("boom"), 3).retry).toBe(false);
+    const workforce = createWorkforce({ maxConcurrent: 6 });
+    const queued = workforce.queue.enqueue({
+      id: "army-exception-model",
+      department: "translation",
+      specialty: "translation",
+      assignee: "translator_1",
+      idempotencyKey: "exception:model",
+      maxAttempts: 3,
+      payload: { acceptance: "do not retry a missing model" },
+    });
+    const leased = workforce.queue.lease({ agentId: "translator_1", taskId: queued.task.id });
+    const parked = workforce.queue.park(leased.task.leaseOwner, leased.task.id, "BLOCKED", "MODEL_NOT_INSTALLED");
+    expect(parked.task.state).toBe("BLOCKED");
+    expect(parked.task.lastError).toBe("MODEL_NOT_INSTALLED");
+    expect(workforce.queue.list({ state: "QUEUED" }).some((task) => task.id === queued.task.id)).toBe(false);
+  });
+
+  it("skips a known blocked lesson and still allows an unknown failure to retry", () => {
+    expect(repeatDecision({ blocked: true, lesson: "MODEL_NOT_INSTALLED" })).toEqual({ skip: true, code: "MODEL_NOT_INSTALLED" });
+    expect(repeatDecision({ blocked: true, lesson: "ARMY_EXCEPTION" })).toEqual({ skip: false });
+    expect(repeatDecision({ blocked: false, code: "NO_LESSON" })).toEqual({ skip: false });
+    const workforce = createWorkforce({ maxConcurrent: 6 });
+    const caller = { id: "translator_1", kind: "agent", department: "translation" };
+    workforce.memory.recordFailure(caller, { scope: "department.chain", key: "exception:repeat", reason: "MODEL_NOT_INSTALLED", department: "translation" });
+    const lesson = workforce.memory.repeatBlocked(caller, { scope: "department.chain", key: "exception:repeat" });
+    expect(repeatDecision(lesson)).toEqual({ skip: true, code: "MODEL_NOT_INSTALLED" });
   });
 });

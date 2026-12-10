@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { createRunner } = require("./runner");
+const { createRunner, runnerExitCode } = require("./runner");
 const { superviseUntil } = require("./watchdog");
 const { PROGRAM_DEADLINE } = require("./policy");
 
@@ -19,6 +19,7 @@ if (command === "supervise") {
   superviseUntil({
     home,
     cliPath: __filename,
+    permitPath: process.env.BUZZARD_LIVE_CUTOVER_PERMIT || null,
     deadlineAt,
     env: {
       DEADLINE_AT: new Date(deadlineAt).toISOString(),
@@ -47,6 +48,7 @@ if (command === "supervise") {
     idlePollMs: Number(process.env.IDLE_POLL_MS || 0),
     deadlineAt: Number.isFinite(deadlineAt) ? deadlineAt : null,
     autonomy: process.env.BUZZARD_AUTONOMY === "1",
+    releaseSlotOnReturn: false,
   });
 
   if (!runner.ok) {
@@ -54,11 +56,18 @@ if (command === "supervise") {
     process.exit(2);
   }
 
-  const result = runner.run();
-  if (result.code === "DEADLINE_REACHED") process.exit(0);
-  if (!result.ok) {
-    process.stderr.write(`${result.code}\n`);
+  const finish = (result) => {
+    if (runnerExitCode(result) === 0) process.exit(0);
+    process.stderr.write(`${result && result.code ? result.code : "RUNNER_FAILED"}\n`);
     process.exit(1);
+  };
+  const result = runner.run();
+  if (result && typeof result.then === "function") {
+    result.then(finish).catch((error) => {
+      process.stderr.write(`${error && error.stack ? error.stack : String(error)}\n`);
+      process.exit(1);
+    });
+  } else {
+    finish(result);
   }
-  process.exit(0);
 }

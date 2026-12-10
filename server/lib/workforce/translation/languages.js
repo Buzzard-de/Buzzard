@@ -2,6 +2,7 @@
 
 const { BASE_LOCALES, WEAK_LOCALES, isWeakLocale } = require("../contract");
 const { regionalConflict } = require("./quality");
+const { scriptOf } = require("../armies/continue");
 
 const REGIONS = {
   es: [
@@ -62,28 +63,20 @@ function createLanguageRegistry() {
     return { ok: true, language };
   }
 
-  function scriptOk(locale, text) {
-    const value = String(text || "");
-    if (!value.trim()) return false;
-    if (locale === "ar") return /\p{Script=Arabic}/u.test(value);
-    if (locale === "bg") return /\p{Script=Cyrillic}/u.test(value);
-    if (locale === "el") return /\p{Script=Greek}/u.test(value);
-    return /\p{Script=Latin}/u.test(value);
-  }
-
-  function inspect(locale, { text = "", region = null } = {}) {
+  function inspect(locale, { text = "", region = null, rtl = undefined } = {}) {
     const language = languages.get(locale);
     if (!language) return { ok: false, code: "UNKNOWN_LANGUAGE", autoPass: false };
     if (region && !language.regions.some((item) => item.id === region)) {
       return { ok: false, code: "REGION_MISMATCH", autoPass: false, weak: language.weak };
     }
-    const scriptMatches = scriptOk(locale, text);
+    const script = scriptOf(locale, text, rtl);
     const regional = Boolean(region && regionalConflict(region, text));
-    const passed = scriptMatches && !regional;
+    const passed = script.ok === true && !regional;
     return {
       ok: true,
       code: language.weak ? "WEAK_LOCALE_NO_AUTO_PASS" : passed ? "LOCALE_CHECK_PASSED" : "LOCALE_CHECK_FAILED",
       passed,
+      scriptCode: script.code,
       autoPass: false,
       weak: language.weak,
       region: region || null,

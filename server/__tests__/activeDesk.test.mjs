@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -11,15 +11,13 @@ const { LIVE_HOME } = require("../lib/workforce/runtime/autonomyBridge");
 const { ARMIES } = require("../lib/comms/centralHub");
 
 const root = path.resolve(import.meta.dirname, "../..");
-const livePids = [2113478, 2113730, 2118777];
+const RETIRED_RUNNER_PID = 2118777;
 
-function alive(pid) {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error && error.code === "EPERM";
-  }
+function recordedLivePids(workRoot) {
+  const home = path.join(workRoot, "server/lib/workforce/records/eight-day");
+  const heartbeat = JSON.parse(readFileSync(path.join(home, "heartbeat.json"), "utf8"));
+  const service = JSON.parse(readFileSync(path.join(home, "service.json"), "utf8"));
+  return [...new Set([heartbeat.pid, service.pid, service.runnerPid].filter((pid) => Number.isInteger(pid)))];
 }
 
 describe("active desk at the measured cap", () => {
@@ -58,6 +56,9 @@ describe("active desk at the measured cap", () => {
     expect(report.review).toMatchObject({ qa: "PASS", security: "ESAT_PASS" });
     expect(report.liveRunner).toBe(false);
     expect(filmDir.startsWith(LIVE_HOME)).toBe(false);
-    for (const pid of livePids) expect(alive(pid)).toBe(true);
+    const watched = recordedLivePids(root);
+    expect(watched.length).toBeGreaterThan(0);
+    expect(watched).not.toContain(RETIRED_RUNNER_PID);
+    for (const pid of watched) expect(existsSync(`/proc/${pid}/status`)).toBe(true);
   });
 });

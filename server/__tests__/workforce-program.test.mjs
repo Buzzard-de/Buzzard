@@ -22,8 +22,9 @@ const protectedFiles = [
 ];
 const before = Object.fromEntries(protectedFiles.map((file) => [file, hash(file)]));
 
-function hash(relative) {
-  return createHash("sha256").update(readFileSync(path.join(root, relative))).digest("hex");
+function hash(file) {
+  const target = file.startsWith("/") ? file : path.join(root, file);
+  return createHash("sha256").update(readFileSync(target)).digest("hex");
 }
 
 describe("workforce program", () => {
@@ -167,7 +168,11 @@ print(json.dumps({
       expect(summary.commercialExecution).toBe("BLOCKED");
       expect(summary.teams.translation.done).toBeGreaterThan(0);
       expect(summary.teams.price.failed).toBe(0);
-      const recordPath = path.join(root, "server/lib/workforce/records/program-status.json");
+      const recordPath = path.join(directory, "program-status.json");
+      const permanentReport = path.join(root, "server/lib/workforce/records/day-1.md");
+      const permanentStatus = path.join(root, "server/lib/workforce/records/program-status.json");
+      const reportBefore = hash(permanentReport);
+      const statusBefore = hash(permanentStatus);
       const flushed = workforce.registry.flush(recordPath);
       expect(flushed.ok).toBe(true);
       const stored = JSON.parse(readFileSync(recordPath, "utf8"));
@@ -175,9 +180,11 @@ print(json.dumps({
       expect(stored.summary.blockedGates).toBe(4);
       expect(stored.blocked.map((gate) => gate.status)).toEqual(["blocked", "blocked", "blocked", "blocked"]);
       expect(stored.entries.every((entry) => entry.status === "done")).toBe(true);
-      const report = readFileSync(path.join(root, "server/lib/workforce/records/day-1.md"), "utf8");
+      const report = readFileSync(path.join(directory, "day-1.md"), "utf8");
       expect(report).toContain("Blokeli onay kapıları");
       expect(report).toContain("CATALOG_WRITE_NOT_ARMED");
+      expect(hash(permanentReport)).toBe(reportBefore);
+      expect(hash(permanentStatus)).toBe(statusBefore);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

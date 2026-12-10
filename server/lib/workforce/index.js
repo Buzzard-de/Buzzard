@@ -11,6 +11,8 @@ const { createApprovalCenter } = require("./approvalCenter");
 const { createCommandCenter } = require("./commandCenter");
 const { createLocalModelAdapter } = require("./translation/localAdapter");
 const { evaluate, createReviewQueues } = require("./translation/quality");
+const { createTranslationLane } = require("./translation/continuous");
+const { keepWorking } = require("./keepWorking");
 const { createRegistry } = require("./registry");
 const { hostSnapshot, localeCoverage, COMPARISON } = require("./translation/modelCatalog");
 const { productionWrite } = require("./catalogWriter");
@@ -62,6 +64,7 @@ function createWorkforce(options = {}) {
       scopes: [`${department.id}.read`, "department.chain"],
     });
   }
+  const translationLane = createTranslationLane({ queue, factory, reviewQueues });
 
   function phaseReport() {
     return [
@@ -94,9 +97,13 @@ function createWorkforce(options = {}) {
     reviewQueues,
     registry,
     phaseReport,
+    continuous(options) {
+      return keepWorking({ security, queue, factory, memory, translation: { lane: translationLane }, human: HUMAN }, options);
+    },
     translation: {
       adapter: localModel,
       evaluate,
+      lane: translationLane,
       host: hostSnapshot(),
       coverage: localeCoverage(),
       comparison: COMPARISON,

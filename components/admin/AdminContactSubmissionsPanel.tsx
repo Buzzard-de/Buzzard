@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
 import { useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import { apiBaseUrl } from "@/lib/api/config";
@@ -13,6 +14,7 @@ interface SubmissionRow {
 }
 
 export default function AdminContactSubmissionsPanel() {
+  const { t } = useLocale();
   const [rows, setRows] = useState<SubmissionRow[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,7 @@ export default function AdminContactSubmissionsPanel() {
     <div className="admin-panel">
       <header className="admin-panel-head">
         <h1>Kontaktanfragen</h1>
-        <p>Formular-Eingänge von der Website (gespeichert über POST /api/contact)</p>
+        <p>{t("admin.contactLead")}</p>
       </header>
 
       {error && <p className="shop-modal-error">{error}</p>}

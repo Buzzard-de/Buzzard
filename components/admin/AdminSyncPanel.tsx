@@ -7,7 +7,7 @@ import type { ImportLogEntry, SyncJob } from "@/lib/admin/types";
 const DEMO_IMPORT = [
   {
     supplier_sku: "DEMO-IMPORT-001",
-    name: "Demo Import Bremsflüssigkeit",
+    name: "Demo brake fluid",
     brand: "Demo Brand",
     supplier_category: "Brakes",
     supplier_price: { amount: 4.5, currency: "EUR" },

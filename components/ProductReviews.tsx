@@ -8,11 +8,13 @@ import {
   type ProductReviewStats,
 } from "@/lib/reviewsRatings/storefront";
 import { isReviewsRatingsEnabled } from "@/lib/api/config";
+import { useLocale } from "@/lib/i18n/context";
 
 function Stars({ value }: { value: number }) {
+  const { t } = useLocale();
   const rounded = Math.round(value);
   return (
-    <span className="product-review-stars" aria-label={`${value.toFixed(1)} von 5 Sternen`}>
+    <span className="product-review-stars" aria-label={t("reviews.stars").replace("{value}", value.toFixed(1))}>
       {"★★★★★".split("").map((star, index) => (
         <span key={index} className={index < rounded ? "star-filled" : "star-empty"}>
           {star}
@@ -23,6 +25,7 @@ function Stars({ value }: { value: number }) {
 }
 
 export default function ProductReviews({ sku }: { sku: string }) {
+  const { t } = useLocale();
   const [stats, setStats] = useState<ProductReviewStats | null>(null);
   const [reviews, setReviews] = useState<ProductReviewRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -68,10 +71,10 @@ export default function ProductReviews({ sku }: { sku: string }) {
     });
     setSubmitting(false);
     if (!result.ok) {
-      setError("Bewertung konnte nicht gesendet werden.");
+      setError(t("reviews.sendError"));
       return;
     }
-    setMessage("Vielen Dank — Ihre Bewertung wird nach Prüfung veröffentlicht.");
+    setMessage(t("reviews.thanks"));
     setTitle("");
     setBody("");
     await reload();
@@ -80,8 +83,8 @@ export default function ProductReviews({ sku }: { sku: string }) {
   if (loading) {
     return (
       <section className="product-detail-section product-reviews">
-        <h2>Bewertungen</h2>
-        <p className="product-reviews-empty">Lade Bewertungen…</p>
+        <h2>{t("reviews.title")}</h2>
+        <p className="product-reviews-empty">{t("reviews.loading")}</p>
       </section>
     );
   }
@@ -91,20 +94,18 @@ export default function ProductReviews({ sku }: { sku: string }) {
 
   return (
     <section className="product-detail-section product-reviews">
-      <h2>Bewertungen</h2>
+      <h2>{t("reviews.title")}</h2>
 
       {reviewCount > 0 ? (
         <div className="product-reviews-summary">
           <Stars value={average} />
           <p>
-            {average.toFixed(1)} / 5 · {reviewCount} Bewertung{reviewCount === 1 ? "" : "en"}
+            {average.toFixed(1)} / 5 · {t(reviewCount === 1 ? "reviews.countOne" : "reviews.count").replace("{count}", String(reviewCount))}
           </p>
         </div>
       ) : (
         <p className="product-reviews-empty">
-          {apiUnavailable
-            ? "Bewertungen werden geladen, sobald unser Backend online ist. Katalog und Produktdetails bleiben verfügbar."
-            : "Noch keine veröffentlichten Bewertungen."}
+          {apiUnavailable ? t("reviews.offline") : t("reviews.empty")}
         </p>
       )}
 
@@ -112,45 +113,45 @@ export default function ProductReviews({ sku }: { sku: string }) {
         {reviews.map((review) => (
           <li key={review.id} className="product-review-item">
             <div className="product-review-head">
-              <strong>{review.customer_name || "Kunde"}</strong>
+              <strong>{review.customer_name || t("reviews.customer")}</strong>
               <Stars value={review.rating} />
             </div>
             {review.title ? <h3>{review.title}</h3> : null}
             <p>{review.body}</p>
-            {review.verified ? <small className="product-review-verified">Verifizierter Kauf</small> : null}
+            {review.verified ? <small className="product-review-verified">{t("reviews.verified")}</small> : null}
           </li>
         ))}
       </ul>
 
       {isReviewsRatingsEnabled() && !apiUnavailable ? (
         <form className="product-review-form" onSubmit={handleSubmit}>
-          <h3>Bewertung schreiben</h3>
+          <h3>{t("reviews.write")}</h3>
           <label>
-            Name
+            {t("reviews.name")}
             <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
           </label>
           <label>
-            Sterne
+            {t("reviews.starsLabel")}
             <select value={rating} onChange={(e) => setRating(Number(e.target.value))}>
               {[5, 4, 3, 2, 1].map((value) => (
                 <option key={value} value={value}>
-                  {value} Sterne
+                  {t("reviews.starsOption").replace("{count}", String(value))}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Titel
+            {t("reviews.titleField")}
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
           </label>
           <label>
-            Bewertung
+            {t("reviews.body")}
             <textarea value={body} onChange={(e) => setBody(e.target.value)} required minLength={10} maxLength={2000} rows={4} />
           </label>
           {error && <p className="shop-modal-error">{error}</p>}
           {message && <p className="admin-login-hint">{message}</p>}
           <button type="submit" className="shop-btn-secondary" disabled={submitting}>
-            {submitting ? "Sende…" : "Bewertung absenden"}
+            {submitting ? t("reviews.sending") : t("reviews.submit")}
           </button>
         </form>
       ) : null}

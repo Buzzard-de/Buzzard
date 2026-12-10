@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useShop } from "@/lib/shop";
 import { fetchTecDocCompatibility } from "@/lib/supplierHub/client";
 import { isVehicleApiEnabled } from "@/lib/api/config";
+import { useLocale } from "@/lib/i18n/context";
 
 interface TecDocFitmentNoteProps {
   sku: string;
@@ -11,6 +12,7 @@ interface TecDocFitmentNoteProps {
 
 export default function TecDocFitmentNote({ sku }: TecDocFitmentNoteProps) {
   const { vehicle } = useShop();
+  const { t } = useLocale();
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,11 +27,11 @@ export default function TecDocFitmentNote({ sku }: TecDocFitmentNoteProps) {
         if (cancelled) return;
         const match = rows.some((row) => row.vehicle_id === vehicle.vehicleId);
         if (rows.length === 0) {
-          setMessage("Noch keine TecDoc-Zuordnung für dieses Produkt hinterlegt.");
+          setMessage(t("fitment.none"));
         } else if (match) {
-          setMessage(`Passt zu Ihrem Fahrzeug (${vehicle.brand} ${vehicle.model}).`);
+          setMessage(t("fitment.match").replace("{vehicle}", `${vehicle.brand} ${vehicle.model}`));
         } else {
-          setMessage("TecDoc: Keine bestätigte Passform für das gewählte Fahrzeug.");
+          setMessage(t("fitment.mismatch"));
         }
       })
       .catch(() => {
@@ -39,7 +41,7 @@ export default function TecDocFitmentNote({ sku }: TecDocFitmentNoteProps) {
     return () => {
       cancelled = true;
     };
-  }, [sku, vehicle]);
+  }, [sku, t, vehicle]);
 
   if (!message) return null;
 

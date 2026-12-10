@@ -67,7 +67,7 @@ export default function CartView() {
     <div className="cart-page">
       <CommerceDryRunBanner />
       <h1 className="shop-page-title">{t("cart.title")}</h1>
-      {syncing && <p className="cart-loading" aria-live="polite">{t("cart.loading") || "Warenkorb wird aktualisiert…"}</p>}
+      {syncing && <p className="cart-loading" aria-live="polite">{t("cart.loading")}</p>}
       {lastErrorKey && <p className="shop-modal-error" role="alert">{t(lastErrorKey) || lastErrorKey}</p>}
 
       {showPrices() && freeShippingRemaining > 0 && (

@@ -49,6 +49,7 @@ export function persistLocale(locale: BuzzardLocale, manual = false): void {
   try {
     localStorage.setItem(STORAGE_KEY, locale);
     localStorage.setItem(MANUAL_OVERRIDE_KEY, manual ? "1" : "0");
+    document.cookie = `${STORAGE_KEY}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
   } catch {
     /* ignore */
   }

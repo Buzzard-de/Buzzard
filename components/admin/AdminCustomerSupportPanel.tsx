@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -19,6 +21,7 @@ import type {
 } from "@/lib/customerSupport/types";
 
 export default function AdminCustomerSupportPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<CustomerSupportStatus | null>(null);
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [templates, setTemplates] = useState<SupportTemplate[]>([]);
@@ -115,7 +118,7 @@ export default function AdminCustomerSupportPanel() {
         status: trackingStatus,
         carrier: "DHL",
       });
-      setMessage(`Tracking-Event für ${trackingOrder.trim()} angelegt`);
+      setMessage(t("admin.trackingCreated").replace("{order}", trackingOrder.trim()));
       setTrackingOrder("");
       await reload();
     } catch (err) {
@@ -160,7 +163,7 @@ export default function AdminCustomerSupportPanel() {
                 <th>Nummer</th>
                 <th>Betreff</th>
                 <th>Status</th>
-                <th>Priorität</th>
+                <th>{t("admin.controlPriority")}</th>
               </tr>
             </thead>
             <tbody>
@@ -184,7 +187,7 @@ export default function AdminCustomerSupportPanel() {
         <section className="admin-card">
           <h2>Ticket-Detail</h2>
           {!detail ? (
-            <p>Ticket auswählen</p>
+            <p>{t("admin.pickTicket")}</p>
           ) : (
             <>
               <p>
@@ -208,7 +211,7 @@ export default function AdminCustomerSupportPanel() {
                   Antworten
                 </button>
                 <button type="button" className="shop-btn-secondary" disabled={busy} onClick={handleCloseTicket}>
-                  Schließen
+                  {t("admin.closeTicket")}
                 </button>
               </form>
             </>

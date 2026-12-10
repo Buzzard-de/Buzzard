@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -25,6 +27,7 @@ import { formatPrice } from "@/lib/products";
 const COUNTRIES = ["DE", "AT", "BE", "NL", "FR", "PL", "IT", "ES"];
 
 export default function AdminLogisticsFulfillmentPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<LogisticsFulfillmentStatus | null>(null);
   const [carriers, setCarriers] = useState<LogisticsCarrier[]>([]);
   const [shipments, setShipments] = useState<LogisticsShipment[]>([]);
@@ -70,7 +73,7 @@ export default function AdminLogisticsFulfillmentPanel() {
     try {
       const rows = await fetchShippingOptions(country);
       setOptions(rows);
-      setMessage(rows.length ? `${rows.length} Versandoptionen für ${country}` : "Keine Optionen gefunden");
+      setMessage(rows.length ? t("admin.shippingOptions").replace("{count}", String(rows.length)).replace("{country}", country) : t("admin.noShippingOptions"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "logisticsFulfillment.requestFailed");
     }
@@ -89,7 +92,7 @@ export default function AdminLogisticsFulfillmentPanel() {
         country,
         serviceId: options[0].id,
       });
-      setMessage(`Sendung für ${orderNumber} angelegt (Fulfillment-Job queued)`);
+      setMessage(t("admin.shipmentQueued").replace("{order}", orderNumber));
       await reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : "logisticsFulfillment.requestFailed");
@@ -182,7 +185,7 @@ export default function AdminLogisticsFulfillmentPanel() {
             </button>
           </div>
           <p className="admin-hint">
-            Label und Tracking werden in Produktion über die Carrier-API erzeugt.
+            {t("admin.carrierLabelNote")}
           </p>
         </div>
       </section>

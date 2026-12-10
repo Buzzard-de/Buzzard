@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import ProductList from "@/components/ProductList";
 import KfzPartsBrowse from "@/components/KfzPartsBrowse";
+import { BreadcrumbNav, CategoryDocumentMeta, CategoryName, KfzDocumentMeta, KfzName, Tx } from "@/components/category/CategoryText";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   categoryHref,
@@ -22,6 +23,7 @@ import {
   getCompetitorLabel,
   getKfzL3Href,
 } from "@/lib/categories/kfzTree";
+import { translate } from "@/lib/i18n/translations";
 import { buildCategoryMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, categoryBreadcrumbItems, categoryCollectionSchema } from "@/lib/seo/structured-data";
 
@@ -38,13 +40,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (isKfzSlugPath(slug)) {
     const { main } = parseKfzSlugPath(slug);
     if (main) {
-      return { title: `${main.name_de} — KFZ-Teilebaum | Buzzard` };
+      return { title: translate(DEFAULT_LOCALE, "category.metaKfz").replaceAll("{name}", main.name_de) };
     }
-    return { title: "KFZ-Teilebaum — Buzzard" };
+    return { title: translate(DEFAULT_LOCALE, "category.metaKfzIndex") };
   }
   const category = findCategoryBySlugPath(slug.join("/"));
   if (!category) {
-    return { title: "Kategorie – Buzzard" };
+    return { title: translate(DEFAULT_LOCALE, "category.metaMissing") };
   }
   return buildCategoryMetadata(category, DEFAULT_LOCALE);
 }
@@ -56,8 +58,8 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
     return (
       <section className="shop-page">
         <div className="shop-empty">
-          <h1>KFZ-Kategorie nicht gefunden</h1>
-          <Link href="/kategorie/automotive/kfz/" className="shop-btn-primary">Zum KFZ-Teilebaum</Link>
+          <h1><Tx k="category.kfzNotFound" /></h1>
+          <Link href="/kategorie/automotive/kfz/" className="shop-btn-primary"><Tx k="category.kfzBack" /></Link>
         </div>
       </section>
     );
@@ -69,27 +71,36 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
     return (
       <section className="page-hero">
         <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link>
-            <span><span>/</span><Link href="/kategorie/automotive/">Automotive</Link></span>
-            <span><span>/</span><Link href="/kategorie/automotive/kfz/">KFZ-Teilebaum</Link></span>
-            <span><span>/</span><span>{main.name_de}</span></span>
-          </nav>
+          <BreadcrumbNav>
+            <Link href="/"><Tx k="category.home" /></Link>
+            <span><span>/</span><Link href="/kategorie/automotive/"><CategoryName id="cat-05" /></Link></span>
+            <span><span>/</span><Link href="/kategorie/automotive/kfz/"><Tx k="category.kfzTree" /></Link></span>
+            <span><span>/</span><span><KfzName name={main.name_de} /></span></span>
+          </BreadcrumbNav>
+          <KfzDocumentMeta name={main.name_de} code={main.kfz_id} />
           <h1>
-            <span className="kfz-parts-id">{main.kfz_id}</span> {main.name_de}
+            <span className="kfz-parts-id">{main.kfz_id}</span> <KfzName name={main.name_de} />
           </h1>
           <p>
-            {main.subcategory_count} Unterkategorien
-            {main.l3_count ? ` · ${main.l3_count} Produktgruppen (L3)` : ""} · {main.kfz_name}
+            <Tx k="category.kfzSubCount" vars={{ count: main.subcategory_count }} />
+            {main.l3_count ? (
+              <>
+                {" · "}
+                <Tx k="category.kfzGroups" vars={{ count: main.l3_count }} />
+              </>
+            ) : null}
+            {" · "}
+            <KfzName name={main.kfz_name} />
           </p>
           {shopHref && (
             <p>
-              Shop-Bereich: <Link href={shopHref}>{main.shop_l2_name}</Link>
+              <Tx k="category.kfzShopArea" />:{" "}
+              <Link href={shopHref}>{main.shop_l2_id ? <CategoryName id={main.shop_l2_id} /> : null}</Link>
             </p>
           )}
           {activeCompetitors.length > 0 && (
             <p className="kfz-competitor-strip">
-              Wettbewerber-Abdeckung:{" "}
+              <Tx k="category.kfzCompetitors" />:{" "}
               {activeCompetitors.map((id) => (
                 <span key={id} className="kfz-competitor-badge">{getCompetitorLabel(id)}</span>
               ))}
@@ -99,7 +110,7 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
         <section className="subpage-content kfz-l3-section">
           {main.subcategories.map((sub) => (
             <article key={sub.kfz_id} className="kfz-l3-group">
-              <h3><span className="kfz-parts-id">{sub.kfz_id}</span> {sub.kfz_name}</h3>
+              <h3><span className="kfz-parts-id">{sub.kfz_id}</span> <KfzName name={sub.kfz_name} /></h3>
               {sub.children && sub.children.length > 0 ? (
                 <div className="category-children-grid">
                   {sub.children.map((child) => (
@@ -108,19 +119,19 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
                       href={getKfzL3Href(main, child)}
                       className="category-child-card"
                     >
-                      <strong>{child.kfz_id}</strong> {child.kfz_name}
+                      <strong>{child.kfz_id}</strong> <KfzName name={child.kfz_name} />
                     </Link>
                   ))}
                 </div>
               ) : (
-                <p className="kfz-parts-meta">Keine L3-Produktgruppen definiert</p>
+                <p className="kfz-parts-meta"><Tx k="category.kfzNone" /></p>
               )}
             </article>
           ))}
         </section>
         {shopHref && (
           <section className="subpage-content products-page-layout">
-            <Suspense fallback={<div className="products-grid" />}>
+            <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
               <ProductList categorySlug={`automotive/${main.shop_l2_slug}`} />
             </Suspense>
           </section>
@@ -133,18 +144,23 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
     <>
       <section className="page-hero">
         <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link>
-            <span><span>/</span><Link href="/kategorie/automotive/">Automotive</Link></span>
-            <span><span>/</span><span>KFZ-Teilebaum</span></span>
-          </nav>
-          <h1>KFZ-Teilebaum</h1>
+          <BreadcrumbNav>
+            <Link href="/"><Tx k="category.home" /></Link>
+            <span><span>/</span><Link href="/kategorie/automotive/"><CategoryName id="cat-05" /></Link></span>
+            <span><span>/</span><span><Tx k="category.kfzTree" /></span></span>
+          </BreadcrumbNav>
+          <h1><Tx k="category.kfzTree" /></h1>
           <p>
-            {getKfzMains().length} technische Hauptsysteme — verknüpft mit dem Shop unter Automotive.
-            {getKfzCompetitors().length > 0 && ` · ${getKfzCompetitors().length} Marken im Sortiment`}
+            <Tx k="category.kfzIntro" vars={{ count: getKfzMains().length }} />
+            {getKfzCompetitors().length > 0 && (
+              <>
+                {" · "}
+                <Tx k="category.kfzCompetitorCount" vars={{ count: getKfzCompetitors().length }} />
+              </>
+            )}
           </p>
           <Link href="/kategorie/automotive/" className="shop-btn-secondary">
-            Zum Automotive-Shop
+            <Tx k="category.kfzShopLink" />
           </Link>
         </div>
       </section>
@@ -166,8 +182,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     return (
       <section className="shop-page">
         <div className="shop-empty">
-          <h1>Kategorie nicht gefunden</h1>
-          <Link href="/" className="shop-btn-primary">Zur Startseite</Link>
+          <h1><Tx k="category.notFound" /></h1>
+          <Link href="/" className="shop-btn-primary"><Tx k="category.backHome" /></Link>
         </div>
       </section>
     );
@@ -176,7 +192,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const breadcrumb = getCategoryBreadcrumb(category.id);
   const name = getCategoryLabel(category, DEFAULT_LOCALE);
   const children = category.children ?? [];
-  const description = `${name} bei Buzzard24 — Produkte und Unterkategorien im Online-Katalog.`;
+  const description = translate(DEFAULT_LOCALE, "category.metaDescription").replaceAll("{name}", name);
 
   return (
     <>
@@ -184,22 +200,23 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <JsonLd data={categoryCollectionSchema(category, DEFAULT_LOCALE, description)} />
       <section className="page-hero">
         <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link>
+          <BreadcrumbNav>
+            <Link href="/"><Tx k="category.home" /></Link>
             {breadcrumb.map((crumb, index) => (
               <span key={crumb.id}>
                 <span>/</span>
                 {index === breadcrumb.length - 1 ? (
-                  <span>{getCategoryLabel(crumb, DEFAULT_LOCALE)}</span>
+                  <span><CategoryName id={crumb.id} /></span>
                 ) : (
-                  <Link href={categoryHref(crumb)}>{getCategoryLabel(crumb, DEFAULT_LOCALE)}</Link>
+                  <Link href={categoryHref(crumb)}><CategoryName id={crumb.id} /></Link>
                 )}
               </span>
             ))}
-          </nav>
-          <h1>{name}</h1>
+          </BreadcrumbNav>
+          <CategoryDocumentMeta id={category.id} crumbIds={breadcrumb.map((crumb) => crumb.id)} />
+          <h1><CategoryName id={category.id} /></h1>
           {children.length > 0 && (
-            <p>{children.length} Unterkategorien verfügbar</p>
+            <p><Tx k="category.subAvailable" vars={{ count: children.length }} /></p>
           )}
         </div>
       </section>
@@ -208,7 +225,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <section className="subpage-content category-children-grid">
           {children.map((child) => (
             <Link key={child.id} href={categoryHref(child)} className="category-child-card">
-              {getCategoryLabel(child, DEFAULT_LOCALE)}
+              <CategoryName id={child.id} />
             </Link>
           ))}
         </section>
@@ -217,7 +234,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {category.id === "cat-05" && <KfzPartsBrowse compact />}
 
       <section className="subpage-content products-page-layout">
-        <Suspense fallback={<div className="products-grid" />}>
+        <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
           <ProductList categorySlug={slug.join("/")} />
         </Suspense>
       </section>

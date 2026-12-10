@@ -4,6 +4,7 @@ import { hreflangAlternates, localizePath } from "@/lib/i18n/routing";
 import type { PublicProduct } from "@/lib/products/types";
 import type { BuzzardCategory } from "@/lib/categories/types";
 import { getCategoryLabel } from "@/lib/categories/i18n";
+import { translate } from "@/lib/i18n/translations";
 import { absoluteUrl, SEO_DEFAULTS, SITE_URL } from "./config";
 
 export interface SeoOverride {
@@ -68,7 +69,7 @@ export function buildCategoryMetadata(
   const title = override?.title || `${name} – Buzzard24`;
   const description =
     override?.description ||
-    `${name} bei Buzzard24 entdecken — Produkte und Unterkategorien im Online-Katalog. Beratung und Anfragen jederzeit möglich.`;
+    translate(locale, "category.metaDescription").replaceAll("{name}", name);
   const path = category.url.endsWith("/") ? category.url : `${category.url}/`;
   const canonical = absoluteUrl(override?.canonical || localizePath(path, locale));
   const alternates = hreflangAlternates(path).reduce<Record<string, string>>((acc, alt) => {

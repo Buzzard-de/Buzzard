@@ -1,16 +1,25 @@
 import type { BuzzardLocale } from "@/lib/i18n/types";
 import { categoryLabelsDe } from "./translations/de.generated";
 import { categoryLabelsEn } from "./translations/en.generated";
+import { categoryLabelsTr } from "./translations/tr.generated";
 import { categoryLabelsAr } from "./translations/ar.generated";
+
+const categoryLabels: Record<BuzzardLocale, Record<string, string>> = {
+  de: categoryLabelsDe,
+  en: categoryLabelsEn,
+  tr: categoryLabelsTr,
+  ar: categoryLabelsAr,
+};
 
 export function getCategoryLabel(
   category: { id: string; name: string },
   locale: BuzzardLocale = "de"
 ): string {
-  if (locale === "de") return categoryLabelsDe[category.id] ?? category.name;
-  if (locale === "en") return categoryLabelsEn[category.id] ?? category.name;
-  if (locale === "ar") return categoryLabelsAr[category.id] ?? category.name;
-  return category.name;
+  return categoryLabels[locale]?.[category.id] ?? category.id;
+}
+
+export function localeUpper(label: string, locale: BuzzardLocale): string {
+  return label.toLocaleUpperCase(locale === "tr" ? "tr-TR" : locale);
 }
 
 export function formatMenuLabel(
@@ -19,7 +28,7 @@ export function formatMenuLabel(
 ): string {
   const label = getCategoryLabel(category, locale);
   if (category.id.match(/^cat-\d{2}$/)) {
-    return `${String(category.menu_order).padStart(2, "0")}. ${label.toUpperCase()}`;
+    return `${String(category.menu_order).padStart(2, "0")}. ${localeUpper(label, locale)}`;
   }
   return label;
 }

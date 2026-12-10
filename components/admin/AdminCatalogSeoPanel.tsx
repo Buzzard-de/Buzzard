@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -36,6 +37,7 @@ function toEditor(product: CatalogProduct): CatalogProductInput {
 }
 
 export default function AdminCatalogSeoPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<CatalogSeoStatus | null>(null);
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [categories, setCategories] = useState<CatalogCategory[]>([]);
@@ -127,7 +129,7 @@ export default function AdminCatalogSeoPanel() {
 
       <p className="admin-note">
         SQLite-Produktkatalog mit automatischer Preislogik, SEO-Feldern, Bild-URLs und JSON-LD/Sitemap-Endpunkten.
-        Produktbilder in Produktion über CDN/Object Storage bereitstellen.
+        {t("admin.catalogCdn")}
       </p>
 
       {error && <p className="shop-modal-error">{error}</p>}

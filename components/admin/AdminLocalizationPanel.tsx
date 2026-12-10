@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -13,6 +15,7 @@ import {
 import type { LocalizationFeedsStatus, LocalizationLocale } from "@/lib/localizationFeeds/types";
 
 export default function AdminLocalizationPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<LocalizationFeedsStatus | null>(null);
   const [locales, setLocales] = useState<LocalizationLocale[]>([]);
   const [selectedLocale, setSelectedLocale] = useState("de-DE");
@@ -61,7 +64,7 @@ export default function AdminLocalizationPanel() {
         name: translationName.trim(),
         description: translationDescription,
       });
-      setMessage("Übersetzung gespeichert");
+      setMessage(t("admin.translationSaved"));
       await reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : "localizationFeeds.requestFailed");
@@ -122,8 +125,7 @@ export default function AdminLocalizationPanel() {
       </div>
 
       <p className="admin-note">
-        Produktübersetzungen, länderspezifische Preise, Steuer-/Versandtabellen und Google-Merchant-Feeds für
-        Europa und Balkan-Märkte.
+        {t("admin.localeLead")}
       </p>
 
       {error && <p className="shop-modal-error">{error}</p>}
@@ -137,7 +139,7 @@ export default function AdminLocalizationPanel() {
           </article>
           <article className="admin-stat">
             <strong>{status.totals.translations}</strong>
-            <span>Übersetzungen</span>
+            <span>{t("admin.translations")}</span>
           </article>
           <article className="admin-stat">
             <strong>{status.totals.priceOverrides}</strong>
@@ -151,7 +153,7 @@ export default function AdminLocalizationPanel() {
       )}
 
       <section className="admin-panel">
-        <h2>Locale wählen</h2>
+        <h2>{t("admin.chooseLocale")}</h2>
         <select value={selectedLocale} onChange={(e) => setSelectedLocale(e.target.value)}>
           {locales.map((locale) => (
             <option key={locale.code} value={locale.code}>
@@ -161,13 +163,13 @@ export default function AdminLocalizationPanel() {
         </select>
         {selected && (
           <p className="admin-note">
-            Ausgewählt: {selected.code} ({selected.currency}, {selected.country_code})
+            {t("admin.localeSelected").replace("{code}", selected.code).replace("{currency}", selected.currency).replace("{country}", selected.country_code)}
           </p>
         )}
       </section>
 
       <section className="admin-panel">
-        <h2>Produktübersetzung</h2>
+        <h2>{t("admin.productTranslation")}</h2>
         <form className="admin-form-grid" onSubmit={handleSaveTranslation}>
           <label>
             Produkt-ID
@@ -186,7 +188,7 @@ export default function AdminLocalizationPanel() {
           </label>
           <div className="admin-form-actions">
             <button type="submit" className="shop-btn-primary" disabled={busy}>
-              Übersetzung speichern
+              {t("admin.saveTranslation")}
             </button>
           </div>
         </form>
@@ -233,13 +235,13 @@ export default function AdminLocalizationPanel() {
 
       <section className="admin-panel">
         <h2>Google Merchant Feed</h2>
-        <p className="admin-note">Land- und sprachspezifischer RSS-Feed für Merchant Center.</p>
+        <p className="admin-note">{t("admin.merchantFeedNote")}</p>
         <code>{googleMerchantFeedUrl({ locale: selectedLocale, country: selected?.country_code, currency: selected?.currency })}</code>
       </section>
 
       {status?.taxRates && status.taxRates.length > 0 && (
         <section className="admin-panel">
-          <h2>Steuersätze</h2>
+          <h2>{t("admin.taxRates")}</h2>
           <div className="admin-table-wrap">
             <table className="admin-table">
               <thead>

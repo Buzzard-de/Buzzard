@@ -36,6 +36,10 @@ class XmlSupplierAdapter extends DryRunSupplierAdapter {
       feedType: "XML",
     };
   }
+
+  previewFeed(xml) {
+    return require("./localFeedNormalizer").parseXml(xml);
+  }
 }
 
 module.exports = { XmlSupplierAdapter };

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { fetchAdminProduct, updateAdminProduct } from "@/lib/admin/client";
@@ -7,6 +9,7 @@ import type { AdminProduct } from "@/lib/admin/types";
 import { formatPrice } from "@/lib/products";
 
 export default function AdminProductEditor({ productId }: { productId: string }) {
+  const { t } = useLocale();
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -42,7 +45,7 @@ export default function AdminProductEditor({ productId }: { productId: string })
 
   return (
     <div className="admin-page">
-      <Link href="/admin/products/" className="checkout-back-link">← Zurück zur Liste</Link>
+      <Link href="/admin/products/" className="checkout-back-link">← {t("admin.backToList")}</Link>
       <h1>{product.name}</h1>
       <div className="admin-form-grid">
         <label>Name<input value={product.name} onChange={(e) => setProduct({ ...product, name: e.target.value })} /></label>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import {
@@ -27,6 +29,7 @@ const SHIPMENT_STATUSES = [
 const RETURN_STATUSES = ["requested", "approved", "rejected", "received", "refunded", "closed"];
 
 export default function AdminLogisticsPanel() {
+  const { t } = useLocale();
   return (
     <Suspense fallback={<div className="admin-loading">…</div>}>
       <AdminLogisticsPanelInner />
@@ -217,7 +220,7 @@ function AdminLogisticsPanelInner() {
       </section>
 
       <section className="admin-section">
-        <h2>Rücksendungen</h2>
+        <h2>{t("admin.returnsHeading")}</h2>
         <div className="admin-table-wrap">
           <table className="admin-table">
             <thead>

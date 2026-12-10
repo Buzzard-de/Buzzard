@@ -19,12 +19,18 @@ function logStage(importJobId, productId, stage, status, detail) {
   `).run(stageId(), importJobId, productId, stage, status, JSON.stringify(detail || {}));
 }
 
+function persistStage(dryRun, importJobId, productId, stage, status, detail) {
+  if (dryRun) return false;
+  logStage(importJobId, productId, stage, status, detail);
+  return true;
+}
+
 async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobId, actorId, useStaging = true } = {}) {
   const stages = [];
   const importId = importJobId || `imp_${Date.now()}`;
 
   stages.push({ stage: "supplier", status: "PASS", supplierId });
-  logStage(importId, null, "supplier", "PASS", { supplierId });
+  persistStage(dryRun, importId, null, "supplier", "PASS", { supplierId });
 
   if (useStaging) {
     const stagingResult = productStagingService.ingestRawProduct(raw, {
@@ -34,7 +40,7 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
       actorId,
     });
 
-    logStage(importId, stagingResult.stagingId || null, "staging", stagingResult.blocked ? "FAIL" : "PASS", {
+    persistStage(dryRun, importId, stagingResult.stagingId || null, "staging", stagingResult.blocked ? "FAIL" : "PASS", {
       lifecycleStatus: stagingResult.lifecycleStatus,
       blockingReasons: stagingResult.blockingReasons,
       qualityScore: stagingResult.quality?.score,
@@ -47,9 +53,17 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
     });
 
     if (stagingResult.blocked || dryRun || stagingResult.lifecycleStatus !== "VALIDATED") {
+      stages.push({
+        stage: "validation",
+        status: stagingResult.blocked ? "FAIL" : "PASS",
+        dryRun: true,
+        written: false,
+      });
       return {
         importJobId: importId,
         dryRun,
+        catalogWrite: false,
+        stageRowsWritten: dryRun !== true,
         stages,
         validation: {
           overall: stagingResult.blocked ? "FAIL" : "WARNING",
@@ -79,7 +93,7 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
     images: raw.images || [],
   };
 
-  logStage(importId, null, "normalization", "PASS", normalized);
+  persistStage(dryRun, importId, null, "normalization", "PASS", normalized);
   stages.push({ stage: "normalization", status: "PASS" });
 
   const validation = productValidation.validateProduct({
@@ -88,7 +102,7 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
     images: normalized.images,
     supplier: supplierId,
   });
-  logStage(importId, null, "validation", validation.overall, validation);
+  persistStage(dryRun, importId, null, "validation", validation.overall, validation);
   stages.push({ stage: "validation", status: validation.overall });
 
   const dupCheck = supplierMapping.listMappings({ supplierId });
@@ -115,7 +129,7 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
     if (normalized.category) {
       categoryEngine.assignProductCategory(product.id, normalized.category);
     }
-    logStage(importId, product.id, "pim", "PASS", { productId: product.id });
+    persistStage(dryRun, importId, product.id, "pim", "PASS", { productId: product.id });
   }
 
   stages.push({
@@ -128,6 +142,8 @@ async function runPipeline(raw, { dryRun = true, supplierId = "mock", importJobI
   return {
     importJobId: importId,
     dryRun,
+    catalogWrite: product != null,
+    stageRowsWritten: dryRun !== true,
     stages,
     validation,
     product,

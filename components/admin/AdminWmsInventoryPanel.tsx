@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -19,6 +21,7 @@ import type {
 } from "@/lib/wmsInventory/types";
 
 export default function AdminWmsInventoryPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<WmsInventoryStatus | null>(null);
   const [warehouses, setWarehouses] = useState<WmsWarehouse[]>([]);
   const [inventory, setInventory] = useState<WmsInventoryRow[]>([]);
@@ -64,7 +67,7 @@ export default function AdminWmsInventoryPanel() {
     <div className="admin-panel">
       <header className="admin-panel-head">
         <h1>WMS & Inventory v1.8</h1>
-        <p>Multi-Warehouse, Lagerplätze, Bestände, Reservierungen und Bewegungen (SQLite)</p>
+        <p>{t("admin.wmsLead")}</p>
       </header>
 
       {error && <p className="shop-modal-error">{error}</p>}

@@ -15,6 +15,7 @@ export default function WiderrufPage() {
       title="Widerrufsrecht"
       description="Informationen zum Widerruf bei Fernabsatzverträgen"
       breadcrumb="Widerruf"
+      binding
     >
       {catalogModeNotice()}
 

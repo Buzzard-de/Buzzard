@@ -61,6 +61,22 @@ function filterProducts(items, filters = {}) {
     );
   }
 
+  if (filters.ean) {
+    const ean = String(filters.ean).toLowerCase();
+    result = result.filter((p) => String(p.ean || p.gtin || "").toLowerCase() === ean);
+  }
+
+  if (filters.vehicleCompatibility) {
+    const vehicle = String(filters.vehicleCompatibility).toLowerCase();
+    result = result.filter((p) =>
+      [p.attributes?.vehicleCompatibility, p.attributes?.fitment]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(vehicle)
+    );
+  }
+
   if (filters.mpn) {
     const mpn = String(filters.mpn).toLowerCase();
     result = result.filter((p) => String(p.mpn || "").toLowerCase() === mpn);

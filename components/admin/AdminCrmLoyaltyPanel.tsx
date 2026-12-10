@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -20,6 +22,7 @@ import type {
 } from "@/lib/crmLoyalty/types";
 
 export default function AdminCrmLoyaltyPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<CrmLoyaltyStatus | null>(null);
   const [segments, setSegments] = useState<CustomerSegment[]>([]);
   const [carts, setCarts] = useState<AbandonedCartRecord[]>([]);
@@ -85,7 +88,7 @@ export default function AdminCrmLoyaltyPanel() {
         points: Number(earnPoints),
         reason: "admin credit",
       });
-      setMessage(`${earnPoints} Punkte für User ${earnUserId} gutgeschrieben`);
+      setMessage(t("admin.pointsCredited").replace("{points}", String(earnPoints)).replace("{user}", earnUserId));
       await reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : "crmLoyalty.requestFailed");

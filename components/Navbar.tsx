@@ -7,6 +7,8 @@ import { useShop } from "@/lib/shop";
 import { useHomeUI } from "@/lib/home-ui";
 import { useLocale } from "@/lib/i18n/context";
 
+const navKeys = ["nav.home", "nav.offers", "nav.newArrivals", "nav.brands", "nav.help"] as const;
+
 export default function Navbar() {
   const { openVehicleModal, vehicle, vin } = useShop();
   const homeUI = useHomeUI();
@@ -19,7 +21,7 @@ export default function Navbar() {
       : t("nav.vehiclePlaceholder");
 
   return (
-    <nav className="main-nav" role="navigation" aria-label="Hauptnavigation">
+    <nav className="main-nav" role="navigation" aria-label={t("nav.aria")}>
       <div className="main-nav-inner">
         <button type="button" className="vehicle-select-btn" onClick={openVehicleModal}>
           <CategoryIcon name="car" size={22} />
@@ -43,9 +45,9 @@ export default function Navbar() {
         </button>
 
         <ul className="main-nav-links">
-          {mainNavLinks.map((link) => (
-            <li key={link.label}>
-              <Link href={link.href}>{link.label}</Link>
+          {mainNavLinks.map((link, index) => (
+            <li key={link.href}>
+              <Link href={link.href}>{t(navKeys[index] || "nav.home")}</Link>
             </li>
           ))}
         </ul>

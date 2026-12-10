@@ -7,10 +7,14 @@ import HomeNewsletter from "./home/HomeNewsletter";
 import HomeProductRail from "./home/HomeProductRail";
 import HomeTrustReviews from "./home/HomeTrustReviews";
 import ServiceBar from "./ServiceBar";
+import { useEffect } from "react";
 import { useLocale } from "@/lib/i18n/context";
 
 export default function HomePageContent() {
   const { t } = useLocale();
+  useEffect(() => {
+    document.title = t("seo.siteTitle");
+  }, [t]);
 
   return (
     <div className="home-page">

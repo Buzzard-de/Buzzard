@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { fetchAutomationEvents } from "@/lib/ai/client";
 import type { AutomationEvent, AutomationStats } from "@/lib/ai/types";
@@ -14,6 +15,7 @@ import {
 import type { AutomationJob, IntegrationEventRow, OrderAutomationStatus } from "@/lib/orderAutomation/types";
 
 export default function AdminAutomationPanel() {
+  const { t } = useLocale();
   const [events, setEvents] = useState<AutomationEvent[]>([]);
   const [stats, setStats] = useState<AutomationStats | null>(null);
   const [orchestration, setOrchestration] = useState<OrderAutomationStatus | null>(null);
@@ -186,7 +188,7 @@ export default function AdminAutomationPanel() {
             </div>
           </>
         ) : (
-          <p className="admin-note">Order Automation API nicht verfügbar oder deaktiviert.</p>
+          <p className="admin-note">{t("admin.automationDown")}</p>
         )}
       </section>
 

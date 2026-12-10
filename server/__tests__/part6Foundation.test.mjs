@@ -105,6 +105,13 @@ describe("productCore lifecycle", () => {
       productCore.transitionStatus(productId, PRODUCT_STATUS.ACTIVE, { source: "SYSTEM", actorId: "vitest" })
     ).toThrow(/Sales disabled/i);
   });
+
+  afterAll(() => {
+    if (!productId) return;
+    const { db } = require("../lib/db");
+    db.prepare("DELETE FROM pim_core_product_audit WHERE product_id = ?").run(productId);
+    db.prepare("DELETE FROM pim_core_products WHERE id = ? AND sku LIKE 'UNIT-%'").run(productId);
+  });
 });
 
 describe("variantService", () => {

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import { fetchAdminSessions, revokeAdminSession, getAdminToken } from "@/lib/admin/client";
 
@@ -15,6 +17,7 @@ interface SessionRow {
 }
 
 export default function AdminSessionsPanel() {
+  const { t } = useLocale();
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -59,7 +62,7 @@ export default function AdminSessionsPanel() {
               <th>User</th>
               <th>Rolle</th>
               <th>Erstellt</th>
-              <th>Läuft ab</th>
+              <th>{t("admin.expires")}</th>
               <th>IP</th>
               <th>User-Agent</th>
               <th>Aktion</th>

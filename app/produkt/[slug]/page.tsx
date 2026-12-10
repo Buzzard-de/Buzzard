@@ -5,6 +5,8 @@ import {
   getProductStaticParams,
 } from "@/lib/products";
 import { buildProductMetadata } from "@/lib/seo/metadata";
+import { translate } from "@/lib/i18n/translations";
+import { DEFAULT_LOCALE } from "@/lib/categories";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
-  if (!product) return { title: "Produkt nicht gefunden" };
+  if (!product) return { title: translate(DEFAULT_LOCALE, "product.metaMissing") };
   return buildProductMetadata(product);
 }
 

@@ -139,8 +139,103 @@ function transitionOrderStatus(orderId, toStatus) {
   if (!canTransitionOrder(row.status, toStatus)) {
     return { error: "illegal_order_transition", from: row.status, to: toStatus, status: 409 };
   }
+  const salesOn = require("../salesMode").isSalesEnabled();
+  const livePayment = salesOn && process.env.BUZZARD_PAYMENT_LIVE === "1";
+  const liveFulfillment = salesOn && process.env.BUZZARD_FULFILLMENT_LIVE === "1";
+  const liveRefund = salesOn && process.env.BUZZARD_REFUND_LIVE === "1";
+  if (toStatus === ORDER_STATUS.PAID && !livePayment) {
+    return { error: "PAYMENT_NOT_LIVE", code: "PAYMENT_NOT_LIVE", from: row.status, to: toStatus, status: 403 };
+  }
+  if ((toStatus === ORDER_STATUS.SHIPPED || toStatus === ORDER_STATUS.DELIVERED) && !liveFulfillment) {
+    return { error: "FULFILLMENT_NOT_LIVE", code: "FULFILLMENT_NOT_LIVE", from: row.status, to: toStatus, status: 403 };
+  }
+  if (toStatus === ORDER_STATUS.REFUNDED && !liveRefund) {
+    return { error: "REFUND_NOT_LIVE", code: "REFUND_NOT_LIVE", from: row.status, to: toStatus, status: 403 };
+  }
   db.prepare("UPDATE commerce_orders SET status = ? WHERE id = ?").run(toStatus, orderId);
   return getOrder(orderId);
+}
+
+function previewCancel(status) {
+  const current = String(status || "");
+  if (current === ORDER_STATUS.CANCELLED) {
+    return { code: "ALREADY_CANCELLED", refundIssued: false, writes: false, preview: true };
+  }
+  const moneyStatuses = new Set([
+    ORDER_STATUS.PAID,
+    ORDER_STATUS.PROCESSING,
+    ORDER_STATUS.FULFILLING,
+    ORDER_STATUS.SHIPPED,
+    ORDER_STATUS.DELIVERED,
+    ORDER_STATUS.REFUNDED,
+  ]);
+  if (moneyStatuses.has(current)) {
+    return { code: "REFUND_NOT_LIVE", refundIssued: false, writes: false, preview: true };
+  }
+  if (
+    current === ORDER_STATUS.PENDING ||
+    current === ORDER_STATUS.CONFIRMED ||
+    current === ORDER_STATUS.PAYMENT_PENDING ||
+    current === ORDER_STATUS.FAILED
+  ) {
+    return { code: "DRY_CANCEL", refundIssued: false, writes: false, preview: true };
+  }
+  return { code: "CANCEL_NOT_AVAILABLE", refundIssued: false, writes: false, preview: true };
+}
+
+function cancelOrder(orderId, ctx = {}) {
+  const order = getOrder(orderId, ctx);
+  if (order.error) return { ...order, refundIssued: false, captured: false, realMoneyMovement: false };
+  if (order.status === ORDER_STATUS.CANCELLED) {
+    return {
+      ok: true,
+      code: "ALREADY_CANCELLED",
+      idempotent: true,
+      order,
+      refundIssued: false,
+      captured: false,
+      realMoneyMovement: false,
+      salesEnabled: require("../salesMode").isSalesEnabled(),
+    };
+  }
+  const moneyStatuses = new Set([
+    ORDER_STATUS.PAID,
+    ORDER_STATUS.PROCESSING,
+    ORDER_STATUS.FULFILLING,
+    ORDER_STATUS.SHIPPED,
+    ORDER_STATUS.DELIVERED,
+    ORDER_STATUS.REFUNDED,
+  ]);
+  if (moneyStatuses.has(order.status)) {
+    return {
+      ok: false,
+      error: "REFUND_NOT_LIVE",
+      code: "REFUND_NOT_LIVE",
+      status: 403,
+      from: order.status,
+      refundIssued: false,
+      captured: false,
+      realMoneyMovement: false,
+    };
+  }
+  logSecurityEvent({
+    type: "order_dry_cancel",
+    success: true,
+    detail: { orderId, from: order.status, refundIssued: false, captured: false },
+  });
+  const moved = transitionOrderStatus(orderId, ORDER_STATUS.CANCELLED);
+  if (moved.error) {
+    return { ...moved, refundIssued: false, captured: false, realMoneyMovement: false };
+  }
+  return {
+    ok: true,
+    code: "DRY_CANCEL",
+    order: moved,
+    refundIssued: false,
+    captured: false,
+    realMoneyMovement: false,
+    salesEnabled: require("../salesMode").isSalesEnabled(),
+  };
 }
 
 function submitSupplierOrder(orderId, { req } = {}) {
@@ -189,6 +284,8 @@ module.exports = {
   createOrderFromCheckout,
   getOrder,
   transitionOrderStatus,
+  cancelOrder,
+  previewCancel,
   submitSupplierOrder,
   countOrdersByType,
   getCommercialOrderCount,

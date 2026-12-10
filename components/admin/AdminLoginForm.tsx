@@ -4,9 +4,11 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { adminLogin } from "@/lib/admin/client";
 import { isProductionBuild } from "@/lib/api/config";
+import { useLocale } from "@/lib/i18n/context";
 
 export default function AdminLoginForm() {
   const router = useRouter();
+  const { t } = useLocale();
   const [email, setEmail] = useState("admin@buzzard24.de");
   const [password, setPassword] = useState("");
   const [totpCode, setTotpCode] = useState("");
@@ -33,15 +35,15 @@ export default function AdminLoginForm() {
       router.push("/admin/");
     } catch (err) {
       if (err instanceof Error && err.message === "admin.apiUnavailable") {
-        setError("Admin-Service derzeit nicht erreichbar. Bitte später erneut versuchen.");
+        setError(t("admin.apiDown"));
       } else if (err instanceof Error && err.message === "admin.auth.locked") {
-        setError("Konto vorübergehend gesperrt. Bitte in 30 Minuten erneut versuchen.");
+        setError(t("admin.locked"));
       } else if (err instanceof Error && err.message === "admin.auth.rateLimited") {
-        setError("Zu viele Versuche. Bitte später erneut versuchen.");
+        setError(t("admin.rateLimited"));
       } else if (challengeToken) {
-        setError("Ungültiger 2FA-Code. Bitte erneut versuchen.");
+        setError(t("admin.badCode"));
       } else {
-        setError("Anmeldung fehlgeschlagen. E-Mail oder Passwort ungültig.");
+        setError(t("admin.failed"));
       }
     } finally {
       setLoading(false);
@@ -52,13 +54,13 @@ export default function AdminLoginForm() {
     <div className="admin-login">
       <form className="admin-login-card" onSubmit={handleSubmit}>
         <h1>Buzzard Admin</h1>
-        <p>{challengeToken ? "Zwei-Faktor-Authentifizierung" : "Lieferanten- & Katalogverwaltung"}</p>
+        <p>{challengeToken ? t("admin.twoFactor") : t("admin.loginSubtitle")}</p>
 
         {!challengeToken ? (
           <>
-            <label htmlFor="email">E-Mail</label>
+            <label htmlFor="email">{t("admin.email")}</label>
             <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            <label htmlFor="password">Passwort</label>
+            <label htmlFor="password">{t("admin.password")}</label>
             <input
               id="password"
               type="password"
@@ -69,8 +71,8 @@ export default function AdminLoginForm() {
           </>
         ) : (
           <>
-            <p className="admin-login-hint">Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.</p>
-            <label htmlFor="totp">2FA-Code</label>
+            <p className="admin-login-hint">{t("admin.twoFactorHint")}</p>
+            <label htmlFor="totp">{t("admin.totp")}</label>
             <input
               id="totp"
               type="text"
@@ -91,17 +93,17 @@ export default function AdminLoginForm() {
                 setError("");
               }}
             >
-              Zurück
+              {t("admin.back")}
             </button>
           </>
         )}
 
         {error && <p className="shop-modal-error">{error}</p>}
         <button type="submit" className="shop-btn-primary" disabled={loading}>
-          {loading ? "Anmelden…" : challengeToken ? "Code bestätigen" : "Anmelden"}
+          {loading ? t("admin.signingIn") : challengeToken ? t("admin.confirmCode") : t("admin.signIn")}
         </button>
         {!isProductionBuild() && !challengeToken ? (
-          <p className="admin-login-hint">Demo: admin@buzzard24.de / BuzzardAdmin2026!</p>
+          <p className="admin-login-hint">{t("admin.demoHint")}</p>
         ) : null}
       </form>
     </div>

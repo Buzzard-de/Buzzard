@@ -8,7 +8,6 @@ import { catalog as ar } from "./locales/ar";
 export type { TranslationTree };
 
 const catalogs: Record<BuzzardLocale, TranslationTree> = { de, en, tr, ar };
-const FALLBACK_LOCALE: BuzzardLocale = "de";
 const missingKeys = new Set<string>();
 
 function resolve(tree: TranslationTree, key: string): string | undefined {
@@ -22,7 +21,7 @@ function resolve(tree: TranslationTree, key: string): string | undefined {
 }
 
 export function translate(locale: BuzzardLocale, key: string): string {
-  const value = resolve(catalogs[locale], key) ?? resolve(catalogs[FALLBACK_LOCALE], key);
+  const value = resolve(catalogs[locale], key);
   if (value) return value;
 
   if (process.env.NODE_ENV === "development" && !missingKeys.has(key)) {
@@ -36,4 +35,4 @@ export function getCatalog(locale: BuzzardLocale): TranslationTree {
   return catalogs[locale];
 }
 
-export { catalogs, FALLBACK_LOCALE };
+export { catalogs };

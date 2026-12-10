@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import ProductsFilterSidebar from "@/components/ProductsFilterSidebar";
 import ProductList from "@/components/ProductList";
 import ProductsSeoGuard from "@/components/seo/ProductsSeoGuard";
+import ProductsPageHero from "@/components/products/ProductsPageHero";
+import { DEFAULT_LOCALE } from "@/lib/categories";
+import { translate } from "@/lib/i18n/translations";
 
 export const metadata: Metadata = {
-  title: "Kfz-Teile & Autoteile – Produkte",
-  description:
-    "Buzzard24 Produkte: Kfz-Teile, Autoteile, Motoröl, Bremsen, Filter und Fahrzeugzubehör – große Auswahl bei buzzard24.de.",
+  title: translate(DEFAULT_LOCALE, "productsPage.metaTitle"),
+  description: translate(DEFAULT_LOCALE, "productsPage.metaDescription"),
   alternates: {
     canonical: "https://buzzard24.de/products/",
   },
@@ -17,15 +18,7 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link> <span>/</span> <span>Produkte</span>
-          </nav>
-          <h1>Produkte &amp; Sortiment</h1>
-          <p>Große Auswahl in allen Kategorien — online durchstöbern und unverbindlich anfragen.</p>
-        </div>
-      </section>
+      <ProductsPageHero />
 
       <section className="subpage-content products-page-layout">
         <Suspense fallback={null}>
@@ -34,7 +27,7 @@ export default function ProductsPage() {
         <Suspense fallback={<aside className="home-sidebar" />}>
           <ProductsFilterSidebar />
         </Suspense>
-        <Suspense fallback={<div className="products-grid" />}>
+        <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
           <ProductList />
         </Suspense>
       </section>

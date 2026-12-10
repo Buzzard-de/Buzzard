@@ -2,21 +2,23 @@
  * Part 8 — Tax calculation foundation (no hard-coded wrong VAT for go-live)
  */
 const { roundMoney } = require("./commerceValidation");
+const standardVat = require("../../../data/standard-vat.json");
 
-const VAT_BY_COUNTRY = Object.freeze({
-  DE: 19,
-  AT: 20,
-  FR: 20,
-  IT: 22,
-  ES: 21,
-  BE: 21,
-  NL: 21,
-  PL: 23,
+const VAT_BY_COUNTRY = Object.freeze({ ...standardVat });
+const COUNTRY_ALIAS = Object.freeze({ GR: "EL" });
+const TABLE_SOURCE = Object.freeze({
+  id: "local-standard-vat",
+  verified: false,
+  chargeable: false,
 });
 
+function canonicalCountry(country) {
+  const code = String(country || "DE").trim().toUpperCase();
+  return COUNTRY_ALIAS[code] || code;
+}
+
 function getTaxRate(country) {
-  const code = String(country || "DE").toUpperCase();
-  return VAT_BY_COUNTRY[code] ?? null;
+  return VAT_BY_COUNTRY[canonicalCountry(country)] ?? null;
 }
 
 function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {
@@ -35,13 +37,21 @@ function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {
 
   return {
     ok: true,
-    country: String(country).toUpperCase(),
+    country: canonicalCountry(country),
+    requestedCountry: String(country || "DE").toUpperCase(),
     rate,
     taxBase: base,
     tax,
     currency: "EUR",
     provider: "foundation",
     dryRun: true,
+    taxAdvice: false,
+    liveService: false,
+    chargeable: false,
+    vatRateVerified: false,
+    rateStatus: "UNVERIFIED_SNAPSHOT",
+    estimateOnly: true,
+    source: TABLE_SOURCE,
   };
 }
 
@@ -56,6 +66,7 @@ function getProviderHealth() {
 
 module.exports = {
   VAT_BY_COUNTRY,
+  canonicalCountry,
   getTaxRate,
   calculateTax,
   getProviderHealth,

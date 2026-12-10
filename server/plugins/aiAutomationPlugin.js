@@ -471,7 +471,7 @@ function collectHealth() {
       }
     })(),
     commercial: {
-      salesEnabled: process.env.BUZZARD_SALES_ENABLED === "1",
+      salesEnabled: require("../lib/salesMode").isSalesEnabled() === true,
       goLiveLock: (() => {
         try {
           return require("../lib/commerce/goLiveApproval").PRODUCTION_SAFETY_LOCK;

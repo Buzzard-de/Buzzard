@@ -1,6 +1,7 @@
 import type { BuzzardCategory } from "@/lib/categories/types";
 import { getCategoryLabel } from "@/lib/categories/i18n";
 import type { BuzzardLocale } from "@/lib/i18n/types";
+import { translate } from "@/lib/i18n/translations";
 import type { PublicProduct } from "@/lib/products/types";
 import { absoluteUrl, SEO_DEFAULTS, SITE_URL } from "./config";
 import { CONTACT_EMAIL, CONTACT_PHONE_TEL } from "@/lib/site/contact";
@@ -138,7 +139,7 @@ export function categoryBreadcrumbItems(
   locale: BuzzardLocale
 ): Array<{ name: string; url?: string }> {
   return [
-    { name: "Startseite", url: "/" },
+    { name: translate(locale, "category.home"), url: "/" },
     ...breadcrumb.map((crumb) => ({
       name: getCategoryLabel(crumb, locale),
       url: crumb.url,

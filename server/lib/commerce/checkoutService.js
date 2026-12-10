@@ -163,6 +163,10 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
     taxRate: tax.rate,
     discount: stock.cart.discount || 0,
     currency: stock.cart.cart.currency,
+    country: shippingAddr.country || "DE",
+    vatRateVerified: tax.vatRateVerified === true,
+    rateStatus: tax.rateStatus,
+    taxChargeable: tax.chargeable === true,
   });
 
   const risk = assessCheckoutRisk({
@@ -185,7 +189,7 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
   `).run(
     JSON.stringify(billing),
     JSON.stringify({ address: shippingAddr, method: shipping }),
-    JSON.stringify({ ...totals, shipping: shipping.price, tax: tax.tax, risk }),
+    JSON.stringify({ ...totals, shipping: shipping.price, tax: totals.chargeable ? tax.tax : null, risk }),
     JSON.stringify({ validatedAt: new Date().toISOString() }),
     checkoutId
   );
@@ -208,6 +212,8 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
 
 function completeCheckout(checkoutId, body = {}, ctx = {}) {
   const run = () => {
+    const stopped = require("../salesMode").emergencyStopBlock();
+    if (stopped) return stopped;
     const checkout = getCheckout(checkoutId, ctx);
     if (checkout.error) return checkout;
     if (checkout.state !== CHECKOUT_STATE.READY) {
@@ -230,7 +236,7 @@ function completeCheckout(checkoutId, body = {}, ctx = {}) {
     const totals = checkout.totals || {};
     const isDryRun = checkout.orderType !== ORDER_TYPE.COMMERCIAL || !getEffectiveFlags().salesEnabled;
     const payment = paymentService.createPaymentIntent({
-      amount: totals.total,
+      amount: totals.payable == null ? 0 : totals.payable,
       currency: totals.currency || "EUR",
       customerId: checkout.customerId,
       idempotencyKey: body.idempotencyKey || checkout.idempotencyKey,

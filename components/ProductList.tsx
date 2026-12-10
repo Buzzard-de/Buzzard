@@ -212,7 +212,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
       {kategorie && (
         <div className="vehicle-filter-banner">
           <span>
-            Kategorie: <strong>{getCategoryLabel(kategorie, locale)}</strong>
+            {t("category.label")}: <strong>{getCategoryLabel(kategorie, locale)}</strong>
           </span>
         </div>
       )}
@@ -220,7 +220,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
         <div className="vehicle-filter-banner">
           {vehicle && (
             <span>
-              Teile für:{" "}
+              {t("category.partsFor")}:{" "}
               <strong>
                 {vehicle.brand} {vehicle.model} ({vehicle.year})
                 {vehicle.engine ? ` · ${vehicle.engine}` : ""}
@@ -233,7 +233,9 @@ export default function ProductList({ categorySlug }: ProductListProps) {
             </span>
           )}
           {vehicle?.vehicleId && compatibleSkus && compatibleSkus.length > 0 && (
-            <span>TecDoc-Filter: {compatibleSkus.length} passende SKU(s)</span>
+            <span>
+              {t("category.tecdocFilter").replace("{count}", String(compatibleSkus.length))}
+            </span>
           )}
         </div>
       )}
@@ -244,17 +246,24 @@ export default function ProductList({ categorySlug }: ProductListProps) {
 
       {(isLiveLocalizationEnabled() || isLiveCatalogEnabled()) && !isPimStorefrontEnabled() && !catalogLoading && catalogProducts.length > 0 && (
         <p className="admin-note">
-          {catalogProducts.length} Live-Produkt(e) aus der Buzzard API
-          {isLiveLocalizationEnabled() ? ` (${countryCode}, ${currency})` : ""} eingebunden.
+          {(isLiveLocalizationEnabled()
+            ? t("category.liveCatalogMarket")
+            : t("category.liveCatalog")
+          )
+            .replace("{count}", String(catalogProducts.length))
+            .replace("{country}", countryCode)
+            .replace("{currency}", currency)}
         </p>
       )}
 
       <div className="products-toolbar">
         <p className="products-result-count">
-          {catalogLoading ? "Produkte werden geladen…" : `${result.total} Produkt${result.total === 1 ? "" : "e"} gefunden`}
+          {catalogLoading
+            ? t("category.loading")
+            : t(result.total === 1 ? "category.resultOne" : "category.results").replace("{count}", String(result.total))}
         </p>
         <label className="products-sort">
-          Sortieren
+          {t("category.sort")}
           <select
             value={sort}
             onChange={(e) => {
@@ -265,15 +274,15 @@ export default function ProductList({ categorySlug }: ProductListProps) {
               router.push(qs ? `${pathname}?${qs}` : pathname);
             }}
           >
-            <option value="default">Standard</option>
-            <option value="name-asc">Name A–Z</option>
+            <option value="default">{t("search.sortDefault")}</option>
+            <option value="name-asc">{t("search.sortName")}</option>
             {showPrices() ? (
               <>
-                <option value="price-asc">Preis aufsteigend</option>
-                <option value="price-desc">Preis absteigend</option>
+                <option value="price-asc">{t("search.sortPriceAsc")}</option>
+                <option value="price-desc">{t("search.sortPriceDesc")}</option>
               </>
             ) : null}
-            <option value="bestseller">Bestseller</option>
+            <option value="bestseller">{t("search.sortBestseller")}</option>
           </select>
         </label>
       </div>
@@ -284,7 +293,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
         </div>
       ) : (
         <>
-          <div className="products-grid">
+          <div className="products-grid layout-tablet-safe">
             {result.items.map((product) => {
               const localized = localizePublicProduct(product, locale);
               return (
@@ -292,9 +301,11 @@ export default function ProductList({ categorySlug }: ProductListProps) {
                   key={product.id}
                   product={localized}
                   localeName={localized.name}
-                  categoryLabel={
-                    String(product.attributes?.category || getCategoryLabelForProduct(localized, locale))
-                  }
+                  categoryLabel={(() => {
+                    const named = getCategoryLabelForProduct(localized, locale);
+                    if (named !== product.categoryId) return named;
+                    return String(product.attributes?.category || named);
+                  })()}
                   addedId={addedId}
                   inWishlist={has(product.id)}
                   onAdd={handleAdd}
@@ -308,18 +319,20 @@ export default function ProductList({ categorySlug }: ProductListProps) {
           </div>
 
           {result.totalPages > 1 && (
-            <nav className="products-pagination" aria-label="Seiten">
+            <nav className="products-pagination" aria-label={t("category.pagination")}>
               {page > 1 && (
                 <Link href={pageHref(page - 1)} className="products-page-btn">
-                  ← Zurück
+                  ← {t("category.prev")}
                 </Link>
               )}
               <span>
-                Seite {result.page} von {result.totalPages}
+                {t("category.page")
+                  .replace("{page}", String(result.page))
+                  .replace("{pages}", String(result.totalPages))}
               </span>
               {page < result.totalPages && (
                 <Link href={pageHref(page + 1)} className="products-page-btn">
-                  Weiter →
+                  {t("category.next")} →
                 </Link>
               )}
             </nav>

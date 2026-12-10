@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -29,11 +31,12 @@ import type {
 
 const DEMO_FEED = [
   { sku: "SUP-001", name: "Bremsbelag Satz", cost_eur: 18.5, stock: 120, buzzard_sku: "BZ-BRAKE-001" },
-  { sku: "SUP-002", name: "Ölfilter", cost_eur: 4.2, stock: 400 },
+  { sku: "SUP-002", name: "Oil filter", cost_eur: 4.2, stock: 400 },
   { sku: "SUP-003", name: "Luftfilter", cost_eur: 6.8, stock: 250, buzzard_sku: "BZ-AIR-003" },
 ];
 
 export default function AdminSupplierHubPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<SupplierHubStatus | null>(null);
   const [suppliers, setSuppliers] = useState<SupplierHubSupplier[]>([]);
   const [runs, setRuns] = useState<SupplierHubSyncRun[]>([]);
@@ -165,7 +168,7 @@ export default function AdminSupplierHubPanel() {
       </div>
 
       <p className="admin-note">
-        B2B-Lieferanten, Feed-Sync, Sourcing-Engine, Dropship-Queue, Margen und TecDoc-Kompatibilität.
+        {t("admin.supplierLead")}
         Keine Live-Credentials — TecDoc erfordert eine kommerzielle Lizenz.
       </p>
 
@@ -331,7 +334,7 @@ export default function AdminSupplierHubPanel() {
       <section className="admin-panel">
         <h2>Sync-Verlauf</h2>
         {runs.length === 0 ? (
-          <p className="admin-note">Noch keine Sync-Läufe.</p>
+          <p className="admin-note">{t("admin.noSyncRuns")}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -427,7 +430,7 @@ export default function AdminSupplierHubPanel() {
       <section className="admin-panel">
         <h2>Fahrzeug-Selektor</h2>
         <p className="admin-note">
-          Demo-Fahrzeuge für TecDoc-Kompatibilität und spätere Anbindung an die FAHRZEUGWAHL im Shop.
+          {t("admin.demoVehicles")}
         </p>
         <button type="button" className="shop-btn-primary" disabled={busy} onClick={handleSeedVehicles}>
           Demo-Fahrzeuge seeden

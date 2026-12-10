@@ -3,6 +3,7 @@ import { collectDescendantIds, isCategoryInScope, getCategoryById } from "@/lib/
 import { getCategoryLabel } from "@/lib/categories/i18n";
 import type { BuzzardLocale } from "@/lib/i18n/types";
 import { sanitizeSearchQuery } from "@/lib/security";
+import { productSearchText } from "./i18n";
 import { productCatalog } from "./source";
 import type {
   BuzzardProduct,
@@ -178,7 +179,7 @@ export function filterProducts(
     if (!q) return result;
     result = result.filter(
       (p) =>
-        p.name.toLowerCase().includes(q) ||
+        productSearchText(p).toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q) ||
         p.eanGtin.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q) ||

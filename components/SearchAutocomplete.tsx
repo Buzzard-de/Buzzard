@@ -7,6 +7,7 @@ import { fetchSearchSuggestions, type SearchSuggestion } from "@/lib/advancedSea
 import { isAdvancedSearchEnabled } from "@/lib/api/config";
 import { useLocale } from "@/lib/i18n/context";
 import { searchProducts } from "@/lib/products";
+import { localizePublicProduct } from "@/lib/products/i18n";
 import { formatPrice } from "@/lib/products/format";
 import { sanitizeSearchQuery } from "@/lib/security";
 import { showPrices } from "@/lib/shop/mode";
@@ -27,7 +28,7 @@ export default function SearchAutocomplete({
   mobileOpen,
 }: SearchAutocompleteProps) {
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
   const [apiSuggestions, setApiSuggestions] = useState<SearchSuggestion[]>([]);
@@ -201,17 +202,20 @@ export default function SearchAutocomplete({
             <div className="search-suggestions-section">
               <p>{t("search.suggestions")}</p>
               <ul>
-                {localSuggestions.map((product) => (
+                {localSuggestions.map((product) => {
+                  const localized = localizePublicProduct(product, locale);
+                  return (
                   <li key={product.id}>
                     <Link href={product.url} onClick={() => setOpen(false)}>
-                      <span>{product.name}</span>
+                      <span>{localized.name}</span>
                       <small>
                         {product.sku}
                         {showPrices() ? ` · ${formatPrice(product.price)}` : ""}
                       </small>
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           )}

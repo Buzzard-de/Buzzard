@@ -16,36 +16,70 @@ function getTranslation(productId: string, locale: BuzzardLocale): ProductTransl
   return catalog[productId]?.[locale];
 }
 
-export function localizeProduct(product: BuzzardProduct, locale: BuzzardLocale): BuzzardProduct {
-  const entry = getTranslation(product.id, locale);
-  if (!entry) return product;
+function ownText(value: string | undefined, fallbackId: string): string {
+  return value && value.trim() ? value : fallbackId;
+}
 
+export function localizeProduct(product: BuzzardProduct, locale: BuzzardLocale): BuzzardProduct {
+  if (locale === "de") return product;
+  const entry = getTranslation(product.id, locale);
+  const id = product.sku || product.id;
+  if (!entry?.name) {
+    return {
+      ...product,
+      name: id,
+      short_description: "",
+      description: "",
+      seo: { ...product.seo, title: id, description: "" },
+    };
+  }
   return {
     ...product,
-    name: entry.name ?? product.name,
-    short_description: entry.short_description ?? product.short_description,
-    description: entry.description ?? product.description,
+    name: entry.name,
+    short_description: entry.short_description ?? "",
+    description: entry.description ?? "",
     seo: {
       ...product.seo,
-      title: entry.seo?.title ?? product.seo.title,
-      description: entry.seo?.description ?? product.seo.description,
+      title: ownText(entry.seo?.title, entry.name),
+      description: entry.seo?.description ?? entry.short_description ?? "",
     },
   };
 }
 
-export function localizePublicProduct(product: PublicProduct, locale: BuzzardLocale): PublicProduct {
-  const entry = getTranslation(product.id, locale);
-  if (!entry) return product;
+export function productSearchText(product: { id: string; name: string }): string {
+  const parts = [product.name];
+  const rows = catalog[product.id];
+  if (rows) {
+    for (const entry of Object.values(rows)) {
+      if (entry?.name) parts.push(entry.name);
+      if (entry?.short_description) parts.push(entry.short_description);
+    }
+  }
+  return parts.join(" ");
+}
 
+export function localizePublicProduct(product: PublicProduct, locale: BuzzardLocale): PublicProduct {
+  if (locale === "de") return product;
+  const entry = getTranslation(product.id, locale);
+  const id = product.sku || product.id;
+  if (!entry?.name) {
+    return {
+      ...product,
+      name: id,
+      shortDescription: "",
+      description: "",
+      seo: { ...product.seo, title: id, description: "" },
+    };
+  }
   return {
     ...product,
-    name: entry.name ?? product.name,
-    shortDescription: entry.short_description ?? product.shortDescription,
-    description: entry.description ?? product.description,
+    name: entry.name,
+    shortDescription: entry.short_description ?? "",
+    description: entry.description ?? "",
     seo: {
       ...product.seo,
-      title: entry.seo?.title ?? product.seo.title,
-      description: entry.seo?.description ?? product.seo.description,
+      title: ownText(entry.seo?.title, entry.name),
+      description: entry.seo?.description ?? entry.short_description ?? "",
     },
   };
 }

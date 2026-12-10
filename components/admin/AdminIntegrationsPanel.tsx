@@ -1,20 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/lib/i18n/context";
 import { fetchIntegrationStatus } from "@/lib/integrations/client";
 import { fetchIntelligenceBridgeStatus } from "@/lib/api/intelligence";
 import type { CommercialIntegrationStatus } from "@/lib/integrations/types";
 import type { IntelligenceBridgeStatus } from "@/lib/api/intelligence";
 
 function StatusBadge({ ready }: { ready: boolean }) {
+  const { t } = useLocale();
   return (
     <strong className={ready ? "integration-status-ok" : "integration-status-pending"}>
-      {ready ? "VERBUNDEN" : "KONFIGURIEREN"}
+      {ready ? t("admin.connected") : t("admin.configure")}
     </strong>
   );
 }
 
 export default function AdminIntegrationsPanel() {
+  const { t } = useLocale();
   const [data, setData] = useState<CommercialIntegrationStatus | null>(null);
   const [intelligence, setIntelligence] = useState<IntelligenceBridgeStatus | null>(null);
   const [error, setError] = useState("");
@@ -26,27 +29,26 @@ export default function AdminIntegrationsPanel() {
     fetchIntelligenceBridgeStatus().then(setIntelligence);
   }, []);
 
-  const groups: Array<[string, Record<string, boolean> | boolean | undefined]> = data
+  const groups: Array<[string, string, Record<string, boolean> | boolean | undefined]> = data
     ? [
-        ["Zahlungen", data.payments],
-        ["Versanddienstleister", data.carriers],
-        ["Steuer", { tax: Boolean(data.tax) }],
-        ["Wechselkurse", { fx: Boolean(data.fx) }],
-        ["Lieferanten", { supplier: Boolean(data.supplier) }],
-        ["TecDoc", { tecdoc: Boolean(data.tecdoc) }],
+        ["payments", "admin.payGroup", data.payments],
+        ["carriers", "admin.carrierGroup", data.carriers],
+        ["tax", "admin.taxGroup", { tax: Boolean(data.tax) }],
+        ["fx", "admin.fxGroup", { fx: Boolean(data.fx) }],
+        ["suppliers", "admin.supplierGroup", { supplier: Boolean(data.supplier) }],
+        ["tecdoc", "admin.tecdocGroup", { tecdoc: Boolean(data.tecdoc) }],
       ]
     : [];
 
   return (
     <div className="admin-page">
       <div className="admin-page-head">
-        <h1>Commercial Integrations</h1>
+        <h1>{t("admin.integrationsTitle")}</h1>
         {data?.version && <span className="admin-note">API v{data.version}</span>}
       </div>
 
       <p className="admin-note">
-        Status der Zahlungs-, Versand-, Steuer-, FX-, Lieferanten- und TecDoc-Adapter. Es sind keine Live-Credentials
-        enthalten — die Adapter sind sichere Platzhalter bis Merchant-Konten und API-Keys hinterlegt sind.
+        {t("admin.integrationsLead")}
       </p>
 
       {error && <p className="shop-modal-error">{error}</p>}
@@ -64,11 +66,11 @@ export default function AdminIntegrationsPanel() {
           </div>
           {intelligence.embedded && (
             <p className="admin-note">
-              Embedded Intelligence aktiv — Master Taxonomy (43 Kategorien) läuft auf der Node API.
+              {t("admin.embeddedBridge")}
             </p>
           )}
           <div className="integration-row">
-            <span>Katalogmodus</span>
+            <span>{t("admin.catalogMode")}</span>
             <StatusBadge ready={!intelligence.catalogMode} />
           </div>
           {intelligence.production?.readiness?.checks?.map((check) => (
@@ -96,9 +98,9 @@ export default function AdminIntegrationsPanel() {
 
       {data && (
         <div className="integration-groups">
-          {groups.map(([title, items]) => (
-            <section key={title} className="admin-panel integration-group">
-              <h2>{title}</h2>
+          {groups.map(([id, titleKey, items]) => (
+            <section key={id} className="admin-panel integration-group">
+              <h2>{t(titleKey)}</h2>
               {items &&
                 typeof items === "object" &&
                 Object.entries(items).map(([name, ready]) => (
@@ -115,7 +117,7 @@ export default function AdminIntegrationsPanel() {
               <h2>Webhooks</h2>
               <p className="admin-note">{data.webhooks.note}</p>
               <div className="integration-row">
-                <span>Signierte Provider-Webhooks</span>
+                <span>{t("admin.signedWebhooks")}</span>
                 <StatusBadge ready={Boolean(data.webhooks.configured)} />
               </div>
             </section>
@@ -124,13 +126,13 @@ export default function AdminIntegrationsPanel() {
       )}
 
       <section className="admin-panel">
-        <h2>Nächste Produktionsschritte</h2>
+        <h2>{t("admin.nextSteps")}</h2>
         <ol className="admin-list">
-          <li>Provider-Credentials im Secret Manager hinterlegen (Stripe, PayPal, Klarna, DHL, …).</li>
-          <li>Offizielle SDK/API-Aufrufe und signierte Webhooks implementieren.</li>
-          <li>MwSt./OSS-Regeln mit Steuer-Provider oder Fachberater klären.</li>
-          <li>Carrier-Verträge und Label-/Tracking-Endpunkte konfigurieren.</li>
-          <li>Lieferanten-Feeds und lizenzierte TecDoc-Services anbinden.</li>
+          <li>{t("admin.nextCredentials")}</li>
+          <li>{t("admin.nextWebhooks")}</li>
+          <li>{t("admin.nextTax")}</li>
+          <li>{t("admin.nextCarrier")}</li>
+          <li>{t("admin.nextSupplier")}</li>
         </ol>
       </section>
     </div>

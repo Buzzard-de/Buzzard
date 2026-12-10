@@ -53,7 +53,11 @@ describe("commerceValidation", () => {
       taxRate: 19,
     });
     expect(totals.subtotal).toBe(20);
-    expect(totals.total).toBeGreaterThan(20);
+    expect(totals.payable).toBeNull();
+    expect(totals.tax).toBeNull();
+    expect(totals.code).toBe("RATE_WAITING");
+    expect(totals.estimate.total).toBeGreaterThan(20);
+    expect(totals.estimate.chargeable).toBe(false);
   });
 });
 
@@ -68,14 +72,11 @@ describe("cartService", () => {
     expect(cart.cart?.id).toBeTruthy();
 
     const price = cartService.resolveAuthoritativePrice(demo.id);
-    expect(price.priceSnapshot).toBeGreaterThan(0);
+    expect(price.code).toBe("not_visible");
+    expect(price.priceSnapshot).toBeUndefined();
 
     const updated = cartService.addItem(cart.cart.id, { productId: demo.id, quantity: 1 });
-    if (updated.error === "insufficient_stock") {
-      expect(updated.dryRun).toBe(true);
-    } else {
-      expect(updated.items?.length).toBeGreaterThan(0);
-    }
+    expect(updated.error).toBe("product_not_purchasable");
   });
 });
 
@@ -87,11 +88,15 @@ describe("checkoutService state machine", () => {
     const demo = productCore.listProducts({ limit: 5 }).find((p) => p.sku === "BZ-CORE-DEMO-001");
     const cart = cartService.createCart({ sessionId: "state-test" });
     cartService.addItem(cart.cart.id, { productId: demo.id, quantity: 1 });
+    const empty = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
+    expect(empty.error).toBe("cart_empty");
 
-    const chk = checkoutService.startCheckout({ cartId: cart.cart.id, orderType: "DRY_RUN" });
-    expect(chk.id).toBeTruthy();
-    const bad = checkoutService.transitionCheckout(chk.id, "COMPLETED");
+    const { db } = require("../lib/db");
+    const id = "chk_phase8_state";
+    db.prepare("INSERT OR REPLACE INTO commerce_checkouts (id, cart_id, state, order_type) VALUES (?, ?, 'DRAFT', 'DRY_RUN')").run(id, cart.cart.id);
+    const bad = checkoutService.transitionCheckout(id, "COMPLETED");
     expect(bad.error).toBe("illegal_state_transition");
+    db.prepare("DELETE FROM commerce_checkouts WHERE id = ?").run(id);
   });
 });
 

@@ -78,13 +78,28 @@ function matchesCategory(product, categoryParam) {
   return ids.has(product.category) || ids.has(product.subcategory);
 }
 
+function sqliteCandidates(q) {
+  const term = String(q || "").replace(/[%_\\]/g, "").trim().slice(0, 80);
+  if (!term) return null;
+  try {
+    const productSearch = require("../pim/productSearch");
+    return productSearch.search({ q: term }, { limit: 200 });
+  } catch {
+    return null;
+  }
+}
+
 function searchCatalog(query = {}) {
   const page = Math.max(1, Number(query.page) || 1);
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(query.limit) || DEFAULT_PAGE_SIZE));
   const sort = query.sort || SORT_OPTIONS.RELEVANCE;
   const preview = query.preview === "1" || query.preview === true;
+  const lookup = query.q || query.sku || query.gtin || query.mpn;
+  const fromSqlite = sqliteCandidates(lookup);
 
-  let pimRows = productCore.listProducts({ limit: 1000 }).filter((p) => isProductVisibleOnStorefront(p, { preview }));
+  let pimRows = (fromSqlite || productCore.listProducts({ limit: 1000 })).filter((p) =>
+    isProductVisibleOnStorefront(p, { preview })
+  );
 
   if (query.category) {
     pimRows = pimRows.filter((p) => matchesCategory(p, query.category));
@@ -104,7 +119,9 @@ function searchCatalog(query = {}) {
     availability: query.availability,
     mpn: query.mpn,
     gtin: query.gtin,
+    ean: query.ean,
     sku: query.sku,
+    vehicleCompatibility: query.vehicleCompatibility || query.vehicle,
   });
 
   const facets = buildFilterFacets(mapped);
@@ -126,6 +143,8 @@ function searchCatalog(query = {}) {
     catalogMode: process.env.BUZZARD_SALES_ENABLED !== "1",
     blockedExcluded: true,
     demoExcluded: true,
+    engine: fromSqlite ? "sqlite" : "pim_list",
+    catalogWrite: false,
   };
 }
 

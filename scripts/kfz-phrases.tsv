@@ -1,0 +1,54 @@
+source	tr	de	en	ar
+Motor	Motor	Motor	Engine	محرك
+Motorsteuerung & Sensoren	Motor kontrolü ve sensörler	Motorsteuerung & Sensoren	Engine control and sensors	التحكم في المحرك والمستشعرات
+Kraftstoffsystem	Yakıt sistemi	Kraftstoffsystem	Fuel system	نظام الوقود
+Turbo & Ladeluft	Turbo ve şarj havası	Turbo & Ladeluft	Turbo and charge air	الشاحن التوربيني وهواء الشحن
+Kühlsystem	Soğutma sistemi	Kühlsystem	Cooling system	نظام التبريد
+Motorriemen & Steuerkette	Motor kayışları ve triger zinciri	Motorriemen & Steuerkette	Engine belts and timing chain	سيور المحرك وسلسلة التوقيت
+Filter	Filtreler	Filter	Filters	المرشحات
+Öle & technische Flüssigkeiten	Yağlar ve teknik sıvılar	Öle & technische Flüssigkeiten	Oils and technical fluids	الزيوت والسوائل التقنية
+Bremsanlage	Fren sistemi	Bremsanlage	Brake system	نظام الفرامل
+Kupplung	Debriyaj	Kupplung	Clutch	القابض
+Getriebe	Şanzıman	Getriebe	Transmission	ناقل الحركة
+Antriebswellen & Antrieb	Tahrik milleri ve aktarma	Antriebswellen & Antrieb	Drive shafts and drivetrain	أعمدة الإدارة ونظام الدفع
+Lenkung	Direksiyon	Lenkung	Steering	التوجيه
+Fahrwerk & Chassis	Süspansiyon ve şasi	Fahrwerk & Chassis	Suspension and chassis	نظام التعليق والهيكل
+Radaufhängung & Radnaben	Tekerlek askısı ve göbekler	Radaufhängung & Radnaben	Wheel suspension and hubs	تعليق العجلات والصواميل
+Reifen	Lastikler	Reifen	Tyres	الإطارات
+Felgen	Jantlar	Felgen	Rims	الجنوط
+Auspuff & Abgas	Egzoz ve emisyon	Auspuff & Abgas	Exhaust and emissions	العادم والانبعاثات
+Elektrik & Ladesystem	Elektrik ve şarj sistemi	Elektrik & Ladesystem	Electrical and charging system	الكهرباء ونظام الشحن
+Zündung & Glühkerzen	Ateşleme ve kızdırma bujileri	Zündung & Glühkerzen	Ignition and glow plugs	الإشعال وشمعات التوهج
+Beleuchtung	Aydınlatma	Beleuchtung	Lighting	الإضاءة
+Scheiben & Wischer	Camlar ve silecekler	Scheiben & Wischer	Glass and wipers	الزجاج والمساحات
+Klimaanlage	Klima	Klimaanlage	Air conditioning	تكييف الهواء
+Heizung & Belüftung	Isıtma ve havalandırma	Heizung & Belüftung	Heating and ventilation	التدفئة والتهوية
+Karosserie	Karoseri	Karosserie	Body	الهيكل الخارجي
+Spiegel & Sichtsysteme	Aynalar ve görüş sistemleri	Spiegel & Sichtsysteme	Mirrors and vision systems	المرايا وأنظمة الرؤية
+Scheiben & Fenstermechanik	Cam ve pencere mekanizması	Scheiben & Fenstermechanik	Window mechanisms	آليات النوافذ
+Innenraum	İç mekan	Innenraum	Interior	المقصورة
+Schloss & Zentralverriegelung	Kilit ve merkezi kilit	Schloss & Zentralverriegelung	Locks and central locking	الأقفال والقفل المركزي
+Sicherheitssysteme	Güvenlik sistemleri	Sicherheitssysteme	Safety systems	أنظمة السلامة
+Elektronik & Komfort	Elektronik ve konfor	Elektronik & Komfort	Electronics and comfort	الإلكترونيات والراحة
+Multimedia & Navigation	Multimedya ve navigasyon	Multimedia & Navigation	Multimedia and navigation	الوسائط والملاحة
+Anhänger & Kupplungssysteme	Römork ve çeki sistemleri	Anhänger & Kupplungssysteme	Trailers and coupling systems	المقطورات وأنظمة الربط
+Auto-Zubehör	Araç aksesuarı	Auto-Zubehör	Car accessories	ملحقات السيارة
+Autopflege & Reinigung	Araç bakımı ve temizlik	Autopflege & Reinigung	Car care and cleaning	العناية بالسيارة والتنظيف
+Werkzeuge & Werkstattausrüstung	Aletler ve atölye ekipmanı	Werkzeuge & Werkstattausrüstung	Tools and workshop equipment	الأدوات ومعدات الورشة
+Reparatursets & Montageteile	Tamir setleri ve montaj parçaları	Reparatursets & Montageteile	Repair kits and fitting parts	أطقم الإصلاح وقطع التركيب
+Befestigung & Kleinteile	Bağlantı ve küçük parçalar	Befestigung & Kleinteile	Fasteners and small parts	التثبيت والقطع الصغيرة
+Tuning & Performance	Tuning ve performans	Tuning & Performance	Tuning and performance	الضبط والأداء
+Nutzfahrzeuge & Spezial-KFZ	Ticari ve özel araçlar	Nutzfahrzeuge & Spezial-KFZ	Commercial and special vehicles	المركبات التجارية والخاصة
+Industrie & CNC	Sanayi ve CNC	Industrie & CNC	Industry and CNC	الصناعة وCNC
+Baumaschinen & Ersatzteile	İş makineleri ve yedek parçalar	Baumaschinen & Ersatzteile	Construction machinery and spare parts	آلات البناء وقطع الغيار
+Landwirtschaft & Agrartechnik	Tarım ve tarım tekniği	Landwirtschaft & Agrartechnik	Agriculture and farm machinery	الزراعة والآلات الزراعية
+Motor komple	Motor komple	Motor komplett	Complete engine	محرك كامل
+Motor blokları	Motor blokları	Motorblöcke	Engine blocks	كتل المحرك
+Silindir kapağı	Silindir kapağı	Zylinderkopf	Cylinder head	رأس الأسطوانة
+Krank mekanizması	Krank mekanizması	Kurbeltrieb	Crank mechanism	آلية عمود المرفق
+Piston & segman	Piston ve segman	Kolben und Ringe	Piston and rings	المكبس والحلقات
+Krank mili	Krank mili	Kurbelwelle	Crankshaft	عمود المرفق
+Eksantrik mili	Eksantrik mili	Nockenwelle	Camshaft	عمود الكامات
+Subap sistemi	Subap sistemi	Ventiltrieb	Valve train	نظام الصمامات
+Motor yatakları	Motor yatakları	Hauptlager	Engine bearings	محامل المحرك
+Motor takozları	Motor takozları	Motorlager	Engine mounts	حوامل المحرك

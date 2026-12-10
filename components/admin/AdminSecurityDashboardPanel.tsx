@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   disableAdminTwoFactor,
@@ -39,6 +41,7 @@ function eventLabel(type: string): string {
 }
 
 export default function AdminSecurityDashboardPanel() {
+  const { t } = useLocale();
   const [overview, setOverview] = useState<SecurityOverview | null>(null);
   const [events, setEvents] = useState<SecurityEvent[]>([]);
   const [lockouts, setLockouts] = useState<LockoutEntry[]>([]);
@@ -176,7 +179,7 @@ export default function AdminSecurityDashboardPanel() {
                 <p>
                   <strong>otpauth:</strong> <code>{setupUri}</code>
                 </p>
-                <label htmlFor="enableCode">Bestätigungscode</label>
+                <label htmlFor="enableCode">{t("admin.confirmCodeLabel")}</label>
                 <input
                   id="enableCode"
                   value={enableCode}
@@ -301,7 +304,7 @@ export default function AdminSecurityDashboardPanel() {
         </table>
         {pagination && pagination.pages > 1 && (
           <div className="cc-actions">
-            <button type="button" className="shop-btn-secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Zurück</button>
+            <button type="button" className="shop-btn-secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>{t("admin.panelBack")}</button>
             <button type="button" className="shop-btn-secondary" disabled={page >= pagination.pages} onClick={() => setPage((p) => p + 1)}>Weiter</button>
           </div>
         )}

@@ -16,6 +16,7 @@ export default function AgbPage() {
       title="Allgemeine Geschäftsbedingungen (AGB)"
       description="Gültig für buzzard24.de im Katalogmodus"
       breadcrumb="AGB"
+      binding
     >
       {catalogModeNotice()}
 

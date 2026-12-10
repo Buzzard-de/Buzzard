@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["server/__tests__/**/*.test.mjs"],
+    fileParallelism: false,
     globals: false,
     testTimeout: 15000,
   },

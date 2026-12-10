@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CategoryName, KfzName, Tx } from "@/components/category/CategoryText";
 import {
   getKfzMains,
   kfzMainHref,
@@ -16,22 +17,33 @@ export default function KfzPartsBrowse({ compact = false }: KfzPartsBrowseProps)
   return (
     <section className="subpage-content kfz-parts-browse">
       <div className="kfz-parts-header">
-        <h2>KFZ-Teilebaum</h2>
+        <h2><Tx k="category.kfzTree" /></h2>
         <p>
-          {mains.length} technische Hauptsysteme mit{" "}
-          {mains.reduce((sum, m) => sum + m.subcategory_count, 0)} Unterkategorien
+          <Tx
+            k="category.kfzSummary"
+            vars={{
+              mains: mains.length,
+              subs: mains.reduce((sum, m) => sum + m.subcategory_count, 0),
+            }}
+          />
           {mains[0]?.l3_count !== undefined && (
-            <> und {mains.reduce((sum, m) => sum + (m.l3_count ?? 0), 0)} L3-Produktgruppen</>
+            <>
+              {" "}
+              <Tx
+                k="category.kfzSummaryGroups"
+                vars={{ groups: mains.reduce((sum, m) => sum + (m.l3_count ?? 0), 0) }}
+              />
+            </>
           )}{" "}
-          — direkt mit dem Automotive-Shop verknüpft.
+          <Tx k="category.kfzSummaryTail" />
         </p>
         {!compact && (
           <Link href="/kategorie/automotive/kfz/" className="shop-btn-secondary">
-            Gesamten KFZ-Baum öffnen
+            <Tx k="category.kfzOpen" />
           </Link>
         )}
         <Link href="/kategorie/automotive/" className="shop-btn-secondary">
-          Zum Automotive-Shop
+          <Tx k="category.kfzShopLink" />
         </Link>
       </div>
       <div className="kfz-parts-grid">
@@ -50,15 +62,23 @@ function KfzMainCard({ main }: { main: KfzMainCategory }) {
     <article className="kfz-parts-card">
       <Link href={kfzMainHref(main)} className="kfz-parts-card-title">
         <span className="kfz-parts-id">{main.kfz_id}</span>
-        {main.name_de}
+        <KfzName name={main.name_de} />
       </Link>
       <p className="kfz-parts-meta">
-        {main.subcategory_count} Unterkategorien
-        {main.l3_count ? ` · ${main.l3_count} L3` : ""}
+        <Tx k="category.kfzSubCount" vars={{ count: main.subcategory_count }} />
+        {main.l3_count ? (
+          <>
+            {" · "}
+            <Tx k="category.kfzL3Short" vars={{ count: main.l3_count }} />
+          </>
+        ) : null}
         {shopHref && (
           <>
             {" · "}
-            <Link href={shopHref}>Shop: {main.shop_l2_name}</Link>
+            <Link href={shopHref}>
+              <Tx k="category.kfzShopPrefix" />:{" "}
+              {main.shop_l2_id ? <CategoryName id={main.shop_l2_id} /> : null}
+            </Link>
           </>
         )}
       </p>

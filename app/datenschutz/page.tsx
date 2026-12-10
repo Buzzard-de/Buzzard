@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LegalBindingNotice, StatutoryHero } from "@/components/LegalPageShell";
 import CompanyAddress from "@/components/CompanyAddress";
 import { COMPANY_LEGAL_NAME } from "@/lib/site/company";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/site/contact";
@@ -13,17 +14,10 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link> <span>/</span> <span>Datenschutz</span>
-          </nav>
-          <h1>Datenschutz</h1>
-          <p>Informationen gemäß DSGVO</p>
-        </div>
-      </section>
+      <StatutoryHero title="Datenschutz" description="Informationen gemäß DSGVO" breadcrumb="Datenschutz" />
 
       <div className="subpage-content">
+        <LegalBindingNotice />
         <section>
           <h2>Verantwortlicher</h2>
           <p>

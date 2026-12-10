@@ -1,0 +1,18 @@
+# Four-supplier technical comparison
+
+Research date: 3 December 2026 (Europe/Berlin). Sources are the research registry and the Libri and BEHNCKE notes already in this folder. No file was downloaded and no account was opened. Undocumented protocols are not filled in.
+
+| Question | Libri `sup-041` | Kaemingk `sup-043` | SPECK `sup-049` | BEHNCKE `sup-053` |
+| --- | --- | --- | --- | --- |
+| Named file or message | ONIX catalogue. Hourly Inventory Feed. Libri XML orders. ASR shipment receipt. EANCOM for Direktversand and ASR. | Article download described as GS1- and EDI-compatible. File type unnamed. | Open Datacheck in common formats. OXOMI catalogue. Formats unnamed. | Shop download centre names DataNormen and price lists. Version unnamed. |
+| Field documentation | German IVF page names EAN, selling price, purchase price, stock, and weight. English IVF page names EAN, price, stock, weight, and currency units. ONIX element names are unpublished. | Field list unpublished. EAN inside the file was not named. | EAN was not named. Data sheets and dimensions are described. The schema was not opened. | Dealer page names article numbers and prices. EAN was not named. Columns unpublished. |
+| Catalogue | Daily ONIX by FTP or web service, after an initial load. | Download from an order summary. Your Kaemingk holds the collection. | Download area and OXOMI, behind a login. | Logged-in download centre. |
+| Inventory | Hourly IVF by FTP. TXT versus CSV is unresolved. Stock unit is unpublished. ONIX availability on earlier support material is a class, and that statement was not repeated for the IVF. | Not described as a stock feed. | Seasonal availability is described. No stock file was named. | No stock column was described. |
+| Order | Libri XML by FTP or web service. A web-service availability check is also named. Order acknowledgement, as distinct from ASR, is unpublished. | Showroom, fair, or Your Kaemingk. No EDI order message was named. | An order is an offer. Acceptance may be a written confirmation or shipment. No order file was named. | Shop orders for businesses. No order file was named. |
+| Shipment notice | ASR after handover to the carrier, described as XML and EANCOM by FTP and a readable email. The 10 July 2024 field list was not re-fetched as a sample on 3 December 2026. | Unpublished. | Tracking was not stated. | Unpublished. |
+| Authentication | Personal access data for the IVF. No credential was requested. | Registered company and VAT number. The application was not submitted. | Sales agrees conditions. No self-service account was published. | Logged-in business account. Registration was not accepted. |
+| Commercial approval | `PENDING HUMAN APPROVAL` | None | None | None. The question list is `NOT A REQUEST`. |
+| Missing before a parser | Encoding, delimiter, decimal mark, whether TXT and CSV are one file, weight unit, VAT treatment, stock unit, ONIX element names, order acknowledgement. | File type, identifiers, price, stock, VAT, order message, shipment message. | Format names, identifiers, price, stock, VAT, order file, shipment file. | DATANORM version, columns, net or gross, VAT, stock, refresh, order file, shipment file. |
+| Batch 19 offer model | German selling price can map to recommended retail and purchase price to purchase amount only after the file is known. English "price" cannot be split. VAT stays `UNKNOWN`. Price basis stays `UNKNOWN`. | No price field is named, so no offer amount can be mapped. | No price field is named. | A price list is named. Net, gross, and currency are unpublished, so the amount cannot be mapped. |
+
+Libri.Direkt is fulfillment to the end customer. Mein.Libri is a portal. Neither is an API.

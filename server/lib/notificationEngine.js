@@ -203,6 +203,7 @@ function listNotifications(limit = 100) {
 module.exports = {
   handleAutomationEvent,
   renderTemplate,
+  dispatchEmail,
   listNotifications,
   queueNotification,
   TEMPLATES,

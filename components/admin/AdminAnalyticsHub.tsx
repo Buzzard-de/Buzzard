@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAdminAuth } from "@/lib/admin/context";
@@ -34,6 +35,7 @@ const TAB_ROLE: Record<TabId, string[]> = {
 };
 
 export default function AdminAnalyticsHub({ initialTab = "overview" }: { initialTab?: TabId }) {
+  const { t } = useLocale();
   const { user } = useAdminAuth();
   const [tab, setTab] = useState<TabId>(initialTab);
   const [range, setRange] = useState<AnalyticsRangePreset>("last_30_days");
@@ -155,12 +157,12 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
           <article className="admin-stat"><strong>{kpis.unitsSold}</strong><span>Verkaufte Einheiten</span></article>
           <article className="admin-stat"><strong>{kpis.newCustomers}</strong><span>Neue Kunden</span></article>
           <article className="admin-stat"><strong>{kpis.refunds}</strong><span>Erstattungen</span></article>
-          <article className="admin-stat"><strong>{formatPrice(kpis.shippingRevenue)}</strong><span>Versanderlös</span></article>
+          <article className="admin-stat"><strong>{formatPrice(kpis.shippingRevenue)}</strong><span>{t("admin.shippingRevenue")}</span></article>
           <article className="admin-stat"><strong>{kpis.stockAlerts}</strong><span>Bestandswarnungen</span></article>
           {kpis.estimatedGrossProfit != null && (
             <article className="admin-stat admin-stat-estimate">
               <strong>{formatPrice(kpis.estimatedGrossProfit)}</strong>
-              <span>Geschätzter Rohertrag*</span>
+              <span>{t("admin.estimatedGross")}</span>
             </article>
           )}
         </div>
@@ -189,7 +191,7 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
             <SimpleBarChart items={sales.topProducts.map((p) => ({ label: p.name, value: p.revenue }))} valuePrefix="€ " />
           </section>
           <section className="admin-panel">
-            <h2>Verkäufe nach Land</h2>
+            <h2>{t("admin.salesByCountry")}</h2>
             <div className="admin-table-wrap">
               <table className="admin-table">
                 <thead><tr><th>Land</th><th>Umsatz</th></tr></thead>
@@ -213,7 +215,7 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
             </div>
             <div className="admin-table-wrap">
               <table className="admin-table">
-                <thead><tr><th>Produkt</th><th>SKU</th><th>Stück</th><th>Umsatz</th></tr></thead>
+                <thead><tr><th>{t("admin.colProduct")}</th><th>SKU</th><th>{t("admin.colPieces")}</th><th>{t("admin.colRevenue")}</th></tr></thead>
                 <tbody>
                   {products.bestSellers.map((row) => (
                     <tr key={row.productId}>
@@ -250,7 +252,7 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
             <div className="admin-toolbar">
               {selectedCategory && (
                 <button type="button" className="shop-btn-secondary" onClick={() => setSelectedCategory(null)}>
-                  Zurück
+                  {t("admin.panelBack")}
                 </button>
               )}
               <button type="button" className="shop-btn-secondary" onClick={() => handleExport("categories")}>CSV Export</button>
@@ -258,7 +260,7 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
           </div>
           <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Kategorie</th><th>Umsatz</th><th>Stück</th><th>Bestellungen</th><th /></tr></thead>
+              <thead><tr><th>{t("admin.colCategory")}</th><th>{t("admin.colRevenue")}</th><th>{t("admin.colPieces")}</th><th>{t("admin.colOrders")}</th><th /></tr></thead>
               <tbody>
                 {categories.categories.map((row) => (
                   <tr key={row.categoryId}>
@@ -299,7 +301,7 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
             <article className="admin-stat"><strong>{inventory.totals.activeProducts}</strong><span>Aktive Produkte</span></article>
             <article className="admin-stat"><strong>{inventory.totals.inStock}</strong><span>Auf Lager</span></article>
             <article className="admin-stat"><strong>{inventory.totals.lowStock}</strong><span>Niedriger Bestand</span></article>
-            <article className="admin-stat"><strong>{inventory.totals.outOfStock}</strong><span>Nicht verfügbar</span></article>
+            <article className="admin-stat"><strong>{inventory.totals.outOfStock}</strong><span>{t("admin.unavailable")}</span></article>
             <article className="admin-stat"><strong>{inventory.syncErrors}</strong><span>Sync-Fehler</span></article>
           </div>
           <p className="admin-meta">Schwellwert niedriger Bestand: {inventory.lowStockThreshold}</p>
@@ -333,17 +335,17 @@ export default function AdminAnalyticsHub({ initialTab = "overview" }: { initial
             <article className="admin-stat"><strong>{formatPrice(finance.grossSales)}</strong><span>Bruttoumsatz</span></article>
             <article className="admin-stat"><strong>{formatPrice(finance.discounts)}</strong><span>Rabatte</span></article>
             <article className="admin-stat"><strong>{formatPrice(finance.refunds)}</strong><span>Erstattungen</span></article>
-            <article className="admin-stat"><strong>{formatPrice(finance.shippingRevenue)}</strong><span>Versanderlös</span></article>
+            <article className="admin-stat"><strong>{formatPrice(finance.shippingRevenue)}</strong><span>{t("admin.shippingRevenue")}</span></article>
             <article className="admin-stat admin-stat-estimate"><strong>{formatPrice(finance.supplierCost)}</strong><span>Lieferantenkosten*</span></article>
-            <article className="admin-stat admin-stat-estimate"><strong>{formatPrice(finance.estimatedGrossProfit)}</strong><span>Geschätzter Rohertrag*</span></article>
-            <article className="admin-stat admin-stat-estimate"><strong>{formatPrice(finance.estimatedContributionMargin)}</strong><span>Geschätzte DB*</span></article>
+            <article className="admin-stat admin-stat-estimate"><strong>{formatPrice(finance.estimatedGrossProfit)}</strong><span>{t("admin.estimatedGross")}</span></article>
+            <article className="admin-stat admin-stat-estimate"><strong>{formatPrice(finance.estimatedContributionMargin)}</strong><span>{t("admin.estimatedMargin")}</span></article>
           </div>
           <button type="button" className="shop-btn-secondary" onClick={() => handleExport("finance")}>CSV Export</button>
         </section>
       )}
 
       {overview?.notes?.estimatedGrossProfit && tab === "overview" && (
-        <p className="admin-meta">* Operative Schätzung – ersetzt keine buchhalterische Gewinnermittlung.</p>
+        <p className="admin-meta">{t("admin.estimateNote")}</p>
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CompanyAddress from "@/components/CompanyAddress";
 import ContactForm from "@/components/ContactForm";
+import { StatutoryHero, LegalBindingNotice } from "@/components/LegalPageShell";
 import {
   COMPANY_CONTENT_OWNER,
   COMPANY_LEGAL_NAME,
@@ -18,17 +19,10 @@ export const metadata: Metadata = {
 export default function ImpressumPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Startseite</Link> <span>/</span> <span>Impressum</span>
-          </nav>
-          <h1>Impressum</h1>
-          <p>Angaben gemäß § 5 TMG</p>
-        </div>
-      </section>
+      <StatutoryHero title="Impressum" description="Angaben gemäß § 5 TMG" breadcrumb="Impressum" />
 
       <div className="subpage-content">
+        <LegalBindingNotice />
         <section>
           <h2>Angaben zum Unternehmen</h2>
           <p>

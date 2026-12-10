@@ -1,0 +1,135 @@
+# B2B supplier research
+
+Proposal research only. No supplier is connected.
+
+- `METHODOLOGY.md` — verification rules
+- `CATEGORY_SUPPLIER_MAPPING.md` — main categories to candidates
+- `SUPPLIER_CANDIDATES.md` — readable candidate catalog
+- `SUPPLIER_REGISTRY.json` — machine-readable registry
+- `COVERAGE_REPORT.md` — progress, including pull requests #520 and #521
+- `BATCH_2_REPORT.md` — apparel, textiles, footwear, bags, lighting, and sanitary
+- `DUAL_ROLE_CLASSIFICATION.md` — manufacturer and direct B2B reassessment
+- `DUAL_ROLE_SHORTLIST.md` — companies that both manufacture and sell direct to businesses
+- `BATCH_3_REPORT.md` — dual-role pass
+- `BATCH_4_REPORT.md` — household, books, music, decoration, crafts, optics, outdoor, and luggage
+- `BATCH_5_REPORT.md` — commercial evidence and wellness, pool, and gifts
+- `BATCH_6_REPORT.md` — flowers, team sports apparel, pool equipment, and model building
+- `BATCH_7_REPORT.md` — technical evidence and the five previously empty mains
+- `COMMERCIAL_TECHNICAL_VERIFICATION.md` — capability labels for eight companies
+- `SUPPLIER_INTEGRATION_READINESS.md` — readiness rank, with no connection approved
+- `BATCH_8_INTEGRATION_READINESS.md` — Libri and BEHNCKE design against the existing engines
+- `LIBRI_DOCUMENT_REQUEST_APPROVAL.md` — unsigned request for Libri's field guide and a sample hour
+- `LIBRI_APPROVAL_DECISION.md` — decision pending, approver not assigned
+- `LIBRI_DOCUMENT_REQUEST_DRAFT.md` — unsent German draft
+- `BEHNCKE_DATANORM_QUESTIONS.md` — questions only, not a contact approval
+- `BATCH_11_REPORT.md` — portfolio gaps, two new candidates, and the internal foundation
+- `SUPPLIER_DATA_CAPABILITY_MATRIX.md` — documented, unknown, or not available data capabilities
+- `SUBCATEGORY_COVERAGE_GAPS.md` — leaves and weak competition under the covered mains
+- `SUPPLIER_INTEGRATION_FOUNDATION_STATUS.md` — existing code path, with no adapter added
+- `BATCH_12_REPORT.md` — level-2 candidates, single-supplier risk, and compatibility
+- `SINGLE_SUPPLIER_RISK_REPORT.md` — mains that still depend on one candidate
+- `SUPPLIER_QUALITY_MATRIX.md` — class, evidence quality, and commercial readiness
+- `SUPPLIER_INTEGRATION_COMPATIBILITY.md` — engine fit and the untouched VAT default
+- `BATCH_13_REPORT.md` — automated data, backups, and the Libri format difference
+- `AUTOMATED_SUPPLIER_DATA_CAPABILITY_REPORT.md` — documented transfer channels
+- `SINGLE_SUPPLIER_BACKUP_RESEARCH.md` — second candidates and branches still open
+- `LIBRI_FEED_FORMAT_DISCREPANCY.md` — TXT and CSV wording, approval unchanged
+- `VAT_UNKNOWN_RATE_SAFETY_PROPOSAL.md` — proposal only, validator unchanged
+- `BATCH_14_REPORT.md` — commercial readiness, automation rank, and three new candidates
+- `SUPPLIER_COMMERCIAL_READINESS.md` — account evidence separate from file evidence
+- `SUPPLIER_AUTOMATION_RANKING.md` — ten companies, protocols only
+- `SUPPLIER_CATEGORY_RISK.md` — mains that still lack a second source or a real substitute
+- `VAT_IMPLEMENTATION_SPECIFICATION.md` — specification only, validator unchanged
+- `BATCH_15_REPORT.md` — evidence audit, with no new candidate and no status upgrade
+- `SUPPLIER_EVIDENCE_MATRIX.md` — claim, URL, date, and uncertainty for all 85
+- `LIBRI_TECHNICAL_GAPS.md` — channels kept separate, TXT versus CSV unresolved
+- `BEHNCKE_OPEN_QUESTIONS.md` — unanswered questions, list still unapproved
+- `VAT_SAFETY_IMPLEMENTATION_SPEC.md` — paths that assume 19, code unchanged
+- `SINGLE_SOURCE_CATEGORY_RISK.md` — eight single mains and the non-substitutable leaves
+- `SUPPLIER_LEGAL_ENTITY_REVIEW.md` — Umbreit and Clayton identity, conflict still open
+- `BATCH_16_REPORT.md` — Phase 9 readiness audit, Phase 9 not complete
+- `SUPPLIER_IMPORT_PIPELINE_AUDIT.md` — the three existing pipelines and which one to reuse
+- `LIBRI_INTEGRATION_MAPPING.md` — channel mapping, TXT versus CSV unresolved
+- `VAT_DATA_FLOW_AUDIT.md` — every path that writes or skips VAT
+- `VAT_SAFETY_TEST_PLAN.md` — tests specified and not applied
+- `SUPPLIER_ADAPTER_ARCHITECTURE.md` — dry-run registry and the blocked order path
+- `PHASE_9_ACCEPTANCE_CRITERIA.md` — checklist, none of it met
+- `SUPPLIER_TECHNICAL_GAP_MATRIX.md` — ten companies, all externally blocked
+- `BATCH_17_REPORT.md` — VAT and price work stayed a specification, Phase 9 not complete
+- `VAT_SAFETY_IMPLEMENTATION_REPORT.md` — call sites and the patch that was not applied
+- `PRODUCT_PRICE_SEPARATION_SPEC.md` — separate price fields, no schema change
+- `SUPPLIER_IMPORT_PIPELINE_CONSOLIDATION.md` — dry-run entry stays the supplier path
+- `LIBRI_IMPLEMENTATION_SPEC.md` — ONIX and inventory boundaries, TXT versus CSV unresolved
+- `SUPPLIER_ADAPTER_CONTRACT.md` — existing methods and the methods that were not added
+- `PHASE_9_EXECUTABLE_ACCEPTANCE_TESTS.md` — how to read the sandbox test
+- `PHASE_9_REMAINING_BLOCKERS.md` — open lines, Phase 9 not complete
+- `BATCH_18_REPORT.md` — price and VAT data model, no migration, Phase 9 not complete
+- `PRODUCT_CORE_SCHEMA_AUDIT.md` — read-only columns, including the unused `purchase_price`
+- `PRODUCT_PRICE_DATA_MODEL.md` — offer, market, and shelf fields
+- `DATABASE_MIGRATION_AND_ROLLBACK_PLAN.md` — additive tables, not executed
+- `VAT_END_TO_END_FLOW.md` — target VAT behavior and the call sites left unchanged
+- `SUPPLIER_TO_PIM_DATA_FLOW.md` — existing entry points and the missing call
+- `PRODUCT_MATCHING_AND_DUPLICATE_SAFETY.md` — identifier precedence, names are not a match
+- `BATCH_19_REPORT.md` — isolated offer and VAT tables, live migration not run, Phase 9 not complete
+- `SUPPLIER_OFFERS_IMPLEMENTATION.md` — offer columns in the memory schema
+- `MARKET_PRICES_IMPLEMENTATION.md` — market VAT rules in the memory schema
+- `VAT_OVERRIDE_AUDIT_MODEL.md` — override row and the production VAT paths left unchanged
+- `PRODUCT_CORE_COMPATIBILITY_REPORT.md` — shelf price preserved, `createProduct` not called
+- `SUPPLIER_PIM_SANDBOX_INTEGRATION.md` — sandbox flow and the reason the PIM writer stays uncalled
+- `BATCH_20_REPORT.md` — sandbox sequence, four-supplier comparison, Phase 9 not complete
+- `BATCH_19_IMPLEMENTATION_REVIEW.md` — defects found in the isolated flow
+- `SUPPLIER_SANDBOX_INTEGRATION_TESTS.md` — disposable sequence and what it does not prove
+- `FOUR_SUPPLIER_TECHNICAL_COMPARISON.md` — Libri, Kaemingk, SPECK, and BEHNCKE
+- `FIRST_SUPPLIER_CANDIDATE_ASSESSMENT.md` — no supplier is ready for a parser
+- `LIBRI_TECHNICAL_PREPARATION.md` — named channels only, approval still pending
+- `ISOLATED_MIGRATION_SAFETY_AUDIT.md` — live path refused, failed create leaves no new tables
+- `VAT_PRICE_PRODUCTION_DEPENDENCY_MAP.md` — production paths that a later VAT change must move together
+- `BATCH_21_REPORT.md` — separate-process sandbox checks, Phase 9 not complete
+- `SANDBOX_CONCURRENCY_AND_IDEMPOTENCY_AUDIT.md` — same key, two keys, busy retry, killed write
+- `DATABASE_PATH_ISOLATION_AUDIT.md` — aliases refused, live file not opened for a write
+- `MIGRATION_FAILURE_RECOVERY_TESTS.md` — failed create, aborted insert, and second init
+- `BATCH_22_REPORT.md` — offer identity, commit boundary, and retry, Phase 9 not complete
+- `SUPPLIER_OFFER_IDENTITY_AND_UPDATE_POLICY.md` — one row per supplier SKU, explicit update, revisions
+- `SQLITE_COMMIT_RECOVERY_AUDIT.md` — simulated pre-commit failure, kill before commit, exit after commit
+- `SQLITE_BUSY_RETRY_POLICY_AUDIT.md` — five attempts, 400 ms of pauses, no duplicate row
+- `BATCH_23_REPORT.md` — lock code, commit-hook limit, and the Batch 24 checklist
+- `PHASE_9_FINAL_TECHNICAL_AUDIT.md` — the 15 gates, none verified for a named supplier
+- `BATCH_24_REPORT.md` — final regression, production read, and outcome A
+- `PHASE_10_HANDOFF.md` — what later work may do without a supplier credential
+- `PHASE_10_PRODUCT_INTELLIGENCE_PLAN.md` — five sub-phases and six batches; Phase 10 product intelligence is complete
+- `PHASE_10_BATCH_1_REPORT.md` — sub-phase 10.1 boundary only, live catalog not opened by the module
+- `PHASE_10_BATCH_2_REPORT.md` — identity decision on in-memory rows, no product created
+- `PHASE_10_BATCH_3_REPORT.md` — six demonstration suggestions, no product fact written
+- `PHASE_10_BATCH_4_REPORT.md` — six suggestions collected, absent attribute names only, sub-phase 10.3 complete
+- `PHASE_10_BATCH_5_REPORT.md` — pending, approved, and rejected; approved accepts text only, sub-phase 10.4 complete
+- `PHASE_10_BATCH_6_REPORT.md` — one regression command, sub-phase 10.5
+- `PHASE_10_FINAL_AUDIT.md` — Phase 10 complete; Phase 9 still not complete
+- `PHASE_11_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 11 is complete
+- `PHASE_11_BATCH_1_REPORT.md` — projection boundary only, live catalog path refused, no text copied
+- `PHASE_11_BATCH_2_REPORT.md` — approved suggestion text copied onto a new object; pending and rejected copy nothing
+- `PHASE_11_BATCH_3_REPORT.md` — projection stays in memory with applied false; no catalog row written
+- `PHASE_11_BATCH_4_REPORT.md` — one regression command, sub-phase 11.4
+- `PHASE_11_FINAL_AUDIT.md` — Phase 11 complete; Phase 9 still not complete
+- `PHASE_12_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 12 is complete
+- `PHASE_12_BATCH_1_REPORT.md` — preview boundary only, live catalog path refused, no text copied
+- `PHASE_12_BATCH_2_REPORT.md` — one approved field copied onto a detached preview; pending and rejected copy nothing
+- `PHASE_12_BATCH_3_REPORT.md` — several reviews compose in caller order; a different value for the same field throws
+- `PHASE_12_BATCH_4_REPORT.md` — one regression command, sub-phase 12.4
+- `PHASE_12_FINAL_AUDIT.md` — Phase 12 complete; Phase 9 still not complete
+- `PHASE_13_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 13 is complete
+- `PHASE_13_BATCH_1_REPORT.md` — draft boundary only, live catalog path refused, no text copied
+- `PHASE_13_BATCH_2_REPORT.md` — one preview overlaid onto a deep copy of the source product; the caller list is not changed
+- `PHASE_13_BATCH_3_REPORT.md` — the draft is placed in a new array of the same length; a missing or duplicate id throws
+- `PHASE_13_FINAL_AUDIT.md` — Phase 13 complete; Phase 9 still not complete
+- `PHASE_14_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 14 is complete
+- `PHASE_14_BATCH_1_REPORT.md` — change boundary only, live catalog path refused, no record created
+- `PHASE_14_BATCH_2_REPORT.md` — one draft lists only changed text; a changed price returns no record
+- `PHASE_14_BATCH_3_REPORT.md` — one changed row in a list reports that id and index; two changed rows return no record
+- `PHASE_14_FINAL_AUDIT.md` — Phase 14 complete; Phase 9 still not complete
+- `PHASE_15_PROPOSED_PLAN.md` — four sub-phases and four batches; Phase 15 is complete
+- `PHASE_15_BATCH_1_REPORT.md` — explanation boundary only, live catalog path refused, no field explained
+- `PHASE_15_BATCH_2_REPORT.md` — one approved review explains one text field; a second value returns no explanation
+- `PHASE_15_BATCH_3_REPORT.md` — every listed field names its review; an omitted approval returns no explanation
+- `PHASE_15_FINAL_AUDIT.md` — Phase 15 complete; Phase 9 still not complete
+- `ONBOARDING_ROADMAP.md` — later integration order
+- `APPROVAL_AND_CONTACT.md` — companies that need a person before contact

@@ -1,15 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { filterOptions } from "@/lib/categories";
+import { getCategoryLabel, getChildren } from "@/lib/categories";
+import { useLocale } from "@/lib/i18n/context";
 import { isAllowedFilter } from "@/lib/security";
-
-const allOptions = [{ id: "alle", label: "Alle Kategorien" }, ...filterOptions];
 
 export default function ProductsFilterSidebar() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale, t } = useLocale();
+  const allOptions = useMemo(
+    () => [
+      { id: "alle", label: t("category.all") },
+      ...getChildren("cat-05").map((cat) => ({
+        id: cat.id,
+        label: getCategoryLabel(cat, locale),
+      })),
+    ],
+    [locale, t]
+  );
   const activeFilter = isAllowedFilter(searchParams.get("filter") || "alle", allOptions)
     ? searchParams.get("filter") || "alle"
     : "alle";
@@ -24,8 +35,8 @@ export default function ProductsFilterSidebar() {
   }
 
   return (
-    <aside className="home-sidebar products-filter-sidebar" aria-label="Kategoriefilter">
-      <h2 className="category-sidebar-title">Automotive-Kategorien</h2>
+    <aside className="home-sidebar products-filter-sidebar" aria-label={t("category.filterAria")}>
+      <h2 className="category-sidebar-title">{t("category.automotive")}</h2>
       <ul className="home-sidebar-list">
         {allOptions.map((opt) => (
           <li key={opt.id}>
@@ -40,8 +51,8 @@ export default function ProductsFilterSidebar() {
         ))}
       </ul>
       <div className="category-sidebar-links">
-        <Link href="/kategorie/automotive/">→ Alle Automotive-Kategorien</Link>
-        <Link href="/">← Startseite</Link>
+        <Link href="/kategorie/automotive/">→ {t("category.allAutomotive")}</Link>
+        <Link href="/">← {t("category.home")}</Link>
       </div>
     </aside>
   );

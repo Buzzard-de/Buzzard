@@ -11,10 +11,10 @@ import {
   getCategoryById,
   getCategoryLabel,
   getChildren,
-  trustBadges,
-  DEFAULT_LOCALE,
+  localeUpper,
 } from "@/lib/categories";
 import { useCart } from "@/lib/cart";
+import { useLocale } from "@/lib/i18n/context";
 import { getProductById, getProductsForCategory } from "@/lib/products";
 import PriceLabel from "@/components/shop/PriceLabel";
 import { showPrices } from "@/lib/shop/mode";
@@ -27,8 +27,16 @@ interface FeaturedBannerProps {
   activeSubId: string;
 }
 
+const trustItems = [
+  { key: "megaMenu.topBrands", icon: "star" },
+  { key: "megaMenu.fastDelivery", icon: "truck" },
+  { key: "megaMenu.freeShipping", icon: "box" },
+  { key: "megaMenu.securePayment", icon: "shield" },
+];
+
 export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBannerProps) {
   const { add } = useCart();
+  const { locale, t } = useLocale();
   const [addedId, setAddedId] = useState<string | null>(null);
   const activeSub = activeSubId ? getCategoryById(activeSubId) : undefined;
   const level3 = activeSub ? getChildren(activeSub.id) : [];
@@ -47,30 +55,30 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
   }
 
   return (
-    <aside className="home-promo" aria-label="Angebote und Empfehlungen">
+    <aside className="home-promo" aria-label={t("megaMenu.ariaOffers")}>
       {mainCategory && (
         <div className="promo-section promo-section--context">
-          <h2 className="promo-title">AUSGEWÄHLTE KATEGORIE</h2>
-          <p className="promo-context">{formatMenuLabel(mainCategory, DEFAULT_LOCALE)}</p>
+          <h2 className="promo-title">{t("megaMenu.selectedCategory")}</h2>
+          <p className="promo-context">{formatMenuLabel(mainCategory, locale)}</p>
           {activeSub && (
             <Link href={categoryHref(activeSub)} className="promo-all-link">
-              {getCategoryLabel(activeSub, DEFAULT_LOCALE)} entdecken →
+              {t("megaMenu.discoverName").replaceAll("{name}", getCategoryLabel(activeSub, locale))}
             </Link>
           )}
           <Link href={categoryHref(mainCategory)} className="promo-all-link">
-            Gesamte Kategorie ansehen →
+            {t("megaMenu.viewCategory")}
           </Link>
         </div>
       )}
 
       {level3.length > 0 && (
         <div className="promo-section promo-section--subsub">
-          <h2 className="promo-title">WEITERE UNTERKATEGORIEN</h2>
+          <h2 className="promo-title">{t("megaMenu.moreSubs")}</h2>
           <ul className="subsubcategory-list">
             {level3.slice(0, 6).map((child) => (
               <li key={child.id}>
                 <Link href={categoryHref(child)} className="subsubcategory-link">
-                  <span>{getCategoryLabel(child, DEFAULT_LOCALE)}</span>
+                  <span>{getCategoryLabel(child, locale)}</span>
                 </Link>
               </li>
             ))}
@@ -80,7 +88,7 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
 
       {signalPopular.length > 0 && (
         <div className="promo-section promo-section--signals">
-          <h2 className="promo-title">BELIEBT IN DIESER KATEGORIE</h2>
+          <h2 className="promo-title">{t("megaMenu.popularHere")}</h2>
           <ul className="subsubcategory-list">
             {signalPopular.map((item) => (
               <li key={item.id}>
@@ -95,7 +103,7 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
 
       {signalBrands.length > 0 && (
         <div className="promo-section promo-section--brands">
-          <h2 className="promo-title">TOP MARKEN</h2>
+          <h2 className="promo-title">{t("megaMenu.topBrands")}</h2>
           <div className="promo-brand-chips">
             {signalBrands.slice(0, 6).map((brand) => (
               <Link
@@ -112,17 +120,17 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
 
       {promoSubs.length > 0 && (
         <div className="promo-section">
-          <h2 className="promo-title">TOP ANGEBOTE</h2>
+          <h2 className="promo-title">{t("megaMenu.topOffers")}</h2>
           {promoSubs.map((sub, index) => (
             <div key={sub.id} className="promo-deal-card">
               <div className="promo-deal-image">
                 <ProductSvg imageKey={index === 0 ? "tire" : "batterie"} />
               </div>
               <div className="promo-deal-body">
-                <span className="promo-deal-tag">{getCategoryLabel(sub, DEFAULT_LOCALE).toUpperCase()}</span>
-                <strong>JETZT ENTDECKEN</strong>
+                <span className="promo-deal-tag">{localeUpper(getCategoryLabel(sub, locale), locale)}</span>
+                <strong>{t("megaMenu.discoverNow")}</strong>
                 <Link href={categoryHref(sub)} className="promo-deal-btn">
-                  ANSEHEN
+                  {t("megaMenu.view")}
                 </Link>
               </div>
             </div>
@@ -131,10 +139,10 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
       )}
 
       <div className="promo-trust-list">
-        {trustBadges.map((badge) => (
-          <div key={badge.label} className="promo-trust-item">
+        {trustItems.map((badge) => (
+          <div key={badge.key} className="promo-trust-item">
             <CategoryIcon name={badge.icon} size={20} />
-            <span>{badge.label}</span>
+            <span>{t(badge.key)}</span>
           </div>
         ))}
       </div>
@@ -143,7 +151,7 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
 
       {categoryProducts.length > 0 && (
         <div className="promo-section promo-section--products">
-          <h2 className="promo-title">BELIEBTE PRODUKTE</h2>
+          <h2 className="promo-title">{t("megaMenu.popularProducts")}</h2>
           <ul className="popular-products">
             {categoryProducts.map((product) => (
               <li key={product.id} className="popular-product">
@@ -164,7 +172,7 @@ export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBa
                     className="popular-add-btn"
                     onClick={() => handleAdd(product.id)}
                   >
-                    {addedId === product.id ? "✓ Hinzugefügt" : "In den Warenkorb"}
+                    {addedId === product.id ? `✓ ${t("home.added")}` : t("home.addToCart")}
                   </button>
                 </div>
               </li>

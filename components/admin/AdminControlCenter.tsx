@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -69,6 +71,7 @@ const STATUS_CLASS: Record<string, string> = {
 };
 
 export default function AdminControlCenter() {
+  const { t } = useLocale();
   const [tab, setTab] = useState<Tab>("overview");
   const [status, setStatus] = useState<ControlCenterStatus | null>(null);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
@@ -192,7 +195,7 @@ export default function AdminControlCenter() {
       <div className="admin-page-head cc-head">
         <div>
           <h1>Control Center</h1>
-          <p className="admin-note">Merkezi sistem, AI ve kategori yönetimi</p>
+          <p className="admin-note">{t("admin.controlLead")}</p>
         </div>
         <button type="button" className="shop-btn-secondary" onClick={() => reload()}>
           Yenile
@@ -204,7 +207,7 @@ export default function AdminControlCenter() {
       <form className="cc-search" onSubmit={handleSearch}>
         <input
           type="search"
-          placeholder="Global arama: ürün, görev, AI…"
+          placeholder={t("admin.controlSearch")}
           value={searchQ}
           onChange={(e) => setSearchQ(e.target.value)}
           aria-label="Global search"
@@ -220,7 +223,7 @@ export default function AdminControlCenter() {
           [
             ["overview", "Durum"],
             ["ai", "AI Çalışanları"],
-            ["tasks", "Görevler"],
+            ["tasks", t("admin.controlTasks")],
             ["approvals", "Onaylar"],
             ["categories", "Kategoriler"],
             ["integrations", "Entegrasyonlar"],
@@ -244,7 +247,7 @@ export default function AdminControlCenter() {
         ))}
       </nav>
 
-      {loading && <p className="admin-note">Yükleniyor…</p>}
+      {loading && <p className="admin-note">{t("admin.controlLoading")}</p>}
 
       {!loading && tab === "overview" && status && summary && (
         <div className="cc-grid">
@@ -261,10 +264,10 @@ export default function AdminControlCenter() {
             </ul>
           </section>
           <section className="admin-panel">
-            <h2>Özet</h2>
+            <h2>{t("admin.controlSummary")}</h2>
             <div className="admin-stat-grid">
               <article className="admin-stat"><strong>{summary.aiEmployees}</strong><span>AI Çalışan</span></article>
-              <article className="admin-stat"><strong>{summary.activeTasks}</strong><span>Aktif Görev</span></article>
+              <article className="admin-stat"><strong>{summary.activeTasks}</strong><span>{t("admin.dashActiveTasks")}</span></article>
               <article className="admin-stat"><strong>{summary.pendingApprovals}</strong><span>Bekleyen Onay</span></article>
               <article className="admin-stat"><strong>{summary.openEscalations}</strong><span>Eskalasyon</span></article>
             </div>
@@ -282,7 +285,7 @@ export default function AdminControlCenter() {
                   <th>Ad</th>
                   <th>Departman</th>
                   <th>Durum</th>
-                  <th>Görev</th>
+                  <th>{t("admin.controlTask")}</th>
                   <th>Yetkiler</th>
                 </tr>
               </thead>
@@ -308,7 +311,7 @@ export default function AdminControlCenter() {
           <div className="cc-form-row">
             <input
               type="text"
-              placeholder="Yeni görev başlığı"
+              placeholder={t("admin.controlNewTask")}
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}
             />
@@ -323,7 +326,7 @@ export default function AdminControlCenter() {
           <div className="cc-table-wrap">
             <table className="admin-table">
               <thead>
-                <tr><th>Başlık</th><th>AI</th><th>Öncelik</th><th>Durum</th></tr>
+                <tr><th>{t("admin.controlTitle")}</th><th>AI</th><th>{t("admin.controlPriority")}</th><th>{t("admin.controlState")}</th></tr>
               </thead>
               <tbody>
                 {tasks.map((t) => (
@@ -366,7 +369,7 @@ export default function AdminControlCenter() {
         <section className="admin-panel">
           <h2>Category Management</h2>
           <p className="admin-note">
-            Admin tüm kategorileri görür. READY olmayan kategori satışa açılmaz (BUZZARD_SALES_ENABLED=0).
+            {t("admin.controlCategoryNote")}
           </p>
           <div className="cc-table-wrap">
             <table className="admin-table">
@@ -410,7 +413,7 @@ export default function AdminControlCenter() {
               </tbody>
             </table>
           </div>
-          <p className="admin-note">İlk 30 ana kategori gösteriliyor. Tam liste API: /api/admin/categories/visibility</p>
+          <p className="admin-note">{t("admin.controlCategoryMore")}</p>
         </section>
       )}
 

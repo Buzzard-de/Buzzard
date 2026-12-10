@@ -289,9 +289,10 @@ async function forwardDropshipOrder({ supplier, order, req } = {}) {
 }
 
 function getIntegrationStatus() {
+  const webhooks = require("./webhookReadiness").describeConfiguration();
   return {
     version: "0.5.1",
-    salesEnabled: process.env.BUZZARD_SALES_ENABLED === "1",
+    salesEnabled: require("./salesMode").isSalesEnabled() === true,
     payments: {
       stripe: Boolean(process.env.STRIPE_SECRET_KEY),
       paypal: Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET),
@@ -310,7 +311,9 @@ function getIntegrationStatus() {
     webhooks: {
       note: "Signed provider webhooks required before production",
       stripe: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
-      configured: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
+      configured: webhooks.some((row) => row.configured),
+      accepted: false,
+      scopes: webhooks,
     },
   };
 }

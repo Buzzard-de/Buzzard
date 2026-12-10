@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useEffect, useState } from "react";
 
 const TOKEN_KEY = "buzzard_admin_token";
@@ -18,6 +20,7 @@ function apiBase(): string {
 }
 
 export default function AdminSeoPanel() {
+  const { t } = useLocale();
   const [redirects, setRedirects] = useState<Array<{ from: string; to: string; permanent?: boolean }>>([]);
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -130,7 +133,7 @@ export default function AdminSeoPanel() {
           <li><code>/api/feeds/ebay.tsv</code></li>
           <li><code>/api/feeds/amazon.tsv</code></li>
         </ul>
-        <p className="admin-meta">Marketing-IDs nur über Umgebungsvariablen konfigurieren (GA4, GTM, Pixel).</p>
+        <p className="admin-meta">{t("admin.marketingIds")}</p>
       </section>
     </div>
   );

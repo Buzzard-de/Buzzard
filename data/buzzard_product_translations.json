@@ -10,14 +10,14 @@
       }
     },
     "tr": {
-      "name": "Premium Fren Diski Test Ürünü",
-      "short_description": "Paket 02 test ürünü – varyantlı premium fren diski.",
+      "name": "Üstün Fren Diski Deneme Ürünü",
+      "short_description": "Paket 02 deneme ürünü – varyantlı üstün fren diski.",
       "description": "Bu test ürünü Buzzard ürün mimarisini doğrular: varyantlar, SEO URL, stok durumu ve sepet entegrasyonu."
     },
     "ar": {
-      "name": "قرص فرامل premium تجريبي",
-      "short_description": "منتج اختبار Package 02 – قرص فرامل premium مع متغيرات.",
-      "description": "يتحقق هذا المنتج التجريبي من بنية منتج Buzzard: المتغيرات، SEO، حالة المخزون وتكامل السلة."
+      "name": "قرص فرامل تجريبي فاخر",
+      "short_description": "منتج اختبار الحزمة 02 – قرص فرامل فاخر مع متغيرات.",
+      "description": "يتحقق هذا المنتج التجريبي من بنية منتج Buzzard: المتغيرات، عنوان الصفحة، حالة المخزون وتكامل السلة."
     }
   },
   "bremsscheibe-280": {
@@ -88,7 +88,7 @@
     "tr": {
       "name": "Motor Yağı 5W-30 Tam Sentetik 5L",
       "short_description": "Benzin ve dizel motorlar için tam sentetik 5W-30 motor yağı.",
-      "description": "Yıl boyu motor koruması için premium tam sentetik yağ.",
+      "description": "Yıl boyu motor koruması için üstün tam sentetik yağ.",
       "seo": {
         "title": "Motor Yağı 5W-30 Tam Sentetik 5L | Buzzard",
         "description": "Benzin ve dizel motorlar için tam sentetik 5W-30 motor yağı."
@@ -96,12 +96,12 @@
       "source": "catalog_i18n_fill"
     },
     "ar": {
-      "name": "زيت محرك 5W-30 ت fully synthetic 5L",
-      "short_description": "زيت محرك ت fully synthetic 5W-30 لمحركات البنزين والدiesel.",
-      "description": "زيت محرك synthetic premium لحماية المحرك على مدار العام.",
+      "name": "زيت محرك 5W-30 تخليقي بالكامل 5 لتر",
+      "short_description": "زيت محرك 5W-30 تخليقي بالكامل لمحركات البنزين والديزل.",
+      "description": "زيت محرك تخليقي فاخر لحماية المحرك على مدار العام.",
       "seo": {
-        "title": "زيت محرك 5W-30 ت fully synthetic 5L | Buzzard",
-        "description": "زيت محرك ت fully synthetic 5W-30 لمحركات البنزين والدiesel."
+        "title": "زيت محرك 5W-30 تخليقي بالكامل 5 لتر | Buzzard",
+        "description": "زيت محرك 5W-30 تخليقي بالكامل لمحركات البنزين والديزل."
       },
       "source": "catalog_i18n_fill"
     }
@@ -128,12 +128,12 @@
       "source": "catalog_i18n_fill"
     },
     "ar": {
-      "name": "فلتر زيت universal متوافق OEM",
-      "short_description": "فلتر زيت universal بأداء ترشيح عالٍ.",
+      "name": "فلتر زيت عام متوافق مع OEM",
+      "short_description": "فلتر زيت عام بأداء ترشيح عالٍ.",
       "description": "فلتر زيت موثوق متوافق مع العديد من تطبيقات OEM.",
       "seo": {
-        "title": "فلتر زيت universal متوافق OEM | Buzzard",
-        "description": "فلتر زيت universal بأداء ترشيح عالٍ."
+        "title": "فلتر زيت عام متوافق مع OEM | Buzzard",
+        "description": "فلتر زيت عام بأداء ترشيح عالٍ."
       },
       "source": "catalog_i18n_fill"
     }
@@ -150,21 +150,21 @@
       "source": "catalog_i18n_fill"
     },
     "tr": {
-      "name": "Kabin Filtresi Polen Filtresi Premium",
+      "name": "Kabin Filtresi Polen Filtresi Üstün",
       "short_description": "Araç içinde temiz hava için aktif karbon kabin filtresi.",
-      "description": "Yolcu bölmesinde hava kalitesi için premium polen/kabin filtresi.",
+      "description": "Yolcu bölmesinde hava kalitesi için üstün polen/kabin filtresi.",
       "seo": {
-        "title": "Kabin Filtresi Polen Filtresi Premium | Buzzard",
+        "title": "Kabin Filtresi Polen Filtresi Üstün | Buzzard",
         "description": "Araç içinde temiz hava için aktif karbon kabin filtresi."
       },
       "source": "catalog_i18n_fill"
     },
     "ar": {
-      "name": "فلتر مقصورة premium فلتر حبوب اللقاح",
+      "name": "فلتر مقصورة فاخر لحبوب اللقاح",
       "short_description": "فلتر مقصورة بالفحم النشط لهواء نظيف داخل المركبة.",
-      "description": "فلتر حبوب اللقاح/المقصورة premium لجودة هواء أفضل.",
+      "description": "فلتر حبوب اللقاح للمقصورة بجودة هواء أفضل.",
       "seo": {
-        "title": "فلتر مقصورة premium فلتر حبوب اللقاح | Buzzard",
+        "title": "فلتر مقصورة فاخر لحبوب اللقاح | Buzzard",
         "description": "فلتر مقصورة بالفحم النشط لهواء نظيف داخل المركبة."
       },
       "source": "catalog_i18n_fill"
@@ -192,12 +192,12 @@
       "source": "catalog_i18n_fill"
     },
     "ar": {
-      "name": "شمعة إشعال Iridium IX NGK",
-      "short_description": "شمعة iridium لاشتعال مثالي وعمر خدمة طويل.",
+      "name": "شمعة إشعال NGK Iridium IX",
+      "short_description": "شمعة إيريديوم لاشتعال مثالي وعمر خدمة طويل.",
       "description": "شمعة NGK Iridium IX لاحتراق فعال ومتانة.",
       "seo": {
-        "title": "شمعة إشعال Iridium IX NGK | Buzzard",
-        "description": "شمعة iridium لاشتعال مثالي وعمر خدمة طويل."
+        "title": "شمعة إشعال NGK Iridium IX | Buzzard",
+        "description": "شمعة إيريديوم لاشتعال مثالي وعمر خدمة طويل."
       },
       "source": "catalog_i18n_fill"
     }
@@ -280,7 +280,7 @@
     "tr": {
       "name": "Şanzıman Yağı 75W-90 Tam Sentetik 1L",
       "short_description": "Manuel şanzımanlar için tam sentetik 75W-90 yağ.",
-      "description": "Yumuşak vites geçişi ve koruma için premium şanzıman yağı.",
+      "description": "Yumuşak vites geçişi ve koruma için üstün şanzıman yağı.",
       "seo": {
         "title": "Şanzıman Yağı 75W-90 Tam Sentetik 1L | Buzzard",
         "description": "Manuel şanzımanlar için tam sentetik 75W-90 yağ."
@@ -288,12 +288,12 @@
       "source": "catalog_i18n_fill"
     },
     "ar": {
-      "name": "زيت ناقل حركة 75W-90 ت fully synthetic 1L",
-      "short_description": "زيت 75W-90 ت fully synthetic لناقل حركة يدوي.",
-      "description": "زيت ناقل حركة premium لتبديل سلس وحماية.",
+      "name": "زيت ناقل حركة 75W-90 تخليقي بالكامل 1 لتر",
+      "short_description": "زيت 75W-90 تخليقي بالكامل لناقل حركة يدوي.",
+      "description": "زيت ناقل حركة فاخر لتبديل سلس وحماية.",
       "seo": {
-        "title": "زيت ناقل حركة 75W-90 ت fully synthetic 1L | Buzzard",
-        "description": "زيت 75W-90 ت fully synthetic لناقل حركة يدوي."
+        "title": "زيت ناقل حركة 75W-90 تخليقي بالكامل 1 لتر | Buzzard",
+        "description": "زيت 75W-90 تخليقي بالكامل لناقل حركة يدوي."
       },
       "source": "catalog_i18n_fill"
     }
@@ -353,11 +353,11 @@
     },
     "ar": {
       "name": "حزام مسنن 6PK1548",
-      "short_description": "حزام 6PK1548 للمحركات الم auxiliar.",
-      "description": "حزام متين للدينamo والتكييف وتوجيه power.",
+      "short_description": "حزام 6PK1548 للمحركات المساعدة.",
+      "description": "حزام متين للمولد والتكييف ونظام التوجيه.",
       "seo": {
         "title": "حزام مسنن 6PK1548 | Buzzard",
-        "description": "حزام 6PK1548 للمحركات الم auxiliar."
+        "description": "حزام 6PK1548 للمحركات المساعدة."
       },
       "source": "catalog_i18n_fill"
     }
@@ -386,7 +386,7 @@
     "ar": {
       "name": "سائل تبريد مضاد للتجمد G12+ 5L",
       "short_description": "مضاد تجمد G12+ لنظام التبريد، 5 لتر.",
-      "description": "سائل تبريد/مضاد تجمد long-life للمحركات الحديثة.",
+      "description": "سائل تبريد ومضاد تجمد طويل العمر للمحركات الحديثة.",
       "seo": {
         "title": "سائل تبريد مضاد للتجمد G12+ 5L | Buzzard",
         "description": "مضاد تجمد G12+ لنظام التبريد، 5 لتر."
@@ -408,7 +408,7 @@
     "tr": {
       "name": "Bosch Aerotwin Silecek Seti",
       "short_description": "Yağmurda net görüş için Aerotwin silecek seti.",
-      "description": "Ön cam için premium Bosch Aerotwin silecek seti.",
+      "description": "Ön cam için üstün Bosch Aerotwin silecek seti.",
       "seo": {
         "title": "Bosch Aerotwin Silecek Seti | Buzzard",
         "description": "Yağmurda net görüş için Aerotwin silecek seti."
@@ -418,7 +418,7 @@
     "ar": {
       "name": "طقم مساحات Bosch Aerotwin",
       "short_description": "طقم مساحات Aerotwin لرؤية واضحة في المطر.",
-      "description": "طقم مساحات Bosch Aerotwin premium للزجاج الأمامي.",
+      "description": "طقم مساحات Bosch Aerotwin فاخر للزجاج الأمامي.",
       "seo": {
         "title": "طقم مساحات Bosch Aerotwin | Buzzard",
         "description": "طقم مساحات Aerotwin لرؤية واضحة في المطر."

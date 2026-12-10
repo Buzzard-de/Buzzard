@@ -107,6 +107,15 @@ describe("productCatalogMigration import", () => {
     expect(product.visibility).toBe("HIDDEN");
   });
 
+  afterAll(() => {
+    if (!importedSku) return;
+    const { db } = require("../lib/db");
+    const row = db.prepare("SELECT id FROM pim_core_products WHERE sku = ? AND sku LIKE 'P15-IMPORT-%'").get(importedSku);
+    if (!row) return;
+    db.prepare("DELETE FROM pim_core_product_audit WHERE product_id = ?").run(row.id);
+    db.prepare("DELETE FROM pim_core_products WHERE id = ?").run(row.id);
+  });
+
   it("is idempotent — duplicate SKU skipped", () => {
     const migration = require("../lib/pim/productCatalogMigration.js");
     const candidate = {

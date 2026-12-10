@@ -25,6 +25,7 @@ import { isCheckoutEnabled, showPrices } from "@/lib/shop/mode";
 import PriceLabel from "@/components/shop/PriceLabel";
 import ProductReviews from "@/components/ProductReviews";
 import TecDocFitmentNote from "@/components/TecDocFitmentNote";
+import { displayAttributeKey, displayAttributeValue } from "@/lib/products/attributes";
 
 interface ProductDetailViewProps {
   product: PublicProduct;
@@ -69,7 +70,34 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       item_name: localizedProduct.name,
       value: activePrice,
     });
-  }, [localizedProduct.id, localizedProduct.name, activePrice]);
+    const title = localizedProduct.seo.title || localizedProduct.name;
+    const nextTitle = title.includes("Buzzard") ? title : `${title} – Buzzard24`;
+    const description = localizedProduct.seo.description || localizedProduct.shortDescription;
+    const apply = () => {
+      document.title = nextTitle;
+      if (!description) return;
+      let meta = document.head.querySelector('meta[name="description"]');
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("name", "description");
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", description);
+    };
+    apply();
+    const titleNode = document.querySelector("title");
+    const observer = titleNode
+      ? new MutationObserver(() => {
+          if (document.title !== nextTitle) document.title = nextTitle;
+        })
+      : null;
+    if (titleNode) observer?.observe(titleNode, { childList: true, subtree: true, characterData: true });
+    const timer = window.setTimeout(apply, 50);
+    return () => {
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, [localizedProduct.id, localizedProduct.name, localizedProduct.seo.title, localizedProduct.seo.description, localizedProduct.shortDescription, activePrice]);
 
   function selectVariant(type: string, variantId: string) {
     setSelectedVariants((prev) => ({ ...prev, [type]: variantId }));
@@ -98,8 +126,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       <ProductStructuredData product={localizedProduct} categoryLabel={categoryLabel} />
 
       <div className="product-detail">
-        <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Startseite</Link>
+        <nav className="page-hero-breadcrumb" aria-label={t("category.breadcrumb")}>
+          <Link href="/">{t("category.home")}</Link>
           <span>/</span>
           <Link href="/products/">{t("product.products")}</Link>
           <span>/</span>
@@ -170,11 +198,11 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
             <div className="product-detail-actions">
               <div className="qty-control qty-control-lg">
-                <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Menge reduzieren">
+                <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label={t("cart.qtyDecrease")}>
                   −
                 </button>
                 <span aria-live="polite">{qty}</span>
-                <button type="button" onClick={() => setQty(qty + 1)} aria-label="Menge erhöhen">
+                <button type="button" onClick={() => setQty(qty + 1)} aria-label={t("cart.qtyIncrease")}>
                   +
                 </button>
               </div>
@@ -204,7 +232,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               {showPrices() ? (
                 <>
                   <p>{t("product.freeShippingFrom").replace("{amount}", formatPrice(FREE_SHIPPING_THRESHOLD))}</p>
-                  <p>Versandkosten: {formatPrice(getShippingCost(activePrice * qty))}</p>
+                  <p>{t("product.shippingCost").replace("{amount}", formatPrice(getShippingCost(activePrice * qty)))}</p>
                 </>
               ) : null}
               <p>{isCheckoutEnabled() ? t("product.trustCheckout") : t("catalog.inquiryHint")}</p>
@@ -221,12 +249,16 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           <section className="product-detail-section">
             <h2>{t("product.technicalData")}</h2>
             <dl className="product-spec-table">
-              {Object.entries(localizedProduct.attributes).map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key.replace(/_/g, " ")}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
+              {Object.entries(localizedProduct.attributes).map(([key, value]) => {
+                const label = displayAttributeKey(key, locale);
+                if (!label) return null;
+                return (
+                  <div key={key}>
+                    <dt>{label}</dt>
+                    <dd>{displayAttributeValue(String(value), locale)}</dd>
+                  </div>
+                );
+              })}
             </dl>
           </section>
         )}

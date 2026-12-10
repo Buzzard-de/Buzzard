@@ -10,6 +10,14 @@ describe("jobQueue lock", () => {
     process.env.BUZZARD_JOB_LOCK_TTL_MS = "60000";
     delete require.cache[require.resolve("../lib/jobQueue.js")];
     jobQueue = require("../lib/jobQueue.js");
+    const { db } = require("../lib/db.js");
+    db.prepare(`
+      UPDATE core_background_jobs
+      SET status = 'COMPLETED', lock_owner = NULL, lock_expires_at = NULL
+      WHERE job_type = 'SYSTEM_HEALTH'
+      AND status IN ('QUEUED', 'RETRYING', 'RUNNING')
+      AND (lock_owner IS NULL OR lock_owner IN ('test_worker_1', 'worker_a', 'worker_b', 'stale_worker'))
+    `).run();
   });
 
   it("claimNextJob sets RUNNING with lock", () => {
@@ -40,7 +48,7 @@ describe("jobQueue lock", () => {
   });
 
   it("releaseStaleLocks recovers expired RUNNING jobs", () => {
-    const job = jobQueue.enqueueJob({ jobType: "SYSTEM_HEALTH" });
+    const job = jobQueue.enqueueJob({ jobType: "SYSTEM_HEALTH", priority: "CRITICAL" });
     jobQueue.claimNextJob("stale_worker");
     const { db } = require("../lib/db.js");
     db.prepare(`

@@ -101,6 +101,53 @@ function getProviderHealth() {
   };
 }
 
+function authorizePayment(input = {}) {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return { ...stopped, captured: false, realMoneyMovement: false };
+  return {
+    ...createPaymentIntent({ ...input, dryRun: true }),
+    captured: false,
+    mode: "DRY_RUN",
+    realMoneyMovement: false,
+  };
+}
+
+function capturePayment() {
+  const stopped = require("../salesMode").emergencyStopBlock();
+  if (stopped) return { ...stopped, captured: false, realMoneyMovement: false };
+  return {
+    ok: false,
+    error: "PAYMENT_NOT_LIVE",
+    code: "PAYMENT_NOT_LIVE",
+    status: 403,
+    captured: false,
+    realMoneyMovement: false,
+  };
+}
+
+function rehearsePayment(input = {}) {
+  const sanitized = sanitizePaymentPayload(input);
+  if (sanitized.rejected) {
+    return {
+      captured: false,
+      realMoneyMovement: false,
+      salesOpened: false,
+      code: sanitized.code,
+      intent: null,
+      capture: null,
+    };
+  }
+  const intent = authorizePayment({ ...input, dryRun: true });
+  const capture = capturePayment();
+  return {
+    intent,
+    capture,
+    captured: false,
+    realMoneyMovement: false,
+    salesOpened: require("../salesMode").isSalesEnabled() === true,
+  };
+}
+
 function sanitizePaymentPayload(body = {}) {
   const forbidden = ["cardNumber", "cvv", "cvc", "pan", "card_number"];
   const keys = Object.keys(body);
@@ -119,6 +166,9 @@ module.exports = {
   PayPalProvider,
   resolveProvider,
   createPaymentIntent,
+  authorizePayment,
+  capturePayment,
+  rehearsePayment,
   getProviderHealth,
   sanitizePaymentPayload,
 };

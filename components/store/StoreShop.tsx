@@ -16,11 +16,14 @@ import {
   type StoreProduct,
 } from "@/lib/store";
 import { formatPrice } from "@/lib/products";
+import { useLocale } from "@/lib/i18n/context";
+import { countryDisplayName } from "@/lib/market/country-names";
 import "./store.css";
 
 type View = "shop" | "cart" | "success";
 
 export default function StoreShop() {
+  const { t, locale } = useLocale();
   const { user, login, register, logout } = useAccount();
   const { countryCode, currency } = useMarket();
   const [products, setProducts] = useState<StoreProduct[]>([]);
@@ -63,7 +66,7 @@ export default function StoreShop() {
       await reload();
       setView("cart");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "store.addFailed");
+      setError(err instanceof Error ? err.message : t("store.addFailed"));
     } finally {
       setLoading(false);
     }
@@ -79,7 +82,7 @@ export default function StoreShop() {
       setView("success");
       await reload();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "store.checkoutFailed");
+      setError(err instanceof Error ? err.message : t("store.checkoutFailed"));
     } finally {
       setLoading(false);
     }
@@ -124,17 +127,17 @@ export default function StoreShop() {
           className="store-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Produkte suchen…"
+          placeholder={t("store.search")}
         />
         <button type="button" onClick={() => (user ? setAuthMode(null) : setAuthMode("login"))}>
-          {user ? user.email : "Anmelden"}
+          {user ? user.email : t("store.signIn")}
         </button>
         <button type="button" onClick={() => setView("cart")}>
-          Warenkorb ({cart.items.length})
+          {t("store.cart").replaceAll("{count}", String(cart.items.length))}
         </button>
         {user && (
           <button type="button" onClick={() => logout().then(() => reload())}>
-            Abmelden
+            {t("store.signOut")}
           </button>
         )}
         <Link href="/admin/" className="store-admin-link">
@@ -144,7 +147,7 @@ export default function StoreShop() {
 
       <nav className="store-nav">
         <button type="button" className={!category ? "active" : ""} onClick={() => setCategory("")}>
-          Alle
+          {t("store.all")}
         </button>
         {categories.map((cat) => (
           <button
@@ -160,40 +163,40 @@ export default function StoreShop() {
 
       {authMode && (
         <section className="store-panel store-auth">
-          <h2>{authMode === "login" ? "Anmelden" : "Konto erstellen"}</h2>
+          <h2>{authMode === "login" ? t("store.signIn") : t("store.createAccount")}</h2>
           {authMode === "register" && (
             <input
-              placeholder="Name"
+              placeholder={t("store.name")}
               value={auth.name}
               onChange={(e) => setAuth({ ...auth, name: e.target.value })}
             />
           )}
           <input
-            placeholder="E-Mail"
+            placeholder={t("store.email")}
             value={auth.email}
             onChange={(e) => setAuth({ ...auth, email: e.target.value })}
           />
           <input
             type="password"
-            placeholder="Passwort"
+            placeholder={t("store.password")}
             value={auth.password}
             onChange={(e) => setAuth({ ...auth, password: e.target.value })}
           />
           <div className="store-auth-actions">
             {authMode === "login" ? (
               <button type="button" className="store-gold" onClick={handleLogin}>
-                Anmelden
+                {t("store.signIn")}
               </button>
             ) : (
               <button type="button" className="store-gold" onClick={handleRegister}>
-                Registrieren
+                {t("store.register")}
               </button>
             )}
             <button type="button" onClick={() => setAuthMode(authMode === "login" ? "register" : "login")}>
-              {authMode === "login" ? "Konto erstellen" : "Bereits registriert?"}
+              {authMode === "login" ? t("store.createAccount") : t("store.haveAccount")}
             </button>
             <button type="button" onClick={() => setAuthMode(null)}>
-              Schließen
+              {t("store.close")}
             </button>
           </div>
           {error && <p className="store-error">{error}</p>}
@@ -205,7 +208,7 @@ export default function StoreShop() {
           <section className="store-hero">
             <span>EUROPE + BALKANS</span>
             <h1>BUZZARD</h1>
-            <p>Live-Produkte aus der SQLite-Datenbank — JWT-Konto, serverseitiger Warenkorb, REST-Checkout.</p>
+            <p>{t("store.hero")}</p>
           </section>
           <section className="store-grid">
             {products.map((product) => (
@@ -217,7 +220,7 @@ export default function StoreShop() {
                 <div className="store-buy">
                   <strong>{formatPrice(product.price_eur)}</strong>
                   <button type="button" disabled={loading} onClick={() => handleAdd(product.id)}>
-                    In den Warenkorb
+                    {t("store.add")}
                   </button>
                 </div>
               </article>
@@ -228,8 +231,13 @@ export default function StoreShop() {
 
       {view === "cart" && (
         <main className="store-panel">
-          <h1>Warenkorb</h1>
-          {!user && <p>Bitte <button type="button" onClick={() => setAuthMode("login")}>anmelden</button>, um zu bestellen.</p>}
+          <h1>{t("cart.title")}</h1>
+          {!user && (
+            <p>
+              <button type="button" onClick={() => setAuthMode("login")}>{t("store.signIn")}</button>{" "}
+              {t("store.signInToOrder")}
+            </p>
+          )}
           {cart.items.map((item) => (
             <div key={item.product_id} className="store-row">
               <span>
@@ -240,7 +248,9 @@ export default function StoreShop() {
           ))}
           <h2>{formatPrice(cart.subtotal)}</h2>
           <p>
-            Versandland: {countryCode} · {currency}
+            {t("store.shipCountry")
+              .replaceAll("{country}", countryDisplayName(countryCode, locale))
+              .replaceAll("{currency}", currency)}
           </p>
           {error && <p className="store-error">{error}</p>}
           <button
@@ -249,23 +259,23 @@ export default function StoreShop() {
             disabled={!cart.items.length || !user || loading}
             onClick={handleCheckout}
           >
-            Bestellung aufgeben
+            {t("store.placeOrder")}
           </button>
           <p className="store-note">
-            Oder <Link href="/konto/bestellungen/">Bestellungen im Konto</Link> ansehen.
+            {t("store.or")} <Link href="/konto/bestellungen/">{t("store.accountOrders")}</Link> {t("store.view")}
           </p>
         </main>
       )}
 
       {view === "success" && order && (
         <main className="store-panel store-success">
-          <h1>✓ Bestellung erstellt</h1>
+          <h1>✓ {t("store.created")}</h1>
           <p>
-            Bestellnummer: <strong>{order.orderNumber}</strong>
+            {t("store.orderNumber")}: <strong>{order.orderNumber}</strong>
           </p>
-          <p>Gesamt: {formatPrice(order.total)}</p>
+          <p>{t("store.total")}: {formatPrice(order.total)}</p>
           <button type="button" className="store-gold" onClick={() => setView("shop")}>
-            Weiter einkaufen
+            {t("store.continue")}
           </button>
         </main>
       )}

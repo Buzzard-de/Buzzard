@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/lib/i18n/context";
 import { fetchDashboardSummary } from "@/lib/admin/controlCenter";
 import type { DashboardSummary } from "@/lib/admin/controlCenterTypes";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import { getDemoOrderStats } from "@/lib/commerce";
 import { formatPrice } from "@/lib/products";
 
 export default function AdminDashboard() {
+  const { t } = useLocale();
   const [overview, setOverview] = useState<AnalyticsOverview | null>(null);
   const [trend, setTrend] = useState<Array<{ label: string; value: number }>>([]);
   const [demoStats] = useState(getDemoOrderStats);
@@ -41,7 +43,7 @@ export default function AdminDashboard() {
           <h2>Control Center</h2>
           <div className="admin-stat-grid">
             <article className="admin-stat"><strong>{ccSummary.aiEmployees}</strong><span>AI Çalışan</span></article>
-            <article className="admin-stat"><strong>{ccSummary.activeTasks}</strong><span>Aktif Görev</span></article>
+            <article className="admin-stat"><strong>{ccSummary.activeTasks}</strong><span>{t("admin.dashActiveTasks")}</span></article>
             <article className="admin-stat"><strong>{ccSummary.pendingApprovals}</strong><span>Bekleyen Onay</span></article>
             <article className="admin-stat"><strong>{ccSummary.openEscalations}</strong><span>Eskalasyon</span></article>
           </div>
@@ -62,7 +64,7 @@ export default function AdminDashboard() {
       {showDemoFallback && (
         <section className="admin-panel">
           <h2>Demo-Daten (v0.2)</h2>
-          <p className="admin-note">Live-Analytics sind ohne API nicht verfügbar. Demo-Bestellungen aus dem E-Commerce-Starter:</p>
+          <p className="admin-note">{t("admin.dashLiveAnalytics")}</p>
           <div className="admin-stat-grid">
             <article className="admin-stat"><strong>{formatPrice(demoStats.revenue)}</strong><span>Demo-Umsatz</span></article>
             <article className="admin-stat"><strong>{demoStats.orders}</strong><span>Demo-Bestellungen</span></article>

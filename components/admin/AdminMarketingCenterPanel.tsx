@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
+
 import { useCallback, useEffect, useState } from "react";
 import { getAdminToken } from "@/lib/admin/client";
 import {
@@ -25,6 +27,7 @@ import { formatPrice } from "@/lib/products";
 const CHANNELS = ["google_ads", "meta", "tiktok", "ebay", "amazon", "google_shopping"];
 
 export default function AdminMarketingCenterPanel() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<MarketingCenterStatus | null>(null);
   const [summary, setSummary] = useState<MarketingSummary | null>(null);
   const [campaigns, setCampaigns] = useState<MarketingCampaign[]>([]);
@@ -207,7 +210,7 @@ export default function AdminMarketingCenterPanel() {
         </section>
 
         <section className="admin-panel-section">
-          <h2>Kanäle</h2>
+          <h2>{t("admin.channelsHeading")}</h2>
           <div className="admin-table-wrap">
             <table className="admin-table">
               <thead>
@@ -261,7 +264,7 @@ export default function AdminMarketingCenterPanel() {
 
       <section className="admin-panel-section">
         <h2>Provider Connections</h2>
-        <p className="admin-meta">Adapter-Grenzen für Google Ads, Meta, TikTok, eBay, Amazon, Google Shopping</p>
+        <p className="admin-meta">{t("admin.channelLimits")}</p>
         <div className="admin-provider-grid">
           {providers.map((provider) => (
             <div key={provider.provider} className="admin-provider-card">

@@ -14,6 +14,7 @@ export default function VersandPage() {
       title="Versand & Lieferung"
       description="Informationen zur Lieferung bei Buzzard24"
       breadcrumb="Versand"
+      binding
     >
       {catalogModeNotice()}
 

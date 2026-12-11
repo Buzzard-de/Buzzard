@@ -461,10 +461,19 @@ function completeCheckout(checkoutId, body = {}, ctx = {}) {
   return withIdempotency({ key, scope: "checkout_complete", payload, handler: run, req: ctx.req });
 }
 
+function createdOrderId(result) {
+  const id = result && result.order && typeof result.order.id === "string" ? result.order.id : "";
+  if (!id) {
+    return { ok: false, code: "ORDER_NOT_CREATED", orderId: null, catalogWrite: false, commercialStarted: false };
+  }
+  return { ok: true, code: "ORDER_CREATED", orderId: id, catalogWrite: false, commercialStarted: false };
+}
+
 module.exports = {
   getCheckout,
   startCheckout,
   validateCheckout,
   completeCheckout,
+  createdOrderId,
   transitionCheckout,
 };

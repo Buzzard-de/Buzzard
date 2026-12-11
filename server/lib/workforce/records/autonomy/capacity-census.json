@@ -1,0 +1,15 @@
+{
+  "code": "CAPACITY_CENSUS",
+  "at": "2026-12-08T18:15:24Z",
+  "environment": "isolated vitest and node on the KVM guest; not the eight-day runner",
+  "defined": 22,
+  "runnable": 22,
+  "active": 0,
+  "policyCap": 6,
+  "measuredSafe": 4,
+  "raised": false,
+  "nameScale": "SCALE_REFUSED",
+  "photoreal": false,
+  "liveCall": false,
+  "film": "FILM_STUDIO_ABSENT"
+}

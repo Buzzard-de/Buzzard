@@ -3,6 +3,7 @@ import { collectDescendantIds, isCategoryInScope, getCategoryById } from "@/lib/
 import { getCategoryLabel } from "@/lib/categories/i18n";
 import type { BuzzardLocale } from "@/lib/i18n/types";
 import { sanitizeSearchQuery } from "@/lib/security";
+import { foldSearchText } from "@/lib/search/fold.js";
 import { productCatalog } from "./source";
 import type {
   BuzzardProduct,
@@ -176,16 +177,16 @@ export function filterProducts(
   }
 
   if (query) {
-    const q = sanitizeSearchQuery(query).toLowerCase();
+    const q = foldSearchText(sanitizeSearchQuery(query));
     if (!q) return result;
     result = result.filter(
       (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
-        p.eanGtin.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
-        getCategoryLabelForProduct(p).toLowerCase().includes(q) ||
-        Object.values(p.attributes).some((value) => value.toLowerCase().includes(q))
+        foldSearchText(p.name).includes(q) ||
+        foldSearchText(p.sku).includes(q) ||
+        foldSearchText(p.eanGtin).includes(q) ||
+        foldSearchText(p.brand).includes(q) ||
+        foldSearchText(getCategoryLabelForProduct(p)).includes(q) ||
+        Object.values(p.attributes).some((value) => foldSearchText(value).includes(q))
     );
   }
 

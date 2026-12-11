@@ -1,0 +1,21 @@
+{
+  "code": "DIGITAL_HUMAN_PREVIEW",
+  "at": "2026-12-08T18:02:12Z",
+  "environment": "isolated node and vitest on the KVM guest; not the eight-day runner",
+  "phases": {
+    "A": "REFERENCE_RECORDED",
+    "B": "PUSAT_PREVIEW_SPOKEN_MIC_ABSENT",
+    "C": "COUNCIL_ASSETS_BLOCKED",
+    "D": "PHOTOREAL_NOT_ACHIEVED",
+    "E": "BODY_MOTION_ABSENT",
+    "F": "LIVE_DEVICE_ABSENT",
+    "G": "MEETING_PREVIEW_NOT_LIVE"
+  },
+  "paid": false,
+  "downloaded": false,
+  "protectedHashes": {
+    "lib/categories/translations/catalog-locale.json": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+    "docs/software-completion/C-01-human-label-review.json": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+    "data/vat-rate-status.json": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+  }
+}

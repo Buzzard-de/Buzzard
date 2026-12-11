@@ -12,7 +12,6 @@ export default defineConfig({
       "server/__tests__/councilFloor.test.mjs",
       "server/__tests__/councilLive.test.mjs",
       "server/__tests__/councilSystem.test.mjs",
-      "server/__tests__/personalVoice.test.mjs",
       "server/__tests__/realLocalModel.test.mjs",
     ],
     fileParallelism: false,

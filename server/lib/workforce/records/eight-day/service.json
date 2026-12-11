@@ -1,0 +1,12 @@
+{
+  "role": "watchdog",
+  "pid": 2368076,
+  "startedAt": "2026-12-09T19:13:30.847Z",
+  "deadlineAt": "2026-12-15T19:58:00.000Z",
+  "phase": "WATCHING",
+  "runnerPid": 2368084,
+  "generations": 0,
+  "crashes": 0,
+  "catalogWrite": false,
+  "commercialStarted": false
+}

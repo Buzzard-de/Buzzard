@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "liveHome": "server/lib/workforce/records/eight-day",
+  "liveLock": "LIVE_HOME_LOCKED",
+  "liveProcesses": {
+    "shell": 2113478,
+    "watchdog": 2113730,
+    "runner": 2118777,
+    "changed": false
+  },
+  "snapshot": "server/lib/workforce/records/autonomy/live-snapshot",
+  "stepsNotRun": [
+    "Stop the live supervise process only after an explicit approval.",
+    "Confirm the snapshot files match the live plan, queue, and journal.",
+    "Start the new runner in a different home with BUZZARD_AUTONOMY=1 and autonomy.json enabled.",
+    "Do not point that runner at records/eight-day.",
+    "If the new home fails, delete only that home. Copy the snapshot back only after the old process is stopped, and never while both runners share one queue."
+  ],
+  "rollbackCheck": "snapshotHome refuses a destination equal to the live home.",
+  "catalogWrite": false,
+  "commercialStarted": false
+}

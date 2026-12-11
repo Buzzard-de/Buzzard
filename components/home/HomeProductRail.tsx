@@ -53,7 +53,7 @@ export default function HomeProductRail({ title, variant = "all", limit = 8 }: H
           {t("product.allProducts")} →
         </Link>
       </div>
-      <div className="products-grid products-grid-compact">
+      <div className="products-grid products-grid-compact layout-tablet-safe">
         {items.map((product) => {
           const localized = localizePublicProduct(product, locale);
           return (

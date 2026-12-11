@@ -2,6 +2,7 @@
  * Part 18 — Enhanced storefront search (reuses PIM catalog + visibility rules).
  * Never returns demo, hidden, or blocked products.
  */
+const { foldSearchText } = require("../../../lib/search/fold");
 const catalogReadService = require("./catalogReadService");
 const { mapPimToStorefront } = require("./publicProductMapper");
 const { isProductVisibleOnStorefront } = require("./storefrontVisibility");
@@ -34,29 +35,30 @@ function normalizeAvailability(value) {
 
 function productMatchesQuery(mapped, q) {
   if (!q) return true;
-  const needle = String(q).toLowerCase();
-  const haystack = [
-    mapped.sku,
-    mapped.gtin,
-    mapped.ean,
-    mapped.mpn,
-    mapped.title,
-    mapped.brand?.name,
-    mapped.brand?.slug,
-    mapped.categorySlug,
-    mapped.categoryId,
-    mapped.attributes?.vehicleCompatibility,
-    mapped.attributes?.fitment,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+  const needle = foldSearchText(q);
+  const haystack = foldSearchText(
+    [
+      mapped.sku,
+      mapped.gtin,
+      mapped.ean,
+      mapped.mpn,
+      mapped.title,
+      mapped.brand?.name,
+      mapped.brand?.slug,
+      mapped.categorySlug,
+      mapped.categoryId,
+      mapped.attributes?.vehicleCompatibility,
+      mapped.attributes?.fitment,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
   return haystack.includes(needle);
 }
 
-function resolveCategoryIds(categoryParam) {
+function resolveCategoryIds(categoryParam, findCategory = (categoryId) => categoryEngine.findTaxonomyCategory(categoryId)) {
   if (!categoryParam) return null;
-  const cat = categoryEngine.findTaxonomyCategory(categoryParam);
+  const cat = findCategory(categoryParam);
   if (!cat) return new Set([categoryParam]);
   const ids = new Set([cat.id]);
   function collect(node) {
@@ -71,27 +73,31 @@ function resolveCategoryIds(categoryParam) {
   return ids;
 }
 
-function matchesCategory(product, categoryParam) {
+function matchesCategory(product, categoryParam, findCategory) {
   if (!categoryParam) return true;
-  const ids = resolveCategoryIds(categoryParam);
+  const ids = resolveCategoryIds(categoryParam, findCategory);
   if (!ids) return product.category === categoryParam;
   return ids.has(product.category) || ids.has(product.subcategory);
 }
 
-function searchCatalog(query = {}) {
+function searchCatalog(query = {}, ports = {}) {
+  const listProducts = typeof ports.listProducts === "function" ? ports.listProducts : (options) => productCore.listProducts(options);
+  const isVisible = typeof ports.isProductVisibleOnStorefront === "function" ? ports.isProductVisibleOnStorefront : isProductVisibleOnStorefront;
+  const mapProduct = typeof ports.mapPimToStorefront === "function" ? ports.mapPimToStorefront : mapPimToStorefront;
+  const findCategory = typeof ports.findTaxonomyCategory === "function" ? ports.findTaxonomyCategory : (categoryId) => categoryEngine.findTaxonomyCategory(categoryId);
   const page = Math.max(1, Number(query.page) || 1);
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(query.limit) || DEFAULT_PAGE_SIZE));
   const sort = query.sort || SORT_OPTIONS.RELEVANCE;
   // Public search never opens hidden products. Admin preview uses /api/admin/storefront/preview/*.
   const preview = false;
 
-  let pimRows = productCore.listProducts({ limit: 1000 }).filter((p) => isProductVisibleOnStorefront(p, { preview }));
+  let pimRows = listProducts({ limit: 1000 }).filter((p) => isVisible(p, { preview }));
 
   if (query.category) {
-    pimRows = pimRows.filter((p) => matchesCategory(p, query.category));
+    pimRows = pimRows.filter((p) => matchesCategory(p, query.category, findCategory));
   }
 
-  let mapped = pimRows.map(mapPimToStorefront).filter(Boolean);
+  let mapped = pimRows.map(mapProduct).filter(Boolean);
 
   if (query.q) {
     mapped = mapped.filter((p) => productMatchesQuery(p, query.q));

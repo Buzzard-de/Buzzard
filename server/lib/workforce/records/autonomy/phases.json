@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-08T15:10:41.146Z",
+  "testFile": "server/__tests__/workforce-autonomy.test.mjs",
+  "result": "7 passed",
+  "phases": [
+    "audit of finite eight-day plan",
+    "task generation from gaps.json",
+    "durable queue with dedupe",
+    "develop and side-effect test cycle",
+    "independent QA, three-failure human queue",
+    "crash restart without repeating t1",
+    "resource wait and concurrency cap 6",
+    "acceptance scenarios inside the same test run"
+  ],
+  "calendarLimit": null,
+  "catalogWrite": false,
+  "commercialStarted": false,
+  "externalLimits": [
+    "Sleep and power loss stop CPU progress.",
+    "The existing eight-day runner is a separate process and was not restarted.",
+    "No systemd unit exists in this environment.",
+    "Model weights are not installed."
+  ]
+}

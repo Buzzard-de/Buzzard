@@ -1,0 +1,58 @@
+{
+  "code": "GENERAL_CAMPAIGN_TURN",
+  "at": "2026-12-08T17:50:04Z",
+  "environment": "isolated vitest on the KVM guest worktree save-full-worktree-c293; not the live eight-day runner",
+  "livePidsPresent": 3,
+  "engineFullSteps": [
+    "category",
+    "product",
+    "supplier",
+    "seo",
+    "marketing",
+    "price",
+    "stock",
+    "customs",
+    "customer",
+    "locale",
+    "order_simulation",
+    "security",
+    "analytics"
+  ],
+  "tests": {
+    "departmentChain": "passed",
+    "personaStudio": "2 passed",
+    "controlledCutoverPlan": "20 passed",
+    "armyDesk": "7 passed",
+    "departmentOrchestrator": "passed",
+    "departmentPhase3": "passed",
+    "test:unit:ci": "14 files, 82 passed"
+  },
+  "qa": "independent reviewer remains required; producer cannot approve",
+  "esat": "unchanged; process verification in planControlledCutover still reads /proc",
+  "expertQueue": [],
+  "next": [
+    "speech weights stay uninstalled or present-but-not-live",
+    "tablet class is in page markup",
+    "further army wave only if a new gap is found"
+  ],
+  "agents": {
+    "active": 0,
+    "idle": 12,
+    "cap": 6
+  },
+  "translation": "gap scan skips ONAYLANDI and writes neither catalog nor C-01",
+  "avatar": "four identities, pusat.glb rejected, assets BLOCKED_ASSET, live devices LIVE_DEVICE_ABSENT, stt MODEL_NOT_INSTALLED, no weight download",
+  "hardware": "this process host is a KVM guest, not the physical laptop; no board, BIOS, VRAM, or purchase recommendation",
+  "locks": {
+    "catalogWrite": false,
+    "chargeable": false,
+    "realOrder": false,
+    "liveCutover": false,
+    "vat": "VAT_UNVERIFIED"
+  },
+  "protectedHashes": {
+    "catalog": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+    "c01": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+    "vat": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+  }
+}

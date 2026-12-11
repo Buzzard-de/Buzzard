@@ -29,11 +29,18 @@ function inspectTree({ actorId = "category_ai" } = {}) {
   };
 }
 
+function retiredHint(retired, hint) {
+  const value = String(hint || "");
+  if (!value) return false;
+  if (["cat-25", "cat-43", "cat-46"].some((id) => value === id || value.startsWith(`${id}-`))) return true;
+  return (retired || []).some((code) => value === code || value.startsWith(`${code}.`) || value.startsWith(`${code}-`));
+}
+
 function suggestPlacement({ actorId = "category_ai", sku, hint } = {}) {
   if (!check(actorId, "CATEGORY_SUGGEST").ok) return { ok: false, code: "PERMISSION_DENIED" };
   const tree = inspectTree({ actorId });
-  if (tree.retired && hint && tree.retired.includes(hint)) {
-    return { ok: true, suggested: null, rejectedRetired: hint, applyLive: false };
+  if (retiredHint(tree.retired, hint)) {
+    return { ok: true, suggested: null, rejectedRetired: hint, applyLive: false, catalogWrite: false };
   }
   const hit = (tree.codes || []).includes(hint) ? hint : null;
   return { ok: true, sku, suggested: hit, applyLive: false, missingAttributes: hit ? [] : ["category_code"] };

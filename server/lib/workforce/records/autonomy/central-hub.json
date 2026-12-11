@@ -1,0 +1,190 @@
+{
+  "code": "CENTRAL_HUB_CAMPAIGN",
+  "at": "2026-12-08T18:24:58.857Z",
+  "environment": "isolated node on the KVM guest; live runner and watchdog were not started, stopped, or attached",
+  "prior": {
+    "film": "FILM_STUDIO_ABSENT",
+    "hub": "NOT_STARTED",
+    "clipSample": "NOT_STARTED"
+  },
+  "progress": [
+    "central hub store",
+    "film draft without a second orchestrator",
+    "clip sampling on walk, sit, and fingers",
+    "status messages assigned to idle department agents and released"
+  ],
+  "assignment": {
+    "wave": ["product_profile", "supplier_profile", "price_profile", "stock_profile"],
+    "peak": 4,
+    "busyAfter": 0,
+    "test": "centralHub.test.mjs"
+  },
+  "regression": [],
+  "counts": {
+    "mainArmies": 12,
+    "lanes": 13,
+    "departments": 16,
+    "subgroups": 5,
+    "subgroupNames": [
+      "grammar",
+      "meaning",
+      "local",
+      "category-review",
+      "quality"
+    ],
+    "roles": 18,
+    "specialties": 21,
+    "defined": 22,
+    "runnable": 22,
+    "active": 0,
+    "waiting": 22,
+    "queued": 0,
+    "leased": 0,
+    "expert": 0,
+    "policyCap": 6,
+    "nameCap": 500,
+    "rosterCap": 6
+  },
+  "host": {
+    "cpus": 4,
+    "knee": 4,
+    "safe": 4,
+    "raised": false,
+    "code": "HARDWARE_BELOW_POLICY"
+  },
+  "hub": {
+    "lanes": [
+      "suleyman",
+      "whatsapp",
+      "cursor",
+      "chatgpt",
+      "pusat",
+      "product",
+      "supplier",
+      "price",
+      "stock",
+      "order",
+      "finance",
+      "logistics",
+      "customs",
+      "customer",
+      "marketing",
+      "security",
+      "website",
+      "translation",
+      "film",
+      "hub"
+    ],
+    "armies": 12,
+    "safeCap": 4,
+    "peak": 4,
+    "accepted": 0,
+    "delivered": 0,
+    "processed": 14,
+    "waitingHuman": 0,
+    "blocked": 1,
+    "expert": 0,
+    "notifications": [],
+    "bridges": {
+      "chatgpt": {
+        "backgroundSession": false,
+        "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+        "options": [
+          {
+            "id": "chat-session",
+            "official": true,
+            "unattended": false,
+            "code": "SESSION_NOT_BACKGROUND"
+          },
+          {
+            "id": "openai-api",
+            "official": true,
+            "paid": true,
+            "unattended": true,
+            "code": "BLOCKED_EXTERNAL_DEPENDENCY"
+          },
+          {
+            "id": "user-configured-action",
+            "official": true,
+            "unattended": false,
+            "code": "USER_SESSION_REQUIRED"
+          }
+        ]
+      },
+      "whatsapp": {
+        "official": "Meta WhatsApp Business Cloud API",
+        "webAutomation": false,
+        "productionSend": "paid",
+        "testSandbox": "Meta developer test numbers reach allowlisted recipients only. That is not this hub.",
+        "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+        "memoryOfRecord": "buzzard-hub-store"
+      },
+      "cursor": {
+        "remoteQuota": "UNVERIFIED",
+        "liveSession": false,
+        "status": "LOCAL_INBOX_ONLY"
+      }
+    },
+    "whatsappSent": 0,
+    "chatgptConnected": false,
+    "cursorLive": false,
+    "filmRendered": false,
+    "catalogWrite": false,
+    "paid": false
+  },
+  "review": {
+    "qa": "PASS",
+    "security": "ESAT_PASS",
+    "at": "2026-12-08T18:24:58.857Z"
+  },
+  "film": {
+    "code": "FILM_DRAFT",
+    "rendered": false,
+    "blocked": [
+      "amelia"
+    ],
+    "orchestrator": "workforce"
+  },
+  "chatgpt": {
+    "backgroundSession": false,
+    "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+    "options": [
+      {
+        "id": "chat-session",
+        "official": true,
+        "unattended": false,
+        "code": "SESSION_NOT_BACKGROUND"
+      },
+      {
+        "id": "openai-api",
+        "official": true,
+        "paid": true,
+        "unattended": true,
+        "code": "BLOCKED_EXTERNAL_DEPENDENCY"
+      },
+      {
+        "id": "user-configured-action",
+        "official": true,
+        "unattended": false,
+        "code": "USER_SESSION_REQUIRED"
+      }
+    ]
+  },
+  "whatsapp": {
+    "official": "Meta WhatsApp Business Cloud API",
+    "webAutomation": false,
+    "productionSend": "paid",
+    "testSandbox": "Meta developer test numbers reach allowlisted recipients only. That is not this hub.",
+    "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+    "memoryOfRecord": "buzzard-hub-store"
+  },
+  "pusat": {
+    "realism": "PHOTOREAL_NOT_ACHIEVED",
+    "walk": "CLIP_SAMPLED",
+    "fileWritten": false,
+    "photoreal": false
+  },
+  "cast": "CAST_ASSETS_BLOCKED",
+  "live": "LIVE_DEVICE_ABSENT",
+  "locales": 30
+}

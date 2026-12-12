@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
 import TopUtilityBar from "@/components/TopUtilityBar";
 import ShopProviders from "@/components/ShopProviders";
-import MobileBottomNavigation from "@/components/storefront/MobileBottomNavigation";
 import SkipLink from "@/components/SkipLink";
 import { SECURITY_HEADERS } from "@/lib/security";
 import { marketingConfig } from "@/lib/marketing/config";
@@ -90,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var loc=localStorage.getItem("buzzard_locale");if(loc){var rtl=loc==="ar";document.documentElement.lang=loc;document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.setAttribute("data-buzzard-locale",loc);document.documentElement.classList.toggle("rtl",rtl);document.documentElement.classList.toggle("ltr",!rtl);}var admin=(location.pathname||"").indexOf("/admin")===0;var phone=window.matchMedia("(max-width: 767px), (max-width: 1023px) and (max-height: 500px)").matches;if(admin){document.body.classList.add("buzzard-admin-route");}else if(phone){document.body.classList.add("buzzard-phone-storefront");document.documentElement.classList.add("buzzard-phone-storefront");}}catch(e){}})();',
+              '(function(){try{var path=location.pathname||"";var prefix=path.match(/^\\/(de|en|tr|ar)(\\/|$)/);var loc=prefix?prefix[1]:localStorage.getItem("buzzard_locale");if(loc){var rtl=loc==="ar";document.documentElement.lang=loc;document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.setAttribute("data-buzzard-locale",loc);document.documentElement.classList.toggle("rtl",rtl);document.documentElement.classList.toggle("ltr",!rtl);}var admin=(location.pathname||"").indexOf("/admin")===0;var phone=window.matchMedia("(max-width: 767px), (max-width: 1023px) and (max-height: 500px)").matches;if(admin){document.body.classList.add("buzzard-admin-route");}else if(phone){document.body.classList.add("buzzard-phone-storefront");document.documentElement.classList.add("buzzard-phone-storefront");}}catch(e){}})();',
           }}
         />
         <ShopProviders>
@@ -104,7 +103,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="maincontent">{children}</main>
           <div className="buzzard-desktop-chrome">
             <Footer />
-            <MobileBottomNavigation />
           </div>
         </ShopProviders>
       </body>

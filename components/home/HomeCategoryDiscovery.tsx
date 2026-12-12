@@ -5,7 +5,7 @@ import Link from "next/link";
 import CategoryIcon from "@/components/CategoryIcon";
 import {
   categoryHref,
-  formatMenuLabel,
+  getCategoryLabel,
   getMainCategoryIcon,
   getMainCategoryVisual,
 } from "@/lib/categories";
@@ -126,7 +126,7 @@ function AutomotiveVehicleButton() {
 }
 
 function CategoryTile({ cat, locale }: { cat: BuzzardCategory; locale: BuzzardLocale }) {
-  const label = formatMenuLabel(cat, locale);
+  const label = getCategoryLabel(cat, locale);
   const body = (
     <>
       <span className="home-category-tile-visual">

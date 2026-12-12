@@ -178,7 +178,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
   }, [catalogProducts, pimResult]);
 
   const result = useMemo(() => {
-    if (isPimStorefrontEnabled() && pimResult) {
+    if (isPimStorefrontEnabled() && pimResult && (pimResult.items.length > 0 || pimResult.total > 0)) {
       return {
         items: pimResult.items,
         total: pimResult.total,

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { buildCatalogInquiryHref } from "@/lib/contact/inquiryHref";
 import { useLocale } from "@/lib/i18n/context";
 import type { CartLineItem } from "@/lib/cart/types";
 
@@ -15,16 +16,7 @@ export default function CatalogInquiryPanel({
 }: CatalogInquiryPanelProps) {
   const { t } = useLocale();
 
-  const inquiryLines =
-    items.length > 0
-      ? items
-          .map((item) => `${item.qty}x ${item.name}${item.sku ? ` (${item.sku})` : ""}`)
-          .join("\n")
-      : "";
-
-  const contactHref = inquiryLines
-    ? `/hilfe/?anfrage=1#kontakt&message=${encodeURIComponent(`Produktanfrage:\n${inquiryLines}`)}`
-    : "/hilfe/#kontakt";
+  const contactHref = buildCatalogInquiryHref(items);
 
   return (
     <div className="catalog-inquiry-panel">

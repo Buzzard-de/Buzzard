@@ -49,14 +49,29 @@ function OrderDetailInner() {
   const orderNumber = searchParams.get("order") || "";
   const { t } = useLocale();
   const [order, setOrder] = useState<CustomerOrder | null>(null);
+  const [lookup, setLookup] = useState<"loading" | "ready" | "missing">("loading");
 
   useEffect(() => {
     if (!orderNumber) return;
-    fetchAccountOrder(orderNumber).then(setOrder).catch(() => setOrder(null));
+    let cancelled = false;
+    setLookup("loading");
+    fetchAccountOrder(orderNumber)
+      .then((next) => {
+        if (cancelled) return;
+        setOrder(next);
+        setLookup("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setLookup("missing");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [orderNumber]);
 
   if (!orderNumber) return <p>{t("account.orderMissing")}</p>;
-  if (!order) return <p>{t("account.orderLoading")}</p>;
+  if (lookup === "loading") return <p>{t("account.orderLoading")}</p>;
+  if (lookup === "missing" || !order) return <p>{t("checkout.orderNotFound")}</p>;
 
   const shipments = order.shipments || [];
 

@@ -1,4 +1,6 @@
 const { requireAuth, requireAdmin, extractToken, verifyToken } = require("../lib/dbAuth");
+const { requireSalesEnabled } = require("../lib/salesMode");
+const salesGuard = require("../lib/commerce/salesGuard");
 const { extractToken: extractAdminToken, getSession } = require("../lib/auth");
 const {
   payments,
@@ -76,6 +78,14 @@ module.exports = {
 
     app.post("/api/payments/session", async (req, res) => {
       if (!requireAnyAuth(req, res)) return;
+      if (!requireSalesEnabled(req, res)) return;
+      const paymentBlock = salesGuard.assertPaymentAllowed({ req });
+      if (paymentBlock) {
+        return res.status(paymentBlock.status || 403).json({
+          error: paymentBlock.message,
+          code: paymentBlock.code,
+        });
+      }
       const {
         provider = "stripe",
         orderId,
@@ -91,8 +101,8 @@ module.exports = {
         const payload = { orderId, amount, currency, successUrl, cancelUrl };
         return res.json(await payments[provider](payload));
       } catch (error) {
-        console.error("Payment session error:", error);
-        return res.status(500).json({ error: error.message || "Internal server error" });
+        console.error("Payment session error");
+        return res.status(500).json({ error: "Internal server error" });
       }
     });
 

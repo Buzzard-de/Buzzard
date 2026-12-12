@@ -236,13 +236,26 @@ function calculateTaxSync(countryCode, netAmount, shipping = 0) {
     CH: 0.081,
     TR: 0.2,
   };
-  const rate = indicativeRates[countryCode] ?? 0.19;
+  const code = String(countryCode || "").toUpperCase();
+  const rate = indicativeRates[code];
+  if (rate == null) {
+    return {
+      countryCode: code,
+      rate: null,
+      tax: null,
+      source: "placeholder",
+      status: "tax_rate_unknown",
+      legalStatus: "NEEDS_LEGAL_REVIEW",
+      blocked: true,
+    };
+  }
   const taxable = Number(netAmount || 0) + Number(shipping || 0);
   return {
-    countryCode,
+    countryCode: code,
     rate,
     tax: Number((taxable * rate).toFixed(2)),
     source: "placeholder",
+    legalStatus: "NEEDS_LEGAL_REVIEW",
   };
 }
 

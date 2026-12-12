@@ -278,11 +278,14 @@ module.exports = {
           oldValue: null,
           newValue: "requested",
         });
-        return res.json({
+        const body = {
           success: true,
           message: "If the email exists, a reset link was generated.",
-          resetToken: reset.token,
-        });
+        };
+        if (process.env.NODE_ENV !== "production") {
+          body.resetToken = reset.token;
+        }
+        return res.json(body);
       }
       return res.json({ success: true, message: "If the email exists, a reset link was generated." });
     });

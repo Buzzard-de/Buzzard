@@ -39,6 +39,12 @@ describe("Part 18 — search and filter", () => {
     expect(search.SEARCH_FIELDS).toContain("brand");
   });
 
+  it("4b. bremse matches an existing brake-disc title without adding a product", () => {
+    const search = require("../lib/storefront/storefrontSearchService.js");
+    expect(search.matchesCatalogText("Bremsscheibe Vorderachse 280mm", "bremse")).toBe(true);
+    expect(search.matchesCatalogText("Ölfilter", "bremse")).toBe(false);
+  });
+
   it("4. search excludes demo products", () => {
     const search = require("../lib/storefront/storefrontSearchService.js");
     const result = search.searchCatalog({ q: "Demo" });

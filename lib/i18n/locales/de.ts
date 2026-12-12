@@ -10,7 +10,7 @@ export const catalog: TranslationTree = {
     catalogSupport: "Telefon & E-Mail erreichbar",
   },
   header: {
-    searchPlaceholder: "Produkte, Marken, Kategorien, Teilenummern, ...",
+    searchPlaceholder: "Produkte, Marken, Kategorien…",
     account: "Mein Konto",
     login: "Anmelden",
     wishlist: "Wunschliste",
@@ -539,6 +539,9 @@ export const catalog: TranslationTree = {
       out_of_stock: "Nicht verfügbar",
       preorder: "Vorbestellung",
     },
+    catalogStockNote: "Katalogartikel. Kein bestätigter Live-Bestand.",
+    imagePlaceholder: "Platzhalter — kein Produktfoto",
+    tecdocNotLive: "TecDoc ist nicht angebunden. Dies ist keine Live-Prüfung.",
   },
   wishlistPage: {
     title: "Wunschliste",

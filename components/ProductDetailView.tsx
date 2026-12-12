@@ -21,7 +21,7 @@ import {
 import { localizePublicProduct } from "@/lib/products/i18n";
 import { trackMarketingEvent } from "@/lib/marketing/events";
 import type { PublicProduct, ProductVariant } from "@/lib/products/types";
-import { isCheckoutEnabled, showPrices } from "@/lib/shop/mode";
+import { isCheckoutEnabled, isSalesEnabled, showPrices } from "@/lib/shop/mode";
 import PriceLabel from "@/components/shop/PriceLabel";
 import ProductReviews from "@/components/ProductReviews";
 import TecDocFitmentNote from "@/components/TecDocFitmentNote";
@@ -134,9 +134,13 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               </div>
             ) : null}
 
-            <p className={`product-stock status-${localizedProduct.stockStatus}${activeStock < 10 ? " low" : ""}`}>
-              {stockStatusLabel(localizedProduct.stockStatus, locale)} · {activeStock}
-            </p>
+            {isSalesEnabled() ? (
+              <p className={`product-stock status-${localizedProduct.stockStatus}${activeStock < 10 ? " low" : ""}`}>
+                {stockStatusLabel(localizedProduct.stockStatus, locale)} · {activeStock}
+              </p>
+            ) : (
+              <p className="product-stock catalog-stock-note">{t("product.catalogStockNote")}</p>
+            )}
 
             <TecDocFitmentNote sku={activeSku} />
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/context";
 import HomeCategoryDiscovery from "./home/HomeCategoryDiscovery";
 import HomePhoneGermanyBackground from "./home/HomePhoneGermanyBackground";
 import HomeNewsletter from "./home/HomeNewsletter";
@@ -18,8 +19,11 @@ import MobileSearch from "./mobile/MobileSearch";
  * Do not mount a second phone-only homepage with its own hero/trust/category data.
  */
 export default function HomePageContent() {
+  const { t } = useLocale();
+
   return (
     <div className="home-page home-page-canonical">
+      <h1 className="home-page-heading">{t("hero.title")}</h1>
       <div className="home-phone-layout">
         <HomePhoneGermanyBackground />
         <MobileHomeCategoryRail />

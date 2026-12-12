@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { persistLocale } from "@/lib/i18n/detect";
+import { useLayoutEffect } from "react";
+import HomePageContent from "@/components/HomePageContent";
+import { useLocale } from "@/lib/i18n/context";
 import type { BuzzardLocale } from "@/lib/i18n/types";
 
 export default function LocaleLanding({ locale }: { locale: BuzzardLocale }) {
-  const router = useRouter();
+  const { locale: active, setLocale } = useLocale();
 
-  useEffect(() => {
-    persistLocale(locale, true);
-    router.replace("/");
-  }, [locale, router]);
+  useLayoutEffect(() => {
+    if (active !== locale) setLocale(locale, true);
+  }, [active, locale, setLocale]);
 
-  return <div className="account-loading">…</div>;
+  return <HomePageContent />;
 }

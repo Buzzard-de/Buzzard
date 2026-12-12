@@ -175,9 +175,11 @@ services:
     region: frankfurt
     repo: https://github.com/Buzzard-de/Buzzard
     branch: main
-    autoDeployTrigger: commit
     rootDir: intelligence
     dockerfilePath: buzzard_ai_complete/deploy/docker/Dockerfile
+    # Free plan filesystem is ephemeral. SQLite for this image lives in the
+    # container, so an automatic rebuild drops it. Deploy this service manually.
+    autoDeployTrigger: off
     # Relative to rootDir — "intelligence" would resolve to intelligence/intelligence (deploy failure).
     dockerContext: .
     healthCheckPath: /health
@@ -194,11 +196,16 @@ services:
     region: frankfurt
     repo: https://github.com/Buzzard-de/Buzzard
     branch: main
-    autoDeployTrigger: commit
     rootDir: intelligence
     buildCommand: pip install fastapi uvicorn pydantic
     startCommand: uvicorn buzzard_orchestrator:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    # Free plan has no persistent disk. /tmp is wiped on every deploy.
+    # Keep this service off automatic deploys so an API or storefront
+    # commit does not destroy buzzard_orchestrator.db. Deploy it manually
+    # only after the sqlite file has been copied off the instance.
+    # Do not point BUZZARD_DB at the API disk; that disk belongs to buzzard-api.
+    autoDeployTrigger: off
     envVars:
       - key: BUZZARD_DB
         value: /tmp/buzzard_orchestrator.db
@@ -216,11 +223,15 @@ services:
     region: frankfurt
     repo: https://github.com/Buzzard-de/Buzzard
     branch: main
-    autoDeployTrigger: commit
     rootDir: intelligence
     buildCommand: pip install fastapi uvicorn pydantic
     startCommand: uvicorn buzzard_guardian_api:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    # Free plan has no persistent disk. The database and backup directory
+    # are both under /tmp, so a redeploy deletes the backups as well.
+    # Automatic deploys stay off. Deploy manually only after copying
+    # buzzard_guardian.sqlite3 off the instance.
+    autoDeployTrigger: off
     envVars:
       - key: BUZZARD_GUARDIAN_DB
         value: /tmp/buzzard_guardian.sqlite3

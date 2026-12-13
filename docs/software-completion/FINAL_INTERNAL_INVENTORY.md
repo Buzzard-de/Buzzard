@@ -12,7 +12,7 @@ Checked again on 13 Dec 2026, 01:41 Europe/Berlin. Production `main` is still `c
 | Node test runner | TESTED | `node --test` on part 24 and parts 27–35: 221 passed |
 | Security module check | PARTIAL | `scripts/security-check.mjs` exit 0 with 3 warnings: npm audit, contact time-trap |
 | Backup and restore | TESTED locally | Temporary SQLite backup, SHA-256, integrity `ok`, restore to a second file, live paths refused. `restore-db.mjs --dry-run` did not write |
-| Playwright storefront | BLOCKED_EXTERNAL | Tests are listed. No local API was started, so browser flows were not executed |
+| Playwright storefront | PARTIAL | Tests are listed. The local API was not started, so browser flows were not executed |
 | Live Render databases | BLOCKED_EXTERNAL | Helper refuses `/var/data/buzzard.db`, `/tmp/buzzard_orchestrator.db`, `/tmp/buzzard_guardian.sqlite3` |
 
 The first Vitest run had 3 assertion failures. The demo product is hidden from the storefront on purpose, and the database-path test was reading this machine's `BUZZARD_DB_PATH`. Those tests now match that behavior. Twelve files use `node:test` and are excluded from Vitest so they run on their own runner.

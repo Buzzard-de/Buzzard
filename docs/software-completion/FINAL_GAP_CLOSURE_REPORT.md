@@ -132,10 +132,10 @@ The earlier full Chromium desktop slice was 14 passed and 1 failed. The one fail
 | #526 | `main` | `3ed5c4f7` on `cursor/phase3-functional-flows-c293` | Open, mergeable | `quality` SUCCESS |
 | #527 | `main` | `e2872323` on `cursor/phase4-security-compliance-c293` | Open, mergeable | `quality` SUCCESS |
 | #528 | `main` | `9825c225` on `cursor/phase5-deploy-isolation-c293` | Open, mergeable | `quality` SUCCESS |
-| #529 | `cursor/b2b-supplier-discovery-c293` | this branch, previously `5600fa5b` | Open, mergeable at `5600fa5b` | No check rollup on `5600fa5b` |
+| #529 | `cursor/b2b-supplier-discovery-c293` | `0137b9b7` on `cursor/internal-software-completion-c293` | Open. Mergeable at `5600fa5b`; GitHub recomputes after the push | No check rollup on `5600fa5b`. CI for `0137b9b7` starts with the push |
 | #530 | `main` | `7f890633` on `cursor/phase2-phase3-integrated-c293` | Open, mergeable | `quality` SUCCESS |
 
-#530 contains the work from #525 and #526. It does not contain #527 or #528. None of #525–#530 was merged, retargeted, or force-pushed. The gap-closure commit is added only on `cursor/internal-software-completion-c293`, which updates #529. CI for that new commit starts after the feature-branch push and is not a merge.
+#530 contains the work from #525 and #526. It does not contain #527 or #528. None of #525–#530 was merged, retargeted, or force-pushed. The gap-closure commit on this branch is `0137b9b7` (`Close the remaining local software gaps without opening sales.`), parent `5600fa5b`. It updates #529 only. CI for `0137b9b7` starts after the feature-branch push and is not a merge.
 
 `main` production source of truth remains the previously recorded GitHub ref, not this branch.
 

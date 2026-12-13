@@ -22,6 +22,8 @@ export default defineConfig({
       "lib/categories/visuals.test.ts",
       "lib/home/homepage.test.ts",
       "lib/products/searchText.test.ts",
+      "lib/contact/inquiryHref.test.ts",
+      "lib/cart/mergeLines.test.ts",
       "lib/mobile/isolation.test.ts",
       "lib/mobile/categoryFilters.test.ts",
       "lib/mobile/visuals.test.ts",

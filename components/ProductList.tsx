@@ -155,7 +155,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
   }, [catalogProducts, pimResult]);
 
   const result = useMemo(() => {
-    if (isPimStorefrontEnabled() && pimResult) {
+    if (isPimStorefrontEnabled() && pimResult && (pimResult.items.length > 0 || pimResult.total > 0)) {
       const localMatches = query ? filterProducts(getAllProducts(), filter, query, kategorie) : [];
       const seen = new Set(pimResult.items.map((item) => item.sku));
       const extras = page === 1 ? localMatches.filter((item) => !seen.has(item.sku)) : [];

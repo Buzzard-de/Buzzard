@@ -217,3 +217,31 @@ body {
     max-width: 42vw;
   }
 }
+
+@media (max-width: 1023px) {
+  .main-nav .main-nav-links {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    row-gap: 2px;
+  }
+
+  .main-nav .main-nav-links li {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .main-nav .main-nav-links li a {
+    height: auto;
+    min-height: 36px;
+    padding: 8px 10px;
+    letter-spacing: 0.03em;
+  }
+}

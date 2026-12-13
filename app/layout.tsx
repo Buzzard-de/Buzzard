@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import TopUtilityBar from "@/components/TopUtilityBar";
 import ShopProviders from "@/components/ShopProviders";
 import SkipLink from "@/components/SkipLink";
+import { isAiChatEnabled } from "@/lib/api/config";
 import { SECURITY_HEADERS } from "@/lib/security";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/types";
 import { marketingConfig } from "@/lib/marketing/config";
@@ -87,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>
+      <body data-buzzard-chat={isAiChatEnabled() ? "1" : "0"}>
         <ShopProviders>
           <SkipLink />
           <TopUtilityBar />

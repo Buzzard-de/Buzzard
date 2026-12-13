@@ -36,3 +36,27 @@ export function detectMarketCountryCode(): string {
   const byLanguage = getDeliverableMarketCountries().find((c) => c.language === language);
   return byLanguage?.code ?? defaultMarketCountryCode();
 }
+
+function normalizeDeliverableCountryCode(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const normalized = value.trim().toUpperCase();
+  if (!normalized) return null;
+  return getDeliverableMarketCountry(normalized)?.code ?? null;
+}
+
+export function readMarketRouteClass(originCountry: unknown, destinationCountry: unknown) {
+  const origin = normalizeDeliverableCountryCode(originCountry);
+  const destination = normalizeDeliverableCountryCode(destinationCountry);
+  if (!origin || !destination) {
+    return {
+      routeClass: "UNKNOWN" as const,
+      originCountry: origin,
+      destinationCountry: destination,
+    };
+  }
+  return {
+    routeClass: (origin === destination ? "DOMESTIC" : "CROSS_BORDER") as "DOMESTIC" | "CROSS_BORDER",
+    originCountry: origin,
+    destinationCountry: destination,
+  };
+}

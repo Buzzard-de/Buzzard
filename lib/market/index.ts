@@ -4,6 +4,7 @@ export {
   getDeliverableMarketCountry,
   defaultMarketCountryCode,
   detectMarketCountryCode,
+  readMarketRouteClass,
   LANGUAGE_ONLY_COUNTRY_CODES,
 } from "./countries";
 export {

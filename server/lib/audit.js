@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { maskAuditFields } = require("./coreAudit");
 
 const dataDir = path.join(__dirname, "..", "data");
 const auditFile = path.join(dataDir, "audit-log.json");
@@ -24,6 +25,7 @@ function writeLog(entries) {
 }
 
 function logAudit({ userId, userEmail, action, entityType, entityId, field, oldValue, newValue }) {
+  const masked = maskAuditFields({ field, oldValue, newValue });
   const entries = readLog();
   entries.push({
     id: `audit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -32,9 +34,9 @@ function logAudit({ userId, userEmail, action, entityType, entityId, field, oldV
     action,
     entityType,
     entityId,
-    field: field || null,
-    oldValue: oldValue ?? null,
-    newValue: newValue ?? null,
+    field: masked.field,
+    oldValue: masked.oldValue,
+    newValue: masked.newValue,
     timestamp: new Date().toISOString(),
   });
   writeLog(entries);

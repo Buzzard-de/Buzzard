@@ -12,6 +12,14 @@ import { trackMarketingEvent } from "@/lib/marketing/events";
 
 const SESSION_KEY = "buzzard_ai_chat_session";
 
+/** First paint must match the static HTML. A runtime API URL can appear before hydration and must not add this button until after mount. */
+function chatEnabledForFirstPaint(): boolean {
+  if (typeof document === "undefined") return isAiChatEnabled();
+  const baked = document.body?.getAttribute("data-buzzard-chat");
+  if (baked === "0" || baked === "1") return baked === "1";
+  return isAiChatEnabled();
+}
+
 export default function AiChatWidget() {
   const { t, locale } = useLocale();
   const rtl = isRtlLocale(locale);
@@ -22,7 +30,12 @@ export default function AiChatWidget() {
   const [messages, setMessages] = useState<AiChatMessage[]>([]);
   const [products, setProducts] = useState<AiChatProduct[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [enabled, setEnabled] = useState(chatEnabledForFirstPaint);
   const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setEnabled(isAiChatEnabled());
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -70,7 +83,7 @@ export default function AiChatWidget() {
     handleSend(t("ai.chat.escalate"));
   }
 
-  if (!isAiChatEnabled()) return null;
+  if (!enabled) return null;
 
   return (
     <>

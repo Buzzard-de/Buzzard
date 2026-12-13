@@ -35,7 +35,7 @@ export default defineConfig({
     },
     {
       name: "chromium-desktop",
-      testMatch: /customer-journey|admin\.spec|gap-closure\.spec\.ts/,
+      testMatch: /customer-journey|admin\.spec|gap-closure\.spec\.ts|account-shell\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], viewport: VIEWPORTS.desktop1280 },
     },
     {

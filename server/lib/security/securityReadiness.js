@@ -48,7 +48,7 @@ function evaluateSecurityReadiness({ adminDetail = false } = {}) {
       "API_PROTECTION",
       apiProtectionStatus,
       isRateLimitDisabled() ? "rate limit disabled" : `rateLimit=${rateLimit.backend}`,
-      adminDetail ? { csrfEnforced: process.env.BUZZARD_CSRF_ENFORCE === "1" } : undefined
+      adminDetail ? { csrfEnforced: process.env.BUZZARD_CSRF_ENFORCE !== "0" } : undefined
     )
   );
 

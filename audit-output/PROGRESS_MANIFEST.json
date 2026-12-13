@@ -1,0 +1,77 @@
+{
+  "phase": "stage2-deep",
+  "updated": "2026-12-13T18:00:00Z",
+  "note": "Sabit referanslar degistirilmedi. Test calistirilmadi. Dosya tasinmadi.",
+  "groups": [
+    {
+      "id": 1,
+      "name": "unknown-449",
+      "done": 449,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 2,
+      "name": "pusat-orchestrator",
+      "done": 332,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 3,
+      "name": "imports-799",
+      "done": 799,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 4,
+      "name": "blobs-567",
+      "done": 567,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 5,
+      "name": "missing-6490",
+      "done": 6490,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 6,
+      "name": "archives",
+      "done": 166,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 7,
+      "name": "names",
+      "done": 451,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 8,
+      "name": "master-status",
+      "done": 561,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 9,
+      "name": "module-map",
+      "done": 1,
+      "left": 0,
+      "unread": 0
+    },
+    {
+      "id": 10,
+      "name": "reports",
+      "done": 1,
+      "left": 0,
+      "unread": 0
+    }
+  ]
+}

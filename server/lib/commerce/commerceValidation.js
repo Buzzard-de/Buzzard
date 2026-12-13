@@ -43,7 +43,12 @@ function rejectClientTotals(clientTotals = {}) {
     clientTotals.total !== undefined ||
     clientTotals.tax !== undefined ||
     clientTotals.shipping !== undefined ||
-    clientTotals.discount !== undefined
+    clientTotals.discount !== undefined ||
+    clientTotals.paymentStatus !== undefined ||
+    clientTotals.supplierCost !== undefined ||
+    clientTotals.supplierId !== undefined ||
+    clientTotals.margin !== undefined ||
+    clientTotals.items !== undefined
   ) {
     return {
       ok: false,

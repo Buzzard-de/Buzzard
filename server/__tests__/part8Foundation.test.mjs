@@ -1,8 +1,17 @@
 import { describe, it, expect } from "vitest";
 import { createRequire } from "node:module";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
+const auditLogPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "audit-log.json");
+
+function auditLogSha256() {
+  if (!fs.existsSync(auditLogPath)) return "absent";
+  return crypto.createHash("sha256").update(fs.readFileSync(auditLogPath)).digest("hex");
+}
 
 describe("commerceConstants", () => {
   it("controls checkout transitions", () => {
@@ -154,12 +163,22 @@ describe("commerceReadiness", () => {
 
 describe("goLiveApproval", () => {
   it("does not enable sales on approve", () => {
+    const orderService = require("../lib/commerce/orderService.js");
     const goLiveApproval = require("../lib/commerce/goLiveApproval.js");
-    const req = goLiveApproval.requestGoLive({ requestedBy: "vitest@example.com" });
-    const approved = goLiveApproval.approveGoLive({ requestId: req.id, decidedBy: "admin@test" });
-    expect(approved.salesEnabled).toBe(false);
-    expect(approved.productionSafetyLock).toBe(true);
-    expect(goLiveApproval.canActivateSales().allowed).toBe(false);
+    const before = auditLogSha256();
+    const original = orderService.auditCommerceAction;
+    orderService.auditCommerceAction = () => {};
+    try {
+      const req = goLiveApproval.requestGoLive({ requestedBy: "vitest@example.com" });
+      const approved = goLiveApproval.approveGoLive({ requestId: req.id, decidedBy: "admin@test" });
+      expect(approved.salesEnabled).toBe(false);
+      expect(approved.productionSafetyLock).toBe(true);
+      expect(goLiveApproval.canActivateSales().allowed).toBe(false);
+      expect(auditLogSha256()).toBe(before);
+    } finally {
+      orderService.auditCommerceAction = original;
+    }
+    expect(orderService.auditCommerceAction).toBe(original);
   });
 });
 

@@ -1,0 +1,479 @@
+status,path,note
+M,app/layout.tsx,HEAD farkı
+M,components/ai/AiChatWidget.tsx,HEAD farkı
+A,data/calendar/ab27_national_days.v1.json,HEAD farkı
+A,data/calendar/eu27_country_celebrations.v1.json,HEAD farkı
+A,data/calendar/extended_markets_celebrations.v1.json,HEAD farkı
+A,data/models/avatars/pusat.glb,HEAD farkı
+A,data/taxonomy/shop_hub_l1_extensions.json,HEAD farkı
+A,data/vat-rate-status.json,HEAD farkı
+M,e2e/gap-closure.spec.ts,HEAD farkı
+A,lib/search/fold.js,HEAD farkı
+M,playwright.config.ts,HEAD farkı
+A,public/council/pusat-body.png,HEAD farkı
+A,public/council/pusat-office/command.png,HEAD farkı
+A,public/council/pusat-office/desk.png,HEAD farkı
+A,public/council/pusat-office/entrance.png,HEAD farkı
+A,public/council/pusat-office/left.png,HEAD farkı
+A,public/council/pusat-office/library.png,HEAD farkı
+A,public/council/pusat-office/lounge.png,HEAD farkı
+A,public/council/pusat-office/meeting.png,HEAD farkı
+A,public/council/pusat-office/plan.png,HEAD farkı
+A,public/council/pusat-office/right.png,HEAD farkı
+A,public/council/pusat-office/room.glb,HEAD farkı
+A,public/council/pusat-office/sheet.png,HEAD farkı
+A,public/council/pusat-reference.png,HEAD farkı
+A,public/council/pusat.png,HEAD farkı
+A,public/council/sinan-bey-official-voice-v1.m4a,HEAD farkı
+A,public/council/sinan-bey.png,HEAD farkı
+A,public/pusat/figure.js,HEAD farkı
+A,server/__tests__/buzzardNative10AgentCouncil.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNative17AgentCouncil.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativeCouncilAlias.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativeHandoff.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativeMultiAgentFoundation.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase10.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase11.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase12.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase13.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase14.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase15.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase16.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase17.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase18.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase4.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase5.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase6.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase7.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase8.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativePhase9.test.mjs,HEAD farkı
+A,server/__tests__/buzzardNativeRuntime.test.mjs,HEAD farkı
+M,server/__tests__/csrf.test.mjs,HEAD farkı
+A,server/__tests__/liveCouncilGate.test.mjs,HEAD farkı
+A,server/__tests__/pusatAutomationHealth.test.mjs,HEAD farkı
+A,server/__tests__/pusatCouncil.test.mjs,HEAD farkı
+A,server/__tests__/pusatHuman.test.mjs,HEAD farkı
+A,server/__tests__/pusatIdempotency.test.mjs,HEAD farkı
+A,server/__tests__/pusatOffice.test.mjs,HEAD farkı
+A,server/__tests__/pusatOrchestrator.test.mjs,HEAD farkı
+A,server/__tests__/pusatPortrait.test.mjs,HEAD farkı
+A,server/__tests__/pusatTalk.test.mjs,HEAD farkı
+A,server/lib/adapters/interCarsAdapter.js,HEAD farkı
+A,server/lib/agriculturalMachinery/MODULE.md,HEAD farkı
+A,server/lib/agriculturalMachinery/catalog/importJobs.js,HEAD farkı
+A,server/lib/agriculturalMachinery/catalog/mockConnector.js,HEAD farkı
+A,server/lib/agriculturalMachinery/catalog/registry.js,HEAD farkı
+A,server/lib/agriculturalMachinery/compatibility.js,HEAD farkı
+A,server/lib/agriculturalMachinery/constants.js,HEAD farkı
+A,server/lib/agriculturalMachinery/data/taxonomy.js,HEAD farkı
+A,server/lib/agriculturalMachinery/engine.js,HEAD farkı
+A,server/lib/agriculturalMachinery/index.js,HEAD farkı
+A,server/lib/agriculturalMachinery/machines.js,HEAD farkı
+A,server/lib/agriculturalMachinery/parts.js,HEAD farkı
+A,server/lib/agriculturalMachinery/search.js,HEAD farkı
+A,server/lib/agriculturalMachinery/sourcing.js,HEAD farkı
+A,server/lib/agriculturalMachinery/taxonomy.js,HEAD farkı
+A,server/lib/approvalBinding.js,HEAD farkı
+A,server/lib/buzzardNative/core/agentBus.js,HEAD farkı
+A,server/lib/buzzardNative/core/aslanBey.js,HEAD farkı
+A,server/lib/buzzardNative/core/audit.js,HEAD farkı
+A,server/lib/buzzardNative/core/bodyMotion.js,HEAD farkı
+A,server/lib/buzzardNative/core/capabilityRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/core/council10.js,HEAD farkı
+A,server/lib/buzzardNative/core/council17.js,HEAD farkı
+A,server/lib/buzzardNative/core/councilAliasMap.js,HEAD farkı
+A,server/lib/buzzardNative/core/councilConfig.js,HEAD farkı
+A,server/lib/buzzardNative/core/councilSession.js,HEAD farkı
+A,server/lib/buzzardNative/core/customs/engine.js,HEAD farkı
+A,server/lib/buzzardNative/core/customs/sourceRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/core/foundation.js,HEAD farkı
+A,server/lib/buzzardNative/core/identityRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/core/liveCouncilGate.js,HEAD farkı
+A,server/lib/buzzardNative/core/loadProbe.js,HEAD farkı
+A,server/lib/buzzardNative/core/multiMemory.js,HEAD farkı
+A,server/lib/buzzardNative/core/permissionEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/sharedHearing.js,HEAD farkı
+A,server/lib/buzzardNative/core/sharedSpeech.js,HEAD farkı
+A,server/lib/buzzardNative/core/sharedThinking.js,HEAD farkı
+A,server/lib/buzzardNative/core/sharedVision.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialistDispatch.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialistInventory.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/banuEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/brandDraft.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/categoryEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/pricingEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/salesEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/seoEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/stockEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/specialists/zeynepEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/staffRecord.js,HEAD farkı
+A,server/lib/buzzardNative/core/taskRouter.js,HEAD farkı
+A,server/lib/buzzardNative/core/tax/countryRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/core/tax/sourceRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/core/tax/vatEngine.js,HEAD farkı
+A,server/lib/buzzardNative/core/tradeFlow.js,HEAD farkı
+A,server/lib/buzzardNative/costModel.js,HEAD farkı
+A,server/lib/buzzardNative/dependencyInventory.js,HEAD farkı
+A,server/lib/buzzardNative/engineContract.js,HEAD farkı
+A,server/lib/buzzardNative/engines/digitalBody.js,HEAD farkı
+A,server/lib/buzzardNative/engines/digitalBodySession.js,HEAD farkı
+A,server/lib/buzzardNative/engines/digitalHumanAdapter.js,HEAD farkı
+A,server/lib/buzzardNative/engines/digitalHumanCapabilities.js,HEAD farkı
+A,server/lib/buzzardNative/engines/hearing.js,HEAD farkı
+A,server/lib/buzzardNative/engines/memory.js,HEAD farkı
+A,server/lib/buzzardNative/engines/motion.js,HEAD farkı
+A,server/lib/buzzardNative/engines/realtime.js,HEAD farkı
+A,server/lib/buzzardNative/engines/speech.js,HEAD farkı
+A,server/lib/buzzardNative/engines/thinking.js,HEAD farkı
+A,server/lib/buzzardNative/engines/vision.js,HEAD farkı
+A,server/lib/buzzardNative/hardwareScenarios.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/audioValidate.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/frames.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/humanStt.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/sttGate.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/sttPipeline.js,HEAD farkı
+A,server/lib/buzzardNative/hearing/toneCodec.js,HEAD farkı
+A,server/lib/buzzardNative/keyRecovery.js,HEAD farkı
+A,server/lib/buzzardNative/memory/characterStore.js,HEAD farkı
+A,server/lib/buzzardNative/memory/localCopies.js,HEAD farkı
+A,server/lib/buzzardNative/motion/expression.js,HEAD farkı
+A,server/lib/buzzardNative/motion/visemeSchedule.js,HEAD farkı
+A,server/lib/buzzardNative/motors.js,HEAD farkı
+A,server/lib/buzzardNative/pipeline.js,HEAD farkı
+A,server/lib/buzzardNative/platform/alwaysOn.js,HEAD farkı
+A,server/lib/buzzardNative/platform/backup.js,HEAD farkı
+A,server/lib/buzzardNative/platform/closeoutBoard.js,HEAD farkı
+A,server/lib/buzzardNative/platform/councilMeeting.js,HEAD farkı
+A,server/lib/buzzardNative/platform/councilOps.js,HEAD farkı
+A,server/lib/buzzardNative/platform/engineStatus.js,HEAD farkı
+A,server/lib/buzzardNative/platform/humanRemaining.js,HEAD farkı
+A,server/lib/buzzardNative/platform/identity.js,HEAD farkı
+A,server/lib/buzzardNative/platform/localChain.js,HEAD farkı
+A,server/lib/buzzardNative/platform/metrics.js,HEAD farkı
+A,server/lib/buzzardNative/platform/nativeStatus.js,HEAD farkı
+A,server/lib/buzzardNative/platform/phase18E2E.js,HEAD farkı
+A,server/lib/buzzardNative/platform/scenarios.js,HEAD farkı
+A,server/lib/buzzardNative/realtime/duplex.js,HEAD farkı
+A,server/lib/buzzardNative/realtime/nativeSession.js,HEAD farkı
+A,server/lib/buzzardNative/runtimeCore.js,HEAD farkı
+A,server/lib/buzzardNative/sinan/repoAnalysis.js,HEAD farkı
+A,server/lib/buzzardNative/speech/acoustics.js,HEAD farkı
+A,server/lib/buzzardNative/speech/nativeTts.js,HEAD farkı
+A,server/lib/buzzardNative/speech/officialVoiceGuard.js,HEAD farkı
+A,server/lib/buzzardNative/speech/thinkSpeak.js,HEAD farkı
+A,server/lib/buzzardNative/speech/ttsArchitecture.js,HEAD farkı
+A,server/lib/buzzardNative/speech/ttsBench.js,HEAD farkı
+A,server/lib/buzzardNative/speech/ttsGate.js,HEAD farkı
+A,server/lib/buzzardNative/speech/voiceIdentity.js,HEAD farkı
+A,server/lib/buzzardNative/speech/voiceMetrics.js,HEAD farkı
+A,server/lib/buzzardNative/speech/wavTone.js,HEAD farkı
+A,server/lib/buzzardNative/supervisor.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/corpus.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/costHorizon.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/datasetRegistry.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/decide.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/errorLearning.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/hardwareProbe.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/inferenceEngine.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/inferenceRuntime.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/lab.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/localLanguageModel.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/localProcessLock.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/modelGate.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase10Closure.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase10Eval.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase11Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase12Eval.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase12Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase13Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase14Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase15Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase16Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase17Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase18Run.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase5Corpus.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase6Corpus.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase8Thinking.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/phase9Closure.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/planEngine.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/reasoningEval.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/ruleReasoner.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/solve.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/tinyModel.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/tokenizer.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/tokenizerMetrics.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/transformer.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/transformerDispatch.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/transformerLab.js,HEAD farkı
+A,server/lib/buzzardNative/thinking/whyReasoningFails.js,HEAD farkı
+A,server/lib/buzzardNative/trainingPipeline.js,HEAD farkı
+A,server/lib/buzzardNative/vision/bitmapFont.js,HEAD farkı
+A,server/lib/buzzardNative/vision/blobDetect.js,HEAD farkı
+A,server/lib/buzzardNative/vision/imageOps.js,HEAD farkı
+A,server/lib/buzzardNative/vision/imageStats.js,HEAD farkı
+A,server/lib/buzzardNative/vision/imageValidate.js,HEAD farkı
+A,server/lib/catalogFiles.js,HEAD farkı
+A,server/lib/commerce/ab27Logistics.js,HEAD farkı
+A,server/lib/commerce/ab27Tax.js,HEAD farkı
+A,server/lib/commerce/canonicalCommercePath.js,HEAD farkı
+A,server/lib/commerce/commerceRiskGates.js,HEAD farkı
+A,server/lib/commerce/commercialCore.js,HEAD farkı
+A,server/lib/commerce/connectedWorkflow.js,HEAD farkı
+A,server/lib/commerce/dryOrderDraft.js,HEAD farkı
+A,server/lib/commerce/dryQr.js,HEAD farkı
+A,server/lib/commerce/dryReturnRequest.js,HEAD farkı
+A,server/lib/commerce/engineRegistry.js,HEAD farkı
+A,server/lib/commerce/inventoryIntegration.js,HEAD farkı
+A,server/lib/commerce/isolatedOrder.js,HEAD farkı
+A,server/lib/commerce/marginEngine.js,HEAD farkı
+A,server/lib/commerce/phase3Identity.js,HEAD farkı
+A,server/lib/commerce/pricingPolicy.js,HEAD farkı
+A,server/lib/commerce/productionSafetyLock.js,HEAD farkı
+A,server/lib/commerce/syntheticCustomerJourney.js,HEAD farkı
+A,server/lib/commerce/taxConnect.js,HEAD farkı
+A,server/lib/commerce/taxPools.js,HEAD farkı
+A,server/lib/commerce/viesAdapter.js,HEAD farkı
+A,server/lib/comms/whatsappSandbox.js,HEAD farkı
+A,server/lib/compliance/legalRequest.js,HEAD farkı
+A,server/lib/constructionMachinery/MODULE.md,HEAD farkı
+A,server/lib/constructionMachinery/catalog/contracts.js,HEAD farkı
+A,server/lib/constructionMachinery/catalog/importJobs.js,HEAD farkı
+A,server/lib/constructionMachinery/catalog/mockConnector.js,HEAD farkı
+A,server/lib/constructionMachinery/catalog/registry.js,HEAD farkı
+A,server/lib/constructionMachinery/catalog/security.js,HEAD farkı
+A,server/lib/constructionMachinery/catalog/stubConnectors.js,HEAD farkı
+A,server/lib/constructionMachinery/compatibility.js,HEAD farkı
+A,server/lib/constructionMachinery/constants.js,HEAD farkı
+A,server/lib/constructionMachinery/data/taxonomy.json,HEAD farkı
+A,server/lib/constructionMachinery/documents.js,HEAD farkı
+A,server/lib/constructionMachinery/engine.js,HEAD farkı
+A,server/lib/constructionMachinery/identifiers.js,HEAD farkı
+A,server/lib/constructionMachinery/index.js,HEAD farkı
+A,server/lib/constructionMachinery/machines.js,HEAD farkı
+A,server/lib/constructionMachinery/observability.js,HEAD farkı
+A,server/lib/constructionMachinery/parts.js,HEAD farkı
+A,server/lib/constructionMachinery/provenance.js,HEAD farkı
+A,server/lib/constructionMachinery/search.js,HEAD farkı
+A,server/lib/constructionMachinery/sourcing.js,HEAD farkı
+A,server/lib/constructionMachinery/store.js,HEAD farkı
+A,server/lib/constructionMachinery/taxonomy.js,HEAD farkı
+A,server/lib/constructionMachinery/units.js,HEAD farkı
+M,server/lib/controlCenter.js,HEAD farkı
+A,server/lib/controlCenterJobAdmission.js,HEAD farkı
+M,server/lib/csrf.js,HEAD farkı
+A,server/lib/customer/banuDesk.js,HEAD farkı
+A,server/lib/dataDir.js,HEAD farkı
+A,server/lib/eventBus.js,HEAD farkı
+A,server/lib/exceptionBus.js,HEAD farkı
+A,server/lib/finance/bankingAdapter.js,HEAD farkı
+A,server/lib/finance/paymentWebhook.js,HEAD farkı
+A,server/lib/finance/taxReserves.js,HEAD farkı
+A,server/lib/finance/unifiedPricing.js,HEAD farkı
+M,server/lib/globalAuthMiddleware.js,HEAD farkı
+A,server/lib/i18n/localeInventory.js,HEAD farkı
+A,server/lib/jobEgressGate.js,HEAD farkı
+A,server/lib/jsonFileStore.js,HEAD farkı
+A,server/lib/jwtSecret.js,HEAD farkı
+A,server/lib/logistics/carrierAdapter.js,HEAD farkı
+A,server/lib/logistics/carrierContract.js,HEAD farkı
+A,server/lib/logistics/carrierMaster.js,HEAD farkı
+A,server/lib/logistics/eu27Seed.js,HEAD farkı
+A,server/lib/logistics/pusatLogistics.js,HEAD farkı
+A,server/lib/logistics/selectCarrier.js,HEAD farkı
+A,server/lib/logistics/v5/adapterFramework.js,HEAD farkı
+A,server/lib/logistics/v5/aiLogisticsCouncil.js,HEAD farkı
+A,server/lib/logistics/v5/auditLog.js,HEAD farkı
+A,server/lib/logistics/v5/costEngine.js,HEAD farkı
+A,server/lib/logistics/v5/countryConfig.js,HEAD farkı
+A,server/lib/logistics/v5/coverageEngine.js,HEAD farkı
+A,server/lib/logistics/v5/customsTaxBridge.js,HEAD farkı
+A,server/lib/logistics/v5/fallbackEngine.js,HEAD farkı
+A,server/lib/logistics/v5/germanyPilot.js,HEAD farkı
+A,server/lib/logistics/v5/localConnectModes.js,HEAD farkı
+A,server/lib/logistics/v5/notifyStub.js,HEAD farkı
+A,server/lib/logistics/v5/operationsPlane.js,HEAD farkı
+A,server/lib/logistics/v5/orderLogisticsSim.js,HEAD farkı
+A,server/lib/logistics/v5/resilience.js,HEAD farkı
+A,server/lib/logistics/v5/returnsEngine.js,HEAD farkı
+A,server/lib/logistics/v5/selectionEngine.js,HEAD farkı
+A,server/lib/machineryDomainKit/index.js,HEAD farkı
+A,server/lib/machineryDomainKit/isolation.js,HEAD farkı
+A,server/lib/machineryDomainKit/persistence/bind.js,HEAD farkı
+A,server/lib/machineryDomainKit/persistence/index.js,HEAD farkı
+A,server/lib/machineryDomainKit/persistence/repository.js,HEAD farkı
+A,server/lib/machineryDomainKit/persistence/sanitize.js,HEAD farkı
+A,server/lib/machineryDomainKit/persistence/schema.js,HEAD farkı
+A,server/lib/machineryDomainKit/pricingContract.js,HEAD farkı
+A,server/lib/machineryDomainKit/router.js,HEAD farkı
+A,server/lib/machineryDomainKit/seedMocks.js,HEAD farkı
+A,server/lib/orchestrator/securityGuard.js,HEAD farkı
+A,server/lib/passwordPolicy.js,HEAD farkı
+A,server/lib/pim/catalogSearchSort.js,HEAD farkı
+A,server/lib/pim/productCategoryBind.js,HEAD farkı
+A,server/lib/pim/productOrigin.js,HEAD farkı
+A,server/lib/pim/subcategoryCatalogProfile.js,HEAD farkı
+A,server/lib/platform/completionBus.js,HEAD farkı
+A,server/lib/platform/phase14AiSpecialists.js,HEAD farkı
+A,server/lib/platform/phaseGateFinalize.js,HEAD farkı
+A,server/lib/privacy/authorityGate.js,HEAD farkı
+A,server/lib/privacy/legalDisclosure.js,HEAD farkı
+A,server/lib/productService.js,HEAD farkı
+A,server/lib/productSot.js,HEAD farkı
+A,server/lib/productSotMode.js,HEAD farkı
+A,server/lib/pusat/automationHealth.js,HEAD farkı
+A,server/lib/pusat/categoryExperts.js,HEAD farkı
+A,server/lib/pusat/council.js,HEAD farkı
+A,server/lib/pusat/dispatchVerify.js,HEAD farkı
+A,server/lib/pusat/doguResearch.js,HEAD farkı
+A,server/lib/pusat/durable.js,HEAD farkı
+A,server/lib/pusat/durableTaskQueue.js,HEAD farkı
+A,server/lib/pusat/humanApproval.js,HEAD farkı
+A,server/lib/pusat/idempotencyService.js,HEAD farkı
+A,server/lib/pusat/meetings.js,HEAD farkı
+A,server/lib/pusat/memory.js,HEAD farkı
+A,server/lib/pusat/office.js,HEAD farkı
+A,server/lib/pusat/orchRuntime.js,HEAD farkı
+A,server/lib/pusat/orchestrator.js,HEAD farkı
+A,server/lib/pusat/runtime.js,HEAD farkı
+A,server/lib/pusat/sinanBey.js,HEAD farkı
+A,server/lib/pusat/sinanBeyAgent.js,HEAD farkı
+A,server/lib/pusat/sinanDurable.js,HEAD farkı
+A,server/lib/pusat/sinanInstruction.js,HEAD farkı
+A,server/lib/pusat/sinanMemory.js,HEAD farkı
+A,server/lib/pusat/talk.js,HEAD farkı
+A,server/lib/pusat/taskQueue.js,HEAD farkı
+A,server/lib/recordStore.js,HEAD farkı
+A,server/lib/requestScope.js,HEAD farkı
+A,server/lib/runtimeEnv.js,HEAD farkı
+A,server/lib/security/agentRateWindow.js,HEAD farkı
+A,server/lib/security/cears/engine.js,HEAD farkı
+A,server/lib/security/cearsLocker.js,HEAD farkı
+A,server/lib/security/deviceStandard.js,HEAD farkı
+A,server/lib/security/e2eBox.js,HEAD farkı
+A,server/lib/security/egressGuard.js,HEAD farkı
+A,server/lib/security/egressPolicy.js,HEAD farkı
+A,server/lib/security/esatBey.js,HEAD farkı
+A,server/lib/security/evidenceLocker.js,HEAD farkı
+A,server/lib/security/secureMessaging.js,HEAD farkı
+M,server/lib/security/securityAudit.js,HEAD farkı
+M,server/lib/security/securityReadiness.js,HEAD farkı
+A,server/lib/software/control.js,HEAD farkı
+A,server/lib/storefront/holidayProgram.js,HEAD farkı
+A,server/lib/storefront/textileProductScope.js,HEAD farkı
+A,server/lib/storefront/textileProgram.js,HEAD farkı
+A,server/lib/supplier/supplierHttpIntegration.js,HEAD farkı
+A,server/lib/supplier/supplierRedact.js,HEAD farkı
+A,server/lib/survival/businessContinuity.js,HEAD farkı
+A,server/lib/survival/copies32110.js,HEAD farkı
+A,server/lib/survival/isolatedDisasterDrill.js,HEAD farkı
+A,server/lib/survival/proveBackupRestore.js,HEAD farkı
+A,server/lib/taxonomy/validateTaxonomy.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/MODULE.md,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/catalog/importJobs.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/catalog/mockConnector.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/catalog/registry.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/compatibility.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/constants.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/crossReference.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/data/taxonomy.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/engine.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/index.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/parts.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/search.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/searchYear.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/sourcing.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/taxonomy.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/vehicles.js,HEAD farkı
+A,server/lib/vehiclePartsIntelligence/vin.js,HEAD farkı
+A,server/lib/voice/buzzardVoice.js,HEAD farkı
+A,server/lib/voice/councilVoice.js,HEAD farkı
+A,server/lib/voice/memberAssets.js,HEAD farkı
+A,server/lib/voice/meshAvatar.js,HEAD farkı
+A,server/lib/voice/naturalSpeech.js,HEAD farkı
+A,server/lib/voice/personalVoice.js,HEAD farkı
+A,server/lib/voice/signaling.js,HEAD farkı
+A,server/lib/voice/sipLocal.js,HEAD farkı
+A,server/lib/voice/skinnedAvatar.js,HEAD farkı
+A,server/lib/voice/srtpLab.js,HEAD farkı
+A,server/lib/voice/staffMedia.js,HEAD farkı
+A,server/lib/voice/turkishCatalog.js,HEAD farkı
+A,server/lib/voice/voiceReadiness.js,HEAD farkı
+A,server/lib/workstreams/devAutomation.js,HEAD farkı
+A,server/lib/workstreams/special16.js,HEAD farkı
+A,server/lib/workstreams/special16Runtime.js,HEAD farkı
+M,server/package-lock.json,HEAD farkı
+M,server/package.json,HEAD farkı
+A,server/plugins/pusatTalkPlugin.js,HEAD farkı
+M,server/server.js,HEAD farkı
+M,styles/storefront-responsive.css,HEAD farkı
+M,tsconfig.json,HEAD farkı
+??,archive/held-second-commerce-stack/data/global/global_countries_35.json,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/customs-fulfillment-gate/customsFulfillmentGate.test.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/customs-fulfillment-gate/index.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/customs-fulfillment-gate/precheck.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/customs-fulfillment-gate/productCustoms.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/customs-fulfillment-gate/types.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/admin.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/aggregator.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/analytics.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/audit.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/checks.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/fulfillmentControlTower.test.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/incidents.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/index.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/matrix.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/persistence.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/reconcile.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/serverEntry.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/fulfillment-control-tower/types.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/admin.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/availability.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/context.tsx,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/countryCode.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/index.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/marketEngine.test.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/marketplace.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/money.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/payment.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/price.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/registry.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/shipping.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/supplier.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/types.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/market-engine/vat.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/admin.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/audit.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/cancelOrder.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/createOrder.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/customerView.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/events.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/fulfillment.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/index.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/orderEngine.test.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/payment.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/pricing.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/registry.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/reservation.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/returns.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/security.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/status.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/supplier.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/test-fixtures.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/types.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/order-engine/validation.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/carrierSelection.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/fulfillmentOrigin.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/idempotency.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/index.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/orchestrator.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/shippingQuote.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/targetCountry.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/trackingAttach.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/tradeRoute.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/tradeRouteFulfillment.test.ts,izole kopyada yeni
+??,archive/held-second-commerce-stack/lib/trade-route-fulfillment/types.ts,izole kopyada yeni
+??,docs/software-completion/BUZZARD_MASTER_FINAL_CHECKLIST.md,izole kopyada yeni
+??,e2e/account-shell.spec.ts,izole kopyada yeni
+??,server/__tests__/humanApproval.test.mjs,izole kopyada yeni
+??,server/__tests__/integratedHumanGate.test.mjs,izole kopyada yeni
+??,vitest.engines.config.ts,izole kopyada yeni

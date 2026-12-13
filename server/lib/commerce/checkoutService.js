@@ -27,6 +27,15 @@ const {
   ORDER_TYPE,
 } = require("../../core/commerceConstants");
 const { getEffectiveFlags } = require("./commerceFeatureFlags");
+const marketCountries = require("../../../data/buzzard_europe_countries.json");
+
+const NON_DELIVERABLE_COUNTRY_CODES = new Set(["AR"]);
+
+function isDeliverableCountryCode(code) {
+  const normalized = String(code || "").trim().toUpperCase();
+  if (!normalized || NON_DELIVERABLE_COUNTRY_CODES.has(normalized)) return false;
+  return marketCountries.some((country) => country.code === normalized);
+}
 
 function newId(prefix) {
   return `${prefix}_${crypto.randomBytes(8).toString("hex")}`;
@@ -139,6 +148,17 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
   if (!addrCheck.ok) {
     transitionCheckout(checkoutId, CHECKOUT_STATE.BLOCKED);
     return { error: "address_invalid", status: 400, details: addrCheck.errors };
+  }
+
+  const submittedCountry = String(shippingAddr.country || "").trim();
+  if (submittedCountry && !isDeliverableCountryCode(submittedCountry)) {
+    transitionCheckout(checkoutId, CHECKOUT_STATE.BLOCKED);
+    return {
+      error: "address_invalid",
+      code: "address_invalid",
+      status: 400,
+      details: [{ field: "country", code: "address_country_unknown" }],
+    };
   }
 
   const shipping = shippingProvider.calculateShipping({

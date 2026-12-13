@@ -98,12 +98,12 @@ function runSecurityAudit() {
     );
   }
 
-  if (process.env.BUZZARD_CSRF_ENFORCE !== "1") {
+  if (process.env.BUZZARD_CSRF_ENFORCE === "0") {
     findings.push(
       finding(
-        AUDIT_FINDING_SEVERITY.LOW,
-        "csrf_not_enforced",
-        "CSRF enforcement not enabled (BUZZARD_CSRF_ENFORCE≠1)",
+        AUDIT_FINDING_SEVERITY.HIGH,
+        "csrf_disabled",
+        "CSRF enforcement is explicitly disabled (BUZZARD_CSRF_ENFORCE=0)",
         "API_PROTECTION"
       )
     );

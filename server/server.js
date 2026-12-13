@@ -41,7 +41,7 @@ function setApiCorsHeaders(req, res) {
     res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Accept,Authorization");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Accept,Authorization,X-Buzzard-CSRF-Token");
 }
 
 function addRoute(method, routePath, handler) {

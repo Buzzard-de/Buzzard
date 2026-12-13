@@ -173,11 +173,13 @@ const hermesCarrier = async ({ orderNumber, countryCode, weightKg, address }) =>
   countryCode,
   weightKg,
   address,
-  trackingNumber: null,
-  labelUrl: null,
-  live: false,
-  labelPurchased: false,
-});
+    trackingNumber: null,
+    labelUrl: null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    mode: process.env.HERMES_API_KEY ? "CONFIGURED_NOT_LIVE" : "MOCK",
+  });
 
 const carriers = {
   dhl: async ({ orderNumber, countryCode, weightKg, address }) => ({
@@ -189,6 +191,10 @@ const carriers = {
     address,
     trackingNumber: null,
     labelUrl: null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    mode: "MOCK",
   }),
   dpd: async ({ orderNumber, countryCode, weightKg, address }) => ({
     provider: "DPD",
@@ -199,6 +205,10 @@ const carriers = {
     address,
     trackingNumber: null,
     labelUrl: null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    mode: "MOCK",
   }),
   gls: async ({ orderNumber, countryCode, weightKg, address }) => ({
     provider: "GLS",
@@ -209,6 +219,10 @@ const carriers = {
     address,
     trackingNumber: null,
     labelUrl: null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    mode: "MOCK",
   }),
   ups: async ({ orderNumber, countryCode, weightKg, address }) => ({
     provider: "UPS",
@@ -220,6 +234,10 @@ const carriers = {
     address,
     trackingNumber: null,
     labelUrl: null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    mode: "MOCK",
   }),
   hermes: hermesCarrier,
 };
@@ -332,6 +350,8 @@ function getIntegrationStatus() {
       gls: Boolean(process.env.GLS_API_KEY),
       ups: Boolean(process.env.UPS_CLIENT_ID && process.env.UPS_CLIENT_SECRET),
       hermes: Boolean(process.env.HERMES_API_KEY),
+      live: false,
+      mode: "MOCK",
     },
     tax: Boolean(process.env.TAX_PROVIDER_API_KEY),
     fx: Boolean(process.env.FX_PROVIDER_URL),

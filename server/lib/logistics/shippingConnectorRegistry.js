@@ -44,6 +44,29 @@ function quote({ carrierId = "dhl", country = "DE", weightKg = 1 } = {}) {
   };
 }
 
+function purchaseLabel({ carrierId = "dhl", salesEnabled = false } = {}) {
+  const id = String(carrierId || "").toLowerCase();
+  const blocked = {
+    ok: false,
+    carrierId: CARRIER_IDS.includes(id) ? id : null,
+    live: false,
+    labelPurchased: false,
+    requestSent: false,
+    trackingNumber: null,
+    mode: "MOCK",
+  };
+  if (!CARRIER_IDS.includes(id)) return { ...blocked, code: "CARRIER_UNKNOWN" };
+  if (!salesEnabled) return { ...blocked, code: "SALES_LOCKED" };
+  const configured = id === "ups"
+    ? Boolean(process.env.UPS_CLIENT_ID && process.env.UPS_CLIENT_SECRET)
+    : Boolean(process.env[`${id.toUpperCase()}_API_KEY`]);
+  return {
+    ...blocked,
+    code: configured ? "ACCOUNT_NOT_LIVE" : "CARRIER_ACCOUNT_MISSING",
+    mode: configured ? "CONFIGURED_NOT_LIVE" : "MOCK",
+  };
+}
+
 function track({ carrierId = "dhl", trackingNumber } = {}) {
   const id = String(carrierId || "").toLowerCase();
   if (!CARRIER_IDS.includes(id)) {
@@ -64,4 +87,4 @@ function track({ carrierId = "dhl", trackingNumber } = {}) {
   };
 }
 
-module.exports = { snapshot, quote, track, CARRIER_IDS };
+module.exports = { snapshot, quote, track, purchaseLabel, CARRIER_IDS };

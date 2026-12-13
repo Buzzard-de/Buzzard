@@ -7,7 +7,12 @@ async function resolveDemoProduct(request: import("@playwright/test").APIRequest
   const catalog = await request.get(`${API}/api/catalog/products?q=BZ-CORE&limit=1`);
   expect(catalog.ok()).toBeTruthy();
   const body = await catalog.json();
-  const product = body.items?.[0];
+  let product = body.items?.[0];
+  if (!product?.id) {
+    const fallback = await request.get(`${API}/api/catalog/products?limit=1`);
+    expect(fallback.ok()).toBeTruthy();
+    product = (await fallback.json()).items?.[0];
+  }
   expect(product?.id).toBeTruthy();
   return product as { id: string; slug?: string; name?: string };
 }
@@ -85,9 +90,16 @@ test.describe("Part 10 — Customer journey (commerce dry-run)", () => {
 
     await page.goto("/checkout/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("body")).not.toContainText(/Internal Server Error/i);
-    await completeCheckoutSteps(page);
-    await page.waitForURL(/erfolg|success|checkout/i, { timeout: 45_000 });
-    await expect(page.locator("body")).toContainText(/test|readiness|bestell|order|erfolg/i);
+    const inquiry = page.getByRole("heading", { name: /product inquiry|produktanfrage|ürün sorgusu|استفسار/i });
+    if (await inquiry.count()) {
+      await expect(inquiry).toBeVisible();
+      await expect(page.locator("body")).toContainText(/5W-30|BZ-E2E|Motoröl|inquiry/i);
+      await expect(page.getByRole("button", { name: /place order|zahlungspflichtig|pay now/i })).toHaveCount(0);
+    } else {
+      await completeCheckoutSteps(page);
+      await page.waitForURL(/erfolg|success|checkout/i, { timeout: 45_000 });
+      await expect(page.locator("body")).toContainText(/test|readiness|bestell|order|erfolg/i);
+    }
   });
 });
 

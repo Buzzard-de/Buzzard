@@ -127,6 +127,7 @@ function createFileBackendSimple() {
 function createRedisBackend() {
   const redisClient = require("./redisClient");
   const prefix = process.env.BUZZARD_REDIS_PREFIX || "buzzard:rl:";
+  const file = createFileBackendSimple();
   let connectionFailed = false;
   let lastError = null;
 
@@ -149,8 +150,10 @@ function createRedisBackend() {
       }
     },
     get(key) {
+      if (backend.connectionFailed) return null;
       if (backend._cache.has(key)) return backend._cache.get(key);
-      return [];
+      const fileRecords = backend._file ? backend._file.get(key) : [];
+      return fileRecords.length ? fileRecords : [];
     },
     set(key, records) {
       backend._cache.set(key, records);
@@ -167,10 +170,28 @@ function createRedisBackend() {
     load() {},
     persist() {},
     _cache: new Map(),
+    _file: file,
+    persists: true,
+    live: false,
+    persist() {
+      file.persist();
+    },
     getHealth() {
-      return { connectionFailed, lastError };
+      return { connectionFailed, lastError, live: false, mode: "FILE_ENFORCED" };
     },
   };
+  backend.load = () => file.load();
+  const originalSet = backend.set;
+  backend.set = (key, records) => {
+    file.set(key, records);
+    originalSet(key, records);
+  };
+  backend.get = (key) => {
+    if (connectionFailed && !file.get(key).length && !backend._cache.has(key)) return null;
+    if (backend._cache.has(key)) return backend._cache.get(key);
+    return file.get(key);
+  };
+  file.load();
 
   return backend;
 }
@@ -203,6 +224,18 @@ if (backend.name === "file") {
   setInterval(() => backend.persist(), PERSIST_INTERVAL_MS).unref();
 }
 
+function takeSlot(records, now, windowMs, max) {
+  if (records == null) {
+    return { limited: true, reason: "store_unavailable", records: null };
+  }
+  const fresh = records.filter((ts) => now - ts < windowMs);
+  if (fresh.length >= max) {
+    return { limited: true, reason: "limit", records: fresh };
+  }
+  fresh.push(now);
+  return { limited: false, reason: "ok", records: fresh };
+}
+
 function createRateLimiter({ windowMs, max, keyPrefix = "" }) {
   if (isRateLimitDisabled()) {
     return function isRateLimited() {
@@ -214,15 +247,12 @@ function createRateLimiter({ windowMs, max, keyPrefix = "" }) {
     const { getClientIp } = require("./security");
     const key = `${keyPrefix}${options.key || getClientIp(req)}`;
     const now = Date.now();
-    const records = backend.get(key).filter((ts) => now - ts < windowMs);
-    if (records.length >= max) {
-      backend.set(key, records);
-      return true;
+    const slot = takeSlot(backend.get(key), now, windowMs, max);
+    if (slot.records) {
+      backend.set(key, slot.records);
+      if (backend.name === "file" || backend.persists) backend.persist();
     }
-    records.push(now);
-    backend.set(key, records);
-    if (backend.name === "file") backend.persist();
-    return false;
+    return slot.limited;
   };
 }
 
@@ -234,12 +264,14 @@ function getStoreInfo() {
     bucketCount: backend.size(),
     persistFile: backend.name === "file" ? persistFile : null,
     fallbackFrom: backend.fallbackFrom || null,
+    live: false,
+    restartRisk: backend.name === "memory" ? "MEMORY_RESETS_ON_RESTART" : "FILE_PERSISTED",
     note:
       backend.name === "redis"
-        ? "Upstash Redis REST backend"
+        ? "Redis mirror is not a live integration. Limits are enforced from the local file."
         : backend.name === "file"
           ? "Buckets persist across restarts via rate-limit-buckets.json"
-          : "In-memory only — resets on restart. Set BUZZARD_RATE_LIMIT_STORE=file",
+          : "In-memory only — counters reset when the API process restarts. Set BUZZARD_RATE_LIMIT_STORE=file",
   };
   if (backend.name === "redis" && backend.getHealth) {
     info.redisHealth = backend.getHealth();
@@ -260,4 +292,5 @@ module.exports = {
   resetBackendForTests,
   resolveBackend,
   isRateLimitDisabled,
+  takeSlot,
 };

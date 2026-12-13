@@ -102,15 +102,20 @@ function interpolate(template, vars) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => String(vars[key] ?? ""));
 }
 
+const UI_LOCALES = new Set([
+  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "hr", "hu", "it",
+  "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
+]);
+const extraNotifications = require("./notification-locale-templates.json");
+
 function resolveLocale(locale) {
-  const supported = new Set(["de", "en", "tr", "ar"]);
-  return supported.has(locale) ? locale : "de";
+  return UI_LOCALES.has(locale) ? locale : "de";
 }
 
 function renderTemplate(eventType, locale, payload) {
   const lang = resolveLocale(locale);
-  const tpl = TEMPLATES[eventType]?.[lang] || TEMPLATES[eventType]?.de;
-  if (!tpl) return { subject: eventType, body: JSON.stringify(payload) };
+  const tpl = TEMPLATES[eventType]?.[lang] || extraNotifications[lang]?.[eventType];
+  if (!tpl) return { subject: "…", body: "" };
   return {
     subject: interpolate(tpl.subject, payload),
     body: interpolate(tpl.body, payload),

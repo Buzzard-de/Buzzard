@@ -3,38 +3,22 @@ const path = require('path');
 const { requireAuth } = require('../lib/auth');
 const { requirePermission } = require('../lib/rbac');
 
+const { createRateLimiter } = require('../lib/rateLimitStore');
+
 const dataDir = path.join(__dirname, '..', 'data');
-const submissionsFile = path.join(dataDir, 'submissions.json');
-const requestLog = new Map();
+function submissionsPath() {
+  return process.env.CONTACT_SUBMISSIONS_PATH || path.join(dataDir, 'submissions.json');
+}
 const WINDOW_MS = 5 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
+const MIN_FILL_MS = 1500;
+const contactRateLimit = createRateLimiter({ windowMs: WINDOW_MS, max: MAX_REQUESTS_PER_WINDOW, keyPrefix: 'contact:' });
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 3000;
 
-function cleanupRequestLog(now) {
-  for (const [ip, records] of requestLog.entries()) {
-    const recent = records.filter(ts => now - ts < WINDOW_MS);
-    if (recent.length === 0) {
-      requestLog.delete(ip);
-    } else {
-      requestLog.set(ip, recent);
-    }
-  }
-}
-
 function isRateLimited(ip) {
-  const now = Date.now();
-  cleanupRequestLog(now);
-  const records = requestLog.get(ip) || [];
-  const recent = records.filter(ts => now - ts < WINDOW_MS);
-  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
-    requestLog.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  requestLog.set(ip, recent);
-  return false;
+  return contactRateLimit({ headers: { 'x-forwarded-for': ip }, socket: {} });
 }
 
 function normalizeText(value) {
@@ -52,11 +36,11 @@ function ensureDataDirectory() {
 }
 
 function readSubmissions() {
-  if (!fs.existsSync(submissionsFile)) {
+  if (!fs.existsSync(submissionsPath())) {
     return [];
   }
   try {
-    const content = fs.readFileSync(submissionsFile, 'utf8');
+    const content = fs.readFileSync(submissionsPath(), 'utf8');
     return JSON.parse(content || '[]');
   } catch (err) {
     console.error('Error reading submissions file:', err);
@@ -66,7 +50,7 @@ function readSubmissions() {
 
 function writeSubmissions(submissions) {
   try {
-    fs.writeFileSync(submissionsFile, JSON.stringify(submissions, null, 2), 'utf8');
+    fs.writeFileSync(submissionsPath(), JSON.stringify(submissions, null, 2), 'utf8');
   } catch (err) {
     console.error('Error writing submissions file:', err);
   }
@@ -87,9 +71,12 @@ module.exports = {
         return res.json({ message: 'Vielen Dank — Ihre Nachricht wurde erfolgreich empfangen.' });
       }
 
-      const startedAt = Number(req.body?._formStarted || 0);
-      if (startedAt > 0 && Date.now() - startedAt < 3000) {
-        return res.status(400).json({ message: 'Bitte Formular kurz ausfüllen und erneut senden.' });
+      const startedAt = Number(req.body?._formStarted);
+      if (!Number.isFinite(startedAt) || startedAt <= 0 || startedAt > Date.now() + 5000) {
+        return res.status(400).json({ message: 'Bitte Formular kurz ausfüllen und erneut senden.', code: 'time_trap' });
+      }
+      if (Date.now() - startedAt < MIN_FILL_MS) {
+        return res.status(400).json({ message: 'Bitte Formular kurz ausfüllen und erneut senden.', code: 'time_trap' });
       }
 
       const name = normalizeText(req.body && req.body.name);

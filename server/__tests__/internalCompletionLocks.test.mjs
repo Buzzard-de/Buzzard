@@ -113,7 +113,8 @@ describe("internal completion locks", () => {
     expect(requestStockBuy({ humanApproved: false }).result.purchased).toBe(false);
     expect(requestStockBuy({ humanApproved: true }).result.purchased).toBe(false);
     const translations = fs.readFileSync(path.join(root, "lib/i18n/translations.ts"), "utf8");
-    expect(translations).toContain("return key;");
+    expect(translations).not.toContain("return key;");
+    expect(translations).toContain('return "\\u2026"');
     expect(translations).not.toContain("catalogs.de");
     expect(translations).not.toContain("catalogs.en");
   });

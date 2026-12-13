@@ -4,6 +4,8 @@ const VIEWPORTS = {
   desktop1280: { width: 1280, height: 720 },
   desktop1440: { width: 1440, height: 900 },
   desktop1920: { width: 1920, height: 1080 },
+  desktop1024: { width: 1024, height: 768 },
+  mobile430: { width: 430, height: 932 },
   mobile320: { width: 320, height: 844 },
   mobile360: { width: 360, height: 800 },
   mobile375: { width: 375, height: 812 },
@@ -33,7 +35,7 @@ export default defineConfig({
     },
     {
       name: "chromium-desktop",
-      testMatch: /customer-journey|admin\.spec\.ts/,
+      testMatch: /customer-journey|admin\.spec|gap-closure\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], viewport: VIEWPORTS.desktop1280 },
     },
     {
@@ -51,7 +53,7 @@ export default defineConfig({
     ? undefined
     : {
         command: "node scripts/e2e-webserver.mjs",
-        url: "http://localhost:3000",
+        url: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000",
         reuseExistingServer: true,
         timeout: 180_000,
       },

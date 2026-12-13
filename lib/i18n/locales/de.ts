@@ -816,6 +816,17 @@ export const catalog: TranslationTree = {
     demoVehicles: "Demo-Fahrzeuge für die TecDoc-Kompatibilität und eine spätere Fahrzeugwahl im Shop.",
     wmsLead: "Mehrere Lager, Lagerplätze, Bestände, Reservierungen und Bewegungen (SQLite).",
   },
+  country: {
+    DE: "Deutschland",
+    AT: "Österreich",
+    CH: "Schweiz",
+    NL: "Niederlande",
+    BE: "Belgien",
+    FR: "Frankreich",
+    IT: "Italien",
+    PL: "Polen",
+    TR: "Türkei",
+  },
   ai: {
     chat: {
       open: "KI-Assistent",
@@ -829,5 +840,10 @@ export const catalog: TranslationTree = {
       error: "Der Assistent ist gerade nicht erreichbar.",
       disclaimer: "Ich bin ein KI-Assistent und gebe nur verifizierte Shop-Daten weiter.",
     },
+  },
+  storefrontBanner: {
+    strong: "Katalogmodus:",
+    body: "Einige Funktionen (Bewertungen, Konto-Sync) werden aktiv, sobald unser Backend online ist. Produkte und Navigation funktionieren weiterhin.",
+    dismiss: "Hinweis schließen",
   },
 };

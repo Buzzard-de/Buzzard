@@ -76,6 +76,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((next: BuzzardLocale, manual = true) => {
     setLocaleState(next);
     persistLocale(next, manual);
+    document.documentElement.lang = next;
+    document.documentElement.dir = isRtlLocale(next) ? "rtl" : "ltr";
     if (manual) syncAccountLanguage(next);
   }, []);
 

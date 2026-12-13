@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { fetchApiHealth, type ApiHealthState } from "@/lib/api/health";
 import { isApiConfigured } from "@/lib/api/config";
+import { useLocale } from "@/lib/i18n/context";
 
 const DISMISS_KEY = "buzzard_storefront_api_banner_dismissed";
 
 export default function StorefrontApiBanner() {
+  const { t } = useLocale();
   const [state, setState] = useState<ApiHealthState>("checking");
   const [dismissed, setDismissed] = useState(false);
 
@@ -50,10 +52,9 @@ export default function StorefrontApiBanner() {
   return (
     <div className="storefront-api-banner" role="status">
       <p>
-        <strong>Katalogmodus:</strong> Einige Funktionen (Bewertungen, Konto-Sync) werden aktiv, sobald
-        unser Backend online ist. Produkte und Navigation funktionieren weiterhin.
+        <strong>{t("storefrontBanner.strong")}</strong> {t("storefrontBanner.body")}
       </p>
-      <button type="button" className="storefront-api-banner-dismiss" onClick={dismiss} aria-label="Hinweis schließen">
+      <button type="button" className="storefront-api-banner-dismiss" onClick={dismiss} aria-label={t("storefrontBanner.dismiss")}>
         ×
       </button>
     </div>

@@ -3,6 +3,7 @@ import { collectDescendantIds, isCategoryInScope, getCategoryById } from "@/lib/
 import { getCategoryLabel } from "@/lib/categories/i18n";
 import type { BuzzardLocale } from "@/lib/i18n/types";
 import { sanitizeSearchQuery } from "@/lib/security";
+import { textMatchesQuery } from "./searchText";
 import { productCatalog } from "./source";
 import type {
   BuzzardProduct,
@@ -176,15 +177,17 @@ export function filterProducts(
   if (query) {
     const q = sanitizeSearchQuery(query).toLowerCase();
     if (!q) return result;
-    result = result.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
-        p.eanGtin.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
-        getCategoryLabelForProduct(p).toLowerCase().includes(q) ||
-        Object.values(p.attributes).some((value) => value.toLowerCase().includes(q))
-    );
+    result = result.filter((p) => {
+      const haystack = [
+        p.name,
+        p.sku,
+        p.eanGtin,
+        p.brand,
+        getCategoryLabelForProduct(p),
+        ...Object.values(p.attributes),
+      ].join(" ");
+      return textMatchesQuery(haystack, q);
+    });
   }
 
   return result;

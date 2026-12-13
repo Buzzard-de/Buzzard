@@ -26,8 +26,6 @@ import {
   loadLocalizedCatalogProducts,
   mergeLocalizedProducts,
 } from "@/lib/localizationFeeds/runtime";
-import { fetchCompatibleSkusForVehicle } from "@/lib/supplierHub/client";
-import { isVehicleApiEnabled } from "@/lib/api/config";
 import { useMarket } from "@/lib/market/context";
 import { normalizeVin, sanitizeSearchQuery } from "@/lib/security";
 import { showPrices } from "@/lib/shop/mode";
@@ -65,7 +63,6 @@ export default function ProductList({ categorySlug }: ProductListProps) {
   const [addedId, setAddedId] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<"grid" | "list">("list");
   const [catalogProducts, setCatalogProducts] = useState<PublicProduct[]>([]);
-  const [compatibleSkus, setCompatibleSkus] = useState<string[] | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(
     isPimStorefrontEnabled() || isLiveLocalizationEnabled() || isLiveCatalogEnabled()
   );
@@ -143,26 +140,6 @@ export default function ProductList({ categorySlug }: ProductListProps) {
     };
   }, [query, kategorieSlug, vehicle?.vehicleId, locale, countryCode, currency, page, sort]);
 
-  useEffect(() => {
-    if (!vehicle?.vehicleId || !isVehicleApiEnabled()) {
-      setCompatibleSkus(null);
-      return;
-    }
-
-    let cancelled = false;
-    fetchCompatibleSkusForVehicle(vehicle.vehicleId)
-      .then((skus) => {
-        if (!cancelled) setCompatibleSkus(skus);
-      })
-      .catch(() => {
-        if (!cancelled) setCompatibleSkus(null);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [vehicle?.vehicleId]);
-
   const allProducts = useMemo(() => {
     const staticItems = getAllProducts();
     if (isPimStorefrontEnabled() && pimResult?.items.length) {
@@ -178,25 +155,22 @@ export default function ProductList({ categorySlug }: ProductListProps) {
   }, [catalogProducts, pimResult]);
 
   const result = useMemo(() => {
-    if (isPimStorefrontEnabled() && pimResult) {
+    if (isPimStorefrontEnabled() && pimResult && (pimResult.items.length > 0 || pimResult.total > 0)) {
+      const localMatches = query ? filterProducts(getAllProducts(), filter, query, kategorie) : [];
+      const seen = new Set(pimResult.items.map((item) => item.sku));
+      const extras = page === 1 ? localMatches.filter((item) => !seen.has(item.sku)) : [];
       return {
-        items: pimResult.items,
-        total: pimResult.total,
+        items: [...pimResult.items, ...extras],
+        total: pimResult.total + extras.length,
         page,
-        totalPages: pimResult.totalPages,
+        totalPages: Math.max(pimResult.totalPages, extras.length > 0 ? 1 : 0),
       };
     }
 
-    let filtered = filterProducts(allProducts, filter, query, kategorie);
-
-    if (vehicle?.vehicleId && compatibleSkus && compatibleSkus.length > 0) {
-      const skuSet = new Set(compatibleSkus);
-      filtered = filtered.filter((product) => skuSet.has(product.sku));
-    }
-
+    const filtered = filterProducts(allProducts, filter, query, kategorie);
     const sorted = sortProducts(filtered, sort);
     return paginateProducts(sorted, page, PAGE_SIZE);
-  }, [allProducts, filter, sort, query, kategorie, page, vehicle?.vehicleId, compatibleSkus, pimResult]);
+  }, [allProducts, filter, sort, query, kategorie, page, pimResult]);
 
   function pageHref(nextPage: number) {
     const params = new URLSearchParams(searchParams.toString());
@@ -237,9 +211,6 @@ export default function ProductList({ categorySlug }: ProductListProps) {
             <span>
               VIN: <strong>{vin}</strong>
             </span>
-          )}
-          {vehicle?.vehicleId && compatibleSkus && compatibleSkus.length > 0 && (
-            <span>TecDoc-Filter: {compatibleSkus.length} passende SKU(s)</span>
           )}
         </div>
       )}

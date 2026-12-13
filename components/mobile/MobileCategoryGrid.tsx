@@ -4,7 +4,7 @@ import Link from "next/link";
 import CategoryIcon from "@/components/CategoryIcon";
 import {
   categoryHref,
-  formatMenuLabel,
+  getCategoryLabel,
   getMainCategoryIcon,
 } from "@/lib/categories";
 import { getHomeCategoryList } from "@/lib/home/homepageContent";
@@ -34,7 +34,7 @@ export default function MobileCategoryGrid() {
             >
               <CategoryIcon name={getMainCategoryIcon(cat.id)} size={28} />
             </span>
-            <span className="buzzard-mobile-category-card-label">{formatMenuLabel(cat, locale)}</span>
+            <span className="buzzard-mobile-category-card-label">{getCategoryLabel(cat, locale)}</span>
           </Link>
         ))}
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/lib/i18n/context";
 import ProductSvg from "./ProductSvg";
 
 interface ProductGalleryProps {
@@ -10,6 +11,7 @@ interface ProductGalleryProps {
 }
 
 export default function ProductGallery({ images, imageKey, name }: ProductGalleryProps) {
+  const { t } = useLocale();
   const slides = images.length > 0 ? images : [];
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
@@ -17,8 +19,9 @@ export default function ProductGallery({ images, imageKey, name }: ProductGaller
   if (slides.length === 0) {
     return (
       <div className="product-gallery">
-        <div className="product-gallery-main">
+        <div className="product-gallery-main product-gallery-placeholder" role="img" aria-label={t("product.imagePlaceholder")}>
           <ProductSvg imageKey={imageKey ?? "oel"} />
+          <p className="product-image-placeholder">{t("product.imagePlaceholder")}</p>
         </div>
       </div>
     );

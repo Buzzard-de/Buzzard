@@ -37,7 +37,20 @@ export function hasManualLocaleOverride(): boolean {
   }
 }
 
+const ROUTING_PREFIX = /^\/(de|en|tr|ar)(\/|$)/;
+
+export function localeFromPathname(pathname: string): BuzzardLocale | null {
+  const match = pathname.match(ROUTING_PREFIX);
+  if (!match) return null;
+  const code = match[1] as BuzzardLocale;
+  return SUPPORTED_LOCALES.includes(code) ? code : null;
+}
+
 export function detectLocale(): BuzzardLocale {
+  if (typeof window !== "undefined") {
+    const fromPath = localeFromPathname(window.location.pathname);
+    if (fromPath) return fromPath;
+  }
   if (hasManualLocaleOverride()) {
     return readStoredLocale() ?? "de";
   }

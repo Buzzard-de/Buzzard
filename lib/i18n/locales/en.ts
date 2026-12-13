@@ -10,7 +10,7 @@ export const catalog: TranslationTree = {
     catalogSupport: "Advice & contact available",
   },
   header: {
-    searchPlaceholder: "Products, brands, categories, part numbers, ...",
+    searchPlaceholder: "Products, brands, categories…",
     account: "My Account",
     login: "Sign in",
     wishlist: "Wishlist",
@@ -537,6 +537,9 @@ export const catalog: TranslationTree = {
       out_of_stock: "Out of stock",
       preorder: "Pre-order",
     },
+    catalogStockNote: "Catalog item. No confirmed live stock.",
+    imagePlaceholder: "Placeholder — no product photo",
+    tecdocNotLive: "TecDoc is not connected. This is not a live check.",
   },
   wishlistPage: {
     title: "Wishlist",

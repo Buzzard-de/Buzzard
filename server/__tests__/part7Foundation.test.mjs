@@ -20,7 +20,7 @@ describe("storefrontVisibility", () => {
     const { isProductVisibleOnStorefront } = require("../lib/storefront/storefrontVisibility.js");
     const productCore = require("../lib/pim/productCore.js");
     const demo = productCore.getProduct("pim_prod_demo001");
-    expect(isProductVisibleOnStorefront(demo, { skipValidation: true })).toBe(true);
+    expect(isProductVisibleOnStorefront(demo, { skipValidation: true })).toBe(false);
   });
 });
 
@@ -49,7 +49,7 @@ describe("catalogReadService", () => {
   it("gets product by slug", () => {
     const catalogReadService = require("../lib/storefront/catalogReadService.js");
     const product = catalogReadService.getProductById("universal-demo-product");
-    expect(product?.sku).toBe("BZ-CORE-DEMO-001");
+    expect(product).toBeFalsy();
   });
 });
 

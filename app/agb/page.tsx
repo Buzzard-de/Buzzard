@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPageShell, catalogModeNotice } from "@/components/LegalPageShell";
+import { CatalogModeNotice, LegalPageShell } from "@/components/LegalPageShell";
 import CompanyAddress from "@/components/CompanyAddress";
 import { COMPANY_LEGAL_NAME } from "@/lib/site/company";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from "@/lib/site/contact";
@@ -18,7 +18,7 @@ export default function AgbPage() {
       breadcrumb="AGB"
       binding
     >
-      {catalogModeNotice()}
+      <CatalogModeNotice />
 
       <section>
         <h2>§ 1 Geltungsbereich</h2>

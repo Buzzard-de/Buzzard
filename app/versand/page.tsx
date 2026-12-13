@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPageShell, catalogModeNotice } from "@/components/LegalPageShell";
+import { CatalogModeNotice, LegalPageShell } from "@/components/LegalPageShell";
 import { CONTACT_EMAIL } from "@/lib/site/contact";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function VersandPage() {
       breadcrumb="Versand"
       binding
     >
-      {catalogModeNotice()}
+      <CatalogModeNotice />
 
       <section>
         <h2>Aktueller Status</h2>

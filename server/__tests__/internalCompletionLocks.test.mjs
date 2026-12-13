@@ -10,7 +10,8 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const { calculateTaxSync, carriers } = require("../lib/commercialIntegrations.js");
 const { submitAuthorityRequest, assessEuTransfer } = require("../lib/compliance/authorityRequest.js");
-const { backupDatabase, integrityCheck } = require("../lib/persistence/sqliteOnlineBackup.js");
+const { backupDatabase, restoreDatabase, pruneBackups, integrityCheck } = require("../lib/persistence/sqliteOnlineBackup.js");
+const { requestStockBuy } = require("../lib/commerce/stockBuyGate.js");
 
 describe("internal completion locks", () => {
   it("quotes all 27 EU standard rates as unverified and blocks an unknown country", () => {
@@ -78,16 +79,43 @@ describe("internal completion locks", () => {
 
     const saved = backupDatabase(source, copy);
     expect(saved.method).toBe("sqlite3.Connection.backup");
-    expect(integrityCheck(copy)).toBe("ok");
+    expect(saved.walIncluded).toBe(true);
+    expect(saved.integrity).toBe("ok");
+    expect(saved.sha256).toMatch(/^[a-f0-9]{64}$/);
+    const restoredPath = path.join(dir, "second", "sample.sqlite");
+    const restored = restoreDatabase(copy, restoredPath);
+    expect(restored.sourceRewritten).toBe(false);
+    expect(restored.integrity).toBe("ok");
+    expect(integrityCheck(restoredPath)).toBe("ok");
     const count = spawnSync(
       "python3",
-      ["-c", "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select count(*) from items').fetchone()[0]); c.close()", copy],
+      ["-c", "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select count(*) from items').fetchone()[0]); c.close()", restoredPath],
       { encoding: "utf8" }
     );
     expect(count.stdout.trim()).toBe("1");
     expect(() => backupDatabase("/var/data/buzzard.db", copy)).toThrow(/live service database/);
     expect(() => backupDatabase("/tmp/buzzard_orchestrator.db", copy)).toThrow(/live service database/);
     expect(() => backupDatabase("/tmp/buzzard_guardian.sqlite3", copy)).toThrow(/live service database/);
+    expect(() => restoreDatabase(copy, "/var/data/buzzard.db")).toThrow(/live service database/);
+    expect(() => pruneBackups("/tmp/guardian_backups")).toThrow(/live backup directory/);
+
+    const pile = path.join(dir, "pile");
+    fs.mkdirSync(pile);
+    for (const name of ["a.sqlite", "b.sqlite", "c.sqlite", "d.sqlite"]) {
+      fs.writeFileSync(path.join(pile, name), name);
+    }
+    const pruned = pruneBackups(pile, { keep: 2 });
+    expect(pruned.kept).toHaveLength(2);
+    expect(pruned.removed).toHaveLength(2);
+  });
+
+  it("does not let an assistant buy stock or fall back to another language", () => {
+    expect(requestStockBuy({ humanApproved: false }).result.purchased).toBe(false);
+    expect(requestStockBuy({ humanApproved: true }).result.purchased).toBe(false);
+    const translations = fs.readFileSync(path.join(root, "lib/i18n/translations.ts"), "utf8");
+    expect(translations).toContain("return key;");
+    expect(translations).not.toContain("catalogs.de");
+    expect(translations).not.toContain("catalogs.en");
   });
 
   it("hides production reset tokens and keeps payment sessions behind the sales lock", () => {

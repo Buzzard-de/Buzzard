@@ -166,6 +166,19 @@ const payments = {
   }),
 };
 
+const hermesCarrier = async ({ orderNumber, countryCode, weightKg, address }) => ({
+  provider: "Hermes",
+  status: process.env.HERMES_API_KEY ? "configured" : "adapter_ready",
+  orderNumber,
+  countryCode,
+  weightKg,
+  address,
+  trackingNumber: null,
+  labelUrl: null,
+  live: false,
+  labelPurchased: false,
+});
+
 const carriers = {
   dhl: async ({ orderNumber, countryCode, weightKg, address }) => ({
     provider: "DHL",
@@ -208,7 +221,23 @@ const carriers = {
     trackingNumber: null,
     labelUrl: null,
   }),
+  hermes: hermesCarrier,
 };
+
+const { calculateTax: calculateFoundationTax } = require("./commerce/taxProvider");
+
+function unknownTaxQuote(countryCode) {
+  return {
+    countryCode: String(countryCode || "").trim().toUpperCase(),
+    rate: null,
+    tax: null,
+    blocked: true,
+    status: "tax_rate_unknown",
+    legalStatus: "NEEDS_LEGAL_REVIEW",
+    chargeable: false,
+    source: "placeholder",
+  };
+}
 
 async function calculateTax({ countryCode, netAmount, shipping = 0 }) {
   return calculateTaxSync(countryCode, netAmount, shipping);
@@ -217,31 +246,30 @@ async function calculateTax({ countryCode, netAmount, shipping = 0 }) {
 function calculateTaxSync(countryCode, netAmount, shipping = 0) {
   if (process.env.TAX_PROVIDER_API_KEY && process.env.TAX_PROVIDER_URL) {
     return {
-      countryCode,
-      rate: null,
-      tax: null,
+      ...unknownTaxQuote(countryCode),
       source: "provider_required",
       status: "tax_provider_configured",
     };
   }
 
-  const indicativeRates = {
-    DE: 0.19,
-    FR: 0.2,
-    NL: 0.21,
-    PL: 0.23,
-    ES: 0.21,
-    IT: 0.22,
-    GB: 0.2,
-    CH: 0.081,
-    TR: 0.2,
-  };
-  const rate = indicativeRates[countryCode] ?? 0.19;
-  const taxable = Number(netAmount || 0) + Number(shipping || 0);
+  const code = String(countryCode || "").trim();
+  if (!code) return unknownTaxQuote(countryCode);
+
+  const quote = calculateFoundationTax({
+    country: code,
+    subtotal: Number(netAmount || 0) + Number(shipping || 0),
+    discount: 0,
+  });
+  if (!quote.ok) return unknownTaxQuote(code);
+
   return {
-    countryCode,
-    rate,
-    tax: Number((taxable * rate).toFixed(2)),
+    countryCode: quote.country,
+    rate: Number((quote.rate / 100).toFixed(5)),
+    tax: quote.tax,
+    blocked: false,
+    legalStatus: "NEEDS_LEGAL_REVIEW",
+    chargeable: false,
+    vatRateVerified: false,
     source: "placeholder",
   };
 }
@@ -303,6 +331,7 @@ function getIntegrationStatus() {
       dpd: Boolean(process.env.DPD_API_KEY),
       gls: Boolean(process.env.GLS_API_KEY),
       ups: Boolean(process.env.UPS_CLIENT_ID && process.env.UPS_CLIENT_SECRET),
+      hermes: Boolean(process.env.HERMES_API_KEY),
     },
     tax: Boolean(process.env.TAX_PROVIDER_API_KEY),
     fx: Boolean(process.env.FX_PROVIDER_URL),

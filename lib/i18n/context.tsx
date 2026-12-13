@@ -55,6 +55,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       if (!getAccountToken()) return;
       fetchAccountMe()
         .then((me) => {
+          if (hasManualLocaleOverride()) return;
           const lang = me.preferences?.language as BuzzardLocale | undefined;
           if (lang && SUPPORTED_LOCALES.includes(lang)) {
             setLocaleState(lang);

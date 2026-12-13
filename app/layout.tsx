@@ -79,6 +79,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <meta httpEquiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
         )}
         <meta name="format-detection" content="telephone=no" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var m=location.pathname.match(/^\\/(ar|de|en|tr)(\\/|$)/);var l=m?m[1]:'de';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();",
+          }}
+        />
       </head>
       <body>
         <ShopProviders>

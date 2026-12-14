@@ -46,4 +46,44 @@ function writeDayRecord({ home, fileName = "day-record.md", now = Date.now(), cl
   return { ok: true, day, path: gate.path, repeated: lines[5], catalogWrite: false };
 }
 
-module.exports = { programDay, writeDayRecord, DAY_MS };
+function writeProgramStatus({ home, now = Date.now(), readiness = null, heartbeat = null, service = null }) {
+  const gate = assertTestPath(path.join(home, "program-status.json"));
+  if (!gate.ok) return { ok: false, code: gate.code, catalogWrite: false };
+  const permanent = path.resolve(__dirname, "../records/program-status.json");
+  if (gate.path === permanent) return { ok: false, code: "PERMANENT_STATUS_UNCHANGED", catalogWrite: false };
+  const clock = JSON.parse(fs.readFileSync(path.join(home, "clock.json"), "utf8"));
+  const planState = JSON.parse(fs.readFileSync(path.join(home, "plan-state.json"), "utf8"));
+  const items = Array.isArray(planState.items) ? planState.items : [];
+  const done = items.filter((item) => item.state === "COMPLETED");
+  const failed = items.filter((item) => item.state === "FAILED");
+  const body = {
+    recordedAt: new Date(now).toISOString(),
+    programDay: programDay(now, clock.startedAt),
+    deadlineAt: clock.deadlineAt,
+    summary: {
+      entries: items.length,
+      done: done.length,
+      failed: failed.length,
+      open: items.length - done.length - failed.length,
+      weightsInstalled: clock.weightsInstalled === true,
+      liveTranslation: false,
+      productionCatalogArmed: false,
+      commercialExecution: "BLOCKED",
+      blockedGates: 4,
+      catalogWrite: false,
+    },
+    plan: items.map((item) => ({ planId: item.planId, state: item.state, code: item.code || null })),
+    translationGate: {
+      planId: "d8-translation-gate",
+      code: failed.find((item) => item.planId === "d8-translation-gate")?.code || null,
+      readiness: readiness || null,
+    },
+    runner: heartbeat ? { pid: heartbeat.pid, phase: heartbeat.phase, at: heartbeat.at } : null,
+    watchdog: service ? { pid: service.pid, phase: service.phase, attached: service.attached === true, spawned: service.spawned === true } : null,
+  };
+  fs.mkdirSync(path.dirname(gate.path), { recursive: true });
+  fs.writeFileSync(gate.path, `${JSON.stringify(body, null, 2)}\n`);
+  return { ok: true, path: gate.path, code: body.translationGate.code, catalogWrite: false };
+}
+
+module.exports = { programDay, writeDayRecord, writeProgramStatus, DAY_MS };

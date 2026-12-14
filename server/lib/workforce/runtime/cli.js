@@ -3,13 +3,27 @@
 const fs = require("fs");
 const path = require("path");
 const { createRunner, runnerExitCode } = require("./runner");
-const { superviseUntil } = require("./watchdog");
+const { superviseUntil, attachWatch } = require("./watchdog");
 const { PROGRAM_DEADLINE } = require("./policy");
 
 const command = process.argv[2];
 const home = process.argv[3];
 
-if (command === "supervise") {
+if (command === "watch") {
+  if (!home) {
+    process.stderr.write("usage: node cli.js watch <home>\n");
+    process.exit(2);
+  }
+  const plan = JSON.parse(fs.readFileSync(path.join(home, "plan.json"), "utf8"));
+  const deadlineAt = Date.parse(plan.program?.deadlineAt || PROGRAM_DEADLINE);
+  attachWatch({ home, deadlineAt, pollMs: 5000 }).then((result) => {
+    process.stdout.write(`${JSON.stringify({ code: result.code, spawned: result.spawned === true, beats: result.beats || 0 })}\n`);
+    process.exit(result.ok ? 0 : 1);
+  }).catch((error) => {
+    process.stderr.write(`${error && error.stack ? error.stack : String(error)}\n`);
+    process.exit(1);
+  });
+} else if (command === "supervise") {
   if (!home) {
     process.stderr.write("usage: node cli.js supervise <home>\n");
     process.exit(2);

@@ -220,6 +220,19 @@ function mediaBlock(cssText, header) {
   return "";
 }
 
+function phoneContract(cssText) {
+  const body = mediaBlock(cssText, "@media (max-width: 480px)");
+  const required = [".home-page", ".cart-page", ".checkout-page", ".products-grid"];
+  const missing = required.filter((selector) => !body.includes(selector));
+  return {
+    ok: missing.length === 0,
+    code: missing.length ? "PHONE_LAYOUT_GAP" : "PHONE_LAYOUT_READY",
+    missing,
+    livePublish: false,
+    ...LOCKS,
+  };
+}
+
 function tabletContract(cssText) {
   const body = mediaBlock(cssText, "@media (min-width: 769px) and (max-width: 1024px)");
   const required = [".home-page", ".cart-page", ".checkout-page", ".search-wrap", ".products-grid"];
@@ -277,6 +290,7 @@ module.exports = {
   draftProductCopy,
   detectAnomaly,
   tabletContract,
+  phoneContract,
   guardApprovedTranslation,
   nextTasks,
 };

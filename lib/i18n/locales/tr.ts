@@ -430,7 +430,7 @@ export const catalog: TranslationTree = {
     imprint: "Künye",
     privacy: "Gizlilik",
     contact: "İletişim",
-    copyright: "© 2026 Buzzard. Tüm hakları saklıdır.",
+    copyright: "© 2026 Buzzard24. Tüm hakları saklıdır.",
   },
   language: {
     label: "Dil seçin",
@@ -501,11 +501,11 @@ export const catalog: TranslationTree = {
     acceptAll: "Tümünü kabul et",
   },
   seo: {
-    siteTitle: "Buzzard – Online Mağaza | Ürün satın alın",
+    siteTitle: "Buzzard24 – Katalog ve araç parçaları",
     siteDescription:
-      "Buzzard – Tekstil, kozmetik, temizlik, okul malzemeleri ve daha fazlasında 1.000.000+ ürün. 79 € üzeri ücretsiz kargo.",
-    ogTitle: "Buzzard – Online Mağaza",
-    ogDescription: "1.000.000+ ürün. 79 € üzeri ücretsiz kargo, 1–3 iş günü teslimat.",
+      "Buzzard24 – otomotiv, tekstil, elektronik ve diğer kategoriler için çevrimiçi katalog. Telefon ve e-posta ile danışma.",
+    ogTitle: "Buzzard24 – Çevrimiçi katalog",
+    ogDescription: "buzzard24.de — Ürünleri keşfedin, kategorilere göz atın, danışma isteyin.",
   },
   product: {
     products: "Ürünler",
@@ -561,6 +561,12 @@ export const catalog: TranslationTree = {
     errorRateLimit: "Lütfen tekrar göndermeden önce bir dakika bekleyin.",
     errorTooFast: "Lütfen formu kısa süre doldurup tekrar deneyin.",
     altEmail: "Alternatif olarak doğrudan e-posta:",
+  },
+  errors: {
+    pageTitle: "Sayfa bulunamadı",
+    pageText: "İstenen sayfa yok veya taşındı.",
+    backHome: "Ana sayfaya dön",
+    viewProducts: "Ürünleri gör",
   },
   country: {
     DE: "Almanya",

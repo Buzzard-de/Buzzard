@@ -5,6 +5,7 @@
  */
 const crypto = require("crypto");
 const { mapSupplierProduct } = require("./supplierMappingService");
+const { validateCoreIntake } = require("../productValidator");
 
 const COMMON_FEED_FIELDS = Object.freeze([
   "supplierSku",
@@ -116,6 +117,34 @@ function importSupplierFeed({ supplierId, format = null, records = [], knownFing
       return;
     }
 
+    const intake = validateCoreIntake({
+      sku: identity.sku || normalized.supplier_sku || `feed-${index + 1}`,
+      name: normalized.name,
+      brand: normalized.brand || undefined,
+      description: normalized.description || undefined,
+      ean: normalized.ean_gtin || undefined,
+      price: normalized.supplier_price || undefined,
+      currency: normalized.currency || undefined,
+      stock: normalized.stock == null ? undefined : normalized.stock,
+      category_id: normalized.buzzard_category || undefined,
+    });
+    if (!intake.ok) {
+      const row = {
+        ...base,
+        code: intake.errors[0],
+        findings: intake.errors.map((code) => ({ code, field: "product" })),
+        catalog: null,
+      };
+      rejected.push(row);
+      processed.push({
+        ...base,
+        mapping: { status: mapping.status, findings: row.findings, code: row.code },
+        duplicate: { flagged: false, matchType: null, merged: false },
+        pimStaging: { status: "BLOCKED", reason: "validation", pimWrite: false },
+      });
+      return;
+    }
+
     if (!mapping.ok) {
       const row = {
         ...base,
@@ -133,7 +162,7 @@ function importSupplierFeed({ supplierId, format = null, records = [], knownFing
       return;
     }
 
-    const row = { ...base, catalog: mapping.catalog };
+    const row = { ...base, catalog: mapping.catalog, intakeWarnings: intake.warnings };
     catalog.push(row);
     processed.push({
       ...base,

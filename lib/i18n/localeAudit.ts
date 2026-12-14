@@ -114,3 +114,35 @@ export function auditLocales(): {
     humanReviewedStrings: 0,
   };
 }
+
+export function localeQualityReport() {
+  const audit = auditLocales();
+  const de = flatten(catalogs.de);
+  return {
+    listed: audit.listed,
+    fallback: audit.fallback,
+    complete: false as const,
+    humanReviewedStrings: 0,
+    machineTranslationAccepted: false as const,
+    keyCompleteAll: audit.keyCompleteAll,
+    missingStrings: audit.missingStrings,
+    mixedLanguageStrings: audit.mixedLanguageStrings,
+    machineGeneratedStrings: audit.machineGeneratedStrings,
+    nativeStrings: audit.nativeStrings,
+    rows: audit.rows.map((row) => ({
+      locale: row.locale,
+      nativeKeys: row.nativeKeys.length,
+      machineKeys: row.machineGeneratedKeys.length,
+      mixedKeys: row.mixedLanguageKeys.length,
+      missingKeys: row.missingKeys.length,
+      emptyKeys: row.emptyKeys.length,
+      placeholderMismatches: row.placeholderMismatches.length,
+      extraKeys: row.extraKeys.length,
+      humanReviewed: false as const,
+      complete: false as const,
+      mixedSamples: row.mixedLanguageKeys.slice(0, 3).map((key) => ({ key, de: de[key] })),
+      extraKeyNames: row.extraKeys,
+      machineSamples: row.machineGeneratedKeys.slice(0, 5),
+    })),
+  };
+}

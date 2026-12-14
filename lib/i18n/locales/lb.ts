@@ -35,7 +35,7 @@ export const catalog: TranslationTree = {
       title: "Entdeckt eist Sortiment",
       text: "Stéiert an eisem Online-Katalog mat Kategorien aus Automotive, Textil, Elektronik a méi — Berodung per Telefon an E-Mail.",
       cta: "Katalog uweisen",
-      secondary: "All Kategorien",
+      secondary: "Alleguer d'Kategorien",
       sidebarText: "Stéiert an eisem Online-Katalog — Berodung an Ufroen zu aller Zäit per Telefon an E-Mail.",
     },
     commerce: {
@@ -43,7 +43,7 @@ export const catalog: TranslationTree = {
     },
     home: {
       categoryDiscovery: "Kategorien entdecken",
-      allCategories: "All Kategorien uweisen",
+      allCategories: "Alleguer d'Kategorien uweisen",
       featured: "Recommandéiert Produkter",
       bestsellers: "Highlights",
       campaigns: "Entdecken",
@@ -392,7 +392,7 @@ export const catalog: TranslationTree = {
       addedToCart: "Am Weenche",
       added: "Derbäigesat",
       freeShippingFrom: "Gratis Versand ab {amount}",
-      allProducts: "All Produkter",
+      allProducts: "Alleguer d'Produkter",
       priceOnRequest: "Präis op Ufro",
       viewProduct: "Produkt uweisen",
       buyNow: "Elo kafen",

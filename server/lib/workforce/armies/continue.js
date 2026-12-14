@@ -196,6 +196,275 @@ function pageMarkupContract(files = {}) {
   return { ok: missing.length === 0, code: missing.length ? "PAGE_TABLET_GAP" : "PAGE_TABLET_READY", missing, livePublish: false, ...LOCKS };
 }
 
+const PHONE_PAGES = [
+  {
+    id: "home",
+    parts: [
+      { file: "components/HomePageContent.tsx", marker: "home-page" },
+      { file: "components/home/HomeCategoryDiscovery.tsx", marker: "home-category-grid" },
+    ],
+    rules: [
+      { selector: ".home-page", declaration: "max-width" },
+      { selector: ".home-category-grid", declaration: "minmax(0, 1fr)" },
+      { selector: ".search-wrap", declaration: "min-width: 0" },
+    ],
+  },
+  {
+    id: "product-list",
+    parts: [{ file: "components/ProductList.tsx", marker: "products-grid" }],
+    rules: [
+      { selector: ".products-grid", declaration: "minmax(0, 1fr)" },
+      { selector: ".product-card", declaration: "min-width: 0" },
+    ],
+  },
+  {
+    id: "products",
+    parts: [{ file: "app/products/page.tsx", marker: "products-page-layout" }],
+    rules: [{ selector: ".products-page-layout", declaration: "minmax(0, 1fr)" }],
+  },
+  {
+    id: "category",
+    parts: [
+      { file: "app/kategorie/[...slug]/page.tsx", marker: "products-page-layout" },
+      { file: "components/category/CategoryChildrenGrid.tsx", marker: "category-children-grid" },
+    ],
+    rules: [
+      { selector: ".products-page-layout", declaration: "minmax(0, 1fr)" },
+      { selector: ".category-children-grid", declaration: "minmax(0, 1fr)" },
+    ],
+  },
+];
+
+function phoneMedia(cssText) {
+  const source = String(cssText || "");
+  const header = "@media (max-width: 480px)";
+  let from = 0;
+  let body = "";
+  while (from < source.length) {
+    const start = source.indexOf(header, from);
+    if (start < 0) break;
+    const open = source.indexOf("{", start);
+    if (open < 0) break;
+    let depth = 0;
+    let closed = false;
+    for (let index = open; index < source.length; index += 1) {
+      if (source[index] === "{") depth += 1;
+      else if (source[index] === "}") {
+        depth -= 1;
+        if (depth === 0) {
+          body += source.slice(open + 1, index);
+          from = index + 1;
+          closed = true;
+          break;
+        }
+      }
+    }
+    if (!closed) break;
+  }
+  return body;
+}
+
+function phoneBlockHas(phoneCss, selector, declaration) {
+  const pattern = /([^{}]+)\{([^{}]*)\}/g;
+  let match = pattern.exec(phoneCss);
+  while (match) {
+    const selectors = match[1].split(",").map((item) => item.trim());
+    if (selectors.includes(selector) && match[2].includes(declaration)) return true;
+    match = pattern.exec(phoneCss);
+  }
+  return false;
+}
+
+const PHONE_COMMERCE = [
+  {
+    id: "cart",
+    file: "components/CartView.tsx",
+    marker: "cart-page",
+    rules: [
+      { selector: ".cart-page", declaration: "overflow-x" },
+      { selector: ".cart-table", declaration: "overflow-x" },
+    ],
+  },
+  {
+    id: "checkout",
+    file: "components/CheckoutForm.tsx",
+    marker: "checkout-page",
+    rules: [
+      { selector: ".checkout-page", declaration: "overflow-x" },
+      { selector: ".checkout-form", declaration: "overflow-x" },
+    ],
+  },
+];
+
+const PHONE_DESK = [
+  {
+    id: "account",
+    file: "components/account/AccountShell.tsx",
+    marker: "account-app",
+    rules: [
+      { selector: ".account-app", declaration: "overflow-x" },
+      { selector: ".account-page", declaration: "min-width: 0" },
+    ],
+  },
+  {
+    id: "contact",
+    file: "components/ContactForm.tsx",
+    marker: "contactForm",
+    rules: [{ selector: "#contactForm", declaration: "overflow-x" }],
+  },
+  {
+    id: "search",
+    file: "components/SearchAutocomplete.tsx",
+    marker: "search-wrap",
+    rules: [
+      { selector: ".search-wrap", declaration: "min-width: 0" },
+      { selector: ".search-suggestions", declaration: "overflow-x" },
+    ],
+  },
+];
+
+function phoneDeskContract(input = {}) {
+  const files = input.files || {};
+  const phoneCss = phoneMedia(input.css || "");
+  const pages = PHONE_DESK.map((page) => {
+    const missing = [];
+    if (!String(files[page.file] || "").includes(page.marker)) missing.push(page.file);
+    for (const rule of page.rules) {
+      if (!phoneBlockHas(phoneCss, rule.selector, rule.declaration)) missing.push(rule.selector);
+    }
+    return {
+      id: page.id,
+      ok: missing.length === 0,
+      code: missing.length ? "PHONE_DESK_GAP" : "PHONE_DESK_READY",
+      missing,
+      visualComplete: false,
+      messageSent: false,
+      sessionOpened: false,
+    };
+  });
+  const missing = pages.filter((page) => !page.ok).map((page) => page.id);
+  return {
+    ok: missing.length === 0,
+    code: missing.length ? "PHONE_DESK_GAP" : "PHONE_DESK_READY",
+    missing,
+    pages,
+    livePublish: false,
+    visualComplete: false,
+    messageSent: false,
+    sessionOpened: false,
+    ...LOCKS,
+  };
+}
+
+const PHONE_HELP = [
+  {
+    id: "help",
+    file: "app/hilfe/page.tsx",
+    marker: 'id="faq"',
+    rules: [
+      { selector: ".page-hero", declaration: "overflow-x" },
+      { selector: ".subpage-content", declaration: "overflow-x" },
+    ],
+  },
+];
+
+function phoneHelpContract(input = {}) {
+  const files = input.files || {};
+  const phoneCss = phoneMedia(input.css || "");
+  const pages = PHONE_HELP.map((page) => {
+    const missing = [];
+    if (!String(files[page.file] || "").includes(page.marker)) missing.push(page.file);
+    for (const rule of page.rules) {
+      if (!phoneBlockHas(phoneCss, rule.selector, rule.declaration)) missing.push(rule.selector);
+    }
+    return {
+      id: page.id,
+      ok: missing.length === 0,
+      code: missing.length ? "PHONE_HELP_GAP" : "PHONE_HELP_READY",
+      missing,
+      visualComplete: false,
+      messageSent: false,
+      sessionOpened: false,
+    };
+  });
+  const missing = pages.filter((page) => !page.ok).map((page) => page.id);
+  return {
+    ok: missing.length === 0,
+    code: missing.length ? "PHONE_HELP_GAP" : "PHONE_HELP_READY",
+    missing,
+    pages,
+    livePublish: false,
+    visualComplete: false,
+    messageSent: false,
+    sessionOpened: false,
+    ...LOCKS,
+  };
+}
+
+function phoneCommerceContract(input = {}) {
+  const files = input.files || {};
+  const phoneCss = phoneMedia(input.css || "");
+  const pages = PHONE_COMMERCE.map((page) => {
+    const missing = [];
+    if (!String(files[page.file] || "").includes(page.marker)) missing.push(page.file);
+    for (const rule of page.rules) {
+      if (!phoneBlockHas(phoneCss, rule.selector, rule.declaration)) missing.push(rule.selector);
+    }
+    return {
+      id: page.id,
+      ok: missing.length === 0,
+      code: missing.length ? "PHONE_COMMERCE_GAP" : "PHONE_COMMERCE_READY",
+      missing,
+      visualComplete: false,
+      orderSent: false,
+      paymentStarted: false,
+    };
+  });
+  const missing = pages.filter((page) => !page.ok).map((page) => page.id);
+  return {
+    ok: missing.length === 0,
+    code: missing.length ? "PHONE_COMMERCE_GAP" : "PHONE_COMMERCE_READY",
+    missing,
+    pages,
+    livePublish: false,
+    visualComplete: false,
+    orderSent: false,
+    paymentStarted: false,
+    ...LOCKS,
+  };
+}
+
+function phonePageContract(input = {}) {
+  const files = input.files || {};
+  const phoneCss = phoneMedia(input.css || "");
+  const pages = PHONE_PAGES.map((page) => {
+    const missing = [];
+    for (const part of page.parts) {
+      if (!String(files[part.file] || "").includes(part.marker)) missing.push(part.file);
+    }
+    for (const rule of page.rules) {
+      if (!phoneBlockHas(phoneCss, rule.selector, rule.declaration)) missing.push(rule.selector);
+    }
+    return {
+      id: page.id,
+      ok: missing.length === 0,
+      code: missing.length ? "PHONE_PAGE_GAP" : "PHONE_PAGE_READY",
+      missing,
+      visualComplete: false,
+    };
+  });
+  const missing = pages.filter((page) => !page.ok).map((page) => page.id);
+  return {
+    ok: missing.length === 0,
+    code: missing.length ? "PHONE_PAGE_GAP" : "PHONE_PAGE_READY",
+    missing,
+    pages,
+    livePublish: false,
+    visualComplete: false,
+    ...LOCKS,
+  };
+}
+
 function furtherTasks(root) {
   const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
   const pages = {
@@ -235,5 +504,9 @@ module.exports = {
   scriptOf,
   auditLocks,
   pageMarkupContract,
+  phonePageContract,
+  phoneCommerceContract,
+  phoneDeskContract,
+  phoneHelpContract,
   furtherTasks,
 };

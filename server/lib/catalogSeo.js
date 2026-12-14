@@ -171,7 +171,7 @@ function createProduct(body = {}, ctx = {}) {
   } = body;
   if (!sku || !name) return { error: "sku and name required", status: 400 };
   const canonical = require("./productService").recordCanonicalProduct(
-    { sku, title: name, description, price: priceEur, stock, category: categoryId },
+    { sku, title: name, description, price: priceEur, currency: body.currency, stock, brand: body.brand, category: categoryId },
     { source: "CATALOG_SEO", actorId: ctx.actorId }
   );
   if (canonical.error) return { error: canonical.error, code: canonical.code, status: canonical.status || 400 };

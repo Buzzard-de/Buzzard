@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { useHomeUI } from "@/lib/home-ui";
@@ -11,11 +12,30 @@ export default function MobileBottomNavigation() {
   const homeUI = useHomeUI();
   const { count, ready } = useCart();
   const { t } = useLocale();
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = navRef.current;
+    if (!node) {
+      document.documentElement.style.setProperty("--mobile-nav-h", "0px");
+      return;
+    }
+    const apply = () => {
+      document.documentElement.style.setProperty("--mobile-nav-h", `${Math.ceil(node.getBoundingClientRect().height)}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.setProperty("--mobile-nav-h", "0px");
+    };
+  }, [pathname]);
 
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <nav className="mobile-bottom-nav" aria-label={t("home.mobileNav")}>
+    <nav ref={navRef} className="mobile-bottom-nav" aria-label={t("home.mobileNav")}>
       <Link href="/" className={`mobile-bottom-nav-item${pathname === "/" ? " active" : ""}`} aria-label={t("home.mobileHome")}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="22" height="22" aria-hidden="true">
           <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5z" />

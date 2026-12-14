@@ -69,9 +69,11 @@ function upsertProduct(product, ctx = {}) {
     canonical = require("./productService").recordCanonicalProduct(
       {
         sku,
-        title: product.name || product.title || sku,
+        title: product.name || product.title || "",
+        currency: product.currency || product.price?.currency || product.supplier_price?.currency,
+        brand: product.brand,
         ean: product.ean_gtin || product.ean,
-        price: product.price || product.supplier_price?.amount,
+        price: product.price && typeof product.price === "object" ? product.price.amount : (product.price ?? product.supplier_price?.amount),
         stock: product.stock,
         category: product.category_id,
       },

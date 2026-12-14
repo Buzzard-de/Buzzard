@@ -170,7 +170,9 @@ function createRunner({
       errors: lastCycle.errors ? lastCycle.errors.length : 0,
       restarts: 0,
     };
-    fs.writeFileSync(heartFile, `${JSON.stringify(redactValue(body))}\n`);
+    const staged = `${heartFile}.${process.pid}.tmp`;
+    fs.writeFileSync(staged, `${JSON.stringify(redactValue(body))}\n`);
+    fs.renameSync(staged, heartFile);
     return body;
   }
 

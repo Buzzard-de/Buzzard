@@ -1,6 +1,15 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { createRequire } from "node:module";
 import { randomBytes } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
+
+const isolatedDb = path.join(os.tmpdir(), `buzzard-p9-pim-${process.pid}.sqlite`);
+process.env.BUZZARD_DB_PATH = isolatedDb;
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.BUZZARD_PRICE_WRITE_ARMED = "0";
+process.env.BUZZARD_PAYMENT_ENABLED = "0";
 
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
@@ -10,11 +19,25 @@ const { db } = require("../lib/db");
 
 const actor = { actorId: "pim-writer@example.invalid", actorType: "HUMAN" };
 
+afterAll(() => {
+  for (const suffix of ["", "-wal", "-shm"]) {
+    try { fs.unlinkSync(`${isolatedDb}${suffix}`); } catch { /* temp db */ }
+  }
+});
+
 function sku() {
   return `PIM25-${randomBytes(3).toString("hex")}`;
 }
 
 describe("canonical PIM writes", () => {
+  it("keeps the database on the temporary path", () => {
+    expect(process.env.BUZZARD_DB_PATH).toBe(isolatedDb);
+    expect(db.name).toBe(isolatedDb);
+    expect(process.env.BUZZARD_SALES_ENABLED).toBe("0");
+    expect(process.env.BUZZARD_PRICE_WRITE_ARMED).not.toBe("1");
+    expect(process.env.BUZZARD_PAYMENT_ENABLED).not.toBe("1");
+  });
+
   it("rejects an actorless or AI write and invalid product data without inserting a row", () => {
     const before = db.prepare("SELECT COUNT(*) n FROM pim_core_products").get().n;
     expect(() => productCore.createProduct({ sku: sku(), title: "No actor" })).toThrow(/ACTOR_REQUIRED/);

@@ -2,6 +2,9 @@ import { defineConfig } from "vitest/config";
 import path from "path";
 
 export default defineConfig({
+  esbuild: {
+    jsx: "automatic",
+  },
   test: {
     environment: "node",
     include: [
@@ -23,6 +26,7 @@ export default defineConfig({
       "lib/i18n/languages.test.ts",
       "lib/i18n/routing.test.ts",
       "lib/i18n/localeAudit.test.ts",
+      "lib/i18n/localeInventory.test.ts",
       "!server/__tests__/antaliaCommands.test.mjs",
       "!server/__tests__/commandCatalog.test.mjs",
       "!server/__tests__/councilCompletion.test.mjs",

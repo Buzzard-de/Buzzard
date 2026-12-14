@@ -7,6 +7,7 @@ const { PRODUCT_STATUS, canTransition, SALES_BLOCKED_STATUSES } = require("../..
 const productAudit = require("./productAudit");
 const productIdentifiers = require("./productIdentifiers");
 const qualityScore = require("./qualityScore");
+const { validateCoreIntake } = require("../productValidator");
 
 function newId(prefix = "pim_prod") {
   return `${prefix}_${crypto.randomBytes(6).toString("hex")}`;
@@ -147,14 +148,28 @@ function rejectStatus(status) {
   }
 }
 
+function rejectIntake(errors) {
+  const err = new Error(`Product rejected: ${errors.join(", ")}`);
+  err.code = "PRODUCT_INVALID";
+  err.errors = errors;
+  err.status = 400;
+  throw err;
+}
+
 function createProduct(input, ctx = {}) {
+  const intake = validateCoreIntake(input || {});
+  if (!intake.ok) rejectIntake(intake.errors);
   const { source = "ADMIN", actorId } = ctx;
   gateWrite("createProduct", ctx);
-  const sku = String(input.sku || "").trim();
+  const sku = intake.product.sku;
   if (!sku) throw new Error("SKU required");
   rejectBadMeasure(input.price, "price");
   rejectBadMeasure(input.stock, "stock");
   rejectStatus(input.status);
+  if (input.brandId != null && input.brandId !== "") {
+    const brandRow = db.prepare("SELECT id FROM pim_core_brands WHERE id = ?").get(Number(input.brandId));
+    if (!brandRow) rejectIntake(["brand_unknown"]);
+  }
   productIdentifiers.assertUnique({ sku, ean: input.ean, gtin: input.gtin, mpn: input.mpn });
 
   const id = input.id || newId();
@@ -168,21 +183,28 @@ function createProduct(input, ctx = {}) {
     id,
     sku,
     input.supplierSku || null,
-    input.ean || null,
-    input.gtin || input.ean || null,
+    intake.product.ean_gtin || null,
+    input.gtin || intake.product.ean_gtin || null,
     input.mpn || null,
     input.brandId || null,
-    input.manufacturer || null,
-    input.title || sku,
+    intake.brand.status === "known"
+      ? intake.brand.normalized
+      : (typeof input.manufacturer === "string" && input.manufacturer.trim())
+        || (typeof input.brand === "string" && input.brand.trim())
+        || null,
+    intake.product.name,
     input.description || null,
     input.shortDescription || null,
-    input.category || input.taxonomyCategoryId || null,
+    intake.product.category_id
+      || (input.category != null && String(input.category).trim())
+      || input.taxonomyCategoryId
+      || null,
     input.subcategory || null,
     input.pimCategoryId || null,
     JSON.stringify(input.attributes || {}),
-    Number(input.price) || 0,
-    input.currency || "EUR",
-    Number(input.stock) || 0,
+    intake.product.price ? intake.product.price.amount : 0,
+    intake.product.price?.currency || "EUR",
+    intake.product.stock,
     input.supplier || input.supplierId || null,
     input.status || PRODUCT_STATUS.DRAFT,
     input.visibility || "HIDDEN",

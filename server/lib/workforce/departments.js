@@ -5,8 +5,8 @@ const { translate } = require("./translation/engine");
 const { runDepartmentChain } = require("./departments/flow");
 const { reviewLocaleBoard } = require("./translation/localeBoard");
 const { redact } = require("./departments/customerDraft");
-const { scriptOf, pageMarkupContract } = require("./armies/continue");
-const { postJournal, advanceOrder, planCarrierReturn, tabletContract } = require("./armies/campaign");
+const { scriptOf, pageMarkupContract, phonePageContract, phoneCommerceContract, phoneDeskContract, phoneHelpContract } = require("./armies/continue");
+const { postJournal, advanceOrder, planCarrierReturn, tabletContract, phoneContract } = require("./armies/campaign");
 
 const DEPARTMENTS = [
   { id: "translation", specialty: "translation", commercial: false, live: "WORKING" },
@@ -253,6 +253,89 @@ function handleLogistics(payload = {}) {
 function handleWebsite(payload = {}) {
   if (payload.publish === true) {
     return { executed: true, performed: false, commercialStarted: false, code: "WEBSITE_PUBLISH_BLOCKED", proposal: { livePublish: false, published: false } };
+  }
+  if (payload.surface === "phone-help") {
+    const help = phoneHelpContract({
+      files: payload.pages && typeof payload.pages === "object" ? payload.pages : {},
+      css: typeof payload.css === "string" ? payload.css : "",
+    });
+    return {
+      executed: true,
+      performed: help.ok === true,
+      commercialStarted: false,
+      code: help.code,
+      proposal: {
+        missing: help.missing,
+        pages: help.pages,
+        livePublish: false,
+        published: false,
+        visualComplete: false,
+        messageSent: false,
+        sessionOpened: false,
+      },
+    };
+  }
+  if (payload.surface === "phone-desk") {
+    const desk = phoneDeskContract({
+      files: payload.pages && typeof payload.pages === "object" ? payload.pages : {},
+      css: typeof payload.css === "string" ? payload.css : "",
+    });
+    return {
+      executed: true,
+      performed: desk.ok === true,
+      commercialStarted: false,
+      code: desk.code,
+      proposal: {
+        missing: desk.missing,
+        pages: desk.pages,
+        livePublish: false,
+        published: false,
+        visualComplete: false,
+        messageSent: false,
+        sessionOpened: false,
+      },
+    };
+  }
+  if (payload.surface === "phone-commerce") {
+    const commerce = phoneCommerceContract({
+      files: payload.pages && typeof payload.pages === "object" ? payload.pages : {},
+      css: typeof payload.css === "string" ? payload.css : "",
+    });
+    return {
+      executed: true,
+      performed: commerce.ok === true,
+      commercialStarted: false,
+      code: commerce.code,
+      proposal: {
+        missing: commerce.missing,
+        pages: commerce.pages,
+        livePublish: false,
+        published: false,
+        visualComplete: false,
+        orderSent: false,
+        paymentStarted: false,
+      },
+    };
+  }
+  if (payload.viewport === "phone" && payload.pages && typeof payload.pages === "object") {
+    const pages = phonePageContract({ files: payload.pages, css: typeof payload.css === "string" ? payload.css : "" });
+    return {
+      executed: true,
+      performed: pages.ok === true,
+      commercialStarted: false,
+      code: pages.code,
+      proposal: { missing: pages.missing, pages: pages.pages, livePublish: false, published: false, visualComplete: false },
+    };
+  }
+  if (payload.viewport === "phone" && typeof payload.css === "string") {
+    const phone = phoneContract(payload.css);
+    return {
+      executed: true,
+      performed: phone.ok === true,
+      commercialStarted: false,
+      code: phone.code,
+      proposal: { missing: phone.missing, livePublish: false, published: false },
+    };
   }
   if (typeof payload.css === "string") {
     const tablet = tabletContract(payload.css);

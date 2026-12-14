@@ -55,7 +55,7 @@ function recordCanonicalProduct(input = {}, ctx = {}) {
       {
         ...input,
         sku,
-        title: input.title || input.name || sku,
+        title: input.title || input.name || "",
         price: input.price ?? input.priceEur ?? input.sellingPrice ?? input.selling_price ?? 0,
         stock: input.stock ?? input.stockQty ?? input.stock_qty ?? 0,
         ean: input.ean || input.ean_gtin || null,

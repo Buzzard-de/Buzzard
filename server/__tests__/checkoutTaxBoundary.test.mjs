@@ -1,5 +1,13 @@
+import os from "node:os";
+import path from "node:path";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
+
+const isolatedDb = path.join(os.tmpdir(), `buzzard-p9-checkout-${process.pid}.sqlite`);
+process.env.BUZZARD_DB_PATH = isolatedDb;
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.BUZZARD_PRICE_WRITE_ARMED = "0";
+process.env.BUZZARD_PAYMENT_ENABLED = "0";
 
 const require = createRequire(import.meta.url);
 const { computeOrderTotals } = require("../lib/commerce/commerceValidation.js");
@@ -27,6 +35,14 @@ const LINE = {
 };
 
 describe("checkout, totals, and price write tax boundary", () => {
+  it("keeps the database path on the temporary file", () => {
+    expect(process.env.BUZZARD_DB_PATH).toBe(isolatedDb);
+    expect(isolatedDb.startsWith(os.tmpdir() + path.sep)).toBe(true);
+    expect(process.env.BUZZARD_SALES_ENABLED).toBe("0");
+    expect(process.env.BUZZARD_PRICE_WRITE_ARMED).not.toBe("1");
+    expect(process.env.BUZZARD_PAYMENT_ENABLED).not.toBe("1");
+  });
+
   it("keeps unverified VAT out of payable totals, price writes, and publication", async () => {
     const snapshot = calculateTax({ country: "DE", subtotal: 100 });
     expect(snapshot.chargeable).toBe(false);

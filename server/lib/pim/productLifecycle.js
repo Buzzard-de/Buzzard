@@ -15,8 +15,9 @@ function resolvePublicationStep(step) {
 
 function canPromoteToPim(stagingRecord) {
   if (!stagingRecord) return { ok: false, reason: "missing_record" };
-  if (stagingRecord.lifecycle_status !== STAGING_LIFECYCLE.VALIDATED) {
-    return { ok: false, reason: "not_validated", status: stagingRecord.lifecycle_status };
+  const status = stagingRecord.lifecycleStatus || stagingRecord.lifecycle_status;
+  if (status !== STAGING_LIFECYCLE.VALIDATED) {
+    return { ok: false, reason: "not_validated", status };
   }
   if (isDemoOrTestProduct(stagingRecord.normalized || stagingRecord)) {
     return { ok: false, reason: "demo_product" };

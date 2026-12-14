@@ -7,7 +7,7 @@ const { backoffMs, deadlineReached } = require("./policy");
 const { LIVE_HOME } = require("./autonomyBridge");
 const { loadedBuild } = require("./buildInfo");
 const { isLivePid } = require("./homeLock");
-const { openRunnerSlot, attachChild, abortOwnClaim, releaseIfEnded, signalOwnedProcess, lockRecovery } = require("./runnerSlot");
+const { openRunnerSlot, attachChild, abortOwnClaim, releaseIfEnded, signalOwnedProcess, lockRecovery, readSlot, readProcIdentity } = require("./runnerSlot");
 const { appendSecure } = require("./auditLog");
 const { redactValue, appendRedactedLine } = require("./redact");
 const { consumeLiveCutoverPermit } = require("./liveCutover");
@@ -33,7 +33,11 @@ function childEnv(env, grantPath) {
 function readHeartbeat(home) {
   const file = path.join(home, "heartbeat.json");
   if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    return null;
+  }
 }
 
 function planDone(home) {
@@ -366,4 +370,63 @@ function superviseUntil({
   return loop();
 }
 
-module.exports = { supervise, superviseUntil, readHeartbeat, planDone, staleAction, processAlive, claimChild, pidExists, deliverStop, appendError };
+function attachWatch({
+  home,
+  deadlineAt,
+  pollMs = 5000,
+  maxBeats = Infinity,
+  now = () => Date.now(),
+  sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
+  const root = path.resolve(home || "");
+  const slot = readSlot(root);
+  if (!slot.ok || !slot.owner || !slot.owner.pid) {
+    return Promise.resolve({ ok: false, code: slot.ok ? "RUNNER_NOT_ATTACHABLE" : (slot.code || "SLOT_UNREADABLE"), spawned: false, processTouched: false, liveProcessTouched: false, cutoverAllowed: false });
+  }
+  const owner = slot.owner;
+  const identity = readProcIdentity(owner.pid);
+  if (!identity.alive || identity.uncertain || String(identity.startTicks) !== String(owner.startTicks)) {
+    return Promise.resolve({ ok: false, code: "RUNNER_NOT_ATTACHABLE", spawned: false, processTouched: false, liveProcessTouched: false, cutoverAllowed: false });
+  }
+  const startedAt = new Date(now()).toISOString();
+  let beats = 0;
+
+  function beat(phase, runnerPid) {
+    const body = { pid: process.pid, at: now(), phase, runnerPid: runnerPid || null, crashes: 0, attached: true, spawned: false };
+    fs.mkdirSync(root, { recursive: true });
+    fs.writeFileSync(path.join(root, "watchdog-heartbeat.json"), `${JSON.stringify(redactValue(body))}\n`);
+    writeService(root, {
+      role: "watchdog",
+      pid: process.pid,
+      startedAt,
+      deadlineAt: Number.isFinite(deadlineAt) ? new Date(deadlineAt).toISOString() : null,
+      phase,
+      runnerPid: runnerPid || null,
+      generations: 0,
+      crashes: 0,
+      catalogWrite: false,
+      commercialStarted: false,
+      attached: true,
+      spawned: false,
+    });
+  }
+
+  async function loop() {
+    while (beats < maxBeats && !deadlineReached(now(), deadlineAt)) {
+      const current = readProcIdentity(owner.pid);
+      const same = current.alive === true && current.uncertain !== true && String(current.startTicks) === String(owner.startTicks);
+      beat(same ? "WATCHING" : "RUNNER_ABSENT", same ? owner.pid : null);
+      beats += 1;
+      if (!same) {
+        return { ok: false, code: "RUNNER_ABSENT", spawned: false, beats, processTouched: false, liveProcessTouched: false, cutoverAllowed: false };
+      }
+      if (beats >= maxBeats || deadlineReached(now(), deadlineAt)) break;
+      await sleepImpl(pollMs);
+    }
+    return { ok: true, code: "ATTACHED", spawned: false, beats, runnerPid: owner.pid, processTouched: false, liveProcessTouched: false, cutoverAllowed: false };
+  }
+
+  return loop();
+}
+
+module.exports = { supervise, superviseUntil, attachWatch, readHeartbeat, planDone, staleAction, processAlive, claimChild, pidExists, deliverStop, appendError };

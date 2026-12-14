@@ -1,5 +1,9 @@
 /** Product validation for catalog/PIM (P1-05). No sales activation. */
 
+const { validateCurrency, validateStock } = require("./pim/priceStockSafety");
+const { findTaxonomyCategory } = require("./pim/categoryEngine");
+const { normalizeBrand } = require("./pim/brandNormalizer");
+
 const VALID_STATUSES = new Set(["draft", "active", "paused", "archived"]);
 const VALID_STOCK_STATUSES = new Set(["in_stock", "low_stock", "out_of_stock", "preorder"]);
 const VALID_LOCALES = new Set(["de", "en", "tr", "ar"]);
@@ -111,6 +115,7 @@ function validateProduct(input, options = {}) {
   }
   if (!partial || input.name !== undefined) {
     if (!name) errors.push("name_required");
+    else if (name.length < 3) errors.push("name_too_short");
   }
   if (!partial || input.supplier_id !== undefined) {
     if (!supplierId) errors.push("supplier_id_required");
@@ -137,6 +142,12 @@ function validateProduct(input, options = {}) {
   if (input.price !== undefined) {
     priceResult = validateMoney(input.price, "price");
     if (!priceResult.ok) errors.push(priceResult.error);
+    else if (priceResult.value) {
+      const rawCurrency = input.price && typeof input.price === "object" ? input.price.currency : undefined;
+      const currencyCheck = validateCurrency(rawCurrency || "EUR");
+      if (!currencyCheck.ok) errors.push("invalid_currency");
+      else priceResult = { ok: true, value: { ...priceResult.value, currency: currencyCheck.value } };
+    }
   }
 
   let supplierPriceResult = { ok: true, value: null };
@@ -150,10 +161,17 @@ function validateProduct(input, options = {}) {
     errors.push("invalid_vat_rate");
   }
 
-  const stock = input.stock != null ? Math.max(0, Math.floor(Number(input.stock))) : 0;
-  if (input.stock != null && Number.isNaN(Number(input.stock))) {
-    errors.push("invalid_stock");
+  const stockCheck = input.stock === undefined && partial ? { ok: true, value: 0 } : validateStock(input.stock);
+  if (!stockCheck.ok) errors.push("invalid_stock");
+  else if (stockCheck.warning) warnings.push(stockCheck.warning);
+  const stock = stockCheck.ok ? stockCheck.value : 0;
+
+  const categoryId = cleanString(input.category_id, 32);
+  if ((!partial || input.category_id !== undefined) && categoryId && !findTaxonomyCategory(categoryId)) {
+    errors.push("category_unknown");
   }
+  if (!partial && !cleanString(input.brand, 80)) warnings.push("brand_missing");
+  if (!partial && cleanString(input.description, 8000).length < 10) warnings.push("description_short");
 
   const i18nResult = validateI18n(input.i18n);
   const customsResult = validateCustoms(input.customs);
@@ -172,7 +190,7 @@ function validateProduct(input, options = {}) {
     name,
     short_description: cleanString(input.short_description, 240),
     description: cleanString(input.description, 8000),
-    category_id: cleanString(input.category_id, 32),
+    category_id: categoryId,
     category_ids: Array.isArray(input.category_ids) ? input.category_ids.map((c) => cleanString(c, 32)).filter(Boolean) : [],
     images: Array.isArray(input.images) ? input.images.slice(0, 10).map((u) => cleanString(u, 500)) : [],
     documents: Array.isArray(input.documents) ? input.documents : [],
@@ -200,8 +218,86 @@ function validateProduct(input, options = {}) {
   return { ok: true, product: normalized, warnings };
 }
 
+function describeBrand(input) {
+  if (input.brand != null && input.brand !== "" && typeof input.brand !== "string") {
+    return { error: "invalid_brand" };
+  }
+  if ((input.brand == null || input.brand === "") && input.manufacturer != null && input.manufacturer !== "" && typeof input.manufacturer !== "string") {
+    return { error: "invalid_brand" };
+  }
+  const raw = typeof input.brand === "string" && input.brand.trim()
+    ? input.brand.trim()
+    : (typeof input.manufacturer === "string" ? input.manufacturer.trim() : "");
+  if (!raw) return { status: "missing", raw: "", normalized: null };
+  const normalized = normalizeBrand(raw);
+  if (normalized.canonical) return { status: "known", raw, normalized: normalized.normalized };
+  return { status: "unknown", raw, normalized: raw };
+}
+
+function categoryForIntake(input) {
+  const explicit = input.category_id ?? input.taxonomyCategoryId;
+  if (explicit != null && String(explicit).trim()) return String(explicit).trim();
+  if (input.category == null || !String(input.category).trim()) return "";
+  const category = String(input.category).trim();
+  if (/^cat-/i.test(category) || findTaxonomyCategory(category)) return category;
+  return "";
+}
+
+/**
+ * Maps a PIM create payload onto the catalog validator.
+ * Partial mode checks only the fields the caller sent, so a draft
+ * without a supplier or a brand is still accepted. A present bad field is not.
+ */
+function validateCoreIntake(input = {}) {
+  const brand = describeBrand(input);
+  if (brand.error) return { ok: false, errors: [brand.error], warnings: [], brand };
+
+  const name = String(input.name ?? input.title ?? "").trim();
+  const payload = {
+    sku: input.sku == null ? "" : input.sku,
+    name,
+  };
+  const rawCurrency = typeof input.currency === "string" ? input.currency : undefined;
+  if (input.price && typeof input.price === "object") {
+    payload.price = {
+      ...input.price,
+      currency: input.price.currency || rawCurrency || "EUR",
+    };
+  } else if (input.price != null && input.price !== "") {
+    payload.price = { amount: input.price, currency: rawCurrency || "EUR" };
+  } else if (rawCurrency) {
+    payload.price = { amount: 0, currency: rawCurrency };
+  }
+  if (input.stock !== undefined && input.stock !== null) payload.stock = input.stock;
+  const category = categoryForIntake(input);
+  if (category) payload.category_id = category;
+  const codes = [input.ean_gtin, input.ean, input.gtin]
+    .map((value) => String(value || "").replace(/\D/g, ""))
+    .filter(Boolean);
+  const uniqueCodes = [...new Set(codes)];
+  if (uniqueCodes.length) payload.ean_gtin = uniqueCodes[0];
+  if (typeof input.description === "string" && input.description.trim()) payload.description = input.description;
+  if (brand.raw) payload.brand = brand.raw;
+
+  const result = validateProduct(payload, { partial: true });
+  const extraErrors = [];
+  for (const code of uniqueCodes.slice(1)) {
+    const checked = validateEan(code);
+    if (!checked.ok) extraErrors.push(checked.error);
+  }
+  const warnings = [...(result.warnings || [])];
+  if (brand.status === "missing") warnings.push("brand_missing");
+  if (brand.status === "unknown") warnings.push("brand_not_in_catalog");
+  const errors = [...(result.errors || []), ...extraErrors];
+  if (!result.ok || extraErrors.length) {
+    return { ok: false, errors, warnings, brand };
+  }
+  return { ok: true, errors, warnings, product: result.product, brand };
+}
+
 module.exports = {
   validateProduct,
+  validateCoreIntake,
   validateEan,
   validateMoney,
   VALID_STATUSES,

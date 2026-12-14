@@ -1,17 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "@/lib/i18n/context";
 
 export default function NotFound() {
+  const { t } = useLocale();
   return (
     <section className="error-page">
       <h1>404</h1>
-      <h2>Seite nicht gefunden</h2>
-      <p>Die angeforderte Seite existiert nicht oder wurde verschoben.</p>
+      <h2>{t("errors.pageTitle")}</h2>
+      <p>{t("errors.pageText")}</p>
       <div className="error-page-btns">
         <Link href="/" className="btn-primary">
-          Zur Startseite
+          {t("errors.backHome")}
         </Link>
         <Link href="/products/" className="btn-secondary">
-          Produkte ansehen
+          {t("errors.viewProducts")}
         </Link>
       </div>
     </section>

@@ -126,7 +126,7 @@ function KfzBrowsePage({ slug }: { slug: string[] }) {
         </section>
         {shopHref && (
           <section className="subpage-content products-page-layout">
-            <Suspense fallback={<div className="products-grid" />}>
+            <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
               <ProductList categorySlug={`automotive/${main.shop_l2_slug}`} />
             </Suspense>
           </section>
@@ -206,7 +206,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       )}
 
       <section className="subpage-content products-page-layout">
-        <Suspense fallback={<div className="products-grid" />}>
+        <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
           <ProductList categorySlug={slug.join("/")} />
         </Suspense>
       </section>

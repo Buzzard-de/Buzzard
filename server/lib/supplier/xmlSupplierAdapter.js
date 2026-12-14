@@ -58,7 +58,7 @@ class XmlSupplierAdapter extends DryRunSupplierAdapter {
         return;
       }
       const amount = Number(row.price ?? row.supplier_price?.amount);
-      records.push(this.normalizeProduct({
+      this.keepIntake(this.normalizeProduct({
         supplier_sku: sku,
         name: row.name || row.title || "",
         ean_gtin: row.gtin || row.ean || row.ean_gtin ? String(row.gtin || row.ean || row.ean_gtin) : null,
@@ -68,7 +68,7 @@ class XmlSupplierAdapter extends DryRunSupplierAdapter {
         supplier_price: { amount: Number.isFinite(amount) ? amount : null, currency: row.currency || "EUR" },
         stock: row.stock,
         images: row.images ? [].concat(row.images) : [],
-      }));
+      }), index, records, rejected);
     });
     if (records.length === 0) {
       return this.sealLocalFeed({ ok: false, code: "no_valid_rows", format: "xml", records: [], rejected });

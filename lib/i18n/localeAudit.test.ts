@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditLocales } from "./localeAudit";
+import { auditLocales, localeQualityReport } from "./localeAudit";
 import { LANGUAGE_CODES } from "./languages";
 import { formatPrice, formatDate } from "./format";
 
@@ -28,6 +28,23 @@ describe("locale audit", () => {
     expect(ga?.nativeKeys).not.toContain("header.tagline");
     expect(audit.machineGeneratedStrings).toBeGreaterThan(0);
     expect(audit.rows.filter((r) => r.locale !== "de" && r.locale !== "en").every((r) => r.machineGeneratedKeys.length > 0)).toBe(true);
+  });
+
+  it("reports every locale without marking machine text as reviewed", () => {
+    const report = localeQualityReport();
+    expect(report.listed).toBe(30);
+    expect(report.complete).toBe(false);
+    expect(report.humanReviewedStrings).toBe(0);
+    expect(report.machineTranslationAccepted).toBe(false);
+    expect(report.missingStrings).toBe(0);
+    expect(report.rows).toHaveLength(30);
+    expect(report.rows.every((row) => row.humanReviewed === false && row.complete === false)).toBe(true);
+    expect(report.rows.find((row) => row.locale === "de")?.machineKeys).toBe(0);
+    expect(report.rows.filter((row) => row.locale !== "de" && row.locale !== "en").every((row) => row.machineKeys > 0)).toBe(true);
+    expect(report.mixedLanguageStrings).toBeGreaterThan(0);
+    expect(report.rows.find((row) => row.locale === "fr")?.mixedSamples[0]?.key).toBe("checkout.payStripeDesc");
+    expect(report.rows.find((row) => row.locale === "en")?.extraKeyNames).toContain("country.DE");
+    expect(report.rows.find((row) => row.locale === "ga")?.machineSamples).toContain("category.allAutomotive");
   });
 
   it("formats EUR and dates per locale without claiming catalog completeness", () => {

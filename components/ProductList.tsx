@@ -284,7 +284,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
         </div>
       ) : (
         <>
-          <div className="products-grid">
+          <div className="products-grid layout-tablet-safe">
             {result.items.map((product) => {
               const localized = localizePublicProduct(product, locale);
               return (

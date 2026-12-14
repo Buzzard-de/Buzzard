@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { defaultConsent, readConsent, saveConsent } from "@/lib/marketing/consent";
 import { useLocale } from "@/lib/i18n/context";
 
@@ -9,10 +9,29 @@ export default function ConsentBanner() {
   const [visible, setVisible] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setVisible(!readConsent());
   }, []);
+
+  useEffect(() => {
+    const node = bannerRef.current;
+    if (!visible || !node) {
+      document.documentElement.style.setProperty("--consent-h", "0px");
+      return;
+    }
+    const apply = () => {
+      document.documentElement.style.setProperty("--consent-h", `${Math.ceil(node.getBoundingClientRect().height)}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.setProperty("--consent-h", "0px");
+    };
+  }, [visible]);
 
   if (!visible) return null;
 
@@ -32,7 +51,7 @@ export default function ConsentBanner() {
   }
 
   return (
-    <div className="consent-banner" role="dialog" aria-label={t("consent.aria")}>
+    <div ref={bannerRef} className="consent-banner" role="dialog" aria-label={t("consent.aria")}>
       <div className="consent-banner-inner">
         <p>{t("consent.text")}</p>
         <div className="consent-options">

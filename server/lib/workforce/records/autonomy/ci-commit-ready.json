@@ -1,0 +1,28 @@
+{
+  "status": "READY_NOT_COMMITTED",
+  "head": "c175d2ee177a804b0ca391d97e37199b691305d4",
+  "files": [
+    "server/__tests__/masterIntegrationPhase3.test.mjs",
+    "server/lib/commerce/checkoutService.js"
+  ],
+  "excluded": "SEO, category placement, autonomy, translation authority, C-01, catalog, and heartbeat files stay out of this commit.",
+  "testsFixed": [
+    "master integration phase 3 > runs existing checkout into order snapshots and keeps them immutable",
+    "master integration phase 3 > blocks DRY_RUN payment/fulfillment success states and keeps sales locked"
+  ],
+  "behavior": "Unverified VAT stays BLOCKED and RATE_WAITING. createdOrderId returns ORDER_NOT_CREATED when no order exists. Sales enablement stays false. No payment capture was added.",
+  "vat": {
+    "status": "UNVERIFIED_SNAPSHOT",
+    "verified": false
+  },
+  "localProof": {
+    "command": "npm run test:unit:ci",
+    "at": "2026-12-08T15:54:44.000Z",
+    "tests": 82,
+    "passed": true,
+    "tree": "working tree, not pushed"
+  },
+  "githubActions": "not re-run",
+  "commit": false,
+  "push": false
+}

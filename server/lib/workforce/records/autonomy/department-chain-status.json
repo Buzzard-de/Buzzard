@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-08T16:33:14.000Z",
+  "scale": ["NOT_STARTED", "PARTIAL", "CODED_NOT_INTEGRATED", "INTEGRATED_UNTESTED", "TESTED", "QA_VERIFIED"],
+  "departments": {
+    "workforceRuntime": "TESTED",
+    "autonomyEngine": "QA_VERIFIED",
+    "centralOrchestrator": "QA_VERIFIED",
+    "agentFactory": "CODED_NOT_INTEGRATED",
+    "taskQueue": "TESTED",
+    "sharedMemory": "CODED_NOT_INTEGRATED",
+    "qualityAssurance": "QA_VERIFIED",
+    "humanApproval": "TESTED",
+    "security": "QA_VERIFIED",
+    "product": "QA_VERIFIED",
+    "category": "QA_VERIFIED",
+    "supplier": "QA_VERIFIED",
+    "pricing": "QA_VERIFIED",
+    "inventory": "QA_VERIFIED",
+    "order": "PARTIAL",
+    "customer": "QA_VERIFIED",
+    "market": "QA_VERIFIED",
+    "seo": "QA_VERIFIED",
+    "customs": "QA_VERIFIED",
+    "analytics": "QA_VERIFIED",
+    "marketing": "QA_VERIFIED",
+    "translation": "TESTED"
+  },
+  "chain": {
+    "code": "DEPARTMENT_CHAIN_READY",
+    "qa": "PASS",
+    "security": "ESAT_PASS",
+    "catalogWrite": false,
+    "chargeable": false,
+    "commercialStarted": false,
+    "test": "server/__tests__/departmentChain.test.mjs"
+  },
+  "locks": {
+    "vat": "UNVERIFIED_NOT_CHARGEABLE",
+    "sales": "CLOSED",
+    "orderSent": false,
+    "paidApi": false,
+    "liveRunnerRestarted": false,
+    "commit": false
+  },
+  "remaining": [
+    "Order execution stays blocked and was not added to the chain.",
+    "Agent factory and shared memory were not wired into this chain.",
+    "Tablet and mobile layout were not changed.",
+    "Customs sanctions stay SANCTIONS_UNVERIFIED.",
+    "Analytics stay labeled SIMULATION.",
+    "Live eight-day runner was not switched."
+  ]
+}

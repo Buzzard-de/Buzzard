@@ -1,0 +1,409 @@
+{
+  "tasks": [
+    {
+      "id": "task_84a9240f",
+      "kind": "category",
+      "department": "category",
+      "specialty": "category",
+      "assignee": "category_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "categoryId": "cat-05-02",
+        "sourceText": "Ölfilter",
+        "active": true
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-category",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846941,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "CATEGORY_CLASSIFIED",
+        "proposal": {
+          "categoryId": "cat-05-02",
+          "label": "Ölfilter",
+          "active": true
+        },
+        "department": "category",
+        "catalogWrite": false
+      },
+      "producerId": "category_profile"
+    },
+    {
+      "id": "task_4fcd3da1",
+      "kind": "product",
+      "department": "product",
+      "specialty": "product",
+      "assignee": "product_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "sku": "OF-1",
+        "title": "Ölfilter",
+        "categoryId": "cat-05-02"
+      },
+      "ownedFiles": [],
+      "dependsOn": [
+        "task_84a9240f"
+      ],
+      "idempotencyKey": "d8-product",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846942,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "PRODUCT_DRAFT_READY",
+        "proposal": {
+          "sku": "OF-1",
+          "title": "Ölfilter",
+          "categoryId": "cat-05-02",
+          "missing": [],
+          "catalogWrite": false
+        },
+        "department": "product",
+        "catalogWrite": false
+      },
+      "producerId": "product_profile"
+    },
+    {
+      "id": "task_94e4a776",
+      "kind": "seo",
+      "department": "seo",
+      "specialty": "seo",
+      "assignee": "seo_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "title": "Ölfilter"
+      },
+      "ownedFiles": [],
+      "dependsOn": [
+        "task_4fcd3da1"
+      ],
+      "idempotencyKey": "d8-seo",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846943,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "SEO_DRAFT_READY",
+        "proposal": {
+          "title": "Ölfilter",
+          "description": "Ölfilter",
+          "slug": "o-lfilter",
+          "published": false
+        },
+        "department": "seo",
+        "catalogWrite": false
+      },
+      "producerId": "seo_profile"
+    },
+    {
+      "id": "task_aa893248",
+      "kind": "marketing",
+      "department": "marketing",
+      "specialty": "marketing",
+      "assignee": "marketing_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "text": "Filtre taslağı, gönderim yok"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-marketing",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846944,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "MARKETING_DRAFT_READY",
+        "proposal": {
+          "channel": "draft",
+          "text": "Filtre taslağı, gönderim yok",
+          "send": false
+        },
+        "department": "marketing",
+        "catalogWrite": false
+      },
+      "producerId": "marketing_profile"
+    },
+    {
+      "id": "task_a2c0b0ff",
+      "kind": "customer",
+      "department": "customer",
+      "specialty": "customer",
+      "assignee": "customer_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "text": "Yağ filtresi uyumu"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-customer",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846945,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "CUSTOMER_DRAFT_READY",
+        "proposal": {
+          "status": "OPEN",
+          "reply": "Konu alındı: Yağ filtresi uyumu",
+          "sent": false
+        },
+        "department": "customer",
+        "catalogWrite": false
+      },
+      "producerId": "customer_profile"
+    },
+    {
+      "id": "task_92e5ec43",
+      "kind": "supplier",
+      "department": "supplier",
+      "specialty": "supplier",
+      "assignee": "supplier_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "name": "Nord Filter",
+        "country": "DE",
+        "categoryId": "cat-05-02"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-supplier",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846945,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "SUPPLIER_REVIEW_ONLY",
+        "proposal": {
+          "name": "Nord Filter",
+          "country": "DE",
+          "missing": [],
+          "orderPlaced": false
+        },
+        "department": "supplier",
+        "catalogWrite": false
+      },
+      "producerId": "supplier_profile"
+    },
+    {
+      "id": "task_41d7b214",
+      "kind": "price",
+      "department": "price",
+      "specialty": "price",
+      "assignee": "price_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "currency": "EUR",
+        "cost": 10,
+        "marginPercent": 20
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-price",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846945,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "PRICE_PROPOSAL_READY",
+        "proposal": {
+          "currency": "EUR",
+          "cost": 10,
+          "marginPercent": 20,
+          "amount": 12,
+          "charged": false
+        },
+        "department": "price",
+        "catalogWrite": false
+      },
+      "producerId": "price_profile"
+    },
+    {
+      "id": "task_d3e20c06",
+      "kind": "stock",
+      "department": "stock",
+      "specialty": "stock",
+      "assignee": "stock_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "onHand": 2,
+        "reorderPoint": 5
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-stock",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846946,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "STOCK_SUGGESTION_READY",
+        "proposal": {
+          "onHand": 2,
+          "reorderPoint": 5,
+          "suggestedUnits": 3,
+          "purchaseStarted": false
+        },
+        "department": "stock",
+        "catalogWrite": false
+      },
+      "producerId": "stock_profile"
+    },
+    {
+      "id": "task_61f9d386",
+      "kind": "customs",
+      "department": "customs",
+      "specialty": "customs",
+      "assignee": "customs_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "description": "Ölfilter"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-customs",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846946,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "CUSTOMS_HINT_READY",
+        "proposal": {
+          "description": "Ölfilter",
+          "hint": "8421",
+          "filed": false,
+          "legalFiling": false
+        },
+        "department": "customs",
+        "catalogWrite": false
+      },
+      "producerId": "customs_profile"
+    },
+    {
+      "id": "task_425d8c80",
+      "kind": "security",
+      "department": "security",
+      "specialty": "security",
+      "assignee": "security_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "actor": "audit"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-security",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846947,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "SECURITY_AUDIT_READY",
+        "proposal": {
+          "denials": 0,
+          "actor": "audit",
+          "escalationAllowed": false
+        },
+        "department": "security",
+        "catalogWrite": false
+      },
+      "producerId": "security_profile"
+    },
+    {
+      "id": "task_3762c0f6",
+      "kind": "analytics",
+      "department": "analytics",
+      "specialty": "analytics",
+      "assignee": "analytics_profile",
+      "state": "COMPLETED",
+      "payload": {
+        "events": [
+          {
+            "department": "category"
+          }
+        ]
+      },
+      "ownedFiles": [],
+      "dependsOn": [
+        "task_84a9240f"
+      ],
+      "idempotencyKey": "d8-analytics",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846948,
+      "output": {
+        "executed": true,
+        "performed": true,
+        "commercialStarted": false,
+        "code": "ANALYTICS_REPORT_READY",
+        "proposal": {
+          "events": 1,
+          "byDepartment": {
+            "category": 1
+          },
+          "exported": false
+        },
+        "department": "analytics",
+        "catalogWrite": false
+      },
+      "producerId": "analytics_profile"
+    },
+    {
+      "id": "task_158343c3",
+      "kind": "translation",
+      "department": "translation",
+      "specialty": "translation",
+      "assignee": null,
+      "state": "FAILED",
+      "payload": {
+        "text": "Ölfilter",
+        "sourceLocale": "de",
+        "targetLocale": "en"
+      },
+      "ownedFiles": [],
+      "dependsOn": [],
+      "idempotencyKey": "d8-translation-gate",
+      "attempts": 3,
+      "maxAttempts": 3,
+      "leaseOwner": null,
+      "leaseUntil": 1796673846949,
+      "output": null,
+      "producerId": "translator_1",
+      "lastError": "MODEL_NOT_INSTALLED"
+    }
+  ],
+  "messages": []
+}

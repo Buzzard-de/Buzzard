@@ -1,0 +1,30 @@
+{
+  "code": "FULL_DEVELOPMENT_CONTINUE",
+  "at": "2026-12-08T17:56:21Z",
+  "environment": "isolated vitest on KVM guest worktree save-full-worktree-c293; live eight-day runner not used",
+  "livePids": [
+    2113478,
+    2113730,
+    2118777
+  ],
+  "armiesContinued": 12,
+  "scanAfter": "SCAN_IDLE",
+  "qa": "PASS",
+  "esat": "ESAT_PASS",
+  "expertQueue": [],
+  "avatar": "BLOCKED_ASSET",
+  "stt": "MODEL_NOT_INSTALLED",
+  "webrtc": "NOT_STARTED",
+  "hardware": "KVM guest, board null, no laptop inference",
+  "locks": {
+    "catalogWrite": false,
+    "chargeable": false,
+    "realOrder": false,
+    "vat": "VAT_UNVERIFIED"
+  },
+  "protectedHashes": {
+    "catalog": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+    "c01": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+    "vat": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+  }
+}

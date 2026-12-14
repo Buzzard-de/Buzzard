@@ -1,8 +1,10 @@
 /**
  * In-memory catalog search and sort. Does not query production sqlite.
  */
+const { foldSearchText } = require("../../../lib/search/fold");
+
 function normalize(value) {
-  return String(value || "").toLowerCase();
+  return foldSearchText(value);
 }
 
 function searchAndSort(records = [], { q = "", sort = "name", order = "asc" } = {}) {

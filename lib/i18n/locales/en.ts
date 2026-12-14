@@ -435,7 +435,7 @@ export const catalog: TranslationTree = {
     terms: "Terms",
     shipping: "Shipping",
     withdrawal: "Withdrawal",
-    copyright: "© 2026 Buzzard. All rights reserved.",
+    copyright: "© 2026 Buzzard24. All rights reserved.",
   },
   language: {
     label: "Choose language",
@@ -506,11 +506,11 @@ export const catalog: TranslationTree = {
     acceptAll: "Accept all",
   },
   seo: {
-    siteTitle: "Buzzard – Online Shop | Buy products",
+    siteTitle: "Buzzard24 – Catalog and vehicle parts",
     siteDescription:
-      "Buzzard – Over 1,000,000 products in textiles, cosmetics, cleaning, school supplies and more. Free shipping from €79.",
-    ogTitle: "Buzzard – Online Shop",
-    ogDescription: "Over 1,000,000 products. Free shipping from €79, delivery in 1–3 business days.",
+      "Buzzard24 – online catalog with categories for automotive, textiles, electronics and more. Advice by phone and email.",
+    ogTitle: "Buzzard24 – Online catalog",
+    ogDescription: "buzzard24.de — Discover products, browse categories, request advice.",
   },
   product: {
     products: "Products",
@@ -580,6 +580,12 @@ export const catalog: TranslationTree = {
     errorApi: "Contact form is temporarily unavailable. Please email us directly.",
     errorServer: "Sending failed. Please try again or email us directly.",
     altEmail: "Or email us directly:",
+  },
+  errors: {
+    pageTitle: "Page not found",
+    pageText: "The requested page does not exist or was moved.",
+    backHome: "Back to the start page",
+    viewProducts: "View products",
   },
   country: {
     DE: "Germany",

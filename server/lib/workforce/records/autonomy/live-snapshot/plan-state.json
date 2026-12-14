@@ -1,0 +1,158 @@
+{
+  "pid": 2113737,
+  "items": [
+    {
+      "planId": "d8-category",
+      "department": "category",
+      "payload": {
+        "categoryId": "cat-05-02",
+        "sourceText": "Ölfilter",
+        "active": true
+      },
+      "dependsOn": [],
+      "taskId": "task_84a9240f",
+      "state": "COMPLETED",
+      "code": "CATEGORY_CLASSIFIED"
+    },
+    {
+      "planId": "d8-product",
+      "department": "product",
+      "payload": {
+        "sku": "OF-1",
+        "title": "Ölfilter",
+        "categoryId": "cat-05-02"
+      },
+      "dependsOn": [
+        "d8-category"
+      ],
+      "taskId": "task_4fcd3da1",
+      "state": "COMPLETED",
+      "code": "PRODUCT_DRAFT_READY"
+    },
+    {
+      "planId": "d8-seo",
+      "department": "seo",
+      "payload": {
+        "title": "Ölfilter"
+      },
+      "dependsOn": [
+        "d8-product"
+      ],
+      "taskId": "task_94e4a776",
+      "state": "COMPLETED",
+      "code": "SEO_DRAFT_READY"
+    },
+    {
+      "planId": "d8-marketing",
+      "department": "marketing",
+      "payload": {
+        "text": "Filtre taslağı, gönderim yok"
+      },
+      "dependsOn": [],
+      "taskId": "task_aa893248",
+      "state": "COMPLETED",
+      "code": "MARKETING_DRAFT_READY"
+    },
+    {
+      "planId": "d8-customer",
+      "department": "customer",
+      "payload": {
+        "text": "Yağ filtresi uyumu"
+      },
+      "dependsOn": [],
+      "taskId": "task_a2c0b0ff",
+      "state": "COMPLETED",
+      "code": "CUSTOMER_DRAFT_READY"
+    },
+    {
+      "planId": "d8-supplier",
+      "department": "supplier",
+      "payload": {
+        "name": "Nord Filter",
+        "country": "DE",
+        "categoryId": "cat-05-02"
+      },
+      "dependsOn": [],
+      "taskId": "task_92e5ec43",
+      "state": "COMPLETED",
+      "code": "SUPPLIER_REVIEW_ONLY"
+    },
+    {
+      "planId": "d8-price",
+      "department": "price",
+      "payload": {
+        "currency": "EUR",
+        "cost": 10,
+        "marginPercent": 20
+      },
+      "dependsOn": [],
+      "taskId": "task_41d7b214",
+      "state": "COMPLETED",
+      "code": "PRICE_PROPOSAL_READY"
+    },
+    {
+      "planId": "d8-stock",
+      "department": "stock",
+      "payload": {
+        "onHand": 2,
+        "reorderPoint": 5
+      },
+      "dependsOn": [],
+      "taskId": "task_d3e20c06",
+      "state": "COMPLETED",
+      "code": "STOCK_SUGGESTION_READY"
+    },
+    {
+      "planId": "d8-customs",
+      "department": "customs",
+      "payload": {
+        "description": "Ölfilter"
+      },
+      "dependsOn": [],
+      "taskId": "task_61f9d386",
+      "state": "COMPLETED",
+      "code": "CUSTOMS_HINT_READY"
+    },
+    {
+      "planId": "d8-security",
+      "department": "security",
+      "payload": {
+        "actor": "audit"
+      },
+      "dependsOn": [],
+      "taskId": "task_425d8c80",
+      "state": "COMPLETED",
+      "code": "SECURITY_AUDIT_READY"
+    },
+    {
+      "planId": "d8-analytics",
+      "department": "analytics",
+      "payload": {
+        "events": [
+          {
+            "department": "category"
+          }
+        ]
+      },
+      "dependsOn": [
+        "d8-category"
+      ],
+      "taskId": "task_3762c0f6",
+      "state": "COMPLETED",
+      "code": "ANALYTICS_REPORT_READY"
+    },
+    {
+      "planId": "d8-translation-gate",
+      "department": "translation",
+      "payload": {
+        "text": "Ölfilter",
+        "sourceLocale": "de",
+        "targetLocale": "en"
+      },
+      "dependsOn": [],
+      "taskId": "task_158343c3",
+      "state": "FAILED",
+      "code": "MODEL_NOT_INSTALLED"
+    }
+  ]
+}

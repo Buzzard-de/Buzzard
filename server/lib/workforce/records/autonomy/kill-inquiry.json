@@ -1,0 +1,93 @@
+{
+  "code": "KILL_INQUIRY",
+  "at": "2026-12-09T06:31:49.808Z",
+  "source": "eight-day journal RUNNER_STARTED and errors.jsonl; dmesg -T read only",
+  "syslogPresent": [],
+  "oomKillLine": false,
+  "balloonIsOom": false,
+  "livePidsSignaled": false,
+  "processTouched": false,
+  "classified": [
+    {
+      "crash": 1,
+      "pid": 2113737,
+      "startedAt": "2026-12-07T20:03:36.937Z",
+      "killedAt": "2026-12-07T20:03:56.338Z",
+      "signal": "SIGKILL",
+      "ok": true,
+      "code": "SENDER_UNKNOWN",
+      "lifeMs": 19401,
+      "timerMs": 240000,
+      "watchdogStalePossible": false,
+      "oomEvidenced": false,
+      "kernel": "NO_KERNEL_LINE",
+      "processTouched": false
+    },
+    {
+      "crash": 2,
+      "pid": 2113867,
+      "startedAt": "2026-12-07T20:03:57.375Z",
+      "killedAt": "2026-12-08T07:00:17.506Z",
+      "signal": "SIGKILL",
+      "ok": true,
+      "code": "SIGKILL_UNPROVEN",
+      "lifeMs": 39380131,
+      "timerMs": 240000,
+      "watchdogStalePossible": true,
+      "oomEvidenced": false,
+      "kernel": "NO_KERNEL_LINE",
+      "processTouched": false
+    },
+    {
+      "crash": 3,
+      "pid": 2115771,
+      "startedAt": "2026-12-08T07:00:20.225Z",
+      "killedAt": "2026-12-08T14:59:15.128Z",
+      "signal": "SIGKILL",
+      "ok": true,
+      "code": "SIGKILL_UNPROVEN",
+      "lifeMs": 28734903,
+      "timerMs": 240000,
+      "watchdogStalePossible": true,
+      "oomEvidenced": false,
+      "kernel": "NO_KERNEL_LINE",
+      "processTouched": false
+    },
+    {
+      "crash": 4,
+      "pid": 2118777,
+      "startedAt": "2026-12-08T14:59:20.101Z",
+      "killedAt": "2026-12-08T19:30:56.827Z",
+      "signal": "SIGKILL",
+      "ok": true,
+      "code": "SIGKILL_UNPROVEN",
+      "lifeMs": 16296726,
+      "timerMs": 240000,
+      "watchdogStalePossible": true,
+      "oomEvidenced": false,
+      "kernel": "NO_KERNEL_LINE",
+      "processTouched": false
+    },
+    {
+      "crash": 5,
+      "pid": 2180300,
+      "startedAt": "2026-12-08T19:31:05.938Z",
+      "killedAt": "2026-12-09T06:17:58.169Z",
+      "signal": "SIGKILL",
+      "ok": true,
+      "code": "HOST_FORK_NEAR",
+      "lifeMs": 38812231,
+      "timerMs": 240000,
+      "watchdogStalePossible": false,
+      "oomEvidenced": false,
+      "kernel": "HOST_FORK_NEAR",
+      "processTouched": false
+    }
+  ],
+  "notes": [
+    "Crash 1 lived about 19.4s. The live stale timer is 120s plus 120s grace, so that timer could not fire.",
+    "Crashes 2-4 have no kernel line inside 15s. The sender is not identified.",
+    "Crash 5 has a virtual-machine-fork reseed 4s earlier. That is proximity, not a captured sender PID.",
+    "The balloon line is 40 minutes earlier and is not an OOM-kill record."
+  ]
+}

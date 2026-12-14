@@ -366,7 +366,9 @@ function importCandidate(candidate, { actorId = "migration" } = {}) {
     return { ...evaluation, imported: false };
   }
 
-  const brandId = resolveBrandId(candidate.brand, { dryRun: false });
+  const brandId = candidate.brandId != null && candidate.brandId !== ""
+    ? candidate.brandId
+    : resolveBrandId(candidate.brand, { dryRun: false });
 
   const product = productCore.createProduct(
     {
@@ -376,6 +378,7 @@ function importCandidate(candidate, { actorId = "migration" } = {}) {
       gtin: candidate.gtin,
       brandId,
       manufacturer: candidate.brand || null,
+      currency: candidate.currency,
       title: candidate.title,
       description: candidate.description,
       shortDescription: candidate.shortDescription,

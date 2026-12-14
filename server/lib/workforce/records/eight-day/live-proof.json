@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-08T07:02:57.280Z",
+  "orderReceivedAt": "2026-12-07T19:58:00.000Z",
+  "orderReceivedLabel": "7 Aralık 2026, 20:58 (Europe/Berlin)",
+  "deadlineAt": "2026-12-15T19:58:00.000Z",
+  "deadlineLabel": "15 Aralık 2026, 20:58 (Europe/Berlin)",
+  "watchdogPid": 2113730,
+  "runnerPid": 2115771,
+  "phase": "WATCHING",
+  "crashes": 2,
+  "secondCrash": "STALE_HEARTBEAT_AFTER_PAUSE",
+  "catalogWrite": false,
+  "commercialStarted": false,
+  "completionOnce": true,
+  "dayRecord": "/home/ubuntu/buzzard-worktrees/save-full-worktree-c293/server/lib/workforce/records/eight-day/status-2026-12-08.md",
+  "programDay": 1
+}

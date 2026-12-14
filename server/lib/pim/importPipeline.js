@@ -130,6 +130,7 @@ async function runPipeline(raw, options = {}) {
     product = productCore.createProduct(
       {
         ...normalized,
+        currency: normalized.currency || raw.currency,
         supplier: supplierId,
         status: "IMPORTED",
       },

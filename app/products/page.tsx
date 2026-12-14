@@ -34,7 +34,7 @@ export default function ProductsPage() {
         <Suspense fallback={<aside className="home-sidebar" />}>
           <ProductsFilterSidebar />
         </Suspense>
-        <Suspense fallback={<div className="products-grid" />}>
+        <Suspense fallback={<div className="products-grid layout-tablet-safe" />}>
           <ProductList />
         </Suspense>
       </section>

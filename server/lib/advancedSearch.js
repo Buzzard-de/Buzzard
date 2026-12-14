@@ -186,7 +186,9 @@ function createProduct(body = {}, ctx = {}) {
       title: body.title,
       description: body.description,
       price: body.price,
+      currency: body.currency,
       stock: body.stock,
+      brand: body.brand,
       category: body.category,
     },
     { source: "SEARCH", actorId: ctx.actorId }

@@ -14,7 +14,7 @@ const XML = `<?xml version="1.0"?>
     <currency>EUR</currency>
     <stock>4</stock>
     <brand>ATE</brand>
-    <gtin>4006381333931</gtin>
+    <gtin>4006381333937</gtin>
     <category>automotive/bremssystem</category>
   </product>
   <product>
@@ -23,8 +23,8 @@ const XML = `<?xml version="1.0"?>
 </products>`;
 
 const CSV = `sku,name,price,currency,stock,brand,gtin,category
-CSV-LOCAL-1,Bremsbelag,9.5,EUR,2,ATE,4006381333931,automotive/bremssystem
-,Missing sku,1,EUR,1,ATE,4006381333931,automotive/bremssystem
+CSV-LOCAL-1,Bremsbelag,9.5,EUR,2,ATE,4006381333937,automotive/bremssystem
+,Missing sku,1,EUR,1,ATE,4006381333937,automotive/bremssystem
 BAD,row`;
 
 describe("local supplier feed parse", () => {
@@ -44,7 +44,7 @@ describe("local supplier feed parse", () => {
       currency: "EUR",
       stock: 4,
       category: "automotive/bremssystem",
-      gtin: "4006381333931",
+      gtin: "4006381333937",
     });
     expect(parsed.rejected).toEqual([{ index: 1, code: "sku_required" }]);
   });

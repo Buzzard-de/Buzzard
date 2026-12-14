@@ -1,0 +1,142 @@
+{
+  "recordedAt": "2026-12-13T15:04:58.034Z",
+  "programDay": 6,
+  "deadlineAt": "2026-12-15T19:58:00.000Z",
+  "summary": {
+    "entries": 12,
+    "done": 11,
+    "failed": 1,
+    "open": 0,
+    "weightsInstalled": false,
+    "liveTranslation": false,
+    "productionCatalogArmed": false,
+    "commercialExecution": "BLOCKED",
+    "blockedGates": 4,
+    "catalogWrite": false
+  },
+  "plan": [
+    {
+      "planId": "d8-category",
+      "state": "COMPLETED",
+      "code": "CATEGORY_CLASSIFIED"
+    },
+    {
+      "planId": "d8-product",
+      "state": "COMPLETED",
+      "code": "PRODUCT_DRAFT_READY"
+    },
+    {
+      "planId": "d8-seo",
+      "state": "COMPLETED",
+      "code": "SEO_DRAFT_READY"
+    },
+    {
+      "planId": "d8-marketing",
+      "state": "COMPLETED",
+      "code": "MARKETING_DRAFT_READY"
+    },
+    {
+      "planId": "d8-customer",
+      "state": "COMPLETED",
+      "code": "CUSTOMER_DRAFT_READY"
+    },
+    {
+      "planId": "d8-supplier",
+      "state": "COMPLETED",
+      "code": "SUPPLIER_REVIEW_ONLY"
+    },
+    {
+      "planId": "d8-price",
+      "state": "COMPLETED",
+      "code": "PRICE_PROPOSAL_READY"
+    },
+    {
+      "planId": "d8-stock",
+      "state": "COMPLETED",
+      "code": "STOCK_SUGGESTION_READY"
+    },
+    {
+      "planId": "d8-customs",
+      "state": "COMPLETED",
+      "code": "CUSTOMS_HINT_READY"
+    },
+    {
+      "planId": "d8-security",
+      "state": "COMPLETED",
+      "code": "SECURITY_AUDIT_READY"
+    },
+    {
+      "planId": "d8-analytics",
+      "state": "COMPLETED",
+      "code": "ANALYTICS_REPORT_READY"
+    },
+    {
+      "planId": "d8-translation-gate",
+      "state": "FAILED",
+      "code": "MODEL_NOT_INSTALLED"
+    }
+  ],
+  "translationGate": {
+    "planId": "d8-translation-gate",
+    "code": "MODEL_NOT_INSTALLED",
+    "readiness": {
+      "downloadApproved": false,
+      "dependenciesApproved": false,
+      "weightsDownloaded": false,
+      "packagesInstalled": false,
+      "ctranslate2": false,
+      "sentencepiece": false,
+      "opus": {
+        "envSet": false,
+        "marker": false
+      },
+      "opusTargetCount": 23,
+      "m2mTargetCount": 27,
+      "m2mCoversBasque": false,
+      "m2mCoversMaltese": false,
+      "opusCoversSlovene": false,
+      "maltese": {
+        "provider": "NO_QUALIFIED_PROVIDER",
+        "nllbCode": "mlt_Latn",
+        "nllbLicense": "CC-BY-NC-4.0",
+        "nllbCommercialUse": false,
+        "approvedLocalModel": null,
+        "note": "No commercial German–Maltese model is in the approved set. NLLB covers mlt_Latn under CC-BY-NC-4.0 and is not approved. Human translation is the local path until a commercial model is approved."
+      },
+      "m2m": {
+        "envSet": false,
+        "marker": false,
+        "id": "m2m100-418M",
+        "license": "MIT",
+        "commercialUse": true,
+        "sizeNote": "418M fp32 is about 2 GB. CPU fallback. The 1.2B checkpoint is not selected.",
+        "covers": [
+          "lv",
+          "sk",
+          "sl",
+          "gl",
+          "ga"
+        ],
+        "absent": [
+          "eu",
+          "mt"
+        ],
+        "weightsDownloaded": false
+      },
+      "code": "MODEL_NOT_INSTALLED",
+      "catalogWrite": false,
+      "humanReviewed": false
+    }
+  },
+  "runner": {
+    "pid": 2368084,
+    "phase": "IDLE",
+    "at": 1797174295900
+  },
+  "watchdog": {
+    "pid": 2783025,
+    "phase": "WATCHING",
+    "attached": true,
+    "spawned": false
+  }
+}

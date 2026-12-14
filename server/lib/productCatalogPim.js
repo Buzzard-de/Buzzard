@@ -109,10 +109,12 @@ function createProduct(body = {}, ctx = {}) {
   const canonical = require("./productService").recordCanonicalProduct(
     {
       sku,
-      title: body.title || body.name || sku,
+      title: body.title || body.name || "",
       ean: body.barcode || body.ean,
       price: body.sellingPrice ?? body.selling_price,
+      currency: body.currency,
       stock: body.stockQty ?? body.stock_qty,
+      brand: body.brand,
       category: body.categoryId || body.category_id,
     },
     { source: "PIM30", actorId: ctx.actorId }

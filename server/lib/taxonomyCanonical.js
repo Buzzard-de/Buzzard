@@ -4,6 +4,9 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { census } = require("./taxonomy/sourceCensus");
+
+const ROOT = path.join(__dirname, "..", "..");
 
 const CANONICAL_FILE = path.join(__dirname, "..", "..", "data", "buzzard_categories.json");
 const LEGACY_48_NOTE = "smart_menu_48 engine uses 48 L1 codes — map via compatibility layer";
@@ -67,6 +70,7 @@ function resolveCanonicalCategoryId(idOrSlug) {
 
 function getTaxonomyMeta() {
   const canonical = loadCanonicalTaxonomy();
+  const sourceCensus = census({ root: ROOT });
   return {
     canonical: {
       count: canonical.mainCategoryCount,
@@ -78,6 +82,17 @@ function getTaxonomyMeta() {
       count: 48,
       status: "COMPATIBILITY",
       note: LEGACY_48_NOTE,
+    },
+    sourceCensus: {
+      ok: sourceCensus.ok,
+      code: sourceCensus.code,
+      readOnly: true,
+      collapsedToOneCount: false,
+      catalogWrite: false,
+      salesEnabled: false,
+      sources: sourceCensus.sources,
+      difference: sourceCensus.difference,
+      shopRules: sourceCensus.shopRules,
     },
   };
 }

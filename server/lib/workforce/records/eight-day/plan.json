@@ -1,0 +1,86 @@
+{
+  "program": {
+    "startedAt": "2026-12-07T19:58:00.000Z",
+    "startedLabel": "7 Aralık 2026, 20:58 (Europe/Berlin)",
+    "durationHours": 192,
+    "deadlineAt": "2026-12-15T19:58:00.000Z",
+    "deadlineLabel": "15 Aralık 2026, 20:58 (Europe/Berlin)",
+    "idlePolls": 30000,
+    "idlePollMs": 30000
+  },
+  "maxConcurrent": 6,
+  "tasks": [
+    {
+      "planId": "d8-category",
+      "department": "category",
+      "dependsOn": [],
+      "payload": { "categoryId": "cat-05-02", "sourceText": "Ölfilter", "active": true }
+    },
+    {
+      "planId": "d8-product",
+      "department": "product",
+      "dependsOn": ["d8-category"],
+      "payload": { "sku": "OF-1", "title": "Ölfilter", "categoryId": "cat-05-02" }
+    },
+    {
+      "planId": "d8-seo",
+      "department": "seo",
+      "dependsOn": ["d8-product"],
+      "payload": { "title": "Ölfilter" }
+    },
+    {
+      "planId": "d8-marketing",
+      "department": "marketing",
+      "dependsOn": [],
+      "payload": { "text": "Filtre taslağı, gönderim yok" }
+    },
+    {
+      "planId": "d8-customer",
+      "department": "customer",
+      "dependsOn": [],
+      "payload": { "text": "Yağ filtresi uyumu" }
+    },
+    {
+      "planId": "d8-supplier",
+      "department": "supplier",
+      "dependsOn": [],
+      "payload": { "name": "Nord Filter", "country": "DE", "categoryId": "cat-05-02" }
+    },
+    {
+      "planId": "d8-price",
+      "department": "price",
+      "dependsOn": [],
+      "payload": { "currency": "EUR", "cost": 10, "marginPercent": 20 }
+    },
+    {
+      "planId": "d8-stock",
+      "department": "stock",
+      "dependsOn": [],
+      "payload": { "onHand": 2, "reorderPoint": 5 }
+    },
+    {
+      "planId": "d8-customs",
+      "department": "customs",
+      "dependsOn": [],
+      "payload": { "description": "Ölfilter" }
+    },
+    {
+      "planId": "d8-security",
+      "department": "security",
+      "dependsOn": [],
+      "payload": { "actor": "audit" }
+    },
+    {
+      "planId": "d8-analytics",
+      "department": "analytics",
+      "dependsOn": ["d8-category"],
+      "payload": { "events": [{ "department": "category" }] }
+    },
+    {
+      "planId": "d8-translation-gate",
+      "department": "translation",
+      "dependsOn": [],
+      "payload": { "text": "Ölfilter", "sourceLocale": "de", "targetLocale": "en" }
+    }
+  ]
+}

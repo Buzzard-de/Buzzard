@@ -1,0 +1,13 @@
+{
+  "status": "TEST_HOME_ONLY",
+  "liveProcess": "not restarted",
+  "liveHome": "server/lib/workforce/records/eight-day",
+  "liveLock": "LIVE_HOME_LOCKED",
+  "activation": "BUZZARD_AUTONOMY=1 plus autonomy.json enabled true. The supervise command does not set the variable.",
+  "orchestrator": "The runner calls the workforce autonomy orchestrator. The Pusat commerce orchestrator is not invoked.",
+  "emptyQueue": "After the workforce plan is finished, one autonomy tick scans project/gaps.json, skips known ids, and runs the next safe task.",
+  "qa": "dev_worker cannot approve its own result. qa_independent must see a passing test.",
+  "failureCap": 3,
+  "humanQueue": ["MODEL_NOT_INSTALLED", "catalog write", "commercial action", "three QA failures"],
+  "transition": "Switching the running eight-day process requires a separate approval. This change does not restart it, deploy, or merge."
+}

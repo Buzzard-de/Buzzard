@@ -1,0 +1,29 @@
+{
+  "code": "FAZ_B2_MORPH_RIG",
+  "at": "2026-12-08T18:10:31Z",
+  "environment": "isolated vitest on the KVM guest; not the eight-day runner",
+  "morphs": [
+    "jawOpen",
+    "mouthSmile",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "browUp",
+    "mouthFunnel",
+    "viseme_aa"
+  ],
+  "appliedMeshes": [
+    "head",
+    "teeth_lower",
+    "tongue"
+  ],
+  "microphone": "LIVE_DEVICE_ABSENT",
+  "webrtc": "NOT_STARTED",
+  "council": "BLOCKED_ASSET",
+  "photoreal": false,
+  "fileWritten": false,
+  "protectedHashes": {
+    "lib/categories/translations/catalog-locale.json": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+    "docs/software-completion/C-01-human-label-review.json": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+    "data/vat-rate-status.json": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+  }
+}

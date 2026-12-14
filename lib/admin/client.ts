@@ -14,6 +14,7 @@ import type {
   SecurityEvent,
   SecurityOverview,
 } from "./securityTypes";
+import { adminProductMatchesQuery } from "@/lib/admin/productQuery";
 import { isSqliteStoreEnabled } from "@/lib/store/config";
 import { browserFetch } from "@/lib/security/browserFetch";
 import {
@@ -155,9 +156,7 @@ export async function fetchAdminProducts(q?: string): Promise<AdminProduct[]> {
     const products = await storeAdminProducts();
     const filtered = q
       ? products.filter(
-          (p) =>
-            p.name.toLowerCase().includes(q.toLowerCase()) ||
-            p.sku.toLowerCase().includes(q.toLowerCase())
+          (p) => adminProductMatchesQuery(p, q)
         )
       : products;
     return filtered.map(mapStoreProduct);

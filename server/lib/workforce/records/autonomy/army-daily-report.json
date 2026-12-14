@@ -1,0 +1,171 @@
+{
+  "at": "2026-12-08T17:16:19.067Z",
+  "zone": "Europe/Berlin",
+  "model": "existing command center, agent factory, shared memory, queue",
+  "secondOrchestrator": false,
+  "translation": {
+    "state": "QUEUED",
+    "blockedByArmies": false,
+    "catalogWrite": false,
+    "approvedTranslationsChanged": false
+  },
+  "run": {
+    "ok": true,
+    "code": "ARMY_REPORT",
+    "at": "2026-12-08T17:16:19.067Z",
+    "activeArmies": 12,
+    "capacity": 6,
+    "peakConcurrent": 6,
+    "busy": 0,
+    "completed": [
+      "product",
+      "supplier",
+      "price",
+      "stock",
+      "order",
+      "finance",
+      "logistics",
+      "customs",
+      "customer",
+      "marketing",
+      "security",
+      "website"
+    ],
+    "retry": [],
+    "expert": [],
+    "steps": [
+      {
+        "army": "product",
+        "code": "TECDOC_READY",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "supplier",
+        "code": "SUPPLIER_FEED_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "price",
+        "code": "VAT_UNVERIFIED",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "stock",
+        "code": "STOCK_ALIGNED",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "order",
+        "code": "ORDER_SIMULATION",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "finance",
+        "code": "FINANCE_SIMULATION",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "logistics",
+        "code": "LOGISTICS_SIMULATION",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "customs",
+        "code": "CUSTOMS_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "customer",
+        "code": "CUSTOMER_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "marketing",
+        "code": "MARKETING_DRAFT",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "security",
+        "code": "ESAT_PASS",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      },
+      {
+        "army": "website",
+        "code": "VIEWPORT_READY",
+        "qa": "PASS",
+        "security": "ESAT_PASS",
+        "passed": true
+      }
+    ],
+    "translationBlocked": false,
+    "inspection": [
+      {"army": "product", "alreadyPresent": "product draft, GTIN checksum, category placement", "thisRun": "local TecDoc readiness via lookupVehicle", "notDone": "no production catalog write, no live TecDoc account"},
+      {"army": "supplier", "alreadyPresent": "CSV XML JSON REST manual intake and profile lock", "thisRun": "desk runs the local fixture through the factory", "notDone": "no credentials, no live endpoint"},
+      {"army": "price", "alreadyPresent": "market identity and VAT_UNVERIFIED draft", "thisRun": "desk keeps chargeable false", "notDone": "unverified VAT is not chargeable"},
+      {"army": "stock", "alreadyPresent": "single-feed stock draft", "thisRun": "multi-supplier mismatch and stale alert", "notDone": "no purchase"},
+      {"army": "order", "alreadyPresent": "order simulation with cancel and return drafts", "thisRun": "desk runs the simulation", "notDone": "no real order"},
+      {"army": "finance", "alreadyPresent": "payments finance refuses capture while sales are locked", "thisRun": "SEPA reconciliation simulation, no money movement", "notDone": "no bank transfer"},
+      {"army": "logistics", "alreadyPresent": "DHL DPD GLS Hermes UPS mock adapters with human gate", "thisRun": "quote and tracking simulation without createShipment", "notDone": "no label and no shipment"},
+      {"army": "customs", "alreadyPresent": "HS hint, missing documents, sanctions unverified", "thisRun": "desk draft with the three local documents", "notDone": "no filing and no sanctions clearance"},
+      {"army": "customer", "alreadyPresent": "classification, redaction, draft reply", "thisRun": "desk draft", "notDone": "no email sent and no action on behalf of a customer"},
+      {"army": "marketing", "alreadyPresent": "Mira Leon Amelia Adrian drafts", "thisRun": "desk draft", "notDone": "no spend, account, or publication"},
+      {"army": "security", "alreadyPresent": "Esat review and simulation analytics", "thisRun": "independent QA plus Esat on every army", "notDone": "simulation is not a sales report"},
+      {"army": "website", "alreadyPresent": "storefront breakpoints including 769-1024 tablet", "thisRun": "viewport classifier reads that CSS", "notDone": "no new page layout and the open tablet task stays a layout task"}
+    ],
+    "locks": {
+      "catalogWrite": false,
+      "commercialStarted": false,
+      "chargeable": false,
+      "liveCutover": false
+    }
+  },
+  "locks": {
+    "catalogWrite": false,
+    "vatFileChanged": false,
+    "c01Changed": false,
+    "c01Note": "This run only read the file. Its worktree difference from HEAD dates from 2026-12-07 and was not rewritten.",
+    "commercialActions": "closed",
+    "liveCutover": false,
+    "paidApi": false,
+    "modelDownload": false,
+    "protectedHashes": {
+      "lib/categories/translations/catalog-locale.json": "b45a408007f9ced53ae824fcd33b62632e5193afae7925971b1b847bb40b8478",
+      "docs/software-completion/C-01-human-label-review.json": "4ec5b222bc98bb68511a5cd92dc02d55372ae10d412ac8e0bf29115ab3940563",
+      "data/vat-rate-status.json": "5ed6254f8dab15afaa5a04f9e218df6263512d6ed3eb5a7a50a4cd0b25734455"
+    }
+  },
+  "tests": {
+    "armyDesk": "5 passed",
+    "workforceRegression": "94 passed across department, orchestrator, chain, workforce, authority, autonomy, bridge, eight-day, program, phase2",
+    "unitCi": "82 passed",
+    "failed": []
+  },
+  "capacity": {
+    "maxConcurrent": 6,
+    "peakConcurrent": 6,
+    "busyAfter": 0,
+    "activeArmies": 12
+  }
+}

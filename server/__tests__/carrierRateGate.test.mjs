@@ -168,6 +168,7 @@ describe("T-8.2 controlled carrier rates", () => {
       expect(typeof adapter.createLabel).toBe("function");
       expect(typeof adapter.trackShipment).toBe("function");
       expect(adapter.createShipment({ orderId: "dry-rate" }).code).toBe("HUMAN_GATE_REQUIRED");
+      expect(adapter.createShipment({ orderId: "dry-rate" }).liveShipment).toBe(false);
       expect(adapter.createShipment({ orderId: "dry-rate" }).label).toBe(false);
       expect(adapter.createLabel().code).toBe("HUMAN_GATE_REQUIRED");
       expect(adapter.trackShipment({ status: "transit" }).live).toBe(false);

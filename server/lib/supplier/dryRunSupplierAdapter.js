@@ -119,6 +119,25 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
     return this.normalizeProduct(raw);
   }
 
+  keepIntake(product, index, records, rejected) {
+    const { validateCoreIntake } = require("../productValidator");
+    const intake = validateCoreIntake({
+      sku: product.sku,
+      name: product.title,
+      brand: product.brand || undefined,
+      ean: product.ean || product.gtin || undefined,
+      price: product.price == null ? undefined : product.price,
+      currency: product.currency || undefined,
+      stock: product.stock,
+      category: product.category || undefined,
+    });
+    if (!intake.ok) {
+      rejected.push({ index, code: intake.errors[0], errors: intake.errors });
+      return;
+    }
+    records.push(product);
+  }
+
   normalizeProduct(raw) {
     return {
       supplierSku: raw.supplier_sku || raw.sku || "",

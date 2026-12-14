@@ -266,7 +266,7 @@
 
 @media (max-width: 599px) {
   body {
-    padding-bottom: 68px;
+    padding-bottom: calc(var(--mobile-nav-h, 64px) + var(--consent-h, 0px));
   }
 
   .mobile-bottom-nav {

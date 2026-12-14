@@ -60,3 +60,20 @@ export function readMarketRouteClass(originCountry: unknown, destinationCountry:
     destinationCountry: destination,
   };
 }
+
+export function readCountryEquality(marketCountry: unknown, shippingCountry: unknown) {
+  const market = normalizeDeliverableCountryCode(marketCountry);
+  const shipping = normalizeDeliverableCountryCode(shippingCountry);
+  if (!market || !shipping) {
+    return {
+      equality: "NOT_COUNTRY" as const,
+      marketCountry: market,
+      shippingCountry: shipping,
+    };
+  }
+  return {
+    equality: (market === shipping ? "SAME" : "DIFFERENT") as "SAME" | "DIFFERENT",
+    marketCountry: market,
+    shippingCountry: shipping,
+  };
+}

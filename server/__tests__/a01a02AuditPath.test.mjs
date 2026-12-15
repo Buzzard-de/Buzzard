@@ -161,8 +161,8 @@ describe("A01 audit.js masking", () => {
         });
         const varied = lastAuditEntry(captured);
         expect(varied.field).toBe(field);
-        expect(varied.oldValue).toBe("visible-old");
-        expect(varied.newValue).toBe("visible-new");
+        expect(varied.oldValue).toBe("[REDACTED]");
+        expect(varied.newValue).toBe("[REDACTED]");
       }
     });
     expect(auditLogSha256()).toBe(before);

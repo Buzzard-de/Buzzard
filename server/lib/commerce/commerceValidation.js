@@ -7,6 +7,11 @@ function roundMoney(n) {
   return Math.round(Number(n) * 100) / 100;
 }
 
+function readMoneyCents(amount) {
+  if (typeof amount !== "number" || !Number.isFinite(amount)) return null;
+  return Math.round(roundMoney(amount) * 100);
+}
+
 function validateQuantity(qty) {
   const n = Number(qty);
   if (!Number.isFinite(n) || !Number.isInteger(n) || n < 1) {
@@ -43,7 +48,12 @@ function rejectClientTotals(clientTotals = {}) {
     clientTotals.total !== undefined ||
     clientTotals.tax !== undefined ||
     clientTotals.shipping !== undefined ||
-    clientTotals.discount !== undefined
+    clientTotals.discount !== undefined ||
+    clientTotals.paymentStatus !== undefined ||
+    clientTotals.supplierCost !== undefined ||
+    clientTotals.supplierId !== undefined ||
+    clientTotals.margin !== undefined ||
+    clientTotals.items !== undefined
   ) {
     return {
       ok: false,
@@ -155,6 +165,20 @@ function validateCartItemCount(count) {
   return { ok: true };
 }
 
+function readCountryCodeStatus(country) {
+  if (typeof country !== "string") {
+    if (country === undefined || country === null) {
+      return { status: "MISSING", country: null };
+    }
+    return { status: "INVALID_TYPE", country: null };
+  }
+  const normalized = country.trim().toUpperCase();
+  if (!normalized) {
+    return { status: "MISSING", country: null };
+  }
+  return { status: "PROVIDED", country: normalized };
+}
+
 function validateAddress(address = {}, { requireFields = false } = {}) {
   const errors = [];
   if (requireFields) {
@@ -172,6 +196,7 @@ function validateAddress(address = {}, { requireFields = false } = {}) {
 
 module.exports = {
   roundMoney,
+  readMoneyCents,
   validateQuantity,
   validatePrice,
   validateDiscount,
@@ -181,4 +206,5 @@ module.exports = {
   computeOrderTotals,
   validateCartItemCount,
   validateAddress,
+  readCountryCodeStatus,
 };

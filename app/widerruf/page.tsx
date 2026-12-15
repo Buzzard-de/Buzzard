@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPageShell, catalogModeNotice } from "@/components/LegalPageShell";
+import { CatalogModeNotice, LegalPageShell } from "@/components/LegalPageShell";
 import WiderrufFormTemplate from "@/components/legal/WiderrufFormTemplate";
 import { CONTACT_EMAIL } from "@/lib/site/contact";
 
@@ -17,7 +17,7 @@ export default function WiderrufPage() {
       breadcrumb="Widerruf"
       binding
     >
-      {catalogModeNotice()}
+      <CatalogModeNotice />
 
       <section>
         <h2>Aktueller Status</h2>

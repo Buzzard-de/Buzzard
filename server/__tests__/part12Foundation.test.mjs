@@ -20,7 +20,14 @@ describe("Part 12 P1 production hardening", () => {
 
   it("dbPaths centralizes database path", async () => {
     const dbPaths = await import("../lib/dbPaths.js");
-    expect(dbPaths.resolveDbPath()).toMatch(/\.db$/);
+    const previous = process.env.BUZZARD_DB_PATH;
+    delete process.env.BUZZARD_DB_PATH;
+    try {
+      expect(dbPaths.resolveDbPath()).toMatch(/buzzard\.db$/);
+    } finally {
+      if (previous === undefined) delete process.env.BUZZARD_DB_PATH;
+      else process.env.BUZZARD_DB_PATH = previous;
+    }
     expect(dbPaths.getPersistenceInfo().mode).toBeTruthy();
   });
 

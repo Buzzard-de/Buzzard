@@ -3868,6 +3868,8 @@ migrateCoreFoundationPart10();
 migrateCoreFoundationPart16();
 migrateCoreFoundationPart17();
 
+const { migrateShipmentFindings } = require("./operations/shipmentFindings");
+migrateShipmentFindings(db);
 
 function seed() {
   const count = db.prepare("SELECT COUNT(*) n FROM categories").get().n;

@@ -839,4 +839,9 @@ export const catalog: TranslationTree = {
       disclaimer: "I am an AI assistant and only share verified shop data.",
     },
   },
+  storefrontBanner: {
+    strong: "Catalog mode:",
+    body: "Some features (reviews, account sync) turn on when our backend is online. Products and navigation keep working.",
+    dismiss: "Dismiss notice",
+  },
 };

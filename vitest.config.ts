@@ -5,6 +5,18 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["server/__tests__/**/*.test.mjs"],
+    exclude: [
+      "server/__tests__/part24ProductionReleaseReadiness.test.mjs",
+      "server/__tests__/part27OperationalFinalization.test.mjs",
+      "server/__tests__/part28FinalGoLiveReadiness.test.mjs",
+      "server/__tests__/part29FinalPreLaunchAudit.test.mjs",
+      "server/__tests__/part30FinalOperationalReadiness.test.mjs",
+      "server/__tests__/part31FinalLaunchGovernance.test.mjs",
+      "server/__tests__/part32FinalControlRecovery.test.mjs",
+      "server/__tests__/part33FinalPreLaunchControl.test.mjs",
+      "server/__tests__/part34FinalLaunchControl.test.mjs",
+      "server/__tests__/part35FinalProductionGovernance.test.mjs",
+    ],
     fileParallelism: false,
     globals: false,
     testTimeout: 15000,

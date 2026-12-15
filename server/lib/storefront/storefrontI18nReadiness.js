@@ -8,13 +8,19 @@ const REQUIRED_LOCALES = ["de", "en", "ar"];
 const OPTIONAL_LOCALES = ["fr", "tr"];
 const PROJECT_ROOT = path.resolve(__dirname, "../../../");
 
+const UI_LOCALES = [
+  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "hr", "hu", "it",
+  "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
+];
+
 function localeFileExists(locale) {
-  const p = path.join(PROJECT_ROOT, "lib", "i18n", "locales", `${locale}.ts`);
-  return fs.existsSync(p);
+  const ts = path.join(PROJECT_ROOT, "lib", "i18n", "locales", `${locale}.ts`);
+  const json = path.join(PROJECT_ROOT, "lib", "i18n", "locales", "messages", `${locale}.json`);
+  return fs.existsSync(ts) || fs.existsSync(json);
 }
 
 function getI18nReadiness() {
-  const configured = ["de", "en", "tr", "ar"].filter(localeFileExists);
+  const configured = UI_LOCALES.filter(localeFileExists);
   const requiredPresent = REQUIRED_LOCALES.every((l) => configured.includes(l));
   const frPresent = localeFileExists("fr");
 

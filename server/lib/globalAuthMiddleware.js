@@ -7,15 +7,14 @@ const { validateCsrfForRequest } = require("./csrf");
 
 function wrapRouteHandler(method, routePath, handler) {
   const policy = resolveRoutePermission(method, routePath);
-  if (!policy) return handler;
 
   return function guardedHandler(req, res) {
-    if (policy.public) {
-      return handler(req, res);
-    }
-
     if (!validateCsrfForRequest(req, res)) {
       return;
+    }
+
+    if (!policy || policy.public) {
+      return handler(req, res);
     }
 
     const identity = authFacade.requireAuth(req, res, { realm: "admin" });

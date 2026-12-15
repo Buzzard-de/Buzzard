@@ -2,7 +2,7 @@ import { SUPPORTED_LOCALES, type BuzzardLocale } from "./types";
 import { absoluteUrl } from "@/lib/seo/config";
 
 export const DEFAULT_LOCALE: BuzzardLocale = "de";
-export const LOCALE_PREFIX_PATTERN = /^\/(de|en|tr|ar)(\/|$)/;
+export const LOCALE_PREFIX_PATTERN = new RegExp(`^/(${SUPPORTED_LOCALES.join("|")})(/|$)`);
 
 export function stripLocalePrefix(pathname: string): { locale: BuzzardLocale | null; path: string } {
   const match = pathname.match(LOCALE_PREFIX_PATTERN);

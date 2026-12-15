@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import type { BuzzardLocale } from "@/lib/i18n/types";
-import { hasManualLocaleOverride } from "@/lib/i18n/detect";
+import { hasManualLocaleOverride, languageCodeFromTag } from "@/lib/i18n/detect";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/types";
 import { useLocale } from "@/lib/i18n/context";
 import {
   defaultMarketCountryCode,
@@ -61,9 +62,9 @@ export function MarketProvider({ children }: { children: ReactNode }) {
       persistCountryCode(country.code, manual);
 
       if (manual && !hasManualLocaleOverride()) {
-        const locale = country.language as BuzzardLocale;
-        if (["de", "en", "tr", "ar"].includes(locale)) {
-          setLocale(locale, false);
+        const locale = languageCodeFromTag(String(country.language));
+        if (SUPPORTED_LOCALES.includes(locale as BuzzardLocale)) {
+          setLocale(locale as BuzzardLocale, false);
         }
       }
     },

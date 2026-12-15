@@ -1,0 +1,35 @@
+{
+  "published_match": true,
+  "targets": 2638,
+  "fully_read": 2638,
+  "unread": [],
+  "status": {
+    "UNKNOWN": 523,
+    "BLOCKED_EXTERNAL": 303,
+    "PARTIAL": 9,
+    "CODE_ONLY": 1781,
+    "MOCK_ONLY": 22
+  },
+  "languages": {
+    "TypeScript": 887,
+    "JavaScript": 1438,
+    "Shell": 16,
+    "PowerShell": 4,
+    "HTML": 3,
+    "Python": 285,
+    "CSS": 5
+  },
+  "documented": 707,
+  "funcs": 2492,
+  "exact_blob_groups": 0,
+  "norm_groups": 0,
+  "head_counterparts_jaccard_ge_0.5": 14,
+  "edges": 7155,
+  "archives": 1580,
+  "zip_failed": [],
+  "zip_unique_source_members": 0,
+  "archive_blobs_not_elsewhere": 829,
+  "unclear": 703,
+  "misfiled": 436,
+  "risks": 251
+}

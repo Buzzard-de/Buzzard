@@ -1,4 +1,5 @@
 import type { BuzzardLocale } from "@/lib/i18n/types";
+import extraTemplates from "./locale-templates.json";
 
 export const EMAIL_TEMPLATE_KEYS = [
   "account_verification",
@@ -18,6 +19,7 @@ type EmailTemplate = {
 };
 
 const templates: Record<BuzzardLocale, Record<EmailTemplateKey, EmailTemplate>> = {
+  ...(extraTemplates as Record<Exclude<BuzzardLocale, "de" | "en" | "tr" | "ar">, Record<EmailTemplateKey, EmailTemplate>>),
   de: {
     account_verification: { subject: "Bitte bestätigen Sie Ihr Buzzard-Konto", body: "Hallo {firstName},\n\nbitte bestätigen Sie Ihre E-Mail-Adresse." },
     password_reset: { subject: "Passwort zurücksetzen", body: "Hallo {firstName},\n\nsetzen Sie Ihr Passwort über den Link zurück." },
@@ -57,7 +59,11 @@ const templates: Record<BuzzardLocale, Record<EmailTemplateKey, EmailTemplate>> 
 };
 
 export function getEmailTemplate(key: EmailTemplateKey, locale: BuzzardLocale): EmailTemplate {
-  return templates[locale]?.[key] ?? templates.de[key];
+  const template = templates[locale]?.[key];
+  if (!template) {
+    throw new Error(`missing_email_template:${locale}.${key}`);
+  }
+  return template;
 }
 
 export function renderEmailTemplate(

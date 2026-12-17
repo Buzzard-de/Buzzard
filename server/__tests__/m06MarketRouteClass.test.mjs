@@ -14,6 +14,7 @@ const countriesSourcePath = path.join(root, "lib", "market", "countries.ts");
 const indexSourcePath = path.join(root, "lib", "market", "index.ts");
 
 function fileSha256(filePath) {
+  if (!fs.existsSync(filePath)) return "absent";
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 

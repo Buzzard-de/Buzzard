@@ -316,6 +316,10 @@ function isAiActor(actorType) {
   return actorType === "ai" || (typeof actorType === "string" && (actorType.startsWith("ai_") || actorType.startsWith("ai-")));
 }
 
+function approvalActorType(role) {
+  return isAiActor(role) ? "ai" : "human";
+}
+
 function updateTaskStatus(id, status, { error, result, actorType } = {}) {
   const existing = db.prepare("SELECT * FROM core_ai_tasks WHERE id = ?").get(id);
   if (!existing) return null;
@@ -652,6 +656,7 @@ module.exports = {
   updateTaskStatus,
   createApproval,
   listApprovals,
+  approvalActorType,
   decideApproval,
   createEscalation,
   listEscalations,

@@ -565,6 +565,14 @@ class CostController:
 # CENTRAL AI MEMORY / KNOWLEDGE BASE
 # ---------------------------------------------------------------------------
 
+def _contains_secret(value: str) -> bool:
+    lowered = str(value or "").lower()
+    return any(
+        marker in lowered
+        for marker in ("api_key=", "password=", "secret=", "bearer ", "sk-", "-----begin ")
+    )
+
+
 class KnowledgeBase:
     """
     Central memory with provenance, confidence, tags and optional expiry.
@@ -590,6 +598,15 @@ class KnowledgeBase:
     ) -> str:
         if not namespace or not key or not content:
             raise ValueError("namespace, key and content are required")
+        if _contains_secret(key) or _contains_secret(content):
+            self.audit.write(
+                "memory_rejected",
+                agent_id or "system",
+                "WARNING",
+                None,
+                {"reason": "secret_material"},
+            )
+            raise ValueError("memory content rejected")
         confidence = max(0.0, min(1.0, float(confidence)))
         now = utc_now()
         memory_id = new_id("mem")
@@ -653,6 +670,10 @@ class KnowledgeBase:
         r = rows[0]
         if r["expires_at"] and r["expires_at"] < utc_now():
             return None
+        try:
+            tags = tuple(json.loads(r["tags_json"] or "[]"))
+        except (TypeError, json.JSONDecodeError):
+            tags = ()
         return MemoryRecord(
             memory_id=r["memory_id"],
             namespace=r["namespace"],
@@ -662,7 +683,7 @@ class KnowledgeBase:
             confidence=r["confidence"],
             created_at=r["created_at"],
             updated_at=r["updated_at"],
-            tags=tuple(json.loads(r["tags_json"])),
+            tags=tags,
             agent_id=r["agent_id"],
             expires_at=r["expires_at"],
         )
@@ -1258,6 +1279,15 @@ class DisasterRecovery:
         # Restore is always considered destructive/high-risk.
         if not approval_id:
             raise PermissionError("Human approval is required for database restore.")
+        approved = self.store.query(
+            "SELECT status, decided_by FROM approval_requests WHERE approval_id=?",
+            (approval_id,),
+        )
+        if not approved or approved[0]["status"] != "APPROVED":
+            raise PermissionError("Valid APPROVED human approval is required.")
+        decided_by = str(approved[0]["decided_by"] or "")
+        if decided_by == "ai" or decided_by.startswith("ai_") or decided_by.startswith("ai-"):
+            raise PermissionError("AI cannot approve a restore.")
 
         source = Path(backup_file)
         target = Path(target_path)

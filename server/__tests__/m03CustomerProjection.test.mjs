@@ -2,9 +2,10 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+import { loadIsolatedBuzzardDatabase, releaseIsolatedDatabase } from "./helpers/isolatedDatabase.mjs";
 
 const require = createRequire(import.meta.url);
-const { db } = require("../lib/db.js");
+const { db, dbPath } = loadIsolatedBuzzardDatabase(require, "m03");
 const orderService = require("../lib/commerce/orderService.js");
 
 const orderId = "ord_m03_customer_view";
@@ -49,6 +50,7 @@ beforeAll(() => {
 
 afterAll(() => {
   db.prepare("DELETE FROM commerce_orders WHERE id = ?").run(orderId);
+  releaseIsolatedDatabase(db, dbPath);
 });
 
 describe("M03 customer order projection", () => {

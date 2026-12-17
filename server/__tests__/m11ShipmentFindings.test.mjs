@@ -2,10 +2,16 @@ import { describe, it, expect, afterAll, vi } from "vitest";
 import { createRequire } from "node:module";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
 import { fileURLToPath } from "node:url";
+import {
+  clearIsolatedDatabase,
+  createIsolatedDatabasePath,
+  isolatedProcessEnv,
+  lockSalesForTests,
+  removeTrackedDatabases,
+} from "./helpers/isolatedDatabase.mjs";
 
 const require = createRequire(import.meta.url);
 const {
@@ -19,9 +25,10 @@ const {
 const { can } = require("../lib/rbac.js");
 const { maskAuditFields } = require("../lib/coreAudit.js");
 
+lockSalesForTests();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..", "..");
-const dbPath = path.join(os.tmpdir(), `buzzard-m11-${process.pid}-${Date.now()}.db`);
+const dbPath = createIsolatedDatabasePath("m11");
 const auditLogPath = path.join(root, "server", "data", "audit-log.json");
 const securityLogPath = path.join(root, "server", "data", "security-log.json");
 
@@ -76,17 +83,11 @@ function schemaNames(db) {
 }
 
 function removeDatabase(filePath) {
-  for (const suffix of ["", "-wal", "-shm"]) {
-    const file = `${filePath}${suffix}`;
-    if (fs.existsSync(file)) fs.unlinkSync(file);
-  }
+  clearIsolatedDatabase(filePath);
 }
 
 afterAll(() => {
-  for (const suffix of ["", "-wal", "-shm"]) {
-    const file = `${dbPath}${suffix}`;
-    if (fs.existsSync(file)) fs.unlinkSync(file);
-  }
+  removeTrackedDatabases();
 });
 
 describe("M11 shipment findings", () => {
@@ -252,7 +253,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("lists CREATE before REVIEW when both events share one timestamp", () => {
-    const orderPath = path.join(os.tmpdir(), `buzzard-m11-order-${process.pid}-${Date.now()}.db`);
+    const orderPath = createIsolatedDatabasePath("m11-order");
     vi.useFakeTimers({ now: new Date("2026-12-15T11:48:00.000Z") });
     try {
       const store = openTempShipmentFindings(orderPath);
@@ -333,7 +334,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("lets two concurrent creates leave a single open finding", async () => {
-    const racePath = path.join(os.tmpdir(), `buzzard-m11-race-${process.pid}.db`);
+    const racePath = createIsolatedDatabasePath("m11-race");
     const prepared = openTempShipmentFindings(racePath);
     prepared.close();
     const modulePath = path.join(root, "server", "lib", "operations", "shipmentFindings.js");
@@ -348,7 +349,7 @@ describe("M11 shipment findings", () => {
             store.close();
             parentPort.postMessage({ created: result.created, code: result.code, id: result.finding && result.finding.id });
           `,
-          { eval: true, workerData }
+          { eval: true, workerData, env: isolatedProcessEnv() }
         );
         worker.once("message", resolve);
         worker.once("error", reject);
@@ -372,7 +373,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("applies the first migration and keeps rows on the second run", () => {
-    const filePath = path.join(os.tmpdir(), `buzzard-m11-migrate-${process.pid}.db`);
+    const filePath = createIsolatedDatabasePath("m11-migrate");
     removeDatabase(filePath);
     const db = openIsolatedDatabase(filePath);
     migrateShipmentFindings(db);
@@ -399,7 +400,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("joins an open transaction instead of committing it", () => {
-    const filePath = path.join(os.tmpdir(), `buzzard-m11-owner-${process.pid}.db`);
+    const filePath = createIsolatedDatabasePath("m11-owner");
     removeDatabase(filePath);
     const db = openIsolatedDatabase(filePath);
     db.exec("BEGIN IMMEDIATE");
@@ -413,7 +414,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("rolls back every new table and index when one migration statement fails", () => {
-    const filePath = path.join(os.tmpdir(), `buzzard-m11-rollback-${process.pid}.db`);
+    const filePath = createIsolatedDatabasePath("m11-rollback");
     removeDatabase(filePath);
     const db = openIsolatedDatabase(filePath);
     expect(() => {
@@ -442,7 +443,7 @@ describe("M11 shipment findings", () => {
   });
 
   it("lets two concurrent migrations finish with one schema", async () => {
-    const filePath = path.join(os.tmpdir(), `buzzard-m11-migrate-race-${process.pid}.db`);
+    const filePath = createIsolatedDatabasePath("m11-migrate-race");
     removeDatabase(filePath);
     const prepared = openIsolatedDatabase(filePath);
     prepared.close();
@@ -465,7 +466,7 @@ describe("M11 shipment findings", () => {
               db.close();
             }
           `,
-          { eval: true, workerData: { modulePath, dbPath: filePath } }
+          { eval: true, workerData: { modulePath, dbPath: filePath }, env: isolatedProcessEnv() }
         );
         worker.once("message", resolve);
         worker.once("error", reject);

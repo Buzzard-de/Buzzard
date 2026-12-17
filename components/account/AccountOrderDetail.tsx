@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { orderLookupView } from "@/lib/account/orderLookup";
 import { fetchAccountOrder } from "@/lib/account/client";
 import type { CustomerOrder } from "@/lib/account/types";
 import { useLocale } from "@/lib/i18n/context";
@@ -49,14 +50,30 @@ function OrderDetailInner() {
   const orderNumber = searchParams.get("order") || "";
   const { t } = useLocale();
   const [order, setOrder] = useState<CustomerOrder | null>(null);
+  const [lookup, setLookup] = useState<"loading" | "ready" | "missing">("loading");
 
   useEffect(() => {
     if (!orderNumber) return;
-    fetchAccountOrder(orderNumber).then(setOrder).catch(() => setOrder(null));
+    let cancelled = false;
+    setLookup("loading");
+    fetchAccountOrder(orderNumber)
+      .then((next) => {
+        if (cancelled) return;
+        setOrder(next);
+        setLookup("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setLookup("missing");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [orderNumber]);
 
-  if (!orderNumber) return <p>{t("account.orderMissing")}</p>;
-  if (!order) return <p>{t("account.orderLoading")}</p>;
+  const lookupView = orderLookupView(orderNumber, lookup, order);
+  if (lookupView === "missing-number") return <p>{t("account.orderMissing")}</p>;
+  if (lookupView === "loading") return <p>{t("account.orderLoading")}</p>;
+  if (lookupView === "not-found" || !order) return <p>{t("checkout.orderNotFound")}</p>;
 
   const shipments = order.shipments || [];
 

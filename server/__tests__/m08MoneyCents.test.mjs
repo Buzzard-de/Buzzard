@@ -15,6 +15,7 @@ const auditLogPath = path.join(root, "server", "data", "audit-log.json");
 const securityLogPath = path.join(root, "server", "data", "security-log.json");
 
 function fileSha256(filePath) {
+  if (!fs.existsSync(filePath)) return "absent";
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 

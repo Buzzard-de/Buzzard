@@ -25,7 +25,7 @@ export default function ContactForm() {
   const [messageColor, setMessageColor] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formStartedAt] = useState(() => Date.now());
-  const [prefillMessage, setPrefillMessage] = useState("");
+  const [draft, setDraft] = useState("");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -35,9 +35,7 @@ export default function ContactForm() {
       setMessage(t("contactForm.success"));
     }
     const inquiryMessage = params.get("message");
-    if (inquiryMessage) {
-      setPrefillMessage(decodeURIComponent(inquiryMessage));
-    }
+    if (inquiryMessage) setDraft(inquiryMessage);
   }, [t]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -106,6 +104,7 @@ export default function ContactForm() {
       setMessageColor("#c9a840");
       setMessage(t("contactForm.success"));
       form.reset();
+      setDraft("");
     } catch {
       setMessageColor("#e8a0a0");
       setMessage(t("contactForm.errorServer"));
@@ -157,7 +156,8 @@ export default function ContactForm() {
           placeholder={t("contactForm.messagePlaceholder")}
           required
           maxLength={LIMITS.message}
-          defaultValue={prefillMessage}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
           disabled={submitting}
         />
         <button type="submit" className="contact-form-btn" disabled={submitting}>

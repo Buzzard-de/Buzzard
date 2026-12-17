@@ -30,6 +30,11 @@ import {
   writeLocalCart,
 } from "@/lib/cart/storage";
 import { resolveLinePricing } from "@/lib/checkout/totals";
+import { isSalesEnabled } from "@/lib/shop/mode";
+import {
+  catalogLineSurvivesCommerceFailure,
+  mergeServerAndLocalLines,
+} from "@/lib/cart/salesLockCart";
 import { trackMarketingEvent } from "@/lib/marketing/events";
 import { useMarket } from "@/lib/market/context";
 import { markCartRecovered, trackAbandonedCart } from "@/lib/crmLoyalty/client";
@@ -136,14 +141,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLastErrorKey(null);
     try {
       const data = await hydrateCommerceCart(customerId);
-      setItems(data.items);
-      setServerSubtotal(data.subtotal);
+      const merged = isSalesEnabled() ? data.items : mergeServerAndLocalLines(data.items, readCart());
+      if (!isSalesEnabled()) writeCart(merged);
+      setItems(merged);
+      setServerSubtotal(!isSalesEnabled() && merged.length > data.items.length ? null : data.subtotal);
       setServerDiscount(data.discount);
       if (data.couponCode) {
         setCouponCode(data.couponCode);
         writeCoupon(data.couponCode);
       }
     } catch {
+      if (!isSalesEnabled()) setItems(readCart());
       setLastErrorKey("commerce.syncFailed");
     } finally {
       setSyncing(false);
@@ -243,10 +251,37 @@ export function CartProvider({ children }: { children: ReactNode }) {
         addingRef.current = false;
         setSyncing(false);
         if (!result.ok) {
+          if (catalogLineSurvivesCommerceFailure(isSalesEnabled(), result.errorKey)) {
+            const priced = resolveLinePricing(input.productId, variantIds, qty);
+            if (priced) {
+              const lineId = createCartLineId(input.productId, variantIds);
+              const current = readCart();
+              const existing = current.find((item) => item.lineId === lineId);
+              const nextItem: CartLineItem = {
+                lineId,
+                productId: input.productId,
+                name: priced.name,
+                sku: priced.sku,
+                unitPrice: priced.unitPrice,
+                qty: existing ? existing.qty + qty : qty,
+                variantIds,
+                variantLabel: priced.variantLabel,
+                imageKey: priced.imageKey,
+                vatRate: priced.vatRate,
+              };
+              const next = existing
+                ? current.map((item) => (item.lineId === lineId ? nextItem : item))
+                : [...current, nextItem];
+              writeCart(next);
+              setItems((prev) => mergeServerAndLocalLines(prev, next));
+              dispatchCartUpdated();
+              return true;
+            }
+          }
           setLastErrorKey(result.errorKey || "commerce.addFailed");
           return false;
         }
-        setItems(result.items);
+        setItems(isSalesEnabled() ? result.items : mergeServerAndLocalLines(result.items, readCart()));
         setServerSubtotal(result.subtotal);
         dispatchCartUpdated();
         trackMarketingEvent("add_to_cart", { product_id: input.productId, quantity: qty });
@@ -295,7 +330,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (commerceMode) {
         setSyncing(true);
         const result = await commerceRemoveItem(lineId, customerId);
-        setItems(result.items);
+        if (!result.ok) {
+          setLastErrorKey("commerce.removeFailed");
+          setSyncing(false);
+          return;
+        }
+        if (!isSalesEnabled()) {
+          const local = readCart().filter((item) => item.lineId !== lineId);
+          writeCart(local);
+          setItems(mergeServerAndLocalLines(result.items, local));
+        } else {
+          setItems(result.items);
+        }
         setServerSubtotal(result.subtotal);
         setSyncing(false);
         dispatchCartUpdated();
@@ -325,6 +371,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const safeQty = Math.min(99, Math.max(1, Math.floor(qty)));
 
       if (commerceMode) {
+        if (!isSalesEnabled()) {
+          const localLine = readCart().find((item) => item.lineId === lineId);
+          if (localLine) {
+            const priced = resolveLinePricing(localLine.productId, localLine.variantIds, safeQty);
+            if (!priced) return;
+            const local = readCart().map((item) =>
+              item.lineId === lineId ? { ...item, qty: safeQty, unitPrice: priced.unitPrice } : item
+            );
+            writeCart(local);
+            setItems((prev) => mergeServerAndLocalLines(prev.filter((item) => item.lineId !== lineId), local));
+            dispatchCartUpdated();
+            return;
+          }
+        }
         setSyncing(true);
         const result = await commerceUpdateQty(lineId, safeQty, customerId);
         if (!result.ok) {
@@ -332,7 +392,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           setSyncing(false);
           return;
         }
-        setItems(result.items);
+        setItems(isSalesEnabled() ? result.items : mergeServerAndLocalLines(result.items, readCart()));
         setServerSubtotal(result.subtotal);
         setSyncing(false);
         dispatchCartUpdated();

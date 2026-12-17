@@ -103,7 +103,7 @@ module.exports = {
       });
       writeSubmissions(submissions);
 
-      console.log('Kontaktanfrage gespeichert:', { name, email });
+      console.log("contact_stored", { count: submissions.length });
       return res.json({ message: 'Vielen Dank — Ihre Nachricht wurde erfolgreich empfangen.' });
     });
 

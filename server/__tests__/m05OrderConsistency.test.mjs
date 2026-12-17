@@ -4,9 +4,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadIsolatedBuzzardDatabase, releaseIsolatedDatabase } from "./helpers/isolatedDatabase.mjs";
 
 const require = createRequire(import.meta.url);
-const { db } = require("../lib/db.js");
+const { db, dbPath } = loadIsolatedBuzzardDatabase(require, "m05");
 const orderService = require("../lib/commerce/orderService.js");
 const { ORDER_TRANSITIONS } = require("../core/commerceConstants.js");
 
@@ -61,6 +62,7 @@ beforeAll(() => {
 afterAll(() => {
   fs.writeFileSync = realWrite;
   for (const id of ids) db.prepare("DELETE FROM commerce_orders WHERE id = ?").run(id);
+  releaseIsolatedDatabase(db, dbPath);
 });
 
 describe("M05 read-only order consistency", () => {

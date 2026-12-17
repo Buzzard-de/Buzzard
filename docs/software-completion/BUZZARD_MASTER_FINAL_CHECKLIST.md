@@ -197,8 +197,8 @@ Kayıtlı yerel koşu, PR #529 gövdesi, kod `0137b9b7`, 13.12.2026: `tsc` 0, pr
 - SİSTEM: Human Approval Center
 - GÖREV: İnsan onay kaydı
 - MEVCUT DURUM: CODE_READY
-- KANIT: `controlCenter.js` `createApproval`, `decideApproval`. API `/api/admin/approvals`. Ayrı onay API testi yok. `pimCatalogFoundation` `humanApprovalRequired: true`.
-- EKSİK İŞ: Onay API’si için doğrudan test.
+- KANIT: `controlCenter.js` `createApproval`, `decideApproval`, `approvalActorType`. `ai_agent` rolü HTTP kararında `AI_SELF_APPROVAL_DENIED` alır. `server/__tests__/sw12ApprovalGate.test.mjs`.
+- EKSİK İŞ: Canlı insan kararı. Satış açılmaz.
 - SORUMLU: Cursor test. İnsan karar.
 - BAĞIMLILIK: SW-11
 - ÖNCELİK: P1
@@ -210,9 +210,9 @@ Kayıtlı yerel koşu, PR #529 gövdesi, kod `0137b9b7`, 13.12.2026: `tsc` 0, pr
 - ID: SW-13
 - SİSTEM: Task Orchestrator
 - GÖREV: `core_ai_tasks` iç durumu
-- MEVCUT DURUM: PARTIAL
-- KANIT: `controlCenter.createAiTask`, `aiOrchestrator.enqueueTaskProcessing`. Dış bacak URL’ye bağlı.
-- EKSİK İŞ: Canlı görev döngüsü testi.
+- MEVCUT DURUM: CODE_READY
+- KANIT: `server/__tests__/sw13sw15Orchestrator.test.mjs`. Kritik görev `WAITING_APPROVAL` kalır. Yetkisiz görev `FAILED` olur ve eskalasyon `OPEN` kalır. Sağlayıcı `stub` iken dış çağrı yoktur.
+- EKSİK İŞ: Canlı model hesabı. Bu test onu açmaz.
 - SORUMLU: Cursor
 - BAĞIMLILIK: SW-11, DB-03
 - ÖNCELİK: P2
@@ -238,9 +238,9 @@ Kayıtlı yerel koşu, PR #529 gövdesi, kod `0137b9b7`, 13.12.2026: `tsc` 0, pr
 - ID: SW-15
 - SİSTEM: Exception Management
 - GÖREV: Eskalasyon
-- MEVCUT DURUM: PARTIAL
-- KANIT: `controlCenter.js` `core_escalations`, `createEscalation`. Ayrı istisna modülü ve testi yok.
-- EKSİK İŞ: Eskalasyon testi ve operasyon sahibi.
+- MEVCUT DURUM: CODE_READY
+- KANIT: `server/__tests__/sw13sw15Orchestrator.test.mjs`. Kritik hata `core_escalations` içine `OPEN` yazılır. Kapatma fonksiyonu yoktur.
+- EKSİK İŞ: Operasyon sahibi. Kuyruk insan kapanışı bekler.
 - SORUMLU: Cursor
 - BAĞIMLILIK: SW-12
 - ÖNCELİK: P2

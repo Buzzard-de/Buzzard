@@ -44,6 +44,7 @@ jobs:
             server/__tests__/a01a02AuditPath.test.mjs
             server/__tests__/isolatedDatabase.test.mjs
             server/__tests__/sw12ApprovalGate.test.mjs
+            server/__tests__/sw13sw15Orchestrator.test.mjs
           )
           for file in "${files[@]}"; do
             test -f "$file"

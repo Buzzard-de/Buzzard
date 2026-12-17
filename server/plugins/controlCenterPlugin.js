@@ -192,7 +192,17 @@ module.exports = {
       if (!attachAdmin(req, res)) return;
       if (!requirePerm(req, res, "ai.execute")) return;
       const decision = req.body?.decision === "approve" ? "approve" : "reject";
-      const approval = controlCenter.decideApproval(req.params.id, decision, req.adminUser.email);
+      let approval;
+      try {
+        approval = controlCenter.decideApproval(req.params.id, decision, req.adminUser.email, {
+          actorType: controlCenter.approvalActorType(req.adminUser.role),
+        });
+      } catch (error) {
+        if (error.code === "AI_SELF_APPROVAL_DENIED" || error.code === "HUMAN_APPROVER_REQUIRED") {
+          return res.status(403).json({ success: false, error: error.code });
+        }
+        throw error;
+      }
       if (!approval) return res.status(404).json({ success: false, errorKey: "approval.notFound" });
       logAuditFromRequest(req, {
         action: `approval.${decision}`,

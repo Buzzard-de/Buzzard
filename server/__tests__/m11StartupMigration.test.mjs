@@ -6,7 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { createIsolatedDatabasePath, isolatedChildEnv, lockSalesForTests, removeIsolatedDatabase } from "./helpers/isolatedDatabase.mjs";
 
+lockSalesForTests();
 const require = createRequire(import.meta.url);
 const Database = require("better-sqlite3");
 
@@ -38,7 +40,7 @@ const hashesAtStart = {
 const liveAtStart = Object.fromEntries(livePaths.map((filePath) => [filePath, fileStamp(filePath)]));
 
 function tempDatabasePath(label) {
-  const filePath = path.join(os.tmpdir(), `buzzard-m11-startup-${label}-${process.pid}-${Date.now()}.db`);
+  const filePath = createIsolatedDatabasePath(`m11-startup-${label}`);
   files.push(filePath);
   return filePath;
 }
@@ -61,7 +63,12 @@ function loadDatabase(filePath, failMigration) {
     const Module = require("module");
     const resolved = path.resolve(process.env.BUZZARD_DB_PATH);
     const temporary = path.resolve(os.tmpdir());
-    if (!resolved.startsWith(temporary + path.sep) || resolved.startsWith("/var/data")) {
+    const portable = resolved.split(path.sep).join("/");
+    if (
+      !resolved.startsWith(temporary + path.sep) ||
+      resolved.startsWith("/var/data") ||
+      portable.endsWith("/server/data/buzzard.db")
+    ) {
       console.error("TEMP_DB_REQUIRED");
       process.exit(3);
     }
@@ -95,12 +102,10 @@ function loadDatabase(filePath, failMigration) {
   `;
   return spawnSync(process.execPath, ["-e", script], {
     cwd: root,
-    env: {
-      ...process.env,
-      BUZZARD_DB_PATH: resolved,
+    env: isolatedChildEnv(resolved, {
       BUZZARD_M11_FAIL_MIGRATION: failMigration ? "1" : "0",
       M11_DB_MODULE: dbModule,
-    },
+    }),
     encoding: "utf8",
   });
 }
@@ -132,12 +137,15 @@ function schemaNames(db) {
 }
 
 afterAll(() => {
+  const failures = [];
   for (const filePath of files) {
-    for (const suffix of ["", "-wal", "-shm"]) {
-      const file = `${filePath}${suffix}`;
-      if (fs.existsSync(file)) fs.unlinkSync(file);
+    try {
+      removeIsolatedDatabase(filePath);
+    } catch (error) {
+      failures.push(error.message);
     }
   }
+  if (failures.length) throw new Error(failures.join("; "));
 });
 
 describe("M11 startup migration", () => {

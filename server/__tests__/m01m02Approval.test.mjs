@@ -1,9 +1,9 @@
 import { describe, it, expect, afterAll } from "vitest";
 import { createRequire } from "node:module";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createIsolatedDatabasePath, lockSalesForTests, removeIsolatedDatabase } from "./helpers/isolatedDatabase.mjs";
 
 const require = createRequire(import.meta.url);
 const auditLogPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "audit-log.json");
@@ -15,12 +15,13 @@ function auditLogStamp() {
 }
 
 describe("M01 maskAuditFields", () => {
+  lockSalesForTests();
   const before = auditLogStamp();
   const { maskAuditFields, logAudit, MAX_MASK_DEPTH } = require("../lib/coreAudit.js");
   const { openTempShipmentFindings } = require("../lib/operations/shipmentFindings.js");
   const auditJs = require("../lib/audit.js");
   const MARK = "fake-marker-value";
-  const tempDb = path.join(os.tmpdir(), `buzzard-m01-mask-${process.pid}.db`);
+  const tempDb = createIsolatedDatabasePath("m01");
 
   function nest(levels, leaf) {
     let node = leaf;
@@ -47,10 +48,7 @@ describe("M01 maskAuditFields", () => {
   }
 
   afterAll(() => {
-    for (const suffix of ["", "-wal", "-shm"]) {
-      const file = `${tempDb}${suffix}`;
-      if (fs.existsSync(file)) fs.unlinkSync(file);
-    }
+    removeIsolatedDatabase(tempDb);
   });
 
   it("masks top-level password and apiKey and keeps ordinary text", () => {

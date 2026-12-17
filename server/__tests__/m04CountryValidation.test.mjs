@@ -4,9 +4,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadIsolatedBuzzardDatabase, releaseIsolatedDatabase } from "./helpers/isolatedDatabase.mjs";
 
 const require = createRequire(import.meta.url);
-const { db } = require("../lib/db.js");
+const { db, dbPath } = loadIsolatedBuzzardDatabase(require, "m04");
 const cartService = require("../lib/commerce/cartService.js");
 const checkoutService = require("../lib/commerce/checkoutService.js");
 const taxProvider = require("../lib/commerce/taxProvider.js");
@@ -78,6 +79,7 @@ afterAll(() => {
     db.prepare("DELETE FROM commerce_cart_items WHERE cart_id = ?").run(row.cartId);
     db.prepare("DELETE FROM commerce_carts WHERE id = ?").run(row.cartId);
   }
+  releaseIsolatedDatabase(db, dbPath);
 });
 
 describe("M04 known country validation", () => {

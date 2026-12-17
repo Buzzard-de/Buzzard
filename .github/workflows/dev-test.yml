@@ -1,0 +1,88 @@
+name: Development tests
+
+on:
+  pull_request:
+    branches:
+      - cursor/b2b-supplier-discovery-c293
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUZZARD_SALES_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run isolated M01–M11 and audit tests
+        run: |
+          set -euo pipefail
+          files=(
+            server/__tests__/m01m02Approval.test.mjs
+            server/__tests__/m03CustomerProjection.test.mjs
+            server/__tests__/m04CountryValidation.test.mjs
+            server/__tests__/m05OrderConsistency.test.mjs
+            server/__tests__/m06MarketRouteClass.test.mjs
+            server/__tests__/m07OrderAuditEvent.test.mjs
+            server/__tests__/m08MoneyCents.test.mjs
+            server/__tests__/m09CountryCodeStatus.test.mjs
+            server/__tests__/m10CountryEquality.test.mjs
+            server/__tests__/m11ShipmentFindings.test.mjs
+            server/__tests__/m11StartupMigration.test.mjs
+            server/__tests__/a01a02AuditPath.test.mjs
+            server/__tests__/isolatedDatabase.test.mjs
+            server/__tests__/sw12ApprovalGate.test.mjs
+          )
+          for file in "${files[@]}"; do
+            test -f "$file"
+          done
+          if [ -n "${BUZZARD_DB_PATH:-}" ]; then
+            echo "BUZZARD_DB_PATH must not be injected into this job"
+            exit 1
+          fi
+          test "$BUZZARD_SALES_ENABLED" = "0"
+          npx vitest run --passWithNoTests=false --reporter=verbose --reporter=json --outputFile.json=/tmp/buzzard-dev-test.json "${files[@]}"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const report = JSON.parse(fs.readFileSync("/tmp/buzzard-dev-test.json", "utf8"));
+            const results = report.testResults.flatMap((file) => file.assertionResults);
+            const skipped = results.filter((test) => test.status !== "passed");
+            if (!report.success || report.numTotalTests < 1 || report.numFailedTests !== 0 || report.numPendingTests !== 0 || report.numTodoTests !== 0 || skipped.length !== 0) {
+              console.error(JSON.stringify({
+                success: report.success,
+                total: report.numTotalTests,
+                failed: report.numFailedTests,
+                pending: report.numPendingTests,
+                todo: report.numTodoTests,
+                notPassed: skipped.map((test) => `${test.fullName}:${test.status}`),
+              }));
+              process.exit(1);
+            }
+          '
+
+      - name: Confirm live database files were not created
+        if: always()
+        run: |
+          set -euo pipefail
+          test ! -e server/data/buzzard.db
+          test ! -e server/data/buzzard.db-wal
+          test ! -e server/data/buzzard.db-shm
+          test ! -e /var/data/buzzard.db
+
+      - name: Remove temporary test databases
+        if: always()
+        run: |
+          set -euo pipefail
+          find /tmp "${RUNNER_TEMP}" -maxdepth 1 -name 'buzzard-*' -exec rm -rf {} +

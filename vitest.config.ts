@@ -4,7 +4,13 @@ import path from "path";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["server/__tests__/**/*.test.mjs"],
+    include: [
+      "server/__tests__/**/*.test.mjs",
+      "lib/contact/inquiryHref.test.ts",
+      "lib/products/pimPage.test.ts",
+      "lib/account/orderLookup.test.ts",
+      "lib/cart/salesLockCart.test.ts",
+    ],
     exclude: [
       "server/__tests__/part24ProductionReleaseReadiness.test.mjs",
       "server/__tests__/part27OperationalFinalization.test.mjs",

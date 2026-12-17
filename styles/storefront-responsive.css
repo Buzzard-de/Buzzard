@@ -218,6 +218,48 @@ body {
   }
 }
 
+.consent-banner {
+  z-index: 1400;
+}
+
+@media (max-width: 1024px) {
+  .consent-actions button {
+    min-height: 44px;
+    flex: 1 1 140px;
+  }
+
+  .header-inner,
+  .site-header {
+    height: auto;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cart-page,
+  .product-card,
+  .main-nav,
+  .contact-form,
+  .catalog-inquiry-panel {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .product-card-name,
+  .cat-label span,
+  .home-category-tile-label {
+    overflow-wrap: break-word;
+    letter-spacing: 0;
+  }
+}
+
 @media (max-width: 1023px) {
   .main-nav .main-nav-links {
     display: flex;

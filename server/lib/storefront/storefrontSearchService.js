@@ -32,9 +32,25 @@ function normalizeAvailability(value) {
   return v;
 }
 
+function catalogTokens(value) {
+  return String(value || "")
+    .toLowerCase()
+    .split(/[^a-z0-9äöüß]+/i)
+    .filter((token) => token.length > 1);
+}
+
+function matchesCatalogText(haystack, query) {
+  const needle = String(query || "").trim().toLowerCase();
+  if (!needle) return true;
+  const hay = String(haystack || "").toLowerCase();
+  if (hay.includes(needle)) return true;
+  const stem = needle.length >= 5 && needle.endsWith("e") ? needle.slice(0, -1) : "";
+  if (stem.length < 4) return false;
+  return catalogTokens(hay).some((token) => token.startsWith(stem));
+}
+
 function productMatchesQuery(mapped, q) {
   if (!q) return true;
-  const needle = String(q).toLowerCase();
   const haystack = [
     mapped.sku,
     mapped.gtin,
@@ -45,13 +61,13 @@ function productMatchesQuery(mapped, q) {
     mapped.brand?.slug,
     mapped.categorySlug,
     mapped.categoryId,
+    mapped.categoryName,
     mapped.attributes?.vehicleCompatibility,
     mapped.attributes?.fitment,
   ]
     .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  return haystack.includes(needle);
+    .join(" ");
+  return matchesCatalogText(haystack, q);
 }
 
 function resolveCategoryIds(categoryParam) {
@@ -166,4 +182,5 @@ module.exports = {
   searchCatalog,
   getSearchReadiness,
   normalizeAvailability,
+  matchesCatalogText,
 };

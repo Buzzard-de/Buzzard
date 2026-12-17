@@ -76,6 +76,33 @@ describe("contact time trap", () => {
     expect(stored.some((row) => row.email === "ada@example.com")).toBe(true);
   });
 
+  it("does not write the person's name, email, or message to the log", () => {
+    const lines = [];
+    const original = console.log;
+    console.log = (...args) => {
+      lines.push(args.map((item) => (typeof item === "string" ? item : JSON.stringify(item))).join(" "));
+    };
+    const name = "Mia Muster";
+    const email = "mia.muster@example.invalid";
+    const message = "Nur ein lokaler Formularcheck.";
+    try {
+      const res = postContact(
+        handler,
+        { name, email, message, _formStarted: Date.now() - 4000 },
+        "203.0.113.25"
+      );
+      expect(res.statusCode).toBe(200);
+    } finally {
+      console.log = original;
+    }
+    const blob = lines.join("\n");
+    expect(blob).not.toContain(name);
+    expect(blob).not.toContain(email);
+    expect(blob).not.toContain(message);
+    const stored = JSON.parse(fs.readFileSync(process.env.CONTACT_SUBMISSIONS_PATH, "utf8"));
+    expect(stored.some((row) => row.email === email)).toBe(true);
+  });
+
   it("rejects a submission that arrives too fast", () => {
     const res = postContact(
       handler,

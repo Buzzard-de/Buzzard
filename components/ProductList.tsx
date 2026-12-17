@@ -16,6 +16,7 @@ import {
   sortProducts,
 } from "@/lib/products";
 import { localizePublicProduct } from "@/lib/products/i18n";
+import { shouldUsePimPage } from "@/lib/products/pimPage";
 import { findCategoryBySlugPath, getCategoryLabel } from "@/lib/categories";
 import { isLiveCatalogEnabled, loadLiveCatalogProducts, mergeCatalogProducts } from "@/lib/catalogSeo/runtime";
 import {
@@ -173,7 +174,7 @@ export default function ProductList({ categorySlug }: ProductListProps) {
   }, [catalogProducts, pimResult]);
 
   const result = useMemo(() => {
-    if (isPimStorefrontEnabled() && pimResult) {
+    if (isPimStorefrontEnabled() && pimResult && shouldUsePimPage(pimResult)) {
       return {
         items: pimResult.items,
         total: pimResult.total,

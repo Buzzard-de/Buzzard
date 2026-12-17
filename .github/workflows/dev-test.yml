@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - cursor/b2b-supplier-discovery-c293
+      - cursor/internal-software-completion-c293
 
 permissions:
   contents: read
@@ -45,6 +46,7 @@ jobs:
             server/__tests__/isolatedDatabase.test.mjs
             server/__tests__/sw12ApprovalGate.test.mjs
             server/__tests__/sw13sw15Orchestrator.test.mjs
+            server/__tests__/phase5DeployIsolation.test.mjs
           )
           for file in "${files[@]}"; do
             test -f "$file"

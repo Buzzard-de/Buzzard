@@ -20,6 +20,7 @@ export default defineConfig({
     fileParallelism: false,
     globals: false,
     testTimeout: 15000,
+    setupFiles: ["server/__tests__/setup/isolateTestDb.mjs"],
   },
   resolve: {
     alias: {

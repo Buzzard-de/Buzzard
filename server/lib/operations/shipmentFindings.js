@@ -366,6 +366,10 @@ function createShipmentFindingService(db) {
 function assertTempDatabasePath(dbPath) {
   const resolved = path.resolve(String(dbPath || ""));
   const temporary = path.resolve(os.tmpdir());
+  const defaultCatalog = path.resolve(__dirname, "..", "..", "data", "buzzard.db");
+  if (resolved === defaultCatalog || resolved.endsWith(`${path.sep}server${path.sep}data${path.sep}buzzard.db`)) {
+    throw new Error("TEMP_DB_REQUIRED");
+  }
   if (!resolved.startsWith(`${temporary}${path.sep}`)) {
     throw new Error("TEMP_DB_REQUIRED");
   }

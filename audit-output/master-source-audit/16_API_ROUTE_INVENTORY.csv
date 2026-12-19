@@ -1,0 +1,1022 @@
+method,endpoint,source_file,source_tree,service,auth,sales_or_purchase_risk,test_status,live_health
+GET,/api/status,server/server.js,pusat-worktree,server,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/feeds/google-merchant.tsv,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/feeds/google-merchant.json,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/feeds/ebay.tsv,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/feeds/amazon.tsv,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/redirects/lookup,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/seo/overrides,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/admin/seo/overrides/:entityType/:entityId,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/seo/redirects,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/seo/redirects,server/plugins/seoMarketingPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/analytics/overview,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/sales,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/categories,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/products,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/customers,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/inventory,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/suppliers,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/finance,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/returns,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics/export,server/plugins/analyticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/analytics/events,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/analytics-dashboard/status,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/summary,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/daily,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/countries,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/categories,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/products,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/sources,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-dashboard/funnel,server/plugins/analyticsDashboardPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-control-recovery,server/plugins/part32ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/admin/wms-inventory/warehouses,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/wms-inventory/warehouses,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/wms-inventory/locations,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/wms-inventory/inventory,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/wms-inventory/inventory/movement,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/wms-inventory/inventory/reserve,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/wms-inventory/scan,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/wms-inventory/jobs,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/wms-inventory/jobs,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/wms-inventory/transfers,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/wms-inventory/stocktakes,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/wms-inventory/low-stock,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/wms-inventory/movements,server/plugins/wmsInventoryPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/readiness,server/plugins/releaseReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/manifest,server/plugins/releaseReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/rollback,server/plugins/releaseReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/validate,server/plugins/releaseReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/smart-menu-48/health,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/smart-menu-48/taxonomy,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/smart-menu-48/main-categories,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/smart-menu-48/main/:mainId,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/smart-menu-48/signals/:subId,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/smart-menu-48/search,server/plugins/smartMenu48Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-launch-governance,server/plugins/finalLaunchGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-launch-governance/audit,server/plugins/finalLaunchGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-launch-governance/validate,server/plugins/finalLaunchGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/payments-finance/methods,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/payments-finance/intents,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/intents/:id/confirm,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/intents/:id/refunds,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/webhook,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/invoices,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/provider/payout-webhook,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-finance/provider/dispute-webhook,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/payments-finance/overview,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/payments,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/refunds,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/invoices,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/payouts,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/disputes,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-finance/audit,server/plugins/paymentsFinancePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/returns-rma/returns,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/returns-rma/returns/:rmaNumber,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/returns-rma/overview,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/returns-rma/returns,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/returns-rma/returns/:id/status,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/returns-rma/returns/:id/inspection,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/returns-rma/returns/:id/label,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/returns-rma/returns/:id/refund,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/returns-rma/returns/:id/exchange,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/returns-rma/returns/:id/warranty,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/returns-rma/returns/:id/note,server/plugins/returnsRmaPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/release/final-operational-readiness,server/plugins/finalOperationalReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-operational-readiness/audit,server/plugins/finalOperationalReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-operational-readiness/validate,server/plugins/finalOperationalReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/checkout/quote,server/plugins/ordersPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/orders,server/plugins/ordersPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/orders/:orderNumber,server/plugins/ordersPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/categories,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products/slug/:slug,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products/:id/jsonld,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/sitemap.xml,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/robots.txt,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/catalog/products,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/catalog/categories,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/catalog/products,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/catalog/products/:id,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/catalog/products/bulk-price,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/catalog/products/:id/images,server/plugins/catalogSeoPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/pim-catalog/categories,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/pim-catalog/brands,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/pim-catalog/products,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/pim-catalog/products/:sku,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/pim-catalog/feed,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-catalog/products,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/pim-catalog/products/:id,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-catalog/translations,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-catalog/attributes,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-catalog/media,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-catalog/seo,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-catalog/variants,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-catalog/completeness,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-catalog/import,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-catalog/import-jobs,server/plugins/pimCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/advanced-search/suggest,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/advanced-search,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/advanced-search/:sku/click,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/advanced-search/products,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/advanced-search/synonyms,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/advanced-search/overview,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/advanced-search/zero-results,server/plugins/advancedSearchPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/checkout/shipping-methods,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/logistics/fulfillments,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/logistics/fulfillments/:id/retry,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/logistics/shipments,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/logistics/shipments/:id,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/logistics/supplier-orders,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/logistics/returns,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/logistics/returns/:id,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/orders/:orderNumber/shipments,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/account/orders/:orderNumber/returns,server/plugins/logisticsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/marketing-center/providers,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/marketing-center/providers/:provider,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketing-center/campaigns,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/marketing-center/campaigns,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/marketing-center/campaigns/:id/spend,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/marketing-center/summary,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketing-center/channels,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketing-center/utm,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketing-center/status,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/marketing-center/conversion,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-center/events,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/marketing-center/campaign/:slug,server/plugins/marketingCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/security-v38/records,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/security-v38/records,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/security-v38/records/:code,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/security-v38/records/:id,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/security-v38/jobs,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/security-v38/jobs,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/security-v38/overview,server/plugins/securityV38Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/plugin/hello,server/plugins/helloPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products/slug/:slug,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/products/:id,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/categories,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/categories/:id,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/categories/:id/children,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/brands,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/search,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/categories/tree,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/seo/sitemap-preview,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/feed/google.xml,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/readiness,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/catalog/health,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/storefront/health,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/admin/storefront/preview/products,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/storefront/preview/products/:id,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/storefront/sync,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/storefront/health,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/catalog/product-quality,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN products.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/catalog/product-quality/evaluate,server/plugins/storefrontBridgePlugin.js,pusat-worktree,plugins,ADMIN products.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/operations/summary,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/audit,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/go-live-readiness,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/readiness,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/dashboard,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/incidents,server/plugins/operationsPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pim-core/products,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pim-core/products/:id,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/products,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/pim-core/products/:id,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-core/products/:id/validate,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/health,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pim-core/staging,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pim-core/brands,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/brands,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/supplier-mappings,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/supplier-mappings,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/categories/:categoryId/schema,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pim-core/categories/:categoryId/mapping,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/import,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-core/import/enqueue,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/search,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/bulk,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/quality/:id,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/pim-core/products/:id/variants,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/pim-core/products/:id/media,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/pim-core/products/:id/seo,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/pim-core/ai/capabilities,server/plugins/pimCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/guardian/status,server/plugins/guardianBridgePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/guardian/health,server/plugins/guardianBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/guardian/approvals,server/plugins/guardianBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/guardian/incidents,server/plugins/guardianBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/guardian/costs,server/plugins/guardianBridgePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/products,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/products/:id,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/products,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PUT,/api/admin/products/:id,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/products/:id/status,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/suppliers,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/suppliers,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/import,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/sync/logs,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/sync/retry,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/orders,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/orders/:orderNumber/status,server/plugins/adminCatalogPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/health/final-prelaunch-control,server/plugins/part33ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/supplier-integration-hub/suppliers,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/supplier-integration-hub/suppliers,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/supplier-integration-hub/suppliers/:code,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/supplier-integration-hub/suppliers/:code/mappings,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/supplier-integration-hub/suppliers/:code/sync,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/supplier-integration-hub/sync-jobs,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/supplier-integration-hub/suppliers/:code/snapshot,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/supplier-integration-hub/suppliers/:code/shipping-methods,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/supplier-integration-hub/orders,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-integration-hub/overview,server/plugins/supplierIntegrationHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-launch-control,server/plugins/part34ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/admin/login,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,PUBLIC,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/login/2fa,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,PUBLIC,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/logout,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,PUBLIC,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/me,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,AUTHENTICATED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/security/2fa/status,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/security/2fa/setup,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/security/2fa/enable,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/security/2fa/disable,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/audit,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/sessions,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+DELETE,/api/admin/sessions/:sessionId,server/plugins/adminAuthPlugin.js,pusat-worktree,plugins,ADMIN security.manage,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/product-catalog-pim/brands,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/product-catalog-pim/brands,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/product-catalog-pim/categories,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/product-catalog-pim/categories,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/product-catalog-pim/products,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/product-catalog-pim/products/:sku,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/product-catalog-pim/products/:sku/translation/:language,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/product-catalog-pim/products/:sku/attributes,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/product-catalog-pim/products/:sku/media,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/product-catalog-pim/products/:sku/variants,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/product-catalog-pim/products,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/product-catalog-pim/overview,server/plugins/productCatalogPimPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketplace-hub/marketplaces,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/marketplace-hub/marketplaces/:code,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketplace-hub/sync/stock,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketplace-hub/sync/prices,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketplace-hub/sync/orders,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketplace-hub/listings,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/marketplace-hub/sku-map,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/marketplace-hub/sync-jobs,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/marketplace-hub/sync-jobs/:id/result,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/marketplace-hub/channel-orders,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketplace-hub/status,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/marketplace-hub/order-webhook,server/plugins/marketplaceHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation-status,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/automation/order-created,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/webhooks/payment,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/shipment-created,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/supplier-result,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/jobs/:id/retry,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/jobs,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/events,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/order-flow/:orderNumber,server/plugins/orderAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-go-live-readiness,server/plugins/part28ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/fulfillment-v33/records,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/fulfillment-v33/records,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/fulfillment-v33/records/:code,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/fulfillment-v33/records/:id,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/fulfillment-v33/jobs,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/fulfillment-v33/jobs,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/fulfillment-v33/overview,server/plugins/fulfillmentV33Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-launch-governance,server/plugins/part31ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/ai-center/sessions,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/ai-center/sessions/:token,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/ai-center/chat,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/recommend,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/product-copy,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/translate,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/review-sentiment,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/smart-search,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai-center/jobs/:id/retry,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/ai-center/overview,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/ai-center/jobs,server/plugins/aiCenterPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/security/health,server/plugins/securityPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/admin/security/events,server/plugins/securityPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/security/readiness,server/plugins/securityPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/security/audit,server/plugins/securityPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/monitoring/readiness,server/plugins/securityPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/orchestrator/status,server/plugins/orchestratorBridgePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/orchestrator/agents,server/plugins/orchestratorBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/orchestrator/tasks,server/plugins/orchestratorBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/commerce,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/commerce/status,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/commerce/readiness,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/commerce/cart,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/commerce/cart/:id,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/commerce/cart/:id/items,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/commerce/cart/:id/items/:itemId,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/commerce/cart/:id/items/:itemId,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/cart/:id/clear,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/cart/:id/validate,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/coupons/validate,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/cart/:id/coupon,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/commerce/cart/:id/coupon,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/commerce/shipping/methods,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,PUBLIC,READ,NOT_RUN,NOT_CHECKED
+GET,/api/commerce/checkout/:id,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/commerce/checkout/start,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/checkout/:id/validate,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/checkout/:id/complete,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/commerce/checkout/attempt,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/commerce/orders/:id,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/commerce/webhooks/:provider,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/commerce/overview,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/commerce/readiness,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/commerce/security-events,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/commerce/go-live/request,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/commerce/go-live/:id/approve,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/commerce/go-live/:id/reject,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/commerce/migration/legacy-pim,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/commerce/search-health,server/plugins/commerceCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/crm-customer-service/customers,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/crm-customer-service/customers/:id,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/crm-customer-service/tickets,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/crm-customer-service/tickets/:number,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-customer-service/overview,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-customer-service/customers,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/crm-customer-service/customers/:id,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/crm-customer-service/customers/:id/tags,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/crm-customer-service/tickets,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/crm-customer-service/tickets/:id,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/crm-customer-service/tickets/:id/messages,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/crm-customer-service/tickets/:id/notes,server/plugins/crmCustomerServicePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/plugin/products,server/plugins/productDataPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/plugin/products/:id,server/plugins/productDataPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-go-live,server/plugins/finalGoLiveReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-go-live/audit,server/plugins/finalGoLiveReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-go-live/validate,server/plugins/finalGoLiveReadinessPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/release/final-launch-control,server/plugins/finalLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-launch-control/audit,server/plugins/finalLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-launch-control/validate,server/plugins/finalLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/localization/locales,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/localization/country/:country,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/localization/catalog,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/localization/products/slug/:slug,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/localization/feed/google.xml,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/localization/status,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/localization/products/:id/translation,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/localization/products/:id/price,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/localization/shipping-rate,server/plugins/localizationFeedsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/release/final-prelaunch,server/plugins/finalPreLaunchAuditPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-prelaunch/audit,server/plugins/finalPreLaunchAuditPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-prelaunch/validate,server/plugins/finalPreLaunchAuditPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/overview,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/automation/worker,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/automation/worker/:action,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/jobs,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/automation/jobs/:id,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/automation/jobs/:id/retry,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/automation/jobs/:id/cancel,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/automation/jobs,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/schedules,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/automation/schedules,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/admin/automation/schedules/:id,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/integrations/health,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN integrations.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/automation/suppliers,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/automation/sync/:kind,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN sync.run,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/readiness/:categoryId,server/plugins/automationPlugin.js,pusat-worktree,plugins,ADMIN categories.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/ai/chat,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/ai/recommendations,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/ai/phone/verify-order,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai/phone/order-status,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/ai/phone/escalate,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/cart/abandoned,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/events,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/automation/notifications,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/automation/emit,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/automation/abandoned-carts,server/plugins/aiAutomationPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-prelaunch-readiness,server/plugins/part29ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/reviews-ratings/reviews,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/reviews-ratings/products/:sku/reviews,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/reviews-ratings/customers/:id/reviews,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/reviews-ratings/reviews/:id/helpful,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/reviews-ratings/reviews/:id/report,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/reviews-ratings/reviews/:id/reply,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/reviews-ratings/reviews/:id/moderate,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/reviews-ratings/media/:id/moderate,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/reviews-ratings/reviews,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/reviews-ratings/overview,server/plugins/reviewsRatingsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-production-governance,server/plugins/part35ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/analytics-v39/records,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/analytics-v39/records,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/analytics-v39/records/:code,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/analytics-v39/records/:id,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/analytics-v39/jobs,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/analytics-v39/jobs,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/analytics-v39/overview,server/plugins/analyticsV39Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/supplier-hub/suppliers,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/supplier-hub/suppliers,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/supplier-hub/suppliers/:id,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-hub/suppliers/:id/products,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/supplier-hub/suppliers/:id/sync,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-hub/sync-runs,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/supplier-hub/margins,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/supplier-hub/suppliers/:id/products,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/supplier-hub/sync,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-hub/sync-jobs,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/supplier-hub/sync-jobs/:id/result,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-hub/sourcing/search,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/supplier-hub/supplier-orders,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/supplier-hub/supplier-orders,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/vehicles,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/vehicles/seed,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/tecdoc/compatibility/link,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/tecdoc/compatibility/vehicle/:vehicleId,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/tecdoc/compatibility/:sku,server/plugins/supplierHubPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/order-management-v32/records,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/order-management-v32/records,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/order-management-v32/records/:code,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/order-management-v32/records/:id,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/order-management-v32/jobs,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/order-management-v32/jobs,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/order-management-v32/overview,server/plugins/orderManagementV32Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/international-v37/records,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/international-v37/records,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/international-v37/records/:code,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/international-v37/records/:id,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/international-v37/jobs,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/international-v37/jobs,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/international-v37/overview,server/plugins/internationalV37Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/account/register,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/account/login,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/account/logout,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/me,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/account/profile,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/addresses,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/account/addresses,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PUT,/api/account/addresses/:id,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/account/addresses/:id,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/orders,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/account/orders/:orderNumber,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/account/wishlist,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/account/wishlist,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/account/wishlist/toggle,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/preferences,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/account/preferences,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/account/export,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/account/password-reset/request,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/account/password-reset/confirm,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/account/deletion-request,server/plugins/customerAccountPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/shipping-methods/:country,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/customer/profile,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/customer/addresses,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/customer/addresses/:id,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/customer/addresses/:id,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/customer/wishlist/:productId,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/customer/wishlist/:productId,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/customer/reviews,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/products/:id/reviews,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/customer/coupons/validate,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PUT,/api/customer/checkout/draft,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/checkout/draft,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/customer/checkout/quote,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/notifications,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/customer/notifications/:id/read,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/customer-checkout/status,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/customer-checkout/reviews,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/customer-checkout/reviews/:id,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/customer-checkout/coupons,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/customer-checkout/coupons,server/plugins/customerCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/health/db,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/ai,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/categories/visibility,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,PUBLIC,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/status,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/summary,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/activity,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/search,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/security,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/config,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/admin/control-center/config/:key,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/ai/employees,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.read,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/ai/employees/:id/status,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.assign,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/ai/tasks,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/ai/tasks,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.assign,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/ai/tasks/:id/status,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.execute,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/approvals,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/approvals,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.assign,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/approvals/:id/decide,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN ai.execute,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/control-center/escalations,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/integrations,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN integrations.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/background-jobs,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/control-center/jobs,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/control-center/jobs,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.configure,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/control-center/notifications,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/categories/visibility,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN categories.read,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/categories/:categoryId/visibility,server/plugins/controlCenterPlugin.js,pusat-worktree,plugins,ADMIN categories.write,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/p1/status,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+POST,/api/admin/p1/products/validate,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/p1/adapters,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/p1/adapters/:adapterId/fetch,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/p1/adapters/:adapterId/import,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/p1/tecdoc/vehicles,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/p1/tecdoc/compatibility/:sku,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/p1/price-stock/queue,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/p1/price-stock/apply,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/p1/ai/reviews,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/p1/ai/reviews/:id,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/p1/ai/product-enrich,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/p1/ai/customs-assess,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/p1/category/:categoryId/intelligence,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/p1/orders/mock,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/p1/seo/status,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/p1/i18n/gaps,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/p1/seo/status,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/p1/i18n/gaps,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/p1/health,server/plugins/p1CatalogPlatformPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/version,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/worker,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/production,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/go-live-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/operations,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/storefront-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/customer-experience-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/admin-backoffice-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/security-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/product-quality-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/supplier-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ_COMMERCIAL_DATA,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/release-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/health/final-production-readiness,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/admin/control-center/deployment,server/plugins/productionHealthPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/pusat/health,server/plugins/pusatCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,HEALTH_GET_EXECUTED,GET 401
+POST,/api/admin/pusat/route,server/plugins/pusatCorePlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/cart-checkout/carts,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/cart-checkout/carts/:token,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/cart-checkout/carts/:token/items,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/cart-checkout/carts/:token/items/:sku,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/cart-checkout/carts/:token/coupon,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/cart-checkout/shipping/:country,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/cart-checkout/sessions,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/cart-checkout/sessions/:token/validate,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/cart-checkout/sessions/:token/complete,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/cart-checkout/overview,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/cart-checkout/carts,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/cart-checkout/sessions,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/cart-checkout/coupons,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/cart-checkout/shipping-rates,server/plugins/cartCheckoutPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/marketplace-v35/records,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/marketplace-v35/records,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/marketplace-v35/records/:code,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/marketplace-v35/records/:id,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketplace-v35/jobs,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/marketplace-v35/jobs,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketplace-v35/overview,server/plugins/marketplaceV35Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/final-operational-readiness,server/plugins/part30ProductionHealth.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/logistics-fulfillment/shipping/options/:country,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/logistics-fulfillment/shipments/quote,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/logistics-fulfillment/shipments,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/logistics-fulfillment/shipments/:id/label-result,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/logistics-fulfillment/shipments,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/logistics-fulfillment/carriers,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/logistics-fulfillment/shipments/:orderNumber/tracking,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/logistics-fulfillment/carrier/webhook,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/logistics-fulfillment/returns,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/logistics-fulfillment/returns,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/logistics-fulfillment/returns,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/logistics-fulfillment/returns/:id,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/logistics-fulfillment/jobs,server/plugins/logisticsFulfillmentPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/snapshot,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/categories,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/category/:nodeId,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/search,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/status,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/canonical/roots,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/canonical/:nodeId,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/resolve,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/taxonomy/aliases,server/plugins/masterTaxonomyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-readiness,server/plugins/finalProductionHardeningPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-hardening,server/plugins/finalProductionHardeningPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-audit,server/plugins/finalProductionHardeningPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-validate,server/plugins/finalProductionHardeningPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/contact,server/plugins/contactStoragePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/submissions,server/plugins/contactStoragePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/health/part27-readiness,server/plugins/part27OperationalFinalizationPlugin.js,pusat-worktree,plugins,PUBLIC,READ,HEALTH_GET_EXECUTED,GET 200
+GET,/api/admin/operations/part27-readiness,server/plugins/part27OperationalFinalizationPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/operations/part27-audit,server/plugins/part27OperationalFinalizationPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/operations/part27-validate,server/plugins/part27OperationalFinalizationPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/integrations,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/payments/session,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/shipping/label,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/tax/quote,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/fx/rate,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/suppliers/import,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/tecdoc/compatibility,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/dropship/forward,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/webhooks/:provider,server/plugins/commercialIntegrationsPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/campaigns,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/marketing-loyalty/campaigns,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/marketing-loyalty/campaigns/:id,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/campaigns/:code/apply,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/campaigns/:code/use,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/accounts,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/points,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/referrals/create,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/marketing-loyalty/referrals/complete,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PUT,/api/marketing-loyalty/preferences/:customerId,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/marketing-loyalty/preferences/:customerId,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/marketing-loyalty/:customerId,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/marketing-loyalty/overview,server/plugins/marketingLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-control-recovery,server/plugins/finalControlRecoveryPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-control-recovery/audit,server/plugins/finalControlRecoveryPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-control-recovery/validate,server/plugins/finalControlRecoveryPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/order-management/orders,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/order-management/orders/:orderNumber,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/order-management/customer/:customerId/orders,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/order-management/overview,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/order-management/orders,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/admin/order-management/orders/:id/status,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/order-management/orders/:id/payment,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/order-management/orders/:id/fulfillment,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/order-management/orders/:id/cancel,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/order-management/orders/:id/split,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/order-management/orders/:id/fulfillment-link,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/order-management/orders/:id/note,server/plugins/orderManagementPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/customer/support/tickets,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/support/tickets,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/customer/support/tickets/:id,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/customer/support/tickets/:id/messages,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/orders/:orderNumber/tracking,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/customer-support/status,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/customer-support/tickets,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/customer-support/tickets/:id,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/customer-support/tickets/:id/reply,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/admin/customer-support/tickets/:id,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/customer-support/tracking-event,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/customer-support/notifications/email,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/customer-support/notifications/whatsapp,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/customer-support/templates,server/plugins/customerSupportPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-production-governance,server/plugins/finalProductionGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-production-governance/audit,server/plugins/finalProductionGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-production-governance/validate,server/plugins/finalProductionGovernancePlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/crm/profile,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PUT,/api/customer/crm/profile,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/loyalty,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/customer/loyalty/redeem,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/customer/cart/abandoned,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/customer/cart/recovered,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/customer/offers,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-loyalty/status,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-loyalty/segments,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-loyalty/abandoned-carts,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-loyalty/offers,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/crm-loyalty/loyalty,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/crm-loyalty/points/earn,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/crm-loyalty/recovery-campaigns/queue,server/plugins/crmLoyaltyPlugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/intelligence/status,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/intelligence/production/readiness,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/intelligence/production/bridge,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/intelligence/production/preflight,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/intelligence/production/integrations,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/intelligence/storefront/products,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/intelligence/storefront/cart,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/intelligence/storefront/cart/:cartId/items,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/intelligence/storefront/cart/:cartId/checkout,server/plugins/intelligenceProductionBridgePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/db/status,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/auth/register,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/auth/login,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/me,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/me,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/categories,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/products,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/products/by-sku/:sku,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/products/:id,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/cart/items,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/cart,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/cart/items/:productId,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PUT,/api/cart/sync,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/cart/items/:productId,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/db/orders,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/db/orders,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/orders,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/db/orders/:orderNumber,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/db/admin/orders,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/db/admin/products,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/db/admin/products/:id,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/db/admin/products/:id,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+PATCH,/api/db/admin/orders/:orderNumber/status,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/db/admin/shipments,server/plugins/databasePlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/admin/suppliers/readiness,server/plugins/supplierReadinessPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/suppliers/:id/health,server/plugins/supplierReadinessPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/suppliers/:id/capabilities,server/plugins/supplierReadinessPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/admin/suppliers/:id/validate,server/plugins/supplierReadinessPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/admin/suppliers/:id/dry-run,server/plugins/supplierReadinessPlugin.js,pusat-worktree,plugins,ADMIN suppliers.read,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/register,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/verify-email,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/login,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/refresh,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/logout,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/password-reset-request,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/auth/password-reset,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/identity-security/account,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/identity-security/account,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/identity-security/account/addresses,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+POST,/api/identity-security/account/addresses,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+DELETE,/api/identity-security/account/addresses/:id,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/account/2fa/setup,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/account/2fa/disable,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/identity-security/privacy/request,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/identity-security/privacy/requests,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/identity-security/overview,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/identity-security/audit,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,ADMIN audit.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/identity-security/sessions,server/plugins/identitySecurityPlugin.js,pusat-worktree,plugins,ADMIN security.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/payments-v36/records,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/payments-v36/records,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/payments-v36/records/:code,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+PATCH,/api/payments-v36/records/:id,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/payments-v36/jobs,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/payments-v36/jobs,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+GET,/api/admin/payments-v36/overview,server/plugins/paymentsV36Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_RUN,NOT_CHECKED
+POST,/api/logistics-v34/records,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/logistics-v34/records,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/logistics-v34/records/:code,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/logistics-v34/records/:id,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/logistics-v34/jobs,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/logistics-v34/jobs,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/logistics-v34/overview,server/plugins/logisticsV34Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+POST,/api/master-admin-v40/records,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/master-admin-v40/records,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/master-admin-v40/records/:code,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+PATCH,/api/master-admin-v40/records/:id,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+POST,/api/master-admin-v40/jobs,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/master-admin-v40/jobs,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/master-admin-v40/overview,server/plugins/masterAdminV40Plugin.js,pusat-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-prelaunch-control,server/plugins/finalPreLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+GET,/api/admin/release/final-prelaunch-control/audit,server/plugins/finalPreLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,READ,NOT_RUN,NOT_CHECKED
+POST,/api/admin/release/final-prelaunch-control/validate,server/plugins/finalPreLaunchControlPlugin.js,pusat-worktree,plugins,ADMIN system.read,WRITE,SOURCE_ONLY,NOT_PROBED_WRITE_METHOD
+GET,/api/kfz-tree,app/api/kfz-tree/route.ts,pusat-worktree,next-app,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED_NEXT_SERVER_NOT_STARTED
+GET,/api/kfz-intelligence,app/api/kfz-intelligence/route.ts,pusat-worktree,next-app,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_RUN,NOT_CHECKED_NEXT_SERVER_NOT_STARTED
+GET,/api/health/product-sot,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/sales-gate,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/pusat,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/liveness,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/readiness,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/product-sot/sources,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/product-sot/validator,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/product-sot/review-queue,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/product-sot/identity,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/exceptions,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/admin/pusat/dispatch,server/plugins/masterIntegrationPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/orders/dry-rehearsal,server/plugins/ordersPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/catalog/categories,server/plugins/catalogSeoPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/eu27-logistics/status,server/plugins/eu27LogisticsPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/admin/eu27-logistics/dry-run,server/plugins/eu27LogisticsPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/marketplace/connectors,server/plugins/marketplaceSandboxPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/marketplace/connectors/:id/publish,server/plugins/marketplaceSandboxPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/storefront/textile/sandbox/status,server/plugins/textileSandboxPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/storefront/textile/sandbox/session,server/plugins/textileSandboxPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/admin/account/password,server/plugins/adminAuthPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/users,server/plugins/adminAuthPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+PATCH,/api/admin/users/:userId/role,server/plugins/adminAuthPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/admin/security/stores,server/plugins/securityPlugin.js,phases-33-50-worktree,plugins,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/special-16,server/plugins/special16Plugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/commerce/orders/:id/cancel,server/plugins/commerceCorePlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/ecosystem,server/plugins/ecosystemPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/diagnostics,server/plugins/aiAutomationPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/pusat/talk,server/plugins/pusatTalkPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/software,server/plugins/productionHealthPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/health/esat,server/plugins/esatBeyPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/customer/email/inbound/process,server/plugins/customerEmailPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+POST,/api/customer/email/inbound/batch,server/plugins/customerEmailPlugin.js,phases-33-50-worktree,plugins,HANDLER_LOCAL_OR_PUBLIC; not in PUBLIC_ROUTES,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_ON_ACTIVE_PUSAT_RUNTIME
+GET,/api/agricultural-machinery/health,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/taxonomy,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/search,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/machines,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/machines/:id,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/agricultural-machinery/compatibility,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/offers,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/agricultural-machinery/integrations,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/agricultural-machinery/overview,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/agricultural-machinery/jobs,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/agricultural-machinery/import,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/agricultural-machinery/evidence/correct,archive/UNKNOWN_REVIEW/server/plugins/agriculturalMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/analytics/foundation/events,archive/UNKNOWN_REVIEW/server/plugins/analyticsFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/analytics/foundation/purchase,archive/UNKNOWN_REVIEW/server/plugins/analyticsFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/analytics-foundation/overview,archive/UNKNOWN_REVIEW/server/plugins/analyticsFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/analytics-foundation/funnel,archive/UNKNOWN_REVIEW/server/plugins/analyticsFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/taxonomy,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/categories,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/categories/:id,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/categories/:id/children,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/categories/:id/filters,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/categories/:id/breadcrumb,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/search,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/safety,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/supplier-mappings,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/categories,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+PATCH,/api/admin/automotive/categories/:id,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/supplier-mappings,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/validate,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/pipeline,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/approve,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/integrity,archive/UNKNOWN_REVIEW/server/plugins/automotiveCatalogPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/manifest,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/categories,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/categories/:id,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/products,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/products/:id,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/search,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/vehicles,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/fitment,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/suppliers,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/automotive/core/safety,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/health,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/review,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/validate,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/approve,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/publish,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/audit,archive/UNKNOWN_REVIEW/server/plugins/automotiveCorePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/integrations,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/suppliers,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/tecdoc/status,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/sync/status,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/automotive/health,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/sync/dry-run,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/validate,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/approve,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/publish,archive/UNKNOWN_REVIEW/server/plugins/automotiveProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/health,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/taxonomy,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/machines,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/machines/:id,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/parts/:id,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/search,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/construction-machinery/compatibility,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/offers,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/documents,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/construction-machinery/integrations,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/construction-machinery/overview,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/construction-machinery/jobs,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/construction-machinery/jobs/:id,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/construction-machinery/import,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/construction-machinery/machines,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/construction-machinery/parts,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/construction-machinery/evidence,archive/UNKNOWN_REVIEW/server/plugins/constructionMachineryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/health/final-production-go-live,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/dashboard,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/missing-access,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/operations,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/closure,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/go-live-check,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/completion,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/final-production-go-live/status-report,archive/UNKNOWN_REVIEW/server/plugins/finalProductionGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/fulfillment-control-tower/dashboard,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/fulfillment-control-tower/fulfillments,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/fulfillment-control-tower/fulfillments/:fulfillmentId,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/fulfillment-control-tower/reconcile,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/fulfillment-control-tower/incidents,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/fulfillment-control-tower/incidents/:incidentId/acknowledge,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/fulfillment-control-tower/incidents/:incidentId/resolve,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/fulfillment-control-tower/analytics,archive/UNKNOWN_REVIEW/server/plugins/fulfillmentControlTowerPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/config/countries,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/config/languages,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/config/locales,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/catalog/context,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/global/search,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pim-core/global-catalog-health,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pim-core/country-matrix,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/global/products/validate,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/pipeline,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/automotive/products/:sku/approve,archive/UNKNOWN_REVIEW/server/plugins/globalLocalizationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/health/orchestrator,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/message,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/voice/session,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/voice/transcribe,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/voice/synthesize,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/phone/call,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/phone/webhook,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/orchestrator/conversations/:id,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/orchestrator/tasks/:id,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/orchestrator/approval/:id,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/orchestrator/dashboard,archive/UNKNOWN_REVIEW/server/plugins/maximumOrchestratorPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/orchestration/dispatch,archive/UNKNOWN_REVIEW/server/plugins/orchestrationFacadePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/payment/methods,archive/UNKNOWN_REVIEW/server/plugins/paymentProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/payment/webhook/:provider,archive/UNKNOWN_REVIEW/server/plugins/paymentProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/payment-production/dashboard,archive/UNKNOWN_REVIEW/server/plugins/paymentProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/payment-production/status-report,archive/UNKNOWN_REVIEW/server/plugins/paymentProductionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pusat/agents,archive/UNKNOWN_REVIEW/server/plugins/pusatPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pusat/report,archive/UNKNOWN_REVIEW/server/plugins/pusatPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pusat/memory,archive/UNKNOWN_REVIEW/server/plugins/pusatPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/pusat/exceptions,archive/UNKNOWN_REVIEW/server/plugins/pusatPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/pusat/tasks,archive/UNKNOWN_REVIEW/server/plugins/pusatPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/returns,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/returns/:id,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/approve,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/receive,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/inspect,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/refund/calculate,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/refund/request,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/supplier-recovery,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/supplier-recovery/confirm,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/reconcile,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/returns/:id/close,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/returns-health,archive/UNKNOWN_REVIEW/server/plugins/returnRecoveryPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/health,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/canonical,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/marketplace,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/report,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/returns/:id,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/software/search,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/software/supplier-feeds/preview,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/software/communications/draft,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/software/communications/:id/send,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/external-checklist,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/software/provider-diagnostics,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/software/safe-workflow,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/customer/tracking/:orderId,archive/UNKNOWN_REVIEW/server/plugins/softwareCompletionPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-controlled-go-live/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-controlled-go-live/records,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-controlled-go-live/records/:goLiveId,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-controlled-go-live/request-review,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-controlled-go-live/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-controlled-go-live/activate,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-controlled-go-live/rollback,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-controlled-go-live/pause,archive/UNKNOWN_REVIEW/server/plugins/supplierControlledGoLivePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-first-production-order/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-first-production-order/records,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-first-production-order/records/:executionId,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-first-production-order/request,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-first-production-order/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-first-production-order/authorize,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-first-production-order/execute,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-first-production-order/cancel,archive/UNKNOWN_REVIEW/server/plugins/supplierFirstProductionOrderPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-foundation/overview,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-foundation/:supplierId,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-foundation/:supplierId/health,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-foundation/:supplierId/sync,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-foundation/:supplierId/enable,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-foundation/:supplierId/disable,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-foundation/:supplierId/order-dry-run,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-foundation/:supplierId/cursor,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-foundation/:supplierId/cursor/reset,archive/UNKNOWN_REVIEW/server/plugins/supplierFoundationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-go-live-observation/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-go-live-observation/records/:observationId,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/start,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/pause,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/complete-review,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/request-rollout-approval,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/approve-rollout,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/activate-rollout,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/pause-rollout,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-go-live-observation/rollback-rollout,archive/UNKNOWN_REVIEW/server/plugins/supplierGoLiveObservationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/inter-cars-production-access/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierInterCarsProductionAccessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/inter-cars-production-access/preflight,archive/UNKNOWN_REVIEW/server/plugins/supplierInterCarsProductionAccessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-activation/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-activation/records,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-activation/records/:activationId,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/preflight,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/request,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/reject,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/arm,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/confirm,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/revoke,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-activation/:activationId/cancel,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderActivationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-readiness/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-readiness/records,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-readiness/records/:readinessId,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/evaluate,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/approval/request,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/approval/:approvalId/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/approval/:approvalId/reject,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/preview,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-readiness/activate,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderReadinessPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-rehearsal/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderRehearsalPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-rehearsal/records,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderRehearsalPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-order-rehearsal/records/:rehearsalId,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderRehearsalPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-order-rehearsal/run,archive/UNKNOWN_REVIEW/server/plugins/supplierOrderRehearsalPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-arming/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-arming/records,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-arming/records/:armingId,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-arming/request,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-arming/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-arming/arm,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-arming/disarm,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-arming/preflight,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderArmingPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-validation/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-validation/records,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-validation/records/:validationId,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-order-validation/controlled-runs,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-validation/controlled-runs/approve,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-validation/controlled-runs/execute,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-order-validation/run,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionOrderValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-validation/dashboard,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-validation/records,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/supplier-production-validation/records/:validationId,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ_COMMERCIAL_DATA,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/supplier-production-validation/run,archive/UNKNOWN_REVIEW/server/plugins/supplierProductionValidationPlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,COMMERCIAL_WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/health,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/taxonomy,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/search,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/vehicles,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/vehicles/:id,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/vehicle-parts/compatibility,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/vehicle-parts/cross-reference,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/vehicle-parts/vin-inspect,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/offers,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/vehicle-parts/integrations,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,WORKTREE_COPY_NOT_ON_ACTIVE_RUNTIME,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/vehicle-parts/overview,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+GET,/api/admin/vehicle-parts/jobs,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,READ,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/vehicle-parts/import,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY
+POST,/api/admin/vehicle-parts/evidence/correct,archive/UNKNOWN_REVIEW/server/plugins/vehiclePartsIntelligencePlugin.js,/tmp/buzzard-integrate-c293,dirty-worktree-copy,ADMIN_AUTH_REQUIRED,WRITE,NOT_ON_ACTIVE_PUSAT_RUNTIME,NOT_CHECKED_DIRTY_WORKTREE_COPY

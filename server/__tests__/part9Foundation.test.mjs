@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { mapCommerceItemToCartLine, toCommerceAddress, pickPrimaryVariantId } from "@/lib/commerce/map";
 import { shouldUseCommerceCore, generateIdempotencyKey } from "@/lib/commerce/runtime";
 import { isCheckoutEnabled, isCommerceDryRun, showPrices } from "@/lib/shop/mode";
+import { isCommerceCartMode } from "@/lib/commerce/cartBridge";
 
 describe("commerce map", () => {
   it("maps commerce item to cart line", () => {
@@ -44,6 +45,7 @@ describe("shop mode Part 9", () => {
     expect(isCheckoutEnabled()).toBe(false);
     expect(showPrices()).toBe(false);
     expect(isCommerceDryRun()).toBe(true);
+    expect(isCommerceCartMode()).toBe(false);
     process.env.NEXT_PUBLIC_COMMERCE_CORE = prevCommerce;
     process.env.NEXT_PUBLIC_SALES_ENABLED = prevSales;
   });

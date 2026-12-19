@@ -9,9 +9,11 @@ import {
   setStoredCommerceCartId,
   shouldUseCommerceCore,
 } from "@/lib/commerce/runtime";
+import { isSalesEnabled } from "@/lib/shop/mode";
 
+/** Commerce cart is the sales cart. Catalog mode keeps the local inquiry cart. */
 export function isCommerceCartMode(): boolean {
-  return shouldUseCommerceCore();
+  return shouldUseCommerceCore() && isSalesEnabled();
 }
 
 export async function hydrateCommerceCart(customerId?: string): Promise<{

@@ -58,6 +58,20 @@ function updateReview(id, patch) {
 }
 
 async function enrichProduct(input, options = {}) {
+  const action = String(input?.action || options.action || "");
+  if (/\b(ORDER|PAYMENT|STOCK_BUY|PURCHASE|SALES|CHECKOUT|PAY)\b/i.test(action)) {
+    return {
+      ok: false,
+      code: "HUMAN_GATE_REQUIRED",
+      commercial: true,
+      executed: false,
+      demo: true,
+      live: false,
+      purchaseStarted: false,
+      orderStarted: false,
+      paymentStarted: false,
+    };
+  }
   const language = options.language || "de";
   const locales = options.locales || ["de", "en", "tr", "ar"];
 

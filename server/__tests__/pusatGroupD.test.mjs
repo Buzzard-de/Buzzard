@@ -157,7 +157,7 @@ describe("Pusat group D orchestrator integration", () => {
     });
     const denied = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "pricing_ai" });
     expect(denied.ok).toBe(false);
-    expect(denied.code).toBe("PERMISSION_DENIED");
+    expect(denied.code).toBe("AI_SELF_APPROVAL_DENIED");
     expect(orch.queue.get(queued.task.id).state).toBe("BLOCKED_APPROVAL");
     orch.close();
   });
@@ -188,7 +188,7 @@ describe("Pusat group D orchestrator integration", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    const rejected = orch.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human" });
+    const rejected = orch.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
     expect(rejected.ok).toBe(true);
     expect(orch.queue.get(queued.task.id).state).toBe("REJECTED");
     const ran = orch.tick({ limit: 1 });
@@ -219,7 +219,7 @@ describe("Pusat group D orchestrator integration", () => {
       needsApproval: true,
       input: { humanApproved: true },
     });
-    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human" });
+    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
     expect(approved.ok).toBe(true);
     const ran = orch.tick({ limit: 1 });
     expect(buyStock().code).toBe("BLOCKED");
@@ -417,7 +417,7 @@ describe("Pusat group D durable memory and restart safety", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human" });
+    first.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
     first.close();
     const second = createOrchestrator({ dbPath });
     const ran = second.tick({ limit: 2 });
@@ -438,7 +438,7 @@ describe("Pusat group D durable memory and restart safety", () => {
       needsApproval: true,
     });
     const denied = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "pricing_ai" });
-    expect(denied.code).toBe("PERMISSION_DENIED");
+    expect(denied.code).toBe("AI_SELF_APPROVAL_DENIED");
     expect(orch.queue.get(queued.task.id).state).toBe("BLOCKED_APPROVAL");
     orch.close();
   });
@@ -513,7 +513,7 @@ describe("Pusat group D durable memory and restart safety", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator" });
+    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator", humanActorId: "ops.lead.1" });
     const failed = first.schedule({ title: "fail", assigneeId: "pusat", ownerId: "pusat", kind: "THINK" });
     first.queue.failClosed(failed.task.id, { reason: "TEST_FAILED" });
     const before = {
@@ -677,7 +677,7 @@ describe("Pusat group D recovery and durable memory policy", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human" });
+    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
     first.close();
     const second = createOrchestrator({ dbPath });
     expect(second.queue.get(rejected.task.id).state).toBe("REJECTED");
@@ -881,7 +881,7 @@ describe("Pusat group D recovery chain and shared memory", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human" });
+    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
     first.close();
     const second = createOrchestrator({ dbPath });
     expect(second.queue.get(waiting.task.id).state).toBe("BLOCKED_APPROVAL");
@@ -1035,7 +1035,7 @@ describe("Pusat group D recovery chain and shared memory", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator" });
+    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator", humanActorId: "ops.lead.1" });
     first.close();
     expireRunning(dbPath, running.task.id);
     const second = createOrchestrator({ dbPath });

@@ -1,0 +1,1567 @@
+{
+  "copied_count": 253,
+  "unresolved": [
+    {
+      "from": "server/lib/aiChatService.js",
+      "spec": "./siteContact",
+      "tried": [
+        "server/lib/siteContact.ts",
+        "server/lib/siteContact.tsx",
+        "server/lib/siteContact.js",
+        "server/lib/siteContact.mjs",
+        "server/lib/siteContact.json",
+        "server/lib/siteContact/index.ts",
+        "server/lib/siteContact/index.js"
+      ]
+    },
+    {
+      "from": "lib/categories/i18n.ts",
+      "spec": "./translations/de.generated",
+      "tried": [
+        "lib/categories/translations/de.generated"
+      ]
+    },
+    {
+      "from": "lib/categories/i18n.ts",
+      "spec": "./translations/en.generated",
+      "tried": [
+        "lib/categories/translations/en.generated"
+      ]
+    },
+    {
+      "from": "lib/categories/i18n.ts",
+      "spec": "./translations/tr.generated",
+      "tried": [
+        "lib/categories/translations/tr.generated"
+      ]
+    },
+    {
+      "from": "lib/categories/i18n.ts",
+      "spec": "./translations/ar.generated",
+      "tried": [
+        "lib/categories/translations/ar.generated"
+      ]
+    }
+  ],
+  "copied": [
+    {
+      "file": "server/lib/pusat/actionPolicy.js",
+      "source_ref": "fde525829422cffb10e08b69f88ef2cdcc618e19",
+      "blob": "5c6d5a8963d0d1e54a48fbed524b91fa7c760ed4",
+      "sha256": "41e5565e80d62d3b47da49194bbea519fb73676087d946942d7c1c595032bfd1"
+    },
+    {
+      "file": "lib/product-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "1f5857b8cfc835812a083549980b022b76f451e2",
+      "sha256": "02444503d04c019363f56d3d37596de2bf98fc07a2bd11561a4444dc6fd5e635"
+    },
+    {
+      "file": "lib/product-engine/adapters/buzzardProduct.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "775584f59ce7b8efb6f35851446a6a32b898ff88",
+      "sha256": "5a6df4c9189caddf31bebee222c0a7eb6d6df3a2399cc047a261f88d6b509c5f"
+    },
+    {
+      "file": "lib/product-engine/status.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "eb73c81e71183a02c666ea85e288beed7558138b",
+      "sha256": "dc44db36921401b00bc2165879ef7e9e525e98c6980c9f1065a7236746a6f373"
+    },
+    {
+      "file": "lib/supplier-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cb7271e231fdc82455e582d4b44e387067f95f62",
+      "sha256": "068101ded2005eab2521899a824b118898c2e8f9674352159c1faf01d2f61a09"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/base.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7bfba39c3952dcc3f89ba680249bafa83829fef6",
+      "sha256": "f3bf000a5c8f7cb871c39b08cbf35d6fb4b19a0821ccfae29bd12d64f1b6cc85"
+    },
+    {
+      "file": "lib/supplier-engine/service.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "1b7846c8a5efa00f13d91bd5e7959e810f0f2e7b",
+      "sha256": "8b02d168e64dace1452f73a4d6faada76b01d1a68bf6dd06a5ab59d992fd2f1f"
+    },
+    {
+      "file": "lib/supplier-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "e7296ca46bb03fa76be4766d0b949d0c511ff6ad",
+      "sha256": "1dc03096278eaf20b3ec6ad62a63231e2e9e47386db1c84b09728d8d14dc2ed8"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/factory.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "5abc27325dde4f6fe7b0b8d71e4d63eb47590522",
+      "sha256": "582ce38c2d81de234709bb91b070eceb91ce6ef4c82d2cae6c9b73b12d87b70c"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/api.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "276c69b1837e68b963fbfb94702ab716eef01c7d",
+      "sha256": "2d9c88c6ad007ad63ef126c7178608f6c3244f3c3afa622333286ca597125a2f"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/xml.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "a7c82a5cae0cc2089f403b5443b822c3b171c118",
+      "sha256": "1ca8f3b8db404972304200b3d4d139b008be562881bab2439bba211ced1a0906"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/csv.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "61a7732a755f22ff53f91764fb870cacd50691ab",
+      "sha256": "bd14c567fa1194ce3ac1bf29da3b8db0744a168ba2632b033dc2c4bc76854ffa"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/manual.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8cbed815cd63d1b47c527f202998f544ef417bdd",
+      "sha256": "77638c78696f3d4e3005c774c561f7ca7eb0fff71fe1892582f8ee08854c107d"
+    },
+    {
+      "file": "lib/supplier-engine/fieldMapping.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c68e6c03f392ffa588b5a2333db85c7e1349173e",
+      "sha256": "2b908678cde6e08c425351f6e4a0f5af2a475c282805c492f39b1ad42109b48b"
+    },
+    {
+      "file": "lib/supplier-engine/capabilities.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d103e3c3e7a9213e008157b25e660848bf9e8fc6",
+      "sha256": "73e8555e149e76ecf5aa5dc9b1a14f2200639570ca5601798185325887e3630a"
+    },
+    {
+      "file": "lib/supplier-engine/retry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "61cf6965fa11d0f3a26237ad92536ec72ff2fb81",
+      "sha256": "1ba9560f2eed67f5d245c0a0f898a4e65d13cd30297a9500429f23676a7080ba"
+    },
+    {
+      "file": "lib/supplier-engine/rateLimit.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "dd6dfd3a004624411c2baa3a21e4e95562c47f02",
+      "sha256": "bb2cc5fe66d4b20cbdd460b891bc0595cdebb9e9753201dc44a26a9268641185"
+    },
+    {
+      "file": "lib/supplier-engine/batch.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d1d2a237c177f76df6c5cf5461fde11a75775bc0",
+      "sha256": "12444b0f5be9ccdb68536f36b060ddff6d9de9319682e91674536f745cf46baa"
+    },
+    {
+      "file": "lib/supplier-engine/security.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8547b8bce78a7faf89e4dd3831eefdd63cf12ab3",
+      "sha256": "3c479423dd5ca2e469dc8cc5176a507f6f7c1a151338a63a4eb232bb71d87684"
+    },
+    {
+      "file": "lib/supplier-engine/observability.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "560a6d4bae44e578fd3ca20b467e489f91076e6e",
+      "sha256": "9a57e6374bccf5f5e4511ed8ccc1c6058be753ba64a94c7059669131b9296445"
+    },
+    {
+      "file": "lib/supplier-engine/reliability.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "77abf6212dcb7b706fecf2a1ea071207a27b4f1d",
+      "sha256": "b5192e36c9f810cdb92c0df2de9324e1c03086bac9f35e21796c1e7f084136c9"
+    },
+    {
+      "file": "lib/supplier-engine/sync.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "917b92946897a1cd8f73e0e0d93c0681e5644353",
+      "sha256": "f8dd309776d78c225b5c5aa612d915022a19b12975aa94aed9d1c662a9b3a2f2"
+    },
+    {
+      "file": "lib/supplier-engine/admin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "592758a5bcc5e0b50c6c675f40bfb13d42074163",
+      "sha256": "cc959e2540417ac23f59c6a6d7f5b3cad24a313c63b1fe6d60169c5953806847"
+    },
+    {
+      "file": "lib/supplier-engine/bootstrap.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "77f99e8c04ef6e1848592648f17f6c04fc1dc226",
+      "sha256": "4fb3b053a5c66b39b95cf051b8a4a740c09ac890096f7665f45a706c6a39d258"
+    },
+    {
+      "file": "lib/supplier-engine/persistence.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9f7ff91c10789cbfd99841da629e54f8dfc74343",
+      "sha256": "eaefe91be16bb4478fb8fc34878a4c473666960f4d3408387af485a9fee27308"
+    },
+    {
+      "file": "lib/supplier-engine/health.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "40789a0fa6510ddb336de1db8b76cc27bfc460a5",
+      "sha256": "058a92b363313da0c470c29489ccb0e402b77c861a1c16235c6d8ededda332a6"
+    },
+    {
+      "file": "lib/supplier-engine/audit.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "85e35e5089869577198e596debb0db009f2f07db",
+      "sha256": "b5d4993a2319ffa47dad3fc3ac7c7d7db1ae2a4382e754142f83f7b6ad01e925"
+    },
+    {
+      "file": "lib/supplier-engine/order.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "683dcc775542abcfab0abde94339b8e113c860d8",
+      "sha256": "835c0a433545c0e5d2c80158b203bf3d39b20d2bf0d25b404f6ab8eb3a4634c4"
+    },
+    {
+      "file": "lib/supplier-engine/errors.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "76e44080db3acd9c85c2740bf6554736b35cc06c",
+      "sha256": "1099b1cb3e5181d32a2056875d584ba7c220f3544c72c47bb04193a06f1807d9"
+    },
+    {
+      "file": "lib/supplier-engine/syncCursor.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d5dc96952be752f15d12695409250fdf4142ebe0",
+      "sha256": "d6cbbaada877e681826536a8187bf5e0bdc460774d61fb098ad8ab282e8b1e5c"
+    },
+    {
+      "file": "lib/supplier-engine/state.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "a89b1ec6963aa266fdc76a99b61e23c53238ba8e",
+      "sha256": "4d43141816b1f14a5bc26413feb2eb890daeb95681e4e48e2be9a4ea19e3de0e"
+    },
+    {
+      "file": "lib/supplier-engine/credentials.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "25650260c2000d0f0a5621cc30874da93e852dbb",
+      "sha256": "49ef8c91b77f1f42130400da88454da30812c1d68a7b0931709fa84eb69dc568"
+    },
+    {
+      "file": "lib/supplier-engine/tracking.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "84bcd18e6e75c906f587f1f17501f620204df2f1",
+      "sha256": "ae95a949705f6cfd9cecf7a70bd8b90e15c393617c8cd366cb1d13e432a226f1"
+    },
+    {
+      "file": "lib/supplier-engine/returns.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "e45e798c7edd880fd86b24e70915fbac2961817f",
+      "sha256": "07e9741335e4230592f0bfe2686e6761b7bdf2df8b5c906e4102111b29c940a0"
+    },
+    {
+      "file": "lib/supplier-engine/fixtures.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "45ae9b151e3f7815923e582b53c51177e5f3efb3",
+      "sha256": "3f6ee8221842ddeb85d7cb912992ffd02b198e41d8713f9312251505f6a5436a"
+    },
+    {
+      "file": "lib/supplier-engine/selection.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "2e15ef7ba64dab81234959dfee04022579d2077f",
+      "sha256": "9efd45973f092b88a3dbfcc6f5f8fde540e77a147b988bb0cfe8cf51ba4d809d"
+    },
+    {
+      "file": "lib/supplier-engine/network/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "2d7655a159e44e24b3b4007f4bbebb6e6b812c2e",
+      "sha256": "5e64f1a25df9b788045820b9fde08a50ff7500f3cca3ed959f3f432a90c15bc7"
+    },
+    {
+      "file": "lib/supplier-engine/auth/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6856f00f0ffac7197e11d71a19019ccf6d3988d6",
+      "sha256": "927e2ed604c7104a18ab6dd16bd3fd49759e17dc012b18c09b676f002846c672"
+    },
+    {
+      "file": "lib/supplier-engine/connectionTest.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "23ccb77aa94b356a4772e0b0422626eb811d6d0c",
+      "sha256": "9a93020ab6c16d1a3931611b74e15dd0fc9ff131031a42a1c7eea8ef18119d2e"
+    },
+    {
+      "file": "lib/supplier-engine/testSync.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f70ac1d4a3f3477f0cf9a46c61f2d4d43c1c6e64",
+      "sha256": "cc7081c251a8a213528f587cc425defc18e6ec89edf9c81444d7c275d07d67d1"
+    },
+    {
+      "file": "lib/supplier-engine/syncGuard.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d008988d7230ce37725393d093b039809924d3a2",
+      "sha256": "9b0558d8412d85a3fb7639e944c5a00ecde3d007a106170e75feef0ddcec1c9f"
+    },
+    {
+      "file": "lib/supplier-engine/orderIdempotency.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "09c4837f88cdf57d4070633f307682ebbdfd5022",
+      "sha256": "efc05225b77395ad15f78d97f0382ca3cb889c06ba4b3fdfb41bd59800ecaebb"
+    },
+    {
+      "file": "lib/supplier-engine/onboarding.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "645962b9a0c081dc82efb7e478c19f73c83ba7b8",
+      "sha256": "2ff261fc42c1b88b8929f0a87d2be5359c8b5a6ef5c3f1a3175cf14462e75e72"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/template/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ab0b0310504b744f20be8e2514f190e1781ffce6",
+      "sha256": "87e223a5eb98261a30418e5e185fdacc5845969b16526c8685eaba1341c1d22f"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/capabilityResult.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8a67711a0b8f4bdbeec558a75decf48c895e2be2",
+      "sha256": "b200f181f20c3df1df394ba08d376f2644e051d55675db9d4d80f336aecb175d"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "b7f60c3b8c12c8dfa039f263c4b93dbfa985234d",
+      "sha256": "e1c4d8385a71e89e730590e4c9bb786eebb4b983fcd61d6876e75dbcd3d59878"
+    },
+    {
+      "file": "lib/supplier-engine/liveSupplier/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "70f6db41acdf90b8569f195daa6762aae0d27e25",
+      "sha256": "37a981730abb2a3422eed5dee0ee4b7ee8cefd1c275f8b5d26d5a67cbd6f37a6"
+    },
+    {
+      "file": "lib/supplier-engine/liveSupplier/config.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "2ac0c3946472a37f5566f66edeb60c0af4231312",
+      "sha256": "16dc8528f74c355f14a0e03eb295debad95ec6e07d48d2179f9a4854d8b24a7d"
+    },
+    {
+      "file": "lib/supplier-engine/liveSupplier/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cc240339cf5be6f1ae8a23888df44b9f2fa99d25",
+      "sha256": "f0146547186d288b8bc399ec21cb2b3b888bc404ef6488b4da5114bd4876b247"
+    },
+    {
+      "file": "lib/supplier-engine/liveReadSync.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7c6511a70d87882cf9c8fd9e7726fb0ad249de20",
+      "sha256": "39131c1e4044232d350e17744d2a643e8667765bec5f771ad04565dee14bc896"
+    },
+    {
+      "file": "lib/supplier-engine/liveReadGuard.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "dd97130966738df79989144dd02beb3aa6d5f2bf",
+      "sha256": "94bfcd581f3204760dbc43137fd964590493fc0c20237c133092e2528241ec22"
+    },
+    {
+      "file": "lib/supplier-engine/dataQuality.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6b8fdbdd1c1bb7df01bf630e6cdf02256f62de40",
+      "sha256": "13681cbc2b0361c7ab8a1def2579c109a5eac6e3d7f00e9b8ada805b561be5e8"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/parser.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0dccaa6c3090324ad9ebff90c857f7dc2264846f",
+      "sha256": "2d33dd16123fdadd1037cac43cfe29124a52ba047a7787e24c93bc25cde08510"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/mapping.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "35a63f0fa664752bb876e93f65cf06072216aee6",
+      "sha256": "8a4f229b10cda7bd2f565b7ca71e4ad970702f7a5aef6693417e7c1811617860"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/interCarsAdapter.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4269d0491b76e7d4d713266a75ae679f0a9b536c",
+      "sha256": "333b5a30422a7acbf7d37b40f83f57439b8bdcbcaf35190617a13e0b7548544c"
+    },
+    {
+      "file": "lib/supplier-engine/identifierValidation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "e46b488e41aa09fa0e9d54b5414fcc63ac13bfdd",
+      "sha256": "55c484ad907199993955c96c7deb923f014e55f7a404396ee57a881d313b296a"
+    },
+    {
+      "file": "lib/supplier-engine/liveOnboarding.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c5bcae9961aec732744a2d1a0a2bd742471d4333",
+      "sha256": "7239e6f101965b4cd0fbedb4fc0694b585c15685306f37eb57002edceb63a43c"
+    },
+    {
+      "file": "lib/supplier-engine/liveValidationVerdict.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "584bd27f3e8ad3e0b0c0ca4274ebac9cb478a5aa",
+      "sha256": "815002ba3acf8580bbfe4d5e8db373e518b2d32e6f31f0d7014a3343483029e1"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "55a8071dcbdaafb084d7f2c611d63a47b4a17544",
+      "sha256": "6a22812b579f716870af6da72b5a14ecbc7ab5c1f286108c06942095c05c642c"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f6dea8bebf96e9e6a02deee1bc910ae47a9d175b",
+      "sha256": "536eeb6f3edf8fbeb06e3f2aeb8084daece61d2e3e5c8e0799bca1e74e08756d"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/piiFilter.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "bd7ee7041541b2e1968e7666064484a863a0bf6a",
+      "sha256": "45992a0a44847d9220393112919a7eee31658b1dbbf2e2869033ad9a7693bf99"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/lifecycle.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9eb841565e54b41408de5944e0cc4b090a58c4d5",
+      "sha256": "44723eed96a1165804aff9faa66027623670ce99a5e46e227a305d2b4b1302a4"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/failures.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "617c0eca45dede4cb9c810874bc4027de5cf38de",
+      "sha256": "eccd61e5093c1ef7639432bf9a9c478221ac2c1a6504e4569acb3af11f91b4c2"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/networkSafety.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c15debbdd607a28dc8d2a36d1b2645c5a560c2e9",
+      "sha256": "8910564e3ab9cf6ce1186255861d7d706be92e50feeab5ab06af1edacd87ed47"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/sandboxAdapter.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "492fd8b5e29f487ec939e8b10b5a1a888f3e7603",
+      "sha256": "aa6e50960c381769a46307f1b33d5d7b246a0258b334393f6bb9ea8cc35d15f9"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/persistence.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4062dc9ce29c0cc9ce8a88cc09c718974b632938",
+      "sha256": "c8ddfe18685c7cc5f2697bf7c17483a1df2751726253d848d26ac6d6c20340a9"
+    },
+    {
+      "file": "lib/supplier-engine/orderSandbox/orchestrator.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "78cbe8334f26a597959be2246b738dcb08c200b8",
+      "sha256": "8de8cc5898903bf3a0ffc1047de2bb6e723c98fd9089cc0be63c1b6bc2788bca"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/images.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "3d5fb837705d21398a4b5d4e48268e3aa5e3b8d2",
+      "sha256": "2a8954a19dd6eb77dcfdcd00b57d5f2b14616ee2143cb18a0279760135cc3391"
+    },
+    {
+      "file": "lib/supplier-engine/network/allowlist.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9e5fef033533884a3a1e819c096ea709acf34867",
+      "sha256": "b46f9dee9f9850fa4fed2b4cb7774fa96c810154b5de6671331b2ff160f4bf26"
+    },
+    {
+      "file": "lib/supplier-engine/network/responseSecurity.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f7a6dafffc2edd401a352453af335931a1b3aa40",
+      "sha256": "ea489b293afcfd9471640830b55cf7bb542d1e7bfb1f9e3b26f72bc104280426"
+    },
+    {
+      "file": "lib/supplier-engine/network/config.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "72d30feada39c47b6021245488567c6c5bfe2218",
+      "sha256": "ba6621ce95a8ac6dd284d5c9fda77827d596ffbcd7e7b7d367925d8c00f9c5eb"
+    },
+    {
+      "file": "lib/supplier-engine/network/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "b7d66d7bfc453b0e75baf0c69425544e9276db41",
+      "sha256": "c90893abf167e72702aa9829acc071ef5f29a33deb176217a0e64b304dcd6a2b"
+    },
+    {
+      "file": "data/supplier-engine/live_supplier.config.template.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "370232a5a1cde55f0cf594c9e1d6e123a67d692f",
+      "sha256": "8c6a4e30f04a4793685fc31ff44b9571147df7f4475974e0c334986ad2c8c6db"
+    },
+    {
+      "file": "data/supplier-engine/inter_cars.profile.template.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "74e8e25933de47e7f580b354f8e459c834adb9fe",
+      "sha256": "e9f8a7f5629d306d66dfe11d35310b193ab2efd5a7ec6c52c426b54b7c6ffd05"
+    },
+    {
+      "file": "data/supplier-engine/inter_cars_category_mappings.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cdc74ffd51e240ce819c1a1a23f965532133a594",
+      "sha256": "6d3eb2a3be8c7f1ea0233879a58f73f94adf68e6f2c8e9968564b8e2fd18b225"
+    },
+    {
+      "file": "lib/supplier-engine/pagination.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "e21fdb6ece67687ae7483088dad421d3ab2431ac",
+      "sha256": "04d83965207be2e6db36be9094a09a5a326a0063fc707f6e7b43d9a12284fa0f"
+    },
+    {
+      "file": "lib/supplier-engine/connectors/b2b-sandbox/connectorConfig.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "65d139c68f080e7814a499655b29d76f9e27cb32",
+      "sha256": "982df9fa87f87c97ebc8a39e4d114926c1245864f96e21c4a96f67fc124a0816"
+    },
+    {
+      "file": "lib/supplier-engine/network/scopedValidationNetwork.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "13c05c7673bf763ba5abffd9041ab74e44e154a6",
+      "sha256": "dc69f1c8ba28512db27104fdf1a4e9b2d57b3c98bd22e33173e2c63f6a78736f"
+    },
+    {
+      "file": "lib/supplier-engine/auth/resolver.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "fdf1fbcd79699f85783f7ebb40e68c58ae1a83ab",
+      "sha256": "e9d6457557ee3ae7d2214466d4d68171c894c5bdc8e6827ebc9912a6fdfff8a1"
+    },
+    {
+      "file": "lib/supplier-engine/network/httpTransport.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "b78da49e0d5f4ef5703af6772f9dbcf9bd6b798a",
+      "sha256": "da889bf0baf846cae34870d582633a770ebf9dd6f9e1ef07589026c2cdb53643"
+    },
+    {
+      "file": "lib/supplier-engine/network/mockTransport.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "38b477faf5b4b226e355d1b8aa614ad42b664ab2",
+      "sha256": "abd382c43d73770284d6051ffc4eb27deb3a66ea0e8207dd71e9e932bf896196"
+    },
+    {
+      "file": "lib/product-engine/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d0d682996ab39c3878a143cb0d82bac269f4a940",
+      "sha256": "f298c5bdca20bbac03fce4fb07f2cb09848d116cb6271bf9d6a313605910cb89"
+    },
+    {
+      "file": "lib/pricing-engine/shipping.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c86ffdafd66c6bac7c0dc88a8bbb2f180094192d",
+      "sha256": "cd8c2b5ee5eef7fb378c8bcae93f1675292a372f0f2664b1d461e595d9cb0a0a"
+    },
+    {
+      "file": "lib/market-engine/shipping.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c57fa475304a936ceec45813ba42f95b70623f51",
+      "sha256": "78ba06583a3539a98adee5cdaa9ed7b7182819e7ac2d7749eb029ab08cb7415d"
+    },
+    {
+      "file": "lib/pricing-engine/currency.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "bac86995d123716dbc14c7ea99d0b4c5a0ac20b5",
+      "sha256": "f60904f111edbd3a78bc2f40d090874d389a7f282da94e1cab6bfe1a769c59eb"
+    },
+    {
+      "file": "lib/pricing-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "71897e3f154cbb81d92805299fcfc5677503f32c",
+      "sha256": "a72cfe59e166772865dd211a0143b7f33e2404a77f580b6b55db73f7b4f040b0"
+    },
+    {
+      "file": "data/global/pricing_engine_extensions.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "468a6c4d01d41760a08120dcae8eb2c42d082d1b",
+      "sha256": "28fec4915fc01f0653cd466102106c25fec4203856fe3f3b9c5b58c006284373"
+    },
+    {
+      "file": "lib/pricing-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "df5298490e0426c09a0f349697f3d7347c4f58a2",
+      "sha256": "6cfc925c4c086cceae5f37e0b59dc66c259df51c1c9d13a3e3c849c03aeee547"
+    },
+    {
+      "file": "lib/market-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0d247e7852d2f7f535b9f6cad2a4fecd9641251a",
+      "sha256": "f8fd49fc050588d35d32fa38f958a6235ef83019fe660dd7a84ecb32f9330e50"
+    },
+    {
+      "file": "lib/i18n/international/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0e19da975ba2aa6eb71e6a229823cb3431edde24",
+      "sha256": "6e06b62bab294480e21f3d49463a58417c35291c3cb244d7d0273fde0ac7d4c0"
+    },
+    {
+      "file": "data/global/global_countries_35.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c80d97ba0a289284110073325fc4dc519bc0e147",
+      "sha256": "639e142b6b29b2ea07de2d51fcf3710fe11eda25aaade13ac59003c602569b20"
+    },
+    {
+      "file": "lib/market-engine/money.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0bacf9fe24a3f580aaedab2526a158b65856407b",
+      "sha256": "2c20b5b1264876dfd178752728668688ba83844fc2c1e7cd7e226b839fd4c991"
+    },
+    {
+      "file": "lib/market-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "51b59ea1ff92f22467f9233aaa4b6941fa89945d",
+      "sha256": "088c4141230096edac9005ba06d8276923f98ba95cdd36b71a252d85714fd7b2"
+    },
+    {
+      "file": "data/global/market_country_overlay.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "aaf23e0129e907bd82d1b130afcd739428ed6cd8",
+      "sha256": "621c772251bf9544d3b6e3b6e1f47fbbc0367eeccb6320e7263539229dfdc0d1"
+    },
+    {
+      "file": "data/global/market_engine_extensions.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7bf780943b796035f94d3c91fbe64fbf44bda4cc",
+      "sha256": "98a946e8f229fff7f821d189d8c402dc2342047c22a2c207571ac1c6fb576cd2"
+    },
+    {
+      "file": "lib/i18n/international/config.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8412e2457a48ea64be20cab2d12a368c2d8516c8",
+      "sha256": "773f97e07b721030297a793b9b737e8796090058b551ec92f579c51a6b8f916b"
+    },
+    {
+      "file": "lib/product-engine/adapters/canonical.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9f9f73ee6c9c32e96f6aba9bd3a98c97e16f3c5b",
+      "sha256": "dbae1d3e51a73632e20c8f99a1cc16c3289ef182498d520c5e5897c6936f41e5"
+    },
+    {
+      "file": "lib/product-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8437db17d1dbc888c477dfd6bdbf28756cce6e5a",
+      "sha256": "3d36d6a569f9ff883ab4530caa19dadadd6c4beebe1cce0520782d29251d201d"
+    },
+    {
+      "file": "lib/product-engine/translations.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8017d560d2a79fe96b8ec148a4957d3c00bda606",
+      "sha256": "524c4ab84a0d512ebe51b7e42e228a47075899d76325eb81b43ca6b427ca76bb"
+    },
+    {
+      "file": "lib/product-engine/technicalData.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ea0d0ccd86e15ede0d0402bf6d9e75c284985fe7",
+      "sha256": "f8e985c74541c5cbb39f6a5324fc703b14c33efcaa2aa19b7c5ca662557ca110"
+    },
+    {
+      "file": "lib/product-engine/compatibility.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "fe8e502b5cea4059100df25928254f3888d3acd3",
+      "sha256": "a2d8da2cea45167eb7ca67e1ccf1ed97439006781e818632779370fb72ad2ac4"
+    },
+    {
+      "file": "lib/product-engine/images.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8c1d8742c26b501abacffaba1aacdd8c961b3c63",
+      "sha256": "edf4b08bb6f8ba3384d3a3526013fa0dfa947d7419d00025fd5a5b298d035aa9"
+    },
+    {
+      "file": "lib/product-engine/seo.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "2a4fcb69e9554bfb088e048c23f0b2c282e548d1",
+      "sha256": "f46d7d7814db1618481b9c0875b7c66af7c15d98dd643b9d796c953eda8fbf4b"
+    },
+    {
+      "file": "lib/product-engine/supplier.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9419923c77fdde2d49b0642105e60415e08031a9",
+      "sha256": "3e82867f3ef8736097c652996e9d8e3573ac8f717201a238b0a44265427336a8"
+    },
+    {
+      "file": "lib/product-engine/pricing.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "886af4a4c9745ab9bc8ddcc0ba812471b302e10b",
+      "sha256": "5292e0ff4aa8b082261e5522e0c8d618462813c528009b3ab1d160ecec50afaa"
+    },
+    {
+      "file": "lib/product-engine/availability.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6392394dbf72427ca28fe64d72a4e85b3bbadb65",
+      "sha256": "3c9f4b5f6f6ec9037c9ef073b23b299fbd662a3e020cd95443f54fb04f30bcae"
+    },
+    {
+      "file": "lib/product-engine/validation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "fa33df4c83522d381d018b80d089111566cb894f",
+      "sha256": "e58b1d85de9781d6a9e34343bf266a1c888596764eef7dd022c9593892ff7461"
+    },
+    {
+      "file": "lib/product-engine/duplicate.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "b43ded5bf1d635efd6e32ac42f85041a927f518b",
+      "sha256": "37c9216f4bf473fe281f41f5bed24257e6cc8885cd0598ac17dce5f52d8e5c5d"
+    },
+    {
+      "file": "lib/product-engine/stock.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6c188a7d54f5cdba4b617a05d874f43ee41081e1",
+      "sha256": "aba6658c63fe422a8678e0dce31cce2ffd50cb530a9dfadeee1d22ea3bcc7d27"
+    },
+    {
+      "file": "lib/product-engine/events.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "db205086f54b55cf70948943333ff23bd5e9e9a6",
+      "sha256": "e99a6397ceb8f42a8caa982c00312a1232855b8956212e6d1ec3341cfb975250"
+    },
+    {
+      "file": "lib/product-engine/snapshot.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8f9401f990d18b41c38d9f90d7d3b688cd909ab1",
+      "sha256": "fe006d9fac1583a8c8b2f9471b0b8e9bffd214aef50bd7a6495004ad4ed91bc9"
+    },
+    {
+      "file": "lib/product-engine/normalization.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "896073c5b2f13bac02736cd6c544f8a712b65cd1",
+      "sha256": "82a5edd7a0197b11061bfa4a96c640db80909676304cce40808a770c0ebd8123"
+    },
+    {
+      "file": "lib/product-engine/ingestion.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "282d3d2080f960215b33c34dd25e5ff03a228f5a",
+      "sha256": "35a06c205af85d06f816c87d813781627211fd63d049fb380291f3b840e4a068"
+    },
+    {
+      "file": "lib/product-engine/security.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "043074033874b6ea52e0edbeef8f6db173b2a290",
+      "sha256": "818a72b0d53c901b547260be23ebc52d7f79c110db67bc963bf451420c76fae3"
+    },
+    {
+      "file": "lib/product-engine/admin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9f34911a57ccbfd496be72d9eaa4cb80650f8042",
+      "sha256": "f61a77f3ed08a30e570c5d0ae86ab07d3e9774dab48828d032c32ffc641a7dc7"
+    },
+    {
+      "file": "lib/product-engine/service.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "80313d4a115e03ed57d6b30457085bd041b02e44",
+      "sha256": "61f7155557ba82c161d7d3ee208b4674686400e1f914b04ffc0f9c5b51191b5a"
+    },
+    {
+      "file": "lib/market-engine/vat.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "adea4500b99ab1dd058505eb892ca885dffeccb2",
+      "sha256": "f106e917e4704c6cb4ce6e95696e22f750738cb9e9a95c07b2cfd39e1228ebe8"
+    },
+    {
+      "file": "lib/market-engine/availability.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4908ca62f61e20923d9043f1f96e234fa8af4e01",
+      "sha256": "34ba2b75cb1360cd33d84d9661a451355aad815d989601e9c672a3c128684226"
+    },
+    {
+      "file": "lib/market-engine/supplier.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c7a792000b398cbba401672d09f449dd29006c47",
+      "sha256": "b9095b6f1e73599d16154ef3a6a55ae2afe7fc7e8d0095af95007620c0f8d9d8"
+    },
+    {
+      "file": "lib/market-engine/price.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "bb8c1f4a126c82d275925b64b95a505d62a6210e",
+      "sha256": "31daa95f62fc642ed8e29374e9f9afdf3e8230cc9e3031cd9ab48d7110ebf17a"
+    },
+    {
+      "file": "lib/pricing-engine/price.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cd377bc91e157c84758a1b7124275fadfdf7bfbe",
+      "sha256": "6f60cdc65715cf7078194bf259bc7990e1fa1ed079b924874f39fc7bbbc6c8ed"
+    },
+    {
+      "file": "lib/pricing-engine/cost.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "eab1e37ac6f1c7defa5fb7d5af6d07a776dbac67",
+      "sha256": "ec96bf820baf141a452a7c3d558fc3249f48dde41c9d4ae0bcb59d12303a9d1f"
+    },
+    {
+      "file": "lib/pricing-engine/fees.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "93b42438c91724ee461c69d5776a95109050f44f",
+      "sha256": "87970e79da7ba1d29a88c8c3ecfaa98d9b96f85d6ec9332cf2838cbc4a5d850b"
+    },
+    {
+      "file": "lib/pricing-engine/returns.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0315c504a78ffc0336aa95daed8296b2de1048b3",
+      "sha256": "2591747fa89b4eb8c59d53f177b47886de8690c7922e61deb7e5c5c802b11cc4"
+    },
+    {
+      "file": "lib/pricing-engine/margin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0a33361ee80c231443dd7c3047cabe26f715edbe",
+      "sha256": "a0f8bdac04df3b6bed204570dd3c8ada2252f6dd7a37bb7abf976fff3f202058"
+    },
+    {
+      "file": "lib/pricing-engine/vat.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ec4d31028941f22b3b76817c421c4a50deba3489",
+      "sha256": "cd064b90f0e69bf25fd56d5901f07e7efc524a613ca176ef5e79d484c73c11fb"
+    },
+    {
+      "file": "lib/pricing-engine/rules.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "1d33bfa79ed27d79f8ad11e093758e9dbb62f252",
+      "sha256": "b636b40dc86022e589ccec74d206e655f8d9f7a9ed08c170ef61ee087c55e34e"
+    },
+    {
+      "file": "lib/pricing-engine/observability.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7146313d6517cabf7d8b8b402112a6733ad79685",
+      "sha256": "1b216bdf80327b2816153620f34d5054968031a676a969a46102c5cc00827ae9"
+    },
+    {
+      "file": "lib/i18n/international/productTranslation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f91a827e5609decb9e6ae4b9e7165cc664b55aaf",
+      "sha256": "06ab049519b26b6f08777d9462e878d03257099c6cad49a897978f64cb7d6936"
+    },
+    {
+      "file": "lib/product-engine/adapters/resolveRepoPath.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "8661c84e30c26b8dea89247c71e2942a538adf08",
+      "sha256": "b30d7eea576c1eb746fa48bc63356e1521b851c0496bd736adffaa002756df97"
+    },
+    {
+      "file": "data/global/test_supplier_feeds.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "037d82633b2cb18d23be32d5dbc6e35a7abefb81",
+      "sha256": "c0ae2940736122bae8e280ffc35d722c82f791f2541db0552d3f01418670b7d6"
+    },
+    {
+      "file": "lib/inventory-engine/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f277a0247d385472c8a32f5f1ae88fa250c602a8",
+      "sha256": "96eb4a7833a4aeb52e1acf35370900425b037aa411ca4a59b53d75d55b29345f"
+    },
+    {
+      "file": "lib/inventory-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4dd48e64c68a4ea62bb1e7f782ea56dbc9e74d48",
+      "sha256": "16a2e6aa449f7c21ec9fd56855710f43f29a536ac545c3da6d3d318d2a8e0ffa"
+    },
+    {
+      "file": "lib/inventory-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cead2a44c575a7d8323b3dce2b4d960109ff4e6c",
+      "sha256": "b39c7f019bf38995c42be56e937d98df514f0a196537d6083a9dc8f4e50d9c4e"
+    },
+    {
+      "file": "lib/inventory-engine/buffer.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "37e256e9b19b6872a215fbf13c0c62a99e44ca1e",
+      "sha256": "683465b0031c9dab149fd20a306bb123333be2748f897bcd18a688b636314b61"
+    },
+    {
+      "file": "lib/inventory-engine/stock.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4c7b71463efc2cde0966f0f163d5433705a60135",
+      "sha256": "511a350866c91f39a2f5cf470fce98bea5e159b467ece6bff8f8ffd8e8e76b10"
+    },
+    {
+      "file": "lib/inventory-engine/market.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6e452834b893634013547d6dc0891a2ffe11a946",
+      "sha256": "cbcc20a5ac1327c6912143e99ecd089e32b99c23a6c8020be2e181824ea9496a"
+    },
+    {
+      "file": "lib/inventory-engine/channel.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c8cabce9cfaf722ef50b1b85b0e8b5b70efae0fa",
+      "sha256": "cfb87cac8de9cf15af07210ce8b31167ce9acc5cc5f5ec80c8c4cf8878803b19"
+    },
+    {
+      "file": "lib/inventory-engine/reservation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "11b0d3bed1973cd785522b190609d80d757eaa7e",
+      "sha256": "62121c8625db2c2d0f7ae2e6b75ec54012cf6a6f73880b27ada28752be23cd97"
+    },
+    {
+      "file": "lib/inventory-engine/sync.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "69492305fe575d8cd6583867657e3b8f1911202b",
+      "sha256": "5df0ceeebfe4ec0f1d7b9d734c01d6ef3c73936bc47e34b0e7de425a150661a4"
+    },
+    {
+      "file": "lib/inventory-engine/events.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f678345d2c3a1224019703cba753910586bd95be",
+      "sha256": "3089d695dff1bbb10652e390865d60fddc41e934381aa6d86f994ff776b595d0"
+    },
+    {
+      "file": "lib/inventory-engine/audit.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ba2982b58805f3c5b4bb6ad9dabb5d5610551b9c",
+      "sha256": "3288f59d3d6c858b5a3b3f5d28977539c9e81fe670d046db9ca6efff9e7ca7d0"
+    },
+    {
+      "file": "lib/inventory-engine/security.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "71b998afef804874d1c54ea2f15876df2a64cd23",
+      "sha256": "0d3627241fab87627543062c3df036ac1c4495fedcc0078768446cb683889852"
+    },
+    {
+      "file": "lib/inventory-engine/admin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9cd02438f0176f5b9f84b29f1e5badb5b9cc0349",
+      "sha256": "b100fd7eaa446726f6a9993291760d901592c82970dae19d28a35d96eba477db"
+    },
+    {
+      "file": "lib/inventory-engine/test-fixtures.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "39b273067a57d03c7afce4a94b243f41cf529632",
+      "sha256": "a80b60b5ae64c2579c73d28252419610e4b8a8d61d13e4d87f1a6c77689c0d2d"
+    },
+    {
+      "file": "data/global/inventory_engine_extensions.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ac3e9d9e552ab30c5a163c3b3e79ddb1f269fdb7",
+      "sha256": "62f9e199d1b65fc98313e35f3ee1e0d28f391ca2f3d8ed51b4939908bba033b6"
+    },
+    {
+      "file": "lib/supplier-engine/testReset.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4179803f3ebdb98410a1bdaf48220aa382c30c72",
+      "sha256": "54a3bd8fed4b4d500268fbdb3dd2c83e8ff363989b245d74fca24e11827dc969"
+    },
+    {
+      "file": "server/lib/supplier/persistentStore.js",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "eb5a1ea76e142867cb014eab644239b4d3bf19e1",
+      "sha256": "3e11e7389ba62fe450ec079941d3ae83ffdc618d0ab5c997f8dde5bf158493a6"
+    },
+    {
+      "file": "lib/order-engine/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7624aeb69902204f0b1aba6e9c0f583a5d03031f",
+      "sha256": "5bbbd22ebdecfa0db9bc1e927aa254f53cfd604e95719ca4f3bafdbbfb2494eb"
+    },
+    {
+      "file": "lib/order-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0d9c9c99a7f1f3aa5918a5b8bca2e907c5f69631",
+      "sha256": "569176d638d67bff781479294ef58e7660b6c65f498ea496486163fdb4116cd5"
+    },
+    {
+      "file": "lib/order-engine/createOrder.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "480046da7e72e677a1617df7c8b880a720cab187",
+      "sha256": "5f88838a9b9d458e170759e0a76f506db22c28bbb022e2a5bbc3af7676924fdb"
+    },
+    {
+      "file": "lib/order-engine/cancelOrder.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "9f386c66cf2a22029de599e2beecdcbffa31428f",
+      "sha256": "ca67797a8508b85f5c480881f3b47c897459f66bcbbe1e3f03d6e748851efd53"
+    },
+    {
+      "file": "lib/order-engine/validation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "dcafdea21c2e4f3a1506ae49c8e95ab69fb8b5f7",
+      "sha256": "2fdf23ac0c1ea774a326fd3a44defff29f7da2cc3d4ed7eda79ab55c080b2db8"
+    },
+    {
+      "file": "lib/order-engine/pricing.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "0d86c73f72b260acdb330f53d23053eb8ad003e0",
+      "sha256": "e2836de6e9da1a6cfbf434d0051589f09291013dd56c6e5f4baaa543cff28944"
+    },
+    {
+      "file": "lib/order-engine/reservation.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "4d6cc289fa136997ae3719c6816fb39ab6be2053",
+      "sha256": "5b72379c55398f363e43e56d0eae7742ff02b5562df038c5b52dc15542ad1c15"
+    },
+    {
+      "file": "lib/order-engine/supplier.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6cc3e5b76777a13e8eef5eb9621ddd420d010c6a",
+      "sha256": "570f2b73e730d1c5d41de9fc111e7b486bcdea0eb9357f346323675358e2a5d3"
+    },
+    {
+      "file": "lib/order-engine/fulfillment.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "98a4a448ea51431ca52610f47c20ca9ceac85b3d",
+      "sha256": "9be372bcc28d05ee0ccae593f4fedb14a5871baa8a399ab55ae15561e3618343"
+    },
+    {
+      "file": "lib/order-engine/status.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "6aaa514372d595c206f07a11763132529d8b1149",
+      "sha256": "0b90c59bce8a5c32419cad65441195545db1c6fd3b2d5752f12175d666f6c928"
+    },
+    {
+      "file": "lib/order-engine/payment.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "69928443f0b3889910cc599cec0c4bd0cc4789c1",
+      "sha256": "1d95b719253b8cd496f5e2ef93ce029656238ebe557ea49b4618cd0a1a11de21"
+    },
+    {
+      "file": "lib/order-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f2d29a49831675dbfc65c33009d486d899f505e7",
+      "sha256": "1596b6125459e624ba86d3e044e3b9dd9df7b9107d9cc745bfbce3c3e98506c7"
+    },
+    {
+      "file": "lib/order-engine/events.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "59d129a59140f73d05e9dc82d53a9af92fff77b4",
+      "sha256": "636d169f0d0104134214f580e7a37b1e51d2d430fbfb92d9da7971e2b21b8ce0"
+    },
+    {
+      "file": "lib/order-engine/audit.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "46fa88afe27a1d239f77b0622d9ba15fad0d8852",
+      "sha256": "30c54f76e7746ac44f63e24e5988543ecf67adb9b362d37f675ef79393128015"
+    },
+    {
+      "file": "lib/order-engine/returns.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "65b11406bee34b23ceb202e7fbd3da22de0a2628",
+      "sha256": "1e42f11ad916c3fb984daa869fe8ff6419f58a9e50536f8861eb6ef73f994f7c"
+    },
+    {
+      "file": "lib/order-engine/security.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "bfdad6fa4695a4d258c8e6bff0a9938ac9497a73",
+      "sha256": "600e73e6cee2b640032516891fb14c92ac7e8597abcf82019e7bfdf2f6e8921e"
+    },
+    {
+      "file": "lib/order-engine/customerView.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "aaf2e71dd60bf657f53d45e11b088f02163fd556",
+      "sha256": "4f641fa35787e9e23d69c997a9b6b6067758702174bd252df49a1c616d041d2b"
+    },
+    {
+      "file": "lib/order-engine/admin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "edbe9701e4ca4cac1e635b822ff15e1b29f24d86",
+      "sha256": "a0e6238b641525a02a1c0345b1ce75b7b5b37a9bbc32d7d0f52f3329e5dd8d22"
+    },
+    {
+      "file": "lib/order-engine/test-fixtures.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "203ecbf3c8a5530c3553a78468710d71db91dcf6",
+      "sha256": "71584964ac4ce71d16bd841630229b2298e055b7b62049527d20d0411739fccb"
+    },
+    {
+      "file": "lib/pricing-engine/test-fixtures.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "f84146f9dcb68cd783986429753d0b2a1752c120",
+      "sha256": "6f61fe9075b6f829e99facb2056c37858614942144f248e0240e4b346039b4ed"
+    },
+    {
+      "file": "data/global/order_engine_extensions.json",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "1de19b5fbbbb38d0fdd0e7a7e786d7617b46e742",
+      "sha256": "92ba4cc27206285e82cc23175d6d994dec23a437d950954abe041870666aa610"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "cd46cb51c4844463150199a9727c21bcfe697170",
+      "sha256": "4b35067ef99390b3a63cb3651bf14d84bfaadba9ef60fd338e43bd8d50f36d08"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "65a39826bff28dcd71c779ef2d2c32df18ab4f46",
+      "sha256": "baab98585b17232aa58ff623d05a0065e8d7d1c0c2b5e2070805c0bd88990929"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/targetCountry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7199f7de6ca73d5653eef62d4e51d1c7b3963ac9",
+      "sha256": "e45e3acabc293ee61db3078ff26f2d52660bef301486d50585d3c419f49d5844"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/fulfillmentOrigin.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "fbbcefecc9390f21dbc6ebece032395a736370be",
+      "sha256": "db6ef06b38de10a568fc8093cb6fcb29029b6d6e6041ed6da6db82799000f69b"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/tradeRoute.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "44b12938dab2c1fe37d4a9958f5c92ef9ea3d28f",
+      "sha256": "3919c19c883ff78f913d84ff01e7224b2c54b5078f6936033674e790c2a8c3f7"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/shippingQuote.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "a6c0dc37cf857da805da80e8562a759ba0125df2",
+      "sha256": "fc5f7eee57601b3ef87c3464098bcd98564d5a5e97a56b80bf829d200d3dc0a1"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/carrierSelection.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "834bab9968a72ba8d13c9bb32ae11a3145bcef91",
+      "sha256": "1217aaf69bf7eb804e0f6e7fd93250ff6feff656fcaf37649bff4423b5252934"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/orchestrator.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "674862feb3674e90afb0eaaa26f7b8be4a56c257",
+      "sha256": "ea8d557a4cb85cfc09a2412e5f4fdbc7c4fe49028658f32b36b93072b36c74f3"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/trackingAttach.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ea224f6de8c76a65c101809c3dbef8c4eecaec9d",
+      "sha256": "0e223b8c4bfe5fa6dbb0d982fefcba46bf5c32d67afd3e980fe0a236d011898e"
+    },
+    {
+      "file": "lib/trade-route-fulfillment/idempotency.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c2e3f674695179de937e653bf68d083f2ac7949c",
+      "sha256": "d59fbcf26f67791279908613446bc901201c91c8aaa335ad0701d5d8397cd23c"
+    },
+    {
+      "file": "lib/tracking-fulfillment/adapter.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c59361f7e139f07df776a89b627bf18d86bf70b5",
+      "sha256": "17aba53921e9fa41256705e217f28562c80e697aa0945136f8151e16122fdc89"
+    },
+    {
+      "file": "lib/tracking-fulfillment/config.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "caf989f9fea6b4c4f7a5bc21ae53d930496f801e",
+      "sha256": "7941da3ca75c284e870d829bff9f52ef80420fcc6d5838926147352d32d35b19"
+    },
+    {
+      "file": "lib/tracking-fulfillment/safety.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "a84abfb59e0991aa0fa2409489bd08ec039a3369",
+      "sha256": "1a11c58b4cae815668f77f05f83e756a06a0a80e8ef1c3cec5e032507e3d8936"
+    },
+    {
+      "file": "lib/tracking-fulfillment/persistence.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7b85db8f24febb7234736092e4d3d6f2f40490c7",
+      "sha256": "77a540f039f6c0c1d859c332012a45cb4e8edbb6172ae1b21037391c2b8bfbf0"
+    },
+    {
+      "file": "lib/tracking-fulfillment/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "ec6c0bdd94e5b8bd050f3c8ea6424bf23ba3509e",
+      "sha256": "f0e623d86bee33d96d362506ab7aeaed0b65d37ff4bc482abf9b57b1b1e834b2"
+    },
+    {
+      "file": "lib/production-defaults/index.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c24f94ffe777d4383b63f42def4f5a17b14a5914",
+      "sha256": "bbb9e55c002ba236d5bd6ce91839e321188739b2cad36fbea6e6614bc2042a2d"
+    },
+    {
+      "file": "lib/customs-fulfillment-gate/precheck.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "5178a478003fbc0edd478e24b631592e4a848604",
+      "sha256": "addbb620ed45baaeb1f4066f8b671516b2e2a9ad347f73ebaefe65e632e1ab20"
+    },
+    {
+      "file": "lib/customs-fulfillment-gate/productCustoms.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "c474df3d48319dc84b2ee0527231b29e3f12a00c",
+      "sha256": "b93b1cfbadea8c579a5ed994beac6f567c5cab06d883c1c947418ca18d45c061"
+    },
+    {
+      "file": "lib/customs-fulfillment-gate/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "bc7aca8723a96fd3c0d39e22c497901ca74cf07c",
+      "sha256": "a828fdc591e674b48cd91491402be42966d385a7ee484ff164343d1b0d0efe5e"
+    },
+    {
+      "file": "lib/carrier-production/adapter.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7cbe372427c550c724cfbbc9746c0599f9c72fcc",
+      "sha256": "32a820158b4f43949b94a654444598cc260cd480c13a25fab278b6a76c5be79c"
+    },
+    {
+      "file": "lib/carrier-production/config.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7887d9c956d51a1108c495610a37388dcbdad35f",
+      "sha256": "6f431c8c778c7e15eedeb4105d8cc62d955542ff4d80f44469e58046738f03df"
+    },
+    {
+      "file": "lib/carrier-production/safety.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7829aa2a7612581fa4f1ea36c73b97fc6e5d65a8",
+      "sha256": "ba2fc86c3405ee197117a01ae934c918f6024cb4a38d8f48fdb6f3ed5d1e4e16"
+    },
+    {
+      "file": "lib/carrier-production/persistence.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "eaca5747030a38e9c6ecaf02fdfe6da1419d65f5",
+      "sha256": "5e393981147487c7ba503e3632e223d0b0fbcd66e54f20089a61e496abf37ff1"
+    },
+    {
+      "file": "lib/carrier-production/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "b09548b3137358fa0649d159c45f4919d71352bf",
+      "sha256": "f004ea5284f1cfee4f5b29a1c838464b7678eeb0998fc770f630aaaf88d31225"
+    },
+    {
+      "file": "lib/ai-orchestrator/types.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "f6fce3983f9fcf7c01b5167ed36658e2d6d4253b",
+      "sha256": "ef4fd02d0254283e8a4798516e5adbff06c3057f18b89cde1a797599c82d58c3"
+    },
+    {
+      "file": "lib/ai-workers/types.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "3c3d7645a301a349f0a6d5a818c40fff6352cbac",
+      "sha256": "7bb7195c1515e9adc155c872cb920180eec805cb573a69a49d0254f816388b7f"
+    },
+    {
+      "file": "lib/ai-workers/constants.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "02e6bdc9d60d40ada982484e0d66bb19015b9a6e",
+      "sha256": "8f6e4d4d0e11efbf8c189fa0338c8d7d0a74c3fc36bebfe96e0dae62bad174d6"
+    },
+    {
+      "file": "lib/ai-workers/capabilities.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "d5c058450bcb0f5b648484469455680eff25bdfc",
+      "sha256": "82c20c1c802b5c5cb815c3267860e5c84d752b5a2763232eb90d2fc9e033747b"
+    },
+    {
+      "file": "lib/ai-workers/action.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "fb7b1f0dc0f83a46022d2d7de5932cea18a6afec",
+      "sha256": "869b0e9aacc2505b409eca44015d8f18e856964d79e3d5140f1a07590a65c483"
+    },
+    {
+      "file": "lib/ai-workers/workerOutput.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "933712cc9940b5114a7f79b44913001b85f1e2ad",
+      "sha256": "f2266195084fcc440e4eb7f324e964e60b8eaf65216d89ca772661cff768dfa6"
+    },
+    {
+      "file": "lib/ai-workers/executionRegistry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "45af3ada3499e3ed13f57aa9c78b8e4dd3a5ea85",
+      "sha256": "03cb4e2039b0bd678fd7549057ef4bdd0c91bc3640f57144f47ac3d8b8939e5e"
+    },
+    {
+      "file": "lib/ai-workers/providerRegistry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "6f83ce2b0667c9ad1991116760f4e0a759a10532",
+      "sha256": "f5b678e8e73eb84e6982d2e882a993b04d3af6c6381aea8e54aaf924c0d28279"
+    },
+    {
+      "file": "lib/ai-workers/audit.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "6d7a3f26122ce5ef2662404c9bbe35e02cf1e97f",
+      "sha256": "c367a5663468f7bf4e08eadfc487fec1cb0e0e9f49ef4334e3698a18d113e417"
+    },
+    {
+      "file": "lib/ai-workers/telemetry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "970f9f01f88b2824394eef1c5be0cfbca62dc09b",
+      "sha256": "21d4aede3a47f01d442dec6276d9b9fff737a7d7cc8f7361ca37bb247574d529"
+    },
+    {
+      "file": "lib/ai-workers/provider.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "344d4d9448d9e480a8d1a467b3f5442d4facb7f9",
+      "sha256": "8340c30028683ff635361a11215007abdc4162cb2936f74ca03fab472ce15d47"
+    },
+    {
+      "file": "lib/ai-workers/permissions.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b1ecf6e8b701ed02e98a18d5f525fd1de4306bb7",
+      "sha256": "580cf8e6538765f3b7e229850a97fa94da281f2ca54436df835c607b16170cb9"
+    },
+    {
+      "file": "lib/ai-workers/workerContext.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "417f6d4cbe8c4276050c67d9f5caef60e038525f",
+      "sha256": "84d66d0173304a1640c32c88bb12621b64e07a6d464ad239b02d64c1d06bba7b"
+    },
+    {
+      "file": "lib/ai-workers/workerInput.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "6f18df9e31679ef587ef068e5d221f2cbb5876ee",
+      "sha256": "9d877322d66e8b99d160bec8dcde4d9b5787056808db403f7ef450445ec58c9a"
+    },
+    {
+      "file": "lib/ai-workers/health.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "0fcce2d34ef542d777c83c79c4465c05e7c0276b",
+      "sha256": "71f210541ed36d7a636a92cb369112a8de450adc211a238876e1a15e59b3f42e"
+    },
+    {
+      "file": "lib/ai-workers/timeout.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "6d78d18c3d3cf33361ad5e953b006a9c3d5f5bff",
+      "sha256": "87257bc2b2131307df6e2f0966d005ca413c43a439c2724d930a383ceabcb2dd"
+    },
+    {
+      "file": "lib/ai-workers/security.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "ce6db4198268a9d68877497c268b570bafb57c0d",
+      "sha256": "f8a00b3902af6bdaf151c61d656445602f852629d4ec088c9073f0f4bedf2df5"
+    },
+    {
+      "file": "lib/ai-workers/workerExecutor.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "f94845c5ad406d4915c15625cac668618c532648",
+      "sha256": "b9a82d60cb247b7a1ac8d7c0bc6825491446ef185410ae74811464eac690a4dc"
+    },
+    {
+      "file": "lib/ai-workers/product/index.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "852803f9692e79c842c4ad0f012f9b1594e812de",
+      "sha256": "9a955d855b22e0e9369054243a5623260bc5c5f5cb671f5cf12c53bfd6341014"
+    },
+    {
+      "file": "lib/ai-workers/product/types.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "ab536c45f53e30a43f23e5d9e0658aa413c57075",
+      "sha256": "a48113ecf800acc0e3d91c57d9dd0453d45825ab7bf371acfca4d8e7ae1a4042"
+    },
+    {
+      "file": "lib/ai-workers/product/constants.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "f641e8f6427eda91f3199a9d28e502e15bb4232e",
+      "sha256": "8e229e2bfd4d2d96f14501feb1b8dca78ba1a0754545f2a6484a59474860331b"
+    },
+    {
+      "file": "lib/ai-workers/product/productInput.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "4804f3e3ee9b3e50863961ba7d431ed409f4a960",
+      "sha256": "9345859178b8bc54fea35bc0f9670fcf14e38198548d7a3336acdc8b0052342b"
+    },
+    {
+      "file": "lib/ai-workers/product/productContext.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "010e1f9181bb63543fa0dede816cc21921d83437",
+      "sha256": "3a0b3387e7427bd9d9fc6b71a15e87fd0bce52476fedc7930f8adb09858bc80c"
+    },
+    {
+      "file": "lib/ai-workers/product/productQuality.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "c6768c67a4203cfa3413a02d47d9d6b55cff0c15",
+      "sha256": "80f6807efc00147fb74ce73cdca3395e3b2a559b094e076c7550c71ae71848c4"
+    },
+    {
+      "file": "lib/ai-workers/product/productCategory.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "561a950e283f862f14a21513d3fb8640710f0e7a",
+      "sha256": "bbbee3ef89a12eb5ac7a50314e37d87b6ff01cc31b2d64e2b024a2470f587538"
+    },
+    {
+      "file": "lib/ai-workers/product/productAttributes.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "8c9e312f44695994b4228fefc647e8d8caa33474",
+      "sha256": "32148d92e9eb64fd465c1260f214eefd17b670efaee826071880623037622e89"
+    },
+    {
+      "file": "lib/ai-workers/product/productTranslation.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "9861646fae1c7ae6c69f644f168dd396f8ff5324",
+      "sha256": "6f8d978737db70c5baf5b9c723adefbb7abdef8f00556fe4cbefdc6091387927"
+    },
+    {
+      "file": "lib/ai-workers/product/productDuplicate.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b2737776f8369b4a79be56b9b846c1c870bd99be",
+      "sha256": "d8face13b238b29d11217811a9641e39b1dfe5fcd181cae3c36036f285581f9a"
+    },
+    {
+      "file": "lib/ai-workers/product/productAnomaly.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b6de8dcb83b7316d579aad247b25d964534a1aa7",
+      "sha256": "93ca6d906c4af241393db524dc420a0e6600ae84d46a880763ad25fe7c2cfebc"
+    },
+    {
+      "file": "lib/ai-workers/product/productCompliance.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "30cf70ae0315ebf61c550f0c401c27c9c910c4a6",
+      "sha256": "2bd311e2797411eee49351096c5be9dfbf29e0703a0af5db1ada823df62601e0"
+    },
+    {
+      "file": "lib/ai-workers/product/productMarket.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "1d0d0f8e5cb419615f8148c17f00a927d3dcb492",
+      "sha256": "e40bbadfa24bda168ba5b537de4d8d0c760e68a0d4cb3eb856a2dbd25228817a"
+    },
+    {
+      "file": "lib/ai-workers/product/productActions.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "0b80733a8db56137aba2b1f51f85f11ff5292826",
+      "sha256": "d50a7a4eca94ec596ac004a21de9f2df9865a8f97dab41fe4ddc4fa20686bc2f"
+    },
+    {
+      "file": "lib/ai-workers/product/productOutput.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "bc2dacaea33da60c520207cbd4e3ba6e6fb7d844",
+      "sha256": "e6fcec6165b96b53ff2943fa3e2de50043f17f05d7c538c328ee843b98a08832"
+    },
+    {
+      "file": "lib/ai-workers/product/productValidation.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "d0d6dcf943469e7cbfa5b7d78a1b62d0012d0651",
+      "sha256": "5645d6aebcb2c99e1bfc2286f5a429013db20c8759c592fb750e42ffbb8fabbe"
+    },
+    {
+      "file": "lib/ai-workers/product/productAiWorker.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "a3f096801094e75c619a1365a7623591293de07a",
+      "sha256": "665a90799ad99e7d529aa0df8293999cec608a79fe6960a0d506970641b23260"
+    },
+    {
+      "file": "lib/ai-workers/product/fixtures.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "730d77aa5c660e96a6ededfd492186a3aa97ee8a",
+      "sha256": "29024659be1b5c355d6754b1c97e995a8266682f6a63b9527734179249e60947"
+    },
+    {
+      "file": "lib/marketplace-engine/registry.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "7d67113e12e5c3e9e73cb6df11fdf642b71ff6dd",
+      "sha256": "b957fe32f30040a5c1e82de27b9c03b6e55b0642ecd27e4c6c0d0b78c2a23ec7"
+    },
+    {
+      "file": "lib/marketplace-engine/types.ts",
+      "source_ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "134cb73c0bcb3b7ec1fcfc890aa3b48e7d397387",
+      "sha256": "1ad46215d5bde4154e0a6f68a23b13e05d0961ccb5b5a10d4d6b8dcc6d6e2073"
+    },
+    {
+      "file": "lib/ai-orchestrator/authority.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "1cd594f188f9ef07c80971bc210002e443d942c5",
+      "sha256": "a0ea1ff6b13eb36e7b27904a63f8a9c370e418e689e68d1ebb9fc59c1ef5c722"
+    },
+    {
+      "file": "lib/ai-orchestrator/dependency.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "459a1832736e7d46177f4b00d392cdc165d9ab79",
+      "sha256": "1efd27ea30d462f8e137d2e3f4b0c498ceb4dd184d544d6795411e6a332d8a46"
+    },
+    {
+      "file": "lib/ai-orchestrator/context.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "f6d87c470dfc1c8eed3bfd4cf8e6f7bd8f7b188b",
+      "sha256": "66085130c4a55c79e98ed156a6cdb531608dbdcadcd0ea016c4733f0d1d3dee7"
+    },
+    {
+      "file": "lib/ai-orchestrator/customerSafety.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "62ed75464097a794e5aa94a4231587166c0e9497",
+      "sha256": "344912a9d87fa2239e4a42b8b7c6c6e4b40447aecd6afca7c464c833e030d036"
+    },
+    {
+      "file": "lib/ai-orchestrator/approval.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "1b372046997386c22f2242f999595daa8423582f",
+      "sha256": "57e0077c583cc0c6354a2d726c38d6395fd973fbafb75655f1913a1d3d7baf31"
+    },
+    {
+      "file": "lib/ai-orchestrator/retry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "ccff646c92e73c045cb969cb6d389a1e70b3fa67",
+      "sha256": "2786ffd5823273f3eef1e92d6afc190da757cacc260f7bb3ca608f93d532b56f"
+    },
+    {
+      "file": "lib/ai-orchestrator/escalation.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b98d956fc43377a39474a1061e3565f5c69c7ed9",
+      "sha256": "c20374255fa37b67a35ed03e2690f29d16e7b29dfd73cb3765a0bc570d05659e"
+    },
+    {
+      "file": "lib/ai-orchestrator/taskQueue.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "0868c22bd8046b2e816089b53c2797d673504403",
+      "sha256": "c1699ce80e94c13046c3e6770523140a4235a93e19f6fbe0049a4c7c5ce4d234"
+    },
+    {
+      "file": "lib/ai-orchestrator/taskRegistry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "627efbf0a1039e272bc0183cc36a5accd7095b41",
+      "sha256": "8ef6801e45f565fcc4c6897b1b3fb987b2190f6b7431a9f2f95091410fe4d650"
+    },
+    {
+      "file": "lib/ai-orchestrator/events.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "052fdbf8a0985b555a17079f25ff529e38749b92",
+      "sha256": "68c6c22316c13c4d7549d503cf9918aedb63dfbd32cc5c0d89fa1ef16b506401"
+    },
+    {
+      "file": "lib/ai-orchestrator/audit.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "9fdd12deaa3fd4aa5c44b728bd3de42f97858135",
+      "sha256": "f3e12054c669ff1217461fdd0ecd163d32d3f8d3944eabaa7f0193445ea43cdc"
+    },
+    {
+      "file": "lib/ai-orchestrator/observability.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "a8546e25ca09c44921048d28deef52ddd16b16a2",
+      "sha256": "eeff740d49e820a67829d720b02ba8b0b4252de37577fd51b375b176c306ac87"
+    },
+    {
+      "file": "lib/ai-orchestrator/workerRegistry.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "5009c259a4002cc1c4dec75f04bcf0e661e06d4d",
+      "sha256": "cae047794a7839b551de4ba3fbc4c5485795a369a68b9efaff8baf4f6917db33"
+    },
+    {
+      "file": "lib/ai-orchestrator/constants.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "2b2c1266d58905e0cd59cdfdf21b15ed1962011f",
+      "sha256": "0da2041f0cbb21a177e5be79d28cd5fe94a73a04665a3546b81e3d551c9f0efa"
+    },
+    {
+      "file": "lib/ai-orchestrator/priority.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "cd85c25c310b40d847181887b0d8e33fc12eed02",
+      "sha256": "04153d9098c605be04153e19a7124516d350957ef18f232a7fb70ee8350b99ab"
+    },
+    {
+      "file": "lib/ai-orchestrator/conflict.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "835a29202909d481f00ea2b799017bb1a485dbe1",
+      "sha256": "97ae8e70fc8f2dde49b90d2aa2890c246b35c9c78ee1a33ce4ad0bbd50121d8b"
+    },
+    {
+      "file": "lib/ai-orchestrator/workflow.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "6062a91d4c485105da0899fed237618f37915737",
+      "sha256": "b7207424fd8f0b65bc25d18b1021bfd2f838758f481cf3949a85936c2d5586d2"
+    },
+    {
+      "file": "lib/ai-orchestrator/task.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b006c548df4a6567a1cbdf009871a2738613fc88",
+      "sha256": "e7c33f73548a86e257f529e5e6ccaff32f9e0403ea82f15a600f3e0eae776028"
+    },
+    {
+      "file": "lib/ai-orchestrator/security.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "b0ab51a858dc511957967f8f0d671040f4dedb32",
+      "sha256": "9bea2bbb8ae5db5c107ca67b89f86e26754c3dc7030b659aeedabcdff9c8567f"
+    },
+    {
+      "file": "lib/ai-orchestrator/index.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "0a909fea8def14d7fed99007b0d7208f168501d4",
+      "sha256": "98060377f079e7df449950d06b618e1f47d3f70d403ee412d4aef70c8b172e66"
+    },
+    {
+      "file": "lib/ai-orchestrator/admin.ts",
+      "source_ref": "origin/cursor/product-ai-foundation-c293",
+      "blob": "a2bd8f62b444e916d6d7342af130fe72729bef4c",
+      "sha256": "bd948fbccc0b06b2135f7a4b0567ea6b5897428e589210b7188cbba3a820f569"
+    },
+    {
+      "file": "server/__tests__/pusatPolicyAdapter.test.mjs",
+      "source_ref": "fde525829422cffb10e08b69f88ef2cdcc618e19",
+      "blob": "5bbdbe5b7431a1440b0eeb349f809958ae5d3851",
+      "sha256": "9d7096513da7521db272e1045675d045fd326b5b84831d4526c6981b7e529506",
+      "reason": "real policy adapter test from PR 501"
+    }
+  ]
+}

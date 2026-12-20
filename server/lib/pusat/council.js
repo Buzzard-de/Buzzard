@@ -4,6 +4,7 @@
  */
 const crypto = require("crypto");
 const { resolveIdentity, LEGACY_ALIAS_TO_NATIVE } = require("../buzzardNative/core/councilAliasMap");
+const { getAgent } = require("../buzzardNative/core/identityRegistry");
 
 const CLASSIFICATION = Object.freeze({
   PUBLIC: "public",
@@ -327,11 +328,12 @@ function createCouncilMemory({ dbPath, sharedDbPath, memory, testMode = false } 
   };
 }
 
-function roster() {
-  return MEMBERS.map((m) => ({
+function projectMember(m, { official = false } = {}) {
+  const agent = official ? getAgent(m.id) : null;
+  return {
     id: m.id,
     name: m.name,
-    role: m.role,
+    role: official && agent?.role ? agent.role : m.role,
     categoryCode: m.categoryCode || null,
     soleDefense: m.soleDefense === true,
     cannotFinalizeLegal: Boolean(m.cannotFinalizeLegal),
@@ -341,6 +343,8 @@ function roster() {
     cannotAutoClearSanctions: Boolean(m.cannotAutoClearSanctions),
     cannotEnableSales: Boolean(m.cannotEnableSales),
     cannotBuyStock: Boolean(m.cannotBuyStock),
+    canEnableSales: false,
+    canExecutePayments: false,
     liveCalls: m.liveCalls === true,
     gender: m.gender || null,
     avatar: m.avatar || null,
@@ -348,7 +352,12 @@ function roster() {
     office: m.office || null,
     commercialCommit: m.commercialCommit === true,
     alwaysOnProcess: m.alwaysOnProcess === true,
-  }));
+  };
+}
+
+function roster(scope) {
+  const official = scope !== "legacy";
+  return MEMBERS.map((member) => projectMember(member, { official }));
 }
 
 module.exports = {

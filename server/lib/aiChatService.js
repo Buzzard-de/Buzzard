@@ -3,6 +3,7 @@ const path = require("path");
 const crypto = require("crypto");
 const productStore = require("./productStore");
 const recommendationService = require("./recommendationService");
+const { CONTACT_EMAIL } = require("./siteContact");
 
 const dataDir = path.join(__dirname, "..", "data");
 const ordersFile = path.join(dataDir, "orders.json");
@@ -16,10 +17,10 @@ const RESPONSES = {
     ar: "مرحبًا! أنا مساعد Buzzard الذكي. يمكنني المساعدة في المنتجات والطلبات والشحن والإرجاع.",
   },
   escalation: {
-    de: "Dazu kann ich leider keine sichere Antwort geben. Bitte kontaktieren Sie unseren Kundenservice unter service@buzzard24.de oder nutzen Sie das Kontaktformular.",
-    en: "I cannot safely answer that. Please contact our support team at service@buzzard24.de or use the contact form.",
-    tr: "Buna güvenli bir yanıt veremiyorum. Lütfen service@buzzard24.de adresinden destek ekibimizle iletişime geçin.",
-    ar: "لا يمكنني الإجابة بأمان على ذلك. يرجى التواصل مع الدعم على service@buzzard24.de.",
+    de: `Dazu kann ich leider keine sichere Antwort geben. Bitte kontaktieren Sie unseren Kundenservice unter ${CONTACT_EMAIL} oder nutzen Sie das Kontaktformular.`,
+    en: `I cannot safely answer that. Please contact our support team at ${CONTACT_EMAIL} or use the contact form.`,
+    tr: `Buna güvenli bir yanıt veremiyorum. Lütfen ${CONTACT_EMAIL} adresinden destek ekibimizle iletişime geçin.`,
+    ar: `لا يمكنني الإجابة بأمان على ذلك. يرجى التواصل مع الدعم على ${CONTACT_EMAIL}.`,
   },
   orderNotFound: {
     de: "Ich konnte keine Bestellung mit diesen Angaben finden. Bitte prüfen Sie Bestellnummer und E-Mail.",
@@ -28,16 +29,16 @@ const RESPONSES = {
     ar: "لم أجد طلبًا بهذه البيانات. يرجى التحقق من رقم الطلب والبريد الإلكتروني.",
   },
   returns: {
-    de: "Rückgaben sind innerhalb von 30 Tagen möglich. Melden Sie eine Rückgabe in Ihrem Kundenkonto unter „Meine Bestellungen“.",
-    en: "Returns are available within 30 days. Start a return from your account under My Orders.",
-    tr: "30 gün içinde iade yapabilirsiniz. Hesabınızdan Siparişlerim bölümünden iade başlatın.",
-    ar: "الإرجاع متاح خلال 30 يومًا. ابدأ الإرجاع من حسابك في قسم طلباتي.",
+    de: "Die EU-Grundlage nennt 14 Tage Widerruf. Nationale Zusatzregeln und die Rückgabefrist sind UNKNOWN. Ohne Verkauf und ohne bestätigte Lieferquelle wird keine Rückgabe angenommen.",
+    en: "The EU baseline records a 14-day withdrawal right. National extras and the return window are UNKNOWN. No return is accepted while sales and a confirmed carrier path are missing.",
+    tr: "AB tabanı 14 gün cayma hakkını kaydeder. Ulusal ek kurallar ve iade süresi UNKNOWN. Satış ve doğrulanmış taşıyıcı yokken iade kabul edilmez.",
+    ar: "يسجّل الإطار الأوروبي حق التراجع خلال 14 يومًا. القواعد الوطنية الإضافية ومهلة الإرجاع UNKNOWN. لا يُقبل أي إرجاع دون بيع ومسار ناقل مؤكد.",
   },
   shipping: {
-    de: "Standardversand dauert in der Regel 2–5 Werktage. Kostenloser Versand ab 79 €. Den Sendungsstatus sehen Sie in Ihrem Kundenkonto.",
-    en: "Standard shipping usually takes 2–5 business days. Free shipping from €79. Track shipments in your account.",
-    tr: "Standart kargo genellikle 2–5 iş günü sürer. 79 € üzeri ücretsiz kargo. Takip bilgisi hesabınızda.",
-    ar: "الشحن القياسي عادة 2–5 أيام عمل. شحن مجاني من 79 €. تتبع الشحنات من حسابك.",
+    de: "Versandpreis, Methode und Lieferzeit sind UNKNOWN, solange keine belegte Ländertabelle und kein echter Carrier verbunden sind. Es wird keine Zustellung zugesagt.",
+    en: "Shipping price, method, and delivery time stay UNKNOWN until a sourced country table and a live carrier exist. No delivery is promised.",
+    tr: "Kaynaklı ülke tablosu ve canlı taşıyıcı yokken kargo ücreti, yöntem ve teslim süresi UNKNOWN kalır. Teslimat taahhüdü verilmez.",
+    ar: "يبقى سعر الشحن والطريقة ومدة التسليم UNKNOWN ما لم يتوفر جدول دولة موثّق وناقل حي. لا يتم وعد بالتسليم.",
   },
   aiDisclaimer: {
     de: "Ich bin ein KI-Assistent, kein menschlicher Mitarbeiter.",
@@ -56,8 +57,8 @@ function salesEnabled() {
 }
 
 const UI_LOCALES = new Set([
-  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "hr", "hu", "it",
-  "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
+  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "ga", "hr", "hu", "it",
+  "lb", "lt", "lv", "mk", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
 ]);
 const extraChat = require("./ai-chat-locale-responses.json");
 
@@ -66,7 +67,8 @@ function resolveLocale(locale) {
 }
 
 function chatText(group, locale) {
-  return RESPONSES[group][locale] || extraChat[locale]?.[group] || "";
+  const text = RESPONSES[group][locale] || extraChat[locale]?.[group] || "";
+  return String(text).replaceAll("service@buzzard24.de", CONTACT_EMAIL);
 }
 
 function readOrders() {

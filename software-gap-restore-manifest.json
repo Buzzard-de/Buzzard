@@ -1,0 +1,1084 @@
+{
+  "copied_count": 178,
+  "skipped_present": [],
+  "missing_source": [
+    [
+      "cursor/internal-software-completion-c293",
+      "lib/pim/importPipeline.js"
+    ],
+    [
+      "cursor/internal-software-completion-c293",
+      "lib/importPipeline.js"
+    ]
+  ],
+  "copied": [
+    {
+      "path": "server/lib/global/productCanonicalModel.js",
+      "ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "d1134c71ac4c440ba0be506dc22af8165515a236",
+      "sha256": "4d9190c4051e2288f40b226349a43493680a1b0635cbbf6f78ddb1eca814ef8e"
+    },
+    {
+      "path": "server/lib/global/productIdentity.js",
+      "ref": "origin/cursor/trade-route-customs-shipping-c293",
+      "blob": "347090ad9b2999a4665c40f191473e3c48b7a75a",
+      "sha256": "977fbe84f3de17938dbded56d439ceff35b8a1f03fe2bf5e1aced4ecaf446709"
+    },
+    {
+      "path": "server/lib/logistics/v5/aiLogisticsCouncil.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "186365d9da833bf67ceb96e7c8f8fe6a4d0f220d",
+      "sha256": "ec972d100ed96f5fb6c4d26f7ed073270caaf2d50b8180a729abc87b89c203d9"
+    },
+    {
+      "path": "server/lib/orchestrator/agentRegistry.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "c3b6764b6db7341d4382c3618d0a8bba94b5d399",
+      "sha256": "616ee47b10c64f2bf66de31d3fec578d8c52c7d286776a1c35970d5f822ae330"
+    },
+    {
+      "path": "server/lib/orchestrator/approvalManager.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "a66df68f8981962cc268bea88f7f823792b2241f",
+      "sha256": "eb49c0b3b722bade1b7f4318beb38ae55c224c116885c5847dbf567c0b90e356"
+    },
+    {
+      "path": "server/lib/orchestrator/auditLogger.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "370ee765af86c2d9937fbf05ef8a1e38a2cf7831",
+      "sha256": "5f643319911df76d834c6a4be891f481290f06965a8d48c6bac607e145e785a5"
+    },
+    {
+      "path": "server/lib/orchestrator/circuitBreaker.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "8920920b515ceeae034e2bdfe20d7f770c2887e6",
+      "sha256": "c0dcad730c17831a5ab8560f8b7b64246aa58a3f4d61f11b9851d91bde4975bc"
+    },
+    {
+      "path": "server/lib/orchestrator/constants.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "75b03365085f55f8e184e42a60f6dbd9335deb99",
+      "sha256": "44900bbab6d0a7c23f35f50eb774bacdd6b7b1300557c4c95c439c8f0918784f"
+    },
+    {
+      "path": "server/lib/orchestrator/conversationManager.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "2019dfac612ebe095182eb0bf498e54db43173e2",
+      "sha256": "636169c51e80d2af60e0176994d652928b3ddab07e5b08a82395e7be312b2e53"
+    },
+    {
+      "path": "server/lib/orchestrator/core.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "6eb22677184ae254edee39dfe9dcf15ab319f63e",
+      "sha256": "94bfb381e137901e2991630e570da39faa927660bea98ae6a9521a9353bd52be"
+    },
+    {
+      "path": "server/lib/orchestrator/costControl.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "c72051b076346151cf723d7fcb19a5d6db427614",
+      "sha256": "c8953f8877b6b11369b776ece32e5a03fe9123e697763f9e1fbac16d61b5fb17"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/actions.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "7091b8ae573fd3a765dbeb5ec0d02217ba7b7777",
+      "sha256": "9b90159e95e9d1ad8ef6b3fee91f35d1250bdfcdc1c1df54c6cf45bffb2ae2e5"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/avatarProvider.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "89ea2d58ac6103c8ec5794998b8481c12e86fe3d",
+      "sha256": "c57349daa5b114a5158184655f40056846e83ece367eab236430f102e26cfecc"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/behaviorDirector.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "7acad798c0eb8275ccaed94dc2bdbcb7d923f812",
+      "sha256": "60f0862570b9961b2fb69828b1485717af181283a7190b8d26c5572ae9040227"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/behaviorPlanner.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "654c6e4d4d347ebda44622dbc70ef046eb830e34",
+      "sha256": "2565a3b40b380af7f9be9f6d5fae7c38cc5ff8687d0a60f471d43596ce77dcdd"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/cameraDirector.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "3f4042db3750b51833c1777318b23a3de8b02918",
+      "sha256": "2191467cb42611ef8a10c536846a41fb909e3c498e13bb515951418a3e990dca"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/characterState.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "9507590c3c1e2af17f4ec20e496962b5b8a5f54d",
+      "sha256": "de6a8af7cbc4645154cf05248f82076730804a785896c94f70495a2764c3b286"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/constants.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "ce2dfa4702c360894f3b2339ee8e2963338e498d",
+      "sha256": "d887c80aa95e4f30ea5c66d2b03ed4f337dc690b4f96080ffb6a0b49427d365f"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/eventBus.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "e8e3c873d77a393c1e2ef2a1879d22ed322425e4",
+      "sha256": "9be04b25cf68a8e52c0d1be767a3404f3817f0100ae41005bb7752e58dc16360"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/expression.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "29c6d5103a960a087078bde45619c4efc5442728",
+      "sha256": "46b138798bdfaedce1251d7993054f71a5c6d1fc55e52da20be4920670aaff38"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/gaze.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "62a792d0243b10c294ed3ec2d8ccc3883c3d79a4",
+      "sha256": "fa89db1d75d5bf1926adf002ccf61941f79a0046283ea562d2fb9ca5585c4ad3"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/index.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "b9d9c41f5d850ecb5f02a94504d27579f03d9df9",
+      "sha256": "a3d68851a51247eda8157d9b8594e21a08fd33624aa4d145ac1e03585ab144e4"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/interruption.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "ecd060bc62bd902f0911df38a219ef5e85f6e64e",
+      "sha256": "a272d2880023f20d78833b944da4a6ab103f5257e482ec3ec90dcdb5cdf5e7a3"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/lipSync.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "f54e56093eec40cf13216d64633ebd7d3969ad1a",
+      "sha256": "801bec05b37ab0586622ae012bd1c558925f3a054add9e28cd9f9eef1aba8ae9"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/microBehaviors.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "4a8fda533a7b0316eda491b489831e73c18936f0",
+      "sha256": "66b1896a3f3cedb5f918c34745ee0f816a8d076097f942e00a3177fa36b50575"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/navigation.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "a8b7a0a4ae91e59d125e6f59b6586861ce6528b9",
+      "sha256": "32dd7cf420b40596cb619f88f724d7a185941c5fbb8a3db8e6eb652a4c7dcf59"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/privacy.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "c4cade696fedd7c605edc18442d4b453afc108c7",
+      "sha256": "83e48d9799dfd3fa3ef0445420604705a0ad8feb8067e939b26bc5778ff4b1ce"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/runtime.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "13fb07d7944884ef2d4a84fe54417ef052ee75db",
+      "sha256": "1c3259279ab5c01ac45048ea85c785a45a2a8aa17278038dadee84fb46195c37"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/validator.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "0103ff28a7b1b1839c452ad4e8596a5fcadc02ae",
+      "sha256": "aa7361e9b44e4ec4fbfee125ee7d2b15c7cde36d7edd55adf2a758bb2918c238"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/variation.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "f7d2ac9903761256978400191fcfa046d5dbe001",
+      "sha256": "8d688d283639dc39c596b74d5b9a03eb8bc0a52bc71cdaab46a81f808470e646"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/videoSession.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "53644d03921c3af98eab8bc811c59fe388c26da7",
+      "sha256": "a731e1e078334a9b14f6457c8276cbba08efc79b656114e7af288f6b96999cd1"
+    },
+    {
+      "path": "server/lib/orchestrator/embodied/worldGraph.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "d482a505edd7da397b07742c3ab57942744a823a",
+      "sha256": "ed3549c3862ded17342850147c040b112b0da453e2dd33187e1adb3d1d88af8b"
+    },
+    {
+      "path": "server/lib/orchestrator/engineBridge.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "2f83c82bdf6f6d7ec20c73ff9ddc3f325de76862",
+      "sha256": "b979b9dfb8d4f809a8a23855804b6454cd8d631b2286537d01eea5a1ceb208bc"
+    },
+    {
+      "path": "server/lib/orchestrator/exceptionManager.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "1625ea75f15db531cf7a7d78e6d4cf925a058ae6",
+      "sha256": "88fa72d3b910a7c7db2251097d54308ffe24f184f1e02dd0890611f7351230d1"
+    },
+    {
+      "path": "server/lib/orchestrator/flags.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "63a978fa459b43b0e2a35a7e59e4a5b2ad75de56",
+      "sha256": "17066ca7ca82e705fe56589cc0123920de06466e5cd9f0f8bc4c03155dba5c73"
+    },
+    {
+      "path": "server/lib/orchestrator/idempotency.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "f0745d7e5469c3aebe505600a6e2ea795c94e6ab",
+      "sha256": "649c317db7221940805faa4a826417b9f27dc32b93713c709e8e18c2a6468f37"
+    },
+    {
+      "path": "server/lib/orchestrator/index.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "6178ebe91dfc0d18128c27c307f97ac8a05bec96",
+      "sha256": "2d01e990777504db007f48066188efd3eae4a1045be448aeb40ab228677389c1"
+    },
+    {
+      "path": "server/lib/orchestrator/intentEngine.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "34ed70d8c49252c41f80acbaaf269528a37880b1",
+      "sha256": "0ff8f1600f74204000d87ed43c98c91c8edd445d6bcb22b0bc25f37159d615fe"
+    },
+    {
+      "path": "server/lib/orchestrator/memoryManager.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "ea7920f1c3b27185041c0ae34669feea3e7138bd",
+      "sha256": "71c30ec57d230666c0c7e168ed75793733e9908ac35a3a92faa6ac76619391f7"
+    },
+    {
+      "path": "server/lib/orchestrator/permissions.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "375d61524a2f02df9f5d17e26bd48b7e33069d47",
+      "sha256": "2e1d078f84e6d4904f21e2ca2f7b20baf93f444c21acd40ce1496a0204d3faba"
+    },
+    {
+      "path": "server/lib/orchestrator/phoneSession.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "811ab28278a274f0f2045d6711fc567dd83fdd1d",
+      "sha256": "be63163d9b45f6fe1725fdce1de6d08e660c7bd9e536e21f6a4dc8ebc3d00792"
+    },
+    {
+      "path": "server/lib/orchestrator/productionValidator.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "c84901fd79c15faf2e4577a9cbbd1847f5ea15b2",
+      "sha256": "28a63e8f7bdff9ca0b26cccb0c79dea696bb8072e44ee7b14f4c94c83ca4a458"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/ai.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "9aa232cdae56c662727dbbaa0f54097be88645c6",
+      "sha256": "58afb26e7efbd3b2982e8af6de62e1edc8831fdc5358805a114da13c52236bf4"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/allowlist.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "8f2e7bba7dfcdd49e0f4cdb9093d43d937d23d78",
+      "sha256": "ae69cf759bcb3ff6a1aaf856f4e3db5bb23ccef5080f08dda8bb7359fd757ec0"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/audio.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "0d32d5148ddaeb299d20b9d6afef0521db556821",
+      "sha256": "eb10bf65e7909844ffbde2d28569db2d38cf868bf96f7e708919e8deb8af018d"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/awsSigV4.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "17c72f9d7e4678696869ff3575bba75165d0c14b",
+      "sha256": "01115ae2004b3f3f29991cc346d534ddb3f7557ceae73c295e4c5ac447c93426"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/failover.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "527154d8eef48c3036164a8e6b03cb7ea89d7727",
+      "sha256": "ab93f2ad7c466749cc7f8802790b0c4e02a60aa5dabefa6efa0292851040ac05"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/health.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "fd9ab6cb1eb6ca3b545af0f20c3815ee888fb45e",
+      "sha256": "0fdcb9141b91840bdb381d6ad649be9a57dc70aec42ab0eabf93d94dbec5db3e"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/httpClient.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "5abc0b631672e069c91d85b91ddb440abbb563c1",
+      "sha256": "2ddf6f9a0bfa0fa235a35c70fd5b07f55eda03635a7ad2564041c5ed58e666c7"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/status.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "a3b24f02dccd08de57c1d36734752a6077d344c8",
+      "sha256": "ac5a5fb04f760a437e801bd728cb617001437a0b3a80fec3ba46e1a180280b63"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/stt.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "568a047e6c866ab182f4725b0a5643263fc1c6d7",
+      "sha256": "ddbf55c7ec7c6686c40730f00d03cf773b2f4b97075f77434368f9c30a470873"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/telephony.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "1730b5b9bdc3bbc484d40f32561fc7b52895a800",
+      "sha256": "c669e067a43fcc43dcb0175cc52d7a035e01d0de125e638a8b58b6d9ac90a094"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/tts.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "9f898dee9808a3e9772803de468712c346f61d76",
+      "sha256": "e103128a94242c74ba8d8a7892350ac4d1872da52ced806986ff096bd40bd1ca"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/vad.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "835c04006e93027a2e9b3362a692e8c2bec96246",
+      "sha256": "f24c27f3e5f9513c233237a2660ba36d3bbdd0d439b7696ddd739ad36a36688e"
+    },
+    {
+      "path": "server/lib/orchestrator/providers/webrtc.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "68343ab4254fcba09bfde76c5252b5dab381bdcf",
+      "sha256": "3e6f08837038a443e0ab8b3d19764f3a297c1e38e28c4fefa56e5263519fe123"
+    },
+    {
+      "path": "server/lib/orchestrator/rateLimit.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "0bcc7a108a0229302e95de05c3a7897e876b6641",
+      "sha256": "c9b5a4f87d95c7cd3909654faef8b15d3ba5402b72b3d011ed1623f6c263a731"
+    },
+    {
+      "path": "server/lib/orchestrator/securityGuard.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "e542fea7d46603bea287db32108cebbace575ca1",
+      "sha256": "183ef0eacfb81b0be872ab9ba9b24908a7b82a42c16e2c3fb18cbd4386c02e6e"
+    },
+    {
+      "path": "server/lib/orchestrator/taskManager.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "c3e71a06452a7903dc8758c4fa849faa65acce01",
+      "sha256": "956a7c8bbc6631bce87def020cadf65f1aacb19e4b313257c11a94752ef42e61"
+    },
+    {
+      "path": "server/lib/orchestrator/timeout.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "4f280d5fe99c238ffddd1ea5c43b7b248067d6d3",
+      "sha256": "134fa279ccfb079a544c3a6cb00cdbfe0cb697fce7afeae22203c807419c6ac0"
+    },
+    {
+      "path": "server/lib/orchestrator/toolRegistry.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "1f550dc9d6c9a7d6387827411b93f063b6c574b6",
+      "sha256": "b65e91189973388d756f28be1fe8eb51a282df2f516cfd5c4a645d5d8cfffa6f"
+    },
+    {
+      "path": "server/lib/orchestrator/voiceSession.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "90bd5c599bdf21b391e0d63dba6b77ef96bb4cf8",
+      "sha256": "f08b6812b643a62037b340871ff5c38c58bf8a2a3c6937ebdab5a528c5d23820"
+    },
+    {
+      "path": "server/lib/orchestrator/webhookSecurity.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "e6ec32507c545aed426c77f538116d12e8f84fd6",
+      "sha256": "06d729acf732d516868718b4f114c0ba3848bae6b807a3a92410031f5bb19f47"
+    },
+    {
+      "path": "server/lib/pusat/schema.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "abb5783ae14b25b730be0a4ce2958c31cc6a4f46",
+      "sha256": "f787753002bee648d525d114edbadde362abecc2a9867f32b1a9ef6b5ed31a02"
+    },
+    {
+      "path": "server/lib/pusat/hash.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a25fa0002e6c8aaa6a2e82854498219c63b453e5",
+      "sha256": "0040b237ef033899c6a8c9a6039dd6d25fddd657289a1e1ea98a2aeeae2a2a85"
+    },
+    {
+      "path": "server/lib/pusat/esatSecurity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "050f4e239144f9f935fc27238d2187c41de1f797",
+      "sha256": "379ecf6c091479173c78d0c6344be3735abd202e2fa03d4dc81b4a99f3a16bda"
+    },
+    {
+      "path": "server/lib/pusat/circuitBreaker.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "5fe3b8582e59453aad42ff9b46868c3473a755e1",
+      "sha256": "b44a1c0453b9d96abf58849f599ae7099a190db074c197d64ed861e4ca547937"
+    },
+    {
+      "path": "server/lib/pusat/events.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "449e74e66384220210c7dd3741abc2f6b643f804",
+      "sha256": "f0ed815587806f22177d65746f461e84639ceb896629875c11a123de6b7f3bda"
+    },
+    {
+      "path": "server/lib/pusat/schedulerBridge.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a3e42f75a756aa933f26036b866c853a7c997afa",
+      "sha256": "4857e078bef04fd75226e6b4d484e44d2a5d9204e924c5bb2e80d2fe8d4d3c7b"
+    },
+    {
+      "path": "server/lib/pusat/taskConflict.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "17098832874c5ddadc2c6758fa8377e133915999",
+      "sha256": "46c12cea34b48bdf0d03ea1c39ce58e174e65b9745d5b8225630787c5abf3a29"
+    },
+    {
+      "path": "server/lib/pusat/automationHealth.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "c13159be0c997c29364428b0b868dc9ed65d079a",
+      "sha256": "e0026a7b99fa821bf6aac1f8b87689e415d36565a7533f282754276e4cf50593"
+    },
+    {
+      "path": "server/lib/software/aiAutomationIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "817c20b417b33b6cfba219f9169daf4652eec6fc",
+      "sha256": "4aba9d0d32b8a32b692f284a4df2f9f643cf39ede8dad51f00e6ece3ae5ebad8"
+    },
+    {
+      "path": "server/lib/software/architectureInventory.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "470d02c9294865b98c5162c53101490f3674a64b",
+      "sha256": "c9d25af60517235355a927a2b2f0ad9fdbef63e9adceba9d5627bdd450a249ec"
+    },
+    {
+      "path": "server/lib/software/bankAdapters.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "c265f75803104b60161b1dd540cc049594017237",
+      "sha256": "cf890f121983f760367d0659bf81a68f5c66d4b1d5d48bea0c35b821c7912830"
+    },
+    {
+      "path": "server/lib/software/buzzard80SoftwareLine.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "0758ec90223eb43ad1f280d5a75a7f99ed7afc82",
+      "sha256": "ec25aeacd7d869e626e2d021df5049f5d4a4fc45f4ce91432bef5511c53c599a"
+    },
+    {
+      "path": "server/lib/software/canonical.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a8b26fc5067f91eabfd0e4ad6c3a556925e0cdfa",
+      "sha256": "31b2ea2f2c35870b5c8e813e8dca029f7d80abd6a366f38ec453ed5a1e52b2ab"
+    },
+    {
+      "path": "server/lib/software/carrierWebhooks.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b0f8e2aa1540c5698674764985f1e18a3c739f35",
+      "sha256": "2469f84f722ee78d6d1f4094ee820d46d591b8640560906b99256ab62c98f565"
+    },
+    {
+      "path": "server/lib/software/carriers.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "be4d6e3a2e95cda70998383026261ecb638b6d80",
+      "sha256": "68bf1851a5aba945ff6e5e7be59b9ccebc4b7d7629042a7debaa18a10447eb18"
+    },
+    {
+      "path": "server/lib/software/catalogIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "8e0070550aa164a24b48118dfd2fed5be9e9554f",
+      "sha256": "7bc208c1910f88bc364444bde16ca7dfb6a00bb2539159b9ab098b53ba14235e"
+    },
+    {
+      "path": "server/lib/software/communications.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "ba6a9653e8d71947a4395188bdac113b785de984",
+      "sha256": "36f0d0aec0fdfae06b60aedcf1c9fb2b3edcda189e27068204ac984be3b0f427"
+    },
+    {
+      "path": "server/lib/software/competitorPrices.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "390e0f3d21f424d2af0af96b1d78927a3b4350e5",
+      "sha256": "a8427c687f0fc332b5ec054bb1f3580255dab372000575d4799731b2c668b22b"
+    },
+    {
+      "path": "server/lib/software/connectorInventory.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "00d926fa7bd904d9344d02d9dc6bb9554dc02892",
+      "sha256": "1b4f00029b35cd80f36755869344aae41e6b3329f4525358448a2171eaec93b0"
+    },
+    {
+      "path": "server/lib/software/constants.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "3a505787f0c7fc55b99dcbf4a3d8edd584ff8c15",
+      "sha256": "917da9d820b3dc07ba0dc9e42f6ac3cd939b3ed8a7dc19484c1e6bfd4e08cab4"
+    },
+    {
+      "path": "server/lib/software/coreRunwayIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7242a92d5c5c90a337fb28a260b9dc4f1f760d19",
+      "sha256": "f37be47acbf0714e6ec21061acc45cbea5853b74b4a46def5c0ce35b2e22f2a8"
+    },
+    {
+      "path": "server/lib/software/customerAccess.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b49900b0921f80ba590dc5669516a1651d05163e",
+      "sha256": "e2a928afd4b9eb090a1a885bb90677c2c578c7230d95302d8591127e24a3e900"
+    },
+    {
+      "path": "server/lib/software/deliveryProof.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a4374a677324e197b78f1ea6631b62bc8b2e328d",
+      "sha256": "e6e9b0dffcf5c350ae3f5142369ebde3ca8116a34ed9c8e0ab5b04f001276807"
+    },
+    {
+      "path": "server/lib/software/disputes.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "913933e366b6dd1fc8b69e36ba3e48aaf5d16136",
+      "sha256": "990f0dc9c837fe164ab2b4d7c5be704305f59beabfe48820c4b06523207549f1"
+    },
+    {
+      "path": "server/lib/software/dnsAccessGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "4a22dccf9b677a25fc0c9158bdf4ef412f21c7a1",
+      "sha256": "2a9e340f3ab41aefae870caa3781c165c3c56948300dbaa4696e05b991ec0f2c"
+    },
+    {
+      "path": "server/lib/software/eta.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "996fc29934fbec54e9411b954e9622fc68d91918",
+      "sha256": "5305a9627ae264e1d7bb4e9ea3dc9ea84d6fc2524fba53ba464e89f1333147bd"
+    },
+    {
+      "path": "server/lib/software/externalIntegrations.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "d3190d7683e4938bf9d875767db5c1f1c895c349",
+      "sha256": "db8454f4fc2fa6086beb02d2f073f1748bb2bcf8b8648e40c9051bd6f89719df"
+    },
+    {
+      "path": "server/lib/software/firstOrderGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "8a113e60e927dcb121ba2f94f577df4b85fa8312",
+      "sha256": "9ba95c2ec32f817ae99ac49590d39a97e3e6897dca9bc3c12833d8447af0b32b"
+    },
+    {
+      "path": "server/lib/software/gatedActions.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "9f7ff2ad00c65ef7db0fd4ee56f2ae7bbfb5749b",
+      "sha256": "a26b74e5f6636facdd677c92ddc458132b05863d3c1da26aad0e26e1af810e20"
+    },
+    {
+      "path": "server/lib/software/goLiveGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b1443ce0fe479cada8ba2aad24ba9f05438f7d95",
+      "sha256": "cc6323d57c69f9e6f47cf2ed087cdfbbfe88d37f0a6c11ee62e63b99a558ab31"
+    },
+    {
+      "path": "server/lib/software/health.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "9980a1d63de0ce32346c62b6376d0ec51f23cb3d",
+      "sha256": "7b4e86d3a12a8e237c33d7e3ab87d2a5d8fd365e5736f62c30c49a2932251e14"
+    },
+    {
+      "path": "server/lib/software/identitySignals.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "591bbb5704448c18a50ad162afc5ad6b05c84c63",
+      "sha256": "d4a5153d19c2d2013ba6816758622aa9b44b5cc325db511a1dc92acea34d54bd"
+    },
+    {
+      "path": "server/lib/software/index.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "6d163bbf6617bcb1a448546241b4e2e958ce40ba",
+      "sha256": "9d50d6eae98ea8c55ba22701e8c1d92ac0c6656c3d076233fe44b6cb3beb662d"
+    },
+    {
+      "path": "server/lib/software/inventory.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "99d069d5ac4806cb2fdc274c31eee44de6266d4f",
+      "sha256": "b06121f2b683a15761825febe130e558347fcb328075099002a843c5502a30e5"
+    },
+    {
+      "path": "server/lib/software/lifecycle.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "edcb2fb7a207017e6799b51257bf6b451a01695d",
+      "sha256": "0bae8475a1494f7adc01f5c824dd9b749d9965f66505fb90dc76a7e7d84ed481"
+    },
+    {
+      "path": "server/lib/software/liveMap.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b974136ceccf984bc3e5fde217932c14782455cd",
+      "sha256": "018c5b7d48f62ff30389ab9412a06b11d0c6b1ad5fd50b3ec575380ed5a94a1d"
+    },
+    {
+      "path": "server/lib/software/localeCoverage.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "9234826c99c2ff89e569b50f271ea3d7cbc3201b",
+      "sha256": "f9f64f4c44c682bfd13e78fe618c72543814e3ea268384245b4d06ae2f1a37ec"
+    },
+    {
+      "path": "server/lib/software/locationEvidence.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "c41b61760fde64ad050489b51a9ced6a3a615682",
+      "sha256": "ad9c38897b051411b72b4cf468c181d92a5d967439965658c71f61fb4e10a4f4"
+    },
+    {
+      "path": "server/lib/software/logisticsCustomerIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "30ff83f08e170c2272e96c77caf9485b00925bfc",
+      "sha256": "db463ac29a099e3cbac5c0039971656f3d806150356e7eb05c840654e492bf7d"
+    },
+    {
+      "path": "server/lib/software/marketplace.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "4c1a89b9c0885ad18bac8391fa84c8c5aee251e3",
+      "sha256": "bb9c47b5387d61ef5cd1ee97437665009060f3bfebfb82640c39661a4f5ae659"
+    },
+    {
+      "path": "server/lib/software/marketplaceChannels.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7161e82e28e47fb45fd724962fb25e72957cdf2f",
+      "sha256": "ff46502bd80cbbc040906e4eec7435c89f3cf508deea1f8d24ebf812b2247103"
+    },
+    {
+      "path": "server/lib/software/marketplaceInternationalIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "4fd8bc69e08bf234f5d600316c575fc0c9b982ca",
+      "sha256": "7ef96f8387e046f3d70ffe0c4b781b05d7af4b7cd5dc7ffbbb4ee1085c1459ca"
+    },
+    {
+      "path": "server/lib/software/monitoringReady.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "800a0e35d85731b5df69f030cc3ff83aa67f2923",
+      "sha256": "442be33117f4cb0040dbd42d97fe5ae9a9a505dbe7c74a2a0af301c336c29514"
+    },
+    {
+      "path": "server/lib/software/officialPaymentIngress.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "3faeb291ac40e423142c7413accafa427f34783c",
+      "sha256": "1aa7368b173340bc0e7c882369c72f5f339dde97f4690a21f0eaa824f40c847d"
+    },
+    {
+      "path": "server/lib/software/operationsPack.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "c76ba7a0e97f80e4416e541c04596286025fd655",
+      "sha256": "2266443c2cc3b757ec1f012360a56e42f3a0f684de55579b219b6aff7601e384"
+    },
+    {
+      "path": "server/lib/software/orderConfirmation.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "ff195135ea87531e3c161fc6ac8bdba1b5e39d24",
+      "sha256": "07ae91f46d3b2de44b2430f0a88e38cd7119033e8a1632c59a803c4a682000fa"
+    },
+    {
+      "path": "server/lib/software/orderIdentity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "d8a1366a6c5729cedfb14d2d7e3215dfd5bd9310",
+      "sha256": "444875a07045e4c99bacf491d3530a46a38ebf2a722e626a41fc47ff2d3c4c4d"
+    },
+    {
+      "path": "server/lib/software/orderInventoryBridge.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "1cb19e38361a0bd3563b6e8eba21d9c2fe1c9eed",
+      "sha256": "42f2442e21fa0dd4f5f44ea127415eec1a5d8c44b28c21433f8778999219eb15"
+    },
+    {
+      "path": "server/lib/software/orderPaymentReturnIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "cfd60140f92094ee95b6534548f64b26355ea1ce",
+      "sha256": "50bb0ca7dc324e17ddb005275adaacec421516014b4f9f2b1d1248d4e01ff903"
+    },
+    {
+      "path": "server/lib/software/orders.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "ce86b28cad8e8d798d7b92d2d577d760397e073c",
+      "sha256": "49c1cbe583e615b002edd965bfc0d76939f58a6f8dc5dfd9a9494861d8d1b79a"
+    },
+    {
+      "path": "server/lib/software/partialFulfillment.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "688bd3a7b4f6a6b5d014e4208587ae236010172d",
+      "sha256": "2fed8a9edc88125aa6cc5d8dde89a69b344be44a06e305c2650843bf56c9ebc3"
+    },
+    {
+      "path": "server/lib/software/paymentLifecycle.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a959d8808c1f413bcf2caaabfc5274f282b0118e",
+      "sha256": "24ab578cf2d8c2da093e6bca4b1d7287ce460ae9713646c7aadd1fa29c7e1fc4"
+    },
+    {
+      "path": "server/lib/software/paymentProviders.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "2a9b763a96fcc3f011be3600c901863a6eabbe59",
+      "sha256": "26ca50648dfb66727319c718a5489e21de9c5328226a471cf561b4791891b627"
+    },
+    {
+      "path": "server/lib/software/paymentRisk.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "0bd290dd01925f00ec92c78218e89350d273f9d3",
+      "sha256": "22237e75eed67cfc1131cff4f86131965c190fe12495acc042da5f5132081431"
+    },
+    {
+      "path": "server/lib/software/payments.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "1fc78f2ebd781de31864f16143c1b8e36a78ecd7",
+      "sha256": "97b3939d2c44d1602c2634ac3c6683bdfdce32469593e4c157e4e351c74c7f89"
+    },
+    {
+      "path": "server/lib/software/pimPublish.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b0603b4ec24507d76585321a56b5b1387efb8bee",
+      "sha256": "09fe299155fdb6836dc7c6d84a02558021eff7ba9f935a127b236ef74869ed8c"
+    },
+    {
+      "path": "server/lib/software/pricing.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "ebe9525e60bf34032048065afceae07b007b9b7a",
+      "sha256": "347fb42c154c50820906a239de96b8642438dd420956ea56df75583f5f966151"
+    },
+    {
+      "path": "server/lib/software/pricingProfitIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7df47b521459b39616ce35045738f4fec93268ca",
+      "sha256": "c4a9aecff34db5fce99aa1a88f839a53e5b12fef1cb7ef8501180678c84b8918"
+    },
+    {
+      "path": "server/lib/software/productionConfigGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "51fe08e143fbb513172775152067d8e1edeabb56",
+      "sha256": "5c0151c5854ff095d7b5d268df11d34d1c6b89c6f9acc323435c0ca2902e4cda"
+    },
+    {
+      "path": "server/lib/software/productionDeployGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "cb52189745932c46e825d28b4ad0c016e7f9af0e",
+      "sha256": "61f4788ab9b82927899bb703144e865a7defebeb9a79c8df6dea4adfdc94c3f2"
+    },
+    {
+      "path": "server/lib/software/protectedBranchMergeGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "1e697c44b77f13aae0d46cd37aaab1f07575e08a",
+      "sha256": "9e14319f2e757dd63c0bfe93d5d28f25f3d795255833f9740293817a2928e6f2"
+    },
+    {
+      "path": "server/lib/software/providerDiagnostics.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "caebad76c6119690ac30803429e0eb7d792f921b",
+      "sha256": "d2d521e5986110e68094505f66d25ed9849b6d3d4582f86daf730af9b488d720"
+    },
+    {
+      "path": "server/lib/software/qrLoyalty.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "e9128a4147f3a1bfe7a17c65629a2633fe4b6085",
+      "sha256": "23a0a0f523558253115fbb13c2e6c7c03e9bfb8e735daac87ee4c11be6a992b2"
+    },
+    {
+      "path": "server/lib/software/reporting.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "f79dfc5fd5c89193891c8675b6b0b9215706f952",
+      "sha256": "b8bf54757ff2599c368413bd2514a1b088f201a6d45439ec5c1c4c0a1824fc30"
+    },
+    {
+      "path": "server/lib/software/reportingModels.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7d50752813c050c221cd655b9c4574dc25ee2bc4",
+      "sha256": "e7219b093abdc7cccbab7a71007039c5d14ba48930ce544862b28c641c359b8f"
+    },
+    {
+      "path": "server/lib/software/reserveTransfers.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "30889fa9ba76ae1c7c8a7abed78bb3c24bea46d0",
+      "sha256": "646448407ca79211301eb07f7d78fa0f1864d5c5697ccd7955a98734ca053542"
+    },
+    {
+      "path": "server/lib/software/restoreGuard.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "279c3396845112b493b001b295b24274d249bb04",
+      "sha256": "97a758d6e14cc8e94768da6375d13b451828cdc52072c295a93009c9f868e464"
+    },
+    {
+      "path": "server/lib/software/returns.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "c29b7d3405231bbeba84b41df9dcfb2309cf7431",
+      "sha256": "abb0a2f183dc75826e038e5d1fe541089882dbf999b29b60a15acf8538e2a5fa"
+    },
+    {
+      "path": "server/lib/software/schema.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "a5616c1f564149f0f8038aa414755c266921e4c0",
+      "sha256": "7a19988a4673219ec8d86e2464da6a2bbf210e7d246bd331b4d99533f80facf3"
+    },
+    {
+      "path": "server/lib/software/search.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "da812478f1acca6989bedbaa143b7ec2313fa6f0",
+      "sha256": "b2d497d55ed7b5ada48a53a01c8872ed71575af58602c1090148b287d89e6f8f"
+    },
+    {
+      "path": "server/lib/software/secretVault.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "560dc04f4af33d8c8f61bcc9008a4da3ec83b7ae",
+      "sha256": "17b0d5c47ff4616cdbb40bd3352a8fe6f914fcc3aac90e1c5cac3cd94ede8da3"
+    },
+    {
+      "path": "server/lib/software/secureCommerce.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7ff0f78a3d4bfedbce3aafb6dca98015c6fd1011",
+      "sha256": "cbba90419f5684138e9d0e86ea47ef2b7d69629a3952e08aaa5b74546288eff6"
+    },
+    {
+      "path": "server/lib/software/secureCommerceConstants.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "e5f4557cf92e62a4fed0c1ec3dec0604f4e7df6e",
+      "sha256": "4a70a1f847ae0fea95bdc485d930d2a0bc7522e3fc657e8e053e695fed0acbd8"
+    },
+    {
+      "path": "server/lib/software/secureIds.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "7205353ff11a27f4089f28e86a05464a053f0e0f",
+      "sha256": "9e8067c63f2f2bf7f6ae5fa80268fedb7c964ad66b2fe4a9b50e17653fa2bc82"
+    },
+    {
+      "path": "server/lib/software/shipmentGate.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "11626a6765e047bdcb17a3f72162036cf887ba3a",
+      "sha256": "aae40548c3193d15d15dbfbee1d09ff0e72fd6283c5f6aed3edaa119958f7a62"
+    },
+    {
+      "path": "server/lib/software/signaturePolicy.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "6688c6377985cada2fd35140d4067575679b33b5",
+      "sha256": "1d1e9f063dc70c76abe9d4dae5b56ee27cde427aed9ea0c7d5f3a3a4db23fa35"
+    },
+    {
+      "path": "server/lib/software/sotActivation.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "d29c83c609e82f4cce21c4add35bcac5c829bcd2",
+      "sha256": "82bace756b718299a0e74afe3206edabf7ce729870590125701173b59be24891"
+    },
+    {
+      "path": "server/lib/software/storefrontRunwayIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "20cb813a9363828a93a8d96f1fc3d49836061ce4",
+      "sha256": "6b7065611b2ce3cc49332bef90e11d6a1be23f7a74961e1511da3719a6280d9a"
+    },
+    {
+      "path": "server/lib/software/supplierCredit.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "22f2ad32b6612d2f580bab42562a40d215088038",
+      "sha256": "061535b94dd872f3b2efeb3b9e4fe2c853bb3f2504880c33deff74b235b310af"
+    },
+    {
+      "path": "server/lib/software/supplierFeeds.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "cb0f5555b875d1e006d49dce1812802457a6fbbc",
+      "sha256": "dc4aa70ca24f0506f05daabb47fc706715e37edff6bab40ce82b7a42e2bfd81e"
+    },
+    {
+      "path": "server/lib/software/supplierSelection.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "4cc610538125fabdc74fe364c49633e59644dfb4",
+      "sha256": "c7e1ef8ebb2ce955bc69639f3d71978bd2f09b205a2a71b0d8f5ed51673ceea9"
+    },
+    {
+      "path": "server/lib/software/supplierStockIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "0022abab644464660c554de8343692749ff1d239",
+      "sha256": "feddd51105bf12c73ccd0699c35e1e72748ec57223cb4505343145b90709e40e"
+    },
+    {
+      "path": "server/lib/software/testReliabilityOpsIntegrity.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b933b6520c61e51242d9bb71d4a1134888940ee4",
+      "sha256": "90ab44cd10b2c8464777607074bdf0878a1019bbaae5cd651e980f22a28b00ae"
+    },
+    {
+      "path": "server/lib/software/tracking.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "3d5dd62d3c9dbb058f4a374eee1f22f1924514b5",
+      "sha256": "5d8616b56064b03185b0cbff7c6bd54867d72dcb025822cc6d54e4faca29e3f2"
+    },
+    {
+      "path": "server/lib/software/voice.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "63f7c44c3f333d57ce303c005566fc40be3c427d",
+      "sha256": "4e84fedcc36f974bd667439927137257804a990e55d103f741ddcb2b33b32f1b"
+    },
+    {
+      "path": "server/lib/software/workflow.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "b0da6821478e37969db22d0347e46dd0979510a9",
+      "sha256": "07bf06acb0926ebb3231539ebd10b768dbb947274b6debdfd2fb881994a70306"
+    },
+    {
+      "path": "server/lib/exceptionBus.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "0818f59e10800431b4420393bd05acb37fb6728f",
+      "sha256": "dbbc330ce86c1144f9a9339c94e8860ab3d2da1370c4e81375ae60956a622468"
+    },
+    {
+      "path": "server/lib/controlCenterJobAdmission.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "e08ac047bf692992642b74a2d1eff5b390e162ed",
+      "sha256": "abdd52dc752f3ec123932c7b5ea3d1a4720037c8e8e25f72190afba1cb9c7f7b"
+    },
+    {
+      "path": "server/lib/ecosystem/scorecard.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "43a4d235958f878ba12de7abe83ca7f67306c30d",
+      "sha256": "780d9725479be0548e1057b41462dc2540ee16a8d80438005f42df840c64ae37"
+    },
+    {
+      "path": "server/lib/platform/phaseGateFinalize.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "de0f363ba6f7947c8323e38793b0d277283f0f1c",
+      "sha256": "726df4f365a72a9a1889bb66b8f761f7ea835a48492395eadeef6dc61816cd2e"
+    },
+    {
+      "path": "server/lib/pusat/talk.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "5d51b5f40684b07fe991ebc95ca6ce750ab935ff",
+      "sha256": "85f5a8020c5fb594b374305b554ec364fe860d659b596bcf5881f398da7b6968"
+    },
+    {
+      "path": "server/lib/voice/naturalSpeech.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "337f51d6b9863b66c670c044f37a7ad0dd7addbf",
+      "sha256": "92965f88d6fd2eeb84c43e22f495f375c0918bcc6763902b4e4968e3b7c9245c"
+    },
+    {
+      "path": "server/lib/voice/personalVoice.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "29495cdab035a2687940c8a2c991dfd916abf888",
+      "sha256": "752d6fecccf76fbf54f5f13df52a6a1970f25adccc2bb3eaeb991edc08c75792"
+    },
+    {
+      "path": "server/lib/commerce/inventoryIntegration.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "d98d8f612d799f6dc4debda8a4a7e663c2a4a03d",
+      "sha256": "882ba114075de7cb1c6a3deb6096677f7d9dc9f56c7e238c4d41ac8af651b56d"
+    },
+    {
+      "path": "server/lib/productService.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "1eebae1e63123ffd19d735058a2d5d8d3256c25a",
+      "sha256": "9c05fdeed2e7dd87643b4aff222f393894645729aa9abe5386b3a819de60beef"
+    },
+    {
+      "path": "server/lib/canonicalOrderFacade.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "fdec34853bfb6f6c6a5ae413ddc233a21391a662",
+      "sha256": "3e06df94ed1e47ed1659b6716f7a5f8c7909e1b2a80df708b5b47703a736ee2f"
+    },
+    {
+      "path": "server/lib/pim/productWriteBoundary.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "3efe75ab9958ab23ec2dc590194be6ad292f5c5c",
+      "sha256": "c0bbd95367cc2827a6c03a3db3dd532a8bdc4688914bc198299114e0783b9deb"
+    },
+    {
+      "path": "server/lib/pim/productArchitecture.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "2ff389738b994dc4b7351eb35c121fc14cb09e95",
+      "sha256": "ac59a419b2af4f3c2174b2efaf9e2e442b9293d5a6c0a65e7c67d7ddd1fda809"
+    },
+    {
+      "path": "server/lib/adapters/interCarsAdapter.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "8d9ef3d0cbb672ceba11155a538a476e7560b8de",
+      "sha256": "305de67ff78d02ff5fb88c7a6aaf9d3d39f3f5df1fceae7ae55b84fcf5a8c5fc"
+    },
+    {
+      "path": "server/lib/corsOrigins.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "8b67fb06149c87249c01161353107ef9de2fa053",
+      "sha256": "5c28d3a86be6560a7c4696557d5fbcb01cc7904216b6324d718f0437df9c7245"
+    },
+    {
+      "path": "server/core/marketEngineRegistry.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "e8ac614f0d759aef34ec57d094a3820a5c435d56",
+      "sha256": "af82c0fa6ae253f57fb523212051efb5c24f736ed5cc0a4b50cb8b0f2a0a2064"
+    },
+    {
+      "path": "server/lib/commerce/providers/stripeAdapter.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "5960b217dc1458fdb5db4d43dec7fccf82f06246",
+      "sha256": "3db158105b822e432ba7cad782bcc9ee04dca25aabb03ac65576595c594543d3"
+    },
+    {
+      "path": "server/lib/commerce/providers/paypalAdapter.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "ff2c0a3ad17008a905c3c37b9aa8619269a202a5",
+      "sha256": "1dc57d300a2ec65d2a32adf2c494e4234a90bc2f98338987142142ce7a4e5f31"
+    },
+    {
+      "path": "server/lib/commerce/providers/dualPaymentEngine.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "d609c9b04632e2ab88ae168dc3ced4b5454013dd",
+      "sha256": "75e7f103cd6c0ca855a3f4e804f74bfb9a8834ff6f1d2aee5eee0ce23e73b040"
+    },
+    {
+      "path": "server/lib/approvalBinding.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "41eacefb7c3590194211692cac70fb07543621b5",
+      "sha256": "2d2cb60439fc7836665f855975da082d7910cd9b1f22b76a7af6a5068ae4a2e0"
+    },
+    {
+      "path": "server/lib/jobEgressGate.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "f6f0eaaa4e86cd50407050f75a9b33ff9b70ce01",
+      "sha256": "12bfb6dc72dc307f9804e5d6bcec7bac7b8ccb2b8f5dc61e4f367300365bca78"
+    },
+    {
+      "path": "server/lib/commerce/taxConnect.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "f2b37501fa2950efa51bba63f296d0370b2a7adc",
+      "sha256": "08127ab8b51cb5678f6d7878e345cedcbc35a724a6045d4ce417de5fb5a89fc3"
+    },
+    {
+      "path": "lib/i18n/supported-locales.json",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "4061f54e620bd1ed9e84921ce316ce7dcaf563ff",
+      "sha256": "3a3e416430187f55cdf69380f9bba5bdd1727f0a25c8839205cf7754998942bc"
+    },
+    {
+      "path": "server/lib/runtimeEnv.js",
+      "ref": "cursor/237-morning-status-c293",
+      "blob": "a09862bd58c1bf31cf7a7df9644e11f6fdf164cb",
+      "sha256": "90a768ba7654d71c3bff6b738256a55a0c22459f6c666e888a5bf21aaa71ebcf"
+    },
+    {
+      "path": "server/lib/eventBus.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "0ca91c527eaa5212a33ae72ec7c64d5a723d4c82",
+      "sha256": "bde3366d7318538b85b810f39f6ca6b8a9a09c63b44960e133a028cd02f30a33"
+    },
+    {
+      "path": "server/lib/sot/orderSot.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "3ef810cc7bad8597a02a4b726dd5e586d51e6a18",
+      "sha256": "f9fd73528e9292bebf37e6b07173a2fb2cfd5b99c15b5c08f4271a94a2c115a3"
+    },
+    {
+      "path": "server/lib/sot/sourceOfTruthRegistry.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "9cb8cd6f0dc53d2e567140eb36c0b9178f266d8e",
+      "sha256": "125bb13c4a4526cd7fbe3abe8b41cbdc07493b5cd7749a0bebda70e3b48d0459"
+    },
+    {
+      "path": "server/lib/global/countryAvailability.js",
+      "ref": "origin/cursor/software-completion-local-c293",
+      "blob": "e27c40fb31592c3dcd7814fa2a0737fcc5a86de7",
+      "sha256": "772caec22717f67029fba5eb97347843e7042054182eb8ae7489b4ad8d8cdb9c"
+    },
+    {
+      "path": "server/lib/sot/sotErrors.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "60dd27a8e8ac122abae10030246170b0063fc94d",
+      "sha256": "7921352eb47d42cfffa068fb81ce794c66b2ee1fa5f19c05ed5437452011b1fe"
+    },
+    {
+      "path": "server/lib/sot/sotAudit.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "18fe62fa89bc6f0c2d73edc932152703a531fa8d",
+      "sha256": "328f7330bb8b89b7a2cab4bf2c822750985b89db2c80fb2f9045f86441d5e591"
+    },
+    {
+      "path": "server/lib/sot/sotVersions.js",
+      "ref": "origin/cursor/embodied-ai-living-office-c293",
+      "blob": "cfc24c909b5c3e84cc0167015774dcbe5c4fb5d6",
+      "sha256": "8809e8423e155acc7699a499a6747add640afe71cdbe737bd25c24e943a5cdbc"
+    }
+  ]
+}

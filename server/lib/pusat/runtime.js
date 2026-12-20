@@ -36,6 +36,8 @@ const ACTIONS = Object.freeze({
   ORCHESTRATE_TICK: "ORCHESTRATE_TICK",
   ORCHESTRATE_APPROVE: "ORCHESTRATE_APPROVE",
   SEVENTEEN_AGENT_COUNCIL: "SEVENTEEN_AGENT_COUNCIL",
+  TEN_AGENT_COUNCIL: "TEN_AGENT_COUNCIL",
+  MULTI_AGENT_FOUNDATION: "MULTI_AGENT_FOUNDATION",
 });
 
 const CONTROL_ACTIONS = Object.freeze([
@@ -393,6 +395,22 @@ function executeReadOnly(action, payload = {}, { actorId = null, correlationId =
       ok: true,
       action,
       data: [],
+      correlationId: corr,
+      ...label(MODE.DRY_RUN),
+    };
+  }
+
+  if (action === ACTIONS.TEN_AGENT_COUNCIL || action === ACTIONS.MULTI_AGENT_FOUNDATION) {
+    const { createSinanBeyAgent } = require("./sinanBeyAgent");
+    const agent = createSinanBeyAgent();
+    const data = action === ACTIONS.TEN_AGENT_COUNCIL
+      ? agent.tenAgentCouncil({ actorId })
+      : agent.multiAgentFoundation({ actorId });
+    return {
+      ok: data?.ok !== false,
+      action,
+      data: { ...data, liveVerified: false, productionReady: false },
+      actorId,
       correlationId: corr,
       ...label(MODE.DRY_RUN),
     };

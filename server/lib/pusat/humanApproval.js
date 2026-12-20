@@ -110,7 +110,9 @@ function assertIsolatedApprovalPath(dbPath) {
 
 function isAiActor(actorId) {
   const { ids } = require("../buzzardNative/core/identityRegistry");
+  const { isAiIdentity } = require("../identity/canonicalRegistry");
   if (!actorId) return false;
+  if (isAiIdentity(actorId)) return true;
   if (ids().includes(actorId)) return true;
   return MEMBERS.some((member) => member.id === actorId);
 }
@@ -149,11 +151,19 @@ function createApprovalCenter({ dbPath } = {}) {
     });
   }
 
-  function decide({ id, approved, actorId }) {
-    if (isAiActor(actorId) || (actorId !== "human" && actorId !== "operator")) {
-      return { ok: false, code: "PERMISSION_DENIED" };
+  function decide({ id, approved, actorId, humanActorId }) {
+    const { verifyHumanApprover } = require("./approvalIdentity");
+    const pendingItem = queue.getApproval(id);
+    const verified = verifyHumanApprover({
+      actorId,
+      humanActorId,
+      requestedBy: pendingItem?.requested_by,
+    });
+    if (!verified.ok) return verified;
+    if (isAiActor(verified.humanActorId)) {
+      return { ok: false, code: "AI_SELF_APPROVAL_DENIED" };
     }
-    return queue.decideApproval({ id, approved, actorId });
+    return queue.decideApproval({ id, approved, actorId, humanActorId });
   }
 
   function pending() {

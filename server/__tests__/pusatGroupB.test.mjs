@@ -64,10 +64,10 @@ describe("Pusat group B memory, meetings, and human approval", () => {
       taskId: "read-1",
     });
     expect(held.item.status).toBe("WAITING_APPROVAL");
-    const decided = center.decide({ id: held.item.id, approved: true, actorId: "human" });
+    const decided = center.decide({ id: held.item.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
     expect(decided.ok).toBe(true);
     expect(decided.item.status).toBe("APPROVED");
-    expect(decided.item.decided_by).toBe("human");
+    expect(decided.item.decided_by).toBe("ops.lead.1");
     center.close();
   });
 
@@ -80,8 +80,8 @@ describe("Pusat group B memory, meetings, and human approval", () => {
       taskId: "pay-1",
     });
     expect(held.item.status).toBe("WAITING_APPROVAL");
-    expect(center.decide({ id: held.item.id, approved: true, actorId: "pricing_ai" }).code).toBe("PERMISSION_DENIED");
-    expect(center.decide({ id: held.item.id, approved: true, actorId: "esat_bey" }).code).toBe("PERMISSION_DENIED");
+    expect(center.decide({ id: held.item.id, approved: true, actorId: "pricing_ai" }).code).toBe("AI_SELF_APPROVAL_DENIED");
+    expect(center.decide({ id: held.item.id, approved: true, actorId: "esat_bey" }).code).toBe("AI_SELF_APPROVAL_DENIED");
     expect(center.pending()).toHaveLength(1);
     center.close();
   });
@@ -94,7 +94,7 @@ describe("Pusat group B memory, meetings, and human approval", () => {
     expect(payment.item.auto).toBeUndefined();
     expect(purchase.item.status).toBe("WAITING_APPROVAL");
     expect(purchase.item.auto).toBeUndefined();
-    expect(center.decide({ id: payment.item.id, approved: true, actorId: "pusat" }).code).toBe("PERMISSION_DENIED");
+    expect(center.decide({ id: payment.item.id, approved: true, actorId: "pusat" }).code).toBe("AI_SELF_APPROVAL_DENIED");
     expect(buyStock().code).toBe("BLOCKED");
     center.close();
   });

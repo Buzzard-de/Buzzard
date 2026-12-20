@@ -33,9 +33,28 @@ export function getMarketplaceFeeSchedule(marketplaceId: PricingChannel): FeeSch
   return fees[marketplaceId] ?? fees.direct;
 }
 
+export function getMarketplaceFeeScheduleOrNull(marketplaceId: string): FeeSchedule | null {
+  const fees = config.marketplaceFees as Record<string, FeeSchedule>;
+  return fees[marketplaceId] ?? null;
+}
+
 export function getPaymentFeeSchedule(method: PaymentMethod = "default"): FeeSchedule {
   const fees = config.paymentFees as Record<string, FeeSchedule>;
   return fees[method] ?? fees.default;
+}
+
+export function getPaymentFeeScheduleOrNull(method: string): FeeSchedule | null {
+  const fees = config.paymentFees as Record<string, FeeSchedule>;
+  return fees[method] ?? null;
+}
+
+/** Absolute minimum net profit in EUR from existing local commercial policy. */
+export function getMinimumProfitAmount(): number {
+  return 0.5;
+}
+
+export function getMarketUndercutAmount(): number {
+  return 0.1;
 }
 
 export function getReturnReserveConfig(categoryId?: string): ReturnReserveConfig {
@@ -44,6 +63,18 @@ export function getReturnReserveConfig(categoryId?: string): ReturnReserveConfig
   const base = reserves.default as ReturnReserveConfig;
   const categoryOverride = categoryId ? byCategory[categoryId] : undefined;
   return { ...base, ...categoryOverride };
+}
+
+export function hasReturnReserveConfig(): boolean {
+  const base = config.returnReserves?.default as ReturnReserveConfig | undefined;
+  if (!base) return false;
+  return (
+    Number.isFinite(base.returnRate) &&
+    Number.isFinite(base.refundRate) &&
+    Number.isFinite(base.averageReturnShippingCost) &&
+    Number.isFinite(base.averageRefundLoss) &&
+    Number.isFinite(base.supplierReturnAcceptanceRate)
+  );
 }
 
 export function getMarginRule(options?: {

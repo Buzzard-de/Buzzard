@@ -23,7 +23,8 @@ export function resolveSupplierCost(
   marketCurrency: string
 ): ResolvedSupplierCost {
   const offer = input.supplierOffer;
-  if (!offer || offer.supplierPrice == null || offer.supplierPrice <= 0) {
+  const supplierPrice = Number(offer?.supplierPrice);
+  if (!offer || offer.supplierPrice == null || !Number.isFinite(supplierPrice) || supplierPrice <= 0) {
     return {
       supplierNetPrice: 0,
       supplierGrossPrice: 0,

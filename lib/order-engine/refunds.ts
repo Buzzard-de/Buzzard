@@ -7,6 +7,25 @@ import { engineFail, engineOk } from "./result";
 import type { BuzzardOrder, OrderEngineResult, OrderRefundRecord, RefundStatus } from "./types";
 
 const refundRegistry = new Map<string, OrderRefundRecord>();
+let refundPersistHook: ((refund: OrderRefundRecord) => void) | null = null;
+
+export function setRefundPersistHook(hook: ((refund: OrderRefundRecord) => void) | null): void {
+  refundPersistHook = hook;
+}
+
+export function restoreRefundRecord(record: OrderRefundRecord): void {
+  refundRegistry.set(record.refundId, record);
+}
+
+export function listAllRefunds(): OrderRefundRecord[] {
+  return [...refundRegistry.values()];
+}
+
+function persistRefund(record: OrderRefundRecord): OrderRefundRecord {
+  refundRegistry.set(record.refundId, record);
+  refundPersistHook?.(record);
+  return record;
+}
 
 function roundMoney(value: number): number {
   return Math.round(value * 100) / 100;
@@ -131,7 +150,7 @@ export function requestRefund(input: {
     createdAt: now,
     updatedAt: now,
   };
-  refundRegistry.set(record.refundId, record);
+  persistRefund(record);
 
   saveOrder({
     ...order,
@@ -180,7 +199,7 @@ export function processRefund(input: {
     status: "PROCESSING",
     updatedAt: new Date().toISOString(),
   };
-  refundRegistry.set(refundId, processing);
+  persistRefund(processing);
 
   const remainingBefore = remainingRefundable(order);
   const completedStatus: RefundStatus =
@@ -196,7 +215,7 @@ export function processRefund(input: {
     dryRun: true,
     updatedAt: new Date().toISOString(),
   };
-  refundRegistry.set(refundId, completed);
+  persistRefund(completed);
 
   applyRefundToOrder(order, existing.amount, completedStatus);
 

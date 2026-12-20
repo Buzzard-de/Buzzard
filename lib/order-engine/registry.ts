@@ -10,19 +10,25 @@ const idempotencyRegistry = new Map<string, { orderId: string; createdAt: string
 const priceSnapshotRegistry = new Map<string, OrderItemPriceSnapshot>();
 
 let orderCounter = 0;
+let persistHook: ((order: BuzzardOrder) => void) | null = null;
+let fingerprintPersistHook: ((idempotencyKey: string, fingerprint: string) => void) | null = null;
+let snapshotPersistHook: ((snapshot: OrderItemPriceSnapshot) => void) | null = null;
 
-export function generateOrderId(): string {
-  return `ord_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+export function setOrderPersistHook(hook: ((order: BuzzardOrder) => void) | null): void {
+  persistHook = hook;
 }
 
-export function generateOrderNumber(): string {
-  orderCounter += 1;
-  const year = config.orderNumberYear;
-  const seq = String(orderCounter).padStart(6, "0");
-  return `${config.orderNumberPrefix}-${year}-${seq}`;
+export function setFingerprintPersistHook(
+  hook: ((idempotencyKey: string, fingerprint: string) => void) | null
+): void {
+  fingerprintPersistHook = hook;
 }
 
-export function saveOrder(order: BuzzardOrder): BuzzardOrder {
+export function setSnapshotPersistHook(hook: ((snapshot: OrderItemPriceSnapshot) => void) | null): void {
+  snapshotPersistHook = hook;
+}
+
+function indexOrder(order: BuzzardOrder): void {
   orderRegistry.set(order.orderId, order);
   orderByNumber.set(order.orderNumber, order.orderId);
   if (!ordersByCustomer.has(order.customerId)) {
@@ -37,6 +43,59 @@ export function saveOrder(order: BuzzardOrder): BuzzardOrder {
       fingerprint: previous?.fingerprint,
     });
   }
+}
+
+export function restoreOrder(order: BuzzardOrder): BuzzardOrder {
+  indexOrder(order);
+  const match = /-(\d+)$/.exec(order.orderNumber);
+  if (match) {
+    const seq = Number(match[1]);
+    if (Number.isFinite(seq) && seq > orderCounter) orderCounter = seq;
+  }
+  return order;
+}
+
+export function restoreIdempotencyRecord(
+  idempotencyKey: string,
+  record: { orderId: string; createdAt: string; fingerprint?: string }
+): void {
+  idempotencyRegistry.set(idempotencyKey, record);
+}
+
+export function restorePriceSnapshot(snapshot: OrderItemPriceSnapshot): void {
+  priceSnapshotRegistry.set(snapshot.snapshotId, snapshot);
+}
+
+export function listIdempotencyRecords(): Array<{
+  idempotencyKey: string;
+  orderId: string;
+  createdAt: string;
+  fingerprint?: string;
+}> {
+  return [...idempotencyRegistry.entries()].map(([idempotencyKey, record]) => ({
+    idempotencyKey,
+    ...record,
+  }));
+}
+
+export function listPriceSnapshots(): OrderItemPriceSnapshot[] {
+  return [...priceSnapshotRegistry.values()];
+}
+
+export function generateOrderId(): string {
+  return `ord_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+}
+
+export function generateOrderNumber(): string {
+  orderCounter += 1;
+  const year = config.orderNumberYear;
+  const seq = String(orderCounter).padStart(6, "0");
+  return `${config.orderNumberPrefix}-${year}-${seq}`;
+}
+
+export function saveOrder(order: BuzzardOrder): BuzzardOrder {
+  indexOrder(order);
+  persistHook?.(order);
   return order;
 }
 
@@ -72,10 +131,12 @@ export function saveIdempotencyFingerprint(idempotencyKey: string, fingerprint: 
   const entry = idempotencyRegistry.get(idempotencyKey);
   if (!entry) return;
   idempotencyRegistry.set(idempotencyKey, { ...entry, fingerprint });
+  fingerprintPersistHook?.(idempotencyKey, fingerprint);
 }
 
 export function savePriceSnapshot(snapshot: OrderItemPriceSnapshot): OrderItemPriceSnapshot {
   priceSnapshotRegistry.set(snapshot.snapshotId, snapshot);
+  snapshotPersistHook?.(snapshot);
   return snapshot;
 }
 

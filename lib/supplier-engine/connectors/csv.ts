@@ -1,33 +1,10 @@
 import { SupplierConnector } from "./base";
 import type { ConnectorConfig, FetchResult, HealthCheckResult, SupplierConfig } from "../types";
 import { getTestCsvFeed } from "../fixtures";
-
-function detectDelimiter(line: string): string {
-  const counts = { ",": 0, ";": 0, "\t": 0 };
-  for (const ch of line) {
-    if (ch in counts) counts[ch as keyof typeof counts]++;
-  }
-  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0] || ",";
-}
+import { parseLocalCsvFeed } from "../localParsers";
 
 export function parseCsvFeed(csv: string): Record<string, unknown>[] {
-  const lines = csv.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) return [];
-
-  const delimiter = detectDelimiter(lines[0]);
-  const headers = lines[0].split(delimiter).map((h) => h.trim());
-  const records: Record<string, unknown>[] = [];
-
-  for (let i = 1; i < lines.length; i++) {
-    const values = lines[i].split(delimiter);
-    const record: Record<string, unknown> = {};
-    headers.forEach((h, idx) => {
-      const val = (values[idx] || "").trim();
-      record[h] = /^\d+(\.\d+)?$/.test(val) ? Number(val) : val;
-    });
-    records.push(record);
-  }
-  return records;
+  return parseLocalCsvFeed(csv).records;
 }
 
 export class CsvSupplierConnector extends SupplierConnector {

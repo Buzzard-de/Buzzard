@@ -11,6 +11,7 @@ import { resetCredentialRefs } from "./credentials";
 import { resetSupplierOrderSandboxStore } from "./orderSandbox/persistence";
 import { resetSupplierHealthCache } from "./health";
 import { enableSupplier } from "./registry";
+import { resetSupplierCreditLedger } from "./credit";
 
 function resetPersistentOperationalState(supplierId: string): void {
   try {
@@ -38,5 +39,6 @@ export function resetSupplierEngineForTests(supplierId: string = TEST_SUPPLIER_I
   resetOrderIdempotencyKeys();
   resetSupplierOrderSandboxStore();
   resetCredentialRefs();
+  resetSupplierCreditLedger();
   clearObservability();
 }

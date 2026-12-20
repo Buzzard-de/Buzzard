@@ -7,7 +7,10 @@ export default defineConfig({
   root: repoRoot,
   test: {
     environment: "node",
-    include: ["lib/market-engine/marketEngine.completion.test.ts"],
+    include: [
+      "lib/market-engine/marketEngine.completion.test.ts",
+      "lib/market-engine/marketEngine.finalWave.test.ts",
+    ],
     globals: false,
     testTimeout: 20000,
   },

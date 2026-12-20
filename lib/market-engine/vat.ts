@@ -1,8 +1,31 @@
-import { EU_COUNTRY_CODES, getMarketVat, isEuCountry } from "./registry";
+import { EU_COUNTRY_CODES, getMarket, getMarketVat, isEuCountry } from "./registry";
+import { normalizeCountryCode } from "./regions";
 import type { VatContext, VatContextInput } from "./types";
+import { resolveLocalVat } from "./vatCatalog";
 
 function normalizeCode(code: string): string {
-  return String(code || "").toUpperCase();
+  return normalizeCountryCode(code);
+}
+
+function vatFlags(countryCode: string): Pick<VatContext, "vatVerified" | "chargeable" | "rateKnown"> {
+  const resolved = resolveLocalVat(countryCode);
+  return {
+    vatVerified: false,
+    chargeable: false,
+    rateKnown: resolved.rateKnown,
+  };
+}
+
+function unknownMarketContext(reason: string): VatContext {
+  return {
+    rate: 0,
+    included: false,
+    reverseCharge: false,
+    reason,
+    vatVerified: false,
+    chargeable: false,
+    rateKnown: false,
+  };
 }
 
 function isValidVatIdFormat(vatId?: string): boolean {
@@ -20,6 +43,12 @@ export function getVatContext(input: VatContextInput): VatContext {
   const seller = normalizeCode(input.sellerCountry);
   const buyer = normalizeCode(input.buyerCountry);
   const customerType = input.customerType;
+  const sellerMarket = getMarket(seller);
+  const buyerMarket = getMarket(buyer);
+  if (!sellerMarket || !buyerMarket) {
+    return unknownMarketContext("UNKNOWN_MARKET");
+  }
+
   const buyerVat = getMarketVat(buyer);
   const sellerVat = getMarketVat(seller);
   const sellerEu = isEuCountry(seller);
@@ -28,6 +57,8 @@ export function getVatContext(input: VatContextInput): VatContext {
   const intraEu = sellerEu && buyerEu && !domestic;
   const exportSale = sellerEu && !buyerEu;
   const importToEu = !sellerEu && buyerEu;
+  const buyerFlags = vatFlags(buyer);
+  const sellerFlags = vatFlags(seller);
 
   if (customerType === "B2B") {
     if (intraEu && isValidVatIdFormat(input.vatId)) {
@@ -36,6 +67,9 @@ export function getVatContext(input: VatContextInput): VatContext {
         included: false,
         reverseCharge: true,
         reason: "B2B_INTRA_EU_REVERSE_CHARGE",
+        vatVerified: false,
+        chargeable: false,
+        rateKnown: true,
       };
     }
     if (exportSale) {
@@ -44,6 +78,9 @@ export function getVatContext(input: VatContextInput): VatContext {
         included: false,
         reverseCharge: false,
         reason: "B2B_EXPORT_ZERO_RATED",
+        vatVerified: false,
+        chargeable: false,
+        rateKnown: true,
       };
     }
     if (importToEu && isValidVatIdFormat(input.vatId)) {
@@ -52,6 +89,7 @@ export function getVatContext(input: VatContextInput): VatContext {
         included: false,
         reverseCharge: true,
         reason: "B2B_IMPORT_REVERSE_CHARGE",
+        ...buyerFlags,
       };
     }
     if (domestic) {
@@ -60,6 +98,7 @@ export function getVatContext(input: VatContextInput): VatContext {
         included: false,
         reverseCharge: false,
         reason: "B2B_DOMESTIC_NET",
+        ...sellerFlags,
       };
     }
     return {
@@ -67,6 +106,7 @@ export function getVatContext(input: VatContextInput): VatContext {
       included: buyerVat.pricesIncludeVat,
       reverseCharge: false,
       reason: "B2B_CROSS_BORDER_DEFAULT",
+      ...buyerFlags,
     };
   }
 
@@ -77,6 +117,7 @@ export function getVatContext(input: VatContextInput): VatContext {
       included: sellerVat.pricesIncludeVat,
       reverseCharge: false,
       reason: "B2C_DOMESTIC",
+      ...sellerFlags,
     };
   }
   if (intraEu) {
@@ -85,6 +126,7 @@ export function getVatContext(input: VatContextInput): VatContext {
       included: buyerVat.pricesIncludeVat,
       reverseCharge: false,
       reason: "B2C_INTRA_EU_DESTINATION",
+      ...buyerFlags,
     };
   }
   if (exportSale || importToEu || !sellerEu || !buyerEu) {
@@ -93,6 +135,7 @@ export function getVatContext(input: VatContextInput): VatContext {
       included: buyerVat.pricesIncludeVat,
       reverseCharge: false,
       reason: exportSale ? "B2C_EXPORT" : "B2C_CROSS_BORDER",
+      ...buyerFlags,
     };
   }
 
@@ -101,6 +144,7 @@ export function getVatContext(input: VatContextInput): VatContext {
     included: buyerVat.pricesIncludeVat,
     reverseCharge: false,
     reason: "B2C_DEFAULT",
+    ...buyerFlags,
   };
 }
 

@@ -1,7 +1,12 @@
 export type {
   CountryConfiguration,
   CurrencyProfile,
+  CustomsBridgeResult,
   CustomsComplianceAssessment,
+  CountryTradeRule,
+  MarketplaceEligibility,
+  MarketSanctionsScreen,
+  VatSourceRecord,
   DisplayPriceInput,
   DisplayPriceResult,
   LocalVatResolution,
@@ -55,6 +60,18 @@ export {
   getShippingRule,
 } from "./shipping";
 export { assessCustomsAndCompliance } from "./customs";
+export { bridgeCustomsAndCompliance } from "./customsBridge";
+export { getVatSource, listVatSources, getVatSourceSystemStatus } from "./vatSource";
+export { screenMarketSanctions, assertMarketSanctionsNotClear } from "./sanctions";
+export { getCountryTradeRules } from "./tradeRules";
+export { getMarketplaceEligibility } from "./marketplaceEligibility";
+export {
+  DEFAULT_MARKET_STORE_PATH,
+  isProtectedMarketDbPath,
+  refuseProtectedMarketDb,
+  openMarketIsolatedStore,
+} from "./dbGuard";
+export { persistMarketCoverageSnapshot } from "./store";
 export { isProductAvailableInMarket } from "./availability";
 export { getEligibleSupplierRegions, getSupplierRegion } from "./supplier";
 export {

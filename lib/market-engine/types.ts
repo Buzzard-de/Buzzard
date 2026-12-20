@@ -202,9 +202,102 @@ export interface CustomsComplianceAssessment {
   vatVerified: false;
   chargeable: false;
   liveCustomsApi: false;
+  customsVerified: false;
   decision: "CUSTOMS_NOT_REQUIRED" | "CUSTOMS_REVIEW_REQUIRED" | "CUSTOMS_BLOCKED";
   reason: string;
   complianceNotes: string[];
+}
+
+export interface VatSourceRecord {
+  countryCode: string;
+  overlayRate: number | null;
+  standardVatRate: number | null;
+  vatRate: number | null;
+  source: string;
+  sourceConflict: boolean;
+  taxModel: string;
+  vatVerified: false;
+  chargeable: false;
+  rateKnown: boolean;
+  officialSource: false;
+  productionApproved: false;
+}
+
+export interface MarketSanctionsScreen {
+  countryCode: string | null;
+  party: string | null;
+  decision: "UNKNOWN" | "BLOCKED" | "HOLD";
+  clear: false;
+  hold: true;
+  sanctionsVerified: false;
+  officialListLoaded: false;
+  helper: "esatBeySanctions" | "localFailClosed";
+  code: string;
+  live: false;
+  dryRun: true;
+  note: string;
+}
+
+export interface CountryTradeRule {
+  originCountry: string;
+  destinationCountry: string;
+  originBloc: MarketBloc;
+  destinationBloc: MarketBloc;
+  intraEu: boolean;
+  thirdCountry: boolean;
+  customsRequired: boolean;
+  vatRate: number | null;
+  vatVerified: false;
+  chargeable: false;
+  vatSourceConflict: boolean;
+  sanctionsClear: false;
+  sanctionsHold: true;
+  commercialTradeAllowed: false;
+  salesEnabled: false;
+  productionApproved: false;
+  productionApproval: "WITHHELD";
+  decision: "TRADE_REVIEW_REQUIRED" | "TRADE_BLOCKED";
+  reason: string;
+  notes: string[];
+}
+
+export interface MarketplaceEligibilityRow {
+  channel: string;
+  name: string;
+  listedLocally: boolean;
+  marketSupported: boolean;
+  marketplaceEnabled: FeatureFlagValue;
+  eligibleForSandbox: boolean;
+  eligibleForPublish: false;
+  live: false;
+  published: false;
+  accessStatus: "EXTERNAL ACCESS REQUIRED";
+  reasons: string[];
+}
+
+export interface MarketplaceEligibility {
+  countryCode: string;
+  marketplaceEnabled: FeatureFlagValue;
+  channels: MarketplaceEligibilityRow[];
+  eligibleForPublish: false;
+  live: false;
+  published: false;
+  salesEnabled: false;
+  productionApproved: false;
+}
+
+export interface CustomsBridgeResult {
+  originCountry: string;
+  destinationCountry: string;
+  customs: CustomsComplianceAssessment;
+  sanctions: MarketSanctionsScreen;
+  trade: CountryTradeRule;
+  customsVerified: false;
+  vatVerified: false;
+  sanctionsVerified: false;
+  chargeable: false;
+  liveCustomsApi: false;
+  productionApproved: false;
 }
 
 export interface ProductAvailabilityInput {

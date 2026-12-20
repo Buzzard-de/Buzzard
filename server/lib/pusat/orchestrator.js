@@ -296,12 +296,13 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     });
     if (begun.replayed) {
       const prior = begun.result || {};
+      const priorTaskId = prior.taskId || begun.error?.taskId || null;
       return {
         ok: begun.status === "SUCCEEDED",
         duplicate: true,
         replayed: true,
         code: begun.status === "FAILED" ? "IDEMPOTENCY_REPLAY_FAILED" : prior.code || null,
-        task: prior.taskId ? queue.get(prior.taskId) : null,
+        task: priorTaskId ? queue.get(priorTaskId) : null,
         status: begun.status,
         result: prior,
       };
@@ -312,7 +313,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
   function finishTaskIdempotency(spec, result, failed) {
     if (!spec || !spec.idempotencyKey) return;
     const operation = spec.idempotencyOperation || "PUSAT_TASK";
-    if (failed) idempotency.failSync({ operation, idempotencyKey: spec.idempotencyKey, error: { code: result.code || "FAILED", message: result.code || "FAILED" } });
+    if (failed) idempotency.failSync({ operation, idempotencyKey: spec.idempotencyKey, error: { code: result.code || "FAILED", message: result.code || "FAILED", taskId: result.taskId || null } });
     else idempotency.completeSync({ operation, idempotencyKey: spec.idempotencyKey, result });
   }
 
@@ -386,7 +387,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     queue.failClosed(task.id, { reason: code });
     rememberTask(task.id, { status: "FAILED", code, assigneeId: task.assigneeId, kind: task.payload?.kind || null });
     const tracked = taskIdempotency(task);
-    if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code } });
+    if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code, taskId: task.id } });
     return { taskId: task.id, status: "FAILED", code, exceptionId: recorded.item.id, inventedSuccess: false };
   }
 
@@ -707,7 +708,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
       }
       const failedMemory = rememberTask(task.id, { status: "FAILED", code: verification.code || "NOT_VERIFIED", assigneeId: task.assigneeId, kind });
       const tracked = taskIdempotency(task);
-      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: verification.code || "FAILED" } });
+      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: verification.code || "FAILED", taskId: task.id } });
       if (!failedMemory.ok) return { taskId: task.id, status: "FAILED", result, verification, memory: failedMemory, ok: false, code: failedMemory.code };
       return { taskId: task.id, status: "FAILED", result, verification, memory: failedMemory, exceptionId: recorded.item.id };
     }
@@ -763,7 +764,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     const tracked = taskIdempotency(task);
     if (!memoryWrite.ok || memoryWrite.status !== "COMPLETED") {
       queue.failClosed(task.id, { reason: memoryWrite.code || "MEMORY_WRITE_FAILED" });
-      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: memoryWrite.code || "MEMORY_WRITE_FAILED" } });
+      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: memoryWrite.code || "MEMORY_WRITE_FAILED", taskId: task.id } });
       return { taskId: task.id, status: "FAILED", result, verification, memory: memoryWrite, ok: false, code: memoryWrite.code || "MEMORY_WRITE_FAILED" };
     }
     const sharedWrite = memory.putShared({
@@ -778,12 +779,12 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     });
     if (!sharedWrite.ok) {
       queue.failClosed(task.id, { reason: sharedWrite.code || "MEMORY_WRITE_FAILED" });
-      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: sharedWrite.code || "MEMORY_WRITE_FAILED" } });
+      if (tracked) idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: sharedWrite.code || "MEMORY_WRITE_FAILED", taskId: task.id } });
       return { taskId: task.id, status: "FAILED", memory: memoryWrite, shared: sharedWrite, ok: false, code: sharedWrite.code || "MEMORY_WRITE_FAILED" };
     }
     if (tracked) {
       if (done.ok) idempotency.completeSync({ operation: tracked.operation, idempotencyKey: tracked.key, result: { taskId: task.id, status: "COMPLETED" } });
-      else idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: done.code || "FAILED" } });
+      else idempotency.failSync({ operation: tracked.operation, idempotencyKey: tracked.key, error: { code: done.code || "FAILED", taskId: task.id } });
     }
     return { taskId: task.id, status: done.ok ? "COMPLETED" : done.code, result, verification, memory: memoryWrite };
   }

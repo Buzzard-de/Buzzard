@@ -447,6 +447,7 @@ function createIdempotencyService(
         name: error?.name ?? "Error",
         code: error?.code ?? "UNKNOWN_ERROR",
         message: error?.message ?? String(error),
+        ...(error?.taskId ? { taskId: error.taskId } : {}),
       };
       statements.markFailed.run(STATUS.FAILED, safeJson(errorPayload), completedAt, record.id);
       throw error;
@@ -562,6 +563,7 @@ function createIdempotencyService(
       name: error?.name ?? "Error",
       code: error?.code ?? "UNKNOWN_ERROR",
       message: error?.message ?? String(error || "FAILED"),
+      ...(error?.taskId ? { taskId: error.taskId } : {}),
     };
     statements.markFailed.run(STATUS.FAILED, safeJson(errorPayload), nowIso(), record.id);
     return { ok: true, status: STATUS.FAILED };

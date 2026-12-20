@@ -1,5 +1,23 @@
 import type { PricingChannel } from "@/lib/pricing-engine/types";
 
+/** Marketplace sales channels covered by the local sandbox engine. */
+export type MarketplaceChannel =
+  | PricingChannel
+  | "emag"
+  | "skroutz";
+
+export type MarketplaceAccessStatus = "EXTERNAL ACCESS REQUIRED" | "SANDBOX";
+
+export type MarketplaceEngineResult<T = unknown> = {
+  ok: boolean;
+  code?: string;
+  live: false;
+  dryRun: true;
+  published?: false;
+  data?: T;
+  error?: string;
+};
+
 export type MarketplaceStatus =
   | "DISCOVERED"
   | "TESTING"
@@ -107,10 +125,13 @@ export interface MarketplaceDefinition {
   supportedMarkets: string[];
   supportedCountries: string[];
   supportedCurrencies: string[];
-  supportedChannels: PricingChannel[];
+  supportedChannels: MarketplaceChannel[];
   status: MarketplaceStatus;
   capabilities: MarketplaceCapabilities;
   connectorType: ConnectorType;
+  live: false;
+  published: false;
+  accessStatus: MarketplaceAccessStatus;
   createdAt: string;
   updatedAt: string;
 }
@@ -179,6 +200,8 @@ export interface MarketplaceListing {
   language: string;
   lastSyncedAt?: string;
   validationErrors: string[];
+  live: false;
+  published: false;
   createdAt: string;
   updatedAt: string;
 }
@@ -328,7 +351,7 @@ export interface ImportMarketplaceOrderInput {
   marketplaceId: string;
   marketplaceOrderId: string;
   marketId: string;
-  channel: PricingChannel;
+  channel: MarketplaceChannel;
   customerId: string;
   customerEmail: string;
   items: Array<{ productId: string; quantity: number; unitGrossPrice: number }>;

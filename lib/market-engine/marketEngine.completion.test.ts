@@ -19,6 +19,8 @@ import {
   listEuMarkets,
   listGccMarketSnapshots,
   listGccMarkets,
+  openMarketIsolatedStore,
+  refuseProtectedMarketDb,
   resolveLocalVat,
   validateMarketRegistry,
 } from "./index";
@@ -29,8 +31,32 @@ function assertDryRunEnvelope(result: { live: false; dryRun: true; ok: boolean }
 }
 
 describe("Market Engine completion — local EU-27, GCC, Egypt", () => {
-  it("does not open buzzard.db", () => {
-    expect(process.env.BUZZARD_DB_PATH ?? "").not.toMatch(/buzzard\.db$/);
+  it("refuses protected database paths even when BUZZARD_DB_PATH ends with buzzard.db", () => {
+    const configured = process.env.BUZZARD_DB_PATH ?? "";
+    const protectedCandidates = [
+      "/workspace/server/data/buzzard.db",
+      "/tmp/buzzard-safe-forward-c293/server/data/buzzard.db",
+      "/tmp/isolated-market-test/buzzard.db",
+    ];
+    if (configured) protectedCandidates.push(configured);
+
+    for (const candidate of protectedCandidates) {
+      if (!String(candidate).endsWith("buzzard.db") && candidate !== configured) continue;
+      if (String(candidate).endsWith("buzzard.db") || String(candidate).includes("/buzzard.db")) {
+        const refusal = refuseProtectedMarketDb(candidate);
+        expect(refusal.ok).toBe(false);
+        expect(refusal.live).toBe(false);
+        expect(refusal.dryRun).toBe(true);
+        expect(refusal.data?.refused).toBe(true);
+        expect(refusal.data?.opened).toBe(false);
+        expect(() => openMarketIsolatedStore(candidate)).toThrow(/PROTECTED_PATH_REFUSED|ISOLATED_PATH_REQUIRED/);
+      }
+    }
+
+    const canonical = refuseProtectedMarketDb("/workspace/server/data/buzzard.db");
+    expect(canonical.ok).toBe(false);
+    expect(canonical.code).toBe("PROTECTED_PATH_REFUSED");
+    expect(() => openMarketIsolatedStore("/workspace/server/data/buzzard.db")).toThrow(/PROTECTED_PATH_REFUSED/);
   });
 
   it("keeps the 35-market registry valid", () => {

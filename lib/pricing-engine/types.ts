@@ -15,9 +15,13 @@ export type PricingStatus =
   | "VALID"
   | "PRICE_TOO_HIGH"
   | "BELOW_MINIMUM_MARGIN"
+  | "BELOW_MINIMUM_PROFIT"
   | "NO_SUPPLIER_OFFER"
   | "OUT_OF_STOCK"
   | "MISSING_COST"
+  | "MISSING_SHIPPING_COST"
+  | "MISSING_FEES"
+  | "MISSING_RETURN_RESERVE"
   | "MISSING_CURRENCY"
   | "MISSING_MARKET"
   | "INVALID_RULE"
@@ -74,6 +78,12 @@ export interface PricingInput {
   paymentMethod?: PaymentMethod;
   categoryId?: string;
   sellerCountry?: string;
+  /** Server-trusted shipping cost in market or shipping currency. Unknown cost blocks quoting. */
+  knownShippingCost?: number;
+  /** Local competitor observations only — never a live crawl. */
+  competitorPrice?: number;
+  marketAveragePrice?: number;
+  lowestMarketPrice?: number;
   /** Supplier offer fields — must NOT originate from untrusted client. */
   supplierOffer: {
     supplierPrice: number;
@@ -88,6 +98,7 @@ export interface PricingInput {
     shippingCost?: number;
     targetMarginPercent?: number;
     minimumMarginPercent?: number;
+    minimumProfitAmount?: number;
   };
 }
 
@@ -116,8 +127,13 @@ export interface PricingResult {
   otherVariableCosts: number;
 
   taxContext: VatContext;
+  vatVerified: boolean;
+  chargeable: false;
+  live: false;
+  dryRun: true;
   targetMarginPercent: number;
   minimumMarginPercent: number;
+  minimumProfitAmount: number;
   maximumPrice: number;
   minimumPrice: number;
 
@@ -126,19 +142,36 @@ export interface PricingResult {
   customerGrossPrice: number;
 
   buzzardContributionMargin: number;
+  netProfit: number;
   pricingStatus: PricingStatus;
   calculatedAt: string;
 
   /** Total variable cost before margin (net, market currency). */
   totalVariableCost: number;
 
-  /** Extension points for future competitive pricing — not populated yet. */
+  /** Local competitive recommendation — never a live price write. */
   competitivePricing?: {
     competitorPrice?: number;
     marketAveragePrice?: number;
     lowestMarketPrice?: number;
     recommendedCompetitivePrice?: number;
+    applied: boolean;
+    reason: string;
   };
+}
+
+/** Public quote fields required by the parallel API contract. */
+export interface PriceQuote {
+  currency: string;
+  net: number;
+  vat: number;
+  gross: number;
+  chargeable: false;
+  vatVerified: boolean;
+  vatRate: number;
+  liveTaxService: false;
+  pricingStatus: PricingStatus;
+  breakdown: PricingResult;
 }
 
 /** Immutable order-time price snapshot. */
@@ -160,6 +193,8 @@ export interface PriceSnapshot {
   otherVariableCosts: number;
 
   taxContext: VatContext;
+  vatVerified: boolean;
+  chargeable: false;
   customerNetPrice: number;
   customerVat: number;
   customerGrossPrice: number;

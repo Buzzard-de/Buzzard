@@ -104,6 +104,45 @@ export {
   resolveApproval,
   getTaskApprovalStatus,
 } from "./approval";
+export { verifyHumanApprover, isAiActor, isCommercialAction, isHighRisk } from "./approvalIdentity";
+export { orchestratorOk, orchestratorFail, ORCHESTRATOR_LIVE, ORCHESTRATOR_DRY_RUN } from "./result";
+export type { OrchestratorResult } from "./result";
+export {
+  bindCommunicationFile,
+  sendAiMessage,
+  listInbox,
+  listThread,
+  communicationCannotApprove,
+  clearCommunication,
+  getCommunicationCount,
+} from "./communication";
+export {
+  bindMemoryFile,
+  putMemory,
+  getMemory,
+  shareMemory,
+  readSharedMemory,
+  memoryHealth as getOrchestratorMemoryHealth,
+  clearMemory,
+} from "./memory";
+export {
+  recordOrchestratorException,
+  listOrchestratorExceptions,
+  resolveOrchestratorException,
+  clearOrchestratorExceptions,
+} from "./exceptions";
+export { buildOrchestratorReport } from "./reporting";
+export {
+  orchestrateLocalTask,
+  requestHumanApproval,
+  decideHumanApproval,
+  communicateLocal,
+  rememberLocal,
+  recallLocal,
+  inboxLocal,
+  reportLocal,
+  getCentralOrchestrationStatus,
+} from "./central";
 export { executeTask } from "./execution";
 export { executeMockWorker, registerMockWorkerHandler } from "./worker";
 export { failTask, scheduleRetry, retryTask, classifyFailure, isRetryable } from "./retry";

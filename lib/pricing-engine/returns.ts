@@ -1,5 +1,6 @@
 import { roundMoney } from "@/lib/market-engine/money";
-import { getReturnReserveConfig } from "./registry";
+import { convertCurrency } from "./currency";
+import { getDefaultShippingCurrency, getReturnReserveConfig, hasReturnReserveConfig } from "./registry";
 import type { ReturnReserveConfig } from "./types";
 
 export interface ResolvedReturnReserves {
@@ -7,6 +8,8 @@ export interface ResolvedReturnReserves {
   refundCostReserve: number;
   totalReserve: number;
   config: ReturnReserveConfig;
+  valid: boolean;
+  reason?: string;
   breakdown: {
     expectedReturnLoss: number;
     expectedRefundLoss: number;
@@ -14,28 +17,85 @@ export interface ResolvedReturnReserves {
   };
 }
 
+function isKnownRate(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0;
+}
+
 /**
  * Financial risk-management layer for returns/refunds.
- * NOT a legal assumption — models expected Buzzard loss when supplier credit is uncertain.
- *
- * Flow visibility:
- * Customer Refund → Supplier Credit/Refund → Return Shipping → Marketplace Refund → Buzzard Loss
+ * Uses local reserve tables only. Unknown reserve inputs block quoting.
  */
 export function calculateReturnReserves(
   supplierCostInMarketCurrency: number,
-  categoryId?: string
+  categoryId?: string,
+  marketCurrency = "EUR"
 ): ResolvedReturnReserves {
+  const emptyConfig: ReturnReserveConfig = {
+    returnRate: 0,
+    refundRate: 0,
+    averageReturnShippingCost: 0,
+    averageRefundLoss: 0,
+    supplierReturnAcceptanceRate: 0,
+  };
+
+  if (!hasReturnReserveConfig() || !isKnownRate(supplierCostInMarketCurrency)) {
+    return {
+      returnCostReserve: 0,
+      refundCostReserve: 0,
+      totalReserve: 0,
+      config: emptyConfig,
+      valid: false,
+      reason: "MISSING_RETURN_RESERVE",
+      breakdown: { expectedReturnLoss: 0, expectedRefundLoss: 0, supplierCreditFactor: 0 },
+    };
+  }
+
   const config = getReturnReserveConfig(categoryId);
+  if (
+    !isKnownRate(config.returnRate) ||
+    !isKnownRate(config.refundRate) ||
+    !isKnownRate(config.averageReturnShippingCost) ||
+    !isKnownRate(config.averageRefundLoss) ||
+    !isKnownRate(config.supplierReturnAcceptanceRate)
+  ) {
+    return {
+      returnCostReserve: 0,
+      refundCostReserve: 0,
+      totalReserve: 0,
+      config,
+      valid: false,
+      reason: "MISSING_RETURN_RESERVE",
+      breakdown: { expectedReturnLoss: 0, expectedRefundLoss: 0, supplierCreditFactor: 0 },
+    };
+  }
+
+  const shippingCurrency = getDefaultShippingCurrency();
+  const returnShipping = convertCurrency(
+    config.averageReturnShippingCost,
+    shippingCurrency,
+    marketCurrency
+  );
+  const refundLoss = convertCurrency(config.averageRefundLoss, shippingCurrency, marketCurrency);
+  if (returnShipping == null || refundLoss == null) {
+    return {
+      returnCostReserve: 0,
+      refundCostReserve: 0,
+      totalReserve: 0,
+      config,
+      valid: false,
+      reason: "MISSING_CURRENCY",
+      breakdown: { expectedReturnLoss: 0, expectedRefundLoss: 0, supplierCreditFactor: 0 },
+    };
+  }
 
   const supplierCreditFactor = 1 - config.supplierReturnAcceptanceRate;
 
   const expectedReturnLoss = roundMoney(
-    config.returnRate *
-      (config.averageReturnShippingCost + supplierCostInMarketCurrency * supplierCreditFactor)
+    config.returnRate * (returnShipping + supplierCostInMarketCurrency * supplierCreditFactor)
   );
 
   const expectedRefundLoss = roundMoney(
-    config.refundRate * (config.averageRefundLoss + supplierCostInMarketCurrency * supplierCreditFactor)
+    config.refundRate * (refundLoss + supplierCostInMarketCurrency * supplierCreditFactor)
   );
 
   const damagedLoss = roundMoney(
@@ -50,6 +110,7 @@ export function calculateReturnReserves(
     refundCostReserve,
     totalReserve: roundMoney(returnCostReserve + refundCostReserve),
     config,
+    valid: true,
     breakdown: {
       expectedReturnLoss,
       expectedRefundLoss,

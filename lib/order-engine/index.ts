@@ -8,15 +8,20 @@ export type {
   OrderAuditEntry,
   OrderChannel,
   OrderEngineAdminRow,
+  OrderEngineResult,
   OrderErrorCode,
   OrderEvent,
   OrderEventType,
   OrderItem,
   OrderItemPriceSnapshot,
+  OrderRefundRecord,
+  OrderReturnCase,
   OrderStatus,
+  OrderType,
   PaymentRecord,
   PaymentStatus,
   RefundStatus,
+  ReturnLineRequest,
   ReturnRefundFoundation,
   ReturnStatus,
   SupplierAssignmentSnapshot,
@@ -24,8 +29,31 @@ export type {
   SupplierOrderStatus,
 } from "./types";
 
-export { createOrder } from "./createOrder";
+export { createOrder, createCommercialOrder } from "./createOrder";
 export { cancelOrder } from "./cancelOrder";
+export {
+  isOrderEngineSalesEnabled,
+  isSalesFlagObserved,
+  commercialOrderBlockReason,
+} from "./salesGate";
+export { engineOk, engineFail } from "./result";
+export {
+  getManagedOrder,
+  listManagedOrders,
+  updateOrderNotes,
+  transitionManagedOrder,
+  confirmSupplierOrder,
+  markOrderShipped,
+  markOrderDelivered,
+} from "./manage";
+export {
+  requestRefund,
+  processRefund,
+  refundOrderDryRun,
+  listRefundsForOrder,
+  getRefund,
+  clearRefundRegistry,
+} from "./refunds";
 export { validateCreateOrderInput } from "./validation";
 export {
   buildItemPriceSnapshot,
@@ -39,8 +67,11 @@ export {
   canTransitionOrderStatus,
   assertOrderTransition,
   isCancellableStatus,
+  isReturnableStatus,
+  isRefundableStatus,
+  getAllowedOrderTransitions,
 } from "./status";
-export { createPendingPayment, authorizePayment, capturePayment } from "./payment";
+export { createPendingPayment, authorizePayment, capturePayment, cancelPayment, refundPaymentDryRun } from "./payment";
 export {
   generateOrderId,
   generateOrderNumber,
@@ -48,6 +79,7 @@ export {
   getOrderByNumber,
   getOrdersByCustomer,
   getIdempotentOrder,
+  getIdempotencyFingerprint,
   getPriceSnapshot,
   saveOrder,
   clearOrderRegistry,
@@ -59,6 +91,14 @@ export {
   createReturnRefundFoundation,
   documentRefundChain,
   initReturnRequest,
+  requestReturn,
+  approveReturn,
+  rejectReturn,
+  receiveReturn,
+  closeReturn,
+  getReturnCase,
+  getReturnCaseForOrder,
+  clearReturnRegistry,
 } from "./returns";
 export {
   rejectClientOrderModification,

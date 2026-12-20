@@ -1,4 +1,8 @@
 import { getMarket, getMarketShippingRegion } from "./registry";
+import { isEuCountry, normalizeCountryCode } from "./regions";
+import { marketFail, marketOk } from "./result";
+import type { MarketEngineResult, ShippingRule } from "./types";
+import { getOverlayDeliveryWindow } from "./vatCatalog";
 
 export type ShippingCapability =
   | "standard"
@@ -26,4 +30,27 @@ export function describeShippingRegion(countryCode: string): {
     region: getShippingRegion(countryCode),
     capabilities: getMarketShippingCapabilities(countryCode),
   };
+}
+
+export function getShippingRule(countryCode: string, sellerCountry = "DE"): MarketEngineResult<ShippingRule> {
+  const code = normalizeCountryCode(countryCode);
+  const market = getMarket(code);
+  if (!market) {
+    return marketFail("UNKNOWN_MARKET", `No local shipping rule for ${code || "(empty)"}`);
+  }
+
+  const seller = normalizeCountryCode(sellerCountry);
+  const customsRequiredFromDefaultSeller = !(seller === code || (isEuCountry(seller) && isEuCountry(code)));
+
+  return marketOk({
+    countryCode: market.countryCode,
+    region: market.shippingRegion,
+    capabilities: [...market.shippingCapabilities],
+    deliveryWindow: getOverlayDeliveryWindow(code),
+    shippingEnabled: market.featureFlags.shippingEnabled,
+    customsRequiredFromDefaultSeller,
+    estimateOnly: true,
+    labelPurchased: false,
+    live: false,
+  });
 }

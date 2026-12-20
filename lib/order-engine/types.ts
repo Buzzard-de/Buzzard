@@ -3,6 +3,8 @@ import type { VatContext } from "@/lib/market-engine/types";
 
 export type OrderChannel = PricingChannel;
 
+export type OrderType = "DRY_RUN" | "TEST_ORDER" | "READINESS_TEST" | "COMMERCIAL";
+
 export type OrderStatus =
   | "DRAFT"
   | "PENDING_PAYMENT"
@@ -107,7 +109,14 @@ export type OrderErrorCode =
   | "TRADE_ROUTE_UNKNOWN"
   | "CUSTOMS_HOLD"
   | "SHIPPING_HOLD"
-  | "INVALID_COUNTRY";
+  | "INVALID_COUNTRY"
+  | "SALES_DISABLED"
+  | "COMMERCIAL_BLOCKED"
+  | "ORDER_NOT_FOUND"
+  | "INVALID_TRANSITION"
+  | "RETURN_NOT_ALLOWED"
+  | "REFUND_NOT_ALLOWED"
+  | "REFUND_AMOUNT_INVALID";
 
 export interface AddressSnapshot {
   recipientName: string;
@@ -234,6 +243,40 @@ export interface ReturnRefundFoundation {
   buzzardRefundLoss: number;
 }
 
+export interface ReturnLineRequest {
+  productId: string;
+  quantity: number;
+  reason?: string;
+}
+
+export interface OrderReturnCase {
+  returnId: string;
+  orderId: string;
+  customerId: string;
+  reason: string;
+  items: ReturnLineRequest[];
+  status: ReturnStatus;
+  previousOrderStatus: OrderStatus;
+  createdAt: string;
+  updatedAt: string;
+  dryRun: true;
+  live: false;
+}
+
+export interface OrderRefundRecord {
+  refundId: string;
+  orderId: string;
+  amount: number;
+  currency: string;
+  reason: string;
+  status: RefundStatus;
+  dryRun: true;
+  live: false;
+  realMoneyMovement: false;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface OrderTrackingView {
   carrier?: string;
   trackingNumber?: string;
@@ -273,6 +316,12 @@ export interface BuzzardOrder {
   idempotencyKey?: string;
   errorCode?: OrderErrorCode;
   errorMessage?: string;
+  orderType?: OrderType;
+  dryRun?: true;
+  live?: false;
+  commercial?: boolean;
+  realMoneyMovement?: false;
+  notes?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -302,6 +351,9 @@ export interface CreateOrderInput {
   _testSupplierFulfillmentCountry?: string;
   _testParcelWeightKg?: number;
   _testParcelDimensions?: { length: number; width: number; height: number };
+  /** Commercial placement is blocked while sales are disabled. */
+  orderType?: OrderType;
+  commercial?: boolean;
 }
 
 export interface CreateOrderResult {
@@ -310,6 +362,22 @@ export interface CreateOrderResult {
   errorCode?: OrderErrorCode;
   errorMessage?: string;
   idempotentReplay?: boolean;
+  live?: false;
+  dryRun?: true;
+  commercialCreated?: false;
+  realMoneyMovement?: false;
+}
+
+/** Shared parallel-wave result. live is always false. */
+export interface OrderEngineResult<T = unknown> {
+  ok: boolean;
+  code?: string;
+  live: false;
+  dryRun: true;
+  data?: T;
+  error?: string;
+  realMoneyMovement: false;
+  commercialCreated: false;
 }
 
 export interface OrderEvent {

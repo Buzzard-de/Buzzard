@@ -72,6 +72,35 @@ export { createSupplierReturn, listReturnCapabilities } from "./returns";
 
 export { TEST_SUPPLIER_ID, getTestFeedProducts } from "./fixtures";
 export { selectBestSupplierForMarket, selectBestSupplierForOrder } from "./selection";
+export {
+  runSupplierApiAdapterDryRun,
+  parseSupplierXmlLocal,
+  parseSupplierCsvLocal,
+  parseSupplierJsonLocal,
+  ingestSupplierXmlLocal,
+  ingestSupplierCsvLocal,
+  ingestSupplierManualLocal,
+  discoverSuppliers,
+  discoverSupplier,
+  selectSupplierForOffer,
+  selectSupplierFromOffers,
+  readSupplierStockFeed,
+  readSupplierPriceFeed,
+  readSupplierStockAndPriceFeeds,
+  trackSupplierCredit,
+  openSupplierCreditAccount,
+  getSupplierCreditAccount,
+  getSupplierCreditBalance,
+  recordSupplierCreditNote,
+  applySupplierCredit,
+  listSupplierCreditEntries,
+  requestSupplierStockBuy,
+  purchaseFromSupplier,
+  getSupplierEngineSafetyState,
+} from "./completion";
+export { parseLocalXmlFeed, parseLocalCsvFeed, parseLocalJsonFeed, parseLocalSupplierFeed } from "./localParsers";
+export { resetSupplierCreditLedger } from "./credit";
+export type { SupplierEngineResult } from "./result";
 
 export {
   isSupplierNetworkEnabled,

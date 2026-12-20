@@ -63,6 +63,18 @@ export function cancelPayment(payment: PaymentRecord): PaymentRecord {
   return {
     ...payment,
     status: "CANCELLED",
+    dryRun: true,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/** Dry-run refund marker — never contacts a payment provider or moves money. */
+export function refundPaymentDryRun(payment: PaymentRecord, amount: number): PaymentRecord {
+  const fullyRefunded = amount >= payment.amount;
+  return {
+    ...payment,
+    status: fullyRefunded ? "REFUNDED" : "PARTIALLY_REFUNDED",
+    dryRun: true,
     updatedAt: new Date().toISOString(),
   };
 }

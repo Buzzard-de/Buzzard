@@ -4,7 +4,9 @@ import { runTradeRouteFulfillmentPipeline } from "@/lib/trade-route-fulfillment"
 import {
   generateOrderId,
   generateOrderNumber,
+  getIdempotencyFingerprint,
   getIdempotentOrder,
+  saveIdempotencyFingerprint,
   saveOrder,
 } from "./registry";
 import { validateCreateOrderInput } from "./validation";
@@ -18,20 +20,61 @@ import { createReturnRefundFoundation } from "./returns";
 import { emitOrderEvent } from "./events";
 import { recordOrderAudit, recordStatusTransition } from "./audit";
 import type { BuzzardOrder, CreateOrderInput, CreateOrderResult, MarketChannelSnapshot } from "./types";
+import { commercialOrderBlockReason } from "./salesGate";
+import { dryRunSafetyFields } from "./result";
+
+function fingerprintCreateInput(input: CreateOrderInput): string {
+  return JSON.stringify({
+    customerId: input.customerId,
+    customerEmail: input.customerEmail,
+    marketId: input.marketId,
+    channel: input.channel,
+    currency: input.currency ?? null,
+    items: input.items,
+    shippingAddress: input.shippingAddress,
+    billingAddress: input.billingAddress ?? null,
+    orderType: input.orderType ?? "DRY_RUN",
+    commercial: input.commercial === true,
+  });
+}
+
+function withDryRunResult(result: CreateOrderResult): CreateOrderResult {
+  return { ...result, ...dryRunSafetyFields() };
+}
 
 export async function createOrder(input: CreateOrderInput): Promise<CreateOrderResult> {
   const validation = validateCreateOrderInput(input);
   if (!validation.valid) {
-    return {
+    return withDryRunResult({
       ok: false,
-      errorCode: "VALIDATION_FAILED",
+      errorCode: validation.errors.some((e) => e.code === "INVALID_COUNTRY")
+        ? "INVALID_COUNTRY"
+        : "VALIDATION_FAILED",
       errorMessage: validation.errors.map((e) => e.message).join(", "),
-    };
+    });
+  }
+
+  const commercialBlock = commercialOrderBlockReason(input);
+  if (commercialBlock) {
+    return withDryRunResult({
+      ok: false,
+      errorCode: commercialBlock === "SALES_DISABLED" ? "SALES_DISABLED" : "COMMERCIAL_BLOCKED",
+      errorMessage: commercialBlock,
+    });
   }
 
   const existing = getIdempotentOrder(input.idempotencyKey);
   if (existing) {
-    return { ok: true, order: existing, idempotentReplay: true };
+    const fingerprint = fingerprintCreateInput(input);
+    const previous = getIdempotencyFingerprint(input.idempotencyKey);
+    if (previous && previous !== fingerprint) {
+      return withDryRunResult({
+        ok: false,
+        errorCode: "IDEMPOTENCY_CONFLICT",
+        errorMessage: "IDEMPOTENCY_CONFLICT",
+      });
+    }
+    return withDryRunResult({ ok: true, order: existing, idempotentReplay: true });
   }
 
   const market = getMarket(input.marketId)!;
@@ -59,11 +102,11 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
     );
 
     if (!selection.ok || !selection.assignment || !selection.offer) {
-      return {
+      return withDryRunResult({
         ok: false,
         errorCode: selection.reason === "OUT_OF_STOCK" ? "OUT_OF_STOCK" : "SUPPLIER_UNAVAILABLE",
         errorMessage: selection.reason,
-      };
+      });
     }
 
     const { snapshot, pricingFailed } = buildItemPriceSnapshot({
@@ -81,7 +124,7 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
     });
 
     if (pricingFailed) {
-      return { ok: false, errorCode: "PRICING_FAILED", errorMessage: "PRICING_FAILED" };
+      return withDryRunResult({ ok: false, errorCode: "PRICING_FAILED", errorMessage: "PRICING_FAILED" });
     }
 
     itemSnapshots.push(snapshot.snapshotId);
@@ -109,11 +152,11 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
 
   const reservationResult = await reserveInventoryForOrder(reservationAttempts);
   if (!reservationResult.ok) {
-    return {
+    return withDryRunResult({
       ok: false,
       errorCode: reservationResult.errorCode,
       errorMessage: reservationResult.errorMessage,
-    };
+    });
   }
 
   for (let i = 0; i < orderItems.length; i++) {
@@ -158,6 +201,11 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
     marketChannelSnapshot,
     returnRefund: createReturnRefundFoundation(),
     idempotencyKey: input.idempotencyKey,
+    orderType: input.orderType && input.orderType !== "COMMERCIAL" ? input.orderType : "DRY_RUN",
+    dryRun: true,
+    live: false,
+    commercial: false,
+    realMoneyMovement: false,
     createdAt: now,
     updatedAt: now,
   };
@@ -212,7 +260,13 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
     });
     recordStatusTransition(orderId, "order-engine", "PENDING_PAYMENT", "FAILED");
     saveOrder(order);
-    return { ok: false, order, errorCode: "PAYMENT_FAILED", errorMessage: authResult.errorMessage };
+    saveIdempotencyFingerprint(input.idempotencyKey, fingerprintCreateInput(input));
+    return withDryRunResult({
+      ok: false,
+      order,
+      errorCode: "PAYMENT_FAILED",
+      errorMessage: authResult.errorMessage,
+    });
   }
 
   order.payment = authResult.payment;
@@ -301,12 +355,13 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
       },
     });
     saveOrder(order);
-    return {
+    saveIdempotencyFingerprint(input.idempotencyKey, fingerprintCreateInput(input));
+    return withDryRunResult({
       ok: false,
       order,
       errorCode: order.errorCode,
       errorMessage: order.errorMessage,
-    };
+    });
   }
 
   const fulfillment = await prepareSupplierOrders(order);
@@ -321,7 +376,8 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
       updatedAt: new Date().toISOString(),
     };
     saveOrder(order);
-    return { ok: false, order, errorCode: "FULFILLMENT_PREPARATION_FAILED" };
+    saveIdempotencyFingerprint(input.idempotencyKey, fingerprintCreateInput(input));
+    return withDryRunResult({ ok: false, order, errorCode: "FULFILLMENT_PREPARATION_FAILED" });
   }
 
   order.supplierOrders = fulfillment.supplierOrders;
@@ -340,5 +396,11 @@ export async function createOrder(input: CreateOrderInput): Promise<CreateOrderR
   order.updatedAt = new Date().toISOString();
 
   saveOrder(order);
-  return { ok: true, order };
+  saveIdempotencyFingerprint(input.idempotencyKey, fingerprintCreateInput(input));
+  return withDryRunResult({ ok: true, order });
+}
+
+/** Commercial placement is never executed in this wave. */
+export async function createCommercialOrder(input: CreateOrderInput): Promise<CreateOrderResult> {
+  return createOrder({ ...input, commercial: true, orderType: "COMMERCIAL" });
 }

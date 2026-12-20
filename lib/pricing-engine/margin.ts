@@ -1,5 +1,5 @@
 import { roundMoney } from "@/lib/market-engine/money";
-import { getMarginRule } from "./registry";
+import { getMarginRule, getMinimumProfitAmount } from "./registry";
 import type { MarginRule, PricingStatus } from "./types";
 
 export interface MarginCalculation {
@@ -8,6 +8,8 @@ export interface MarginCalculation {
   minimumMarginPercent: number;
   customerNetPrice: number;
   buzzardContributionMargin: number;
+  netProfit: number;
+  minimumProfitAmount: number;
   marginValid: boolean;
   pricingStatus: PricingStatus;
 }
@@ -27,6 +29,7 @@ export function calculateContributionMargin(
     supplierId?: string;
     targetMarginPercent?: number;
     minimumMarginPercent?: number;
+    minimumProfitAmount?: number;
     minimumPrice?: number;
     maximumPrice?: number;
   }
@@ -41,6 +44,7 @@ export function calculateContributionMargin(
 
   const targetMarginPercent = options?.targetMarginPercent ?? rule.targetMarginPercent;
   const minimumMarginPercent = options?.minimumMarginPercent ?? rule.minimumMarginPercent;
+  const minimumProfitAmount = options?.minimumProfitAmount ?? getMinimumProfitAmount();
 
   if (totalVariableCost <= 0) {
     return {
@@ -49,6 +53,8 @@ export function calculateContributionMargin(
       minimumMarginPercent,
       customerNetPrice: 0,
       buzzardContributionMargin: 0,
+      netProfit: 0,
+      minimumProfitAmount,
       marginValid: false,
       pricingStatus: "MISSING_COST",
     };
@@ -61,12 +67,15 @@ export function calculateContributionMargin(
       minimumMarginPercent,
       customerNetPrice: 0,
       buzzardContributionMargin: 0,
+      netProfit: 0,
+      minimumProfitAmount,
       marginValid: false,
       pricingStatus: "INVALID_RULE",
     };
   }
 
   const customerNetPrice = roundMoney(totalVariableCost / (1 - targetMarginPercent));
+  const netProfit = roundMoney(customerNetPrice - totalVariableCost);
   const buzzardContributionMargin =
     customerNetPrice > 0
       ? roundMoney((customerNetPrice - totalVariableCost) / customerNetPrice)
@@ -77,6 +86,11 @@ export function calculateContributionMargin(
 
   if (buzzardContributionMargin < minimumMarginPercent) {
     pricingStatus = "BELOW_MINIMUM_MARGIN";
+    marginValid = false;
+  }
+
+  if (netProfit < minimumProfitAmount) {
+    pricingStatus = "BELOW_MINIMUM_PROFIT";
     marginValid = false;
   }
 
@@ -96,6 +110,8 @@ export function calculateContributionMargin(
     minimumMarginPercent,
     customerNetPrice,
     buzzardContributionMargin,
+    netProfit,
+    minimumProfitAmount,
     marginValid,
     pricingStatus,
   };

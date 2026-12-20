@@ -51,6 +51,7 @@ export interface PostRoundingValidation {
   customerNetPrice: number;
   customerVat: number;
   buzzardContributionMargin: number;
+  netProfit: number;
   pricingStatus: PricingStatus;
 }
 
@@ -59,7 +60,7 @@ export function applyRoundingAndValidate(
   vatBreakdown: { customerNetPrice: number; customerVat: number; customerGrossPrice: number; taxContext: import("@/lib/market-engine/types").VatContext },
   totalVariableCost: number,
   minimumMarginPercent: number,
-  options: { marketId: string; channel: PricingChannel; currency: string }
+  options: { marketId: string; channel: PricingChannel; currency: string; minimumProfitAmount?: number }
 ): PostRoundingValidation {
   const roundedGross = applyRoundingRule(vatBreakdown.customerGrossPrice, options);
 
@@ -76,10 +77,15 @@ export function applyRoundingAndValidate(
   }
 
   const buzzardContributionMargin = recalculateMarginAfterRounding(customerNetPrice, totalVariableCost);
+  const netProfit = roundMoney(customerNetPrice - totalVariableCost);
+  const minimumProfitAmount = options.minimumProfitAmount ?? 0.5;
 
   let pricingStatus: PricingStatus = "VALID";
   if (buzzardContributionMargin < minimumMarginPercent) {
     pricingStatus = "BELOW_MINIMUM_MARGIN";
+  }
+  if (netProfit < minimumProfitAmount) {
+    pricingStatus = "BELOW_MINIMUM_PROFIT";
   }
   const boundsStatus = validatePriceBounds(customerNetPrice);
   if (boundsStatus !== "VALID") pricingStatus = boundsStatus;
@@ -89,6 +95,7 @@ export function applyRoundingAndValidate(
     customerNetPrice,
     customerVat,
     buzzardContributionMargin,
+    netProfit,
     pricingStatus,
   };
 }

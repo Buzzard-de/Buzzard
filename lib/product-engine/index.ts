@@ -24,7 +24,67 @@ export type {
   SupplierSourceType,
 } from "./types";
 
-export { canTransitionStatus, mapStorefrontStatus, resolveStatusFromStock } from "./status";
+export { canTransitionStatus, listAllowedStatusTransitions, mapStorefrontStatus, resolveStatusFromStock } from "./status";
+export type { ProductEngineResult } from "./result";
+export {
+  PRODUCT_ENGINE_DRY_RUN,
+  PRODUCT_ENGINE_LIVE,
+  getProductEngineSafetyStatus,
+  productFail,
+  productOk,
+} from "./result";
+export {
+  hasValidEanChecksum,
+  isValidEanFormat,
+  isValidProductId,
+  isValidSku,
+  normalizeEan,
+  normalizeSku,
+} from "./identifiers";
+export {
+  applyProductStatus,
+  evaluateProductTransition,
+  getAllowedProductTransitions,
+  isKnownProductStatus,
+} from "./lifecycle";
+export {
+  assignProductCategory,
+  categoriesShareLineage,
+  describeProductCategory,
+  getParentProductCategoryId,
+  getProductCategory,
+  getProductCategoryPath,
+  isKnownProductCategory,
+  listDescendantCategoryIds,
+  validateProductCategoryAssignment,
+} from "./categories";
+export {
+  CATEGORY_ATTRIBUTE_SCHEMA,
+  getProductAttribute,
+  getProductAttributes,
+  isValidAttributeKey,
+  mergeProductAttributes,
+  removeProductAttribute,
+  setProductAttribute,
+  setProductAttributes,
+  validateProductAttributes,
+} from "./attributes";
+export {
+  archiveProductSafe,
+  assignProductCategorySafe,
+  createProductSafe,
+  getProductAttributesSafe,
+  getProductByEanSafe,
+  getProductBySkuSafe,
+  getProductSafe,
+  listProductsSafe,
+  removeProductSafe,
+  searchProductsSafe,
+  setProductAttributesSafe,
+  setProductStatusSafe,
+  updateProductSafe,
+  validateProductSafe,
+} from "./management";
 export { fromBuzzardProduct, toBuzzardProduct } from "./adapters/buzzardProduct";
 export {
   engineProductToCanonical,
@@ -34,11 +94,16 @@ export {
 } from "./adapters/canonical";
 export { FIXTURE_PRODUCT_IDS, loadFixtureProduct, loadFixtureProducts } from "./fixtures";
 export {
+  findEanOwner,
+  findSkuOwner,
   getRegistryCount,
   getRegistryProduct,
   getRegistryProductByEan,
   getRegistryProductBySku,
+  isolateProductRegistryForTests,
   listRegistryProducts,
+  removeRegistryProduct,
+  resetProductRegistryForTests,
   upsertRegistryProduct,
 } from "./registry";
 export {
@@ -76,12 +141,17 @@ export {
   getProduct,
   getProductBySku,
   getProductByEan,
+  listProducts,
   searchProducts,
   getProductsByCategory,
   getProductsForMarket,
   createProduct,
   updateProduct,
   setProductStatus,
+  assignCategoryToProduct,
+  updateProductAttributes,
+  archiveProduct,
+  removeProduct,
   updateProductSupplierOffer,
   normalizeAndIngestSupplierProduct,
 } from "./service";

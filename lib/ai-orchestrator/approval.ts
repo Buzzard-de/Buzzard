@@ -2,6 +2,7 @@ import type { ApprovalRequest, ApprovalStatus, AiTask, RiskLevel } from "./types
 import { getApproval, getApprovalsForTask, saveApproval, saveTask, getTask } from "./taskRegistry";
 import { emitOrchestratorEvent } from "./events";
 import { recordAudit } from "./audit";
+import { isCommercialAction, isHighRisk, verifyHumanApprover } from "./approvalIdentity";
 
 let approvalCounter = 0;
 
@@ -71,14 +72,31 @@ export function createApprovalRequest(input: {
 export function resolveApproval(
   approvalId: string,
   decision: "APPROVED" | "REJECTED",
-  approvedBy: string
+  approvedBy: string,
+  identity?: { actorId?: string; humanActorId?: string }
 ): { ok: boolean; approval?: ApprovalRequest; errorCode?: string } {
   const approval = getApproval(approvalId);
   if (!approval) return { ok: false, errorCode: "APPROVAL_NOT_FOUND" };
   if (approval.status !== "PENDING") return { ok: false, errorCode: "APPROVAL_NOT_PENDING" };
 
+  const verified = verifyHumanApprover({
+    actorId: identity?.actorId,
+    humanActorId: identity?.humanActorId,
+    approvedBy,
+    requestedBy: approval.requestedBy,
+  });
+  if (!verified.ok) {
+    return { ok: false, errorCode: verified.errorCode || "HUMAN_IDENTITY_REQUIRED", approval };
+  }
+
+  if (decision === "APPROVED" && (isHighRisk(approval.riskLevel, approval.financialImpact) || isCommercialAction(approval.requestedAction))) {
+    if (!verified.humanActorId) {
+      return { ok: false, errorCode: "HUMAN_IDENTITY_REQUIRED", approval };
+    }
+  }
+
   approval.status = decision;
-  approval.approvedBy = approvedBy;
+  approval.approvedBy = verified.humanActorId;
   approval.resolvedAt = new Date().toISOString();
   saveApproval(approval);
 
@@ -88,11 +106,11 @@ export function resolveApproval(
     taskId: approval.taskId,
     source: "approvalEngine",
     correlationId: task?.correlationId,
-    metadata: { approvalId },
+    metadata: { approvalId, approvedBy: verified.humanActorId },
   });
 
   recordAudit({
-    actor: approvedBy,
+    actor: verified.humanActorId || approvedBy,
     actorType: "ADMIN",
     taskId: approval.taskId,
     action: decision === "APPROVED" ? "APPROVAL_APPROVED" : "APPROVAL_REJECTED",

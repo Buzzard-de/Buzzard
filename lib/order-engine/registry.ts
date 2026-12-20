@@ -6,7 +6,7 @@ const config = extensions as typeof extensions;
 const orderRegistry = new Map<string, BuzzardOrder>();
 const orderByNumber = new Map<string, string>();
 const ordersByCustomer = new Map<string, Set<string>>();
-const idempotencyRegistry = new Map<string, { orderId: string; createdAt: string }>();
+const idempotencyRegistry = new Map<string, { orderId: string; createdAt: string; fingerprint?: string }>();
 const priceSnapshotRegistry = new Map<string, OrderItemPriceSnapshot>();
 
 let orderCounter = 0;
@@ -30,9 +30,11 @@ export function saveOrder(order: BuzzardOrder): BuzzardOrder {
   }
   ordersByCustomer.get(order.customerId)!.add(order.orderId);
   if (order.idempotencyKey) {
+    const previous = idempotencyRegistry.get(order.idempotencyKey);
     idempotencyRegistry.set(order.idempotencyKey, {
       orderId: order.orderId,
       createdAt: order.createdAt,
+      fingerprint: previous?.fingerprint,
     });
   }
   return order;
@@ -60,6 +62,16 @@ export function listAllOrders(): BuzzardOrder[] {
 export function getIdempotentOrder(idempotencyKey: string): BuzzardOrder | undefined {
   const entry = idempotencyRegistry.get(idempotencyKey);
   return entry ? orderRegistry.get(entry.orderId) : undefined;
+}
+
+export function getIdempotencyFingerprint(idempotencyKey: string): string | undefined {
+  return idempotencyRegistry.get(idempotencyKey)?.fingerprint;
+}
+
+export function saveIdempotencyFingerprint(idempotencyKey: string, fingerprint: string): void {
+  const entry = idempotencyRegistry.get(idempotencyKey);
+  if (!entry) return;
+  idempotencyRegistry.set(idempotencyKey, { ...entry, fingerprint });
 }
 
 export function savePriceSnapshot(snapshot: OrderItemPriceSnapshot): OrderItemPriceSnapshot {

@@ -1,4 +1,6 @@
 import type { ProductEngineProduct, SupplierOffer } from "./types";
+import { isValidAttributeKey, isValidAttributeValue } from "./attributes";
+import { validateProductCategoryAssignment } from "./categories";
 
 const TRUSTED_SERVER_FIELDS = new Set([
   "productId",
@@ -7,6 +9,18 @@ const TRUSTED_SERVER_FIELDS = new Set([
   "updatedAt",
   "createdAt",
 ]);
+
+function sanitizeTechnicalData(
+  technicalData: ProductEngineProduct["technicalData"] | undefined
+): ProductEngineProduct["technicalData"] | undefined {
+  if (!technicalData || typeof technicalData !== "object") return undefined;
+  const safe: ProductEngineProduct["technicalData"] = {};
+  for (const [key, value] of Object.entries(technicalData)) {
+    if (!isValidAttributeKey(key) || !isValidAttributeValue(value)) continue;
+    safe[key] = value;
+  }
+  return safe;
+}
 
 /** Strip untrusted client mutations from critical commercial fields. */
 export function sanitizeClientProductUpdate(
@@ -18,9 +32,26 @@ export function sanitizeClientProductUpdate(
   if (clientPatch.translations) safe.translations = clientPatch.translations;
   if (clientPatch.images) safe.images = clientPatch.images;
   if (clientPatch.compatibility) safe.compatibility = clientPatch.compatibility;
-  if (clientPatch.technicalData) safe.technicalData = clientPatch.technicalData;
-  if (clientPatch.categoryId) safe.categoryId = clientPatch.categoryId;
-  if (clientPatch.subcategoryId) safe.subcategoryId = clientPatch.subcategoryId;
+  if (clientPatch.technicalData) {
+    const technicalData = sanitizeTechnicalData(clientPatch.technicalData);
+    if (technicalData) safe.technicalData = technicalData;
+  }
+  if (clientPatch.brand?.trim()) safe.brand = clientPatch.brand.trim();
+  if (clientPatch.manufacturer?.trim()) safe.manufacturer = clientPatch.manufacturer.trim();
+
+  if (clientPatch.categoryId) {
+    const categoryCheck = validateProductCategoryAssignment(
+      clientPatch.categoryId,
+      clientPatch.subcategoryId ?? existing.subcategoryId
+    );
+    if (categoryCheck.valid) {
+      safe.categoryId = clientPatch.categoryId;
+      if (clientPatch.subcategoryId !== undefined) safe.subcategoryId = clientPatch.subcategoryId;
+    }
+  } else if (clientPatch.subcategoryId) {
+    const categoryCheck = validateProductCategoryAssignment(existing.categoryId, clientPatch.subcategoryId);
+    if (categoryCheck.valid) safe.subcategoryId = clientPatch.subcategoryId;
+  }
 
   // Never trust client-provided pricing, stock, supplier offers, or status directly
   return {
@@ -35,10 +66,11 @@ export function sanitizeClientProductUpdate(
 }
 
 export function validateServerSupplierOffer(offer: SupplierOffer): boolean {
+  if (!offer || typeof offer !== "object") return false;
   if (!offer.supplierId?.trim()) return false;
   if (!offer.supplierSku?.trim()) return false;
-  if (offer.supplierPrice < 0) return false;
-  if (offer.stock < 0) return false;
+  if (typeof offer.supplierPrice !== "number" || offer.supplierPrice < 0) return false;
+  if (typeof offer.stock !== "number" || offer.stock < 0) return false;
   if (!offer.currency?.trim()) return false;
   return true;
 }

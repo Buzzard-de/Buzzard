@@ -1,25 +1,18 @@
-import marketOverlay from "@/data/global/market_country_overlay.json";
+import { resolveLocalVat } from "@/lib/market-engine/vatCatalog";
 import { getVatContext } from "@/lib/market-engine/vat";
 import { getMarket } from "@/lib/market-engine/registry";
 import { grossFromNet, netFromGross, roundMoney } from "@/lib/market-engine/money";
 import type { VatContext } from "@/lib/market-engine/types";
 import { getDefaultSellerCountry } from "./registry";
 
-type OverlayEntry = {
-  taxRate?: number;
-  vatVerified?: boolean;
-  verified?: boolean;
-};
-
-const overlayByCode = marketOverlay as Record<string, OverlayEntry>;
-
 export interface LocalVatResolution {
   countryCode: string;
   vatRate: number | null;
-  vatVerified: boolean;
+  vatVerified: false;
   chargeable: false;
   liveTaxService: false;
-  source: "VERIFIED_LOCAL" | "UNVERIFIED_LOCAL_SNAPSHOT" | "UNKNOWN";
+  source: "UNVERIFIED_LOCAL_SNAPSHOT" | "UNKNOWN" | "LOCAL_SOURCE_CONFLICT";
+  sourceConflict: boolean;
   reason: string;
 }
 
@@ -40,16 +33,29 @@ function normalizeCode(code: string): string {
 
 /**
  * Resolve a VAT rate from existing local data only.
- * Overlay snapshots are estimates. A rate is verified only when local data
- * already marks it verified. This module never calls a live tax authority.
+ * Overlay and standard-vat snapshots stay unverified. EE/RO/SK source
+ * conflicts stay unresolved: neither local rate is selected or approved.
+ * This module never calls a live tax authority.
  */
 export function resolveLocalVatRate(countryCode: string): LocalVatResolution {
   const code = normalizeCode(countryCode);
   const market = getMarket(code);
-  const overlay = overlayByCode[code];
-  const localVerified = overlay?.vatVerified === true || overlay?.verified === true;
+  const resolved = resolveLocalVat(code);
 
-  if (!market || overlay?.taxRate == null || !Number.isFinite(Number(overlay.taxRate))) {
+  if (resolved.sourceConflict) {
+    return {
+      countryCode: code,
+      vatRate: null,
+      vatVerified: false,
+      chargeable: false,
+      liveTaxService: false,
+      source: "LOCAL_SOURCE_CONFLICT",
+      sourceConflict: true,
+      reason: "VAT_SOURCE_CONFLICT_UNRESOLVED",
+    };
+  }
+
+  if (!market || resolved.vatRate == null || !Number.isFinite(Number(resolved.vatRate))) {
     return {
       countryCode: code,
       vatRate: null,
@@ -57,18 +63,20 @@ export function resolveLocalVatRate(countryCode: string): LocalVatResolution {
       chargeable: false,
       liveTaxService: false,
       source: "UNKNOWN",
+      sourceConflict: false,
       reason: "VAT_RATE_UNKNOWN",
     };
   }
 
   return {
     countryCode: code,
-    vatRate: Number(overlay.taxRate),
-    vatVerified: localVerified,
+    vatRate: Number(resolved.vatRate),
+    vatVerified: false,
     chargeable: false,
     liveTaxService: false,
-    source: localVerified ? "VERIFIED_LOCAL" : "UNVERIFIED_LOCAL_SNAPSHOT",
-    reason: localVerified ? "LOCAL_VERIFIED_RATE" : "UNVERIFIED_SNAPSHOT",
+    source: "UNVERIFIED_LOCAL_SNAPSHOT",
+    sourceConflict: false,
+    reason: "UNVERIFIED_SNAPSHOT",
   };
 }
 
@@ -107,15 +115,16 @@ export function applyVatToNetPrice(
   const sellerLocal = resolveLocalVatRate(sellerCountry);
 
   if (local.vatRate == null || sellerLocal.vatRate == null) {
+    const conflict = local.sourceConflict || sellerLocal.sourceConflict;
     return {
-      taxContext: unverifiedContext("VAT_RATE_UNKNOWN"),
+      taxContext: unverifiedContext(conflict ? "VAT_SOURCE_CONFLICT_UNRESOLVED" : "VAT_RATE_UNKNOWN"),
       customerNetPrice: roundMoney(netPrice),
       customerVat: 0,
       customerGrossPrice: roundMoney(netPrice),
       vatVerified: false,
       chargeable: false,
       liveTaxService: false,
-      vatSource: "UNKNOWN",
+      vatSource: conflict ? "LOCAL_SOURCE_CONFLICT" : "UNKNOWN",
     };
   }
 
@@ -130,6 +139,8 @@ export function applyVatToNetPrice(
   const resolvedContext: VatContext = {
     ...taxContext,
     rate: taxContext.reverseCharge ? 0 : rate,
+    vatVerified: false,
+    chargeable: false,
   };
 
   if (resolvedContext.reverseCharge || resolvedContext.rate === 0) {
@@ -138,7 +149,7 @@ export function applyVatToNetPrice(
       customerNetPrice: roundMoney(netPrice),
       customerVat: 0,
       customerGrossPrice: roundMoney(netPrice),
-      vatVerified: local.vatVerified,
+      vatVerified: false,
       chargeable: false,
       liveTaxService: false,
       vatSource: local.source,
@@ -151,7 +162,7 @@ export function applyVatToNetPrice(
     customerNetPrice: roundMoney(netPrice),
     customerVat: vat,
     customerGrossPrice: gross,
-    vatVerified: local.vatVerified,
+    vatVerified: false,
     chargeable: false,
     liveTaxService: false,
     vatSource: local.source,

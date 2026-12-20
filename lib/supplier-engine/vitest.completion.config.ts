@@ -4,7 +4,10 @@ import path from "path";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["lib/supplier-engine/supplierEngine.completion.test.ts"],
+    include: [
+      "lib/supplier-engine/supplierEngine.completion.test.ts",
+      "lib/supplier-engine/supplierEngine.final.test.ts",
+    ],
     fileParallelism: false,
     globals: false,
     testTimeout: 20000,

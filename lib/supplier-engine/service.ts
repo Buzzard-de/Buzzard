@@ -101,6 +101,49 @@ export {
 export { parseLocalXmlFeed, parseLocalCsvFeed, parseLocalJsonFeed, parseLocalSupplierFeed } from "./localParsers";
 export { resetSupplierCreditLedger } from "./credit";
 export type { SupplierEngineResult } from "./result";
+export {
+  EXTERNAL_ACCESS_REQUIRED,
+  STOCK_BUY_BLOCKED,
+  LIVE_SUPPLIER_CALL_BLOCKED,
+  REAL_PURCHASE_BLOCKED,
+} from "./result";
+export {
+  resolveSupplierProductIdentity,
+  resolveSupplierInventoryIdentity,
+  resolveSupplierOrderIdentity,
+} from "./bridges";
+export {
+  openG05IsolatedStore,
+  closeG05IsolatedStore,
+  resetG05IsolatedStore,
+  listG05Offers,
+  listG05Errors,
+} from "./isolatedPersistence";
+export {
+  probeSupplierApiAccess,
+  requestLiveSupplierCall,
+  runFinalWaveApiAdapter,
+  ingestFinalWaveXml,
+  ingestFinalWaveCsv,
+  ingestFinalWaveManual,
+  syncSupplierPricesLocal,
+  syncSupplierStockLocalDryRun,
+  syncSupplierStockAndPriceLocal,
+  persistTrackedCredit,
+  openPersistedCreditAccount,
+  applyPersistedSupplierCredit,
+  recordPersistedCreditNote,
+  discoverFinalWaveSuppliers,
+  discoverFinalWaveSupplier,
+  selectFinalWaveSupplier,
+  selectFinalWaveSupplierFromOffers,
+  requestFinalWaveStockBuy,
+  purchaseFinalWaveFromSupplier,
+  getFinalWaveSupplierStatus,
+  bridgeSupplierIdentities,
+  recordSupplierEngineError,
+  listSupplierEngineErrors,
+} from "./finalWave";
 
 export {
   isSupplierNetworkEnabled,

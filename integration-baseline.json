@@ -1,0 +1,1367 @@
+[
+  {
+    "file": "docs/BUZZARD_INTELLIGENCE.md",
+    "present_before": true,
+    "sha256_before": "e46717beb8495ff83617374588df016fe1c55e8e842f0a6189885e8e06a6245b"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/commands.py",
+    "present_before": true,
+    "sha256_before": "a9216e4a282668cfd956d452ba830a6473bd163e46d9d2a121e089cc57ca3164"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/README.md",
+    "present_before": true,
+    "sha256_before": "0362efb9b1ee79d7158dbc252bea70a47f95c3726f52fb4be9f95882223c7d6b"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/status.py",
+    "present_before": true,
+    "sha256_before": "036e0fd02f81d34b803cb540e6aafc03ee7b371e8d7070bbe416399683939082"
+  },
+  {
+    "file": "server/plugins/aiAutomationPlugin.js",
+    "present_before": true,
+    "sha256_before": "ea5d1beb4e259d3d864a3f583daf04d4d7b527ca50f28523aa59285e2b5b3987"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/api/app.py",
+    "present_before": true,
+    "sha256_before": "b01a2a8c36e9ca327c3ba4e6c4d7da0903f7cdfb9b185b13094bafb6170e0642"
+  },
+  {
+    "file": "intelligence/buzzard_intelligence/__init__.py",
+    "present_before": true,
+    "sha256_before": "30abf6b6811a1d7febc7489c5bd6825c5e92b9a80e5739888eb005903b6bb13e"
+  },
+  {
+    "file": "server/lib/commerceOrderEngineBridge.bundle.cjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/runtime.js",
+    "present_before": true,
+    "sha256_before": "6becfe83b0d2c9889857f52c4c0f34cab2674b2d4ba2e83907e73e172086a3c4"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/config/settings.py",
+    "present_before": true,
+    "sha256_before": "6aa8192b0d66ffcbafc99c59eee200e4c4fb0ec6a3260b0a2f6c39b3f499e6fe"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/router.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/config/category_intelligence_47.production.json",
+    "present_before": true,
+    "sha256_before": "de419244ed54da294c57e066d3e4b694ce13c79559f7143e3c3d57c0d571a804"
+  },
+  {
+    "file": "server/lib/aiChatService.js",
+    "present_before": true,
+    "sha256_before": "3542a2c5ff672cec2216696edeaba64cd8aabfd7859395fdd7feb139f2e43d26"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_category_intelligence_47_maximal.py",
+    "present_before": true,
+    "sha256_before": "5a4c69e2003bbab360cea330379ccd10e38978a9d65d1ad5c2cf3317c6d6daa4"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/services/orchestrator.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/registry.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/council.js",
+    "present_before": true,
+    "sha256_before": "eed759dcb4fb503469f7b29eb5920e176edd791557e081636a1c5b663adbb677"
+  },
+  {
+    "file": "server/lib/aiCenter.js",
+    "present_before": true,
+    "sha256_before": "2e518da575ca46e1bd39855ffa630b61b18981b136b205de4bb320e58815c8c9"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/data/AUDIT_PREVIEW.json",
+    "present_before": true,
+    "sha256_before": "3c867ee48b7577268e18da8a9cd85331d557e9a4c9f0de67585b8a1b5ec5c303"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/api/routes.py",
+    "present_before": true,
+    "sha256_before": "ca967cd8870b6c8e79481f0fc05a054ae86c72327c970ee2f093b489edacc5d2"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "9eeef2c0fb8bc72e11759cc211f579e1132c1a49baf04ff55bc85fa95dc21435"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/models/__init__.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_postgres.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/security/api_permissions.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/security/esatBey.js",
+    "present_before": true,
+    "sha256_before": "37b3c9e9e39f6aa32e01acf33f7ad4dd4504e734b84a74637df9511330d7dc4e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/.env.example",
+    "present_before": true,
+    "sha256_before": "863f63e11f661c57041327b1b28c099b93ba88c60d0eabdd2ceca5555965c580"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_43_maximal/config/category_intelligence.production.json",
+    "present_before": true,
+    "sha256_before": "257a2ba957466a7700d63786024ff16dc6872a8fc0b9e758bc6656911687634c"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_category_audit_maximal.py",
+    "present_before": true,
+    "sha256_before": "c4abc4acccb39c3684a3afc089172f414cb3bb645f3704f79845465bb45ea17e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/deps.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/integrations.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/stock/engine_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/productAi.js",
+    "present_before": true,
+    "sha256_before": "da798e98298093b1dcdb3d768c6d41fc7e59ae2e19d73415c7c8db1e532245f4"
+  },
+  {
+    "file": "server/lib/pusat/memory.js",
+    "present_before": true,
+    "sha256_before": "87e76c598a4cd29138a363c98e3fb7e5b39e0254a0119141d11981ea4b9e04e3"
+  },
+  {
+    "file": "server/lib/pusat/humanApproval.js",
+    "present_before": true,
+    "sha256_before": "6a95e9edcd6af6307c1305bbcf3c379344ff2fc4b67461f538b89f5e4386b62c"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialistDispatch.js",
+    "present_before": true,
+    "sha256_before": "7dfdcba520b5c81483cc8e5b7dfeb3caef9aa44dd56e5e06c07da87b759ebe77"
+  },
+  {
+    "file": "server/lib/customer/banuDesk.js",
+    "present_before": true,
+    "sha256_before": "6c0907c01e7e1b1cd2382e3f4bd2028aaca2abdd36774c78f79f5ae307dbcb70"
+  },
+  {
+    "file": "components/ai/AiChatWidget.tsx",
+    "present_before": true,
+    "sha256_before": "12023b9ac102c31be66bb3aa851dc71d74f980d585722828dc90a725b95cef9f"
+  },
+  {
+    "file": "lib/aiCenter/client.ts",
+    "present_before": true,
+    "sha256_before": "4a371ab6920ea5c61ca0bad9dbed41d71c9593817acee81d8049f79d2699d157"
+  },
+  {
+    "file": "server/plugins/aiCenterPlugin.js",
+    "present_before": true,
+    "sha256_before": "e1bf04b774752e6ac82f0de0920986585e2b6dfd29c1288e8dcd849a1f2572fe"
+  },
+  {
+    "file": "intelligence/dogubey_aslan/README.md",
+    "present_before": true,
+    "sha256_before": "bc37d984ea3f9b96261909cfd90d5d9610565b36e6022bf0cd74575c729ac435"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/database/db.py",
+    "present_before": true,
+    "sha256_before": "dbfef8224d53f59fe1365ab32193adebfe6dde0240f40df003251996776cad3e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/monitoring/health.py",
+    "present_before": true,
+    "sha256_before": "cb6b014549a1593a8eb962a94089ccb051aeaf756ef1c25b481efac8f48dc9cf"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/master_taxonomy_48_maximal/data/taxonomy.json",
+    "present_before": true,
+    "sha256_before": "1241b248b89abddfc36a39a40ffc7c3832cdb92a6641d29648e6753c2e94affe"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/master_taxonomy_48_maximal/docs/48_MAIN_CATEGORIES.txt",
+    "present_before": true,
+    "sha256_before": "109b7f4d93d423c8346eaf3793fb1ac5811cdd8492e650ca4e18320635d6a2a3"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/data/audit_policy.json",
+    "present_before": true,
+    "sha256_before": "8da8be9d97b3f9cbebc68f014d9ddc1b6a4de0cc99ed733bf9f31cbb684d1c7c"
+  },
+  {
+    "file": "intelligence/gizli/voice_ui.py",
+    "present_before": true,
+    "sha256_before": "00b2dc96362ef364cd367c878f0502ab035737a5e09a0fa6bc7f517febd6b49f"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/category_intelligence_os/store.py",
+    "present_before": true,
+    "sha256_before": "da15cd8951ea4c98403d5aecc427964a68b1fd056445e69e82e9a09f00e4ad6e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/intelligence_pipeline/config/pipeline.production.json",
+    "present_before": true,
+    "sha256_before": "0fd1ffaffb3203fc19ec4007d9c3f018eb19aea15f63f67ff2687e837997b245"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/executor.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/agents.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/bridge/commerce.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/security/task_permissions.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/integrations/factory.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/aiOrchestrator.js",
+    "present_before": true,
+    "sha256_before": "58f2c678ffc552fd0af3a31cb285a5658f7f407b9ed23a62b361f9bac7387cab"
+  },
+  {
+    "file": "server/lib/aiProviders.js",
+    "present_before": true,
+    "sha256_before": "e627852bc91c476d7ff8499d3ec4d7790d3c64fe6fb98e4c2a9c351c0ebd60ac"
+  },
+  {
+    "file": "lib/supplier-engine/supplierEngine.test.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "components/embodied/PusatOffice.tsx",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatOrchestrator.test.mjs",
+    "present_before": true,
+    "sha256_before": "a2c70fb5a1461d83d871760cc199446357464b6ceb70de457931ca176fb45272"
+  },
+  {
+    "file": "server/lib/pusat/index.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/lifecycle.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatCouncil.test.mjs",
+    "present_before": true,
+    "sha256_before": "270455d564d47add982f2b6f68a26e29b4f51860ce575d791303dc848d66a81a"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialists/pricingEngine.js",
+    "present_before": true,
+    "sha256_before": "85d8b9bf56474dcb65af1ca0b7187f09b714093e4beb4204e5015b4cd696a268"
+  },
+  {
+    "file": "server/lib/pusat/durableTaskQueue.js",
+    "present_before": true,
+    "sha256_before": "0b367a572569dac96f40b11795ab510997ef90471f20aac324f5158deb9dad86"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/requirements.txt",
+    "present_before": true,
+    "sha256_before": "2e02b4450642d477fccd2f3e5f7614f6a55e8cd1ae58ee3d83143d90ddff0781"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/research/engine.py",
+    "present_before": true,
+    "sha256_before": "fc293e0489f6bd7b001adf59d6779d1532265d3ab687731326faed5599d9d825"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_final_integration.py",
+    "present_before": true,
+    "sha256_before": "07627471203ddb7ab3ee40c08e1c179690447a36bf41e053c65faad1559ad647"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/deploy/docker/Dockerfile",
+    "present_before": true,
+    "sha256_before": "9603adbe428185e194cf0a142599a62d8db532a751a16c3043337f294f69323c"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/PRODUCTION_MAX_UPGRADE.md",
+    "present_before": true,
+    "sha256_before": "ee07eb7f3da744fa0825d6ea2e0978ea7529a618862f9198fbeaddbc8713b82e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/production/api/routes.py",
+    "present_before": true,
+    "sha256_before": "e787571073200c16580b8f3501a75f344c75856e3dde69c6d4f4b5cd4f8360f5"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_phone_assistant/api/routes.py",
+    "present_before": true,
+    "sha256_before": "0918fb9fe5da6db7fe13829a93aaa269c97c78509b503bd9d850f75c9c6fa971"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_phone_assistant/service.py",
+    "present_before": true,
+    "sha256_before": "384ab3e49d02370b3e25606478af40e426697867c583f3f2a336c44c56dec5ef"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/automotive_taxonomy_maximal/api/routes.py",
+    "present_before": true,
+    "sha256_before": "6ceb3bf43b14da204e9b1196113c6beb893e37733878a0bf1d1d99f386026b78"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/automotive_taxonomy_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "cb5721641deaa5ff2179487078413c37f749e8798f106c9110ac0fc9f351878d"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/category_audit/engine.py",
+    "present_before": true,
+    "sha256_before": "0b7450ad1665046baf43839b4df6627792e397dd4b3027cb33bde199b5103d5d"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/data/live_categories_INPUT.json",
+    "present_before": true,
+    "sha256_before": "f193f15b4fc0ff4b1e11f877237b29cce6037063f02f07e339953b7281c877ca"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "5f440f9d6a48a5c16612d02b0a62c629b9ee2947a8edac1ff95e51fc324fd881"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/CATEGORY_AUDIT_MAXIMAL.md",
+    "present_before": true,
+    "sha256_before": "2ed88843f486d92b4c2a9f6775aee70a9780fb62b826df97631d90e723e16285"
+  },
+  {
+    "file": "gizli/voice_ui.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_sync_category_intelligence_43.py",
+    "present_before": true,
+    "sha256_before": "6717ad07e34da89b7f2a79bb1010a2f78da4b65494df7d3a0683ada54599f9f1"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/category_intelligence_os/models.py",
+    "present_before": true,
+    "sha256_before": "8230de671cc3948ecf1fdf1ff19ad34fcd519ac726b9f15578cb03af918bf86a"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_47_maximal/docs/47_CATEGORY_INTELLIGENCE_OS.md",
+    "present_before": true,
+    "sha256_before": "281d969f8549875722384593bcd163d86b551d9e7a250ef856aca8374e8b3dbe"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/schemas/api.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/base.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/provider.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/conftest_postgres.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_phase1.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/customer/service_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/order/engine_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/price/engine_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/product/intelligence_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/supplier/hub_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_phase2_kurmay.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/schemas/workers/validation.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/orchestratorBridge.js",
+    "present_before": true,
+    "sha256_before": "44997e36b2581b8200bc1c86f7a7f283fbcebcb053dc6611b7e8dfeae5ccbba5"
+  },
+  {
+    "file": "server/plugins/orchestratorBridgePlugin.js",
+    "present_before": true,
+    "sha256_before": "924910e6a704c9e5a70fb6983ff5073fa6eaedb4f6a31b1810492f0eb5800309"
+  },
+  {
+    "file": "server/lib/guardianBridge.js",
+    "present_before": true,
+    "sha256_before": "09549c8b710577fce3b2983a7a4fee9757fcd144a95c8939c473fedd16bb57cb"
+  },
+  {
+    "file": "server/plugins/guardianBridgePlugin.js",
+    "present_before": true,
+    "sha256_before": "5973cb30138a35146dc3995b018a7d42f66931a775f495502c38912dc919f77d"
+  },
+  {
+    "file": "lib/ai-orchestrator/fixtures.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatIdempotency.test.mjs",
+    "present_before": true,
+    "sha256_before": "6464eb94310cb2320981f3139895c96c8629e9bac81e334537df304070e95538"
+  },
+  {
+    "file": "server/lib/pusat/idempotencyService.js",
+    "present_before": true,
+    "sha256_before": "3fd228a9201ed5799d5ebe88e2670bbfa4f0a14702ba2ca12a165a48ad8fba2a"
+  },
+  {
+    "file": "server/lib/pusat/agents.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/constants.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/guardian.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/worker.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/plugins/pusatPlugin.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/doguResearch.js",
+    "present_before": true,
+    "sha256_before": "e3785837c62e8ec3381b9f1aafa5a4b464eccbd1eaa09c65dce330cafa60e4da"
+  },
+  {
+    "file": "server/lib/pusat/durable.js",
+    "present_before": true,
+    "sha256_before": "a6e057bf46afdc332942cc5f4d2f04d1906d95eb68df88014a5dc95ca8398744"
+  },
+  {
+    "file": "server/lib/pusat/sinanBeyAgent.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/sinanDurable.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/buzzardNative17AgentCouncil.test.mjs",
+    "present_before": true,
+    "sha256_before": "1ac1b83af866045c9be4fc39de553b26e58bf02e05b4429f604f07d55072a8d2"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialists/seoEngine.js",
+    "present_before": true,
+    "sha256_before": "4765e799d8f9978a3d681e83ded2d9fa59760b00eadbc6f43249e5812a07ecf9"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialists/stockEngine.js",
+    "present_before": true,
+    "sha256_before": "94185fb0e8a3b0751547221f8b65bbb548f3847bee584c5dda1ccb6d30b655c4"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/tax/vatEngine.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/core/tradeFlow.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/finance/taxReserves.js",
+    "present_before": true,
+    "sha256_before": "ed03f8e00dc345d778fe6e625ea8f6ffcdc7f327a420f794a9b44dba056f9337"
+  },
+  {
+    "file": "server/lib/pusat/dispatchVerify.js",
+    "present_before": true,
+    "sha256_before": "cb9cbf2b50c9a6111b2bc8301f77b00e45fc75a5280de739f9818e26cf5f5475"
+  },
+  {
+    "file": "server/lib/pusat/orchRuntime.js",
+    "present_before": true,
+    "sha256_before": "d26ef2257f77b2ccb997bec17836c8f2150a829db42df15f044053a2534c4eec"
+  },
+  {
+    "file": "server/lib/pusat/orchestrator.js",
+    "present_before": true,
+    "sha256_before": "9f761d1d602eba98090fbbbb960e6d020625784f70207261ca7575cfa9d1b8e1"
+  },
+  {
+    "file": "components/admin/AdminAiCenterPanel.tsx",
+    "present_before": true,
+    "sha256_before": "2fb68b779d7aeab33dea10d27b0f399ca542df1885e9d09939d32acbf33dc079"
+  },
+  {
+    "file": "intelligence/buzzard_intelligence/gateway.py",
+    "present_before": true,
+    "sha256_before": "44d664a5828d988ec497aea866b8f74bc6d137f9e3f4724e5b57ca4603e696ec"
+  },
+  {
+    "file": "intelligence/archive/Buzzard_Intelligence_Marketplace_Website_Monitoring.zip",
+    "present_before": true,
+    "sha256_before": "6646d61a8025403cbbc10d9aef9e9487196fc779a33f78aee014e02c379ae1cf"
+  },
+  {
+    "file": "intelligence/dogubey/README.md",
+    "present_before": true,
+    "sha256_before": "e664298e333cf4380bc121b0992dd9bce031939c4284fc78051775dcb806ce75"
+  },
+  {
+    "file": "intelligence/buzzard_ai_gesamt/agents/aslan_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "3d30ab1bd467cf0e3432632a466ef70ab6a875ae8a49c30bf9f18af7aedb91ac"
+  },
+  {
+    "file": "intelligence/buzzard_ai_gesamt/agents/dogu_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "683f6d367c33223d6057f4e12f2026a5ee681c8f77d752f1a2e9f5c406f350fa"
+  },
+  {
+    "file": "intelligence/buzzard_ai_gesamt/agents/esat_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "e36fdab9ea41b2ae2a6c463c3f301eb06fd00365ca9254ace19f288869fec1eb"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/aslan_bey/__init__.py",
+    "present_before": true,
+    "sha256_before": "f68de72dea9121b0f9e78c246776e9c7160a8651ea75c79cdca3b82c84b1aff5"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/aslan_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "5b2364612d3ae2ac743f77a051e5e1884bbc38554b0a6c1cdd1375393195fdd9"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/dogu_bey/__init__.py",
+    "present_before": true,
+    "sha256_before": "6f46429753577c242480fd28e0a1ca2846311724f4364d4bd425077960d1e814"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/dogu_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "626cf56f9ece259652a0b1b13b7aa96feb35b023cdd04186ae32d94875d15225"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/esat_bey/__init__.py",
+    "present_before": true,
+    "sha256_before": "3c31eadb31492bfa4d2365d9e0310cb539a7b1c264caea22c3b9f93c1509f23c"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/agents/esat_bey/agent.py",
+    "present_before": true,
+    "sha256_before": "0685d0b02916d5d2d38b5a6fbe7e9349829f6684ec13cf64a1ec33c511abf1c5"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/core/events.py",
+    "present_before": true,
+    "sha256_before": "bc109349918feccf09b29f67c39318a3812ca68fb6639ba31c12c8caea997398"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/ARCHITECTURE.md",
+    "present_before": true,
+    "sha256_before": "87dc88a23e166e1f5b2b3df9808764f619fa669ea9ab3a0a99be0b453008c1db"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/memory/store.py",
+    "present_before": true,
+    "sha256_before": "112a5b0397409df80ab9fd9ba9f6bdf7e464cf25aebf75dde5db9ccefa691930"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/reports/builder.py",
+    "present_before": true,
+    "sha256_before": "938a569b0cc6223d2ebcb4082aef18c861e7594865d82ca607012f94566f62ef"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tasks/manager.py",
+    "present_before": true,
+    "sha256_before": "cdd2b01f2038814f1d955300a12bea8e4a45b49bdd0577a5e1b1986c0b62a636"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/research/providers.py",
+    "present_before": true,
+    "sha256_before": "e723ff36a957cb56f9c36aca207c204f8c52ea66a6ae2c69a7a7295a5826ced7"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/scripts/run_demo.py",
+    "present_before": true,
+    "sha256_before": "6238d8e254166a7099903b2edabfe18e33cf8b957a064a02c37875c6ddec0b86"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_orchestration.py",
+    "present_before": true,
+    "sha256_before": "ce25eff31222d1f67db9c3810b1e69e6422f83acd658b17ae16e433c37194cbe"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docker-compose.yml",
+    "present_before": true,
+    "sha256_before": "f0f39b9bf6b722fce220da9240be58179b3d5dc4c61ba3160a8700994491c07a"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/scripts/healthcheck.py",
+    "present_before": true,
+    "sha256_before": "b7d2ff934f93389a287010ba3ca638d9109a713569faab263df3a8614f0eaf0e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/scripts/smoke_test.py",
+    "present_before": true,
+    "sha256_before": "c47ada7831e626cbe8990d90953f2f3a8f33837d4051013080cb3572817aa0e1"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/scripts/verify_project.py",
+    "present_before": true,
+    "sha256_before": "8cd8de34afb30a6beae950351c5fc70ac40040555d1b539f841875c374fbb102"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/commerce/FILE_MANIFEST.txt",
+    "present_before": true,
+    "sha256_before": "59fd7fce80206c66ab486e9aec2647270d0c7d80ad2abb0993056f0ae164ec4e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/production/marketplaces.py",
+    "present_before": true,
+    "sha256_before": "33c8739aa1b2a11f84e20caddaf1f9bdc1620799e6292e155fb39adb28f494d4"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/master_taxonomy/api/routes.py",
+    "present_before": true,
+    "sha256_before": "a8dca1ea5900895d87b89d45c13c9254190700d110c37b298b7a20c92c6dd7df"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_phone_assistant/telephony/providers/generic_signed_media.py",
+    "present_before": true,
+    "sha256_before": "325eecf252bc1e15079e87eafbb82d612f3cd8ced0616057cd7e637c05eda7a6"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_phone_assistant/telephony_facade.py",
+    "present_before": true,
+    "sha256_before": "05432d1b0e5a46a85e6eeea3cceb2c51e3569842d781b28c29a9efab1ffe62fa"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_phone_assistant_telephony_v3.py",
+    "present_before": true,
+    "sha256_before": "07c9edf758e63a2defe299b434346abafebf564579c7c6ad0d36b2cb0ad6b1eb"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_council_18_unified/council/memory/shared_memory.py",
+    "present_before": true,
+    "sha256_before": "394734d91f808b5dc0805be9a3d183020d008a33b162f6527e6a7cfc5910fc62"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_intelligence_43_maximal/category_intelligence/registry.py",
+    "present_before": true,
+    "sha256_before": "cad6559b9a0d7f136f4952fb0c42400395a0d5395ed8a6a5b0debb9774a50c64"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_category_intelligence_43_maximal.py",
+    "present_before": true,
+    "sha256_before": "4671bea0c7ebce74a89a236dab7f58da5fdb397398aad338d8bbf9cc8b507406"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/automotive_taxonomy_maximal/config/automotive_taxonomy.production.json",
+    "present_before": true,
+    "sha256_before": "9d80da8c47aa2c3c11d60ec8233d7564ba7efc207ebc6556856f425bc5e6d754"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/AUTOMOTIVE_TAXONOMY_MAXIMAL.md",
+    "present_before": true,
+    "sha256_before": "c028fa051f4fa712a427e87765a0497357e02518a4cfbee6f34346a5b56931f7"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/docs/RENEWABLE_ENERGY_MAXIMAL.md",
+    "present_before": true,
+    "sha256_before": "cbdbba9a43f9810ca7030233a22016955e338e5a9572c67bc65c773c8a969855"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/renewable_energy_maximal/api/routes.py",
+    "present_before": true,
+    "sha256_before": "0fcd73a394e81e860b7c731d026a9b8baf5fde9551831a54be45630e846365a4"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/renewable_energy_maximal/config/renewable_energy.production.json",
+    "present_before": true,
+    "sha256_before": "e9168937a24ced9e7da74cbe1c566de36fad49e124dda6dbd3ca1b02bdb26f31"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/renewable_energy_maximal/renewable_energy/taxonomy/master.py",
+    "present_before": true,
+    "sha256_before": "ddd379ec415863bbc452c37e529618f522be663ce040486b7ca65dddbbf58d80"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/renewable_energy_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "9dd2c078e7c3a16d39b5b9ac2d78dd34c2bb508ca2876a44f38d7e5d12a8ae01"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_renewable_energy_maximal.py",
+    "present_before": true,
+    "sha256_before": "bc1d5c0aa2c18349d04aa59b0bf0ce289c7308d94e023299a8181933997f2931"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/construction/catalog.py",
+    "present_before": true,
+    "sha256_before": "98a51893f86c7ad9f849cc2d3d8b9356b4bdf824d4a5afbe8eb4a637ce408c1a"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/construction/compatibility/engine.py",
+    "present_before": true,
+    "sha256_before": "9a84107b2bdbcf32fa8fc78b223341d29a90bd1d9ba5a6d5faec2d5bc6144e02"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/construction/importers/connectors.py",
+    "present_before": true,
+    "sha256_before": "94ede99932058637790745a71e89b5d7ed9206b80ae72240f84ea31ec107c488"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/construction/intelligence/market.py",
+    "present_before": true,
+    "sha256_before": "d0a643ac16f2956dadfdd029ecb5dd7a73c895a498eaa61dbfb0e2ee909cefd1"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/construction/models.py",
+    "present_before": true,
+    "sha256_before": "c45aae8f317d91a80a308df99dc82b9db560f0189672647038931e8cf0fa2e60"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/construction_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "fdca9fae595ae07dd9bc0892c8e2cd2e6a6dc814ec5f6f6c06f44d2389869986"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_construction_maximal.py",
+    "present_before": true,
+    "sha256_before": "8827a454cb82be9c5201baf1e03b5314e2ed86b587aab607514142744ad56a09"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/master_taxonomy_48_maximal/service.py",
+    "present_before": true,
+    "sha256_before": "e6ab92f7970b1edd9ca14eea8cb12b31a09bcee7f9c54d5cb7c46a55e964e5bd"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_master_taxonomy_48_maximal.py",
+    "present_before": true,
+    "sha256_before": "307287e7a577688638c984bf19e3e3105ef53252e94090e84d1ff04c1388d940"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/main_column_48_maximal/main_column/engine.py",
+    "present_before": true,
+    "sha256_before": "d48bd5d420adb0fbea3fda6a39221321e1456284ed2b202efb2fada6b33ff85f"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_main_column_48_maximal.py",
+    "present_before": true,
+    "sha256_before": "b3bbbc70656efa478ba74a328181d9421d1991f67de5d1bd9063b52795ef9428"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/smart_menu_48_maximal/smart_menu/engine.py",
+    "present_before": true,
+    "sha256_before": "5024ced81980a804ad8aa9751265b0f2cc0ee98f386e66336c4d6ad35737876e"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/category_audit_maximal/config/category_audit.production.json",
+    "present_before": true,
+    "sha256_before": "8a3d85c3fae0bdf27bc5f81609b41f23a01a09424da2b38e0b9475fd5abef4c8"
+  },
+  {
+    "file": "gizli/voice_server.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/operations/de_ecom_intel_scan.py",
+    "present_before": true,
+    "sha256_before": "343cd0354ceca9c0a77fab0a7ad068189ff995a5f88ff2b5f8986c1371687224"
+  },
+  {
+    "file": "data/taxonomy/buzzard_intelligence_os_all_in_one.html",
+    "present_before": true,
+    "sha256_before": "43ba22f9badf994e8047c3cb5a1ef08accf3b083a29210dde4c90c02fdde285e"
+  },
+  {
+    "file": "data/taxonomy/buzzard_intelligence_os_maximum_single_file.html",
+    "present_before": true,
+    "sha256_before": "0b3c9c948f9738cb7d3b2695ac1b9290aecafb29964a81fb24bdd23902d27d62"
+  },
+  {
+    "file": "public/taxonomy/buzzard_intelligence_os_all_in_one.html",
+    "present_before": true,
+    "sha256_before": "43ba22f9badf994e8047c3cb5a1ef08accf3b083a29210dde4c90c02fdde285e"
+  },
+  {
+    "file": "public/taxonomy/buzzard_intelligence_os_maximum_single_file.html",
+    "present_before": true,
+    "sha256_before": "0b3c9c948f9738cb7d3b2695ac1b9290aecafb29964a81fb24bdd23902d27d62"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/production/bridge.py",
+    "present_before": true,
+    "sha256_before": "033b3831ff1c5c7b7d8d1c8cb6ae4095e990a2b2349517d3c983a73a2c886482"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_production_bridge.py",
+    "present_before": true,
+    "sha256_before": "169212ba1d9f1c8432da8c63fc2bc3d2188a3df7dd4e5901ff558cded907b803"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/production/preflight.py",
+    "present_before": true,
+    "sha256_before": "4f6539e0397e6dc004b621bc7f8fb8776a85094d04a509d17350739c60b96782"
+  },
+  {
+    "file": "intelligence/buzzard_ki_gesamt/frontend/lib/aiCenter/client.ts",
+    "present_before": true,
+    "sha256_before": "4a371ab6920ea5c61ca0bad9dbed41d71c9593817acee81d8049f79d2699d157"
+  },
+  {
+    "file": "intelligence/buzzard_ki_gesamt/server/lib/aiChatService.js",
+    "present_before": true,
+    "sha256_before": "557f53a92b41c8539fe67254eeb03777728e198ea70a4631760a233b1a4ca131"
+  },
+  {
+    "file": "intelligence/buzzard_ki_gesamt/server/plugins/aiAutomationPlugin.js",
+    "present_before": true,
+    "sha256_before": "df37d7a6f80f2cbde4201462e4571c6cabab44feab5df9921bc2b55dc8c7308c"
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/middleware.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/enums.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/services/__init__.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/services/memory_service.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/deterministic.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/conftest.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_p0_e2e.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_p1.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/categories.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/reports.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/exception/coordinator.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/integrations/registry.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/kurmay/rule_engine.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/security/service.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/exception/coordinator_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/workers/security/security_worker.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_ai_core_phase2_p1.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/approvals.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/commerce.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/integrations/connectors/buzzard_commerce.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/alembic/versions/008_ai_core_idempotency_and_events.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_phase3_commerce_adapter.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/integrations/integration_config.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/ai_core/api/v1/analytics.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "intelligence/buzzard_ai_complete/tests/test_phase4_observability.py",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/customsAi.js",
+    "present_before": true,
+    "sha256_before": "679574c6a7800ab36f60604931bef270c7e6246d445f9a33ef0587b7afefa179"
+  },
+  {
+    "file": "intelligence/buzzard_ai_guardian_max.py",
+    "present_before": true,
+    "sha256_before": "ee3ec963e016a6d34a424efdffc022130f2ac653869a38fe3a5e21164493671f"
+  },
+  {
+    "file": "intelligence/deploy/Dockerfile.guardian",
+    "present_before": true,
+    "sha256_before": "6e7503702c3d6e614b11cf0570e830f0f3c2f0fff64fb213ed54bdd866ce81c6"
+  },
+  {
+    "file": "server/__tests__/aiOrchestrator.test.mjs",
+    "present_before": true,
+    "sha256_before": "764b8b1004a91bb2d29c751cb8be50fb687b3e4428865ba98df64682ce9e551c"
+  },
+  {
+    "file": "server/lib/operations/stockEngine.js",
+    "present_before": true,
+    "sha256_before": "d353335883c63989cc32456335fc6f25919f49083966bee7833f197ca447ed37"
+  },
+  {
+    "file": "lib/order-engine/orderEngine.test.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-orchestrator/aiOrchestrator.test.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-orchestrator/execution.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-orchestrator/worker.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-workers/aiWorkers.test.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-workers/fixtures.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-workers/index.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-workers/mockWorkers.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "lib/ai-workers/validation.ts",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "PUSAT_ORCHESTRATION_FACADE_CONTRACT.md",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusatPolicyAdapter.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/maximumAiOrchestrator.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatAgentsAutomations.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatApprovalExceptions.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/approval.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/automations.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/exceptions.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/health.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/integrations.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/submit.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/pusat/categoryExperts.js",
+    "present_before": true,
+    "sha256_before": "91b975449dba385c55f60c9f98a9de8e459380e44106e8125be8a2dacdbd9de2"
+  },
+  {
+    "file": "server/lib/pusat/meetings.js",
+    "present_before": true,
+    "sha256_before": "cb85a0c90433e8eeafb37bafd32a1a09008a556e76723b0efdbe7e7c43ff2805"
+  },
+  {
+    "file": "docs/MASTER_COMMAND/ESAT_BEY_STATUS.md",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/sinanBeyCouncil.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/buzzardNativeCouncilAlias.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/core/identityRegistry.js",
+    "present_before": true,
+    "sha256_before": "8096818f621786fca8e71cce2dc2c5fadbc3c4840f3c3869aedf7d84f972bf82"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/multiMemory.js",
+    "present_before": true,
+    "sha256_before": "df2dcf7f1df24e0844b06ff6c890e373c7e7fcaa691023d8f990e4be997adc89"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/taskRouter.js",
+    "present_before": true,
+    "sha256_before": "101fc76c0cc767f5b0dd7dd7a11b90646aad9e23efc40b9afb618b90cbc43a50"
+  },
+  {
+    "file": "server/__tests__/buzzardNative10AgentCouncil.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/buzzardNativeMultiAgentFoundation.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/aiCenterAuthority.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/core/agentBus.js",
+    "present_before": true,
+    "sha256_before": "b2dc1ed49eb880999b525bc8d0ce4d456cabeb4c0d8716d8c8464774aefe6275"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/council10.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/core/council17.js",
+    "present_before": true,
+    "sha256_before": "65f552fe6a2559a2af72dae87a6c8561445bcd9e720d6c0eca30aae1976bad6a"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/foundation.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/core/permissionEngine.js",
+    "present_before": true,
+    "sha256_before": "60c64a5907ed42c4b544db43b88b263255ede25c49e5824f9274adaa9ce317cc"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/sharedSpeech.js",
+    "present_before": true,
+    "sha256_before": "680597527698046d298fe89df824e45aa0cc940a06c43648b60036c808424b19"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialists/brandDraft.js",
+    "present_before": true,
+    "sha256_before": "5463faa46526da265ded3fe80475200ebf6d4ae424fc93f8eddfdfae1be2a7cf"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/specialists/categoryEngine.js",
+    "present_before": true,
+    "sha256_before": "119fff1ab9c967a2ccae2027df43ca4396395512ca7178a8008d693dc7297b30"
+  },
+  {
+    "file": "server/lib/buzzardNative/core/tax/countryRegistry.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/engines/digitalBody.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/engines/realtime.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/engines/speech.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/motion/visemeSchedule.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/platform/councilMeeting.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/realtime/nativeSession.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/runtimeCore.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/sinan/repoAnalysis.js",
+    "present_before": true,
+    "sha256_before": "fb85fd0fb466c77855080a7934df9f4642a131469a17798a7b2d223a022d24c6"
+  },
+  {
+    "file": "server/lib/buzzardNative/speech/nativeTts.js",
+    "present_before": true,
+    "sha256_before": "4340f7cbf50e951488bf893103bbe20b99734f90b7c5196d02e096c8c41bda73"
+  },
+  {
+    "file": "server/lib/buzzardNative/speech/voiceIdentity.js",
+    "present_before": true,
+    "sha256_before": "aedc1856d6f080ba41f6c0b853324fc7bf2b6d853dc04d50b57391209e92061e"
+  },
+  {
+    "file": "server/lib/compliance/sanctionsAdapter.js",
+    "present_before": true,
+    "sha256_before": "1d027eb6d3eac95c4b9a8eb503b2616a49c6cfe8d6a5b10f9f53cddc07009ab8"
+  },
+  {
+    "file": "server/lib/pusat/taskQueue.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/platform/phase13Pusat.js",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/__tests__/pusatTalk.test.mjs",
+    "present_before": false,
+    "sha256_before": null
+  },
+  {
+    "file": "server/lib/buzzardNative/engines/digitalBodySession.js",
+    "present_before": true,
+    "sha256_before": "0c9b509a188638ba6df796facf1156a3cf9070e76716773e73833b199e737b6c"
+  },
+  {
+    "file": "server/lib/buzzardNative/hearing/sttGate.js",
+    "present_before": true,
+    "sha256_before": "e5de2b92409ae16d03923519112e4250d133c26d7c41aa4c24943d4268115a9e"
+  },
+  {
+    "file": "server/lib/buzzardNative/speech/ttsGate.js",
+    "present_before": true,
+    "sha256_before": "a70ce0e798c918c8d559d02c5c06f17ce5ec23229e87e8b517b8e77d037bfeb9"
+  },
+  {
+    "file": "server/lib/buzzardNative/thinking/localProcessLock.js",
+    "present_before": true,
+    "sha256_before": "c83464530a6709075e579a24806e2a2791132841189089cba80c4f38b05de3b3"
+  }
+]

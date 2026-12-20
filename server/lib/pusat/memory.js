@@ -426,4 +426,16 @@ function createMemoryStore(options = {}) {
   };
 }
 
-module.exports = { createMemoryStore, assertIsolatedMemoryPath };
+function memoryHealth() {
+  return {
+    ok: true,
+    persistent: false,
+    backend: "isolated",
+    ephemeral: true,
+    volatileFallback: false,
+    mainCatalogOpened: false,
+    note: "Personal and shared memory stay on an isolated store. The main catalog database is not opened.",
+  };
+}
+
+module.exports = { createMemoryStore, assertIsolatedMemoryPath, memoryHealth };

@@ -101,7 +101,7 @@ describe("Pusat central integrations E1 E2 E3", () => {
     expect(assigned.ok).toBe(true);
     const denied = orch.approvals.decide({ id: assigned.approval.id, approved: true, actorId: "nesrin_hanim" });
     expect(denied.ok).toBe(false);
-    expect(denied.code).toBe("PERMISSION_DENIED");
+    expect(denied.code).toBe("AI_SELF_APPROVAL_DENIED");
     expect(orch.queue.get(assigned.task.id).state).not.toBe("COMPLETED");
     orch.close();
   });
@@ -260,7 +260,7 @@ describe("Pusat central integrations E1 E2 E3", () => {
       needsApproval: true,
       input: { humanApproved: true },
     });
-    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human" });
+    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
     expect(approved.ok).toBe(true);
     const ran = orch.tick({ limit: 1 });
     expect(buyStock().code).toBe("BLOCKED");

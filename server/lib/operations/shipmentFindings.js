@@ -372,6 +372,9 @@ function assertTempDatabasePath(dbPath) {
   if (resolved.startsWith("/var/data")) {
     throw new Error("LIVE_DB_FORBIDDEN");
   }
+  if (resolved.endsWith(`${path.sep}server${path.sep}data${path.sep}buzzard.db`)) {
+    throw new Error("TEMP_DB_REQUIRED");
+  }
   return resolved;
 }
 

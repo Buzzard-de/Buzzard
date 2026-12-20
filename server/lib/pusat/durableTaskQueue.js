@@ -615,12 +615,24 @@ function createDurableTaskQueue({ dbPath }) {
     return { ok: true, task: get(taskId) };
   }
 
-  function decideApproval({ id, approved, actorId }) {
-    const DECIDERS = new Set(["human", "operator"]);
-    if (!DECIDERS.has(actorId)) return { ok: false, code: "PERMISSION_DENIED" };
+  function decideApproval({ id, approved, actorId, humanActorId }) {
+    const { verifyHumanApprover } = require("./approvalIdentity");
+    const preview = getApproval(id);
+    const verified = verifyHumanApprover({
+      actorId,
+      humanActorId,
+      requestedBy: preview?.requested_by,
+    });
+    if (!verified.ok) return verified;
     const run = db.transaction(() => {
       const item = getApproval(id);
       if (!item) return { ok: false, code: "NOT_FOUND" };
+      const again = verifyHumanApprover({
+        actorId,
+        humanActorId,
+        requestedBy: item.requested_by,
+      });
+      if (!again.ok) return again;
       if (item.status !== "WAITING_APPROVAL") return { ok: false, code: "ALREADY_DECIDED" };
       if (Date.parse(item.expires_at) < Date.now()) {
         db.prepare(`UPDATE orch_approvals SET status = 'EXPIRED', decided_at = ? WHERE id = ? AND status = 'WAITING_APPROVAL'`).run(
@@ -645,9 +657,15 @@ function createDurableTaskQueue({ dbPath }) {
       const status = approved ? "APPROVED" : "REJECTED";
       const changed = db.prepare(
         `UPDATE orch_approvals SET status = ?, decided_by = ?, decided_at = ? WHERE id = ? AND status = 'WAITING_APPROVAL'`
-      ).run(status, actorId, new Date().toISOString(), id);
+      ).run(status, verified.humanActorId, new Date().toISOString(), id);
       if (changed.changes !== 1) return { ok: false, code: "ALREADY_DECIDED" };
-      audit(item.task_id, "APPROVAL_DECIDE", { id, approved, actorId });
+      audit(item.task_id, "APPROVAL_DECIDE", {
+        id,
+        approved,
+        actorId: verified.actorId,
+        humanActorId: verified.humanActorId,
+        requestedBy: item.requested_by,
+      });
       if (approved) {
         const payload = get(item.task_id)?.payload || {};
         setPayload(item.task_id, { ...payload, humanApproved: true, approvalId: id });

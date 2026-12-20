@@ -29,6 +29,93 @@ const { check } = require("../buzzardNative/core/permissionEngine");
 
 const SENSITIVE_KEY = /secret|password|token|authorization|cookie|card|iban|cvv/i;
 
+function loadOptionalModule(modulePath) {
+  try {
+    return { ok: true, module: require(modulePath), code: null };
+  } catch (error) {
+    const missing = error && (error.code === "MODULE_NOT_FOUND" || /Cannot find module/.test(String(error.message || "")));
+    return {
+      ok: false,
+      module: null,
+      code: missing ? "SPEECH_MODULE_MISSING" : "SPEECH_MODULE_LOAD_FAILED",
+    };
+  }
+}
+
+function absentSpeechResult(code) {
+  return {
+    ok: false,
+    code: code || "PROVIDER_ABSENT",
+    bytes: 0,
+    wav: null,
+    audio: false,
+    naturalSpeech: false,
+    officialVoiceUsed: false,
+    personalActive: false,
+    modelCreated: false,
+    realPersonalAudio: false,
+    fallback: false,
+    provider: null,
+    requestedProvider: null,
+    modelFile: null,
+    turkishNatural: false,
+    ownVoice: false,
+    personalAsset: "BLOCKED_ASSET",
+    sharedVoice: false,
+    synthetic: false,
+    voiceId: null,
+    sha256: null,
+  };
+}
+
+function speakForAgentSafe(input) {
+  const loaded = loadOptionalModule("../voice/personalVoice");
+  if (!loaded.ok || typeof loaded.module.speakForAgent !== "function") {
+    return absentSpeechResult(loaded.code || "SPEECH_MODULE_MISSING");
+  }
+  try {
+    return loaded.module.speakForAgent(input);
+  } catch {
+    return absentSpeechResult("SPEECH_MODULE_LOAD_FAILED");
+  }
+}
+
+function speakNaturalSafe(input) {
+  const loaded = loadOptionalModule("../voice/naturalSpeech");
+  if (!loaded.ok || typeof loaded.module.speakNatural !== "function") {
+    return absentSpeechResult(loaded.code || "SPEECH_MODULE_MISSING");
+  }
+  try {
+    return loaded.module.speakNatural(input);
+  } catch {
+    return absentSpeechResult("SPEECH_MODULE_LOAD_FAILED");
+  }
+}
+
+function councilAssetsSafe() {
+  const loaded = loadOptionalModule("../voice/naturalSpeech");
+  if (!loaded.ok || typeof loaded.module.councilAssets !== "function") {
+    return { ok: false, code: loaded.code || "SPEECH_MODULE_MISSING", live: false, members: [] };
+  }
+  try {
+    return loaded.module.councilAssets();
+  } catch {
+    return { ok: false, code: "SPEECH_MODULE_LOAD_FAILED", live: false, members: [] };
+  }
+}
+
+function turkishCatalogSafe() {
+  const loaded = loadOptionalModule("../voice/turkishCatalog");
+  if (!loaded.ok || typeof loaded.module.turkishCatalog !== "function") {
+    return { ok: false, code: loaded.code || "SPEECH_MODULE_MISSING", live: false, entries: [], missingPronunciation: "UNKNOWN" };
+  }
+  try {
+    return loaded.module.turkishCatalog();
+  } catch {
+    return { ok: false, code: "SPEECH_MODULE_LOAD_FAILED", live: false, entries: [], missingPronunciation: "UNKNOWN" };
+  }
+}
+
 function redactMemoryValue(value) {
   if (Array.isArray(value)) return value.map(redactMemoryValue);
   if (!value || typeof value !== "object") return value;
@@ -1093,14 +1180,13 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     }
     const spoken = [];
     if (voice) {
-      const { speakForAgent } = require("../voice/personalVoice");
       for (const row of specialists) {
         if (!row.taskId) continue;
         if (!canUse(row.agentId, "speech")) {
           spoken.push({ taskId: row.taskId, agentId: row.agentId, audio: false, written: true, speechGranted: false, provider: "antalia", personalActive: false, modelCreated: false, realPersonalAudio: false });
           continue;
         }
-        const clip = speakForAgent({ agentId: row.agentId, text: row.verifiedSentence, lang: "tr", provider: voiceProvider });
+        const clip = speakForAgentSafe({ agentId: row.agentId, text: row.verifiedSentence, lang: "tr", provider: voiceProvider });
         spoken.push({
           taskId: row.taskId,
           agentId: row.agentId,
@@ -1314,7 +1400,6 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     const spokenRows = speak && Array.isArray(analysis?.rows) ? analysis.rows : [];
     let interrupted = false;
     if (speak) {
-      const { speakNatural } = require("../voice/naturalSpeech");
       const { presentSpeaker } = require("../voice/meshAvatar");
       const { groundedSentence } = require("../buzzardNative/thinking/localLanguageModel");
       let order = 0;
@@ -1346,7 +1431,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
         let spoken;
         let face = null;
         try {
-          spoken = speakNatural({ text, lang: "tr", agentId: report.agentId, turkish: true });
+          spoken = speakNaturalSafe({ text, lang: "tr", agentId: report.agentId, turkish: true });
           face = spoken.ok ? presentSpeaker({ agentId: report.agentId, wav: spoken.wav }) : null;
         } catch (error) {
           spoken = { ok: false, code: "MEMBER_FAILED" };
@@ -1433,8 +1518,8 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
         },
         stockSpeech: staff.reports.some((row) => row.agentId === "stock_ai" && canUse("stock_ai", "speech")),
         spoken: clips,
-        assets: require("../voice/naturalSpeech").councilAssets(),
-        catalog: require("../voice/turkishCatalog").turkishCatalog(),
+        assets: councilAssetsSafe(),
+        catalog: turkishCatalogSafe(),
         interrupted,
         simultaneousSpeech: false,
         naturalSpeech: clips.some((clip) => clip.naturalSpeech === true),
@@ -1492,8 +1577,8 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
       },
       stockSpeech: staff.reports.some((row) => row.agentId === "stock_ai" && canUse("stock_ai", "speech")),
       spoken: clips,
-      assets: require("../voice/naturalSpeech").councilAssets(),
-      catalog: require("../voice/turkishCatalog").turkishCatalog(),
+      assets: councilAssetsSafe(),
+      catalog: turkishCatalogSafe(),
       interrupted,
       simultaneousSpeech: false,
       naturalSpeech: clips.some((clip) => clip.naturalSpeech === true),
@@ -1533,7 +1618,6 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
     const clips = [];
     const remaining = Array.isArray(pauseEvent?.payload?.remaining) ? pauseEvent.payload.remaining : [];
     if (pauseEvent?.payload?.speak === true) {
-      const { speakNatural } = require("../voice/naturalSpeech");
       const { presentSpeaker } = require("../voice/meshAvatar");
       let order = stored.events.filter((row) => row.kind === "voice" || row.kind === "voice_error").length;
       for (const agentId of remaining) {
@@ -1543,7 +1627,7 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
         let spoken;
         let face = null;
         try {
-          spoken = speakNatural({ text, lang: "tr", agentId, turkish: true });
+          spoken = speakNaturalSafe({ text, lang: "tr", agentId, turkish: true });
           face = spoken.ok ? presentSpeaker({ agentId, wav: spoken.wav }) : null;
         } catch (error) {
           spoken = { ok: false, code: "MEMBER_FAILED" };
@@ -1717,8 +1801,20 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
       decide: (row) => {
         const actorId = row?.actorId;
         const councilActor = councilCannotApprove(actorId);
-        if (!actorId || (actorId !== "human" && actorId !== "operator") || councilActor.councilActor) {
-          return { ok: false, code: "PERMISSION_DENIED" };
+        const { verifyHumanApprover } = require("./approvalIdentity");
+        let preview = null;
+        try {
+          preview = approvalCenter.list().find((entry) => entry.id === row.id) || null;
+        } catch (error) {
+          return { ok: false, code: "APPROVAL_DB_BLOCKED", reason: error && error.message ? error.message : "APPROVAL_UNAVAILABLE" };
+        }
+        const verified = verifyHumanApprover({
+          actorId,
+          humanActorId: row?.humanActorId,
+          requestedBy: preview?.requested_by,
+        });
+        if (!verified.ok || councilActor.councilActor) {
+          return { ok: false, code: verified.code || "PERMISSION_DENIED" };
         }
         let item = null;
         try {

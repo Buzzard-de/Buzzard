@@ -1,0 +1,107 @@
+{
+  "final_fix_copied": [
+    {
+      "file": "server/lib/buzzardNative/core/councilSession.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "532353f574de0d806be0a2435399e1c0c5cf08b1",
+      "sha256": "8232fa0ff87b4ba4627eecd08e23107d1ff72dc06809bb6dde321de042bb5744"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/customs/engine.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "2b9e4471df7709a8210c1be4160d45e0b5c8f529",
+      "sha256": "9c45bdba90f9f9f55f5abf665381bfed3c502d5f61a885e147215e3d3f40e3d7"
+    },
+    {
+      "file": "server/lib/commerce/ab27Tax.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "f57f88bad384064b11feb282bd87f37fb2af552c",
+      "sha256": "7c32db552dbf182103e0784adb6205c569f372845e87aa6e0185bc7e7931649d"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/customs/sourceRegistry.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "7c8ff685bc541955cc8d437d63fd638a84809f0f",
+      "sha256": "a5142ba683f4f5e4aaf2d8174944d20adcff76375f3b8b1581afe1ef99af6dac"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/tax/sourceRegistry.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "3262aa5e70587b804340500cac4e6759e84d7bd5",
+      "sha256": "d4d45ebf1895ab5ac9960b17340250ec2848748758183740c0feed51d79a7293"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/councilConfig.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "100bb3dc495c61234a47118eb4c47b3354d6df2f",
+      "sha256": "5ae6e4bfcfae51187891a991fe290c3a8080e4114e27753c31c1b4c959ebcdc7"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/sharedHearing.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "1f6d7e2e42bfb2795e79dabcc5c5e81b305f2582",
+      "sha256": "2f9c65c468acfe0b36881f2eee2eb33e68011c3d3f654621a4fec12c790762e8"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/sharedVision.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "9355e691df3bd6ef9d8e5285b6e9c3ba66d7ee8e",
+      "sha256": "555cc51201ee5cb84f5c2b7fae8f06bfee90bbff97a18a98b781de8b5f4a8838"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/bodyMotion.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "c85b35522d20bac52c8bef4203052b40d9a51596",
+      "sha256": "8a678495fb7e07f6e2f13787c1325987c7f48dfe9db03895b59a24840f83c675"
+    },
+    {
+      "file": "server/lib/buzzardNative/core/audit.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "6ae881a2ca0024257e6679fb5ea8256dd066f086",
+      "sha256": "78417de1f6beef49a08b6add09aafc606ccbb26957ba16860f8e2cc878300c7c"
+    },
+    {
+      "file": "server/lib/privacyRedact.js",
+      "source_ref": "origin/cursor/buzzard-eu27-fiat-engine-4be7",
+      "blob": "fcf7205ae09d928d3ca37c3498a9675f47fba23a",
+      "sha256": "83161e6b0a3418197dc84b09c9382dd566365d71f7817f37ce8e73674cf780d3"
+    },
+    {
+      "file": "server/lib/voice/signaling.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "4925ae9ab7d75a61ca8274a1cc07c096ae0381a7",
+      "sha256": "3d6dcf23be0f0753845a4009f40be22e9c0835495447fa99b67ce9ca2566d7d8"
+    },
+    {
+      "file": "server/lib/voice/voiceReadiness.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "a1f3e62550272dd920b5096178768c5d77693865",
+      "sha256": "620c27b454c1ed146c4638da2c2d62a6c919610955cd1643e8e8c14c17cf8922"
+    },
+    {
+      "file": "server/lib/buzzardNative/speech/voiceMetrics.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "c001a78e9b91b5b81893b994c3e3affd0f0ae58a",
+      "sha256": "6f486c2a141400b799f26ea833bf455b053a441f64b83e73421568ec02ae14db"
+    },
+    {
+      "file": "server/lib/voice/staffMedia.js",
+      "source_ref": "cursor/237-morning-status-c293",
+      "blob": "58f303ab542620750b1a140ffb72290d6fa739ca",
+      "sha256": "d742f060ef71fb77d24a3195838bfbba860488652ce627f02ef9e50678a0e4b5"
+    },
+    {
+      "file": "server/lib/siteContact.js",
+      "source_ref": "workspace-readonly-untracked",
+      "blob": null,
+      "sha256": "1099f7d093e4784a08d6962f77df0a1dfa9a002d43c9ec98fc61ddb013168c28",
+      "reason": "required by previously integrated aiChatService.js; no git blob found; copied read-only from dirty workspace without modifying /workspace"
+    }
+  ],
+  "unresolved": [
+    {
+      "from": "server/lib/aiChatService.js",
+      "spec": "./siteContact"
+    }
+  ]
+}

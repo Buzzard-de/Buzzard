@@ -23,6 +23,9 @@ function assertNotGuardian(dbPath) {
   if (base.startsWith("buzzard_guardian")) {
     throw new Error("GUARDIAN_SQLITE_FORBIDDEN");
   }
+  if (base === "buzzard.db") {
+    throw new Error("PRODUCTION_DB_LOCKED");
+  }
 }
 
 function stableValue(value) {

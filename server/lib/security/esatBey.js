@@ -361,12 +361,21 @@ function watchShareDenied({ fromId, toId, classification } = {}) {
   });
 }
 
-function watchComplianceHold({ code, destination } = {}) {
-  return inspect({
+function watchComplianceHold({ code, destination, origin, product, endUser } = {}) {
+  const completion = require("./esatBeyCompletion");
+  const screened = completion.screenSanctions({ origin, destination, product, endUser });
+  const verdict = inspect({
     type: code || "SANCTIONS_UNCERTAIN",
-    details: { destination, code },
+    details: { destination, code, decision: screened.decision, clear: false },
     actor: "compliance_ai",
   });
+  return {
+    ...verdict,
+    sanctions: screened,
+    decision: screened.decision,
+    clear: false,
+    liveLists: false,
+  };
 }
 
 function recent(limit = 20) {
@@ -454,7 +463,16 @@ function status() {
     holdCount: holds,
     lastEvent: events[0] ? { id: events[0].id, type: events[0].type, severity: events[0].severity } : null,
     note: "Active in-process defense. Not a hosted 24/7 SOC. HMAC, egress, and sales lock stay independent.",
+    salesEnabled: false,
+    stockBuy: "BLOCKED",
+    sanctionsClearWithoutRealList: false,
+    completion: require("./esatBeyCompletion").completionStatus(),
   };
+}
+
+function resetEsatCompletion() {
+  resetEsat();
+  require("./esatBeyCompletion").resetCompletion();
 }
 
 module.exports = {
@@ -478,6 +496,8 @@ module.exports = {
   recent,
   status,
   resetEsat,
+  resetEsatCompletion,
   SECRET_HINTS,
   HOOKS,
+  ...require("./esatBeyCompletion"),
 };

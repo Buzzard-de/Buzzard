@@ -79,6 +79,11 @@ export function calculateDisplayPrice(
     formatted: formatCurrencyIntl(grossPrice, currency, locale),
     formattedNet: formatCurrencyIntl(netPrice, currency, locale),
     formattedVat: formatCurrencyIntl(vatAmount, currency, locale),
+    vatRate,
+    vatVerified: vatContext.vatVerified === true,
+    chargeable: false,
+    live: false,
+    dryRun: true,
   };
 }
 

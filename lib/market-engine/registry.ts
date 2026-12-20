@@ -1,8 +1,17 @@
 import countriesData from "@/data/global/global_countries_35.json";
-import marketOverlay from "@/data/global/market_country_overlay.json";
 import engineExtensions from "@/data/global/market_engine_extensions.json";
 import { getCountryConfig, REQUIRED_MARKET_COUNT } from "@/lib/i18n/international/config";
 import type { GlobalCountryEntry, LocaleVariant } from "@/lib/i18n/international/types";
+import {
+  EGYPT_COUNTRY_CODE,
+  EU27_COUNTRY_CODES,
+  EU_COUNTRY_CODES,
+  GCC_COUNTRY_CODES,
+  isEgyptCountry,
+  isEuCountry as isEuCountryCode,
+  isGccCountry,
+  normalizeCountryCode,
+} from "./regions";
 import type {
   MarketConfig,
   MarketFeatureFlags,
@@ -10,12 +19,7 @@ import type {
   MarketplaceCapability,
   VatRules,
 } from "./types";
-
-type OverlayEntry = {
-  taxRate: number;
-  taxModel: string;
-  rtl: boolean;
-};
+import { resolveLocalVat } from "./vatCatalog";
 
 const extensions = engineExtensions as {
   shippingRegions: Record<string, string>;
@@ -32,14 +36,10 @@ const extensions = engineExtensions as {
   shippingCapabilities: string[];
 };
 
-const overlayByCode = marketOverlay as Record<string, OverlayEntry>;
 const DEFAULT_COUNTRY = "DE";
 
 /** EU member states among Buzzard's 35 markets. */
-export const EU_COUNTRY_CODES = new Set([
-  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
-  "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
-]);
+export { EU_COUNTRY_CODES, EU27_COUNTRY_CODES, GCC_COUNTRY_CODES, EGYPT_COUNTRY_CODE };
 
 const marketByCode = new Map<string, MarketConfig>();
 
@@ -55,11 +55,16 @@ function resolveMarketStatus(country: GlobalCountryEntry): MarketStatus {
 }
 
 function buildVatRules(countryCode: string): VatRules {
-  const overlay = overlayByCode[countryCode];
+  const resolved = resolveLocalVat(countryCode);
   return {
-    standardRate: overlay?.taxRate ?? 0.2,
+    standardRate: resolved.overlayRate ?? resolved.vatRate ?? 0,
     pricesIncludeVat: true,
-    taxModel: overlay?.taxModel ?? "VAT",
+    taxModel: resolved.taxModel,
+    vatVerified: false,
+    chargeable: false,
+    rateKnown: resolved.rateKnown,
+    sourceConflict: resolved.sourceConflict,
+    source: resolved.source,
   };
 }
 
@@ -131,8 +136,7 @@ export function listMarkets(): MarketConfig[] {
 
 export function getMarket(countryCode: string): MarketConfig | undefined {
   ensureRegistryBuilt();
-  const code = String(countryCode || "").toUpperCase();
-  return marketByCode.get(code);
+  return marketByCode.get(normalizeCountryCode(countryCode));
 }
 
 export function getDefaultMarket(): MarketConfig {
@@ -140,7 +144,27 @@ export function getDefaultMarket(): MarketConfig {
 }
 
 export function isEuCountry(countryCode: string): boolean {
-  return EU_COUNTRY_CODES.has(String(countryCode).toUpperCase());
+  return isEuCountryCode(countryCode);
+}
+
+export function listEuMarkets(): MarketConfig[] {
+  return EU27_COUNTRY_CODES.map((code) => getMarket(code)).filter((m): m is MarketConfig => Boolean(m));
+}
+
+export function listGccMarkets(): MarketConfig[] {
+  return GCC_COUNTRY_CODES.map((code) => getMarket(code)).filter((m): m is MarketConfig => Boolean(m));
+}
+
+export function getEgyptMarket(): MarketConfig | undefined {
+  return getMarket(EGYPT_COUNTRY_CODE);
+}
+
+export function isGccMarket(countryCode: string): boolean {
+  return isGccCountry(countryCode) && Boolean(getMarket(countryCode));
+}
+
+export function isEgyptMarket(countryCode: string): boolean {
+  return isEgyptCountry(countryCode) && Boolean(getMarket(countryCode));
 }
 
 export function getMarketLanguages(countryCode: string): string[] {
@@ -157,7 +181,19 @@ export function getMarketCurrency(countryCode: string): { code: string; symbol: 
 }
 
 export function getMarketVat(countryCode: string): VatRules {
-  return getMarket(countryCode)?.vat ?? { standardRate: 0.2, pricesIncludeVat: true, taxModel: "VAT" };
+  const market = getMarket(countryCode);
+  if (market) return market.vat;
+  const resolved = resolveLocalVat(countryCode);
+  return {
+    standardRate: resolved.overlayRate ?? resolved.vatRate ?? 0,
+    pricesIncludeVat: true,
+    taxModel: resolved.taxModel,
+    vatVerified: false,
+    chargeable: false,
+    rateKnown: resolved.rateKnown,
+    sourceConflict: resolved.sourceConflict,
+    source: resolved.source,
+  };
 }
 
 export function getMarketShippingRegion(countryCode: string): string {

@@ -16,10 +16,12 @@ const TRACKING_PATTERN = /^[A-Z0-9][A-Z0-9-]{7,31}$/;
 function safetyFlags() {
   return {
     live: false,
+    dryRun: true,
     liveShipment: false,
     shipmentCreated: false,
     labelPurchased: false,
     moneyMoved: false,
+    realMoneyMovement: false,
     externalNetworkCalled: false,
     productionDatabaseAccessed: false,
   };
@@ -275,9 +277,14 @@ function createShipment(req = {}) {
 }
 
 function createLabel(req = {}) {
-  return fail("HUMAN_GATE_REQUIRED", {
+  return fail("REAL_LABEL_REFUSED", {
     carrier: req.carrier || "DHL",
     humanApprovedAccepted: false,
+    labelPurchased: false,
+    labelUrl: null,
+    dryRun: true,
+    realMoneyMovement: false,
+    note: "Real shipping labels are refused. labelPurchased stays false.",
   });
 }
 
@@ -369,8 +376,22 @@ function simulateTrack({ status = "IN_TRANSIT", carrier = "DHL", trackingNumber,
   };
 }
 
-function track() {
-  return fail("NOT_LIVE", { events: [] });
+function track(req = {}) {
+  const carrierOperations = require("./carrierOperations");
+  const carrier = String(req.carrier || req.carrierId || "dhl");
+  if (req.trackingNumber) {
+    return carrierOperations.track({
+      carrierId: carrier,
+      trackingNumber: req.trackingNumber,
+    });
+  }
+  return fail("EXTERNAL_ACCESS_REQUIRED", {
+    events: [],
+    dryRun: true,
+    realMoneyMovement: false,
+    liveTracking: false,
+    note: "Live carrier tracking is not called. Missing credentials stay EXTERNAL_ACCESS_REQUIRED.",
+  });
 }
 
 function getAdapter(id) {

@@ -6,8 +6,19 @@
 
 const { PAYMENT_STATE, PROVIDER_OPERATIONAL_STATUS } = require("../../software/secureCommerceConstants");
 const { moneyCents } = require("../../software/secureIds");
+const paymentStatus = require("./paymentStatus");
 
 const PROVIDER = "paypal";
+
+function dryRunFields(extra = {}) {
+  return {
+    live: false,
+    dryRun: true,
+    realMoneyMovement: false,
+    networkCalled: false,
+    ...extra,
+  };
+}
 
 function liveFinancialActionsAllowed() {
   return process.env.BUZZARD_SALES_ENABLED === "1" && process.env.BUZZARD_LIVE_PAYMENTS === "1";
@@ -36,7 +47,7 @@ function operationalStatus({ mockTestsPassed = false } = {}) {
   if (blocked && credentialsPresent() && !mockTestsPassed) status = PROVIDER_OPERATIONAL_STATUS.BLOCKED;
   if (mockTestsPassed && !credentialsPresent()) status = PROVIDER_OPERATIONAL_STATUS.TESTED_WITH_MOCKS;
 
-  return {
+  return dryRunFields({
     provider: PROVIDER,
     codeImplemented: true,
     status,
@@ -50,8 +61,11 @@ function operationalStatus({ mockTestsPassed = false } = {}) {
     paypalEnv: liveEnv ? "live" : "sandbox",
     autoSwitchToLive: false,
     realMoneyMovement: false,
+    externalAccessRequired: !credentialsPresent(),
+    code: !credentialsPresent() ? "EXTERNAL_ACCESS_REQUIRED" : "LIVE_HTTP_BLOCKED",
     reason: blocked ? "LIVE_HTTP_BLOCKED" : credentialsPresent() ? null : "NOT_CONFIGURED",
-  };
+    ok: true,
+  });
 }
 
 function header(headers, name) {
@@ -101,13 +115,15 @@ async function verifyWebhook({ rawBody, headers = {}, webhookId, verifyFn } = {}
   }
 
   if (!credentialsPresent() || !webhookIdPresent()) {
-    return {
+    return dryRunFields({
       ok: false,
       accepted: false,
       reason: "NOT_CONFIGURED",
+      code: "EXTERNAL_ACCESS_REQUIRED",
+      externalAccessRequired: true,
       status: PROVIDER_OPERATIONAL_STATUS.NOT_CONFIGURED,
       shipmentAuthorized: false,
-    };
+    });
   }
 
   if (!liveFinancialActionsAllowed()) {
@@ -217,24 +233,42 @@ function normalizeProviderStatus(event = {}) {
 async function createOrder(input = {}, deps = {}) {
   if (input.clientAmount != null && input.expectedAmount != null) {
     if (moneyCents(input.clientAmount) !== moneyCents(input.expectedAmount)) {
-      return { ok: false, reason: "AMOUNT_TAMPERING", shipmentAuthorized: false, realMoneyMovement: false };
+      return dryRunFields({ ok: false, reason: "AMOUNT_TAMPERING", code: "AMOUNT_TAMPERING", shipmentAuthorized: false, realMoneyMovement: false });
     }
   }
   if (input.clientCurrency && String(input.clientCurrency).toUpperCase() !== String(input.expectedCurrency || input.currency || "EUR").toUpperCase()) {
-    return { ok: false, reason: "CURRENCY_TAMPERING", shipmentAuthorized: false, realMoneyMovement: false };
+    return dryRunFields({ ok: false, reason: "CURRENCY_TAMPERING", code: "CURRENCY_TAMPERING", shipmentAuthorized: false, realMoneyMovement: false });
   }
 
   if (!deps.client) {
     const status = operationalStatus();
-    return {
-      ok: true,
+    const amount = input.expectedAmount ?? input.amount;
+    const recorded =
+      amount != null
+        ? paymentStatus.recordDryRunPayment({
+            orderId: input.orderId || `paypal-${Date.now()}`,
+            provider: PROVIDER,
+            amount,
+            currency: input.expectedCurrency || input.currency || "EUR",
+            idempotencyKey: input.idempotencyKey,
+            state: "PAYMENT_REQUIRES_CUSTOMER_ACTION",
+          })
+        : { ok: true, payment: null };
+    return dryRunFields({
+      ok: recorded.ok !== false,
       executed: false,
+      captured: false,
+      paid: false,
       approvalUrl: null,
       realMoneyMovement: false,
       shipmentAuthorized: false,
+      payment: recorded.payment || null,
       status: status.notConfigured ? PROVIDER_OPERATIONAL_STATUS.NOT_CONFIGURED : PROVIDER_OPERATIONAL_STATUS.BLOCKED,
+      code: status.notConfigured ? "EXTERNAL_ACCESS_REQUIRED" : "LIVE_HTTP_BLOCKED",
+      externalAccessRequired: status.notConfigured === true,
       reason: status.notConfigured ? "NOT_CONFIGURED" : "LIVE_HTTP_BLOCKED",
-    };
+      note: "PayPal order is a local dry-run. Provider HTTP is not called.",
+    });
   }
 
   try {
@@ -245,16 +279,19 @@ async function createOrder(input = {}, deps = {}) {
       idempotencyKey: input.idempotencyKey,
     });
     const approvalUrl = (order.links || []).find((link) => link.rel === "approve")?.href || order.approvalUrl || null;
-    return {
+    return dryRunFields({
       ok: true,
       executed: false,
       mock: true,
+      captured: false,
+      paid: false,
       realMoneyMovement: false,
       approvalUrl,
       providerPaymentId: order.id,
       paypalStatus: order.status || "CREATED",
       requiresCustomerAction: true,
-    };
+      note: "Approval redirect is never treated as capture.",
+    });
   } catch (err) {
     if (err && err.code === "TIMEOUT") {
       return {
@@ -278,7 +315,27 @@ async function createOrder(input = {}, deps = {}) {
 
 async function retrievePayment(providerPaymentId, deps = {}) {
   if (!deps.client) {
-    return { ok: false, reason: "NOT_CONFIGURED", authoritative: false, shipmentAuthorized: false };
+    if (!credentialsPresent()) {
+      return dryRunFields({
+        ok: false,
+        reason: "NOT_CONFIGURED",
+        code: "EXTERNAL_ACCESS_REQUIRED",
+        externalAccessRequired: true,
+        authoritative: false,
+        shipmentAuthorized: false,
+        captured: false,
+        paid: false,
+      });
+    }
+    return dryRunFields({
+      ok: false,
+      reason: "LIVE_HTTP_BLOCKED",
+      code: "LIVE_HTTP_BLOCKED",
+      authoritative: false,
+      shipmentAuthorized: false,
+      captured: false,
+      paid: false,
+    });
   }
   try {
     const remote = await deps.client.retrieveOrder(providerPaymentId);
@@ -301,20 +358,50 @@ async function retrievePayment(providerPaymentId, deps = {}) {
   }
 }
 
-function captureOrder() {
-  return { ok: false, executed: false, status: PROVIDER_OPERATIONAL_STATUS.NOT_IMPLEMENTED, reason: "NOT_IMPLEMENTED" };
+function captureOrder(input = {}) {
+  return dryRunFields({
+    ok: false,
+    executed: false,
+    captured: false,
+    paid: false,
+    status: PROVIDER_OPERATIONAL_STATUS.BLOCKED,
+    code: "CAPTURE_BLOCKED",
+    reason: "CAPTURE_BLOCKED",
+    paymentId: input.paymentId || null,
+    note: "PayPal capture stays blocked. Approval is not capture.",
+  });
 }
 
 function recordRefundStatus() {
-  return { ok: true, executed: false, realRefund: false, reason: "REFUND_RECORD_ONLY" };
+  return dryRunFields({ ok: true, executed: false, realRefund: false, reason: "REFUND_RECORD_ONLY" });
 }
 
 function recordDisputeStatus() {
-  return { ok: true, executed: false, realChargebackAction: false, reason: "DISPUTE_RECORD_ONLY" };
+  return dryRunFields({ ok: true, executed: false, realChargebackAction: false, reason: "DISPUTE_RECORD_ONLY" });
 }
 
-function refund() {
-  return { ok: false, executed: false, status: PROVIDER_OPERATIONAL_STATUS.NOT_IMPLEMENTED, reason: "NOT_IMPLEMENTED" };
+function refund(input = {}) {
+  return dryRunFields({
+    ok: false,
+    executed: false,
+    realRefund: false,
+    status: PROVIDER_OPERATIONAL_STATUS.BLOCKED,
+    code: "REFUND_BLOCKED",
+    reason: "REFUND_BLOCKED",
+    paymentId: input.paymentId || null,
+  });
+}
+
+function getLocalStatus(input = {}) {
+  return paymentStatus.getPaymentStatus(input);
+}
+
+function retrieveLiveStatus(input = {}) {
+  return paymentStatus.retrieveProviderStatus({
+    ...input,
+    provider: PROVIDER,
+    credentialsPresent: credentialsPresent(),
+  });
 }
 
 module.exports = {
@@ -330,4 +417,7 @@ module.exports = {
   recordDisputeStatus,
   refund,
   liveFinancialActionsAllowed,
+  credentialsPresent,
+  getLocalStatus,
+  retrieveLiveStatus,
 };

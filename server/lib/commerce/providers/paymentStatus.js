@@ -1,10 +1,12 @@
 /**
- * In-memory dry-run payment status. No catalog database. No money movement.
- * Client or browser status is never payment proof.
+ * Dry-run payment status with isolated SQLite persistence.
+ * Client or browser status is never payment proof. No money movement.
  */
 
 const crypto = require("crypto");
 const { envelope, fail, externalAccessRequired } = require("./contractEnvelope");
+const isolated = require("./paylogIsolatedStore");
+const paymentAudit = require("./paymentAudit");
 
 const PAYMENT_STATES = Object.freeze([
   "PAYMENT_PENDING",
@@ -22,6 +24,58 @@ const store = new Map();
 
 function newId(prefix) {
   return `${prefix}_${crypto.randomBytes(6).toString("hex")}`;
+}
+
+function rowFromSql(sqlRow) {
+  if (!sqlRow) return null;
+  return {
+    paymentId: sqlRow.payment_id,
+    orderId: sqlRow.order_id,
+    provider: sqlRow.provider,
+    state: sqlRow.state,
+    amount: sqlRow.amount,
+    currency: sqlRow.currency,
+    providerPaymentId: sqlRow.provider_payment_id,
+    idempotencyKey: sqlRow.idempotency_key,
+    lastReason: sqlRow.last_reason,
+    createdAt: sqlRow.created_at,
+  };
+}
+
+function persist(row) {
+  isolated
+    .getDb()
+    .prepare(
+      `INSERT INTO payments (
+         payment_id, order_id, provider, state, amount, currency,
+         provider_payment_id, idempotency_key, last_reason, created_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(payment_id) DO UPDATE SET
+         state = excluded.state,
+         last_reason = excluded.last_reason,
+         provider_payment_id = excluded.provider_payment_id`
+    )
+    .run(
+      row.paymentId,
+      row.orderId,
+      row.provider,
+      row.state,
+      row.amount,
+      row.currency,
+      row.providerPaymentId,
+      row.idempotencyKey,
+      row.lastReason || null,
+      row.createdAt
+    );
+}
+
+function hydrate() {
+  store.clear();
+  const rows = isolated.getDb().prepare(`SELECT * FROM payments`).all();
+  for (const sqlRow of rows) {
+    const row = rowFromSql(sqlRow);
+    store.set(row.paymentId, row);
+  }
 }
 
 function publicPayment(row) {
@@ -45,9 +99,11 @@ function publicPayment(row) {
 
 function resetStore() {
   store.clear();
+  isolated.getDb().prepare(`DELETE FROM payments`).run();
 }
 
 function recordDryRunPayment(input = {}) {
+  hydrate();
   const orderId = String(input.orderId || "").trim();
   const provider = String(input.provider || "").trim().toLowerCase();
   const amount = Number(input.amount);
@@ -66,6 +122,7 @@ function recordDryRunPayment(input = {}) {
           payment: publicPayment(row),
           captured: false,
           paid: false,
+          persisted: true,
         });
       }
     }
@@ -84,16 +141,28 @@ function recordDryRunPayment(input = {}) {
     createdAt: new Date().toISOString(),
   };
   store.set(paymentId, row);
+  persist(row);
+  paymentAudit.record("payment.recorded", {
+    paymentId,
+    orderId,
+    provider,
+    amount,
+    currency,
+    state: row.state,
+  });
   return envelope({
     ok: true,
     duplicate: false,
     payment: publicPayment(row),
     captured: false,
     paid: false,
+    persisted: true,
+    storePath: isolated.currentPath(),
   });
 }
 
 function getPaymentStatus(input = {}) {
+  hydrate();
   const paymentId = String(input.paymentId || "").trim();
   const orderId = String(input.orderId || "").trim();
   let row = paymentId ? store.get(paymentId) : null;
@@ -110,23 +179,34 @@ function getPaymentStatus(input = {}) {
     captured: false,
     paid: false,
     authoritative: false,
+    persisted: true,
+    storePath: isolated.currentPath(),
     note: "Local dry-run status only. Provider HTTP is not used.",
   });
 }
 
 function applyLocalState(paymentId, state, reason) {
+  hydrate();
   const row = store.get(String(paymentId || ""));
   if (!row) return fail("PAYMENT_NOT_FOUND");
   if (!PAYMENT_STATES.includes(state)) return fail("STATE_INVALID", { state });
   row.state = state;
   row.lastReason = reason || null;
   store.set(row.paymentId, row);
+  persist(row);
+  paymentAudit.record("payment.state", {
+    paymentId: row.paymentId,
+    orderId: row.orderId,
+    state,
+    reason: reason || null,
+  });
   return envelope({
     ok: true,
     payment: publicPayment(row),
     captured: false,
     paid: false,
     reason: reason || null,
+    persisted: true,
   });
 }
 
@@ -164,10 +244,13 @@ function retrieveProviderStatus(input = {}) {
 }
 
 function snapshot() {
+  hydrate();
   return envelope({
     ok: true,
     count: store.size,
     payments: [...store.values()].map(publicPayment),
+    persisted: true,
+    storePath: isolated.currentPath(),
   });
 }
 

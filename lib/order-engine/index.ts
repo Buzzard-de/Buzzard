@@ -115,3 +115,37 @@ export {
   TEST_CUSTOMER_B,
   DEFAULT_SHIPPING_ADDRESS,
 } from "./test-fixtures";
+export {
+  attachOrderPersistence,
+  detachOrderPersistence,
+  hydrateOrderPersistence,
+  isOrderPersistenceAttached,
+  getOrderPersistencePath,
+  getOrderPersistenceStatus,
+  resetOrderPersistenceTables,
+  flushOrderPersistence,
+  DEFAULT_ORDER_STORE_PATH,
+} from "./persistence";
+export {
+  inspectInventoryReservations,
+  inspectPaymentDryRunStatus,
+  inspectSupplierCredit,
+  inspectOrderEngineLinks,
+  snapshotOrderReservations,
+  recordSupplierCreditForRefund,
+} from "./engineLinks";
+export {
+  bridgeCheckout,
+  refuseCommercialCheckout,
+  commercialCheckoutBlock,
+  checkoutBridgeStatus,
+} from "./checkoutBridge";
+export {
+  structuredOrderError,
+  httpStatusForOrderError,
+  ORDER_ERROR_CODES,
+} from "./errors";
+export {
+  bootstrapFinalWaveOrderRuntime,
+  handleFinalWaveOrderRequest,
+} from "./httpRuntime";

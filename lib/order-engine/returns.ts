@@ -12,6 +12,24 @@ import type {
 } from "./types";
 
 const returnRegistry = new Map<string, OrderReturnCase>();
+let returnPersistHook: ((returnCase: OrderReturnCase) => void) | null = null;
+
+export function setReturnPersistHook(hook: ((returnCase: OrderReturnCase) => void) | null): void {
+  returnPersistHook = hook;
+}
+
+export function restoreReturnCase(returnCase: OrderReturnCase): void {
+  returnRegistry.set(returnCase.returnId, returnCase);
+}
+
+export function listAllReturnCases(): OrderReturnCase[] {
+  return [...returnRegistry.values()];
+}
+
+function persistReturnCase(returnCase: OrderReturnCase): void {
+  returnRegistry.set(returnCase.returnId, returnCase);
+  returnPersistHook?.(returnCase);
+}
 
 /** Default return/refund foundation — extension point for future Returns Engine. */
 export function createReturnRefundFoundation(): ReturnRefundFoundation {
@@ -61,7 +79,7 @@ export function getReturnCaseForOrder(orderId: string): OrderReturnCase | undefi
 }
 
 function persistReturn(order: BuzzardOrder, next: OrderReturnCase, orderStatus = order.status): BuzzardOrder {
-  returnRegistry.set(next.returnId, next);
+  persistReturnCase(next);
   return saveOrder({
     ...order,
     status: orderStatus,
@@ -210,7 +228,7 @@ export function rejectReturn(input: {
     status: "REJECTED",
     updatedAt: new Date().toISOString(),
   };
-  returnRegistry.set(next.returnId, next);
+  persistReturnCase(next);
 
   let orderStatus = loaded.order.status;
   if (canTransitionOrderStatus(loaded.order.status, restoreStatus)) {

@@ -116,7 +116,13 @@ export type OrderErrorCode =
   | "INVALID_TRANSITION"
   | "RETURN_NOT_ALLOWED"
   | "REFUND_NOT_ALLOWED"
-  | "REFUND_AMOUNT_INVALID";
+  | "REFUND_AMOUNT_INVALID"
+  | "CHECKOUT_BLOCKED"
+  | "PERSISTENCE_FAILED"
+  | "PROTECTED_PATH_REFUSED"
+  | "ISOLATED_PATH_REQUIRED"
+  | "ENGINE_LINK_FAILED"
+  | "ENGINE_UNAVAILABLE";
 
 export interface AddressSnapshot {
   recipientName: string;

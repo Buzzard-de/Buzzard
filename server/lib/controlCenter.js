@@ -312,16 +312,22 @@ function listAiTasks(filters = {}) {
   return db.prepare(sql).all(...params).map(mapTaskRow);
 }
 
+function isAiActor(actorType) {
+  return actorType === "ai" || (typeof actorType === "string" && (actorType.startsWith("ai_") || actorType.startsWith("ai-")));
+}
+
 function updateTaskStatus(id, status, { error, result, actorType } = {}) {
   const existing = db.prepare("SELECT * FROM core_ai_tasks WHERE id = ?").get(id);
   if (!existing) return null;
 
   if (
-    actorType === "ai" &&
+    isAiActor(actorType) &&
     existing.status === TASK_STATUS.WAITING_APPROVAL &&
-    status !== TASK_STATUS.CANCELLED
+    status !== TASK_STATUS.WAITING_APPROVAL
   ) {
-    throw new Error("Approval required before execution");
+    const errorApproval = new Error("Approval required before execution");
+    errorApproval.code = "APPROVAL_REQUIRED";
+    throw errorApproval;
   }
 
   if (
@@ -404,7 +410,18 @@ function listApprovals(status) {
   return db.prepare(sql).all(...params).map((row) => getApproval(row.id));
 }
 
-function decideApproval(id, decision, decidedBy) {
+function decideApproval(id, decision, decidedBy, options = {}) {
+  const actorType = options.actorType || "human";
+  if (isAiActor(actorType)) {
+    const error = new Error("AI cannot approve");
+    error.code = "AI_SELF_APPROVAL_DENIED";
+    throw error;
+  }
+  if (!decidedBy) {
+    const error = new Error("Human approver required");
+    error.code = "HUMAN_APPROVER_REQUIRED";
+    throw error;
+  }
   const status = decision === "approve" ? "APPROVED" : "REJECTED";
   db.prepare(`
     UPDATE core_approvals SET status = ?, decided_by = ?, decided_at = CURRENT_TIMESTAMP WHERE id = ?

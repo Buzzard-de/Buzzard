@@ -3,12 +3,18 @@ import { SUPPORTED_LOCALES, type BuzzardLocale } from "./types";
 export const STORAGE_KEY = "buzzard_locale";
 export const MANUAL_OVERRIDE_KEY = "buzzard_locale_manual";
 
+export function languageCodeFromTag(tag: string): string {
+  const code = tag.toLowerCase().split("-")[0];
+  if (code === "nb" || code === "nn") return "no";
+  return code;
+}
+
 export function detectBrowserLocale(): BuzzardLocale {
   if (typeof navigator === "undefined") return "de";
 
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
   for (const tag of languages) {
-    const code = tag.slice(0, 2).toLowerCase();
+    const code = languageCodeFromTag(tag);
     if (SUPPORTED_LOCALES.includes(code as BuzzardLocale)) {
       return code as BuzzardLocale;
     }
@@ -44,11 +50,13 @@ export function detectLocale(): BuzzardLocale {
   return readStoredLocale() ?? detectBrowserLocale();
 }
 
-export function persistLocale(locale: BuzzardLocale, manual = false): void {
+export function persistLocale(locale: BuzzardLocale, manual?: boolean): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(STORAGE_KEY, locale);
-    localStorage.setItem(MANUAL_OVERRIDE_KEY, manual ? "1" : "0");
+    if (manual !== undefined) {
+      localStorage.setItem(MANUAL_OVERRIDE_KEY, manual ? "1" : "0");
+    }
     document.cookie = `${STORAGE_KEY}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
   } catch {
     /* ignore */

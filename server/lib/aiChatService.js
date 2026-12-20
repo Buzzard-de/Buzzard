@@ -55,8 +55,18 @@ function salesEnabled() {
   return process.env.BUZZARD_SALES_ENABLED === "1";
 }
 
+const UI_LOCALES = new Set([
+  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "hr", "hu", "it",
+  "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
+]);
+const extraChat = require("./ai-chat-locale-responses.json");
+
 function resolveLocale(locale) {
-  return ["de", "en", "tr", "ar"].includes(locale) ? locale : "de";
+  return UI_LOCALES.has(locale) ? locale : "de";
+}
+
+function chatText(group, locale) {
+  return RESPONSES[group][locale] || extraChat[locale]?.[group] || "";
 }
 
 function readOrders() {
@@ -108,7 +118,7 @@ function formatOrderStatus(order, locale) {
     tr: { paid: "Ödendi", processing: "İşleniyor", shipped: "Kargoda", shipped_alt: "Gönderildi", delivered: "Teslim edildi" },
     ar: { paid: "مدفوع", processing: "قيد المعالجة", shipped: "تم الشحن", delivered: "تم التسليم" },
   };
-  const labels = statusMap[locale] || statusMap.de;
+  const labels = statusMap[locale] || extraChat[locale]?.status || statusMap.en;
   const status = order.status || "paid";
   const label = labels[status] || status;
   let text = `${order.orderNumber}: ${label}`;
@@ -169,13 +179,13 @@ function handleMessage(input) {
 
   switch (intent) {
     case "greeting":
-      reply = RESPONSES.greeting[locale];
+      reply = chatText("greeting", locale);
       break;
     case "shipping":
-      reply = RESPONSES.shipping[locale];
+      reply = chatText("shipping", locale);
       break;
     case "returns":
-      reply = RESPONSES.returns[locale];
+      reply = chatText("returns", locale);
       break;
     case "order": {
       const { orderNumber, email } = extractOrderQuery(userMessage);
@@ -185,7 +195,7 @@ function handleMessage(input) {
         if (order) {
           reply = formatOrderStatus(order, locale);
         } else {
-          reply = RESPONSES.orderNotFound[locale];
+          reply = chatText("orderNotFound", locale);
           escalate = true;
         }
       } else {
@@ -196,7 +206,7 @@ function handleMessage(input) {
               ? "Lütfen sipariş numaranızı ve sipariş e-postasını belirtin."
               : locale === "ar"
                 ? "يرجى ذكر رقم الطلب والبريد الإلكتروني للطلب."
-                : "Please provide your order number and the email used for the order.";
+                : chatText("orderPrompt", locale) || "Please provide your order number and the email used for the order.";
       }
       break;
     }
@@ -207,30 +217,31 @@ function handleMessage(input) {
         const list = salesEnabled()
           ? products.map((p) => `${p.name} (${p.price?.toFixed(2)} €)`).join("; ")
           : products.map((p) => p.name).join("; ");
-        reply =
+        const intro =
           locale === "de"
-            ? `Hier sind passende Produkte aus unserem Katalog: ${list}`
+            ? "Hier sind passende Produkte aus unserem Katalog"
             : locale === "tr"
-              ? `Katalogumuzdan eşleşen ürünler: ${list}`
+              ? "Katalogumuzdan eşleşen ürünler"
               : locale === "ar"
-                ? `منتجات مطابقة من كatalogنا: ${list}`
-                : `Matching products from our catalog: ${list}`;
+                ? "منتجات مطابقة من كatalogنا"
+                : chatText("productIntro", locale) || "Matching products from our catalog";
+        reply = `${intro}: ${list}`;
       } else {
-        reply = RESPONSES.escalation[locale];
+        reply = chatText("escalation", locale);
         escalate = true;
       }
       break;
     }
     case "escalation":
-      reply = RESPONSES.escalation[locale];
+      reply = chatText("escalation", locale);
       escalate = true;
       break;
     default:
-      reply = RESPONSES.escalation[locale];
+      reply = chatText("escalation", locale);
       escalate = true;
   }
 
-  reply += `\n\n(${RESPONSES.aiDisclaimer[locale]})`;
+  reply += `\n\n(${chatText("aiDisclaimer", locale)})`;
   session.messages.push({ role: "assistant", content: reply, at: new Date().toISOString(), intent, escalate });
   session.updatedAt = new Date().toISOString();
   saveSession(session);

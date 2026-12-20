@@ -291,4 +291,5 @@ module.exports = {
   listJobs,
   getAiCenterOverview,
   getAiCenterStatus,
+  aiAdapter,
 };

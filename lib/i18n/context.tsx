@@ -55,6 +55,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       if (!getAccountToken()) return;
       fetchAccountMe()
         .then((me) => {
+          if (hasManualLocaleOverride()) return;
           const lang = me.preferences?.language as BuzzardLocale | undefined;
           if (lang && SUPPORTED_LOCALES.includes(lang)) {
             setLocaleState(lang);
@@ -75,6 +76,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((next: BuzzardLocale, manual = true) => {
     setLocaleState(next);
     persistLocale(next, manual);
+    document.documentElement.lang = next;
+    document.documentElement.dir = isRtlLocale(next) ? "rtl" : "ltr";
     if (manual) syncAccountLanguage(next);
   }, []);
 

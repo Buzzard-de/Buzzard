@@ -4,7 +4,7 @@ import { categoryLabelsEn } from "./translations/en.generated";
 import { categoryLabelsTr } from "./translations/tr.generated";
 import { categoryLabelsAr } from "./translations/ar.generated";
 
-const categoryLabels: Record<BuzzardLocale, Record<string, string>> = {
+const categoryLabels: Partial<Record<BuzzardLocale, Record<string, string>>> = {
   de: categoryLabelsDe,
   en: categoryLabelsEn,
   tr: categoryLabelsTr,
@@ -15,7 +15,7 @@ export function getCategoryLabel(
   category: { id: string; name: string },
   locale: BuzzardLocale = "de"
 ): string {
-  return categoryLabels[locale]?.[category.id] ?? category.id;
+  return categoryLabels[locale]?.[category.id] ?? category.name ?? "";
 }
 
 export function localeUpper(label: string, locale: BuzzardLocale): string {

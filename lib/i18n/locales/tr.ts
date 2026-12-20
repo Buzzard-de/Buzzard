@@ -838,4 +838,9 @@ export const catalog: TranslationTree = {
       disclaimer: "Ben bir yapay zeka asistanıyım ve yalnızca doğrulanmış mağaza verilerini paylaşırım.",
     },
   },
+  storefrontBanner: {
+    strong: "Katalog modu:",
+    body: "Bazı özellikler (değerlendirmeler, hesap eşitleme) arka uç çevrimiçi olduğunda açılır. Ürünler ve gezinme çalışmaya devam eder.",
+    dismiss: "Bildirimi kapat",
+  },
 };

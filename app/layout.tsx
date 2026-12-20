@@ -6,7 +6,9 @@ import Navbar from "@/components/Navbar";
 import TopUtilityBar from "@/components/TopUtilityBar";
 import ShopProviders from "@/components/ShopProviders";
 import SkipLink from "@/components/SkipLink";
+import { isAiChatEnabled } from "@/lib/api/config";
 import { SECURITY_HEADERS } from "@/lib/security";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/types";
 import { marketingConfig } from "@/lib/marketing/config";
 import { SEO_DEFAULTS, SITE_URL } from "@/lib/seo/config";
 import "@/styles/globals.css";
@@ -16,7 +18,7 @@ import "@/styles/rtl.css";
 import "@/styles/storefront-responsive.css";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
   variable: "--font-inter",
 });
 
@@ -79,8 +81,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <meta httpEquiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
         )}
         <meta name="format-detection" content="telephone=no" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              `(function(){var m=location.pathname.match(/^\\/(${SUPPORTED_LOCALES.join("|")})(\\/|$)/);var l=m?m[1]:'de';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();`,
+          }}
+        />
       </head>
-      <body>
+      <body data-buzzard-chat={isAiChatEnabled() ? "1" : "0"}>
         <ShopProviders>
           <SkipLink />
           <TopUtilityBar />

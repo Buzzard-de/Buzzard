@@ -6,6 +6,7 @@ const { db } = require("../db");
 const {
   ORDER_STATUS,
   ORDER_TYPE,
+  ORDER_TRANSITIONS,
   canTransitionOrder,
   isCommercialOrderType,
 } = require("../../core/commerceConstants");
@@ -130,7 +131,25 @@ function getOrder(orderId, ctx = {}) {
     return { error: access.code, status: access.status || 403, blocked: true, message: access.message };
   }
 
-  return mapOrder(row);
+  const order = mapOrder(row);
+  return {
+    id: order.id,
+    checkoutId: order.checkoutId,
+    customerId: order.customerId,
+    orderType: order.orderType,
+    status: order.status,
+    paymentStatus: order.paymentStatus,
+    fulfillmentStatus: order.fulfillmentStatus,
+    currency: order.currency,
+    subtotal: order.subtotal,
+    shipping: order.shipping,
+    tax: order.tax,
+    discount: order.discount,
+    total: order.total,
+    items: order.items,
+    createdAt: order.createdAt,
+    isCommercial: order.isCommercial,
+  };
 }
 
 function transitionOrderStatus(orderId, toStatus) {
@@ -153,6 +172,21 @@ function transitionOrderStatus(orderId, toStatus) {
     return { error: "REFUND_NOT_LIVE", code: "REFUND_NOT_LIVE", from: row.status, to: toStatus, status: 403 };
   }
   db.prepare("UPDATE commerce_orders SET status = ? WHERE id = ?").run(toStatus, orderId);
+  if (row.status !== toStatus) {
+    try {
+      const { logAudit } = require("../coreAudit");
+      logAudit({
+        action: "commerce.order_status",
+        entityType: "order",
+        entityId: orderId,
+        field: "status",
+        oldValue: row.status,
+        newValue: toStatus,
+      });
+    } catch {
+      /* The completed status change stands when the audit write fails. */
+    }
+  }
   return getOrder(orderId);
 }
 
@@ -280,6 +314,25 @@ function auditCommerceAction(action, actor, metadata = {}) {
   });
 }
 
+function readOrderTransitionConsistency(status) {
+  const transitions = typeof status === "string" ? ORDER_TRANSITIONS[status] : undefined;
+  const known = typeof status === "string" && Object.hasOwn(ORDER_TRANSITIONS, status) && transitions instanceof Set;
+  if (!known) {
+    return {
+      status,
+      known: false,
+      allowedNext: [],
+      contradictions: [{ code: "unknown_status", field: "status" }],
+    };
+  }
+  return {
+    status,
+    known: true,
+    allowedNext: Array.from(transitions),
+    contradictions: [],
+  };
+}
+
 module.exports = {
   createOrderFromCheckout,
   getOrder,
@@ -291,4 +344,5 @@ module.exports = {
   getCommercialOrderCount,
   auditCommerceAction,
   mapOrder,
+  readOrderTransitionConsistency,
 };

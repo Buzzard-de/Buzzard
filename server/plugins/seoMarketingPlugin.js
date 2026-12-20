@@ -56,7 +56,7 @@ module.exports = {
         entityId: req.params.entityId,
         field: "seo",
         oldValue: null,
-        newValue: JSON.stringify(req.body || {}),
+        newValue: null,
       });
       return res.json({ success: true, overrides });
     });

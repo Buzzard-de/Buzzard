@@ -88,9 +88,11 @@ export function calculateSaleableQuantity(options: {
   isStale?: boolean;
   stalePolicy?: "BLOCK_SALE" | "ALLOW_WITH_WARNING" | "KEEP_LAST_KNOWN";
   manuallyDiscontinued?: boolean;
+  manuallyPaused?: boolean;
   stockStatus?: StockStatus;
 }): number {
   if (options.manuallyDiscontinued || options.stockStatus === "DISCONTINUED") return 0;
+  if (options.manuallyPaused) return 0;
   if (options.stockStatus === "OUT_OF_STOCK") return 0;
 
   if (options.isStale) {
@@ -141,6 +143,7 @@ export function recomputeStockRecord(
     isStale,
     stalePolicy,
     manuallyDiscontinued: record.manuallyDiscontinued,
+    manuallyPaused: record.manuallyPaused,
     stockStatus,
   });
 

@@ -61,11 +61,14 @@ export {
   consumeReservation,
   cancelReservation,
   getActiveReservations,
+  getHoldingReservations,
   getTotalReservedQuantity,
   getReservation,
   listReservations,
   clearAllReservations,
   attachReservedQuantity,
+  reconcileConsumedReservations,
+  isConsumedReservationReconciled,
 } from "./reservation";
 export {
   processSupplierStockUpdate,
@@ -95,3 +98,50 @@ export {
   getAllFixtureProductIds,
   TEST_SUPPLIER_ID,
 } from "./test-fixtures";
+
+export type { InventoryEngineResult, InventorySafetyState } from "./contract";
+export {
+  INVENTORY_LIVE,
+  INVENTORY_DRY_RUN,
+  STOCK_BUY_STATUS,
+  inventoryOk,
+  inventoryFail,
+  getInventorySafetyState,
+  requestStockBuy,
+} from "./contract";
+export type { StockAvailabilityQuery, StockAvailabilityOffer, StockAvailabilitySnapshot } from "./availability";
+export { getStockAvailability, isStockAvailable } from "./availability";
+export type {
+  ConsistencySeverity,
+  InventoryConsistencyIssue,
+  InventoryConsistencyReport,
+} from "./consistency";
+export { checkStockConsistency, repairStockConsistency } from "./consistency";
+export type {
+  InventoryAlertSeverity,
+  InventoryAlert,
+  InventoryMonitoringSnapshot,
+} from "./monitoring";
+export {
+  collectInventoryAlerts,
+  getInventoryMonitoringSnapshot,
+  getInventoryMonitoringOverview,
+} from "./monitoring";
+export type { LocalStockSyncInput } from "./management";
+export {
+  syncSupplierStockLocal,
+  applyLocalSupplierStockUpdate,
+  recordLocalSyncFailure,
+  listInventoryRecords,
+  getInventoryRecord,
+  pauseInventoryOffer,
+  resumeInventoryOffer,
+  discontinueInventoryOffer,
+  reserveStockLocal,
+  releaseStockLocal,
+  consumeStockLocal,
+  cancelStockLocal,
+  getInventoryReservation,
+  listInventoryReservations,
+  getInventoryManagementOverview,
+} from "./management";

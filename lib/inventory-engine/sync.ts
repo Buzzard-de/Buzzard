@@ -12,7 +12,7 @@ import {
 import { createInitialStockRecord, recomputeStockRecord, validateSupplierQuantity } from "./stock";
 import { updateMarketAvailabilityForRecord } from "./market";
 import { updateChannelAvailabilityForRecord } from "./channel";
-import { attachReservedQuantity, getTotalReservedQuantity } from "./reservation";
+import { attachReservedQuantity, getTotalReservedQuantity, reconcileConsumedReservations } from "./reservation";
 import { createAuditFromUpdate } from "./audit";
 import { emitStockEvent, inferStockEventType } from "./events";
 import type { StockSyncResult, StockSyncType, StockUpdateInput, StockUpdateResult } from "./types";
@@ -133,6 +133,13 @@ function applyStockChange(
     mpn: input.mpn ?? record.mpn,
   };
 
+  reconcileConsumedReservations(
+    input.productId,
+    input.supplierId,
+    supplierOfferId,
+    previousQuantity,
+    newQuantity
+  );
   record = attachReservedQuantity(record);
   record = recomputeStockRecord(record);
   record = {

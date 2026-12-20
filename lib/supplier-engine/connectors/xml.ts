@@ -1,25 +1,7 @@
 import { SupplierConnector } from "./base";
 import type { ConnectorConfig, FetchResult, HealthCheckResult, SupplierConfig } from "../types";
 import { getTestXmlFeed } from "../fixtures";
-
-function parseXmlProducts(xml: string): Record<string, unknown>[] {
-  const records: Record<string, unknown>[] = [];
-  if (!xml?.trim()) return records;
-
-  const productBlocks = xml.match(/<product>([\s\S]*?)<\/product>/gi) || [];
-  for (const block of productBlocks) {
-    const record: Record<string, unknown> = {};
-    const tagPattern = /<(\w+)>([^<]*)<\/\1>/g;
-    let match;
-    while ((match = tagPattern.exec(block)) !== null) {
-      const key = match[1];
-      const value = match[2].trim();
-      record[key] = /^\d+(\.\d+)?$/.test(value) ? Number(value) : value;
-    }
-    if (Object.keys(record).length) records.push(record);
-  }
-  return records;
-}
+import { parseLocalXmlFeed } from "../localParsers";
 
 export class XmlSupplierConnector extends SupplierConnector {
   private xmlContent: string;
@@ -43,9 +25,14 @@ export class XmlSupplierConnector extends SupplierConnector {
     let lastError: string | undefined;
 
     try {
-      const records = parseXmlProducts(this.xmlContent);
+      const parsed = parseLocalXmlFeed(this.xmlContent);
+      if (!parsed.ok) {
+        status = parsed.code === "XXE_BLOCKED" || parsed.code === "MALFORMED_XML" ? "UNHEALTHY" : "DEGRADED";
+        lastError = parsed.error;
+      }
+      const records = parsed.records;
       productsFetched = records.length;
-      if (!records.length) status = "DEGRADED";
+      if (parsed.ok && !records.length) status = "DEGRADED";
     } catch (e) {
       status = "UNHEALTHY";
       lastError = e instanceof Error ? e.message : "XML_PARSE_ERROR";
@@ -67,31 +54,21 @@ export class XmlSupplierConnector extends SupplierConnector {
   protected async doFetchProducts(): Promise<FetchResult> {
     this.checkCapability("xml");
     try {
-      const trimmed = this.xmlContent.trim();
-      if (trimmed && !trimmed.startsWith("<?") && !trimmed.startsWith("<")) {
+      const parsed = parseLocalXmlFeed(this.xmlContent);
+      if (!parsed.ok) {
         return {
           ok: false,
           records: [],
           total: 0,
           fetchedAt: new Date().toISOString(),
-          error: "MALFORMED_XML",
-        };
-      }
-      const records = parseXmlProducts(this.xmlContent);
-      const looksLikeProductFeed = /<product[\s>]/i.test(this.xmlContent);
-      if (looksLikeProductFeed && records.length === 0) {
-        return {
-          ok: false,
-          records: [],
-          total: 0,
-          fetchedAt: new Date().toISOString(),
-          error: "MALFORMED_XML",
+          error: parsed.error || "MALFORMED_XML",
+          dryRun: true,
         };
       }
       return {
         ok: true,
-        records,
-        total: records.length,
+        records: parsed.records,
+        total: parsed.records.length,
         fetchedAt: new Date().toISOString(),
         dryRun: true,
       };

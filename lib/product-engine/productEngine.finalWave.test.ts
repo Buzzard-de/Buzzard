@@ -350,6 +350,11 @@ describe("G01 final wave — PIM, supplier, inventory, marketplace bridges", () 
     expect(local.ok).toBe(true);
     expect(local.data.available).toBe(true);
     expect(local.data.wmsOpened).toBe(false);
+    expect(local.data.source).toBe("isolated-product-store");
+    expect(local.data.fallback).toBe(true);
+    expect(local.data.persistent).toBe(false);
+    expect(local.data.liveStock).toBe(false);
+    expect(local.live).toBe(false);
     envelopeGuard(local);
 
     const synced = applyLocalSupplierStockUpdate({
@@ -393,6 +398,9 @@ describe("G01 final wave — PIM, supplier, inventory, marketplace bridges", () 
     const linked = runtime.readAvailability(product.productId, { quantity: 1 });
     expect(linked.ok).toBe(true);
     expect(linked.data.source).toBe("g03-persistent-inventory");
+    expect(linked.data.persistent).toBe(true);
+    expect(linked.data.fallback).toBe(false);
+    expect(linked.data.liveStock).toBe(false);
     expect(linked.data.available).toBe(true);
     expect(linked.data.saleableQuantity).toBe(3);
     expect(linked.data.wmsOpened).toBe(false);

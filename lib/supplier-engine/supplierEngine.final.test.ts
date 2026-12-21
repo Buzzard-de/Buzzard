@@ -431,4 +431,98 @@ describe("G05 wave-3 — unified HTTP and TypeScript store", () => {
     reopened.close();
     closeG05IsolatedStore();
   });
+
+  it("keeps explicit product ids for non-fixture SKUs and reports unresolved ids", () => {
+    const storePath = makeTempG05StorePath("g05-sku-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    delete process.env.BUZZARD_G05_HTTP_STORE_PATH;
+    resetG05IsolatedStore(storePath);
+    const unified = require("./unifiedStore.js") as {
+      persistFeed: (input: Record<string, unknown>) => unknown;
+      listOffers: (supplierId: string) => Array<{ sku: string; product_id: string | null }>;
+      compareOfferConsistency: (supplierId: string) => {
+        ok: boolean;
+        unresolved: Array<{ sku: string; reason: string }>;
+      };
+    };
+
+    unified.persistFeed({
+      feedId: "wave5-non-fixture-1",
+      supplierId: TEST_SUPPLIER_ID,
+      format: "manual",
+      source: "wave5-non-fixture",
+      records: [
+        { sku: "EXT-SKU-RESOLVED", productId: "catalog-ext-1", cost: 10, stock: 2 },
+        { sku: "EXT-SKU-UNRESOLVED", cost: 11, stock: 3 },
+      ],
+    });
+
+    const offers = unified.listOffers(TEST_SUPPLIER_ID);
+    expect(offers.find((row) => row.sku === "EXT-SKU-RESOLVED")?.product_id).toBe("catalog-ext-1");
+    expect(offers.find((row) => row.sku === "EXT-SKU-UNRESOLVED")?.product_id).toBeNull();
+    const consistency = unified.compareOfferConsistency(TEST_SUPPLIER_ID);
+    expect(consistency.ok).toBe(false);
+    expect(consistency.unresolved.some((row) => row.sku === "EXT-SKU-UNRESOLVED" && row.reason === "PRODUCT_ID_UNRESOLVED")).toBe(
+      true
+    );
+    closeG05IsolatedStore();
+  });
+
+  it("migrates legacy credit entries with the account currency and does not drop rows", () => {
+    const storePath = makeTempG05StorePath("g05-legacy-credit-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    delete process.env.BUZZARD_G05_HTTP_STORE_PATH;
+    const { openIsolatedStore } = require("../../server/lib/finalWave/isolatedStore.js") as {
+      openIsolatedStore: (filePath: string) => {
+        exec: (sql: string) => unknown;
+        prepare: (sql: string) => { run: (...args: unknown[]) => unknown; get: (...args: unknown[]) => unknown };
+        close: () => void;
+      };
+    };
+    const legacy = openIsolatedStore(storePath);
+    legacy.exec(`
+      CREATE TABLE g05_http_credit (
+        supplier_id TEXT PRIMARY KEY,
+        currency TEXT NOT NULL,
+        credit_limit REAL NOT NULL,
+        balance REAL NOT NULL,
+        available REAL NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE g05_http_credit_entries (
+        entry_id TEXT PRIMARY KEY,
+        supplier_id TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        amount REAL NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    `);
+    legacy
+      .prepare(
+        "INSERT INTO g05_http_credit (supplier_id, currency, credit_limit, balance, available, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+      .run(TEST_SUPPLIER_ID, "CHF", 80, 5, 75, new Date().toISOString());
+    legacy
+      .prepare(
+        "INSERT INTO g05_http_credit_entries (entry_id, supplier_id, kind, amount, created_at) VALUES (?, ?, ?, ?, ?)"
+      )
+      .run("legacy-credit-1", TEST_SUPPLIER_ID, "APPLY", 5, new Date().toISOString());
+    legacy.close();
+
+    closeG05IsolatedStore();
+    openG05IsolatedStore(storePath);
+    const reopened = openIsolatedStore(storePath);
+    const entry = reopened
+      .prepare("SELECT entry_id, currency, amount FROM g05_credit_entries WHERE entry_id = ?")
+      .get("legacy-credit-1") as { entry_id: string; currency: string; amount: number } | undefined;
+    const leftover = reopened.prepare("SELECT entry_id FROM g05_http_credit_entries WHERE entry_id = ?").get("legacy-credit-1") as
+      | { entry_id: string }
+      | undefined;
+    expect(entry?.entry_id).toBe("legacy-credit-1");
+    expect(entry?.currency).toBe("CHF");
+    expect(entry?.amount).toBe(5);
+    expect(leftover?.entry_id).toBe("legacy-credit-1");
+    reopened.close();
+    closeG05IsolatedStore();
+  });
 });

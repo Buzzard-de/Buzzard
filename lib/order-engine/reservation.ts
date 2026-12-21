@@ -33,6 +33,15 @@ type PersistentBridge = {
   consumePersistentStock: (reservationId: string) => { ok?: boolean } | null;
 };
 
+function salesUnlocked(): boolean {
+  const sales = String(process.env.BUZZARD_SALES_ENABLED || "0").trim().toLowerCase();
+  return sales === "1" || sales === "true";
+}
+
+function g03StoreRequired(): boolean {
+  return Boolean(String(process.env.BUZZARD_FINAL_WAVE_G03_DB || "").trim());
+}
+
 function loadPersistentBridge(): PersistentBridge | null {
   try {
     return requireFromRoot<PersistentBridge>("lib/inventory-engine/persistentBridge.js");
@@ -69,6 +78,26 @@ export async function reserveInventoryForOrder(
       }
       reservationIds.push(reservationId);
       continue;
+    }
+
+    if (g03StoreRequired()) {
+      rollbackReservations(reservationIds);
+      return {
+        ok: false,
+        reservationIds: [],
+        errorCode: "RESERVATION_FAILED",
+        errorMessage: "G03_RECORD_REQUIRED",
+      };
+    }
+
+    if (salesUnlocked()) {
+      rollbackReservations(reservationIds);
+      return {
+        ok: false,
+        reservationIds: [],
+        errorCode: "RESERVATION_FAILED",
+        errorMessage: "FALLBACK_RESERVATION_NOT_COMMERCIAL",
+      };
     }
 
     const result = createStockReservation({

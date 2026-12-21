@@ -4,6 +4,9 @@
  * Caller-supplied authenticated/signedIn flags are ignored.
  * Authorization is a separate human-role check.
  * Live identity remains EXTERNAL ACCESS REQUIRED. This is not live authentication.
+ *
+ * liveIdentityStatus() always reports NO_LIVE_IDENTITY_PROVIDER. That identity
+ * status must not overwrite the session-specific failure reason.
  */
 const { isAiIdentity } = require("../identity/canonicalRegistry");
 const { HUMAN_ROLES, lookupSession, liveIdentityStatus, issueLocalDryRunSession } = require("./sessionStore");
@@ -14,73 +17,84 @@ function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : null;
 }
 
-function authenticateSession(session) {
+function withLiveIdentity(result) {
   const live = liveIdentityStatus();
+  const reason = Object.prototype.hasOwnProperty.call(result, "reason") ? result.reason : undefined;
+  const merged = {
+    ...live,
+    ...result,
+    live: false,
+    dryRun: result.dryRun === undefined ? true : result.dryRun,
+    liveIdentity: false,
+    identityProvider: live.identityProvider,
+    accessStatus: live.accessStatus,
+    identityReason: live.reason,
+  };
+  if (reason !== undefined) merged.reason = reason;
+  else delete merged.reason;
+  return merged;
+}
+
+function authenticateSession(session) {
   if (typeof session === "string") {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "NAME_STRING_IS_NOT_A_SESSION",
-      ...live,
-    };
+    });
   }
   const row = asObject(session);
   if (!row) {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "SESSION_AUTH_ABSENT",
-      ...live,
-    };
+    });
   }
   const sessionId = String(row.sessionId || row.token || row.sid || "").trim();
   if (!sessionId) {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "SESSION_AUTH_ABSENT",
-      ...live,
-    };
+    });
   }
   const record = lookupSession(sessionId);
   if (!record) {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: "SESSION_NOT_VERIFIED",
       label: NEEDS_HUMAN_APPROVAL,
       reason: row.authenticated === true || row.signedIn === true ? "CALLER_FLAGS_ARE_NOT_AUTHENTICATION" : "SESSION_NOT_FOUND",
-      ...live,
-    };
+    });
   }
   if (!record.valid) {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: "SESSION_NOT_VERIFIED",
       label: NEEDS_HUMAN_APPROVAL,
       reason: record.reason,
-      ...live,
-    };
+    });
   }
   const claimedUser = String(row.userId || row.id || "").trim();
   if (claimedUser && claimedUser !== record.user_id) {
-    return {
+    return withLiveIdentity({
       ok: false,
       authenticated: false,
       code: "SESSION_SPOOF_REJECTED",
       label: NEEDS_HUMAN_APPROVAL,
       reason: "SESSION_USER_MISMATCH",
-      ...live,
-    };
+    });
   }
-  return {
+  return withLiveIdentity({
     ok: true,
     authenticated: true,
     sessionId: record.session_id,
@@ -89,8 +103,7 @@ function authenticateSession(session) {
     source: record.source,
     live: false,
     dryRun: true,
-    ...live,
-  };
+  });
 }
 
 function authorizeApprover(authenticated) {

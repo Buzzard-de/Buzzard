@@ -161,6 +161,8 @@ describe("Order Engine final wave", () => {
       expect(links.realMoneyMovement).toBe(false);
       expect(links.data?.inventory[0]?.found).toBe(true);
       expect(links.data?.inventory[0]?.source).toBe("inventory-engine");
+      expect(links.data?.inventory[0]?.persistent).toBe(false);
+      expect(links.data?.inventory[0]?.fallback).toBe(true);
       expect(links.data?.payment.dryRun).toBe(true);
       expect(links.data?.payment.realMoneyMovement).toBe(false);
       expect(links.data?.payment.captured).toBe(false);
@@ -192,6 +194,8 @@ describe("Order Engine final wave", () => {
       const links = inspectOrderEngineLinks(created.order!.orderId);
       expect(links.data?.inventory[0]?.found).toBe(true);
       expect(links.data?.inventory[0]?.source).toBe("g03-persistent-inventory");
+      expect(links.data?.inventory[0]?.persistent).toBe(true);
+      expect(links.data?.inventory[0]?.fallback).toBe(false);
       const held = persistent.getPersistentReservation(created.order!.reservationIds[0]);
       expect(held.ok).toBe(true);
       expect(held.data.status).toBe("ACTIVE");
@@ -199,6 +203,26 @@ describe("Order Engine final wave", () => {
       expect(cancelOrder(created.order!.orderId, { customerId: TEST_CUSTOMER_A }).ok).toBe(true);
       const released = persistent.getPersistentReservation(created.order!.reservationIds[0]);
       expect(released.data.status).toBe("RELEASED");
+    });
+
+    it("refuses dry-run reservation when G03 is configured and the offer record is missing", async () => {
+      const persistent = require("../inventory-engine/persistentInventory.js");
+      const g03Path = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "g02-g03-missing-")), "g03-inventory.sqlite");
+      process.env.BUZZARD_FINAL_WAVE_G03_DB = g03Path;
+      persistent.openInventoryStore(g03Path);
+
+      const created = await createOrder(buildSingleItemOrderInput("bremsscheibe-280"));
+      expect(created.ok).toBe(false);
+      expect(created.errorCode).toBe("RESERVATION_FAILED");
+      expect(created.errorMessage).toBe("G03_RECORD_REQUIRED");
+      expect(created.order).toBeUndefined();
+    });
+
+    it("refuses commercial reservation through the memory fallback", async () => {
+      const blocked = await createCommercialOrder(buildSingleItemOrderInput("bremsscheibe-280"));
+      expect(blocked.ok).toBe(false);
+      expect(blocked.errorCode).toBe("SALES_DISABLED");
+      expect(blocked.order).toBeUndefined();
     });
   });
 

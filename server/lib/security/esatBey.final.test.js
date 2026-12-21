@@ -297,6 +297,8 @@ describe("Esat Bey final-wave security controller", () => {
     assert.equal(spoofed.spoofSuspected, true);
     assert.equal(spoofed.live, false);
     assert.equal(spoofed.accessStatus, "EXTERNAL ACCESS REQUIRED");
+    assert.equal(spoofed.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(spoofed.identityReason, "NO_LIVE_IDENTITY_PROVIDER");
 
     const skipped = controller.auditPusatSession({
       skipSecurity: true,
@@ -313,6 +315,8 @@ describe("Esat Bey final-wave security controller", () => {
     assert.equal(verified.ok, true);
     assert.equal(verified.authorized, true);
     assert.equal(verified.live, false);
+    assert.equal(verified.liveIdentity, false);
+    assert.equal(verified.accessStatus, "EXTERNAL ACCESS REQUIRED");
 
     const ai = controller.auditPusatSession({
       actorId: "pusat",

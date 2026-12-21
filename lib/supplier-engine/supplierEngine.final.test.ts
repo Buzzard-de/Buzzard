@@ -49,6 +49,8 @@ import {
 } from "@/lib/order-engine";
 import { getTestCsvFeed, getTestXmlFeed } from "./fixtures";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 
 function assertDryRunShape(result: { ok: boolean; live: false; dryRun: true }) {
@@ -245,16 +247,16 @@ describe("G05 final wave — HTTP plugin", () => {
     process.env.BUZZARD_G05_STORE_PATH = httpStore;
     process.env.BUZZARD_G05_HTTP_STORE_PATH = httpStore;
     const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
-      register: (app: { get: Function; post: Function }) => void;
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
       parseXml: (xml: string) => { ok: boolean; code?: string };
     };
 
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     const app = {
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`GET ${routePath}`] = handler;
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`POST ${routePath}`] = handler;
       },
     };
@@ -312,15 +314,15 @@ describe("G05 wave-3 — unified HTTP and TypeScript store", () => {
     resetG05IsolatedStore(storePath);
 
     const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
-      register: (app: { get: Function; post: Function }) => void;
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
       closeStore: () => void;
     };
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     plugin.register({
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`GET ${routePath}`] = handler;
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`POST ${routePath}`] = handler;
       },
     });
@@ -424,7 +426,7 @@ describe("G05 wave-3 — unified HTTP and TypeScript store", () => {
     const offers = listG05Offers(TEST_SUPPLIER_ID);
     expect(offers.some((row) => row.sku === "TSA-TIRE-225-45-17")).toBe(true);
     const reopened = openIsolatedStore(storePath);
-    const leftover = reopened.prepare("SELECT feed_id FROM g05_http_feeds WHERE feed_id = ?").get("legacy-1") as
+    const leftover = (reopened.prepare("SELECT feed_id FROM g05_http_feeds WHERE feed_id = ?") as unknown as { get: (id: string) => unknown }).get("legacy-1") as
       | { feed_id: string }
       | undefined;
     expect(leftover?.feed_id).toBe("legacy-1");

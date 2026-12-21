@@ -16,6 +16,8 @@ import {
   resolveLocalVatRate,
 } from "./index";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 
 function tempStore(): string {
@@ -159,7 +161,7 @@ describe("Pricing Engine final wave", () => {
     expect(result.published).toBe(false);
     expect(result.chargeable).toBe(false);
     expect(result.data?.currency).toBe("EUR");
-    expect(result.data?.marketplacePayload.published).toBe(false);
+    expect(result.data?.marketplacePayload?.published).toBe(false);
     expect(result.data?.snapshotId).toBeTruthy();
 
     const stored = readQuoteSnapshot(String(result.data?.snapshotId));
@@ -195,11 +197,11 @@ describe("Pricing Engine final wave", () => {
   it("registers GET and POST /api/final-wave/pricing/quote", async () => {
     const plugin = require("../../server/plugins/finalWaveG04PricingPlugin.js") as {
       register: (app: {
-        get: (path: string, handler: Function) => void;
-        post: (path: string, handler: Function) => void;
+        get: (path: string, handler: FinalWaveRouteHandler) => void;
+        post: (path: string, handler: FinalWaveRouteHandler) => void;
       }) => void;
     };
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     plugin.register({
       get(route, handler) {
         routes[`GET ${route}`] = handler;

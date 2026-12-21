@@ -7,7 +7,7 @@ const os = require("os");
 const path = require("path");
 const { createFinalWavePusat, NEEDS_HUMAN_APPROVAL } = require("./finalWave");
 const { verifyCanonicalAiSystems, toCsv } = require("./aiSystemsInventory");
-const { verifySignedInSession } = require("./sessionApproval");
+const { verifySignedInSession, g08ContractPresent, authenticateSession } = require("./sessionApproval");
 const plugin = require("../../plugins/finalWaveG08Pusat");
 
 function tempDir() {
@@ -123,7 +123,7 @@ describe("Pusat final wave", () => {
     assert.equal(aiSession.ok, false);
     assert.equal(aiSession.code, "AI_SELF_APPROVAL_DENIED");
 
-    const signedIn = wave.decideApproval({
+    const spoofed = wave.decideApproval({
       id: approvalId,
       approved: true,
       session: {
@@ -131,11 +131,27 @@ describe("Pusat final wave", () => {
         userId: "ops.lead.1",
         role: "human",
         authenticated: true,
+        signedIn: true,
       },
     });
-    assert.equal(signedIn.ok, true);
-    assert.equal(signedIn.live, false);
-    assert.equal(signedIn.signedIn, true);
+    assert.equal(spoofed.ok, false);
+    assert.equal(spoofed.code, "G08_SESSION_CONTRACT_REQUIRED");
+    assert.equal(spoofed.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(spoofed.live, false);
+    const skipped = wave.decideApproval({
+      id: approvalId,
+      approved: true,
+      skipSecurity: true,
+      session: {
+        sessionId: "sess-human-1",
+        userId: "ops.lead.1",
+        role: "human",
+        authenticated: true,
+      },
+    });
+    assert.equal(skipped.ok, false);
+    assert.notEqual(skipped.code, "APPROVED");
+    assert.equal(skipped.live, false);
   });
 
   it("records communication and memory, then reports without live claims", () => {
@@ -181,6 +197,31 @@ describe("session helper", () => {
     assert.equal(named.label, NEEDS_HUMAN_APPROVAL);
     const absent = verifySignedInSession(null);
     assert.equal(absent.code, NEEDS_HUMAN_APPROVAL);
+    const flagsOnly = verifySignedInSession({
+      sessionId: "forged",
+      userId: "ops.lead.1",
+      role: "human",
+      authenticated: true,
+      signedIn: true,
+    });
+    assert.equal(flagsOnly.ok, false);
+    assert.equal(flagsOnly.code, "G08_SESSION_CONTRACT_REQUIRED");
+    assert.equal(flagsOnly.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(flagsOnly.live, false);
+    assert.equal(g08ContractPresent(), false);
+    assert.equal(fs.existsSync(path.join(__dirname, "sessionStore.js")), false);
+    const authenticated = authenticateSession({
+      sessionId: "forged",
+      userId: "ops.lead.1",
+      role: "human",
+      authenticated: true,
+      signedIn: true,
+    });
+    assert.equal(authenticated.ok, false);
+    assert.equal(authenticated.authenticated, false);
+    assert.equal(authenticated.code, "G08_SESSION_CONTRACT_REQUIRED");
+    assert.equal(authenticated.live, false);
+    assert.equal(authenticated.dryRun, true);
   });
 });
 

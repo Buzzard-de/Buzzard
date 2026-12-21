@@ -83,7 +83,25 @@ function normalizeRequest(raw: Record<string, unknown>): FinalWaveQuoteRequest {
   };
 }
 
-function envelope(ok: boolean, extra: Record<string, unknown> = {}) {
+function envelope(ok: boolean, extra: Record<string, unknown> = {}): Record<string, unknown> & {
+  ok: boolean;
+  live: false;
+  dryRun: true;
+  published: false;
+  chargeable: false;
+  salesEnabled: false;
+  stockBuy: "BLOCKED";
+  realMoneyMovement: false;
+  vatVerified: false;
+  liveFx: false;
+  code?: string;
+  error?: string;
+  data?: {
+    currency?: string;
+    snapshotId?: string;
+    marketplacePayload?: { published?: boolean; currency?: string };
+  } | null;
+} {
   return {
     salesEnabled: false,
     stockBuy: "BLOCKED",

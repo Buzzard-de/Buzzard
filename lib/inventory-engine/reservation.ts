@@ -132,6 +132,11 @@ export function createStockReservation(input: {
   }
   if (input.quantity > getMaxReservationQuantity()) return { ok: false, reason: "QUANTITY_TOO_HIGH" };
 
+  const orderId = input.orderId ? String(input.orderId).trim() : "";
+  if (!orderId) {
+    return { ok: false, reason: "ORDER_ID_REQUIRED" };
+  }
+
   const record = refreshLiveRecord(input.productId, input.supplierId, input.supplierOfferId);
   if (!record) return { ok: false, reason: "STOCK_RECORD_NOT_FOUND" };
   if (record.manuallyPaused) return { ok: false, reason: "OFFER_PAUSED" };
@@ -142,19 +147,17 @@ export function createStockReservation(input: {
     return { ok: false, reason: "STALE_STOCK" };
   }
 
-  if (input.orderId) {
-    const existing = findActiveOrderReservation({
-      productId: input.productId,
-      supplierId: input.supplierId,
-      supplierOfferId: input.supplierOfferId,
-      orderId: input.orderId,
-    });
-    if (existing) {
-      if (existing.quantity === input.quantity) {
-        return { ok: true, reservation: existing };
-      }
-      return { ok: false, reason: "ORDER_RESERVATION_CONFLICT" };
+  const existing = findActiveOrderReservation({
+    productId: input.productId,
+    supplierId: input.supplierId,
+    supplierOfferId: input.supplierOfferId,
+    orderId,
+  });
+  if (existing) {
+    if (existing.quantity === input.quantity) {
+      return { ok: true, reservation: existing };
     }
+    return { ok: false, reason: "ORDER_RESERVATION_CONFLICT" };
   }
 
   const currentReserved = getTotalReservedQuantity(
@@ -185,7 +188,7 @@ export function createStockReservation(input: {
     supplierId: input.supplierId,
     supplierOfferId: input.supplierOfferId,
     quantity: input.quantity,
-    orderId: input.orderId,
+    orderId,
     status: "ACTIVE",
     isSupplierConfirmed: false,
     createdAt: now.toISOString(),
@@ -201,7 +204,7 @@ export function createStockReservation(input: {
     supplierId: input.supplierId,
     supplierOfferId: input.supplierOfferId,
     source: "reservation",
-    metadata: { action: "RESERVE", quantity: input.quantity, orderId: input.orderId },
+    metadata: { action: "RESERVE", quantity: input.quantity, orderId },
   });
 
   return { ok: true, reservation };

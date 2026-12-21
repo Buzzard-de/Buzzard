@@ -98,7 +98,10 @@ function persistReturn(order: BuzzardOrder, next: OrderReturnCase, orderStatus =
 }
 
 function normalizeReturnItems(order: BuzzardOrder, items?: ReturnLineRequest[]): ReturnLineRequest[] | { error: string } {
-  const requested = items && items.length > 0 ? items : order.items.map((item) => ({ productId: item.productId, quantity: item.quantity }));
+  const requested: ReturnLineRequest[] =
+    items && items.length > 0
+      ? items
+      : order.items.map((item) => ({ productId: item.productId, quantity: item.quantity }));
   const normalized: ReturnLineRequest[] = [];
   for (const line of requested) {
     const orderItem = order.items.find((item) => item.productId === line.productId);

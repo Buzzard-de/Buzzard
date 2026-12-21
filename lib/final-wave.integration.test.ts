@@ -81,7 +81,9 @@ describe("final wave coordinator integration", () => {
     process.env.BUZZARD_FINAL_WAVE_ORDER_STORE = path.join(storeDir, "g02-orders.sqlite");
     process.env.BUZZARD_FINAL_WAVE_G03_DB = path.join(storeDir, "g03-inventory.sqlite");
     process.env.BUZZARD_FINAL_WAVE_PRICING_STORE = path.join(storeDir, "g04-pricing.sqlite");
+    process.env.BUZZARD_G05_STORE_PATH = path.join(storeDir, "g05-supplier.sqlite");
     process.env.BUZZARD_G05_HTTP_STORE_PATH = path.join(storeDir, "g05-supplier.sqlite");
+    process.env.BUZZARD_G08_SESSION_STORE = path.join(storeDir, "g08-sessions.sqlite");
     process.env.G10_PAYLOG_STORE_PATH = path.join(storeDir, "g10-paylog.sqlite");
     delete process.env.BUZZARD_DB_PATH;
     host = await startIsolatedFinalWaveServer();
@@ -247,6 +249,15 @@ describe("final wave coordinator integration", () => {
     expect(vat.body.live).toBe(false);
     expect(vat.body.vatVerified).toBe(false);
     expect(vat.body.chargeable).toBe(false);
+
+    const supplierApi = await request(host.baseUrl, "POST", "/api/final-wave/suppliers/adapters/api", {
+      supplierId: "TEST_SUPPLIER_A",
+    });
+    expect(supplierApi.body.live).toBe(false);
+    expect(supplierApi.body.ok).toBe(true);
+    const unified = require("../lib/supplier-engine/unifiedStore.js");
+    const offers = unified.listOffers("TEST_SUPPLIER_A");
+    expect(offers.some((row: { sku: string; product_id?: string }) => row.sku === "TSA-TIRE-225-45-17")).toBe(true);
 
     const marketplace = await request(host.baseUrl, "POST", "/api/final-wave/marketplaces/amazon/real-account", {
       mode: "real-account",

@@ -143,7 +143,14 @@ export {
   reportLocal,
   getCentralOrchestrationStatus,
 } from "./central";
-export { verifySignedInSession, verifySessionApprover, NEEDS_HUMAN_APPROVAL } from "./sessionApproval";
+export {
+  verifySignedInSession,
+  verifySessionApprover,
+  authenticateSession,
+  authorizeApprover,
+  liveIdentityStatus,
+  NEEDS_HUMAN_APPROVAL,
+} from "./sessionApproval";
 export {
   assignOrchestratorTask,
   trackOrchestratorTask,

@@ -30,6 +30,8 @@ export interface InventoryReservationLink {
   reservationId: string;
   found: boolean;
   source: "inventory-engine" | "g03-persistent-inventory" | "order-store-snapshot" | "missing";
+  persistent?: boolean;
+  fallback?: boolean;
   status?: string;
   productId?: string;
   quantity?: number;
@@ -93,6 +95,8 @@ export function snapshotOrderReservations(order: BuzzardOrder): InventoryReserva
         reservationId,
         found: true,
         source: "g03-persistent-inventory" as const,
+        persistent: true,
+        fallback: false,
         status: persistent.status,
         productId: persistent.productId,
         quantity: persistent.quantity,
@@ -110,6 +114,8 @@ export function snapshotOrderReservations(order: BuzzardOrder): InventoryReserva
         reservationId,
         found: true,
         source: "inventory-engine" as const,
+        persistent: false,
+        fallback: true,
         status: live.status,
         productId: live.productId,
         quantity: live.quantity,
@@ -122,6 +128,8 @@ export function snapshotOrderReservations(order: BuzzardOrder): InventoryReserva
         reservationId,
         found: true,
         source: "order-store-snapshot" as const,
+        persistent: false,
+        fallback: true,
         status: typeof snapshot.status === "string" ? snapshot.status : undefined,
         productId: typeof snapshot.productId === "string" ? snapshot.productId : undefined,
         quantity: typeof snapshot.quantity === "number" ? snapshot.quantity : undefined,

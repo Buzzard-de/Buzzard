@@ -19,6 +19,7 @@ import {
   ingestFinalWaveManual,
   ingestFinalWaveXml,
   listG05Offers,
+  openG05IsolatedStore,
   openPersistedCreditAccount,
   parseSupplierXmlLocal,
   probeSupplierApiAccess,
@@ -47,6 +48,8 @@ import {
   seedOrderEngineFixtures,
 } from "@/lib/order-engine";
 import { getTestCsvFeed, getTestXmlFeed } from "./fixtures";
+
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
 
 const require = createRequire(import.meta.url);
 
@@ -240,18 +243,20 @@ describe("G05 final wave — price/stock sync, credit, bridges", () => {
 
 describe("G05 final wave — HTTP plugin", () => {
   it("registers /api/final-wave/suppliers and keeps commercial locks closed", async () => {
-    process.env.BUZZARD_G05_HTTP_STORE_PATH = makeTempG05StorePath("g05-http-");
+    const httpStore = makeTempG05StorePath("g05-http-");
+    process.env.BUZZARD_G05_STORE_PATH = httpStore;
+    process.env.BUZZARD_G05_HTTP_STORE_PATH = httpStore;
     const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
-      register: (app: { get: Function; post: Function }) => void;
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
       parseXml: (xml: string) => { ok: boolean; code?: string };
     };
 
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     const app = {
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`GET ${routePath}`] = handler;
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`POST ${routePath}`] = handler;
       },
     };
@@ -298,5 +303,228 @@ describe("G05 final wave — HTTP plugin", () => {
     const discovery = await invoke("GET /api/final-wave/suppliers/discovery", { query: { query: "TEST" } });
     expect(discovery.body.ok).toBe(true);
     expect(discovery.body.live).toBe(false);
+  });
+});
+
+describe("G05 wave-3 — unified HTTP and TypeScript store", () => {
+  it("writes HTTP feeds into the same isolated store the TypeScript engine reads", async () => {
+    const storePath = makeTempG05StorePath("g05-unified-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    process.env.BUZZARD_G05_HTTP_STORE_PATH = storePath;
+    resetG05IsolatedStore(storePath);
+
+    const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
+      closeStore: () => void;
+    };
+    const routes: Record<string, FinalWaveRouteHandler> = {};
+    plugin.register({
+      get(routePath: string, handler: FinalWaveRouteHandler) {
+        routes[`GET ${routePath}`] = handler;
+      },
+      post(routePath: string, handler: FinalWaveRouteHandler) {
+        routes[`POST ${routePath}`] = handler;
+      },
+    });
+
+    const invoke = (key: string, req: Record<string, unknown> = {}) =>
+      new Promise<{ status: number; body: Record<string, unknown> }>((resolve) => {
+        const res = {
+          statusCode: 200,
+          status(code: number) {
+            this.statusCode = code;
+            return this;
+          },
+          json(body: Record<string, unknown>) {
+            resolve({ status: this.statusCode, body });
+          },
+        };
+        routes[key]({ query: {}, params: {}, body: {}, ...req }, res);
+      });
+
+    const api = await invoke("POST /api/final-wave/suppliers/adapters/api", {
+      body: { supplierId: TEST_SUPPLIER_ID },
+    });
+    expect(api.body.ok).toBe(true);
+    expect(api.body.live).toBe(false);
+
+    const offers = listG05Offers(TEST_SUPPLIER_ID);
+    expect(offers.length).toBeGreaterThan(0);
+    expect(offers.some((row) => row.sku === "TSA-TIRE-225-45-17" && row.product_id === "reifen-pilot-sport")).toBe(true);
+
+    const opened = await invoke("POST /api/final-wave/suppliers/credit/open", {
+      body: { supplierId: TEST_SUPPLIER_ID, limit: 40 },
+    });
+    expect(opened.body.ok).toBe(true);
+    const applied = await invoke("POST /api/final-wave/suppliers/credit/apply", {
+      body: { supplierId: TEST_SUPPLIER_ID, amount: 5 },
+    });
+    expect(applied.body.ok).toBe(true);
+
+    const tsCredit = openPersistedCreditAccount(TEST_SUPPLIER_ID, { limit: 40, currency: "EUR" });
+    expect(tsCredit.ok).toBe(true);
+    const httpCredit = await invoke("GET /api/final-wave/suppliers/credit/:supplierId", {
+      params: { supplierId: TEST_SUPPLIER_ID },
+    });
+    expect(httpCredit.body.ok).toBe(true);
+    expect((httpCredit.body.account as { supplierId: string }).supplierId).toBe(TEST_SUPPLIER_ID);
+
+    const unified = require("./unifiedStore.js") as {
+      compareOfferConsistency: (supplierId: string) => { ok: boolean; mismatches: unknown[] };
+    };
+    expect(unified.compareOfferConsistency(TEST_SUPPLIER_ID).ok).toBe(true);
+
+    plugin.closeStore();
+    closeG05IsolatedStore();
+  });
+
+  it("refuses conflicting HTTP and TypeScript store paths", () => {
+    process.env.BUZZARD_G05_STORE_PATH = makeTempG05StorePath("g05-a-");
+    process.env.BUZZARD_G05_HTTP_STORE_PATH = makeTempG05StorePath("g05-b-");
+    const unified = require("./unifiedStore.js") as { resolveUnifiedStorePath: () => string };
+    expect(() => unified.resolveUnifiedStorePath()).toThrow(/G05_STORE_PATH_CONFLICT/);
+  });
+
+  it("migrates legacy HTTP tables into the canonical store without deleting them", () => {
+    const storePath = makeTempG05StorePath("g05-legacy-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    delete process.env.BUZZARD_G05_HTTP_STORE_PATH;
+    const { openIsolatedStore } = require("../../server/lib/finalWave/isolatedStore.js") as {
+      openIsolatedStore: (filePath: string) => {
+        exec: (sql: string) => unknown;
+        prepare: (sql: string) => { run: (...args: unknown[]) => unknown };
+        close: () => void;
+      };
+    };
+    const legacy = openIsolatedStore(storePath);
+    legacy.exec(`
+      CREATE TABLE g05_http_feeds (
+        feed_id TEXT PRIMARY KEY,
+        supplier_id TEXT NOT NULL,
+        format TEXT NOT NULL,
+        record_count INTEGER NOT NULL,
+        payload_json TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    `);
+    legacy
+      .prepare(
+        "INSERT INTO g05_http_feeds (feed_id, supplier_id, format, record_count, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+      .run(
+        "legacy-1",
+        TEST_SUPPLIER_ID,
+        "api",
+        1,
+        JSON.stringify([{ sku: "TSA-TIRE-225-45-17", cost: 61, stock: 4 }]),
+        new Date().toISOString()
+      );
+    legacy.close();
+
+    closeG05IsolatedStore();
+    openG05IsolatedStore(storePath);
+    const offers = listG05Offers(TEST_SUPPLIER_ID);
+    expect(offers.some((row) => row.sku === "TSA-TIRE-225-45-17")).toBe(true);
+    const reopened = openIsolatedStore(storePath);
+    const leftover = (reopened.prepare("SELECT feed_id FROM g05_http_feeds WHERE feed_id = ?") as unknown as { get: (id: string) => unknown }).get("legacy-1") as
+      | { feed_id: string }
+      | undefined;
+    expect(leftover?.feed_id).toBe("legacy-1");
+    reopened.close();
+    closeG05IsolatedStore();
+  });
+
+  it("keeps explicit product ids for non-fixture SKUs and reports unresolved ids", () => {
+    const storePath = makeTempG05StorePath("g05-sku-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    delete process.env.BUZZARD_G05_HTTP_STORE_PATH;
+    resetG05IsolatedStore(storePath);
+    const unified = require("./unifiedStore.js") as {
+      persistFeed: (input: Record<string, unknown>) => unknown;
+      listOffers: (supplierId: string) => Array<{ sku: string; product_id: string | null }>;
+      compareOfferConsistency: (supplierId: string) => {
+        ok: boolean;
+        unresolved: Array<{ sku: string; reason: string }>;
+      };
+    };
+
+    unified.persistFeed({
+      feedId: "wave5-non-fixture-1",
+      supplierId: TEST_SUPPLIER_ID,
+      format: "manual",
+      source: "wave5-non-fixture",
+      records: [
+        { sku: "EXT-SKU-RESOLVED", productId: "catalog-ext-1", cost: 10, stock: 2 },
+        { sku: "EXT-SKU-UNRESOLVED", cost: 11, stock: 3 },
+      ],
+    });
+
+    const offers = unified.listOffers(TEST_SUPPLIER_ID);
+    expect(offers.find((row) => row.sku === "EXT-SKU-RESOLVED")?.product_id).toBe("catalog-ext-1");
+    expect(offers.find((row) => row.sku === "EXT-SKU-UNRESOLVED")?.product_id).toBeNull();
+    const consistency = unified.compareOfferConsistency(TEST_SUPPLIER_ID);
+    expect(consistency.ok).toBe(false);
+    expect(consistency.unresolved.some((row) => row.sku === "EXT-SKU-UNRESOLVED" && row.reason === "PRODUCT_ID_UNRESOLVED")).toBe(
+      true
+    );
+    closeG05IsolatedStore();
+  });
+
+  it("migrates legacy credit entries with the account currency and does not drop rows", () => {
+    const storePath = makeTempG05StorePath("g05-legacy-credit-");
+    process.env.BUZZARD_G05_STORE_PATH = storePath;
+    delete process.env.BUZZARD_G05_HTTP_STORE_PATH;
+    const { openIsolatedStore } = require("../../server/lib/finalWave/isolatedStore.js") as {
+      openIsolatedStore: (filePath: string) => {
+        exec: (sql: string) => unknown;
+        prepare: (sql: string) => { run: (...args: unknown[]) => unknown; get: (...args: unknown[]) => unknown };
+        close: () => void;
+      };
+    };
+    const legacy = openIsolatedStore(storePath);
+    legacy.exec(`
+      CREATE TABLE g05_http_credit (
+        supplier_id TEXT PRIMARY KEY,
+        currency TEXT NOT NULL,
+        credit_limit REAL NOT NULL,
+        balance REAL NOT NULL,
+        available REAL NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE g05_http_credit_entries (
+        entry_id TEXT PRIMARY KEY,
+        supplier_id TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        amount REAL NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    `);
+    legacy
+      .prepare(
+        "INSERT INTO g05_http_credit (supplier_id, currency, credit_limit, balance, available, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+      .run(TEST_SUPPLIER_ID, "CHF", 80, 5, 75, new Date().toISOString());
+    legacy
+      .prepare(
+        "INSERT INTO g05_http_credit_entries (entry_id, supplier_id, kind, amount, created_at) VALUES (?, ?, ?, ?, ?)"
+      )
+      .run("legacy-credit-1", TEST_SUPPLIER_ID, "APPLY", 5, new Date().toISOString());
+    legacy.close();
+
+    closeG05IsolatedStore();
+    openG05IsolatedStore(storePath);
+    const reopened = openIsolatedStore(storePath);
+    const entry = reopened
+      .prepare("SELECT entry_id, currency, amount FROM g05_credit_entries WHERE entry_id = ?")
+      .get("legacy-credit-1") as { entry_id: string; currency: string; amount: number } | undefined;
+    const leftover = reopened.prepare("SELECT entry_id FROM g05_http_credit_entries WHERE entry_id = ?").get("legacy-credit-1") as
+      | { entry_id: string }
+      | undefined;
+    expect(entry?.entry_id).toBe("legacy-credit-1");
+    expect(entry?.currency).toBe("CHF");
+    expect(entry?.amount).toBe(5);
+    expect(leftover?.entry_id).toBe("legacy-credit-1");
+    reopened.close();
+    closeG05IsolatedStore();
   });
 });

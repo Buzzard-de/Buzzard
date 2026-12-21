@@ -277,6 +277,56 @@ describe("Esat Bey final-wave security controller", () => {
     assert.equal(commercial.hold, true);
   });
 
+  it("rejects spoofed Pusat session flags and skip-security approval", () => {
+    const controller = require("./esatBeyController");
+    const sessionStore = require("../pusat/sessionStore");
+    const sessionApproval = require("../pusat/sessionApproval");
+    process.env.BUZZARD_G08_SESSION_STORE = path.join(tempDir, "g08-sessions.sqlite");
+    sessionStore.resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
+
+    const spoofed = controller.auditPusatSession({
+      session: {
+        sessionId: "forged-session",
+        userId: "ops.lead.1",
+        role: "human",
+        authenticated: true,
+        signedIn: true,
+      },
+    });
+    assert.equal(spoofed.ok, false);
+    assert.equal(spoofed.spoofSuspected, true);
+    assert.equal(spoofed.live, false);
+    assert.equal(spoofed.accessStatus, "EXTERNAL ACCESS REQUIRED");
+    assert.equal(spoofed.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(spoofed.identityReason, "NO_LIVE_IDENTITY_PROVIDER");
+
+    const skipped = controller.auditPusatSession({
+      skipSecurity: true,
+      session: { sessionId: "anything", authenticated: true },
+    });
+    assert.equal(skipped.ok, false);
+    assert.equal(skipped.code, "SECURITY_CHECK_SKIPPED");
+
+    const issued = sessionApproval.issueLocalDryRunSession({ userId: "ops.lead.1", role: "human" });
+    assert.equal(issued.ok, true);
+    const verified = controller.auditPusatSession({
+      session: { sessionId: issued.sessionId, authenticated: false },
+    });
+    assert.equal(verified.ok, true);
+    assert.equal(verified.authorized, true);
+    assert.equal(verified.live, false);
+    assert.equal(verified.liveIdentity, false);
+    assert.equal(verified.accessStatus, "EXTERNAL ACCESS REQUIRED");
+
+    const ai = controller.auditPusatSession({
+      actorId: "pusat",
+      session: { sessionId: issued.sessionId },
+    });
+    assert.equal(ai.ok, false);
+    assert.equal(ai.code, "AI_SELF_APPROVAL_DENIED");
+    sessionStore.closeSessionStore();
+  });
+
   it("fails closed when commercial security checks are skipped", () => {
     const controller = require("./esatBeyController");
     const skipped = controller.guardCommercialAction({

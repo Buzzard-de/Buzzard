@@ -92,6 +92,9 @@ function unverifiedContext(reason: string, rate = 0): VatContext {
     included: false,
     reverseCharge: false,
     reason,
+    vatVerified: false,
+    chargeable: false,
+    rateKnown: false,
   };
 }
 

@@ -15,7 +15,7 @@ import { pricingFail, pricingOk, type PricingEngineResult } from "./result";
 import type { PriceQuote, PricingInput, PricingResult, PricingStatus } from "./types";
 
 function failedTaxContext() {
-  return { rate: 0, included: false, reverseCharge: false, reason: "FAILED" };
+  return { rate: 0, included: false, reverseCharge: false, reason: "FAILED", vatVerified: false, chargeable: false, rateKnown: false };
 }
 
 /**

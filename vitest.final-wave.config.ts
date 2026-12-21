@@ -24,6 +24,7 @@ export default defineConfig({
       "lib/parallel-integration.completion.test.ts",
       "lib/final-wave.integration.test.ts",
       "server/__tests__/finalWaveIsolatedStore.test.mjs",
+      "server/__tests__/finalWavePluginBinding.test.mjs",
     ],
     fileParallelism: false,
     globals: false,

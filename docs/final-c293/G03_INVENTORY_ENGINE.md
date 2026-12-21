@@ -58,6 +58,7 @@ Every public result keeps `live: false`.
 - Consistency repair recomputes reserved/saleable quantities from holding reservations.
 - Anomaly detection reports reserved/saleable drift, over-reservation, ledger drift, sudden stock drops, orphan reservations, and duplicate order holds.
 - Wave-1 in-memory reservation, availability, consistency, and monitoring tests still pass.
+- Coordinator bind: G01 availability and G02 dry-run reservations use this persistent store when it already has the matching product or offer. `STOCK_BUY` stays `BLOCKED`.
 
 ## Tests
 

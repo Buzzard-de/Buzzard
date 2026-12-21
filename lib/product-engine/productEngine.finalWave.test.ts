@@ -291,6 +291,12 @@ describe("G01 final wave — PIM, supplier, inventory, marketplace bridges", () 
   afterEach(() => {
     runtime.closeStore();
     clearStockRegistry();
+    try {
+      require("../inventory-engine/persistentInventory.js").closePersistentStore();
+    } catch {
+      /* G03 store was not opened */
+    }
+    delete process.env.BUZZARD_FINAL_WAVE_G03_DB;
   });
 
   it("maps a local product onto existing PIM shapes without a live PIM write", () => {
@@ -360,6 +366,37 @@ describe("G01 final wave — PIM, supplier, inventory, marketplace bridges", () 
     expect(inventory.live).toBe(false);
     expect(inventory.dryRun).toBe(true);
     expect(inventory.data?.available).toBe(true);
+  });
+
+  it("reads availability from the G03 persistent inventory store when that store has the product", () => {
+    const persistent = require("../inventory-engine/persistentInventory.js");
+    const g03Path = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "g01-g03-link-")), "g03-inventory.sqlite");
+    process.env.BUZZARD_FINAL_WAVE_G03_DB = g03Path;
+    persistent.openInventoryStore(g03Path);
+
+    const product = buildProduct();
+    runtime.createProduct(product);
+    persistent.syncSupplierStockLocal({
+      supplierId: "sup-local",
+      records: [
+        {
+          productId: product.productId,
+          supplierSku: "SUP-G01-F1",
+          supplierOfferId: "SUP-G01-F1",
+          rawQuantity: 3,
+          bufferValue: 0,
+          ean: product.ean,
+        },
+      ],
+    });
+
+    const linked = runtime.readAvailability(product.productId, { quantity: 1 });
+    expect(linked.ok).toBe(true);
+    expect(linked.data.source).toBe("g03-persistent-inventory");
+    expect(linked.data.available).toBe(true);
+    expect(linked.data.saleableQuantity).toBe(3);
+    expect(linked.data.wmsOpened).toBe(false);
+    envelopeGuard(linked);
   });
 
   it("exports a marketplace payload with published false and live false", () => {

@@ -3,12 +3,12 @@ product_http,G01,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/p
 product_store,G01,isolated SQLite,INTEGRATION COMPLETE,false,finalWaveStore via isolatedStore.js,not production catalog
 product_pim,G01,PIM canonical model,INTEGRATION COMPLETE,false,PIM mapping persistedToPim false,live PIM write blocked
 product_supplier,G01,G05,INTEGRATION COMPLETE,false,in-process offer read and select,live supplier feed absent
-product_inventory,G01,G03,PARTIAL,false,G01 availability uses product-local stock,not G03 persistent inventory
+product_inventory,G01,G03,INTEGRATION COMPLETE,false,G01 availability reads G03 persistent stock when that isolated store has the product,fallback to product-local stock if G03 has no matching record
 product_marketplace,G01,G06,INTEGRATION COMPLETE,false,marketplace payload published false,no live publish
 order_http,G02,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/orders dry-run and commercial refuse,server.js not started
 order_store,G02,isolated SQLite,INTEGRATION COMPLETE,false,order persistence reload tests,not production catalog
 order_checkout,G02,checkout bridge,BLOCKED,false,commercial checkout SALES_DISABLED,sales lock
-order_inventory,G02,G03,PARTIAL,false,engineLinks getReservation and snapshots,G03 persistent reservations not used by G02
+order_inventory,G02,G03,INTEGRATION COMPLETE,false,dry-run reserve release and engineLinks use G03 when the offer exists,fallback to wave-1 in-memory reservations if G03 has no matching offer
 order_payment,G02,G10,INTEGRATION COMPLETE,false,payment dry-run link; no money movement,live payment EXTERNAL ACCESS REQUIRED
 order_refund_credit,G02,G05,INTEGRATION COMPLETE,false,supplier credit note dry-run,no live credit settlement
 inventory_http,G03,isolated HTTP host,INTEGRATION COMPLETE,false,sync availability reserve stock-buy refuse,server.js not started

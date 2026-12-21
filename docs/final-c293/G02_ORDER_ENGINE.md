@@ -27,7 +27,7 @@ In-memory dry-run create, validation, management, cancel, return, and refund fro
 
 `/tmp/buzzard-final-c293/g02-order/.isolated-order-store/orders.sqlite`
 
-Orders, refunds, returns, idempotency fingerprints, and price snapshots survive a memory clear and reload. Inventory reservation rows stay in the inventory engine memory; the order store keeps reservation snapshots for inspection after reload.
+Orders, refunds, returns, idempotency fingerprints, and price snapshots survive a memory clear and reload. When the isolated G03 store has the offer, dry-run reservations are written there. Otherwise wave-1 in-memory reservations remain. The order store keeps reservation snapshots for inspection after reload.
 
 ### HTTP plugin
 
@@ -52,7 +52,7 @@ Every public result keeps `live: false`, `dryRun: true`, `realMoneyMovement: fal
 
 In-process links use existing APIs only:
 
-- inventory: `getReservation`
+- inventory: G03 `getPersistentReservation` when the persistent reservation exists, otherwise wave-1 `getReservation`
 - payment: `paymentService.createPaymentIntent({ dryRun: true })` plus the order payment record
 - supplier credit: `trackSupplierCredit`, `getSupplierCreditBalance`, `recordSupplierCreditNote`
 
@@ -71,7 +71,7 @@ npx vitest run --config vitest.isolated-lib.config.ts \
   lib/order-engine/orderEngine.test.ts
 ```
 
-Result: 3 files, 64 tests passed (foundation 32, completion 22, final wave 10).
+Result after the 21 December G03 bind: foundation 32, completion 22, final wave 11.
 
 ## Safety
 

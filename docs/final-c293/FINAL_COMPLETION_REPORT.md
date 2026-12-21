@@ -1,6 +1,6 @@
 # Buzzard final completion wave — coordinator report
 
-Date: 20 December 2026, Europe/Berlin  
+Date: 21 December 2026, Europe/Berlin  
 Coordinator branch: `cursor/g00-final-integration-c293`  
 Worktree: `/tmp/buzzard-final-c293/integration`  
 Wave-1 base preserved: `cursor/g00-integration-controller-c293` @ `bfe9d89c`  
@@ -62,8 +62,8 @@ A gitignored worktree copy `server/data/buzzard.db` can appear when supplier per
 
 | Group | Local code | Local integration | Local tests | Live | Production label |
 | --- | --- | --- | --- | --- | --- |
-| G01 Product | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 29/29 | NOT LIVE | not COMPLETE AND VERIFIED |
-| G02 Order | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 64/64 with foundation | NOT LIVE | not COMPLETE AND VERIFIED |
+| G01 Product | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 30/30 | NOT LIVE | not COMPLETE AND VERIFIED |
+| G02 Order | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 65/65 with foundation | NOT LIVE | not COMPLETE AND VERIFIED |
 | G03 Inventory | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 23/23 | NOT LIVE | STOCK_BUY BLOCKED |
 | G04 Pricing | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 27/27 | NOT LIVE | VAT unverified |
 | G05 Supplier | CODE COMPLETE for dry-run scope | INTEGRATION COMPLETE on isolated HTTP | TEST VERIFIED 28/28 | NOT LIVE | EXTERNAL ACCESS REQUIRED |
@@ -77,10 +77,14 @@ A gitignored worktree copy `server/data/buzzard.db` can appear when supplier per
 
 The isolated HTTP flow created a product, updated it, synced inventory, reserved stock, quoted a price, created a dry-run order, refused commercial create, refused stock buy, kept EE VAT unverified, refused marketplace real-account calls, skipped-security failed closed, and refused PayPal capture plus DHL labels.
 
+Local G01/G02 inventory bind, 21 December 2026:
+
+- When the isolated G03 store has the product, G01 availability reads that persistent stock and reports `source: g03-persistent-inventory`.
+- When the isolated G03 store has the offer, G02 dry-run reserve, release, consume, and engine-link lookup use G03 persistent reservations.
+- If G03 has no matching record, G01 still falls back to product-local stock and G02 still falls back to wave-1 in-memory reservations.
+
 Remaining local integration gaps:
 
-- G01 availability still reads product-local stock, not the G03 persistent inventory store.
-- G02 reservation lookup still uses wave-1 in-memory inventory APIs and order-store snapshots, not G03 persistent reservations.
 - G05 HTTP SQLite and the TypeScript supplier store are separate files.
 - Plugins auto-load if `server.js` starts. This wave did not start `server.js`, so production process mount was not live-verified.
 - G08 session gate rejects name strings, but still trusts a caller-supplied authenticated session object. That is not live identity.
@@ -91,7 +95,7 @@ Remaining local integration gaps:
 
 | Suite | Result |
 | --- | --- |
-| `vitest.final-wave.config.ts` | 201/201 passed |
+| `vitest.final-wave.config.ts` | 203/203 passed |
 | Order foundation `orderEngine.test.ts` | 32/32 passed |
 | Orchestrator foundation `aiOrchestrator.test.ts` | 45/45 passed |
 | Pusat wave-1 completion | 6/6 passed |
@@ -106,4 +110,4 @@ Coordinator isolated HTTP integration: 6/6 passed.
 
 ## Stop condition
 
-Sales lock stays closed. No new development starts after this report. User review is required before any merge or production decision.
+Sales lock stays closed. User review is required before any merge or production decision. The 21 December continuation closed the local G01/G02 to G03 bind only. It did not unlock sales, start `server.js`, or mark any module LIVE.

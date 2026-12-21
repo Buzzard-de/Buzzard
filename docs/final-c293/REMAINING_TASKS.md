@@ -1,6 +1,6 @@
 # Remaining tasks — final completion wave
 
-No new development starts from this report. These items remain after local dry-run completion.
+These items remain after local dry-run completion. The 21 December continuation closed the local G01/G02 to G03 bind. Sales stay closed.
 
 ## Human approval
 
@@ -10,11 +10,13 @@ No new development starts from this report. These items remain after local dry-r
 
 ## Integration gaps still open
 
-- Bind G01 availability to G03 persistent inventory.
-- Bind G02 reservations to G03 persistent inventory instead of wave-1 in-memory stock.
 - Unify G05 HTTP SQLite with the TypeScript supplier store if one store is required.
 - Start and verify plugin mount on a process that does not open protected catalogs. `server.js` currently opens the default catalog path at startup.
 - Replace caller-supplied Pusat session flags with verified live identity before treating approval as production-grade.
+
+## Local fallback still present
+
+- G01 availability and G02 reservations use the G03 persistent store only when that isolated store already has the matching product or offer. If G03 has no matching record, G01 still falls back to product-local stock and G02 still falls back to wave-1 in-memory reservations.
 
 ## External access
 

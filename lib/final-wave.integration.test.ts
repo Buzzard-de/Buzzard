@@ -185,6 +185,15 @@ describe("final wave coordinator integration", () => {
     expect(availability.body.live).toBe(false);
     expect(availability.body.data.available).toBe(true);
 
+    const productAvailability = await request(
+      host.baseUrl,
+      "GET",
+      "/api/final-wave/products/g01-final-flow/availability?quantity=1"
+    );
+    expect(productAvailability.body.live).toBe(false);
+    expect(productAvailability.body.data.source).toBe("g03-persistent-inventory");
+    expect(productAvailability.body.data.available).toBe(true);
+
     const reserved = await request(host.baseUrl, "POST", "/api/final-wave/inventory/reserve", {
       productId: "g01-final-flow",
       supplierId: "SUP-FINAL",
@@ -194,6 +203,21 @@ describe("final wave coordinator integration", () => {
     });
     expect(reserved.body.live).toBe(false);
     expect(reserved.body.ok).toBe(true);
+
+    const tireSync = await request(host.baseUrl, "POST", "/api/final-wave/inventory/sync", {
+      supplierId: "TEST_SUPPLIER_A",
+      records: [
+        {
+          productId: "reifen-pilot-sport",
+          supplierSku: "TSA-TIRE-225-45-17",
+          supplierOfferId: "TSA-TIRE-225-45-17",
+          rawQuantity: 8,
+          bufferValue: 0,
+        },
+      ],
+    });
+    expect(tireSync.body.ok).toBe(true);
+    expect(tireSync.body.purchased).toBe(false);
 
     const quote = await request(host.baseUrl, "POST", "/api/final-wave/pricing/quote", {
       productId: "reifen-pilot-sport",
@@ -216,6 +240,8 @@ describe("final wave coordinator integration", () => {
     });
     expect(order.body.live).toBe(false);
     expect(order.body.ok).toBe(true);
+    expect(order.body.links.inventory[0].found).toBe(true);
+    expect(order.body.links.inventory[0].source).toBe("g03-persistent-inventory");
 
     const vat = await request(host.baseUrl, "GET", "/api/final-wave/markets/EE/vat");
     expect(vat.body.live).toBe(false);

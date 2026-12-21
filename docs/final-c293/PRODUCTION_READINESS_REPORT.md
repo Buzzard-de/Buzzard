@@ -1,6 +1,6 @@
 # Production readiness report — final completion wave
 
-Date: 20 December 2026, Europe/Berlin
+Date: 21 December 2026, Europe/Berlin
 
 ## Decision
 
@@ -32,7 +32,7 @@ Sales stay closed. `STOCK_BUY` stays `BLOCKED`.
 | Label | Count / state |
 | --- | --- |
 | CODE COMPLETE for local dry-run scope | 10 groups |
-| INTEGRATION COMPLETE on isolated HTTP | 10 groups, with G01/G02 inventory links still partial |
+| INTEGRATION COMPLETE on isolated HTTP | 10 groups. G01 availability and G02 reservations use G03 when that isolated store has the matching record |
 | TEST VERIFIED locally | yes, suites in TEST_RESULTS.md |
 | LIVE VERIFIED | 0 |
 | EXTERNAL ACCESS REQUIRED | suppliers, marketplaces, payments, carriers, official tax/customs/sanctions, live identity |

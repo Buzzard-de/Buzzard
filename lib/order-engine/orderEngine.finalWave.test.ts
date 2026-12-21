@@ -41,6 +41,7 @@ const { assertIsolatedPath } = require("../../server/lib/finalWave/pathGuard.js"
 
 const ORIGINAL_SALES = process.env.BUZZARD_SALES_ENABLED;
 const ORIGINAL_STORE = process.env.BUZZARD_FINAL_WAVE_ORDER_STORE;
+const ORIGINAL_G03 = process.env.BUZZARD_FINAL_WAVE_G03_DB;
 
 function tempStorePath(): string {
   return path.join(fs.mkdtempSync(path.join(os.tmpdir(), "g02-order-store-")), "orders.sqlite");
@@ -73,6 +74,13 @@ describe("Order Engine final wave", () => {
     else process.env.BUZZARD_SALES_ENABLED = ORIGINAL_SALES;
     if (ORIGINAL_STORE === undefined) delete process.env.BUZZARD_FINAL_WAVE_ORDER_STORE;
     else process.env.BUZZARD_FINAL_WAVE_ORDER_STORE = ORIGINAL_STORE;
+    try {
+      require("../inventory-engine/persistentInventory.js").closePersistentStore();
+    } catch {
+      /* G03 store was not opened */
+    }
+    if (ORIGINAL_G03 === undefined) delete process.env.BUZZARD_FINAL_WAVE_G03_DB;
+    else process.env.BUZZARD_FINAL_WAVE_G03_DB = ORIGINAL_G03;
   });
 
   describe("isolated persistence", () => {
@@ -159,6 +167,38 @@ describe("Order Engine final wave", () => {
       expect(links.data?.payment.localStatus).toBe("CAPTURED");
       expect(links.data?.suppliers[0]?.supplierId).toBeTruthy();
       expect(links.data?.suppliers[0]?.realMoneyMovement).toBe(false);
+    });
+
+    it("reserves dry-run orders against G03 persistent inventory when that store has the offer", async () => {
+      const persistent = require("../inventory-engine/persistentInventory.js");
+      const g03Path = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "g02-g03-link-")), "g03-inventory.sqlite");
+      process.env.BUZZARD_FINAL_WAVE_G03_DB = g03Path;
+      persistent.openInventoryStore(g03Path);
+      persistent.syncSupplierStockLocal({
+        supplierId: "TEST_SUPPLIER_A",
+        records: [
+          {
+            productId: "bremsscheibe-280",
+            supplierSku: "TSA-DISC-280",
+            supplierOfferId: "TSA-DISC-280",
+            rawQuantity: 6,
+            bufferValue: 0,
+          },
+        ],
+      });
+
+      const created = await createOrder(buildSingleItemOrderInput("bremsscheibe-280"));
+      expect(created.ok).toBe(true);
+      const links = inspectOrderEngineLinks(created.order!.orderId);
+      expect(links.data?.inventory[0]?.found).toBe(true);
+      expect(links.data?.inventory[0]?.source).toBe("g03-persistent-inventory");
+      const held = persistent.getPersistentReservation(created.order!.reservationIds[0]);
+      expect(held.ok).toBe(true);
+      expect(held.data.status).toBe("ACTIVE");
+
+      expect(cancelOrder(created.order!.orderId, { customerId: TEST_CUSTOMER_A }).ok).toBe(true);
+      const released = persistent.getPersistentReservation(created.order!.reservationIds[0]);
+      expect(released.data.status).toBe("RELEASED");
     });
   });
 

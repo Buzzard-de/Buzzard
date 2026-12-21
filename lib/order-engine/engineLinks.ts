@@ -29,7 +29,7 @@ function loadPaymentService(): {
 export interface InventoryReservationLink {
   reservationId: string;
   found: boolean;
-  source: "inventory-engine" | "order-store-snapshot" | "missing";
+  source: "inventory-engine" | "g03-persistent-inventory" | "order-store-snapshot" | "missing";
   status?: string;
   productId?: string;
   quantity?: number;
@@ -57,8 +57,48 @@ export interface SupplierCreditLink {
   realMoneyMovement: false;
 }
 
+function loadPersistentReservation(reservationId: string): {
+  reservationId: string;
+  status?: string;
+  productId?: string;
+  quantity?: number;
+  orderId?: string;
+} | null {
+  try {
+    const bridge = requireFromRoot<{
+      getPersistentReservation: (id: string) => {
+        reservationId: string;
+        status?: string;
+        productId?: string;
+        quantity?: number;
+        orderId?: string;
+      } | null;
+    }>("lib/inventory-engine/persistentBridge.js");
+    return bridge.getPersistentReservation(reservationId);
+  } catch {
+    return null;
+  }
+}
+
 export function snapshotOrderReservations(order: BuzzardOrder): InventoryReservationLink[] {
   return order.reservationIds.map((reservationId) => {
+    const persistent = loadPersistentReservation(reservationId);
+    if (persistent) {
+      persistReservationSnapshot({
+        reservationId,
+        orderId: order.orderId,
+        payload: { ...persistent },
+      });
+      return {
+        reservationId,
+        found: true,
+        source: "g03-persistent-inventory" as const,
+        status: persistent.status,
+        productId: persistent.productId,
+        quantity: persistent.quantity,
+        orderId: persistent.orderId,
+      };
+    }
     const live = getReservation(reservationId);
     if (live) {
       persistReservationSnapshot({

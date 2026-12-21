@@ -41,7 +41,7 @@ Unchanged: wave-1 TypeScript engine, `server/server.js`, `server/lib/db.js`, `se
 | HTTP plugin | `finalWaveG01ProductPlugin.js` registers `/api/final-wave/products` list/get/create/update/validate/lifecycle/category/attributes plus read-only PIM/offers/availability/marketplace routes. |
 | PIM bridge | Maps local records onto `PimProduct`, `PimProductDetail`, `ProductCatalogPimProductRow`, and `normalizeCanonicalProduct`. `persistedToPim: false`. |
 | Supplier bridge | Reads local offers and selects a dry-run supplier. Tests also call `selectBestSupplier` and `selectSupplierForOffer`. Stock buy stays blocked. |
-| Inventory bridge | Reads isolated product/offer stock. Tests also call inventory-engine `applyLocalSupplierStockUpdate` and `getStockAvailability`. WMS DB is not opened. |
+| Inventory bridge | Prefers G03 persistent inventory when that isolated store has the product (`source: g03-persistent-inventory`). Falls back to isolated product/offer stock when G03 has no matching record. Tests also call inventory-engine `applyLocalSupplierStockUpdate` and `getStockAvailability`. WMS DB is not opened. |
 | Marketplace export | Builds a sandbox listing payload with `published: false`, `live: false`, `dryRun: true`. |
 
 ## API status

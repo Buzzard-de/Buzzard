@@ -5,59 +5,14 @@
 const fs = require("fs");
 const path = require("path");
 const { envelope, fail } = require("../lib/finalWave/envelope");
-const { openIsolatedStore } = require("../lib/finalWave/isolatedStore");
+const unifiedStore = require("../../lib/supplier-engine/unifiedStore");
 
 const ROOT = path.join(__dirname, "..", "..");
-const DEFAULT_STORE = "/tmp/buzzard-final-c293/isolated-db/g05-supplier-http.sqlite";
 const TEST_SUPPLIER_ID = "TEST_SUPPLIER_A";
-const FIXTURE_SKU_MAP = {
-  "TSA-TIRE-225-45-17": "reifen-pilot-sport",
-  "TSA-OIL-5W30-5L": "motoroel-5w30",
-  "TSA-DISC-280": "bremsscheibe-280",
-  "TSA-PADS-FRONT": "bremsbelaege-vorder",
-};
-
-let db = null;
+const FIXTURE_SKU_MAP = unifiedStore.FIXTURE_SKU_MAP;
 
 function storePath() {
-  return process.env.BUZZARD_G05_HTTP_STORE_PATH || process.env.BUZZARD_G05_STORE_PATH || DEFAULT_STORE;
-}
-
-function getDb() {
-  if (db) return db;
-  db = openIsolatedStore(storePath());
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS g05_http_feeds (
-      feed_id TEXT PRIMARY KEY,
-      supplier_id TEXT NOT NULL,
-      format TEXT NOT NULL,
-      record_count INTEGER NOT NULL,
-      payload_json TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS g05_http_credit (
-      supplier_id TEXT PRIMARY KEY,
-      currency TEXT NOT NULL,
-      credit_limit REAL NOT NULL,
-      balance REAL NOT NULL,
-      available REAL NOT NULL,
-      updated_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS g05_http_credit_entries (
-      entry_id TEXT PRIMARY KEY,
-      supplier_id TEXT NOT NULL,
-      kind TEXT NOT NULL,
-      amount REAL NOT NULL,
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS g05_http_errors (
-      error_id TEXT PRIMARY KEY,
-      code TEXT NOT NULL,
-      message TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-  `);
-  return db;
+  return unifiedStore.resolveUnifiedStorePath();
 }
 
 function json(res, status, body) {
@@ -71,27 +26,25 @@ function json(res, status, body) {
 
 function recordError(code, message) {
   try {
-    getDb()
-      .prepare("INSERT INTO g05_http_errors (error_id, code, message, created_at) VALUES (?, ?, ?, ?)")
-      .run(`err-${Date.now()}-${Math.random().toString(16).slice(2)}`, code, message, new Date().toISOString());
+    unifiedStore.persistError({
+      errorId: `err-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      code,
+      message,
+      retryable: false,
+    });
   } catch {
     /* isolated store optional for error log */
   }
 }
 
 function persistFeed(supplierId, format, records) {
-  getDb()
-    .prepare(
-      "INSERT OR REPLACE INTO g05_http_feeds (feed_id, supplier_id, format, record_count, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-    )
-    .run(
-      `${format}-${supplierId}-${Date.now()}`,
-      supplierId,
-      format,
-      records.length,
-      JSON.stringify(records),
-      new Date().toISOString()
-    );
+  unifiedStore.persistFeed({
+    feedId: `${format}-${supplierId}-${Date.now()}`,
+    supplierId,
+    format,
+    source: `${format}:http-dry-run`,
+    records,
+  });
 }
 
 function readJson(filePath) {
@@ -315,7 +268,7 @@ function safety() {
 }
 
 function creditAccount(supplierId) {
-  return getDb().prepare("SELECT * FROM g05_http_credit WHERE supplier_id = ?").get(supplierId);
+  return unifiedStore.readCreditAccount(supplierId);
 }
 
 function snapshotCredit(row) {
@@ -485,11 +438,14 @@ function register(app) {
     const supplierId = (req.body && req.body.supplierId) || TEST_SUPPLIER_ID;
     const limit = Number((req.body && req.body.limit) || 0);
     const now = new Date().toISOString();
-    getDb()
-      .prepare(
-        "INSERT OR REPLACE INTO g05_http_credit (supplier_id, currency, credit_limit, balance, available, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
-      )
-      .run(supplierId, "EUR", limit, 0, limit, now);
+    unifiedStore.persistCreditAccount({
+      supplierId,
+      currency: "EUR",
+      limit,
+      balance: 0,
+      available: limit,
+      updatedAt: now,
+    });
     json(res, 200, envelope(true, { account: snapshotCredit(creditAccount(supplierId)), code: "CREDIT_ACCOUNT_OPENED" }));
   });
 
@@ -511,9 +467,22 @@ function register(app) {
     }
     const balance = row.balance + amount;
     const available = Math.max(0, row.credit_limit - balance);
-    getDb()
-      .prepare("UPDATE g05_http_credit SET balance = ?, available = ?, updated_at = ? WHERE supplier_id = ?")
-      .run(balance, available, new Date().toISOString(), supplierId);
+    unifiedStore.persistCreditAccount({
+      supplierId,
+      currency: row.currency || "EUR",
+      limit: row.credit_limit,
+      balance,
+      available,
+      updatedAt: new Date().toISOString(),
+    });
+    unifiedStore.persistCreditEntry({
+      entryId: `credit-${supplierId}-${Date.now()}`,
+      supplierId,
+      kind: "APPLY",
+      amount,
+      currency: row.currency || "EUR",
+      createdAt: new Date().toISOString(),
+    });
     json(res, 200, envelope(true, { account: snapshotCredit(creditAccount(supplierId)), code: "CREDIT_APPLIED_DRY_RUN" }));
   });
 
@@ -560,4 +529,8 @@ function register(app) {
   });
 }
 
-module.exports = { register, parseXml, parseCsv, safety };
+function closeStore() {
+  unifiedStore.closeUnifiedStore();
+}
+
+module.exports = { register, parseXml, parseCsv, safety, closeStore, storePath };

@@ -97,7 +97,7 @@ Hedef dal `cursor/g00-final-integration-c293` karşısında GitHub dosya listesi
 - G01 `finalWaveInventoryBridge.js` fallback işaretleri
 - G02 `reservation.ts` `G03_RECORD_REQUIRED`
 
-Bu rapor commit'i #562'ye ayrıca eklenecektir. Rapor yazıldığı anda uzak #562 başı `e6db4cbf` idi.
+Bu rapor `7575af948ddda8833fc1a1a6a9a65998a7520ef3` ile #562'ye eklendi. Wave 5 runtime başı `e6db4cbf` olarak kaldı; rapor commit'i yalnızca bu dosyayı ekler.
 
 ## 4. Test sonuçları
 
@@ -156,7 +156,7 @@ Phase A geçtikten sonra yalnızca mevcut PR kaynak dalları, force olmadan, fas
 | `cursor/g08-pusat-wave3-c293` | `905451d7` | `018c79af` | güncellendi |
 | `cursor/g05-supplier-wave3-c293` | `f840786b` | `be2f6b06` | güncellendi |
 | `cursor/g09-esat-wave3-c293` | `7f7a0c38` | `0723f5d6` | güncellendi |
-| `cursor/g00-wave3-integration-c293` | `514726c4` | `e6db4cbf` | güncellendi |
+| `cursor/g00-wave3-integration-c293` | `514726c4` | `e6db4cbf`, ardından rapor `7575af94` | güncellendi |
 
 Push hatası, beklenmeyen dal değişikliği veya veri bütünlüğü sorunu çıkmadı. `main` push edilmedi. Yeni PR açılmadı. Hiçbir PR birleştirilmedi.
 
@@ -165,7 +165,7 @@ Push sonrası GitHub:
 - #559 açık, mergeable, hedef `cursor/g00-final-integration-c293`, baş `018c79af`
 - #560 açık, mergeable, hedef aynı, baş `be2f6b06`
 - #561 açık, mergeable, hedef aynı, baş `0723f5d6`
-- #562 açık, mergeable, hedef aynı, baş `e6db4cbf`
+- #562 açık, mergeable, hedef aynı, Wave 5 runtime başı `e6db4cbf`, rapor sonrası baş `7575af94`
 
 ## 8. GitHub CI durumu
 

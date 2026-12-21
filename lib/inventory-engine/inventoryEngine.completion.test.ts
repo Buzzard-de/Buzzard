@@ -182,6 +182,23 @@ describe("Inventory Engine completion (local/dry-run)", () => {
       expect(conflict.code).toBe("ORDER_RESERVATION_CONFLICT");
     });
 
+    it("rejects orderless reservations and still reserves with an orderId", () => {
+      processSupplierStockUpdate(buildStockUpdateFixture("reifen-pilot-sport", 20));
+      const orderless = createStockReservation({ ...TIRE, quantity: 1 });
+      expect(orderless.ok).toBe(false);
+      expect(orderless.reason).toBe("ORDER_ID_REQUIRED");
+      expect(orderless.reservation).toBeUndefined();
+
+      const blank = reserveStockLocal({ ...TIRE, quantity: 1, orderId: "   " });
+      expect(blank.ok).toBe(false);
+      expect(blank.code).toBe("ORDER_ID_REQUIRED");
+
+      const ordered = reserveStockLocal({ ...TIRE, quantity: 1, orderId: "ORD-REQUIRED-1" });
+      expect(ordered.ok).toBe(true);
+      expect(ordered.data?.orderId).toBe("ORD-REQUIRED-1");
+      expect(ordered.data?.status).toBe("ACTIVE");
+    });
+
     it("rejects non-integer quantities and oversells", () => {
       processSupplierStockUpdate(buildStockUpdateFixture("reifen-pilot-sport", 6));
       expect(createStockReservation({ ...TIRE, quantity: 1.5 }).reason).toBe("INVALID_QUANTITY");
@@ -314,11 +331,20 @@ describe("Inventory Engine completion (local/dry-run)", () => {
         { supplierSku: "TSA-PADS-FRONT", rawQuantity: 31 },
       ]);
       expect(sync.productsUpdated).toBe(1);
+      const orderless = createStockReservation({
+        productId: "bremsbelaege-vorder",
+        supplierId: TEST_SUPPLIER_ID,
+        supplierOfferId: "TSA-PADS-FRONT",
+        quantity: 1,
+      });
+      expect(orderless.ok).toBe(false);
+      expect(orderless.reason).toBe("ORDER_ID_REQUIRED");
       const reserved = createStockReservation({
         productId: "bremsbelaege-vorder",
         supplierId: TEST_SUPPLIER_ID,
         supplierOfferId: "TSA-PADS-FRONT",
         quantity: 1,
+        orderId: "ORD-FOUNDATION-1",
       });
       expect(reserved.ok).toBe(true);
       expect(reconcileConsumedReservations("bremsbelaege-vorder", TEST_SUPPLIER_ID, "TSA-PADS-FRONT", 31, 31)).toBe(0);

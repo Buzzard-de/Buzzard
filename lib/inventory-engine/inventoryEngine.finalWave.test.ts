@@ -149,6 +149,28 @@ describe("Inventory Engine final wave (isolated persistent, not LIVE)", () => {
     expect(availability.data.saleableQuantity).toBe(12);
   });
 
+  it("rejects reservation without an orderId and still reserves with an order", () => {
+    seedStock(8);
+    const orderless = inventory.reserveStock({ ...TIRE, quantity: 1 });
+    expect(orderless.ok).toBe(false);
+    expect(orderless.code).toBe("ORDER_ID_REQUIRED");
+    expect(orderless.data).toBeUndefined();
+
+    const blank = inventory.reserveStock({ ...TIRE, quantity: 1, orderId: "  " });
+    expect(blank.ok).toBe(false);
+    expect(blank.code).toBe("ORDER_ID_REQUIRED");
+
+    const store = require("./persistentStore.js").openPersistentStore(dbPath);
+    const rows = store.prepare(`SELECT reservation_id FROM reservations`).all();
+    expect(rows).toEqual([]);
+
+    const ordered = inventory.reserveStock({ ...TIRE, quantity: 1, orderId: "ORD-COORD-1" });
+    expect(ordered.ok).toBe(true);
+    expect(ordered.code).toBe("RESERVED");
+    expect(ordered.data.orderId).toBe("ORD-COORD-1");
+    expect(ordered.data.status).toBe("ACTIVE");
+  });
+
   it("writes a stock change ledger and product/order identity links", () => {
     seedStock(8);
     const reserved = inventory.reserveStock({ ...TIRE, quantity: 2, orderId: "ORD-LINK-1" });

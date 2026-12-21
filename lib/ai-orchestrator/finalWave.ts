@@ -147,6 +147,9 @@ export function decideFinalWaveApproval(input: {
   actorId?: string;
   humanActorId?: string;
   requestedBy?: string;
+  skipSecurity?: boolean;
+  securitySkipped?: boolean;
+  bypassSecurity?: boolean;
 }): OrchestratorResult<unknown> {
   const verified = verifySessionApprover(input);
   if (!verified.ok) {
@@ -154,6 +157,12 @@ export function decideFinalWaveApproval(input: {
       pending: true,
       approvalId: input.approvalId,
       label: NEEDS_HUMAN_APPROVAL,
+    });
+  }
+  if (input.skipSecurity === true || input.securitySkipped === true || input.bypassSecurity === true) {
+    return orchestratorFail("SECURITY_CHECK_SKIPPED", "SECURITY_CHECK_SKIPPED", {
+      pending: true,
+      approvalId: input.approvalId,
     });
   }
   const esat = requireFromRoot("../../server/lib/security/esatBeyController.js") as {

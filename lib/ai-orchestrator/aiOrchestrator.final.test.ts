@@ -99,6 +99,16 @@ describe("AI orchestrator final wave", () => {
     const issued = issueLocalDryRunSession({ userId: "admin@test", role: "human" });
     expect(issued.ok).toBe(true);
 
+    const skipped = decideFinalWaveApproval({
+      approvalId,
+      decision: "APPROVED",
+      skipSecurity: true,
+      session: { sessionId: issued.sessionId, authenticated: true },
+    });
+    expect(skipped.ok).toBe(false);
+    expect(skipped.code).toBe("SECURITY_CHECK_SKIPPED");
+    expect(getTaskApprovalStatus(created.task!.taskId)).toBe("PENDING");
+
     const signedIn = decideFinalWaveApproval({
       approvalId,
       decision: "APPROVED",

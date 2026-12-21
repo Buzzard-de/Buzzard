@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -11,6 +11,11 @@ const { createMeetingService } = require("../lib/pusat/meetings.js");
 const { createApprovalCenter, RISK } = require("../lib/pusat/humanApproval.js");
 const { createCategoryExperts } = require("../lib/pusat/categoryExperts.js");
 const { buyStock } = require("../lib/buzzardNative/core/specialists/stockEngine.js");
+const { issueLocalDryRunSession } = require("../lib/pusat/sessionApproval.js");
+const { resetSessionStore, closeSessionStore } = require("../lib/pusat/sessionStore.js");
+
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.STOCK_BUY = "BLOCKED";
 
 const dirs = [];
 
@@ -21,13 +26,29 @@ function tempDir(prefix) {
 }
 
 function tableNames(dbPath) {
+  if (!existsSync(dbPath)) return [];
   const db = new Database(dbPath, { readonly: true, fileMustExist: true });
   const names = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all().map((row) => row.name);
   db.close();
   return names;
 }
 
+function prepareSessionStore(prefix) {
+  const dir = tempDir(prefix);
+  process.env.BUZZARD_G08_SESSION_STORE = path.join(dir, "g08-sessions.sqlite");
+  resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
+  return dir;
+}
+
+function issueHumanSession(userId = "ops.lead.1") {
+  const issued = issueLocalDryRunSession({ userId, role: "human" });
+  expect(issued.ok).toBe(true);
+  expect(issued.live).toBe(false);
+  return { sessionId: issued.sessionId };
+}
+
 afterEach(() => {
+  closeSessionStore();
   while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true });
 });
 
@@ -56,6 +77,7 @@ describe("Pusat group B memory, meetings, and human approval", () => {
   });
 
   it("creates a human approval and accepts only a human or operator decision", () => {
+    prepareSessionStore("apr-ok-g08-");
     const center = createApprovalCenter({ dbPath: path.join(tempDir("apr-ok-"), "approvals.sqlite") });
     const held = center.submit({
       action: "READ",
@@ -64,7 +86,15 @@ describe("Pusat group B memory, meetings, and human approval", () => {
       taskId: "read-1",
     });
     expect(held.item.status).toBe("WAITING_APPROVAL");
-    const decided = center.decide({ id: held.item.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    const nameOnly = center.decide({ id: held.item.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    expect(nameOnly.ok).toBe(false);
+    expect(center.pending()).toHaveLength(1);
+    const decided = center.decide({
+      id: held.item.id,
+      approved: true,
+      actorId: "human",
+      session: issueHumanSession(),
+    });
     expect(decided.ok).toBe(true);
     expect(decided.item.status).toBe("APPROVED");
     expect(decided.item.decided_by).toBe("ops.lead.1");
@@ -103,6 +133,7 @@ describe("Pusat group B memory, meetings, and human approval", () => {
     const dir = tempDir("apr-iso-");
     const approvalDb = path.join(dir, "approvals.sqlite");
     const mainDb = path.resolve("server/data/buzzard.db");
+    const catalogPresent = existsSync(mainDb);
     const before = tableNames(mainDb);
     const center = createApprovalCenter({ dbPath: approvalDb });
     center.submit({ action: "READ", requestedBy: "pricing_ai", risk: RISK.HIGH, taskId: "iso-1" });
@@ -110,11 +141,15 @@ describe("Pusat group B memory, meetings, and human approval", () => {
     expect(tableNames(approvalDb)).toContain("orch_approvals");
     expect(tableNames(mainDb)).toEqual(before);
     expect(tableNames(mainDb)).not.toContain("orch_approvals");
+    expect(existsSync(mainDb)).toBe(catalogPresent);
     expect(() => createApprovalCenter({ dbPath: mainDb })).toThrow(/APPROVAL_DB_ISOLATION_BLOCKED/);
-    const linkPath = path.join(dir, "linked-approvals.sqlite");
-    symlinkSync(mainDb, linkPath);
-    expect(() => createApprovalCenter({ dbPath: linkPath })).toThrow(/APPROVAL_DB_ISOLATION_BLOCKED/);
+    if (catalogPresent) {
+      const linkPath = path.join(dir, "linked-approvals.sqlite");
+      symlinkSync(mainDb, linkPath);
+      expect(() => createApprovalCenter({ dbPath: linkPath })).toThrow(/APPROVAL_DB_ISOLATION_BLOCKED/);
+    }
     expect(tableNames(mainDb)).toEqual(before);
+    expect(existsSync(mainDb)).toBe(catalogPresent);
   });
 
   it("routes category experts to the matching master code", () => {

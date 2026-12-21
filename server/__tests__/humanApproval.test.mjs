@@ -7,18 +7,23 @@ import path from "node:path";
 describe("human approval gates", () => {
   it("blocks AI self-approval, payment, supplier purchase, stock buy, and sales", () => {
     const dbFile = path.join(os.tmpdir(), `buzzard-approval-${process.pid}.sqlite`);
+    const sessionStore = path.join(os.tmpdir(), `buzzard-g08-approval-${process.pid}.sqlite`);
     fs.rmSync(dbFile, { force: true });
+    fs.rmSync(sessionStore, { force: true });
     const child = spawnSync(process.execPath, ["--input-type=commonjs", "-e", CHILD], {
       cwd: path.resolve("."),
       env: {
         ...process.env,
         BUZZARD_DB_PATH: dbFile,
+        BUZZARD_G08_SESSION_STORE: sessionStore,
         BUZZARD_SALES_ENABLED: "0",
         NEXT_PUBLIC_SALES_ENABLED: "0",
+        STOCK_BUY: "BLOCKED",
       },
       encoding: "utf8",
     });
     fs.rmSync(dbFile, { force: true });
+    fs.rmSync(sessionStore, { force: true });
     expect(child.status, `${child.stdout}\n${child.stderr}`).toBe(0);
     const line = child.stdout.trim().split("\n").pop();
     const body = JSON.parse(line);
@@ -41,8 +46,10 @@ const { requestStockBuy } = require("./server/lib/commerce/stockBuyGate");
 const { purchaseLabel } = require("./server/lib/logistics/shippingConnectorRegistry");
 const { canActivateSales, PRODUCTION_SAFETY_LOCK } = require("./server/lib/commerce/goLiveApproval");
 const { isSalesEnabled } = require("./server/lib/salesMode");
+const { issueLocalDryRunSession } = require("./server/lib/pusat/sessionApproval");
 
-if (String(process.env.BUZZARD_DB_PATH || "").startsWith("/var/data")) {
+const dbPath = String(process.env.BUZZARD_DB_PATH || "");
+if (!dbPath.startsWith("/tmp/") || dbPath.endsWith("buzzard.db") || dbPath.startsWith("/var/data")) {
   throw new Error("refusing live database");
 }
 
@@ -82,10 +89,24 @@ if (selfApproved) throw new Error("AI approved its own task");
 const pending = controlCenter.listApprovals("PENDING").find((row) => row.id === approval.id);
 if (!pending || pending.status !== "PENDING") throw new Error("approval record changed");
 
-const human = controlCenter.decideApproval(approval.id, "approve", "operator@buzzard.test");
-if (human.status !== "APPROVED" || human.decidedBy !== "operator@buzzard.test") {
-  throw new Error("human decision was not recorded");
+let emailOnlyApproved = false;
+try {
+  controlCenter.decideApproval(approval.id, "approve", "operator@buzzard.test");
+  emailOnlyApproved = true;
+} catch (error) {
+  if (!error.code) throw error;
 }
+if (emailOnlyApproved) throw new Error("email-only approval was accepted");
+
+const issued = issueLocalDryRunSession({ userId: "ops.lead.1", role: "human" });
+if (!issued.ok || issued.live !== false) throw new Error("dry-run session was not issued");
+const human = controlCenter.decideApproval(approval.id, "approve", "operator@buzzard.test", {
+  session: { sessionId: issued.sessionId },
+});
+if (human.status !== "APPROVED" || human.decidedBy !== "ops.lead.1") {
+  throw new Error("human decision was not recorded from the G08 session user");
+}
+if (human.live !== false) throw new Error("approval claimed live identity");
 const after = controlCenter.listAiTasks({}).find((row) => row.id === task.id);
 if (!after || after.status === TASK_STATUS.COMPLETED) throw new Error("approval completed the task");
 

@@ -93,6 +93,7 @@ const EXACT = {
   "PATCH /api/admin/ai/tasks/:id/status": "ai.execute",
   "GET /api/admin/approvals": "ai.read",
   "POST /api/admin/approvals": "ai.assign",
+  "POST /api/admin/approvals/g08-session": "ai.execute",
   "POST /api/admin/approvals/:id/decide": "ai.execute",
   "GET /api/admin/categories/visibility": "categories.read",
   "PATCH /api/admin/categories/:categoryId/visibility": "categories.write",

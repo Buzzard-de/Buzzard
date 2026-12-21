@@ -8,9 +8,21 @@ const path = require("path");
 const { createLocalCompletion } = require("./completion");
 const { createCommunicationBus } = require("./communication");
 const { assertTempDurablePath } = require("./isolation");
+const { issueLocalDryRunSession } = require("./sessionApproval");
+const { resetSessionStore, closeSessionStore } = require("./sessionStore");
+
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.STOCK_BUY = "BLOCKED";
 
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "buzzard-g08-pusat-"));
+}
+
+function issueHumanSession(userId = "ops.lead.1") {
+  const issued = issueLocalDryRunSession({ userId, role: "human" });
+  assert.equal(issued.ok, true);
+  assert.equal(issued.live, false);
+  return { sessionId: issued.sessionId };
 }
 
 describe("Pusat local completion", () => {
@@ -21,11 +33,14 @@ describe("Pusat local completion", () => {
   before(() => {
     dir = tempDir();
     dbPath = path.join(dir, "orch.sqlite");
+    process.env.BUZZARD_G08_SESSION_STORE = path.join(dir, "g08-sessions.sqlite");
+    resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
     local = createLocalCompletion({ dbPath });
   });
 
   after(() => {
     if (local) local.close();
+    closeSessionStore();
   });
 
   it("refuses protected catalog paths and worktree durable files", () => {
@@ -97,14 +112,23 @@ describe("Pusat local completion", () => {
       actorId: "human",
     });
     assert.equal(roleOnly.ok, false);
-    assert.equal(roleOnly.code, "HUMAN_IDENTITY_REQUIRED");
+    assert.equal(roleOnly.code, "NEEDS HUMAN APPROVAL");
+    assert.equal(local.pendingApprovals().data.some((row) => row.id === approvalId), true);
+
+    const nameOnly = local.decideApproval({
+      id: approvalId,
+      approved: true,
+      actorId: "human",
+      humanActorId: "ops.lead.1",
+    });
+    assert.equal(nameOnly.ok, false);
     assert.equal(local.pendingApprovals().data.some((row) => row.id === approvalId), true);
 
     const human = local.decideApproval({
       id: approvalId,
       approved: true,
       actorId: "human",
-      humanActorId: "ops.lead.1",
+      session: issueHumanSession(),
     });
     assert.equal(human.ok, true);
     assert.equal(human.live, false);

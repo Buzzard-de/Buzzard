@@ -618,10 +618,32 @@ function createDurableTaskQueue({ dbPath }) {
     return { ok: true, task: get(taskId) };
   }
 
-  function decideApproval({ id, approved, actorId, humanActorId }) {
-    const { verifyHumanApprover } = require("./approvalIdentity");
+  function decideApproval({
+    id,
+    approved,
+    actorId,
+    humanActorId,
+    session,
+    skipSecurity,
+    securitySkipped,
+    bypassSecurity,
+  } = {}) {
+    if (skipSecurity === true || securitySkipped === true || bypassSecurity === true) {
+      return { ok: false, code: "SECURITY_CHECK_SKIPPED" };
+    }
+    let verifySessionApprover;
+    try {
+      require("./sessionStore");
+      ({ verifySessionApprover } = require("./sessionApproval"));
+    } catch {
+      return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+    }
+    if (typeof verifySessionApprover !== "function") {
+      return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+    }
     const preview = getApproval(id);
-    const verified = verifyHumanApprover({
+    const verified = verifySessionApprover({
+      session,
       actorId,
       humanActorId,
       requestedBy: preview?.requested_by,
@@ -630,9 +652,10 @@ function createDurableTaskQueue({ dbPath }) {
     const run = db.transaction(() => {
       const item = getApproval(id);
       if (!item) return { ok: false, code: "NOT_FOUND" };
-      const again = verifyHumanApprover({
-        actorId,
-        humanActorId,
+      const again = verifySessionApprover({
+        session: { sessionId: verified.sessionId },
+        actorId: verified.actorId,
+        humanActorId: verified.humanActorId,
         requestedBy: item.requested_by,
       });
       if (!again.ok) return again;
@@ -660,13 +683,13 @@ function createDurableTaskQueue({ dbPath }) {
       const status = approved ? "APPROVED" : "REJECTED";
       const changed = db.prepare(
         `UPDATE orch_approvals SET status = ?, decided_by = ?, decided_at = ? WHERE id = ? AND status = 'WAITING_APPROVAL'`
-      ).run(status, verified.humanActorId, new Date().toISOString(), id);
+      ).run(status, again.humanActorId, new Date().toISOString(), id);
       if (changed.changes !== 1) return { ok: false, code: "ALREADY_DECIDED" };
       audit(item.task_id, "APPROVAL_DECIDE", {
         id,
         approved,
-        actorId: verified.actorId,
-        humanActorId: verified.humanActorId,
+        actorId: again.actorId,
+        humanActorId: again.humanActorId,
         requestedBy: item.requested_by,
       });
       if (approved) {

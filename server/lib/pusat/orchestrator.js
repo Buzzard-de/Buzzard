@@ -1801,20 +1801,33 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
       decide: (row) => {
         const actorId = row?.actorId;
         const councilActor = councilCannotApprove(actorId);
-        const { verifyHumanApprover } = require("./approvalIdentity");
+        if (row?.skipSecurity === true || row?.securitySkipped === true || row?.bypassSecurity === true) {
+          return { ok: false, code: "SECURITY_CHECK_SKIPPED" };
+        }
+        let verifySessionApprover;
+        try {
+          require("./sessionStore");
+          ({ verifySessionApprover } = require("./sessionApproval"));
+        } catch {
+          return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+        }
+        if (typeof verifySessionApprover !== "function") {
+          return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+        }
         let preview = null;
         try {
           preview = approvalCenter.list().find((entry) => entry.id === row.id) || null;
         } catch (error) {
           return { ok: false, code: "APPROVAL_DB_BLOCKED", reason: error && error.message ? error.message : "APPROVAL_UNAVAILABLE" };
         }
-        const verified = verifyHumanApprover({
+        const verified = verifySessionApprover({
+          session: row?.session,
           actorId,
           humanActorId: row?.humanActorId,
           requestedBy: preview?.requested_by,
         });
         if (!verified.ok || councilActor.councilActor) {
-          return { ok: false, code: verified.code || "PERMISSION_DENIED" };
+          return { ok: false, code: verified.code || "PERMISSION_DENIED", reason: verified.reason || verified.code };
         }
         let item = null;
         try {
@@ -1833,7 +1846,16 @@ function createOrchestrator({ dbPath, approvalDbPath, idempotencyDbPath, memoryD
         }
         if (!item) return { ok: false, code: "APPROVAL_RECORD_MISSING" };
         if (item.status !== "WAITING_APPROVAL") return { ok: false, code: "ALREADY_DECIDED", item };
-        const decided = approvalCenter.decide(row);
+        const decided = approvalCenter.decide({
+          id: row.id,
+          approved: row.approved,
+          actorId: verified.actorId,
+          humanActorId: verified.humanActorId,
+          session: { sessionId: verified.sessionId },
+          skipSecurity: row.skipSecurity,
+          securitySkipped: row.securitySkipped,
+          bypassSecurity: row.bypassSecurity,
+        });
         if (!decided.ok) return decided;
         const taskId = decided.item?.task_id || item?.task_id;
         if (!taskId || !queue.get(taskId)) return { ok: false, code: "APPROVAL_TASK_MISMATCH", item: decided.item };

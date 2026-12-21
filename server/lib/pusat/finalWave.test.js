@@ -11,6 +11,9 @@ const { verifySignedInSession, issueLocalDryRunSession } = require("./sessionApp
 const { resetSessionStore, closeSessionStore } = require("./sessionStore");
 const plugin = require("../../plugins/finalWaveG08Pusat");
 
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.STOCK_BUY = "BLOCKED";
+
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "buzzard-g08-final-test-"));
 }

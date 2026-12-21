@@ -26,9 +26,30 @@ function mustApprove(toolName, risk) {
   return risk === RISK.HIGH || risk === RISK.CRITICAL;
 }
 
-function decide({ approvalId, approved, actor }) {
+function decide({
+  approvalId,
+  approved,
+  actor,
+  session,
+  sessionId,
+  actorType,
+  humanActorId,
+  requestedBy,
+  skipSecurity,
+  securitySkipped,
+  bypassSecurity,
+} = {}) {
   const controlCenter = require("../controlCenter");
-  return controlCenter.decideApproval(approvalId, approved ? "approve" : "reject", actor);
+  return controlCenter.decideApproval(approvalId, approved ? "approve" : "reject", actor, {
+    session: session !== undefined ? session : sessionId ? { sessionId } : undefined,
+    actorType,
+    actorId: actor,
+    humanActorId,
+    requestedBy,
+    skipSecurity,
+    securitySkipped,
+    bypassSecurity,
+  });
 }
 
 module.exports = {

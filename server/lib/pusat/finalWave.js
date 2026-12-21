@@ -266,6 +266,10 @@ function createFinalWavePusat({ dir, dbPath, storePath, esatDbPath } = {}) {
       approved: Boolean(input.approved),
       actorId: "human",
       humanActorId: verified.humanActorId,
+      session: { sessionId: verified.sessionId },
+      ...(input.skipSecurity !== undefined ? { skipSecurity: input.skipSecurity } : {}),
+      ...(input.securitySkipped !== undefined ? { securitySkipped: input.securitySkipped } : {}),
+      ...(input.bypassSecurity !== undefined ? { bypassSecurity: input.bypassSecurity } : {}),
     });
     return envelope(Boolean(decided.ok), {
       ...(decided.data || {}),

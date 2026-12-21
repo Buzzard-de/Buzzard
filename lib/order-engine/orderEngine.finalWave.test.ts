@@ -36,6 +36,8 @@ import {
 } from "@/lib/inventory-engine";
 import { resetSupplierCreditLedger } from "@/lib/supplier-engine";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 const { assertIsolatedPath } = require("../../server/lib/finalWave/pathGuard.js");
 
@@ -344,12 +346,12 @@ describe("Order Engine final wave", () => {
       const storePath = tempStorePath();
       process.env.BUZZARD_FINAL_WAVE_ORDER_STORE = storePath;
       const plugin = require("../../server/plugins/finalWaveG02OrderPlugin.js");
-      const routes: Array<{ method: string; path: string; handler: Function }> = [];
+      const routes: Array<{ method: string; path: string; handler: FinalWaveRouteHandler }> = [];
       const app = {
-        get(routePath: string, handler: Function) {
+        get(routePath: string, handler: FinalWaveRouteHandler) {
           routes.push({ method: "GET", path: routePath, handler });
         },
-        post(routePath: string, handler: Function) {
+        post(routePath: string, handler: FinalWaveRouteHandler) {
           routes.push({ method: "POST", path: routePath, handler });
         },
       };
@@ -362,7 +364,7 @@ describe("Order Engine final wave", () => {
         (route) => route.method === "POST" && route.path === "/api/final-wave/orders/commercial"
       )!;
 
-      const invoke = (route: { handler: Function }, body: Record<string, unknown>, params = {}) =>
+      const invoke = (route: { handler: FinalWaveRouteHandler }, body: Record<string, unknown>, params = {}) =>
         new Promise<Record<string, unknown>>((resolve, reject) => {
           const res = {
             statusCode: 200,

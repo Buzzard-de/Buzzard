@@ -26,6 +26,8 @@ import {
   listStockRecords,
 } from "@/lib/inventory-engine";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 
 describe("G05 stock integrity — orderless dry-run sync", () => {
@@ -106,15 +108,15 @@ describe("G05 stock integrity — orderless dry-run sync", () => {
 
   it("keeps HTTP dry-run stock-sync as a labeled supplier snapshot", async () => {
     const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
-      register: (app: { get: Function; post: Function }) => void;
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
       closeStore: () => void;
     };
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     plugin.register({
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`GET ${routePath}`] = handler;
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`POST ${routePath}`] = handler;
       },
     });

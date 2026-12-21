@@ -48,7 +48,7 @@ export async function reserveInventoryForOrder(
   const bridge = loadPersistentBridge();
 
   for (const attempt of attempts) {
-    if (bridge?.hasPersistentOffer(attempt)) {
+    if (bridge?.hasPersistentOffer({ ...attempt })) {
       const persistent = bridge.reservePersistentStock({
         productId: attempt.productId,
         supplierId: attempt.supplierId,

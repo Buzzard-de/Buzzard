@@ -25,6 +25,8 @@ import {
   screenMarketSanctions,
 } from "./index";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 
 function assertDryRun(result: { live: false; dryRun: true }) {
@@ -170,12 +172,12 @@ describe("Market Engine final wave — remaining local integration", () => {
 describe("Market Engine final wave — HTTP plugin", () => {
   it("registers /api/final-wave/markets and keeps public results dry-run", async () => {
     const plugin = require("../../server/plugins/finalWaveG07MarketsPlugin.js");
-    const routes = new Map<string, Function>();
+    const routes = new Map<string, FinalWaveRouteHandler>();
     const app = {
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes.set(`GET ${routePath}`, handler);
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes.set(`POST ${routePath}`, handler);
       },
     };

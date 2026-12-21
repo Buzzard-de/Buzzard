@@ -48,6 +48,8 @@ import {
 } from "@/lib/order-engine";
 import { getTestCsvFeed, getTestXmlFeed } from "./fixtures";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 
 function assertDryRunShape(result: { ok: boolean; live: false; dryRun: true }) {
@@ -242,16 +244,16 @@ describe("G05 final wave — HTTP plugin", () => {
   it("registers /api/final-wave/suppliers and keeps commercial locks closed", async () => {
     process.env.BUZZARD_G05_HTTP_STORE_PATH = makeTempG05StorePath("g05-http-");
     const plugin = require("../../server/plugins/finalWaveG05SupplierPlugin.js") as {
-      register: (app: { get: Function; post: Function }) => void;
+      register: (app: { get: (routePath: string, handler: FinalWaveRouteHandler) => void; post: (routePath: string, handler: FinalWaveRouteHandler) => void }) => void;
       parseXml: (xml: string) => { ok: boolean; code?: string };
     };
 
-    const routes: Record<string, Function> = {};
+    const routes: Record<string, FinalWaveRouteHandler> = {};
     const app = {
-      get(routePath: string, handler: Function) {
+      get(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`GET ${routePath}`] = handler;
       },
-      post(routePath: string, handler: Function) {
+      post(routePath: string, handler: FinalWaveRouteHandler) {
         routes[`POST ${routePath}`] = handler;
       },
     };

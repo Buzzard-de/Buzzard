@@ -8,6 +8,8 @@ import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+type FinalWaveRouteHandler = (req: unknown, res: unknown) => unknown;
+
 const require = createRequire(import.meta.url);
 const inventory = require("./persistentInventory.js");
 const plugin = require("../../server/plugins/finalWaveG03InventoryPlugin.js");
@@ -45,12 +47,12 @@ function seedStock(quantity: number, extra: Record<string, unknown> = {}) {
 }
 
 function invokePlugin(method: string, routePath: string, payload: { query?: Record<string, string>; body?: unknown } = {}) {
-  const routes: Record<string, Function> = {};
+  const routes: Record<string, FinalWaveRouteHandler> = {};
   plugin.register({
-    get(p: string, handler: Function) {
+    get(p: string, handler: FinalWaveRouteHandler) {
       routes[`GET ${p}`] = handler;
     },
-    post(p: string, handler: Function) {
+    post(p: string, handler: FinalWaveRouteHandler) {
       routes[`POST ${p}`] = handler;
     },
   });

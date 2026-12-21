@@ -127,6 +127,18 @@ describe("Pusat final wave", () => {
     });
     assert.equal(spoofed.ok, false);
     assert.equal(spoofed.code, "SESSION_NOT_VERIFIED");
+    assert.equal(spoofed.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(spoofed.liveIdentity, false);
+    const authenticated = require("./sessionApproval").authenticateSession({
+      sessionId: "sess-human-1",
+      userId: "ops.lead.1",
+      role: "human",
+      authenticated: true,
+      signedIn: true,
+    });
+    assert.equal(authenticated.reason, "CALLER_FLAGS_ARE_NOT_AUTHENTICATION");
+    assert.equal(authenticated.identityReason, "NO_LIVE_IDENTITY_PROVIDER");
+    assert.notEqual(authenticated.reason, authenticated.identityReason);
 
     const aiIssued = issueLocalDryRunSession({ userId: "pricing_ai", role: "human" });
     assert.equal(aiIssued.ok, false);

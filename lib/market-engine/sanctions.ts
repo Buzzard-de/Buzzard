@@ -96,7 +96,7 @@ export function screenMarketSanctions(input: {
 export function assertMarketSanctionsNotClear(
   result: MarketEngineResult<MarketSanctionsScreen>
 ): MarketEngineResult<MarketSanctionsScreen> {
-  if (!result.data || result.data.clear !== false || result.data.decision === "CLEAR") {
+  if (!result.data || result.data.clear !== false || String(result.data.decision) === "CLEAR") {
     return marketOk(localFailClosed({}), "SANCTIONS_HOLD");
   }
   return result;

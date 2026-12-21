@@ -186,7 +186,7 @@ export async function requestLiveSupplierCall(input?: {
 export async function runFinalWaveApiAdapter(
   supplierId: string,
   operation: "products" | "stock" | "prices" = "products"
-) {
+): Promise<SupplierEngineResult<{ records: Record<string, unknown>[] }> & { accessStatus?: string }> {
   if (networkBlocked()) {
     return supplierFail(LIVE_SUPPLIER_CALL_BLOCKED, "Live supplier API calls are blocked");
   }
@@ -232,7 +232,10 @@ export async function ingestFinalWaveXml(supplierId: string, xml?: string) {
   return result;
 }
 
-export async function ingestFinalWaveCsv(supplierId: string, csv?: string) {
+export async function ingestFinalWaveCsv(
+  supplierId: string,
+  csv?: string
+): Promise<SupplierEngineResult<{ records: Record<string, unknown>[]; source?: "csv" }>> {
   if (csv) {
     const parsed = parseSupplierCsvLocal(csv);
     if (!parsed.ok) {
@@ -255,7 +258,10 @@ export async function ingestFinalWaveCsv(supplierId: string, csv?: string) {
   return result;
 }
 
-export async function ingestFinalWaveManual(supplierId: string, records: Record<string, unknown>[]) {
+export async function ingestFinalWaveManual(
+  supplierId: string,
+  records: Record<string, unknown>[]
+): Promise<SupplierEngineResult<{ records: Record<string, unknown>[]; source?: "manual" }>> {
   if (!Array.isArray(records) || !records.length) {
     recordSupplierEngineError({ supplierId, code: "VALIDATION_FAILED", message: "MANUAL_RECORDS_REQUIRED" });
     return supplierFail("MANUAL_RECORDS_REQUIRED");

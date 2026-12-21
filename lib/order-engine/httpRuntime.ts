@@ -60,7 +60,7 @@ function ok(status: number, extra: Record<string, unknown>): FinalWaveHttpRespon
 
 function fail(code: string, message?: string, extra?: Record<string, unknown>): FinalWaveHttpResponse {
   const structured = structuredOrderError(code, message, extra);
-  return { status: structured.httpStatus, body: structured };
+  return { status: structured.httpStatus, body: { ...structured } };
 }
 
 function asString(value: unknown): string {
@@ -309,7 +309,7 @@ export async function handleFinalWaveOrderRequest(
     const message = error instanceof Error ? error.message : "ENGINE_UNAVAILABLE";
     return {
       status: httpStatusForOrderError(code),
-      body: structuredOrderError(code, message),
+      body: { ...structuredOrderError(code, message) },
     };
   }
 }

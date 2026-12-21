@@ -1,64 +1,121 @@
 /**
- * Wave-2 human approval session gate.
- * A name string is not a signed-in session. AI actors cannot approve.
- * Missing session auth is labeled NEEDS HUMAN APPROVAL.
+ * Pusat session gate.
+ * Authentication looks up a server-side session record.
+ * Caller-supplied authenticated/signedIn flags are ignored.
+ * Authorization is a separate human-role check.
+ * Live identity remains EXTERNAL ACCESS REQUIRED. This is not live authentication.
  */
 const { isAiIdentity } = require("../identity/canonicalRegistry");
+const { HUMAN_ROLES, lookupSession, liveIdentityStatus, issueLocalDryRunSession } = require("./sessionStore");
 
-const HUMAN_ROLES = Object.freeze(["human", "operator", "admin", "administrator"]);
 const NEEDS_HUMAN_APPROVAL = "NEEDS HUMAN APPROVAL";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : null;
 }
 
-function verifySignedInSession(session) {
+function authenticateSession(session) {
+  const live = liveIdentityStatus();
   if (typeof session === "string") {
     return {
       ok: false,
+      authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "NAME_STRING_IS_NOT_A_SESSION",
+      ...live,
     };
   }
   const row = asObject(session);
   if (!row) {
     return {
       ok: false,
+      authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "SESSION_AUTH_ABSENT",
+      ...live,
     };
   }
   const sessionId = String(row.sessionId || row.token || row.sid || "").trim();
-  const userId = String(row.userId || row.id || "").trim();
-  const authenticated = row.authenticated === true || row.signedIn === true;
-  if (!sessionId || !userId || !authenticated) {
+  if (!sessionId) {
     return {
       ok: false,
+      authenticated: false,
       code: NEEDS_HUMAN_APPROVAL,
       label: NEEDS_HUMAN_APPROVAL,
       reason: "SESSION_AUTH_ABSENT",
+      ...live,
     };
   }
-  if (isAiIdentity(userId) || isAiIdentity(row.email) || isAiIdentity(row.name) || isAiIdentity(row.actorId)) {
+  const record = lookupSession(sessionId);
+  if (!record) {
+    return {
+      ok: false,
+      authenticated: false,
+      code: "SESSION_NOT_VERIFIED",
+      label: NEEDS_HUMAN_APPROVAL,
+      reason: row.authenticated === true || row.signedIn === true ? "CALLER_FLAGS_ARE_NOT_AUTHENTICATION" : "SESSION_NOT_FOUND",
+      ...live,
+    };
+  }
+  if (!record.valid) {
+    return {
+      ok: false,
+      authenticated: false,
+      code: "SESSION_NOT_VERIFIED",
+      label: NEEDS_HUMAN_APPROVAL,
+      reason: record.reason,
+      ...live,
+    };
+  }
+  const claimedUser = String(row.userId || row.id || "").trim();
+  if (claimedUser && claimedUser !== record.user_id) {
+    return {
+      ok: false,
+      authenticated: false,
+      code: "SESSION_SPOOF_REJECTED",
+      label: NEEDS_HUMAN_APPROVAL,
+      reason: "SESSION_USER_MISMATCH",
+      ...live,
+    };
+  }
+  return {
+    ok: true,
+    authenticated: true,
+    sessionId: record.session_id,
+    userId: record.user_id,
+    role: record.role,
+    source: record.source,
+    live: false,
+    dryRun: true,
+    ...live,
+  };
+}
+
+function authorizeApprover(authenticated) {
+  if (!authenticated || authenticated.ok !== true) {
+    return authenticated;
+  }
+  if (isAiIdentity(authenticated.userId) || isAiIdentity(authenticated.role)) {
     return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL, reason: "AI_ACTOR" };
   }
-  const role = String(row.role || "human").trim().toLowerCase();
-  if (isAiIdentity(role)) {
-    return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL, reason: "AI_ACTOR" };
-  }
+  const role = String(authenticated.role || "").trim().toLowerCase();
   if (!HUMAN_ROLES.includes(role)) {
     return { ok: false, code: "PERMISSION_DENIED", label: NEEDS_HUMAN_APPROVAL, reason: "HUMAN_ROLE_REQUIRED" };
   }
   return {
     ok: true,
-    sessionId,
-    userId,
+    authorized: true,
+    sessionId: authenticated.sessionId,
+    userId: authenticated.userId,
     role,
-    authenticated: true,
-    signedIn: true,
+    live: false,
   };
+}
+
+function verifySignedInSession(session) {
+  return authorizeApprover(authenticateSession(session));
 }
 
 function verifySessionApprover({ session, actorId, humanActorId, requestedBy } = {}) {
@@ -68,9 +125,6 @@ function verifySessionApprover({ session, actorId, humanActorId, requestedBy } =
   }
   const verified = verifySignedInSession(session);
   if (!verified.ok) return verified;
-  if (requester && (verified.userId === requester || isAiIdentity(requester) && verified.userId === requester)) {
-    return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL };
-  }
   if (requester && verified.userId === requester) {
     return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL };
   }
@@ -80,12 +134,19 @@ function verifySessionApprover({ session, actorId, humanActorId, requestedBy } =
     humanActorId: verified.userId,
     sessionId: verified.sessionId,
     signedIn: true,
+    live: false,
+    liveIdentity: false,
+    accessStatus: "EXTERNAL ACCESS REQUIRED",
   };
 }
 
 module.exports = {
   HUMAN_ROLES,
   NEEDS_HUMAN_APPROVAL,
+  authenticateSession,
+  authorizeApprover,
   verifySignedInSession,
   verifySessionApprover,
+  liveIdentityStatus,
+  issueLocalDryRunSession,
 };

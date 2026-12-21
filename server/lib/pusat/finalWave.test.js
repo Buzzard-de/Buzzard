@@ -7,7 +7,8 @@ const os = require("os");
 const path = require("path");
 const { createFinalWavePusat, NEEDS_HUMAN_APPROVAL } = require("./finalWave");
 const { verifyCanonicalAiSystems, toCsv } = require("./aiSystemsInventory");
-const { verifySignedInSession } = require("./sessionApproval");
+const { verifySignedInSession, issueLocalDryRunSession } = require("./sessionApproval");
+const { resetSessionStore, closeSessionStore } = require("./sessionStore");
 const plugin = require("../../plugins/finalWaveG08Pusat");
 
 function tempDir() {
@@ -18,12 +19,15 @@ describe("Pusat final wave", () => {
   let wave;
 
   before(() => {
+    process.env.BUZZARD_G08_SESSION_STORE = path.join(tempDir(), "g08-sessions.sqlite");
+    resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
     wave = createFinalWavePusat({ dir: tempDir() });
   });
 
   after(() => {
     if (wave) wave.close();
     plugin.closeRuntime();
+    closeSessionStore();
   });
 
   it("refuses protected catalog paths", () => {
@@ -110,20 +114,7 @@ describe("Pusat final wave", () => {
     assert.equal(stringSession.ok, false);
     assert.equal(stringSession.code, NEEDS_HUMAN_APPROVAL);
 
-    const aiSession = wave.decideApproval({
-      id: approvalId,
-      approved: true,
-      session: {
-        sessionId: "sess-ai",
-        userId: "pricing_ai",
-        role: "human",
-        authenticated: true,
-      },
-    });
-    assert.equal(aiSession.ok, false);
-    assert.equal(aiSession.code, "AI_SELF_APPROVAL_DENIED");
-
-    const signedIn = wave.decideApproval({
+    const spoofed = wave.decideApproval({
       id: approvalId,
       approved: true,
       session: {
@@ -131,6 +122,36 @@ describe("Pusat final wave", () => {
         userId: "ops.lead.1",
         role: "human",
         authenticated: true,
+        signedIn: true,
+      },
+    });
+    assert.equal(spoofed.ok, false);
+    assert.equal(spoofed.code, "SESSION_NOT_VERIFIED");
+
+    const aiIssued = issueLocalDryRunSession({ userId: "pricing_ai", role: "human" });
+    assert.equal(aiIssued.ok, false);
+    assert.equal(aiIssued.code, "AI_SELF_APPROVAL_DENIED");
+
+    const issued = issueLocalDryRunSession({ userId: "ops.lead.1", role: "human" });
+    assert.equal(issued.ok, true);
+    assert.equal(issued.live, false);
+    assert.equal(issued.accessStatus, "EXTERNAL ACCESS REQUIRED");
+
+    const skipped = wave.decideApproval({
+      id: approvalId,
+      approved: true,
+      skipSecurity: true,
+      session: { sessionId: issued.sessionId },
+    });
+    assert.equal(skipped.ok, false);
+    assert.equal(skipped.code, "SECURITY_CHECK_SKIPPED");
+
+    const signedIn = wave.decideApproval({
+      id: approvalId,
+      approved: true,
+      session: {
+        sessionId: issued.sessionId,
+        authenticated: false,
       },
     });
     assert.equal(signedIn.ok, true);
@@ -181,6 +202,15 @@ describe("session helper", () => {
     assert.equal(named.label, NEEDS_HUMAN_APPROVAL);
     const absent = verifySignedInSession(null);
     assert.equal(absent.code, NEEDS_HUMAN_APPROVAL);
+    const flagsOnly = verifySignedInSession({
+      sessionId: "forged",
+      userId: "ops.lead.1",
+      role: "human",
+      authenticated: true,
+      signedIn: true,
+    });
+    assert.equal(flagsOnly.ok, false);
+    assert.equal(flagsOnly.code, "SESSION_NOT_VERIFIED");
   });
 });
 

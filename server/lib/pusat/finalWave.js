@@ -238,6 +238,27 @@ function createFinalWavePusat({ dir, dbPath, storePath, esatDbPath } = {}) {
         pending: true,
         approvalId: input.id,
         reason: verified.reason || verified.code,
+        liveIdentity: false,
+        accessStatus: "EXTERNAL ACCESS REQUIRED",
+      });
+    }
+    if (input.skipSecurity === true || input.securitySkipped === true || input.bypassSecurity === true) {
+      return fail("SECURITY_CHECK_SKIPPED", {
+        pending: true,
+        approvalId: input.id,
+        live: false,
+      });
+    }
+    const esat = require("../security/esatBeyController");
+    const humanGate = esat.requireHumanApproval({
+      actor: verified.humanActorId,
+      action: "PUSAT_APPROVAL",
+    });
+    if (!humanGate.ok) {
+      return fail(humanGate.code || "HUMAN_GATE_REQUIRED", {
+        pending: true,
+        approvalId: input.id,
+        security: humanGate,
       });
     }
     const decided = local.decideApproval({

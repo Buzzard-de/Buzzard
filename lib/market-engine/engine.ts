@@ -80,6 +80,9 @@ export function getMarketEngineCoverage(): MarketEngineResult<{
   configured: number;
   vatVerifiedCount: number;
   chargeableCount: number;
+  customsVerified: false;
+  sanctionsVerified: false;
+  productionApproved: false;
   live: false;
 }> {
   const registry = validateMarketRegistry();
@@ -97,6 +100,9 @@ export function getMarketEngineCoverage(): MarketEngineResult<{
     configured: configs.data?.length ?? 0,
     vatVerifiedCount: snapshots.filter((row) => row.vatVerified).length,
     chargeableCount: snapshots.filter((row) => row.chargeable).length,
+    customsVerified: false,
+    sanctionsVerified: false,
+    productionApproved: false,
     live: false,
   });
 }

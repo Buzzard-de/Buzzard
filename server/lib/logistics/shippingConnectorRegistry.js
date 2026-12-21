@@ -4,10 +4,16 @@
 const carrierOperations = require("./carrierOperations");
 
 const CARRIER_IDS = ["dhl", "dpd", "ups", "gls", "hermes"];
+const EXTENDED_CARRIER_IDS = [...CARRIER_IDS, "amazon"];
 
 function carrierEnvNames(id) {
   if (id === "ups") return ["UPS_CLIENT_ID", "UPS_CLIENT_SECRET"];
+  if (id === "amazon") return ["AMAZON_LOGISTICS_API_KEY"];
   return [`${String(id || "").toUpperCase()}_API_KEY`];
+}
+
+function knownCarrier(id) {
+  return EXTENDED_CARRIER_IDS.includes(id);
 }
 
 function credentialsPresent(id) {
@@ -38,7 +44,7 @@ function snapshot() {
 
 function quote({ carrierId = "dhl", country = "DE", weightKg = 1 } = {}) {
   const id = String(carrierId || "").toLowerCase();
-  if (!CARRIER_IDS.includes(id)) {
+  if (!knownCarrier(id)) {
     return { ok: false, code: "CARRIER_UNKNOWN", shipmentCreated: false, live: false, dryRun: true, labelPurchased: false };
   }
   const shipping = require("../commerce/shippingProvider").calculateShipping({
@@ -67,7 +73,7 @@ function purchaseLabel({ carrierId = "dhl", salesEnabled = false } = {}) {
   const id = String(carrierId || "").toLowerCase();
   const blocked = {
     ok: false,
-    carrierId: CARRIER_IDS.includes(id) ? id : null,
+    carrierId: knownCarrier(id) ? id : null,
     live: false,
     dryRun: true,
     realMoneyMovement: false,
@@ -76,7 +82,7 @@ function purchaseLabel({ carrierId = "dhl", salesEnabled = false } = {}) {
     trackingNumber: null,
     mode: "MOCK",
   };
-  if (!CARRIER_IDS.includes(id)) return { ...blocked, code: "CARRIER_UNKNOWN" };
+  if (!knownCarrier(id)) return { ...blocked, code: "CARRIER_UNKNOWN" };
   if (!salesEnabled) return { ...blocked, code: "SALES_LOCKED" };
   const configured = credentialsPresent(id);
   return {
@@ -90,7 +96,7 @@ function purchaseLabel({ carrierId = "dhl", salesEnabled = false } = {}) {
 
 function track({ carrierId = "dhl", trackingNumber } = {}) {
   const id = String(carrierId || "").toLowerCase();
-  if (!CARRIER_IDS.includes(id)) {
+  if (!knownCarrier(id)) {
     return { ok: false, code: "CARRIER_UNKNOWN", live: false, dryRun: true, events: [], labelPurchased: false };
   }
   if (!String(trackingNumber || "").trim()) {
@@ -122,4 +128,4 @@ function track({ carrierId = "dhl", trackingNumber } = {}) {
   };
 }
 
-module.exports = { snapshot, quote, track, purchaseLabel, CARRIER_IDS };
+module.exports = { snapshot, quote, track, purchaseLabel, CARRIER_IDS, EXTENDED_CARRIER_IDS };

@@ -143,6 +143,18 @@ export {
   reportLocal,
   getCentralOrchestrationStatus,
 } from "./central";
+export { verifySignedInSession, verifySessionApprover, NEEDS_HUMAN_APPROVAL } from "./sessionApproval";
+export {
+  assignOrchestratorTask,
+  trackOrchestratorTask,
+  validateOrchestratorResult,
+  retryOrchestratorTask,
+  runLocalEsatHook,
+  orchestrateFinalWaveTask,
+  decideFinalWaveApproval,
+  requestFinalWaveApproval,
+  clearFinalWaveState,
+} from "./finalWave";
 export { executeTask } from "./execution";
 export { executeMockWorker, registerMockWorkerHandler } from "./worker";
 export { failTask, scheduleRetry, retryTask, classifyFailure, isRetryable } from "./retry";

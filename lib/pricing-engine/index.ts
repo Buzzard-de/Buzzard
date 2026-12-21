@@ -17,6 +17,9 @@ export type {
 } from "./types";
 
 export type { PricingEngineResult } from "./result";
+export type { CountryQuoteInput, CountryPriceQuote } from "./countryQuote";
+export type { MarketplacePricePayload } from "./marketplacePayload";
+export type { LocalCurrencyConversion } from "./currency";
 export {
   PRICING_ENGINE_LIVE,
   PRICING_ENGINE_DRY_RUN,
@@ -46,7 +49,13 @@ export {
 } from "./registry";
 
 export { resolveSupplierCost } from "./cost";
-export { convertCurrency, addInCurrency } from "./currency";
+export {
+  convertCurrency,
+  addInCurrency,
+  convertCurrencyRefusingLiveFx,
+  refuseLiveFx,
+  LIVE_FX_ENABLED,
+} from "./currency";
 export { applyVatToNetPrice, netFromGrossPrice, resolveLocalVatRate, isVatChargeable } from "./vat";
 export { resolveShippingCost } from "./shipping";
 export { resolveFees } from "./fees";
@@ -55,7 +64,18 @@ export { calculateContributionMargin, recalculateMarginAfterRounding } from "./m
 export { applyDynamicPricing } from "./dynamic";
 export { applyRoundingRule, validatePriceBounds, applyRoundingAndValidate } from "./rules";
 export { calculatePrice, recalculatePriceAfterSupplierUpdate, quotePrice } from "./price";
+export { quotePriceForCountry } from "./countryQuote";
+export { buildMarketplacePricePayload } from "./marketplacePayload";
 export { createPriceSnapshot } from "./snapshot";
+export {
+  persistQuoteSnapshot,
+  readQuoteSnapshot,
+  DEFAULT_PRICING_SNAPSHOT_STORE,
+} from "./snapshotStore";
+export {
+  handleFinalWavePricingQuote,
+  handleFinalWavePricingSnapshot,
+} from "./finalWaveRuntime";
 export {
   isServerOnlyPricingField,
   rejectClientPricingModification,

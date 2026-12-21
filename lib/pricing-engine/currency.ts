@@ -42,4 +42,84 @@ export function addInCurrency(
   return roundMoney(aConverted + bConverted, getCurrencyDecimalDigits(targetCurrency));
 }
 
+export const LIVE_FX_ENABLED = false as const;
+
+export interface LocalCurrencyConversion {
+  ok: boolean;
+  amount: number | null;
+  fromCurrency: string;
+  toCurrency: string;
+  liveFx: false;
+  source: "LOCAL_FIXTURE_RATES" | "IDENTITY" | "REFUSED";
+  code?: string;
+  error?: string;
+}
+
+/**
+ * Convert using local fixture rates only. Live FX is refused.
+ * Missing local rates block conversion instead of inventing a market rate.
+ */
+export function convertCurrencyRefusingLiveFx(
+  amount: number,
+  fromCurrency: string,
+  toCurrency: string,
+  options?: { liveFx?: boolean }
+): LocalCurrencyConversion {
+  const from = String(fromCurrency || "").toUpperCase();
+  const to = String(toCurrency || "").toUpperCase();
+
+  if (options?.liveFx === true || LIVE_FX_ENABLED) {
+    return {
+      ok: false,
+      amount: null,
+      fromCurrency: from,
+      toCurrency: to,
+      liveFx: false,
+      source: "REFUSED",
+      code: "EXTERNAL ACCESS REQUIRED",
+      error: "Live FX is refused; pricing engine uses local fixture rates only",
+    };
+  }
+
+  if (!from || !to) {
+    return {
+      ok: false,
+      amount: null,
+      fromCurrency: from,
+      toCurrency: to,
+      liveFx: false,
+      source: "REFUSED",
+      code: "MISSING_CURRENCY",
+      error: "MISSING_CURRENCY",
+    };
+  }
+
+  const converted = convertCurrency(amount, from, to);
+  if (converted == null) {
+    return {
+      ok: false,
+      amount: null,
+      fromCurrency: from,
+      toCurrency: to,
+      liveFx: false,
+      source: "REFUSED",
+      code: "MISSING_CURRENCY",
+      error: "No local fixture rate; live FX is not called",
+    };
+  }
+
+  return {
+    ok: true,
+    amount: converted,
+    fromCurrency: from,
+    toCurrency: to,
+    liveFx: false,
+    source: from === to ? "IDENTITY" : "LOCAL_FIXTURE_RATES",
+  };
+}
+
+export function refuseLiveFx(fromCurrency = "", toCurrency = ""): LocalCurrencyConversion {
+  return convertCurrencyRefusingLiveFx(0, fromCurrency, toCurrency, { liveFx: true });
+}
+
 export { multiplyMoney, roundMoney, getCurrencyDecimalDigits };

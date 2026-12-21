@@ -1,0 +1,46 @@
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
+const sandboxHttp = require("./sandbox-http") as {
+  REQUIRED_CHANNELS: readonly string[];
+  listMarketplaceHttpStatuses: () => Record<string, unknown>;
+  channelStatus: (channel: string) => Record<string, unknown>;
+  setMarketplaceHttpMode: (channel: string, mode: string) => Record<string, unknown>;
+  upsertSandboxProduct: (channel: string, payload?: Record<string, unknown>, options?: Record<string, unknown>) => Record<string, unknown>;
+  updateSandboxPrice: (channel: string, payload?: Record<string, unknown>, options?: Record<string, unknown>) => Record<string, unknown>;
+  updateSandboxStock: (channel: string, payload?: Record<string, unknown>, options?: Record<string, unknown>) => Record<string, unknown>;
+  fetchSandboxOrders: (channel: string, payload?: Record<string, unknown>, options?: Record<string, unknown>) => Record<string, unknown>;
+  seedSandboxOrder: (channel: string, payload?: Record<string, unknown>, options?: Record<string, unknown>) => Record<string, unknown>;
+  healthSandboxHttp: (channel: string, options?: Record<string, unknown>) => Record<string, unknown>;
+  callRealAccountMarketplace: (channel: string, action?: string) => Record<string, unknown>;
+  publishMarketplaceHttp: (channel: string, sku?: string) => Record<string, unknown>;
+  purchaseMarketplaceHttpCredentials: (channel: string) => Record<string, unknown>;
+  guardMarketplaceNetwork: (target: string) => Record<string, unknown>;
+  runSandboxSync: (channel: string, type?: string, options?: Record<string, unknown>) => Record<string, unknown>;
+  runSandboxSyncAll: (type?: string, options?: Record<string, unknown>) => Record<string, unknown>;
+  getMarketplaceHttpOverview: () => Record<string, unknown>;
+  resetSandboxHttpForTests: (dbPath?: string) => void;
+  getHttpAdapter: (channel: string) => unknown;
+  listHttpAdapters: () => unknown[];
+};
+
+export const REQUIRED_HTTP_MARKETPLACE_CHANNELS = sandboxHttp.REQUIRED_CHANNELS;
+export const listMarketplaceHttpStatuses = sandboxHttp.listMarketplaceHttpStatuses;
+export const getMarketplaceHttpChannelStatus = sandboxHttp.channelStatus;
+export const setMarketplaceHttpMode = sandboxHttp.setMarketplaceHttpMode;
+export const upsertSandboxHttpProduct = sandboxHttp.upsertSandboxProduct;
+export const updateSandboxHttpPrice = sandboxHttp.updateSandboxPrice;
+export const updateSandboxHttpStock = sandboxHttp.updateSandboxStock;
+export const fetchSandboxHttpOrders = sandboxHttp.fetchSandboxOrders;
+export const seedSandboxHttpOrder = sandboxHttp.seedSandboxOrder;
+export const healthSandboxHttp = sandboxHttp.healthSandboxHttp;
+export const callRealAccountMarketplace = sandboxHttp.callRealAccountMarketplace;
+export const publishMarketplaceHttp = sandboxHttp.publishMarketplaceHttp;
+export const purchaseMarketplaceHttpCredentials = sandboxHttp.purchaseMarketplaceHttpCredentials;
+export const guardMarketplaceNetwork = sandboxHttp.guardMarketplaceNetwork;
+export const runSandboxHttpSync = sandboxHttp.runSandboxSync;
+export const runSandboxHttpSyncAll = sandboxHttp.runSandboxSyncAll;
+export const getMarketplaceHttpOverview = sandboxHttp.getMarketplaceHttpOverview;
+export const resetSandboxHttpForTests = sandboxHttp.resetSandboxHttpForTests;
+export const getMarketplaceHttpAdapter = sandboxHttp.getHttpAdapter;
+export const listMarketplaceHttpAdapters = sandboxHttp.listHttpAdapters;

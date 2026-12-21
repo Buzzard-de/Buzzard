@@ -1,0 +1,24 @@
+adapter,family,local_dry_run,sandbox_or_fixture,live_account,status,evidence
+supplier_api,supplier,yes,local fixture,no,EXTERNAL ACCESS REQUIRED,missing credentials return EXTERNAL ACCESS REQUIRED; no live supplier HTTP
+supplier_xml,supplier,yes,local XML feed,no,TEST VERIFIED,local XML ingest; XXE_BLOCKED
+supplier_csv,supplier,yes,local CSV feed,no,TEST VERIFIED,local CSV ingest
+supplier_manual,supplier,yes,manual fixture,no,TEST VERIFIED,manual adapter local only
+amazon,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+ebay,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+kaufland,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+allegro,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+bol.com,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+cdiscount,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+otto,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+emag,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+skroutz,marketplace,yes,sandbox.buzzard.local,no,EXTERNAL ACCESS REQUIRED,real-account route returns EXTERNAL ACCESS REQUIRED; published false
+paypal,payment,yes,local dry-run,no,EXTERNAL ACCESS REQUIRED,create stays unpaid; realMoneyMovement false
+deutsche_bank,payment,yes,local dry-run,no,EXTERNAL ACCESS REQUIRED,transfer stays local; no live bank call
+sepa,payment,yes,local document,no,EXTERNAL ACCESS REQUIRED,IBAN validate and local prepare; collection refused
+stripe,payment,present,not in wave-2 G10 close list,no,BLOCKED,existing adapter remains off; no live capture
+dhl,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,label generation refused; labelPurchased false
+dpd,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,label generation refused; labelPurchased false
+gls,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,label generation refused; labelPurchased false
+hermes,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,label generation refused; labelPurchased false
+ups,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,label generation refused; labelPurchased false
+amazon_logistics,logistics,yes,local quote and dry-run ship,no,EXTERNAL ACCESS REQUIRED,Amazon labels refused even if a test key is present

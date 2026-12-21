@@ -1,0 +1,33 @@
+link,from_module,to_module,status,live,evidence,gap
+product_http,G01,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/products create update status,server.js not started
+product_store,G01,isolated SQLite,INTEGRATION COMPLETE,false,finalWaveStore via isolatedStore.js,not production catalog
+product_pim,G01,PIM canonical model,INTEGRATION COMPLETE,false,PIM mapping persistedToPim false,live PIM write blocked
+product_supplier,G01,G05,INTEGRATION COMPLETE,false,in-process offer read and select,live supplier feed absent
+product_inventory,G01,G03,INTEGRATION COMPLETE,false,G01 availability reads G03 persistent stock when that isolated store has the product,fallback to product-local stock if G03 has no matching record
+product_marketplace,G01,G06,INTEGRATION COMPLETE,false,marketplace payload published false,no live publish
+order_http,G02,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/orders dry-run and commercial refuse,server.js not started
+order_store,G02,isolated SQLite,INTEGRATION COMPLETE,false,order persistence reload tests,not production catalog
+order_checkout,G02,checkout bridge,BLOCKED,false,commercial checkout SALES_DISABLED,sales lock
+order_inventory,G02,G03,INTEGRATION COMPLETE,false,dry-run reserve release and engineLinks use G03 when the offer exists,fallback to wave-1 in-memory reservations if G03 has no matching offer
+order_payment,G02,G10,INTEGRATION COMPLETE,false,payment dry-run link; no money movement,live payment EXTERNAL ACCESS REQUIRED
+order_refund_credit,G02,G05,INTEGRATION COMPLETE,false,supplier credit note dry-run,no live credit settlement
+inventory_http,G03,isolated HTTP host,INTEGRATION COMPLETE,false,sync availability reserve stock-buy refuse,server.js not started
+inventory_store,G03,isolated SQLite,INTEGRATION COMPLETE,false,persistent store and ledger,not production catalog
+inventory_stock_buy,G03,supplier purchase,BLOCKED,false,STOCK_BUY BLOCKED purchased false,must stay blocked
+pricing_http,G04,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/pricing/quote,server.js not started
+pricing_vat,G04,G07,INTEGRATION COMPLETE,false,vatVerified false chargeable false,EE RO SK conflict unresolved
+pricing_marketplace,G04,G06,INTEGRATION COMPLETE,false,marketplace payload published false,no live price write
+supplier_http,G05,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/suppliers,server.js not started
+supplier_engines,G05,G01 G03 G02,INTEGRATION COMPLETE,false,identity bridges,live supplier access absent
+marketplace_http,G06,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/marketplaces,real hosts NETWORK_FORBIDDEN
+marketplace_sync,G06,product price stock order,INTEGRATION COMPLETE,false,sandbox sync unpublished,real accounts EXTERNAL ACCESS REQUIRED
+market_http,G07,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/markets EE VAT unverified,server.js not started
+market_customs_sanctions,G07,customs and Esat sanctions,INTEGRATION COMPLETE,false,customs unverified; sanctions never CLEAR,official sources EXTERNAL ACCESS REQUIRED
+pusat_http,G08,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/pusat status report,hosted factory off
+pusat_esat,G08,G09,INTEGRATION COMPLETE,false,local Esat hook,not live SOC
+security_http,G09,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/security status,live identity EXTERNAL ACCESS REQUIRED
+security_commercial,G09,G02 G10,BLOCKED,false,skipped checks fail closed,commercial actions stay closed
+payment_logistics_http,G10,isolated HTTP host,INTEGRATION COMPLETE,false,/api/final-wave/payment-logistics,server.js not started
+payment_live,G10,PayPal bank SEPA,EXTERNAL ACCESS REQUIRED,false,unpaid dry-run,no live credentials used
+logistics_live,G10,carriers,EXTERNAL ACCESS REQUIRED,false,labels refused,no real label
+sales_lock,all,sales gate,BLOCKED,false,BUZZARD_SALES_ENABLED=0,must stay closed

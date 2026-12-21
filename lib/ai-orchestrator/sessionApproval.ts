@@ -1,12 +1,60 @@
 /**
- * Wave-2 session gate for TypeScript orchestrator approvals.
- * A name string is not a signed-in session. AI actors cannot approve.
+ * G05 TypeScript adapter for Pusat session approval.
+ * Delegates to the local JS gate, which binds to the G08 session contract
+ * only when that contract exists at runtime. This file is not the G08
+ * canonical sessionApproval.ts and does not open a session store.
+ * Caller authenticated/signedIn flags are ignored. Missing G08 contract
+ * fails closed with G08_SESSION_CONTRACT_REQUIRED.
  */
+import { createRequire } from "module";
 import { isAiActor } from "./approvalIdentity";
 
-export const NEEDS_HUMAN_APPROVAL = "NEEDS HUMAN APPROVAL";
+const requireJs = createRequire(import.meta.url);
 
-const HUMAN_ROLES = new Set(["human", "operator", "admin", "administrator"]);
+export const NEEDS_HUMAN_APPROVAL = "NEEDS HUMAN APPROVAL";
+export const G08_SESSION_CONTRACT_REQUIRED = "G08_SESSION_CONTRACT_REQUIRED";
+
+type SessionGate = {
+  authenticateSession: (session: unknown) => Record<string, unknown>;
+  authorizeApprover: (authenticated: Record<string, unknown>) => Record<string, unknown>;
+  verifySignedInSession: (session: unknown) => Record<string, unknown>;
+  verifySessionApprover: (input: Record<string, unknown>) => Record<string, unknown>;
+  liveIdentityStatus: () => Record<string, unknown>;
+  g08ContractPresent?: () => boolean;
+};
+
+function closedGate(reason = G08_SESSION_CONTRACT_REQUIRED): Record<string, unknown> {
+  return {
+    ok: false,
+    authenticated: false,
+    authorized: false,
+    code: G08_SESSION_CONTRACT_REQUIRED,
+    label: NEEDS_HUMAN_APPROVAL,
+    reason,
+    live: false,
+    dryRun: true,
+    liveIdentity: false,
+    accessStatus: "EXTERNAL ACCESS REQUIRED",
+  };
+}
+
+function loadGate(): SessionGate | null {
+  try {
+    const loaded = requireJs("../../server/lib/pusat/sessionApproval.js") as SessionGate;
+    if (
+      loaded &&
+      typeof loaded.authenticateSession === "function" &&
+      typeof loaded.authorizeApprover === "function" &&
+      typeof loaded.verifySignedInSession === "function" &&
+      typeof loaded.verifySessionApprover === "function"
+    ) {
+      return loaded;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
 
 export interface SignedInSession {
   sessionId?: string;
@@ -22,6 +70,18 @@ export interface SignedInSession {
   signedIn?: boolean;
 }
 
+export function authenticateSession(session: unknown) {
+  const gate = loadGate();
+  if (!gate) return closedGate();
+  return gate.authenticateSession(session);
+}
+
+export function authorizeApprover(authenticated: Record<string, unknown>) {
+  const gate = loadGate();
+  if (!gate) return closedGate();
+  return gate.authorizeApprover(authenticated);
+}
+
 export function verifySignedInSession(session: unknown): {
   ok: boolean;
   code?: string;
@@ -31,27 +91,24 @@ export function verifySignedInSession(session: unknown): {
   userId?: string;
   role?: string;
 } {
-  if (typeof session === "string") {
-    return { ok: false, code: NEEDS_HUMAN_APPROVAL, label: NEEDS_HUMAN_APPROVAL, reason: "NAME_STRING_IS_NOT_A_SESSION" };
+  const gate = loadGate();
+  if (!gate) {
+    return closedGate() as {
+      ok: boolean;
+      code?: string;
+      label?: string;
+      reason?: string;
+    };
   }
-  if (!session || typeof session !== "object" || Array.isArray(session)) {
-    return { ok: false, code: NEEDS_HUMAN_APPROVAL, label: NEEDS_HUMAN_APPROVAL, reason: "SESSION_AUTH_ABSENT" };
-  }
-  const row = session as SignedInSession;
-  const sessionId = String(row.sessionId || row.token || row.sid || "").trim();
-  const userId = String(row.userId || row.id || "").trim();
-  const authenticated = row.authenticated === true || row.signedIn === true;
-  if (!sessionId || !userId || !authenticated) {
-    return { ok: false, code: NEEDS_HUMAN_APPROVAL, label: NEEDS_HUMAN_APPROVAL, reason: "SESSION_AUTH_ABSENT" };
-  }
-  if (isAiActor(userId) || isAiActor(row.email) || isAiActor(row.name) || isAiActor(row.actorId) || isAiActor(row.role)) {
-    return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL, reason: "AI_ACTOR" };
-  }
-  const role = String(row.role || "human").trim().toLowerCase();
-  if (!HUMAN_ROLES.has(role)) {
-    return { ok: false, code: "PERMISSION_DENIED", label: NEEDS_HUMAN_APPROVAL, reason: "HUMAN_ROLE_REQUIRED" };
-  }
-  return { ok: true, sessionId, userId, role };
+  return gate.verifySignedInSession(session) as {
+    ok: boolean;
+    code?: string;
+    label?: string;
+    reason?: string;
+    sessionId?: string;
+    userId?: string;
+    role?: string;
+  };
 }
 
 export function verifySessionApprover(input: {
@@ -59,20 +116,50 @@ export function verifySessionApprover(input: {
   actorId?: string;
   humanActorId?: string;
   requestedBy?: string;
-}): { ok: boolean; code?: string; label?: string; actorId?: string; humanActorId?: string; sessionId?: string } {
+}): {
+  ok: boolean;
+  code?: string;
+  label?: string;
+  actorId?: string;
+  humanActorId?: string;
+  sessionId?: string;
+} {
   if (isAiActor(input.actorId) || isAiActor(input.humanActorId)) {
     return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL };
   }
-  const verified = verifySignedInSession(input.session);
-  if (!verified.ok) return verified;
-  const requester = String(input.requestedBy || "").trim();
-  if (requester && verified.userId === requester) {
-    return { ok: false, code: "AI_SELF_APPROVAL_DENIED", label: NEEDS_HUMAN_APPROVAL };
+  const gate = loadGate();
+  if (!gate) {
+    return {
+      ok: false,
+      code: G08_SESSION_CONTRACT_REQUIRED,
+      label: NEEDS_HUMAN_APPROVAL,
+    };
   }
-  return {
-    ok: true,
-    actorId: "human",
-    humanActorId: verified.userId,
-    sessionId: verified.sessionId,
+  return gate.verifySessionApprover(input) as {
+    ok: boolean;
+    code?: string;
+    label?: string;
+    actorId?: string;
+    humanActorId?: string;
+    sessionId?: string;
   };
+}
+
+export function liveIdentityStatus() {
+  const gate = loadGate();
+  if (!gate) {
+    return {
+      live: false,
+      liveIdentity: false,
+      identityProvider: "NONE",
+      accessStatus: "EXTERNAL ACCESS REQUIRED",
+      reason: "NO_LIVE_IDENTITY_PROVIDER",
+    };
+  }
+  return gate.liveIdentityStatus();
+}
+
+export function g08ContractPresent() {
+  const gate = loadGate();
+  return Boolean(gate && typeof gate.g08ContractPresent === "function" && gate.g08ContractPresent());
 }

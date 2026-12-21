@@ -40,7 +40,7 @@ import {
 } from "./index";
 import { makeTempG05StorePath } from "./isolatedPersistence";
 import { getProduct } from "@/lib/product-engine";
-import { getStockRecord } from "@/lib/inventory-engine";
+import { getStockRecord, listStockRecords } from "@/lib/inventory-engine";
 import {
   buildSingleItemOrderInput,
   clearOrderRegistry,
@@ -186,11 +186,16 @@ describe("G05 final wave — price/stock sync, credit, bridges", () => {
     expect(stock.ok).toBe(true);
     expect(stock.data?.stockBuy).toBe("BLOCKED");
     expect(stock.data?.purchased).toBe(false);
+    expect(stock.data?.sellable).toBe(false);
+    expect(stock.data?.snapshotKind).toBe("supplier");
+    expect(stock.data?.offers.every((offer) => offer.applied === false && offer.sellable === false)).toBe(true);
     const record = getStockRecord("reifen-pilot-sport", TEST_SUPPLIER_ID, "TSA-TIRE-225-45-17");
-    expect(record?.quantity).toBeGreaterThanOrEqual(0);
+    expect(record?.quantity).toBe(100);
+    expect(listStockRecords({ supplierId: TEST_SUPPLIER_ID }).length).toBeGreaterThan(0);
 
     const persisted = listG05Offers(TEST_SUPPLIER_ID);
     expect(persisted.length).toBeGreaterThan(0);
+    expect(persisted.some((row) => String(row.source || "").includes("supplier-snapshot"))).toBe(true);
   });
 
   it("bridges product, inventory, and order identities in process", async () => {

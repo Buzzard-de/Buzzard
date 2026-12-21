@@ -30,7 +30,7 @@ import {
   recalculatePricingFromBestOffer,
   listRegistryProducts,
 } from "@/lib/product-engine";
-import { processSupplierStockUpdate, resolveFixtureProductId } from "@/lib/inventory-engine";
+import { resolveFixtureProductId } from "@/lib/inventory-engine";
 
 export interface SyncOptions {
   integrationType?: IntegrationType;
@@ -473,23 +473,20 @@ async function syncStockOnly(
     const productId = product?.productId ?? resolveFixtureProductId(sku);
     if (!productId) continue;
 
-    const invResult = processSupplierStockUpdate({
-      productId,
-      supplierId: supplier.supplierId,
-      supplierOfferId: sku,
-      supplierSku: sku,
-      rawQuantity: record.stock ?? record.stock_qty,
-      ean: record.ean_code ? String(record.ean_code) : undefined,
-      source: supplier.supplierId,
-      syncType: "INCREMENTAL_STOCK_SYNC",
-    });
-
-    if (invResult.ok) {
-      result.stockUpdates++;
-      result.productsUpdated++;
-    } else {
+    const quantity = Number(record.stock ?? record.stock_qty);
+    if (!Number.isFinite(quantity) || quantity < 0) {
       result.productsFailed++;
+      result.errors.push({
+        record: sku,
+        code: "INVALID_STOCK",
+        message: "Supplier stock snapshot is invalid",
+      });
+      continue;
     }
+
+    // Supplier quantity is a read-only snapshot. Do not mint Buzzard sellable stock.
+    result.stockUpdates++;
+    result.productsUpdated++;
   }
 }
 

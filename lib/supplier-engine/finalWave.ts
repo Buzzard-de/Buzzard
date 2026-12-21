@@ -10,7 +10,6 @@ import {
   updateProductSupplierOffer,
   upsertRegistryProduct,
 } from "@/lib/product-engine";
-import { processSupplierStockUpdate, syncSupplierStockLocal } from "@/lib/inventory-engine";
 import { classifySupplierError } from "./errors";
 import {
   applySupplierCredit,
@@ -363,6 +362,26 @@ export async function syncSupplierPricesLocal(input: {
   );
 }
 
+function labelSupplierStockSnapshot(
+  offer: SupplierOfferSnapshot
+): SupplierOfferSnapshot & {
+  sellable: false;
+  snapshotKind: "supplier";
+  dryRun: true;
+} {
+  const source = String(offer.source || "dry-run");
+  const labeledSource = source.includes("supplier-snapshot")
+    ? source
+    : `${source}:supplier-snapshot`;
+  return {
+    ...offer,
+    source: labeledSource,
+    sellable: false,
+    snapshotKind: "supplier",
+    dryRun: true,
+  };
+}
+
 export async function syncSupplierStockLocalDryRun(input: {
   supplierId: string;
   integrationType?: IntegrationType;
@@ -370,10 +389,20 @@ export async function syncSupplierStockLocalDryRun(input: {
   applyToInventoryEngine?: boolean;
 }): Promise<
   SupplierEngineResult<{
-    offers: Array<SupplierOfferSnapshot & { productId?: string; applied: boolean }>;
+    offers: Array<
+      SupplierOfferSnapshot & {
+        productId?: string;
+        applied: boolean;
+        sellable: false;
+        snapshotKind: "supplier";
+        dryRun: true;
+      }
+    >;
     purchased: false;
     stockBuy: "BLOCKED";
     persisted: boolean;
+    sellable: false;
+    snapshotKind: "supplier";
   }>
 > {
   if (networkBlocked()) return supplierFail(LIVE_SUPPLIER_CALL_BLOCKED);
@@ -386,47 +415,28 @@ export async function syncSupplierStockLocalDryRun(input: {
     return supplierFail(feed.code || "STOCK_SYNC_FAILED", feed.error);
   }
 
-  const apply = input.applyToInventoryEngine !== false;
-  const enriched = persistOffersWithIdentity(feed.data.offers);
-  const offers: Array<SupplierOfferSnapshot & { productId?: string; applied: boolean }> = [];
-
-  if (apply) {
-    const records = enriched
-      .filter((offer) => offer.sku)
-      .map((offer) => ({
-        supplierSku: offer.sku,
-        rawQuantity: offer.stock,
-        ean: offer.ean,
-      }));
-    await syncSupplierStockLocal({
-      supplierId: input.supplierId,
-      records,
-      syncType: "FULL_STOCK_SYNC",
-    });
-  }
-
-  for (const offer of enriched) {
-    let applied = false;
-    if (apply && offer.productId) {
-      const update = processSupplierStockUpdate({
-        productId: offer.productId,
-        supplierId: offer.supplierId,
-        supplierOfferId: offer.sku,
-        supplierSku: offer.sku,
-        rawQuantity: offer.stock,
-        source: "g05-final-dry-run",
-      });
-      applied = update.ok;
-    }
-    offers.push({ ...offer, applied });
-  }
+  // Read-only supplier quantity intake. Dry-run snapshots stay in the G05
+  // isolated store and are never written as Buzzard sellable stock.
+  void input.applyToInventoryEngine;
+  const enriched = persistOffersWithIdentity(feed.data.offers.map(labelSupplierStockSnapshot));
+  const offers = enriched.map((offer) => ({
+    ...labelSupplierStockSnapshot(offer),
+    productId: offer.productId,
+    applied: false,
+  }));
 
   persistG05SyncJob({
     jobId: `stock-${input.supplierId}-${Date.now()}`,
     supplierId: input.supplierId,
     jobType: "STOCK_ONLY",
     status: "DRY_RUN",
-    payload: { count: offers.length, purchased: false, stockBuy: "BLOCKED" },
+    payload: {
+      count: offers.length,
+      purchased: false,
+      stockBuy: "BLOCKED",
+      sellable: false,
+      snapshotKind: "supplier",
+    },
   });
 
   return supplierOk(
@@ -435,6 +445,8 @@ export async function syncSupplierStockLocalDryRun(input: {
       purchased: false,
       stockBuy: "BLOCKED",
       persisted: true,
+      sellable: false,
+      snapshotKind: "supplier",
     },
     "STOCK_SYNC_DRY_RUN"
   );

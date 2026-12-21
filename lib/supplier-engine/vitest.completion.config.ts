@@ -7,6 +7,7 @@ export default defineConfig({
     include: [
       "lib/supplier-engine/supplierEngine.completion.test.ts",
       "lib/supplier-engine/supplierEngine.final.test.ts",
+      "lib/supplier-engine/supplierEngine.stockIntegrity.test.ts",
     ],
     fileParallelism: false,
     globals: false,

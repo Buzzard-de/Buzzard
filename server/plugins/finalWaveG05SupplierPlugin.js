@@ -37,12 +37,12 @@ function recordError(code, message) {
   }
 }
 
-function persistFeed(supplierId, format, records) {
+function persistFeed(supplierId, format, records, source) {
   unifiedStore.persistFeed({
     feedId: `${format}-${supplierId}-${Date.now()}`,
     supplierId,
     format,
-    source: `${format}:http-dry-run`,
+    source: source || `${format}:http-dry-run`,
     records,
   });
 }
@@ -419,8 +419,13 @@ function register(app) {
     let records = apiRecords(supplierId);
     if (format === "xml") records = parseXml((loadTestFeeds()[supplierId] || {}).xmlFeed || "").records;
     if (format === "csv") records = parseCsv((loadTestFeeds()[supplierId] || {}).csvFeed || "").records;
-    const offers = toOffers(supplierId, records, `${format}:dry-run`);
-    persistFeed(supplierId, `stock-${format}`, offers);
+    const offers = toOffers(supplierId, records, `${format}:dry-run:supplier-snapshot`).map((offer) => ({
+      ...offer,
+      sellable: false,
+      snapshotKind: "supplier",
+      dryRun: true,
+    }));
+    persistFeed(supplierId, `stock-${format}`, offers, `stock-${format}:http-dry-run:supplier-snapshot`);
     json(
       res,
       200,
@@ -429,6 +434,8 @@ function register(app) {
         offers,
         purchased: false,
         stockBuy: "BLOCKED",
+        sellable: false,
+        snapshotKind: "supplier",
         code: "STOCK_SYNC_DRY_RUN",
       })
     );

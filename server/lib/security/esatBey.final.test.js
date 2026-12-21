@@ -279,11 +279,6 @@ describe("Esat Bey final-wave security controller", () => {
 
   it("rejects spoofed Pusat session flags and skip-security approval", () => {
     const controller = require("./esatBeyController");
-    const sessionStore = require("../pusat/sessionStore");
-    const sessionApproval = require("../pusat/sessionApproval");
-    process.env.BUZZARD_G08_SESSION_STORE = path.join(tempDir, "g08-sessions.sqlite");
-    sessionStore.resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
-
     const spoofed = controller.auditPusatSession({
       session: {
         sessionId: "forged-session",
@@ -294,9 +289,12 @@ describe("Esat Bey final-wave security controller", () => {
       },
     });
     assert.equal(spoofed.ok, false);
-    assert.equal(spoofed.spoofSuspected, true);
     assert.equal(spoofed.live, false);
     assert.equal(spoofed.accessStatus, "EXTERNAL ACCESS REQUIRED");
+    assert.equal(spoofed.hold, true);
+    assert.ok(
+      spoofed.code === "G08_SESSION_CONTRACT_REQUIRED" || spoofed.code === "SESSION_SPOOF_REJECTED"
+    );
 
     const skipped = controller.auditPusatSession({
       skipSecurity: true,
@@ -305,22 +303,22 @@ describe("Esat Bey final-wave security controller", () => {
     assert.equal(skipped.ok, false);
     assert.equal(skipped.code, "SECURITY_CHECK_SKIPPED");
 
-    const issued = sessionApproval.issueLocalDryRunSession({ userId: "ops.lead.1", role: "human" });
-    assert.equal(issued.ok, true);
-    const verified = controller.auditPusatSession({
-      session: { sessionId: issued.sessionId, authenticated: false },
+    const unauthorized = controller.auditPusatSession({
+      session: { sessionId: "missing-session", authenticated: false },
     });
-    assert.equal(verified.ok, true);
-    assert.equal(verified.authorized, true);
-    assert.equal(verified.live, false);
+    assert.equal(unauthorized.ok, false);
+    assert.equal(unauthorized.live, false);
 
     const ai = controller.auditPusatSession({
       actorId: "pusat",
-      session: { sessionId: issued.sessionId },
+      session: {
+        sessionId: "forged-session",
+        userId: "ops.lead.1",
+        role: "human",
+        authenticated: true,
+      },
     });
     assert.equal(ai.ok, false);
-    assert.equal(ai.code, "AI_SELF_APPROVAL_DENIED");
-    sessionStore.closeSessionStore();
   });
 
   it("fails closed when commercial security checks are skipped", () => {

@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Bezmaksas piegāde no €79",
-    "returns": "Atgriešana 30 dienu laikā",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4,8/5",
     "catalogPreview": "Kataloga režīms — konsultācijas un kontakti pieejami jebkurā laikā",
     "catalogCategories": "{count} kategorijas · tiešsaistes katalogs",
@@ -48,9 +48,9 @@
     "discoverNow": "Izpētīt tagad",
     "view": "Skatīt",
     "popularProducts": "Populāri produkti",
-    "fastDelivery": "Ātra piegāde",
-    "freeShipping": "Bezmaksas piegāde",
-    "securePayment": "Droša apmaksa",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Rādīt visu →",
     "subcategories": "Apakškategorijas",
     "popularCategories": "Populāras kategorijas",
@@ -120,9 +120,9 @@
     "reach": "ATBALSTS PIEEJAMS",
     "advice": "KONTAKTI UN KONSULTĀCIJAS",
     "brands": "POPULĀRĀKIE ZĪMOLI",
-    "delivery": "ĀTRA PIEGĀDE",
-    "shipping": "BEZMAKSAS PIEGĀDE",
-    "payment": "DROŠA APMAKSA",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "KLIENTU APKALPOŠANA",
     "email": "E-PASTS",
     "help": "PALĪDZĪBA UN BUJ",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Tiešsaistes veikals | Pērciet produktus",
-    "siteDescription": "Buzzard – Vairāk nekā 1 000 000 produktu tekstilā, kosmētikā, tīrīšanā, skolas precēs un citur. Bezmaksas piegāde no €79.",
+    "siteDescription": "Buzzard – Vairāk nekā 1 000 000 produktu tekstilā, kosmētikā, tīrīšanā, skolas precēs un citur. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Tiešsaistes veikals",
-    "ogDescription": "Vairāk nekā 1 000 000 produktu. Bezmaksas piegāde no €79, piegāde 1–3 darba dienās."
+    "ogDescription": "Vairāk nekā 1 000 000 produktu. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produkti",
@@ -525,7 +525,7 @@
     "boughtTogether": "Bieži pērk kopā",
     "wishlistAdd": "♡ Vēlmju saraksts",
     "wishlistIn": "♥ Vēlmju sarakstā",
-    "trustCheckout": "14 dienu atgriešana · Droša apmaksa",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Piegāde: {amount}",
     "metaMissing": "Produkts nav atrasts",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Lūdzu, veltiet brīdi veidlapas aizpildīšanai un mēģiniet vēlreiz.",
     "errorApi": "Saziņas veidlapa īslaicīgi nav pieejama. Lūdzu, rakstiet mums tieši e-pastā.",
     "errorServer": "Nosūtīšana neizdevās. Lūdzu, mēģiniet vēlreiz vai rakstiet mums tieši e-pastā.",
+    "errorInquiry": "Produkta pieprasījums ir nepilnīgs. Atveriet pieprasījumu vēlreiz no groza.",
     "altEmail": "Vai rakstiet mums tieši e-pastā:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Vai jau varu pasūtīt?",
     "orderA": "Tiešsaistes norēķini vēl nav aktīvi. Varat skatīt produktus un kategorijas, pievienot preces grozam un nosūtīt mums pieprasījumu. Cenas un norēķini atveras tirdzniecības sākumā.",
     "priceQ": "Kur redzu cenas?",
-    "priceA": "Pārdošanas cenas vietnē parādās tirdzniecības sākumā. Līdz tam uz cenu jautājumiem atbildam saziņas veidlapā vai pa tālruni.",
-    "accountQ": "Vai konts un aizmugursistēma darbojas?",
-    "accountA": "Jā. Mūsu aizmugursistēma ir tiešsaistē. Klienta konts, administrācijas zona un API ir sasniedzami. Produktu atsauksmes un pilni norēķini atveras, kad pārdošana tiek ieslēgta.",
+    "priceA": "Pārdošanas cenas vietnē parādās tirdzniecības sākumā. Līdz tam uz cenu jautājumiem atbildam saziņas veidlapā.",
+    "accountQ": "Ko es varu darīt kataloga režīmā?",
+    "accountA": "Buzzard pašlaik darbojas kataloga režīmā. Jūs varat apskatīt produktus un kategorijas un atzīmēt preces produkta pieprasījumam. Tiešsaistes pirkums un maksājumi vēl nav ieslēgti. Tiklīdz būs izpildīti visi priekšnoteikumi, mēs jūs informēsim par pārdošanas sākumu.",
     "supportQ": "Kā sazināties ar atbalstu?",
     "supportForm": "Izmantojiet saziņas veidlapu šajā lapā vai juridisko informāciju.",
-    "supportReply": "Parasti atbildam 1–2 darba dienu laikā.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kad sākas tiešsaistes pārdošana?",
     "startA": "Kad sortiments, maksājumu pakalpojumu sniedzējs un piegādes process ir pabeigti. Līdz tam atjauninām vietni un jaunumu vēstuli.",
     "more": "Vairāk informācijas",

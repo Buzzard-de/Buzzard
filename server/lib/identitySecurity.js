@@ -315,7 +315,13 @@ function createPrivacyRequest(userId, body = {}, req) {
     .prepare("INSERT INTO identity_privacy_requests(user_id, request_type) VALUES(?,?)")
     .run(userId, type);
   audit(userId, "privacy_request", req, { type });
-  return { request: db.prepare("SELECT * FROM identity_privacy_requests WHERE id = ?").get(result.lastInsertRowid) };
+  return {
+    request: db.prepare("SELECT * FROM identity_privacy_requests WHERE id = ?").get(result.lastInsertRowid),
+    retentionPolicy: "UNKNOWN",
+    autoExecuted: false,
+    requiresHumanApproval: true,
+    deletionExecuted: false,
+  };
 }
 
 function listPrivacyRequests(userId) {

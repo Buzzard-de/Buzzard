@@ -18,7 +18,13 @@ class BaseSupplierAdapter {
   }
 
   async authenticate() {
-    return { ok: true, token: "foundation" };
+    return {
+      ok: false,
+      live: false,
+      token: null,
+      code: "supplier_auth_unavailable",
+      reason: "live_supplier_credentials_missing",
+    };
   }
 
   async fetchProducts() {
@@ -46,7 +52,13 @@ class BaseSupplierAdapter {
   }
 
   async healthCheck() {
-    return { ok: true, latencyMs: 0 };
+    return {
+      ok: false,
+      live: false,
+      latencyMs: null,
+      code: "supplier_health_unavailable",
+      integrationSuccess: false,
+    };
   }
 
   normalizeProduct(raw) {

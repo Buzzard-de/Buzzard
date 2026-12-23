@@ -15,9 +15,9 @@ import {
   getCategoryLabelForProduct,
   getFrequentlyBoughtTogether,
   getRelatedProducts,
-  getShippingCost,
-  FREE_SHIPPING_THRESHOLD,
 } from "@/lib/products";
+import { useMarket } from "@/lib/market/context";
+import { getFreeShippingThreshold, quoteShippingCost } from "@/lib/checkout/shipping";
 import { localizePublicProduct } from "@/lib/products/i18n";
 import { trackMarketingEvent } from "@/lib/marketing/events";
 import type { PublicProduct, ProductVariant } from "@/lib/products/types";
@@ -46,6 +46,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   const { add } = useCart();
   const { toggle, has } = useWishlist();
   const { locale, t, formatPrice } = useLocale();
+  const { countryCode } = useMarket();
   const localizedProduct = useMemo(() => localizePublicProduct(product, locale), [product, locale]);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -231,8 +232,22 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             <div className="product-trust-box">
               {showPrices() ? (
                 <>
-                  <p>{t("product.freeShippingFrom").replace("{amount}", formatPrice(FREE_SHIPPING_THRESHOLD))}</p>
-                  <p>{t("product.shippingCost").replace("{amount}", formatPrice(getShippingCost(activePrice * qty)))}</p>
+                  <p>
+                    {getFreeShippingThreshold(countryCode) == null
+                      ? "UNKNOWN"
+                      : t("product.freeShippingFrom").replace(
+                          "{amount}",
+                          formatPrice(getFreeShippingThreshold(countryCode) as number)
+                        )}
+                  </p>
+                  <p>
+                    {(() => {
+                      const quote = quoteShippingCost(activePrice * qty, "standard", countryCode, 2);
+                      return quote.blocked || quote.amount == null
+                        ? "UNKNOWN"
+                        : t("product.shippingCost").replace("{amount}", formatPrice(quote.amount));
+                    })()}
+                  </p>
                 </>
               ) : null}
               <p>{isCheckoutEnabled() ? t("product.trustCheckout") : t("catalog.inquiryHint")}</p>

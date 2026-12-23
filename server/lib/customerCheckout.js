@@ -6,16 +6,18 @@ function isEnabled() {
 }
 
 function getTaxRate(countryCode) {
-  const country = String(countryCode || "DE").toUpperCase();
-  const row = db.prepare("SELECT rate FROM tax_rates WHERE country_code = ?").get(country);
-  return row?.rate ?? 0.19;
+  const taxProvider = require("./commerce/taxProvider");
+  const rate = taxProvider.getTaxRate(countryCode);
+  return rate == null ? null : rate / 100;
 }
 
 function resolveCurrency(countryCode, currency) {
-  if (currency) return currency;
+  const { resolveMarketCurrency } = require("./commerce/eu27ReadinessGates");
   const country = String(countryCode || "DE").toUpperCase();
+  if (country === "BG") return "EUR";
+  if (currency) return currency;
   const locale = db.prepare("SELECT currency FROM locales WHERE country_code = ? LIMIT 1").get(country);
-  return locale?.currency || "EUR";
+  return resolveMarketCurrency(country, locale?.currency || "EUR");
 }
 
 function listShippingMethods(countryCode) {
@@ -199,7 +201,8 @@ function calculateCheckoutQuote(body = {}) {
   const method = db
     .prepare("SELECT * FROM shipping_methods WHERE country_code = ? AND code = ?")
     .get(country, body.shippingMethod || "standard");
-  const shipping = method ? (subtotal >= method.free_from ? 0 : method.price) : 9.99;
+  const shippingBlocked = !method;
+  const shipping = method ? (subtotal >= method.free_from ? 0 : method.price) : null;
 
   let discount = 0;
   if (body.couponCode) {
@@ -209,8 +212,9 @@ function calculateCheckoutQuote(body = {}) {
 
   const net = Math.max(0, subtotal - discount);
   const taxRate = getTaxRate(country);
-  const tax = Number((net * taxRate).toFixed(2));
-  const total = Number((net + shipping + tax).toFixed(2));
+  const taxBlocked = taxRate == null;
+  const tax = taxBlocked ? null : Number((net * taxRate).toFixed(2));
+  const total = taxBlocked || shippingBlocked ? null : Number((net + shipping + tax).toFixed(2));
 
   return {
     subtotal,
@@ -221,6 +225,10 @@ function calculateCheckoutQuote(body = {}) {
     total,
     currency,
     taxRate,
+    taxBlocked,
+    shippingBlocked,
+    chargeable: false,
+    deliveryPromise: false,
   };
 }
 

@@ -112,12 +112,23 @@ describe("phases 33-50 local contracts", () => {
       supplierCost: 40,
       shippingCost: 6,
       marketplaceFee: 4,
+      paymentFee: 1,
       returnReserve: 1,
+      taxCost: 0,
+      operationalCost: 0,
       minimumProfit: 5,
     });
     expect(quote.recommendationOnly).toBe(true);
     expect(quote.written).toBe(false);
     expect(quote.minimumPrice).toBeGreaterThan(quote.cost);
+    expect(
+      quotePrice({
+        supplierCost: 40,
+        shippingCost: 6,
+        marketplaceFee: 4,
+        returnReserve: 1,
+      }).recommendedPrice
+    ).toBeNull();
     expect(applyPriceChange({ actorType: "AI", approved: true, permission: true }).code).toBe("AI_PRICE_WRITE_DENIED");
     const approved = requestStockBuy({ humanApproved: true });
     expect(approved.code).toBe("APPROVED_DRY_RUN");

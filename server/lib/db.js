@@ -308,7 +308,7 @@ const DEFAULT_LOCALES = [
   ["bs-BA", "Bosanski", "BAM", "BA"],
   ["sq-AL", "Shqip", "ALL", "AL"],
   ["mk-MK", "Македонски", "MKD", "MK"],
-  ["bg-BG", "Български", "BGN", "BG"],
+  ["bg-BG", "Български", "EUR", "BG"],
   ["ro-RO", "Română", "RON", "RO"],
   ["el-GR", "Ελληνικά", "EUR", "GR"],
   ["hr-HR", "Hrvatski", "EUR", "HR"],
@@ -341,6 +341,19 @@ const DEFAULT_TAX_RATES = [
   ["SI", 0.22],
   ["IT", 0.22],
   ["ES", 0.21],
+  ["AT", 0.2],
+  ["BE", 0.21],
+  ["CY", 0.19],
+  ["DK", 0.25],
+  ["EE", 0.24],
+  ["FI", 0.255],
+  ["IE", 0.23],
+  ["LT", 0.21],
+  ["LU", 0.17],
+  ["LV", 0.21],
+  ["MT", 0.18],
+  ["PT", 0.23],
+  ["SE", 0.25],
 ];
 
 function migrateLocalizationFeeds() {
@@ -555,9 +568,54 @@ function migrateCustomerSupport() {
     insertTemplate.run("Shipping delay", "We are checking the shipment status with the carrier.");
     insertTemplate.run("Return request", "Please provide the order number and the reason for the return.");
   }
+
+  ensureColumn("tickets", "country_code", "TEXT");
+  ensureColumn("tickets", "language", "TEXT");
+  ensureColumn("tickets", "requires_human", "INTEGER DEFAULT 0");
+  ensureColumn("tickets", "auto_reply_limited", "INTEGER DEFAULT 1");
 }
 
 migrateCustomerSupport();
+
+function migrateEu27LocalControls() {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS compliance_screen_history (
+      id TEXT PRIMARY KEY,
+      checkpoint TEXT NOT NULL,
+      country TEXT,
+      customer_id TEXT,
+      order_id TEXT,
+      decision TEXT NOT NULL,
+      hold INTEGER NOT NULL DEFAULT 1,
+      clear_flag INTEGER NOT NULL DEFAULT 0,
+      live_lists INTEGER NOT NULL DEFAULT 0,
+      evidence_json TEXT,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE INDEX IF NOT EXISTS idx_compliance_screen_checkpoint
+      ON compliance_screen_history(checkpoint, created_at);
+  `);
+}
+
+migrateEu27LocalControls();
+
+function migrateEu27P1LocalControls() {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS rma_supplier_credits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      return_id INTEGER,
+      rma_number TEXT,
+      supplier_id TEXT DEFAULT 'UNKNOWN',
+      status TEXT DEFAULT 'blocked',
+      amount REAL,
+      currency TEXT DEFAULT 'UNKNOWN',
+      written_confirmation INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+}
+
+migrateEu27P1LocalControls();
 
 function migrateCrmLoyalty() {
   db.exec(`

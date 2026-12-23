@@ -1,7 +1,7 @@
 /** Product validation for catalog/PIM (P1-05). No sales activation. */
 
 const VALID_STATUSES = new Set(["draft", "active", "paused", "archived"]);
-const VALID_STOCK_STATUSES = new Set(["in_stock", "low_stock", "out_of_stock", "preorder"]);
+const VALID_STOCK_STATUSES = new Set(["in_stock", "low_stock", "out_of_stock", "preorder", "UNKNOWN"]);
 const VALID_LOCALES = new Set(["de", "en", "tr", "ar"]);
 const EAN_LENGTHS = new Set([8, 12, 13, 14]);
 
@@ -145,13 +145,13 @@ function validateProduct(input, options = {}) {
     if (!supplierPriceResult.ok) errors.push(supplierPriceResult.error);
   }
 
-  const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;
-  if (Number.isNaN(vatRate) || vatRate < 0 || vatRate > 100) {
+  const vatRate = input.vat_rate != null ? Number(input.vat_rate) : null;
+  if (vatRate != null && (Number.isNaN(vatRate) || vatRate < 0 || vatRate > 100)) {
     errors.push("invalid_vat_rate");
   }
 
-  const stock = input.stock != null ? Math.max(0, Math.floor(Number(input.stock))) : 0;
-  if (input.stock != null && Number.isNaN(Number(input.stock))) {
+  const stock = input.stock != null && input.stock !== "" ? Math.max(0, Math.floor(Number(input.stock))) : null;
+  if (input.stock != null && input.stock !== "" && Number.isNaN(Number(input.stock))) {
     errors.push("invalid_stock");
   }
 
@@ -182,7 +182,7 @@ function validateProduct(input, options = {}) {
     compare_at_price: input.compare_at_price ? validateMoney(input.compare_at_price, "compare_at_price").value : null,
     vat_rate: vatRate,
     stock,
-    stock_status: input.stock_status || (stock <= 0 ? "out_of_stock" : "in_stock"),
+    stock_status: input.stock_status || (stock == null ? "UNKNOWN" : stock <= 0 ? "out_of_stock" : "in_stock"),
     supplier_id: supplierId,
     supplier_sku: supplierSku,
     supplier_price: supplierPriceResult.value,

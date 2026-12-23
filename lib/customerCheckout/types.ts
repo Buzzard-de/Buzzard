@@ -23,10 +23,10 @@ export interface CustomerShippingMethod {
 export interface CustomerCheckoutQuote {
   subtotal: number;
   discount: number;
-  shipping: number;
-  tax: number;
-  vatAmount: number;
-  total: number;
+  shipping: number | null;
+  tax: number | null;
+  vatAmount: number | null;
+  total: number | null;
   currency: string;
   taxRate?: number;
 }

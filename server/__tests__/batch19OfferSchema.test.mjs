@@ -366,7 +366,8 @@ describe("Batch 19 isolated offer schema", () => {
     expect(supplier).not.toContain("importPipeline.runPipeline");
     expect(supplier).toContain('require("../pim/importPipeline")');
     expect(pim).toContain("productCore.createProduct");
-    expect(readFileSync(path.join(root, "lib/importPipeline.js"), "utf8")).toContain("vat_rate: base.vat_rate || 19");
+    expect(readFileSync(path.join(root, "lib/importPipeline.js"), "utf8")).toContain("vat_rate: base.vat_rate ?? null");
+    expect(readFileSync(path.join(root, "lib/importPipeline.js"), "utf8")).not.toContain("vat_rate: base.vat_rate || 19");
     expect(readFileSync(path.join(root, "lib/cartCheckout.js"), "utf8")).toContain('country || "DE"');
     expect(readFileSync(path.join(root, "lib/commerce/taxProvider.js"), "utf8")).toContain('country = "DE"');
   });

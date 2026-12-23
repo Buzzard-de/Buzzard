@@ -1,14 +1,16 @@
-const fs = require("fs");
-const path = require("path");
-
-const rulesFile = path.join(__dirname, "..", "..", "data", "buzzard_shipping_rules.json");
-
-let cachedRules = null;
+/**
+ * Legacy shipping quote entry. Uses the shared country table.
+ * DEFAULT, missing tables, and unknown methods stay blocked.
+ * Does not invent a delivery date or a live carrier fee.
+ */
+const { quoteCountryShipping, resolveCartWeightKg } = require("./commerce/countryShippingQuote");
 
 function loadRules() {
-  if (cachedRules) return cachedRules;
-  cachedRules = JSON.parse(fs.readFileSync(rulesFile, "utf8"));
-  return cachedRules;
+  return {
+    source: "countryShippingQuote",
+    defaultIsCountryTariff: false,
+    liveCarrier: false,
+  };
 }
 
 function lineWeightKg(line, product) {
@@ -27,56 +29,63 @@ function calculateShipping({
   country = "DE",
   subtotal = 0,
   productsById = new Map(),
-}) {
-  const rules = loadRules();
-  const method = rules.methods[methodId] || rules.methods.standard;
-  if (!method) return { shipping: 0, methodId: "standard", breakdown: {} };
-
-  if (method.countries && !method.countries.includes(String(country).toUpperCase())) {
-    return { shipping: null, errorKey: "logistics.shipping.unavailable" };
-  }
-
-  let shipping = method.baseCost || 0;
+} = {}) {
   let totalWeight = 0;
-  let classSurcharge = 0;
-
   for (const line of lines) {
     const product = productsById.get(line.productId);
     totalWeight += lineWeightKg(line, product);
-    const shipClass = lineShippingClass(line, product);
-    classSurcharge = Math.max(classSurcharge, rules.classSurcharges[shipClass] || 0);
   }
-
-  const weightSurcharge = Math.max(0, totalWeight - 5) * (rules.weightSurchargePerKg || 0);
-  const countrySurcharge = rules.countrySurcharges[String(country).toUpperCase()] || 0;
-
-  shipping += weightSurcharge + countrySurcharge + classSurcharge;
-
-  if (method.freeEligible && subtotal >= rules.freeShippingThreshold) {
-    shipping = 0;
-  }
-
-  shipping = Math.round(shipping * 100) / 100;
-
-  return {
-    shipping,
+  const quote = quoteCountryShipping({
+    country,
     methodId,
-    freeShippingRemaining: Math.max(0, rules.freeShippingThreshold - subtotal),
+    subtotal,
+    weightKg: totalWeight > 0 ? totalWeight : resolveCartWeightKg(lines),
+    itemCount: lines.length,
+  });
+  if (quote.blocked || quote.price == null) {
+    return {
+      shipping: null,
+      methodId: quote.methodId,
+      blocked: true,
+      errorKey: "logistics.shipping.unavailable",
+      reason: quote.reason,
+      estimatedDelivery: "UNKNOWN",
+      liveCarrier: false,
+      deliveryPromise: false,
+      currency: quote.currency,
+      freeShippingRemaining: 0,
+      breakdown: {},
+    };
+  }
+  return {
+    shipping: quote.price,
+    methodId: quote.methodId,
+    blocked: false,
+    estimatedDelivery: "UNKNOWN",
+    liveCarrier: false,
+    deliveryPromise: false,
+    currency: quote.currency,
+    freeShippingRemaining: quote.freeShippingFrom
+      ? Math.max(0, Number(quote.freeShippingFrom) - Number(subtotal))
+      : 0,
     breakdown: {
-      base: method.baseCost,
-      weightSurcharge: Math.round(weightSurcharge * 100) / 100,
-      countrySurcharge,
-      classSurcharge,
-      totalWeight: Math.round(totalWeight * 100) / 100,
+      countryTableDryRun: true,
+      totalWeight: quote.weightKg,
     },
   };
 }
 
 function listMethods(country = "DE") {
-  const rules = loadRules();
-  return Object.entries(rules.methods)
-    .filter(([, method]) => !method.countries || method.countries.includes(String(country).toUpperCase()))
-    .map(([id, method]) => ({ id, ...method }));
+  const quote = quoteCountryShipping({ country, methodId: "standard", subtotal: 20, weightKg: 2 });
+  if (quote.blocked) return [];
+  return [
+    {
+      id: "standard",
+      baseCost: null,
+      etaDays: "UNKNOWN",
+      labelKey: "checkout.shippingStandard",
+    },
+  ];
 }
 
 module.exports = {

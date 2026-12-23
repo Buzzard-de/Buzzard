@@ -5,6 +5,7 @@ export interface MarketCountry {
   name: string;
   flag: string;
   language: BuzzardLocale | string;
+  languages?: string[];
   languageName: string;
   currency: string;
   locale: string;
@@ -22,6 +23,7 @@ export interface ShippingRateTier {
 export interface CountryShippingRules {
   freeShippingFrom: number;
   rates: ShippingRateTier[];
+  currency?: string;
 }
 
 export type ShippingRulesMap = Record<string, CountryShippingRules>;

@@ -4,6 +4,7 @@ import "@/styles/account.css";
 import AccountGuard from "@/components/account/AccountGuard";
 import AccountShell from "@/components/account/AccountShell";
 import { usePathname } from "next/navigation";
+import { stripLocalePrefix } from "@/lib/i18n/routing";
 
 const PUBLIC_PREFIXES = [
   "/konto/login",
@@ -13,7 +14,8 @@ const PUBLIC_PREFIXES = [
 ];
 
 function isPublicRoute(pathname: string): boolean {
-  return PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  const path = stripLocalePrefix(pathname).path;
+  return PUBLIC_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {

@@ -1,8 +1,15 @@
 import { getProductById } from "@/lib/products/service";
 import type { ProductVariant } from "@/lib/products/types";
+import { getMarketCountry } from "@/lib/market/countries";
 import { validateCoupon } from "./coupons";
-import { calculateShippingCostForLines, freeShippingRemaining } from "./shipping";
+import { quoteShippingCostForLines, freeShippingRemaining } from "./shipping";
 import type { CheckoutCartLineInput, OrderLineQuote, OrderQuote } from "./types";
+
+function quoteCurrency(countryCode?: string): string {
+  const code = String(countryCode || "DE").toUpperCase();
+  if (code === "BG") return "EUR";
+  return getMarketCountry(code)?.currency || "UNKNOWN";
+}
 
 export function buildVariantLabel(variants: ProductVariant[], variantIds: string[]): string {
   if (!variantIds.length) return "";
@@ -64,7 +71,7 @@ export function calculateOrderQuote(
   const coupon = validateCoupon(couponCode, subtotal);
   const discount = coupon.valid ? coupon.discount : 0;
   const discountedSubtotal = Math.max(0, subtotal - discount);
-  const shipping = calculateShippingCostForLines(
+  const shippingQuote = quoteShippingCostForLines(
     discountedSubtotal,
     shippingMethodId,
     countryCode,
@@ -72,10 +79,26 @@ export function calculateOrderQuote(
   );
   const vatAmount =
     Math.round(resolved.reduce((sum, line) => sum + line.vatAmount, 0) * 100) / 100;
+  if (shippingQuote.blocked || shippingQuote.amount == null) {
+    return {
+      currency: quoteCurrency(countryCode),
+      lines: resolved,
+      subtotal,
+      shipping: null,
+      discount,
+      vatAmount,
+      total: null,
+      freeShippingRemaining: 0,
+      shippingMethodId,
+      shippingBlocked: true,
+      couponCode: coupon.valid ? coupon.normalizedCode : undefined,
+    };
+  }
+  const shipping = shippingQuote.amount;
   const total = Math.round((discountedSubtotal + shipping) * 100) / 100;
 
   return {
-    currency: "EUR",
+    currency: quoteCurrency(countryCode),
     lines: resolved,
     subtotal,
     shipping,
@@ -84,6 +107,7 @@ export function calculateOrderQuote(
     total,
     freeShippingRemaining: freeShippingRemaining(discountedSubtotal, countryCode),
     shippingMethodId,
+    shippingBlocked: false,
     couponCode: coupon.valid ? coupon.normalizedCode : undefined,
   };
 }

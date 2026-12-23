@@ -64,12 +64,13 @@ export interface OrderQuote {
   currency: string;
   lines: OrderLineQuote[];
   subtotal: number;
-  shipping: number;
+  shipping: number | null;
   discount: number;
   vatAmount: number;
-  total: number;
+  total: number | null;
   freeShippingRemaining: number;
   shippingMethodId: string;
+  shippingBlocked?: boolean;
   couponCode?: string;
 }
 
@@ -77,6 +78,6 @@ export interface ShippingMethodOption {
   id: string;
   labelKey: string;
   descriptionKey: string;
-  baseCost: number;
+  baseCost: number | null;
   etaDays: string;
 }

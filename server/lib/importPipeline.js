@@ -89,7 +89,7 @@ function buildBuzzardProduct(record, supplier, options = {}) {
     variants: protectedFields.includes("variants") ? base.variants : record.variants,
     price: salePrice,
     compare_at_price: base.compare_at_price || null,
-    vat_rate: base.vat_rate || 19,
+    vat_rate: base.vat_rate ?? null,
     stock: stockInfo.stock,
     stock_status: stockInfo.stock_status,
     supplier_id: supplier.supplier_id,

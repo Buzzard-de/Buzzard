@@ -49,9 +49,7 @@ export default function HelpPage() {
             <br />
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <br />
-            {t("help.supportForm")} <Link href="/impressum/">{t("help.imprint")}</Link>
-            <br />
-            {t("help.supportReply")}
+            {t("help.supportForm")} <Link href="/kontakt/">{t("help.contact")}</Link>
           </p>
           <h3>{t("help.startQ")}</h3>
           <p>{t("help.startA")}</p>

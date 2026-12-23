@@ -239,8 +239,14 @@ module.exports = {
     app.get("/api/account/export", (req, res) => {
       const session = requireCustomer(req, res);
       if (!session) return;
-      const exportData = customerStore.exportCustomerData(session.customerId);
-      if (!exportData) return res.status(404).json({ success: false, errorKey: "account.notFound" });
+      const privacyControl = require("../lib/customer/customerPrivacyControl");
+      const exportData = privacyControl.exportForRequester({
+        requesterId: session.customerId,
+        ownerId: session.customerId,
+      });
+      if (exportData.error) {
+        return res.status(exportData.status || 403).json({ success: false, errorKey: exportData.error });
+      }
       logAudit({
         userId: session.customerId,
         userEmail: session.email,
@@ -307,14 +313,27 @@ module.exports = {
     app.post("/api/account/deletion-request", (req, res) => {
       const session = requireCustomer(req, res);
       if (!session) return;
-      const requestedAt = customerStore.requestDeletion(session.customerId);
+      const privacyControl = require("../lib/customer/customerPrivacyControl");
+      const deletion = privacyControl.requestDeletionForRequester({
+        requesterId: session.customerId,
+        ownerId: session.customerId,
+      });
+      if (deletion.error) {
+        return res.status(deletion.status || 403).json({ success: false, errorKey: deletion.error });
+      }
       recordCustomerAction(req, {
         action: CUSTOMER_AUDIT_ACTIONS.CUSTOMER_PRIVACY_DELETE,
         resource: "customer",
         resourceId: session.customerId,
         result: "pending_human_review",
       });
-      return res.json({ success: true, requestedAt, status: "PENDING_HUMAN_REVIEW" });
+      return res.json({
+        success: true,
+        requestedAt: deletion.requestedAt,
+        status: "PENDING_HUMAN_REVIEW",
+        autoExecuted: false,
+        retentionPolicy: "UNKNOWN",
+      });
     });
   },
 };

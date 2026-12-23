@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Bezplatné doručenie od €79",
-    "returns": "Vrátenie do 30 dní",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4.8/5",
     "catalogPreview": "Režim katalógu — poradenstvo a kontakt sú k dispozícii kedykoľvek",
     "catalogCategories": "{count} kategórií · online katalóg",
@@ -48,9 +48,9 @@
     "discoverNow": "Preskúmať teraz",
     "view": "Zobraziť",
     "popularProducts": "Obľúbené produkty",
-    "fastDelivery": "Rýchle doručenie",
-    "freeShipping": "Bezplatné doručenie",
-    "securePayment": "Bezpečná platba",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Zobraziť všetko →",
     "subcategories": "Podkategórie",
     "popularCategories": "Obľúbené kategórie",
@@ -120,9 +120,9 @@
     "reach": "PODPORA JE K DISPOZÍCII",
     "advice": "KONTAKT A PORADENSTVO",
     "brands": "NAJLEPŠIE ZNAČKY",
-    "delivery": "RÝCHLE DORUČENIE",
-    "shipping": "BEZPLATNÉ DORUČENIE",
-    "payment": "BEZPEČNÁ PLATBA",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "ZÁKAZNÍCKY SERVIS",
     "email": "E-MAIL",
     "help": "POMOC A ČASTÉ OTÁZKY",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Internetový obchod | Nakupujte produkty",
-    "siteDescription": "Buzzard – Viac ako 1,000,000 produktov v textile, kozmetike, čistení, školských potrebách a ďalších. Bezplatné doručenie od €79.",
+    "siteDescription": "Buzzard – Viac ako 1,000,000 produktov v textile, kozmetike, čistení, školských potrebách a ďalších. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Internetový obchod",
-    "ogDescription": "Viac ako 1,000,000 produktov. Bezplatné doručenie od €79, doručenie za 1–3 pracovné dni."
+    "ogDescription": "Viac ako 1,000,000 produktov. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produkty",
@@ -525,7 +525,7 @@
     "boughtTogether": "Často kupované spolu",
     "wishlistAdd": "♡ Zoznam želaní",
     "wishlistIn": "♥ V zozname želaní",
-    "trustCheckout": "Vrátenie do 14 dní · Bezpečná platba",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Doručenie: {amount}",
     "metaMissing": "Produkt sa nenašiel",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Chvíľu venujte vyplneniu formulára a skúste to znova.",
     "errorApi": "Kontaktný formulár je dočasne nedostupný. Napíšte nám priamo e-mailom.",
     "errorServer": "Odoslanie zlyhalo. Skúste to znova alebo nám napíšte priamo e-mailom.",
+    "errorInquiry": "Dopyt na produkt nie je úplný. Otvorte dopyt znova z košíka.",
     "altEmail": "Alebo nám napíšte priamo:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Môžem už objednávať?",
     "orderA": "Online pokladňa zatiaľ nie je aktívna. Môžete si prezerať produkty a kategórie, pridávať položky do košíka a poslať nám dopyt. Ceny a pokladňa sa otvoria pri spustení predaja.",
     "priceQ": "Kde vidím ceny?",
-    "priceA": "Predajné ceny sa na webe zobrazia pri spustení predaja. Dovtedy odpovedáme na otázky o cenách cez kontaktný formulár alebo telefonicky.",
-    "accountQ": "Fungujú účet a serverová časť?",
-    "accountA": "Áno. Naša serverová časť je v prevádzke. Zákaznícky účet, administrácia a API sú dostupné. Hodnotenia produktov a plná pokladňa sa otvoria po aktivácii predaja.",
+    "priceA": "Predajné ceny sa na webe zobrazia pri spustení predaja. Dovtedy odpovedáme na otázky o cenách cez kontaktný formulár.",
+    "accountQ": "Čo môžem robiť v režime katalógu?",
+    "accountA": "Buzzard je momentálne v režime katalógu. Môžete si prezerať produkty a kategórie a predvybrať položky na dopyt produktu. Online nákup a platby zatiaľ nie sú sprístupnené. Keď budú splnené všetky podmienky, budeme vás informovať o spustení predaja.",
     "supportQ": "Ako sa dostanem k podpore?",
     "supportForm": "Použite kontaktný formulár na tejto stránke alebo právne informácie.",
-    "supportReply": "Zvyčajne odpovedáme do 1–2 pracovných dní.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kedy sa začne online predaj?",
     "startA": "Keď budú hotové sortiment, poskytovateľ platieb a proces doručenia. Dovtedy aktualizujeme web a novinky.",
     "more": "Ďalšie informácie",

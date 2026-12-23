@@ -9,16 +9,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { BuzzardLocale } from "@/lib/i18n/types";
-import { hasManualLocaleOverride, languageCodeFromTag } from "@/lib/i18n/detect";
-import { SUPPORTED_LOCALES } from "@/lib/i18n/types";
-import { useLocale } from "@/lib/i18n/context";
 import {
   defaultMarketCountryCode,
   detectMarketCountryCode,
   getDeliverableMarketCountry,
 } from "./countries";
 import { fetchCountryConfig } from "@/lib/localizationFeeds/client";
+import { getDeliveryEstimate } from "./delivery";
+import { getMarketTaxRate } from "./tax";
 import { isLocalizationFeedsEnabled } from "@/lib/api/config";
 import type { LocalizationCountryConfig } from "@/lib/localizationFeeds/types";
 import type { MarketCountry } from "./types";
@@ -33,14 +31,13 @@ interface MarketContextValue {
   country: MarketCountry;
   currency: string;
   deliveryDays: string;
-  taxRate: number;
+  taxRate: number | null;
   setCountryCode: (code: string, manual?: boolean) => void;
 }
 
 const MarketContext = createContext<MarketContextValue | null>(null);
 
 export function MarketProvider({ children }: { children: ReactNode }) {
-  const { setLocale } = useLocale();
   const [countryCode, setCountryCodeState] = useState(defaultMarketCountryCode());
   const [ready, setReady] = useState(false);
   const [apiCountryConfig, setApiCountryConfig] = useState<LocalizationCountryConfig | null>(null);
@@ -60,15 +57,8 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
       setCountryCodeState(country.code);
       persistCountryCode(country.code, manual);
-
-      if (manual && !hasManualLocaleOverride()) {
-        const locale = languageCodeFromTag(String(country.language));
-        if (SUPPORTED_LOCALES.includes(locale as BuzzardLocale)) {
-          setLocale(locale as BuzzardLocale, false);
-        }
-      }
     },
-    [setLocale]
+    []
   );
 
   useEffect(() => {
@@ -95,8 +85,8 @@ export function MarketProvider({ children }: { children: ReactNode }) {
       countryCode: country.code,
       country,
       currency: apiCountryConfig?.locale?.currency || country.currency,
-      deliveryDays: country.deliveryDays,
-      taxRate: apiCountryConfig?.taxRate ?? country.taxRate,
+      deliveryDays: getDeliveryEstimate(country.code),
+      taxRate: getMarketTaxRate(country.code),
       setCountryCode,
     }),
     [country, setCountryCode, apiCountryConfig]

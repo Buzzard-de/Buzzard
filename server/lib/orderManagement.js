@@ -27,6 +27,47 @@ function recordEvent(orderId, eventType, oldStatus, newStatus, message = "", met
 }
 
 function createOrder(body = {}) {
+  const { isSalesEnabled } = require("./salesMode");
+  if (!isSalesEnabled()) {
+    return {
+      error: "Order creation is blocked while sales are disabled",
+      code: "sales_disabled",
+      status: 403,
+      created: false,
+      realOrderCreation: false,
+    };
+  }
+
+  const { isDemoOrTestProduct } = require("./pim/demoProductGuard");
+  const itemsPreview = Array.isArray(body.items) ? body.items : [];
+  if (itemsPreview.some((item) => isDemoOrTestProduct(item))) {
+    return {
+      error: "Demo or test products cannot create orders",
+      code: "demo_product_blocked",
+      status: 403,
+      created: false,
+    };
+  }
+
+  const { evaluateOrderCheckpoint, assertCheckpointClear } = require("./compliance/complianceControl");
+  const sanctions = evaluateOrderCheckpoint({
+    country: body.country || body.countryCode || body.shippingCountry,
+    customerId: body.customerId || body.customer_id,
+    product: itemsPreview.map((item) => item.sku || item.productId).join(",") || "order",
+    endUser: body.customerName || body.customerId || body.customer_id || "UNKNOWN",
+  });
+  const sanctionsBlock = assertCheckpointClear(sanctions);
+  if (sanctionsBlock.blocked) {
+    return {
+      error: "Sanctions check cannot clear this order",
+      code: sanctionsBlock.code,
+      status: 403,
+      created: false,
+      sanctionsClear: false,
+      liveLists: false,
+    };
+  }
+
   const key = body.idempotencyKey || body.idempotency_key;
   if (key) {
     const existing = db

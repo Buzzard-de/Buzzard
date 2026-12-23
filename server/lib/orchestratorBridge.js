@@ -59,8 +59,10 @@ async function getOrchestratorStatus() {
     return {
       configured: false,
       reachable: false,
+      consciouslyClosed: true,
+      salesDecision: false,
       orchestratorUrl: null,
-      message: "Set BUZZARD_ORCHESTRATOR_URL to connect the AI task orchestrator.",
+      message: "Orchestrator is consciously closed until BUZZARD_ORCHESTRATOR_URL is set.",
     };
   }
 
@@ -68,6 +70,8 @@ async function getOrchestratorStatus() {
   return {
     configured: true,
     reachable: health.ok,
+    consciouslyClosed: false,
+    salesDecision: false,
     orchestratorUrl: orchestratorBaseUrl(),
     health: health.ok ? health.body : null,
     error: health.ok ? null : health.error || health.body,

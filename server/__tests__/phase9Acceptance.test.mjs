@@ -106,9 +106,12 @@ describe("Phase 9 sandbox acceptance", () => {
     const checkout = readFileSync(path.resolve("server/lib/cartCheckout.js"), "utf8");
     const tax = readFileSync(path.resolve("server/lib/commerce/taxProvider.js"), "utf8");
     const core = readFileSync(path.resolve("server/lib/pim/productCore.js"), "utf8");
-    expect(validator).toContain("const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;");
-    expect(catalog).toContain("vat_rate: base.vat_rate || 19");
-    expect(checkout).toContain('return VAT_RATES[String(country || "DE").toUpperCase()] || 19;');
+    expect(validator).toContain("const vatRate = input.vat_rate != null ? Number(input.vat_rate) : null;");
+    expect(validator).not.toContain("const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;");
+    expect(catalog).toContain("vat_rate: base.vat_rate ?? null");
+    expect(catalog).not.toContain("vat_rate: base.vat_rate || 19");
+    expect(checkout).toContain("return taxProvider.getTaxRate(country);");
+    expect(checkout).not.toContain('] || 19;');
     expect(tax).toContain('country = "DE"');
     expect(core).not.toContain("vat_rate");
     expect(core).not.toContain("supplier_purchase_amount");

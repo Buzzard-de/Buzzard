@@ -3,6 +3,7 @@
  */
 const { roundMoney } = require("./commerceValidation");
 const standardVat = require("../../../data/standard-vat.json");
+const { resolveMarketCurrency } = require("./eu27ReadinessGates");
 
 const VAT_BY_COUNTRY = Object.freeze({ ...standardVat });
 const COUNTRY_ALIAS = Object.freeze({ GR: "EL" });
@@ -42,7 +43,7 @@ function calculateTax({ country = "DE", subtotal = 0, discount = 0 } = {}) {
     rate,
     taxBase: base,
     tax,
-    currency: "EUR",
+    currency: resolveMarketCurrency(country, "UNKNOWN") || "UNKNOWN",
     provider: "foundation",
     dryRun: true,
     taxAdvice: false,

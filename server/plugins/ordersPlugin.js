@@ -141,13 +141,16 @@ function calculateQuote(lines, shippingMethodId, couponCode, country = "DE") {
     subtotal: discountedSubtotal,
     productsById: products,
   });
-  if (shippingResult.errorKey) return { errorKey: shippingResult.errorKey };
-  const shipping = shippingResult.shipping ?? 0;
+  if (shippingResult.errorKey || shippingResult.blocked || shippingResult.shipping == null) {
+    return { errorKey: shippingResult.errorKey || "logistics.shipping.unavailable", shippingBlocked: true };
+  }
+  const shipping = shippingResult.shipping;
   const vatAmount = Math.round(resolved.reduce((sum, line) => sum + line.vatAmount, 0) * 100) / 100;
   const total = Math.round((discountedSubtotal + shipping) * 100) / 100;
+  const { resolveMarketCurrency } = require("../lib/commerce/eu27ReadinessGates");
 
   return {
-    currency: "EUR",
+    currency: resolveMarketCurrency(country, "UNKNOWN") || "UNKNOWN",
     lines: resolved,
     subtotal,
     shipping,

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { hreflangAlternates } from "@/lib/i18n/routing";
+import { hreflangAlternates, stripLocalePrefix } from "@/lib/i18n/routing";
 import { siteMetadata } from "@/lib/i18n/seo";
 import { useLocale } from "@/lib/i18n/context";
 
@@ -11,11 +11,13 @@ export default function LocaleHead() {
   const pathname = usePathname();
   const meta = siteMetadata(locale);
   const alternates = hreflangAlternates(pathname || "/");
+  const path = stripLocalePrefix(pathname || "/").path;
   const ownDocument =
-    pathname?.startsWith("/kategorie/") ||
-    pathname?.startsWith("/produkt/") ||
-    pathname?.startsWith("/products") ||
-    pathname?.startsWith("/hilfe");
+    path.startsWith("/kategorie/") ||
+    path.startsWith("/produkt/") ||
+    path.startsWith("/products") ||
+    path.startsWith("/hilfe") ||
+    path.startsWith("/kontakt");
 
   useEffect(() => {
     const setMeta = (name: string, content: string, attr: "name" | "property" = "name") => {

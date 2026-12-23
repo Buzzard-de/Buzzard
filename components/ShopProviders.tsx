@@ -10,6 +10,7 @@ import { WishlistProvider } from "@/lib/wishlist";
 import MegaMenuOverlay from "./MegaMenuOverlay";
 import ShopModals from "./ShopModals";
 import LocaleHead from "./LocaleHead";
+import LocaleNavigationGuard from "./LocaleNavigationGuard";
 import GlobalStructuredData from "./seo/GlobalStructuredData";
 import ConsentBanner from "./marketing/ConsentBanner";
 import MarketingScripts from "./marketing/MarketingScripts";
@@ -28,6 +29,7 @@ export default function ShopProviders({ children }: { children: React.ReactNode 
               <HomeUIProvider>
               <GlobalStructuredData />
               <StorefrontApiBanner />
+              <LocaleNavigationGuard />
               {children}
               <LocaleHead />
               <PageViewTracker />

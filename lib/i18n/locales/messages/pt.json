@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Portes grátis a partir de 79 €",
-    "returns": "Devoluções no prazo de 30 dias",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4,8/5",
     "catalogPreview": "Modo de catálogo — aconselhamento e contacto disponíveis a qualquer momento",
     "catalogCategories": "{count} categorias · catálogo em linha",
@@ -48,9 +48,9 @@
     "discoverNow": "Explorar agora",
     "view": "Ver",
     "popularProducts": "Produtos populares",
-    "fastDelivery": "Entrega rápida",
-    "freeShipping": "Portes grátis",
-    "securePayment": "Pagamento seguro",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Mostrar tudo →",
     "subcategories": "Subcategorias",
     "popularCategories": "Categorias populares",
@@ -120,9 +120,9 @@
     "reach": "APOIO DISPONÍVEL",
     "advice": "CONTACTO & ACONSELHAMENTO",
     "brands": "MELHORES MARCAS",
-    "delivery": "ENTREGA RÁPIDA",
-    "shipping": "PORTES GRÁTIS",
-    "payment": "PAGAMENTO SEGURO",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "APOIO AO CLIENTE",
     "email": "E-MAIL",
     "help": "AJUDA & FAQ",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Loja em linha | Comprar produtos",
-    "siteDescription": "Buzzard – Mais de 1 000 000 de produtos em têxteis, cosmética, limpeza, material escolar e mais. Portes grátis a partir de 79 €.",
+    "siteDescription": "Buzzard – Mais de 1 000 000 de produtos em têxteis, cosmética, limpeza, material escolar e mais. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Loja em linha",
-    "ogDescription": "Mais de 1 000 000 de produtos. Portes grátis a partir de 79 €, entrega em 1–3 dias úteis."
+    "ogDescription": "Mais de 1 000 000 de produtos. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produtos",
@@ -525,7 +525,7 @@
     "boughtTogether": "Frequentemente comprados em conjunto",
     "wishlistAdd": "♡ Lista de desejos",
     "wishlistIn": "♥ Na lista de desejos",
-    "trustCheckout": "Devoluções em 14 dias · Pagamento seguro",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Portes: {amount}",
     "metaMissing": "Produto não encontrado",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Dedique um momento a preencher o formulário e tente novamente.",
     "errorApi": "O formulário de contacto está temporariamente indisponível. Escreva-nos diretamente.",
     "errorServer": "O envio falhou. Tente novamente ou escreva-nos diretamente.",
+    "errorInquiry": "O pedido de produto está incompleto. Abra o pedido novamente a partir do carrinho.",
     "altEmail": "Ou escreva-nos diretamente:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Já posso encomendar?",
     "orderA": "O pagamento em linha ainda não está ativo. Pode ver produtos e categorias, adicionar artigos ao carrinho e enviar-nos um pedido de informação. Os preços e o pagamento abrem no arranque das vendas.",
     "priceQ": "Onde vejo os preços?",
-    "priceA": "Os preços de venda aparecem no sítio no arranque das vendas. Até lá respondemos a questões de preço pelo formulário de contacto ou por telefone.",
-    "accountQ": "A conta e o sistema funcionam?",
-    "accountA": "Sim. O nosso sistema está em linha. A conta de cliente, a área de administração e a API estão acessíveis. As avaliações de produto e o pagamento completo abrem quando as vendas forem ativadas.",
+    "priceA": "Os preços de venda aparecem no sítio no arranque das vendas. Até lá respondemos a questões de preço pelo formulário de contacto.",
+    "accountQ": "O que posso fazer no modo catálogo?",
+    "accountA": "A Buzzard encontra-se atualmente em modo catálogo. Pode consultar produtos e categorias e reservar artigos para um pedido de produto. A compra online e o pagamento ainda não estão disponíveis. Assim que todos os requisitos estiverem cumpridos, informá-lo-emos sobre o início das vendas.",
     "supportQ": "Como contactar o apoio?",
     "supportForm": "Utilize o formulário de contacto desta página ou o aviso legal.",
-    "supportReply": "Normalmente respondemos em 1–2 dias úteis.",
+    "supportReply": "UNKNOWN",
     "startQ": "Quando começam as vendas em linha?",
     "startA": "Quando a gama, o prestador de pagamento e o processo de envio estiverem prontos. Até lá atualizamos o sítio e o boletim.",
     "more": "Mais informações",

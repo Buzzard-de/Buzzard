@@ -2143,7 +2143,8 @@ html[dir="rtl"] .mega-menu-shell-head {
 
 @media (max-width: 767px) {
   .language-selector {
-    display: none;
+    display: inline-flex;
+    max-width: 42vw;
   }
 
   .home-newsletter-form {

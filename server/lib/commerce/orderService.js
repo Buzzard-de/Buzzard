@@ -56,6 +56,26 @@ function createOrderFromCheckout({ checkout, payment, orderType, req }) {
   const block = assertCanCreateOrder({ orderType, req });
   if (block && isCommercialOrderType(orderType)) return block;
 
+  const { evaluateOrderCheckpoint, assertCheckpointClear } = require("../compliance/complianceControl");
+  const sanctions = evaluateOrderCheckpoint({
+    country: checkout.shipping?.address?.country,
+    customerId: checkout.customerId,
+    orderId: checkout.id,
+    product: "checkout-order",
+    endUser: checkout.customerId || "UNKNOWN",
+  });
+  const sanctionsBlock = assertCheckpointClear(sanctions);
+  if (sanctionsBlock.blocked && isCommercialOrderType(orderType)) {
+    return {
+      error: sanctionsBlock.code,
+      code: sanctionsBlock.code,
+      status: 403,
+      blocked: true,
+      created: false,
+      sanctionsClear: false,
+    };
+  }
+
   if (!isCommercialOrderType(orderType)) {
     const commercialCount = db
       .prepare("SELECT COUNT(*) n FROM commerce_orders WHERE order_type = ?")

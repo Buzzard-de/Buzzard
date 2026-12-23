@@ -20,6 +20,7 @@ export default function CartView() {
     items,
     subtotal,
     shipping,
+    shippingBlocked,
     discount,
     vatAmount,
     total,
@@ -70,7 +71,7 @@ export default function CartView() {
       {syncing && <p className="cart-loading" aria-live="polite">{t("cart.loading")}</p>}
       {lastErrorKey && <p className="shop-modal-error" role="alert">{t(lastErrorKey) || lastErrorKey}</p>}
 
-      {showPrices() && freeShippingRemaining > 0 && (
+      {showPrices() && freeShippingThreshold != null && freeShippingRemaining > 0 && (
         <p className="cart-shipping-hint">
           {t("cart.freeShippingHint")
             .replace("{amount}", formatPrice(freeShippingRemaining))
@@ -165,7 +166,13 @@ export default function CartView() {
               )}
               <div className="cart-summary-row">
                 <span>{t("cart.shipping")}</span>
-                <span>{shipping === 0 ? t("cart.shippingFree") : formatPrice(shipping)}</span>
+                <span>
+                  {shippingBlocked || shipping == null
+                    ? "UNKNOWN"
+                    : shipping === 0
+                      ? t("cart.shippingFree")
+                      : formatPrice(shipping)}
+                </span>
               </div>
               <div className="cart-summary-row">
                 <span>{t("cart.vat")}</span>
@@ -173,7 +180,7 @@ export default function CartView() {
               </div>
               <div className="cart-summary-row cart-summary-total">
                 <span>{t("cart.total")}</span>
-                <span>{formatPrice(total)}</span>
+                <span>{total == null ? "UNKNOWN" : formatPrice(total)}</span>
               </div>
             </>
           ) : null}

@@ -21,6 +21,7 @@
     ]
   },
   "DE": {
+    "currency": "EUR",
     "freeShippingFrom": 79,
     "rates": [
       {
@@ -42,6 +43,7 @@
     ]
   },
   "FR": {
+    "currency": "EUR",
     "freeShippingFrom": 99,
     "rates": [
       {
@@ -63,6 +65,7 @@
     ]
   },
   "NL": {
+    "currency": "EUR",
     "freeShippingFrom": 99,
     "rates": [
       {
@@ -84,6 +87,7 @@
     ]
   },
   "PL": {
+    "currency": "PLN",
     "freeShippingFrom": 449,
     "rates": [
       {
@@ -105,6 +109,7 @@
     ]
   },
   "CH": {
+    "currency": "CHF",
     "freeShippingFrom": 129,
     "rates": [
       {
@@ -126,6 +131,7 @@
     ]
   },
   "GB": {
+    "currency": "GBP",
     "freeShippingFrom": 99,
     "rates": [
       {

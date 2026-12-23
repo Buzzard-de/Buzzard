@@ -6,12 +6,6 @@
     "note": "Legacy product URL redirect"
   },
   {
-    "from": "/kontakt/",
-    "to": "/impressum/",
-    "permanent": true,
-    "note": "Contact page alias"
-  },
-  {
     "from": "/faq/",
     "to": "/hilfe/",
     "permanent": false,
@@ -43,7 +37,7 @@
   },
   {
     "from": "/kontakt.html",
-    "to": "/impressum/",
+    "to": "/kontakt/",
     "permanent": true,
     "note": "Legacy contact .html URL"
   }

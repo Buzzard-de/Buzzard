@@ -1,5 +1,9 @@
-import { getDeliverableMarketCountry } from "./countries";
+import { getShippingCoverage } from "./shipping";
 
 export function getDeliveryEstimate(countryCode: string): string {
-  return getDeliverableMarketCountry(countryCode)?.deliveryDays ?? "3–8 Werktage";
+  const coverage = getShippingCoverage(countryCode);
+  if (!coverage.liveCarrier || coverage.deliveryPromise !== true || coverage.deliveryCalculationBlocked) {
+    return "UNKNOWN";
+  }
+  return "UNKNOWN";
 }

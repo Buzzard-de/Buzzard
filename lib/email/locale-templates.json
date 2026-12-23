@@ -1,236 +1,872 @@
 {
   "fr": {
-    "account_verification": {"subject": "Veuillez confirmer votre compte Buzzard", "body": "Bonjour {firstName},\n\nveuillez confirmer votre adresse e-mail."},
-    "password_reset": {"subject": "Réinitialiser votre mot de passe", "body": "Bonjour {firstName},\n\nréinitialisez votre mot de passe via le lien."},
-    "order_confirmation": {"subject": "Confirmation de commande {orderNumber}", "body": "Merci pour votre commande {orderNumber}."},
-    "payment_confirmation": {"subject": "Paiement reçu – {orderNumber}", "body": "Nous avons reçu votre paiement pour la commande {orderNumber}."},
-    "shipping_notification": {"subject": "Votre commande {orderNumber} a été expédiée", "body": "Suivi : {trackingNumber}"},
-    "delivery_notification": {"subject": "Commande {orderNumber} livrée", "body": "Votre commande a été livrée."},
-    "refund_notification": {"subject": "Remboursement pour {orderNumber}", "body": "Un remboursement a été lancé."}
+    "account_verification": {
+      "subject": "Veuillez confirmer votre compte Buzzard",
+      "body": "Bonjour {firstName},\n\nveuillez confirmer votre adresse e-mail."
+    },
+    "password_reset": {
+      "subject": "Réinitialiser votre mot de passe",
+      "body": "Bonjour {firstName},\n\nréinitialisez votre mot de passe via le lien."
+    },
+    "order_confirmation": {
+      "subject": "Confirmation de commande {orderNumber}",
+      "body": "Merci pour votre commande {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Paiement reçu – {orderNumber}",
+      "body": "Nous avons reçu votre paiement pour la commande {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Votre commande {orderNumber} a été expédiée",
+      "body": "Suivi : {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Commande {orderNumber} livrée",
+      "body": "Votre commande a été livrée."
+    },
+    "refund_notification": {
+      "subject": "Remboursement pour {orderNumber}",
+      "body": "Un remboursement a été lancé."
+    }
   },
   "it": {
-    "account_verification": {"subject": "Conferma il tuo account Buzzard", "body": "Ciao {firstName},\n\nconferma il tuo indirizzo e-mail."},
-    "password_reset": {"subject": "Reimposta la password", "body": "Ciao {firstName},\n\nreimposta la password tramite il link."},
-    "order_confirmation": {"subject": "Conferma ordine {orderNumber}", "body": "Grazie per il tuo ordine {orderNumber}."},
-    "payment_confirmation": {"subject": "Pagamento ricevuto – {orderNumber}", "body": "Abbiamo ricevuto il pagamento per l'ordine {orderNumber}."},
-    "shipping_notification": {"subject": "Il tuo ordine {orderNumber} è stato spedito", "body": "Tracciamento: {trackingNumber}"},
-    "delivery_notification": {"subject": "Ordine {orderNumber} consegnato", "body": "Il tuo ordine è stato consegnato."},
-    "refund_notification": {"subject": "Rimborso per {orderNumber}", "body": "È stato avviato un rimborso."}
+    "account_verification": {
+      "subject": "Conferma il tuo account Buzzard",
+      "body": "Ciao {firstName},\n\nconferma il tuo indirizzo e-mail."
+    },
+    "password_reset": {
+      "subject": "Reimposta la password",
+      "body": "Ciao {firstName},\n\nreimposta la password tramite il link."
+    },
+    "order_confirmation": {
+      "subject": "Conferma ordine {orderNumber}",
+      "body": "Grazie per il tuo ordine {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Pagamento ricevuto – {orderNumber}",
+      "body": "Abbiamo ricevuto il pagamento per l'ordine {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Il tuo ordine {orderNumber} è stato spedito",
+      "body": "Tracciamento: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Ordine {orderNumber} consegnato",
+      "body": "Il tuo ordine è stato consegnato."
+    },
+    "refund_notification": {
+      "subject": "Rimborso per {orderNumber}",
+      "body": "È stato avviato un rimborso."
+    }
   },
   "es": {
-    "account_verification": {"subject": "Confirma tu cuenta de Buzzard", "body": "Hola {firstName},\n\nconfirma tu dirección de correo."},
-    "password_reset": {"subject": "Restablecer la contraseña", "body": "Hola {firstName},\n\nrestablece tu contraseña con el enlace."},
-    "order_confirmation": {"subject": "Confirmación del pedido {orderNumber}", "body": "Gracias por tu pedido {orderNumber}."},
-    "payment_confirmation": {"subject": "Pago recibido – {orderNumber}", "body": "Hemos recibido el pago del pedido {orderNumber}."},
-    "shipping_notification": {"subject": "Tu pedido {orderNumber} ha sido enviado", "body": "Seguimiento: {trackingNumber}"},
-    "delivery_notification": {"subject": "Pedido {orderNumber} entregado", "body": "Tu pedido ha sido entregado."},
-    "refund_notification": {"subject": "Reembolso del pedido {orderNumber}", "body": "Se ha iniciado un reembolso."}
+    "account_verification": {
+      "subject": "Confirma tu cuenta de Buzzard",
+      "body": "Hola {firstName},\n\nconfirma tu dirección de correo."
+    },
+    "password_reset": {
+      "subject": "Restablecer la contraseña",
+      "body": "Hola {firstName},\n\nrestablece tu contraseña con el enlace."
+    },
+    "order_confirmation": {
+      "subject": "Confirmación del pedido {orderNumber}",
+      "body": "Gracias por tu pedido {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Pago recibido – {orderNumber}",
+      "body": "Hemos recibido el pago del pedido {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Tu pedido {orderNumber} ha sido enviado",
+      "body": "Seguimiento: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Pedido {orderNumber} entregado",
+      "body": "Tu pedido ha sido entregado."
+    },
+    "refund_notification": {
+      "subject": "Reembolso del pedido {orderNumber}",
+      "body": "Se ha iniciado un reembolso."
+    }
   },
   "pt": {
-    "account_verification": {"subject": "Confirme a sua conta Buzzard", "body": "Olá {firstName},\n\nconfirme o seu endereço de e-mail."},
-    "password_reset": {"subject": "Redefinir a palavra-passe", "body": "Olá {firstName},\n\nredefina a palavra-passe através da ligação."},
-    "order_confirmation": {"subject": "Confirmação da encomenda {orderNumber}", "body": "Obrigado pela sua encomenda {orderNumber}."},
-    "payment_confirmation": {"subject": "Pagamento recebido – {orderNumber}", "body": "Recebemos o pagamento da encomenda {orderNumber}."},
-    "shipping_notification": {"subject": "A sua encomenda {orderNumber} foi enviada", "body": "Rastreio: {trackingNumber}"},
-    "delivery_notification": {"subject": "Encomenda {orderNumber} entregue", "body": "A sua encomenda foi entregue."},
-    "refund_notification": {"subject": "Reembolso da encomenda {orderNumber}", "body": "Foi iniciado um reembolso."}
+    "account_verification": {
+      "subject": "Confirme a sua conta Buzzard",
+      "body": "Olá {firstName},\n\nconfirme o seu endereço de e-mail."
+    },
+    "password_reset": {
+      "subject": "Redefinir a palavra-passe",
+      "body": "Olá {firstName},\n\nredefina a palavra-passe através da ligação."
+    },
+    "order_confirmation": {
+      "subject": "Confirmação da encomenda {orderNumber}",
+      "body": "Obrigado pela sua encomenda {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Pagamento recebido – {orderNumber}",
+      "body": "Recebemos o pagamento da encomenda {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "A sua encomenda {orderNumber} foi enviada",
+      "body": "Rastreio: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Encomenda {orderNumber} entregue",
+      "body": "A sua encomenda foi entregue."
+    },
+    "refund_notification": {
+      "subject": "Reembolso da encomenda {orderNumber}",
+      "body": "Foi iniciado um reembolso."
+    }
   },
   "nl": {
-    "account_verification": {"subject": "Bevestig uw Buzzard-account", "body": "Hallo {firstName},\n\nbevestig uw e-mailadres."},
-    "password_reset": {"subject": "Wachtwoord opnieuw instellen", "body": "Hallo {firstName},\n\nstel uw wachtwoord opnieuw in via de link."},
-    "order_confirmation": {"subject": "Orderbevestiging {orderNumber}", "body": "Bedankt voor uw bestelling {orderNumber}."},
-    "payment_confirmation": {"subject": "Betaling ontvangen – {orderNumber}", "body": "We hebben uw betaling voor bestelling {orderNumber} ontvangen."},
-    "shipping_notification": {"subject": "Uw bestelling {orderNumber} is verzonden", "body": "Tracking: {trackingNumber}"},
-    "delivery_notification": {"subject": "Bestelling {orderNumber} bezorgd", "body": "Uw bestelling is bezorgd."},
-    "refund_notification": {"subject": "Terugbetaling voor {orderNumber}", "body": "Er is een terugbetaling gestart."}
+    "account_verification": {
+      "subject": "Bevestig uw Buzzard-account",
+      "body": "Hallo {firstName},\n\nbevestig uw e-mailadres."
+    },
+    "password_reset": {
+      "subject": "Wachtwoord opnieuw instellen",
+      "body": "Hallo {firstName},\n\nstel uw wachtwoord opnieuw in via de link."
+    },
+    "order_confirmation": {
+      "subject": "Orderbevestiging {orderNumber}",
+      "body": "Bedankt voor uw bestelling {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Betaling ontvangen – {orderNumber}",
+      "body": "We hebben uw betaling voor bestelling {orderNumber} ontvangen."
+    },
+    "shipping_notification": {
+      "subject": "Uw bestelling {orderNumber} is verzonden",
+      "body": "Tracking: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Bestelling {orderNumber} bezorgd",
+      "body": "Uw bestelling is bezorgd."
+    },
+    "refund_notification": {
+      "subject": "Terugbetaling voor {orderNumber}",
+      "body": "Er is een terugbetaling gestart."
+    }
   },
   "pl": {
-    "account_verification": {"subject": "Potwierdź konto Buzzard", "body": "Dzień dobry {firstName},\n\npotwierdź swój adres e-mail."},
-    "password_reset": {"subject": "Reset hasła", "body": "Dzień dobry {firstName},\n\nzresetuj hasło za pomocą linku."},
-    "order_confirmation": {"subject": "Potwierdzenie zamówienia {orderNumber}", "body": "Dziękujemy za zamówienie {orderNumber}."},
-    "payment_confirmation": {"subject": "Płatność otrzymana – {orderNumber}", "body": "Otrzymaliśmy płatność za zamówienie {orderNumber}."},
-    "shipping_notification": {"subject": "Zamówienie {orderNumber} zostało wysłane", "body": "Śledzenie: {trackingNumber}"},
-    "delivery_notification": {"subject": "Zamówienie {orderNumber} dostarczone", "body": "Zamówienie zostało dostarczone."},
-    "refund_notification": {"subject": "Zwrot za {orderNumber}", "body": "Zwrot został rozpoczęty."}
+    "account_verification": {
+      "subject": "Potwierdź konto Buzzard",
+      "body": "Dzień dobry {firstName},\n\npotwierdź swój adres e-mail."
+    },
+    "password_reset": {
+      "subject": "Reset hasła",
+      "body": "Dzień dobry {firstName},\n\nzresetuj hasło za pomocą linku."
+    },
+    "order_confirmation": {
+      "subject": "Potwierdzenie zamówienia {orderNumber}",
+      "body": "Dziękujemy za zamówienie {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Płatność otrzymana – {orderNumber}",
+      "body": "Otrzymaliśmy płatność za zamówienie {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Zamówienie {orderNumber} zostało wysłane",
+      "body": "Śledzenie: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Zamówienie {orderNumber} dostarczone",
+      "body": "Zamówienie zostało dostarczone."
+    },
+    "refund_notification": {
+      "subject": "Zwrot za {orderNumber}",
+      "body": "Zwrot został rozpoczęty."
+    }
   },
   "cs": {
-    "account_verification": {"subject": "Potvrďte účet Buzzard", "body": "Dobrý den {firstName},\n\npotvrďte svou e-mailovou adresu."},
-    "password_reset": {"subject": "Obnovení hesla", "body": "Dobrý den {firstName},\n\nobnovte heslo pomocí odkazu."},
-    "order_confirmation": {"subject": "Potvrzení objednávky {orderNumber}", "body": "Děkujeme za objednávku {orderNumber}."},
-    "payment_confirmation": {"subject": "Platba přijata – {orderNumber}", "body": "Přijali jsme platbu za objednávku {orderNumber}."},
-    "shipping_notification": {"subject": "Objednávka {orderNumber} byla odeslána", "body": "Sledování: {trackingNumber}"},
-    "delivery_notification": {"subject": "Objednávka {orderNumber} doručena", "body": "Vaše objednávka byla doručena."},
-    "refund_notification": {"subject": "Vrácení peněz za {orderNumber}", "body": "Vrácení peněz bylo zahájeno."}
+    "account_verification": {
+      "subject": "Potvrďte účet Buzzard",
+      "body": "Dobrý den {firstName},\n\npotvrďte svou e-mailovou adresu."
+    },
+    "password_reset": {
+      "subject": "Obnovení hesla",
+      "body": "Dobrý den {firstName},\n\nobnovte heslo pomocí odkazu."
+    },
+    "order_confirmation": {
+      "subject": "Potvrzení objednávky {orderNumber}",
+      "body": "Děkujeme za objednávku {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Platba přijata – {orderNumber}",
+      "body": "Přijali jsme platbu za objednávku {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Objednávka {orderNumber} byla odeslána",
+      "body": "Sledování: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Objednávka {orderNumber} doručena",
+      "body": "Vaše objednávka byla doručena."
+    },
+    "refund_notification": {
+      "subject": "Vrácení peněz za {orderNumber}",
+      "body": "Vrácení peněz bylo zahájeno."
+    }
   },
   "sk": {
-    "account_verification": {"subject": "Potvrďte účet Buzzard", "body": "Dobrý deň {firstName},\n\npotvrďte svoju e-mailovú adresu."},
-    "password_reset": {"subject": "Obnovenie hesla", "body": "Dobrý deň {firstName},\n\nobnovte heslo pomocou odkazu."},
-    "order_confirmation": {"subject": "Potvrdenie objednávky {orderNumber}", "body": "Ďakujeme za objednávku {orderNumber}."},
-    "payment_confirmation": {"subject": "Platba prijatá – {orderNumber}", "body": "Prijali sme platbu za objednávku {orderNumber}."},
-    "shipping_notification": {"subject": "Objednávka {orderNumber} bola odoslaná", "body": "Sledovanie: {trackingNumber}"},
-    "delivery_notification": {"subject": "Objednávka {orderNumber} doručená", "body": "Vaša objednávka bola doručená."},
-    "refund_notification": {"subject": "Vrátenie peňazí za {orderNumber}", "body": "Vrátenie peňazí bolo začaté."}
+    "account_verification": {
+      "subject": "Potvrďte účet Buzzard",
+      "body": "Dobrý deň {firstName},\n\npotvrďte svoju e-mailovú adresu."
+    },
+    "password_reset": {
+      "subject": "Obnovenie hesla",
+      "body": "Dobrý deň {firstName},\n\nobnovte heslo pomocou odkazu."
+    },
+    "order_confirmation": {
+      "subject": "Potvrdenie objednávky {orderNumber}",
+      "body": "Ďakujeme za objednávku {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Platba prijatá – {orderNumber}",
+      "body": "Prijali sme platbu za objednávku {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Objednávka {orderNumber} bola odoslaná",
+      "body": "Sledovanie: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Objednávka {orderNumber} doručená",
+      "body": "Vaša objednávka bola doručená."
+    },
+    "refund_notification": {
+      "subject": "Vrátenie peňazí za {orderNumber}",
+      "body": "Vrátenie peňazí bolo začaté."
+    }
   },
   "hu": {
-    "account_verification": {"subject": "Erősítse meg Buzzard-fiókját", "body": "Kedves {firstName},\n\nkérjük, erősítse meg az e-mail-címét."},
-    "password_reset": {"subject": "Jelszó visszaállítása", "body": "Kedves {firstName},\n\nállítsa vissza a jelszavát a hivatkozással."},
-    "order_confirmation": {"subject": "Rendelés visszaigazolása {orderNumber}", "body": "Köszönjük a {orderNumber} számú rendelését."},
-    "payment_confirmation": {"subject": "Fizetés beérkezett – {orderNumber}", "body": "Megkaptuk a {orderNumber} rendelés fizetését."},
-    "shipping_notification": {"subject": "A {orderNumber} rendelés feladva", "body": "Követés: {trackingNumber}"},
-    "delivery_notification": {"subject": "A {orderNumber} rendelés kézbesítve", "body": "A rendelését kézbesítettük."},
-    "refund_notification": {"subject": "Visszatérítés: {orderNumber}", "body": "A visszatérítést elindítottuk."}
+    "account_verification": {
+      "subject": "Erősítse meg Buzzard-fiókját",
+      "body": "Kedves {firstName},\n\nkérjük, erősítse meg az e-mail-címét."
+    },
+    "password_reset": {
+      "subject": "Jelszó visszaállítása",
+      "body": "Kedves {firstName},\n\nállítsa vissza a jelszavát a hivatkozással."
+    },
+    "order_confirmation": {
+      "subject": "Rendelés visszaigazolása {orderNumber}",
+      "body": "Köszönjük a {orderNumber} számú rendelését."
+    },
+    "payment_confirmation": {
+      "subject": "Fizetés beérkezett – {orderNumber}",
+      "body": "Megkaptuk a {orderNumber} rendelés fizetését."
+    },
+    "shipping_notification": {
+      "subject": "A {orderNumber} rendelés feladva",
+      "body": "Követés: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "A {orderNumber} rendelés kézbesítve",
+      "body": "A rendelését kézbesítettük."
+    },
+    "refund_notification": {
+      "subject": "Visszatérítés: {orderNumber}",
+      "body": "A visszatérítést elindítottuk."
+    }
   },
   "ro": {
-    "account_verification": {"subject": "Confirmați contul Buzzard", "body": "Bună {firstName},\n\nvă rugăm să confirmați adresa de e-mail."},
-    "password_reset": {"subject": "Resetarea parolei", "body": "Bună {firstName},\n\nresetați parola folosind linkul."},
-    "order_confirmation": {"subject": "Confirmarea comenzii {orderNumber}", "body": "Vă mulțumim pentru comanda {orderNumber}."},
-    "payment_confirmation": {"subject": "Plată primită – {orderNumber}", "body": "Am primit plata pentru comanda {orderNumber}."},
-    "shipping_notification": {"subject": "Comanda {orderNumber} a fost expediată", "body": "Urmărire: {trackingNumber}"},
-    "delivery_notification": {"subject": "Comanda {orderNumber} a fost livrată", "body": "Comanda dvs. a fost livrată."},
-    "refund_notification": {"subject": "Rambursare pentru {orderNumber}", "body": "O rambursare a fost inițiată."}
+    "account_verification": {
+      "subject": "Confirmați contul Buzzard",
+      "body": "Bună {firstName},\n\nvă rugăm să confirmați adresa de e-mail."
+    },
+    "password_reset": {
+      "subject": "Resetarea parolei",
+      "body": "Bună {firstName},\n\nresetați parola folosind linkul."
+    },
+    "order_confirmation": {
+      "subject": "Confirmarea comenzii {orderNumber}",
+      "body": "Vă mulțumim pentru comanda {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Plată primită – {orderNumber}",
+      "body": "Am primit plata pentru comanda {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Comanda {orderNumber} a fost expediată",
+      "body": "Urmărire: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Comanda {orderNumber} a fost livrată",
+      "body": "Comanda dvs. a fost livrată."
+    },
+    "refund_notification": {
+      "subject": "Rambursare pentru {orderNumber}",
+      "body": "O rambursare a fost inițiată."
+    }
   },
   "bg": {
-    "account_verification": {"subject": "Потвърдете акаунта си в Buzzard", "body": "Здравейте {firstName},\n\nмоля, потвърдете имейл адреса си."},
-    "password_reset": {"subject": "Нулиране на паролата", "body": "Здравейте {firstName},\n\nнулирайте паролата си чрез връзката."},
-    "order_confirmation": {"subject": "Потвърждение на поръчка {orderNumber}", "body": "Благодарим за поръчка {orderNumber}."},
-    "payment_confirmation": {"subject": "Плащането е получено – {orderNumber}", "body": "Получихме плащането за поръчка {orderNumber}."},
-    "shipping_notification": {"subject": "Поръчка {orderNumber} е изпратена", "body": "Проследяване: {trackingNumber}"},
-    "delivery_notification": {"subject": "Поръчка {orderNumber} е доставена", "body": "Поръчката ви е доставена."},
-    "refund_notification": {"subject": "Възстановяване за {orderNumber}", "body": "Възстановяването е започнато."}
+    "account_verification": {
+      "subject": "Потвърдете акаунта си в Buzzard",
+      "body": "Здравейте {firstName},\n\nмоля, потвърдете имейл адреса си."
+    },
+    "password_reset": {
+      "subject": "Нулиране на паролата",
+      "body": "Здравейте {firstName},\n\nнулирайте паролата си чрез връзката."
+    },
+    "order_confirmation": {
+      "subject": "Потвърждение на поръчка {orderNumber}",
+      "body": "Благодарим за поръчка {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Плащането е получено – {orderNumber}",
+      "body": "Получихме плащането за поръчка {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Поръчка {orderNumber} е изпратена",
+      "body": "Проследяване: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Поръчка {orderNumber} е доставена",
+      "body": "Поръчката ви е доставена."
+    },
+    "refund_notification": {
+      "subject": "Възстановяване за {orderNumber}",
+      "body": "Възстановяването е започнато."
+    }
   },
   "sl": {
-    "account_verification": {"subject": "Potrdite račun Buzzard", "body": "Pozdravljeni {firstName},\n\npotrdite svoj e-poštni naslov."},
-    "password_reset": {"subject": "Ponastavitev gesla", "body": "Pozdravljeni {firstName},\n\nponastavite geslo prek povezave."},
-    "order_confirmation": {"subject": "Potrditev naročila {orderNumber}", "body": "Hvala za naročilo {orderNumber}."},
-    "payment_confirmation": {"subject": "Plačilo prejeto – {orderNumber}", "body": "Prejeli smo plačilo za naročilo {orderNumber}."},
-    "shipping_notification": {"subject": "Naročilo {orderNumber} je bilo odposlano", "body": "Sledenje: {trackingNumber}"},
-    "delivery_notification": {"subject": "Naročilo {orderNumber} dostavljeno", "body": "Vaše naročilo je bilo dostavljeno."},
-    "refund_notification": {"subject": "Vračilo za {orderNumber}", "body": "Vračilo je bilo začeto."}
+    "account_verification": {
+      "subject": "Potrdite račun Buzzard",
+      "body": "Pozdravljeni {firstName},\n\npotrdite svoj e-poštni naslov."
+    },
+    "password_reset": {
+      "subject": "Ponastavitev gesla",
+      "body": "Pozdravljeni {firstName},\n\nponastavite geslo prek povezave."
+    },
+    "order_confirmation": {
+      "subject": "Potrditev naročila {orderNumber}",
+      "body": "Hvala za naročilo {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Plačilo prejeto – {orderNumber}",
+      "body": "Prejeli smo plačilo za naročilo {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Naročilo {orderNumber} je bilo odposlano",
+      "body": "Sledenje: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Naročilo {orderNumber} dostavljeno",
+      "body": "Vaše naročilo je bilo dostavljeno."
+    },
+    "refund_notification": {
+      "subject": "Vračilo za {orderNumber}",
+      "body": "Vračilo je bilo začeto."
+    }
   },
   "hr": {
-    "account_verification": {"subject": "Potvrdite Buzzard račun", "body": "Pozdrav {firstName},\n\npotvrdite svoju adresu e-pošte."},
-    "password_reset": {"subject": "Ponovno postavljanje lozinke", "body": "Pozdrav {firstName},\n\nponovno postavite lozinku putem poveznice."},
-    "order_confirmation": {"subject": "Potvrda narudžbe {orderNumber}", "body": "Hvala na narudžbi {orderNumber}."},
-    "payment_confirmation": {"subject": "Uplata zaprimljena – {orderNumber}", "body": "Zaprimili smo uplatu za narudžbu {orderNumber}."},
-    "shipping_notification": {"subject": "Narudžba {orderNumber} je poslana", "body": "Praćenje: {trackingNumber}"},
-    "delivery_notification": {"subject": "Narudžba {orderNumber} dostavljena", "body": "Vaša narudžba je dostavljena."},
-    "refund_notification": {"subject": "Povrat za {orderNumber}", "body": "Povrat je pokrenut."}
+    "account_verification": {
+      "subject": "Potvrdite Buzzard račun",
+      "body": "Pozdrav {firstName},\n\npotvrdite svoju adresu e-pošte."
+    },
+    "password_reset": {
+      "subject": "Ponovno postavljanje lozinke",
+      "body": "Pozdrav {firstName},\n\nponovno postavite lozinku putem poveznice."
+    },
+    "order_confirmation": {
+      "subject": "Potvrda narudžbe {orderNumber}",
+      "body": "Hvala na narudžbi {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Uplata zaprimljena – {orderNumber}",
+      "body": "Zaprimili smo uplatu za narudžbu {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Narudžba {orderNumber} je poslana",
+      "body": "Praćenje: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Narudžba {orderNumber} dostavljena",
+      "body": "Vaša narudžba je dostavljena."
+    },
+    "refund_notification": {
+      "subject": "Povrat za {orderNumber}",
+      "body": "Povrat je pokrenut."
+    }
   },
   "bs": {
-    "account_verification": {"subject": "Potvrdite Buzzard račun", "body": "Zdravo {firstName},\n\npotvrdite svoju e-mail adresu."},
-    "password_reset": {"subject": "Ponovno postavljanje lozinke", "body": "Zdravo {firstName},\n\nponovo postavite lozinku putem linka."},
-    "order_confirmation": {"subject": "Potvrda narudžbe {orderNumber}", "body": "Hvala na narudžbi {orderNumber}."},
-    "payment_confirmation": {"subject": "Uplata primljena – {orderNumber}", "body": "Primili smo uplatu za narudžbu {orderNumber}."},
-    "shipping_notification": {"subject": "Narudžba {orderNumber} je poslata", "body": "Praćenje: {trackingNumber}"},
-    "delivery_notification": {"subject": "Narudžba {orderNumber} isporučena", "body": "Vaša narudžba je isporučena."},
-    "refund_notification": {"subject": "Povrat za {orderNumber}", "body": "Povrat novca je pokrenut."}
+    "account_verification": {
+      "subject": "Potvrdite Buzzard račun",
+      "body": "Zdravo {firstName},\n\npotvrdite svoju e-mail adresu."
+    },
+    "password_reset": {
+      "subject": "Ponovno postavljanje lozinke",
+      "body": "Zdravo {firstName},\n\nponovo postavite lozinku putem linka."
+    },
+    "order_confirmation": {
+      "subject": "Potvrda narudžbe {orderNumber}",
+      "body": "Hvala na narudžbi {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Uplata primljena – {orderNumber}",
+      "body": "Primili smo uplatu za narudžbu {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Narudžba {orderNumber} je poslata",
+      "body": "Praćenje: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Narudžba {orderNumber} isporučena",
+      "body": "Vaša narudžba je isporučena."
+    },
+    "refund_notification": {
+      "subject": "Povrat za {orderNumber}",
+      "body": "Povrat novca je pokrenut."
+    }
   },
   "sr": {
-    "account_verification": {"subject": "Potvrdite Buzzard nalog", "body": "Zdravo {firstName},\n\npotvrdite svoju imejl adresu."},
-    "password_reset": {"subject": "Resetovanje lozinke", "body": "Zdravo {firstName},\n\nresetujte lozinku putem veze."},
-    "order_confirmation": {"subject": "Potvrda porudžbine {orderNumber}", "body": "Hvala na porudžbini {orderNumber}."},
-    "payment_confirmation": {"subject": "Uplata primljena – {orderNumber}", "body": "Primili smo uplatu za porudžbinu {orderNumber}."},
-    "shipping_notification": {"subject": "Porudžbina {orderNumber} je poslata", "body": "Praćenje: {trackingNumber}"},
-    "delivery_notification": {"subject": "Porudžbina {orderNumber} isporučena", "body": "Vaša porudžbina je isporučena."},
-    "refund_notification": {"subject": "Povraćaj za {orderNumber}", "body": "Povraćaj je pokrenut."}
+    "account_verification": {
+      "subject": "Potvrdite Buzzard nalog",
+      "body": "Zdravo {firstName},\n\npotvrdite svoju imejl adresu."
+    },
+    "password_reset": {
+      "subject": "Resetovanje lozinke",
+      "body": "Zdravo {firstName},\n\nresetujte lozinku putem veze."
+    },
+    "order_confirmation": {
+      "subject": "Potvrda porudžbine {orderNumber}",
+      "body": "Hvala na porudžbini {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Uplata primljena – {orderNumber}",
+      "body": "Primili smo uplatu za porudžbinu {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Porudžbina {orderNumber} je poslata",
+      "body": "Praćenje: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Porudžbina {orderNumber} isporučena",
+      "body": "Vaša porudžbina je isporučena."
+    },
+    "refund_notification": {
+      "subject": "Povraćaj za {orderNumber}",
+      "body": "Povraćaj je pokrenut."
+    }
   },
   "mk": {
-    "account_verification": {"subject": "Потврдете ја сметката Buzzard", "body": "Здраво {firstName},\n\nпотврдете ја вашата е-пошта."},
-    "password_reset": {"subject": "Ресетирање на лозинка", "body": "Здраво {firstName},\n\nресетирајте ја лозинката преку врската."},
-    "order_confirmation": {"subject": "Потврда на нарачка {orderNumber}", "body": "Ви благодариме за нарачката {orderNumber}."},
-    "payment_confirmation": {"subject": "Уплатата е примена – {orderNumber}", "body": "Ја примивме уплатата за нарачка {orderNumber}."},
-    "shipping_notification": {"subject": "Нарачката {orderNumber} е испратена", "body": "Следење: {trackingNumber}"},
-    "delivery_notification": {"subject": "Нарачката {orderNumber} е доставена", "body": "Вашата нарачка е доставена."},
-    "refund_notification": {"subject": "Поврат за {orderNumber}", "body": "Повратот е започнат."}
+    "account_verification": {
+      "subject": "Потврдете ја сметката Buzzard",
+      "body": "Здраво {firstName},\n\nпотврдете ја вашата е-пошта."
+    },
+    "password_reset": {
+      "subject": "Ресетирање на лозинка",
+      "body": "Здраво {firstName},\n\nресетирајте ја лозинката преку врската."
+    },
+    "order_confirmation": {
+      "subject": "Потврда на нарачка {orderNumber}",
+      "body": "Ви благодариме за нарачката {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Уплатата е примена – {orderNumber}",
+      "body": "Ја примивме уплатата за нарачка {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Нарачката {orderNumber} е испратена",
+      "body": "Следење: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Нарачката {orderNumber} е доставена",
+      "body": "Вашата нарачка е доставена."
+    },
+    "refund_notification": {
+      "subject": "Поврат за {orderNumber}",
+      "body": "Повратот е започнат."
+    }
   },
   "sq": {
-    "account_verification": {"subject": "Konfirmoni llogarinë Buzzard", "body": "Përshëndetje {firstName},\n\nju lutemi konfirmoni adresën e emailit."},
-    "password_reset": {"subject": "Rivendosni fjalëkalimin", "body": "Përshëndetje {firstName},\n\nrivendosni fjalëkalimin përmes lidhjes."},
-    "order_confirmation": {"subject": "Konfirmim porosie {orderNumber}", "body": "Faleminderit për porosinë {orderNumber}."},
-    "payment_confirmation": {"subject": "Pagesa u mor – {orderNumber}", "body": "Morëm pagesën për porosinë {orderNumber}."},
-    "shipping_notification": {"subject": "Porosia {orderNumber} u dërgua", "body": "Gjurmim: {trackingNumber}"},
-    "delivery_notification": {"subject": "Porosia {orderNumber} u dorëzua", "body": "Porosia juaj u dorëzua."},
-    "refund_notification": {"subject": "Rimbursim për {orderNumber}", "body": "Një rimbursim është nisur."}
+    "account_verification": {
+      "subject": "Konfirmoni llogarinë Buzzard",
+      "body": "Përshëndetje {firstName},\n\nju lutemi konfirmoni adresën e emailit."
+    },
+    "password_reset": {
+      "subject": "Rivendosni fjalëkalimin",
+      "body": "Përshëndetje {firstName},\n\nrivendosni fjalëkalimin përmes lidhjes."
+    },
+    "order_confirmation": {
+      "subject": "Konfirmim porosie {orderNumber}",
+      "body": "Faleminderit për porosinë {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Pagesa u mor – {orderNumber}",
+      "body": "Morëm pagesën për porosinë {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Porosia {orderNumber} u dërgua",
+      "body": "Gjurmim: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Porosia {orderNumber} u dorëzua",
+      "body": "Porosia juaj u dorëzua."
+    },
+    "refund_notification": {
+      "subject": "Rimbursim për {orderNumber}",
+      "body": "Një rimbursim është nisur."
+    }
   },
   "el": {
-    "account_verification": {"subject": "Επιβεβαιώστε τον λογαριασμό Buzzard", "body": "Γεια σας {firstName},\n\nεπιβεβαιώστε τη διεύθυνση email σας."},
-    "password_reset": {"subject": "Επαναφορά κωδικού", "body": "Γεια σας {firstName},\n\nεπαναφέρετε τον κωδικό μέσω του συνδέσμου."},
-    "order_confirmation": {"subject": "Επιβεβαίωση παραγγελίας {orderNumber}", "body": "Ευχαριστούμε για την παραγγελία {orderNumber}."},
-    "payment_confirmation": {"subject": "Η πληρωμή ελήφθη – {orderNumber}", "body": "Λάβαμε την πληρωμή για την παραγγελία {orderNumber}."},
-    "shipping_notification": {"subject": "Η παραγγελία {orderNumber} απεστάλη", "body": "Παρακολούθηση: {trackingNumber}"},
-    "delivery_notification": {"subject": "Η παραγγελία {orderNumber} παραδόθηκε", "body": "Η παραγγελία σας παραδόθηκε."},
-    "refund_notification": {"subject": "Επιστροφή χρημάτων για {orderNumber}", "body": "Ξεκίνησε επιστροφή χρημάτων."}
+    "account_verification": {
+      "subject": "Επιβεβαιώστε τον λογαριασμό Buzzard",
+      "body": "Γεια σας {firstName},\n\nεπιβεβαιώστε τη διεύθυνση email σας."
+    },
+    "password_reset": {
+      "subject": "Επαναφορά κωδικού",
+      "body": "Γεια σας {firstName},\n\nεπαναφέρετε τον κωδικό μέσω του συνδέσμου."
+    },
+    "order_confirmation": {
+      "subject": "Επιβεβαίωση παραγγελίας {orderNumber}",
+      "body": "Ευχαριστούμε για την παραγγελία {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Η πληρωμή ελήφθη – {orderNumber}",
+      "body": "Λάβαμε την πληρωμή για την παραγγελία {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Η παραγγελία {orderNumber} απεστάλη",
+      "body": "Παρακολούθηση: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Η παραγγελία {orderNumber} παραδόθηκε",
+      "body": "Η παραγγελία σας παραδόθηκε."
+    },
+    "refund_notification": {
+      "subject": "Επιστροφή χρημάτων για {orderNumber}",
+      "body": "Ξεκίνησε επιστροφή χρημάτων."
+    }
   },
   "uk": {
-    "account_verification": {"subject": "Підтвердьте обліковий запис Buzzard", "body": "Вітаємо, {firstName},\n\nпідтвердьте свою електронну адресу."},
-    "password_reset": {"subject": "Скидання пароля", "body": "Вітаємо, {firstName},\n\nскиньте пароль за посиланням."},
-    "order_confirmation": {"subject": "Підтвердження замовлення {orderNumber}", "body": "Дякуємо за замовлення {orderNumber}."},
-    "payment_confirmation": {"subject": "Оплату отримано – {orderNumber}", "body": "Ми отримали оплату за замовлення {orderNumber}."},
-    "shipping_notification": {"subject": "Замовлення {orderNumber} відправлено", "body": "Відстеження: {trackingNumber}"},
-    "delivery_notification": {"subject": "Замовлення {orderNumber} доставлено", "body": "Ваше замовлення доставлено."},
-    "refund_notification": {"subject": "Повернення коштів за {orderNumber}", "body": "Повернення коштів розпочато."}
+    "account_verification": {
+      "subject": "Підтвердьте обліковий запис Buzzard",
+      "body": "Вітаємо, {firstName},\n\nпідтвердьте свою електронну адресу."
+    },
+    "password_reset": {
+      "subject": "Скидання пароля",
+      "body": "Вітаємо, {firstName},\n\nскиньте пароль за посиланням."
+    },
+    "order_confirmation": {
+      "subject": "Підтвердження замовлення {orderNumber}",
+      "body": "Дякуємо за замовлення {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Оплату отримано – {orderNumber}",
+      "body": "Ми отримали оплату за замовлення {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Замовлення {orderNumber} відправлено",
+      "body": "Відстеження: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Замовлення {orderNumber} доставлено",
+      "body": "Ваше замовлення доставлено."
+    },
+    "refund_notification": {
+      "subject": "Повернення коштів за {orderNumber}",
+      "body": "Повернення коштів розпочато."
+    }
   },
   "lt": {
-    "account_verification": {"subject": "Patvirtinkite Buzzard paskyrą", "body": "Sveiki, {firstName},\n\npatvirtinkite savo el. pašto adresą."},
-    "password_reset": {"subject": "Slaptažodžio atkūrimas", "body": "Sveiki, {firstName},\n\natkurkite slaptažodį naudodami nuorodą."},
-    "order_confirmation": {"subject": "Užsakymo patvirtinimas {orderNumber}", "body": "Ačiū už užsakymą {orderNumber}."},
-    "payment_confirmation": {"subject": "Mokėjimas gautas – {orderNumber}", "body": "Gavome mokėjimą už užsakymą {orderNumber}."},
-    "shipping_notification": {"subject": "Užsakymas {orderNumber} išsiųstas", "body": "Sekimas: {trackingNumber}"},
-    "delivery_notification": {"subject": "Užsakymas {orderNumber} pristatytas", "body": "Jūsų užsakymas pristatytas."},
-    "refund_notification": {"subject": "Grąžinimas už {orderNumber}", "body": "Grąžinimas pradėtas."}
+    "account_verification": {
+      "subject": "Patvirtinkite Buzzard paskyrą",
+      "body": "Sveiki, {firstName},\n\npatvirtinkite savo el. pašto adresą."
+    },
+    "password_reset": {
+      "subject": "Slaptažodžio atkūrimas",
+      "body": "Sveiki, {firstName},\n\natkurkite slaptažodį naudodami nuorodą."
+    },
+    "order_confirmation": {
+      "subject": "Užsakymo patvirtinimas {orderNumber}",
+      "body": "Ačiū už užsakymą {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Mokėjimas gautas – {orderNumber}",
+      "body": "Gavome mokėjimą už užsakymą {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Užsakymas {orderNumber} išsiųstas",
+      "body": "Sekimas: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Užsakymas {orderNumber} pristatytas",
+      "body": "Jūsų užsakymas pristatytas."
+    },
+    "refund_notification": {
+      "subject": "Grąžinimas už {orderNumber}",
+      "body": "Grąžinimas pradėtas."
+    }
   },
   "lv": {
-    "account_verification": {"subject": "Apstipriniet Buzzard kontu", "body": "Sveiki, {firstName},\n\nlūdzu, apstipriniet savu e-pasta adresi."},
-    "password_reset": {"subject": "Paroles atiestatīšana", "body": "Sveiki, {firstName},\n\natiestatiet paroli, izmantojot saiti."},
-    "order_confirmation": {"subject": "Pasūtījuma apstiprinājums {orderNumber}", "body": "Paldies par pasūtījumu {orderNumber}."},
-    "payment_confirmation": {"subject": "Maksājums saņemts – {orderNumber}", "body": "Esam saņēmuši maksājumu par pasūtījumu {orderNumber}."},
-    "shipping_notification": {"subject": "Pasūtījums {orderNumber} ir nosūtīts", "body": "Izsekošana: {trackingNumber}"},
-    "delivery_notification": {"subject": "Pasūtījums {orderNumber} piegādāts", "body": "Jūsu pasūtījums ir piegādāts."},
-    "refund_notification": {"subject": "Atmaksa par {orderNumber}", "body": "Atmaksa ir uzsākta."}
+    "account_verification": {
+      "subject": "Apstipriniet Buzzard kontu",
+      "body": "Sveiki, {firstName},\n\nlūdzu, apstipriniet savu e-pasta adresi."
+    },
+    "password_reset": {
+      "subject": "Paroles atiestatīšana",
+      "body": "Sveiki, {firstName},\n\natiestatiet paroli, izmantojot saiti."
+    },
+    "order_confirmation": {
+      "subject": "Pasūtījuma apstiprinājums {orderNumber}",
+      "body": "Paldies par pasūtījumu {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Maksājums saņemts – {orderNumber}",
+      "body": "Esam saņēmuši maksājumu par pasūtījumu {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Pasūtījums {orderNumber} ir nosūtīts",
+      "body": "Izsekošana: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Pasūtījums {orderNumber} piegādāts",
+      "body": "Jūsu pasūtījums ir piegādāts."
+    },
+    "refund_notification": {
+      "subject": "Atmaksa par {orderNumber}",
+      "body": "Atmaksa ir uzsākta."
+    }
   },
   "et": {
-    "account_verification": {"subject": "Kinnitage Buzzardi konto", "body": "Tere, {firstName},\n\npalun kinnitage oma e-posti aadress."},
-    "password_reset": {"subject": "Parooli lähtestamine", "body": "Tere, {firstName},\n\nlähtestage parool lingi kaudu."},
-    "order_confirmation": {"subject": "Tellimuse kinnitus {orderNumber}", "body": "Täname tellimuse {orderNumber} eest."},
-    "payment_confirmation": {"subject": "Makse laekus – {orderNumber}", "body": "Saime tellimuse {orderNumber} makse kätte."},
-    "shipping_notification": {"subject": "Tellimus {orderNumber} on saadetud", "body": "Jälgimine: {trackingNumber}"},
-    "delivery_notification": {"subject": "Tellimus {orderNumber} on kohale toimetatud", "body": "Teie tellimus on kohale toimetatud."},
-    "refund_notification": {"subject": "Tagasimakse tellimusele {orderNumber}", "body": "Tagasimakse on algatatud."}
+    "account_verification": {
+      "subject": "Kinnitage Buzzardi konto",
+      "body": "Tere, {firstName},\n\npalun kinnitage oma e-posti aadress."
+    },
+    "password_reset": {
+      "subject": "Parooli lähtestamine",
+      "body": "Tere, {firstName},\n\nlähtestage parool lingi kaudu."
+    },
+    "order_confirmation": {
+      "subject": "Tellimuse kinnitus {orderNumber}",
+      "body": "Täname tellimuse {orderNumber} eest."
+    },
+    "payment_confirmation": {
+      "subject": "Makse laekus – {orderNumber}",
+      "body": "Saime tellimuse {orderNumber} makse kätte."
+    },
+    "shipping_notification": {
+      "subject": "Tellimus {orderNumber} on saadetud",
+      "body": "Jälgimine: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Tellimus {orderNumber} on kohale toimetatud",
+      "body": "Teie tellimus on kohale toimetatud."
+    },
+    "refund_notification": {
+      "subject": "Tagasimakse tellimusele {orderNumber}",
+      "body": "Tagasimakse on algatatud."
+    }
   },
   "fi": {
-    "account_verification": {"subject": "Vahvista Buzzard-tilisi", "body": "Hei {firstName},\n\nvahvista sähköpostiosoitteesi."},
-    "password_reset": {"subject": "Salasanan palautus", "body": "Hei {firstName},\n\npalauta salasana linkin kautta."},
-    "order_confirmation": {"subject": "Tilausvahvistus {orderNumber}", "body": "Kiitos tilauksestasi {orderNumber}."},
-    "payment_confirmation": {"subject": "Maksu vastaanotettu – {orderNumber}", "body": "Saimme maksun tilauksesta {orderNumber}."},
-    "shipping_notification": {"subject": "Tilaus {orderNumber} on lähetetty", "body": "Seuranta: {trackingNumber}"},
-    "delivery_notification": {"subject": "Tilaus {orderNumber} toimitettu", "body": "Tilauksesi on toimitettu."},
-    "refund_notification": {"subject": "Hyvitys tilaukselle {orderNumber}", "body": "Hyvitys on aloitettu."}
+    "account_verification": {
+      "subject": "Vahvista Buzzard-tilisi",
+      "body": "Hei {firstName},\n\nvahvista sähköpostiosoitteesi."
+    },
+    "password_reset": {
+      "subject": "Salasanan palautus",
+      "body": "Hei {firstName},\n\npalauta salasana linkin kautta."
+    },
+    "order_confirmation": {
+      "subject": "Tilausvahvistus {orderNumber}",
+      "body": "Kiitos tilauksestasi {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Maksu vastaanotettu – {orderNumber}",
+      "body": "Saimme maksun tilauksesta {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Tilaus {orderNumber} on lähetetty",
+      "body": "Seuranta: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Tilaus {orderNumber} toimitettu",
+      "body": "Tilauksesi on toimitettu."
+    },
+    "refund_notification": {
+      "subject": "Hyvitys tilaukselle {orderNumber}",
+      "body": "Hyvitys on aloitettu."
+    }
   },
   "sv": {
-    "account_verification": {"subject": "Bekräfta ditt Buzzard-konto", "body": "Hej {firstName},\n\nbekräfta din e-postadress."},
-    "password_reset": {"subject": "Återställ lösenord", "body": "Hej {firstName},\n\nåterställ lösenordet via länken."},
-    "order_confirmation": {"subject": "Orderbekräftelse {orderNumber}", "body": "Tack för din beställning {orderNumber}."},
-    "payment_confirmation": {"subject": "Betalning mottagen – {orderNumber}", "body": "Vi har tagit emot betalningen för order {orderNumber}."},
-    "shipping_notification": {"subject": "Din order {orderNumber} har skickats", "body": "Spårning: {trackingNumber}"},
-    "delivery_notification": {"subject": "Order {orderNumber} levererad", "body": "Din beställning har levererats."},
-    "refund_notification": {"subject": "Återbetalning för {orderNumber}", "body": "En återbetalning har påbörjats."}
+    "account_verification": {
+      "subject": "Bekräfta ditt Buzzard-konto",
+      "body": "Hej {firstName},\n\nbekräfta din e-postadress."
+    },
+    "password_reset": {
+      "subject": "Återställ lösenord",
+      "body": "Hej {firstName},\n\nåterställ lösenordet via länken."
+    },
+    "order_confirmation": {
+      "subject": "Orderbekräftelse {orderNumber}",
+      "body": "Tack för din beställning {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Betalning mottagen – {orderNumber}",
+      "body": "Vi har tagit emot betalningen för order {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Din order {orderNumber} har skickats",
+      "body": "Spårning: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Order {orderNumber} levererad",
+      "body": "Din beställning har levererats."
+    },
+    "refund_notification": {
+      "subject": "Återbetalning för {orderNumber}",
+      "body": "En återbetalning har påbörjats."
+    }
   },
   "da": {
-    "account_verification": {"subject": "Bekræft din Buzzard-konto", "body": "Hej {firstName},\n\nbekræft din e-mailadresse."},
-    "password_reset": {"subject": "Nulstil adgangskode", "body": "Hej {firstName},\n\nnulstil adgangskoden via linket."},
-    "order_confirmation": {"subject": "Ordrebekræftelse {orderNumber}", "body": "Tak for din ordre {orderNumber}."},
-    "payment_confirmation": {"subject": "Betaling modtaget – {orderNumber}", "body": "Vi har modtaget betalingen for ordre {orderNumber}."},
-    "shipping_notification": {"subject": "Din ordre {orderNumber} er afsendt", "body": "Sporing: {trackingNumber}"},
-    "delivery_notification": {"subject": "Ordre {orderNumber} leveret", "body": "Din ordre er leveret."},
-    "refund_notification": {"subject": "Refundering for {orderNumber}", "body": "En refundering er sat i gang."}
+    "account_verification": {
+      "subject": "Bekræft din Buzzard-konto",
+      "body": "Hej {firstName},\n\nbekræft din e-mailadresse."
+    },
+    "password_reset": {
+      "subject": "Nulstil adgangskode",
+      "body": "Hej {firstName},\n\nnulstil adgangskoden via linket."
+    },
+    "order_confirmation": {
+      "subject": "Ordrebekræftelse {orderNumber}",
+      "body": "Tak for din ordre {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Betaling modtaget – {orderNumber}",
+      "body": "Vi har modtaget betalingen for ordre {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Din ordre {orderNumber} er afsendt",
+      "body": "Sporing: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Ordre {orderNumber} leveret",
+      "body": "Din ordre er leveret."
+    },
+    "refund_notification": {
+      "subject": "Refundering for {orderNumber}",
+      "body": "En refundering er sat i gang."
+    }
   },
   "no": {
-    "account_verification": {"subject": "Bekreft Buzzard-kontoen din", "body": "Hei {firstName},\n\nbekreft e-postadressen din."},
-    "password_reset": {"subject": "Tilbakestill passord", "body": "Hei {firstName},\n\ntilbakestill passordet via lenken."},
-    "order_confirmation": {"subject": "Ordrebekreftelse {orderNumber}", "body": "Takk for bestillingen {orderNumber}."},
-    "payment_confirmation": {"subject": "Betaling mottatt – {orderNumber}", "body": "Vi har mottatt betalingen for ordre {orderNumber}."},
-    "shipping_notification": {"subject": "Bestillingen {orderNumber} er sendt", "body": "Sporing: {trackingNumber}"},
-    "delivery_notification": {"subject": "Ordre {orderNumber} levert", "body": "Bestillingen din er levert."},
-    "refund_notification": {"subject": "Refusjon for {orderNumber}", "body": "En refusjon er startet."}
+    "account_verification": {
+      "subject": "Bekreft Buzzard-kontoen din",
+      "body": "Hei {firstName},\n\nbekreft e-postadressen din."
+    },
+    "password_reset": {
+      "subject": "Tilbakestill passord",
+      "body": "Hei {firstName},\n\ntilbakestill passordet via lenken."
+    },
+    "order_confirmation": {
+      "subject": "Ordrebekreftelse {orderNumber}",
+      "body": "Takk for bestillingen {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Betaling mottatt – {orderNumber}",
+      "body": "Vi har mottatt betalingen for ordre {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Bestillingen {orderNumber} er sendt",
+      "body": "Sporing: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Ordre {orderNumber} levert",
+      "body": "Bestillingen din er levert."
+    },
+    "refund_notification": {
+      "subject": "Refusjon for {orderNumber}",
+      "body": "En refusjon er startet."
+    }
+  },
+  "ga": {
+    "account_verification": {
+      "subject": "Deimhnigh do chuntas Buzzard",
+      "body": "Dia duit {firstName},\n\ndeimhnigh do sheoladh ríomhphoist le do thoil."
+    },
+    "password_reset": {
+      "subject": "Athshocraigh do phasfhocal",
+      "body": "Dia duit {firstName},\n\nathshocraigh do phasfhocal leis an nasc."
+    },
+    "order_confirmation": {
+      "subject": "Deimhniú ordaithe {orderNumber}",
+      "body": "Go raibh maith agat as d'ordú {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Íocaíocht faighte – {orderNumber}",
+      "body": "Fuaireamar d'íocaíocht don ordú {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "Seoladh d'ordú {orderNumber}",
+      "body": "Rianú: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Ordú {orderNumber} seachadta",
+      "body": "Seachadadh d'ordú."
+    },
+    "refund_notification": {
+      "subject": "Aisíocaíocht do {orderNumber}",
+      "body": "Cuireadh tús le haisíocaíocht."
+    }
+  },
+  "mt": {
+    "account_verification": {
+      "subject": "Jekk jogħġbok ikkonferma l-kont Buzzard tiegħek",
+      "body": "Bonġu {firstName},\n\nikkonferma l-indirizz elettroniku tiegħek."
+    },
+    "password_reset": {
+      "subject": "Irrisettja l-password tiegħek",
+      "body": "Bonġu {firstName},\n\nirrisettja l-password bil-link."
+    },
+    "order_confirmation": {
+      "subject": "Konferma tal-ordni {orderNumber}",
+      "body": "Grazzi tal-ordni {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Ħlas riċevut – {orderNumber}",
+      "body": "Irċevejna l-ħlas għall-ordni {orderNumber}."
+    },
+    "shipping_notification": {
+      "subject": "L-ordni {orderNumber} intbagħtet",
+      "body": "Traċċar: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Ordni {orderNumber} ikkunsinnata",
+      "body": "L-ordni tiegħek ġiet ikkunsinnata."
+    },
+    "refund_notification": {
+      "subject": "Rifużjoni għal {orderNumber}",
+      "body": "Inbdiet rifużjoni."
+    }
+  },
+  "lb": {
+    "account_verification": {
+      "subject": "Confirméiert w.e.g. Äre Buzzard-Kont",
+      "body": "Moien {firstName},\n\nconfirméiert w.e.g. Är E-Mail-Adress."
+    },
+    "password_reset": {
+      "subject": "Passwuert zrécksetzen",
+      "body": "Moien {firstName},\n\nsetzt Äert Passwuert iwwer de Link zréck."
+    },
+    "order_confirmation": {
+      "subject": "Bestellungsbestätegung {orderNumber}",
+      "body": "Merci fir Är Bestellung {orderNumber}."
+    },
+    "payment_confirmation": {
+      "subject": "Bezuelung kritt – {orderNumber}",
+      "body": "Mir hunn Är Bezuelung fir d'Bestellung {orderNumber} kritt."
+    },
+    "shipping_notification": {
+      "subject": "Är Bestellung {orderNumber} gouf verschéckt",
+      "body": "Tracking: {trackingNumber}"
+    },
+    "delivery_notification": {
+      "subject": "Bestellung {orderNumber} geliwwert",
+      "body": "Är Bestellung gouf geliwwert."
+    },
+    "refund_notification": {
+      "subject": "Remboursement fir {orderNumber}",
+      "body": "E Remboursement gouf gestart."
+    }
   }
 }

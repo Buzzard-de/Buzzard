@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Transport falas nga €79",
-    "returns": "Kthim brenda 30 ditëve",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4.8/5",
     "catalogPreview": "Mënyra katalog — këshillë dhe kontakt të disponueshëm në çdo kohë",
     "catalogCategories": "{count} kategori · katalog në internet",
@@ -48,9 +48,9 @@
     "discoverNow": "Eksploroni tani",
     "view": "Shiko",
     "popularProducts": "Produkte popullore",
-    "fastDelivery": "Dërgesë e shpejtë",
-    "freeShipping": "Transport falas",
-    "securePayment": "Pagesë e sigurt",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Shfaq të gjitha →",
     "subcategories": "Nënkategori",
     "popularCategories": "Kategori popullore",
@@ -120,9 +120,9 @@
     "reach": "MBËSHTETJA ËSHTË E DISPONUESHME",
     "advice": "KONTAKT DHE KËSHILLË",
     "brands": "MARKAT KRYESORE",
-    "delivery": "DËRGESË E SHPEJTË",
-    "shipping": "TRANSPORT FALAS",
-    "payment": "PAGESË E SIGURT",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "SHËRBIMI I KLIENTIT",
     "email": "E-MAIL",
     "help": "NDIHMË DHE PYETJE TË SHPESHTA",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Dyqan në internet | Blini produkte",
-    "siteDescription": "Buzzard – Mbi 1,000,000 produkte në tekstile, kozmetikë, pastrim, materiale shkollore dhe më shumë. Transport falas nga €79.",
+    "siteDescription": "Buzzard – Mbi 1,000,000 produkte në tekstile, kozmetikë, pastrim, materiale shkollore dhe më shumë. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Dyqan në internet",
-    "ogDescription": "Mbi 1,000,000 produkte. Transport falas nga €79, dërgesë për 1–3 ditë pune."
+    "ogDescription": "Mbi 1,000,000 produkte. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produkte",
@@ -525,7 +525,7 @@
     "boughtTogether": "Shpesh blihen së bashku",
     "wishlistAdd": "♡ Lista e dëshirave",
     "wishlistIn": "♥ Në listën e dëshirave",
-    "trustCheckout": "Kthim brenda 14 ditëve · Pagesë e sigurt",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Dërgesa: {amount}",
     "metaMissing": "Produkti nuk u gjet",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Merrni një çast për të plotësuar formularin dhe provoni përsëri.",
     "errorApi": "Formulari i kontaktit është përkohësisht i padisponueshëm. Na shkruani drejtpërdrejt me e-mail.",
     "errorServer": "Dërgimi dështoi. Provoni përsëri ose na shkruani drejtpërdrejt me e-mail.",
+    "errorInquiry": "Kërkesa për produkt është e paplotë. Hapeni sërish kërkesën nga shporta.",
     "altEmail": "Ose na shkruani drejtpërdrejt:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "A mund të porosis tashmë?",
     "orderA": "Pagesa në internet nuk është ende aktive. Mund të shikoni produkte dhe kategori, të shtoni artikuj në shportë dhe të na dërgoni një pyetje. Çmimet dhe pagesa hapen me nisjen e shitjeve.",
     "priceQ": "Ku i shoh çmimet?",
-    "priceA": "Çmimet e shitjes shfaqen në faqen e internetit me nisjen e shitjeve. Deri atëherë u përgjigjemi pyetjeve për çmim me formular kontakti ose telefon.",
-    "accountQ": "A funksionojnë llogaria dhe sistemi i brendshëm?",
-    "accountA": "Po. Sistemi ynë i brendshëm është në linjë. Llogaria e klientit, zona e administrimit dhe API janë të arritshme. Vlerësimet e produkteve dhe pagesa e plotë hapen kur aktivizohet shitja.",
+    "priceA": "Çmimet e shitjes shfaqen në faqen e internetit me nisjen e shitjeve. Deri atëherë u përgjigjemi pyetjeve për çmim me formular kontakti.",
+    "accountQ": "Çfarë mund të bëj në modalitetin e katalogut?",
+    "accountA": "Buzzard aktualisht është në modalitetin e katalogut. Mund të shikoni produktet dhe kategoritë dhe të shënoni artikuj për një kërkesë produkti. Blerja online dhe pagesa ende nuk janë aktivizuar. Sapo të plotësohen të gjitha kushtet, do t'ju njoftojmë për fillimin e shitjeve.",
     "supportQ": "Si të kontaktoj mbështetjen?",
     "supportForm": "Përdorni formularin e kontaktit në këtë faqe ose njoftimin ligjor.",
-    "supportReply": "Zakonisht përgjigjemi brenda 1–2 ditëve të punës.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kur fillon shitja në internet?",
     "startA": "Kur gama, ofruesi i pagesës dhe procesi i dërgesës të përfundojnë. Deri atëherë përditësojmë faqen e internetit dhe buletinin.",
     "more": "Më shumë informacion",

@@ -18,6 +18,21 @@ export function getCategoryLabel(
   return categoryLabels[locale]?.[category.id] ?? category.name ?? "";
 }
 
+export function getCategoryLabelStatus(
+  category: { id: string; name: string },
+  locale: BuzzardLocale = "de"
+) {
+  const translated = categoryLabels[locale]?.[category.id];
+  const localized = Boolean(translated);
+  return {
+    label: translated ?? category.name ?? "",
+    locale,
+    localized,
+    languageStatus: localized || locale === "de" ? locale : "UNKNOWN",
+    fallbackUsed: !localized && locale !== "de",
+  };
+}
+
 export function localeUpper(label: string, locale: BuzzardLocale): string {
   return label.toLocaleUpperCase(locale === "tr" ? "tr-TR" : locale);
 }

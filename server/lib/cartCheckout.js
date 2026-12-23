@@ -1,16 +1,7 @@
 const crypto = require("crypto");
 const { db } = require("./db");
-
-const VAT_RATES = {
-  DE: 19,
-  AT: 20,
-  FR: 20,
-  IT: 22,
-  ES: 21,
-  BE: 21,
-  NL: 21,
-  PL: 23,
-};
+const taxProvider = require("./commerce/taxProvider");
+const { isDemoOrTestProduct } = require("./pim/demoProductGuard");
 
 function isEnabled() {
   return process.env.BUZZARD_CART_CHECKOUT !== "0" && process.env.BUZZARD_DB_ENABLED !== "0";
@@ -21,7 +12,7 @@ function cartToken() {
 }
 
 function vatRate(country) {
-  return VAT_RATES[String(country || "DE").toUpperCase()] || 19;
+  return taxProvider.getTaxRate(country);
 }
 
 function getActiveCart(token) {
@@ -47,7 +38,9 @@ function computeTotals(cart) {
   }
 
   const taxBase = Math.max(0, subtotal - discount);
-  const tax = (taxBase * vatRate(cart.country)) / 100;
+  const rate = vatRate(cart.country);
+  const taxBlocked = rate == null;
+  const tax = taxBlocked ? null : (taxBase * rate) / 100;
 
   return {
     items,
@@ -55,9 +48,11 @@ function computeTotals(cart) {
     discount,
     shipping: 0,
     tax,
-    total: taxBase + tax,
+    total: taxBlocked ? null : taxBase + tax,
     currency: cart.currency,
-    taxRate: vatRate(cart.country),
+    taxRate: rate,
+    taxBlocked,
+    chargeable: false,
   };
 }
 
@@ -89,6 +84,9 @@ function addCartItem(token, body = {}) {
   const cart = getActiveCart(token);
   if (!cart) return { error: "Cart not found", status: 404 };
   if (!body.sku || Number(body.quantity) < 1) return { error: "Invalid item", status: 400 };
+  if (isDemoOrTestProduct({ sku: body.sku, title: body.title, supplier_id: body.supplierId || body.supplier_id })) {
+    return { error: "Demo or test products cannot enter the order cart", code: "demo_product_blocked", status: 403 };
+  }
 
   db.prepare(`
     INSERT INTO cc_cart_items(cart_id, sku, title, qty, price, tax)
@@ -165,7 +163,16 @@ function createCheckoutSession(body = {}) {
         .get(body.shippingId || body.shipping_id, cart.country)
     : null;
 
-  const shipping = shippingRate?.price || 0;
+  if (!shippingRate || shippingRate.price == null) {
+    return {
+      error: "Country shipping rate is missing",
+      code: "country_shipping_table_missing",
+      status: 403,
+      shipping: null,
+      deliveryPromise: false,
+    };
+  }
+  const shipping = shippingRate.price;
   const base = Math.max(0, totals.subtotal - totals.discount + shipping);
   const tax = (base * vatRate(cart.country)) / 100;
   const total = base + tax;

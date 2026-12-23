@@ -15,7 +15,7 @@ import {
   calculateOrderQuote,
   cartLinesToInput,
 } from "@/lib/checkout";
-import { calculateShippingCostForLines, freeShippingRemaining } from "@/lib/checkout/shipping";
+import { quoteShippingCostForLines, freeShippingRemaining } from "@/lib/checkout/shipping";
 import { validateCoupon } from "@/lib/checkout/coupons";
 import {
   cartCount,
@@ -30,6 +30,7 @@ import {
   writeLocalCart,
 } from "@/lib/cart/storage";
 import { resolveLinePricing } from "@/lib/checkout/totals";
+import { sanitizeLocalCart } from "@/lib/cart/sanitize";
 import { trackMarketingEvent } from "@/lib/marketing/events";
 import { useMarket } from "@/lib/market/context";
 import { markCartRecovered, trackAbandonedCart } from "@/lib/crmLoyalty/client";
@@ -85,10 +86,11 @@ interface CartContextValue {
   items: CartLineItem[];
   count: number;
   subtotal: number;
-  shipping: number;
+  shipping: number | null;
+  shippingBlocked: boolean;
   discount: number;
   vatAmount: number;
-  total: number;
+  total: number | null;
   freeShippingRemaining: number;
   couponCode: string;
   couponErrorKey: string | null;
@@ -125,9 +127,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addingRef = useRef(false);
 
   const persistLocal = useCallback((next: CartLineItem[]) => {
-    writeCart(next);
-    setItems(next);
-    if (!commerceMode) scheduleServerCartSync(next);
+    const cleaned = sanitizeLocalCart(next);
+    writeCart(cleaned);
+    setItems(cleaned);
+    if (!commerceMode) scheduleServerCartSync(cleaned);
   }, [commerceMode]);
 
   const refreshCommerce = useCallback(async () => {
@@ -197,20 +200,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
       variantIds: item.variantIds,
       qty: item.qty,
     }));
-    const shipping = calculateShippingCostForLines(discounted, "standard", countryCode, lineInputs);
+    const shippingQuote = quoteShippingCostForLines(discounted, "standard", countryCode, lineInputs);
     const quote = calculateOrderQuote(
       cartLinesToInput(lineInputs),
       "standard",
       coupon.valid ? coupon.normalizedCode : undefined,
       countryCode
     );
+    const shippingBlocked = shippingQuote.blocked || quote?.shippingBlocked === true;
+    const shipping = shippingBlocked ? null : shippingQuote.amount;
     return {
       subtotal,
       shipping,
+      shippingBlocked,
       discount,
       vatAmount: quote?.vatAmount ?? 0,
-      total: quote?.total ?? discounted + shipping,
-      freeShippingRemaining: freeShippingRemaining(discounted, countryCode),
+      total: shippingBlocked ? null : quote?.total ?? (shipping == null ? null : discounted + shipping),
+      freeShippingRemaining: shippingBlocked ? 0 : freeShippingRemaining(discounted, countryCode),
     };
   }, [items, couponCode, countryCode, commerceMode, serverSubtotal, serverDiscount]);
 
@@ -253,20 +259,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return true;
       }
 
-      const priced = resolveLinePricing(input.productId, variantIds, qty);
-      if (!priced) return false;
-
-      addingRef.current = true;
       const lineId = createCartLineId(input.productId, variantIds);
       const current = readCart();
       const existing = current.find((i) => i.lineId === lineId);
+      const nextQty = existing ? existing.qty + qty : qty;
+      const priced = resolveLinePricing(input.productId, variantIds, nextQty);
+      if (!priced || !priced.sku) return false;
+
+      addingRef.current = true;
       const nextItem: CartLineItem = {
         lineId,
         productId: input.productId,
         name: priced.name,
         sku: priced.sku,
         unitPrice: priced.unitPrice,
-        qty: existing ? existing.qty + qty : qty,
+        qty: priced.qty,
         variantIds,
         variantLabel: priced.variantLabel,
         imageKey: priced.imageKey,
@@ -424,6 +431,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       count: cartCount(items),
       subtotal: totals.subtotal,
       shipping: totals.shipping,
+      shippingBlocked: totals.shippingBlocked,
       discount: totals.discount,
       vatAmount: totals.vatAmount,
       total: totals.total,

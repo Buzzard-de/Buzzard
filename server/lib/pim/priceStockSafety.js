@@ -1,7 +1,7 @@
 /**
  * Part 16 — Price and stock safety validation (no invented supplier prices).
  */
-const VALID_CURRENCIES = new Set(["EUR", "USD", "GBP", "CHF", "PLN", "CZK"]);
+const VALID_CURRENCIES = new Set(["EUR", "USD", "GBP", "CHF", "PLN", "CZK", "HUF", "RON", "DKK", "SEK"]);
 
 function validateCurrency(currency) {
   const code = String(currency || "EUR").trim().toUpperCase();
@@ -30,12 +30,12 @@ function validateRetailPrice(price) {
 }
 
 function validateStock(stock) {
-  if (stock == null || stock === "") return { ok: true, warning: "STOCK_UNKNOWN", value: 0 };
+  if (stock == null || stock === "") return { ok: true, warning: "STOCK_UNKNOWN", value: null, stockKnown: false };
   const qty = Number(stock);
   if (!Number.isFinite(qty)) return { ok: false, code: "STOCK_INVALID" };
   if (qty < 0) return { ok: false, code: "STOCK_INVALID" };
   if (qty > 10_000_000) return { ok: false, code: "STOCK_INVALID" };
-  return { ok: true, value: Math.floor(qty) };
+  return { ok: true, value: Math.floor(qty), stockKnown: true };
 }
 
 function validateMargin(purchasePrice, retailPrice, { minimumMargin = 0.12 } = {}) {
@@ -78,8 +78,14 @@ function validatePriceStockRecord(record, options = {}) {
       purchasePrice: purchaseCheck.value ?? null,
       retailPrice: retailCheck.value ?? null,
       currency: currencyCheck.value || record.currency || "EUR",
-      stock: stockCheck.value ?? 0,
-      stockStatus: (stockCheck.value ?? 0) > 0 ? "in_stock" : "out_of_stock",
+      stock: stockCheck.stockKnown === false ? null : stockCheck.value ?? null,
+      stockKnown: stockCheck.stockKnown === true,
+      stockStatus:
+        stockCheck.stockKnown === false
+          ? "UNKNOWN"
+          : (stockCheck.value ?? 0) > 0
+            ? "in_stock"
+            : "out_of_stock",
     },
   };
 }

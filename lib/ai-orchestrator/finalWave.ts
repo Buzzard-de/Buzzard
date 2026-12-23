@@ -2,7 +2,10 @@
  * Wave-2 TypeScript orchestrator facade for assignment, tracking,
  * result validation, retry, Esat-style payload checks, and session-gated approval.
  */
+import { createRequire } from "module";
 import { orchestrateLocalTask, requestHumanApproval, decideHumanApproval } from "./central";
+
+const requireFromRoot = createRequire(import.meta.url);
 import { retryTask, isRetryable, classifyFailure } from "./retry";
 import { getTask } from "./taskRegistry";
 import { recordOrchestratorException } from "./exceptions";
@@ -144,6 +147,9 @@ export function decideFinalWaveApproval(input: {
   actorId?: string;
   humanActorId?: string;
   requestedBy?: string;
+  skipSecurity?: boolean;
+  securitySkipped?: boolean;
+  bypassSecurity?: boolean;
 }): OrchestratorResult<unknown> {
   const verified = verifySessionApprover(input);
   if (!verified.ok) {
@@ -151,6 +157,25 @@ export function decideFinalWaveApproval(input: {
       pending: true,
       approvalId: input.approvalId,
       label: NEEDS_HUMAN_APPROVAL,
+    });
+  }
+  if (input.skipSecurity === true || input.securitySkipped === true || input.bypassSecurity === true) {
+    return orchestratorFail("SECURITY_CHECK_SKIPPED", "SECURITY_CHECK_SKIPPED", {
+      pending: true,
+      approvalId: input.approvalId,
+    });
+  }
+  const esat = requireFromRoot("../../server/lib/security/esatBeyController.js") as {
+    requireHumanApproval: (input: { actor?: string; action?: string }) => { ok?: boolean; code?: string };
+  };
+  const humanGate = esat.requireHumanApproval({
+    actor: verified.humanActorId,
+    action: "PUSAT_APPROVAL",
+  });
+  if (!humanGate.ok) {
+    return orchestratorFail(humanGate.code || "HUMAN_GATE_REQUIRED", NEEDS_HUMAN_APPROVAL, {
+      pending: true,
+      approvalId: input.approvalId,
     });
   }
   return decideHumanApproval({

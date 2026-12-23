@@ -1,4 +1,16 @@
+import { createRequire } from "module";
+import fs from "fs";
+import os from "os";
+import path from "path";
 import { beforeEach, describe, expect, it } from "vitest";
+
+const require = createRequire(import.meta.url);
+const { issueLocalDryRunSession } = require("../../server/lib/pusat/sessionApproval.js") as {
+  issueLocalDryRunSession: (input: { userId: string; role?: string }) => { ok: boolean; sessionId?: string };
+};
+const { resetSessionStore } = require("../../server/lib/pusat/sessionStore.js") as {
+  resetSessionStore: (explicitPath?: string) => unknown;
+};
 import {
   seedOrchestratorFixtures,
   buildFinanceAnalysisInput,
@@ -20,6 +32,8 @@ import {
 
 describe("AI orchestrator final wave", () => {
   beforeEach(() => {
+    process.env.BUZZARD_G08_SESSION_STORE = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "g08-ts-session-")), "sessions.sqlite");
+    resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
     seedOrchestratorFixtures();
     clearFinalWaveState();
   });
@@ -74,19 +88,32 @@ describe("AI orchestrator final wave", () => {
     expect(named.code).toBe(NEEDS_HUMAN_APPROVAL);
     expect(getTaskApprovalStatus(created.task!.taskId)).toBe("PENDING");
 
-    const ai = decideFinalWaveApproval({
+    const spoofed = decideFinalWaveApproval({
       approvalId,
       decision: "APPROVED",
       session: { sessionId: "s-ai", userId: "FINANCE_AI", role: "human", authenticated: true },
     });
-    expect(ai.ok).toBe(false);
-    expect(ai.code).toBe("AI_SELF_APPROVAL_DENIED");
+    expect(spoofed.ok).toBe(false);
+    expect(spoofed.code).toBe("SESSION_NOT_VERIFIED");
+
+    const issued = issueLocalDryRunSession({ userId: "admin@test", role: "human" });
+    expect(issued.ok).toBe(true);
+
+    const skipped = decideFinalWaveApproval({
+      approvalId,
+      decision: "APPROVED",
+      skipSecurity: true,
+      session: { sessionId: issued.sessionId, authenticated: true },
+    });
+    expect(skipped.ok).toBe(false);
+    expect(skipped.code).toBe("SECURITY_CHECK_SKIPPED");
+    expect(getTaskApprovalStatus(created.task!.taskId)).toBe("PENDING");
 
     const signedIn = decideFinalWaveApproval({
       approvalId,
       decision: "APPROVED",
       requestedBy: "FINANCE_AI",
-      session: { sessionId: "s-human", userId: "admin@test", role: "human", authenticated: true },
+      session: { sessionId: issued.sessionId, authenticated: true },
     });
     expect(signedIn.ok).toBe(true);
     expect(signedIn.live).toBe(false);

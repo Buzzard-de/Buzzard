@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -15,8 +15,13 @@ const { createCategoryExperts } = require("../lib/pusat/categoryExperts.js");
 const { createCouncilMemory } = require("../lib/pusat/council.js");
 const { buyStock } = require("../lib/buzzardNative/core/specialists/stockEngine.js");
 const { dispatch } = require("../lib/buzzardNative/core/specialistDispatch.js");
+const { issueLocalDryRunSession } = require("../lib/pusat/sessionApproval.js");
+const { resetSessionStore, closeSessionStore } = require("../lib/pusat/sessionStore.js");
 const esat = require("../lib/security/esatBey.js");
 const MAIN_DB = path.resolve("server/data/buzzard.db");
+
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.STOCK_BUY = "BLOCKED";
 
 const dirs = [];
 const previousEsat = process.env.ESAT_EVENT_DB_PATH;
@@ -31,9 +36,36 @@ function openOrch(prefix) {
   return createOrchestrator({ dbPath: path.join(tempDir(prefix), "orch.sqlite") });
 }
 
+function prepareSessionStore(prefix = "d-g08-") {
+  const dir = tempDir(prefix);
+  process.env.BUZZARD_G08_SESSION_STORE = path.join(dir, "g08-sessions.sqlite");
+  resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
+  return dir;
+}
+
+function issueHumanSession(userId = "ops.lead.1", role = "human") {
+  prepareSessionStore();
+  const issued = issueLocalDryRunSession({ userId, role });
+  expect(issued.ok).toBe(true);
+  expect(issued.live).toBe(false);
+  return { sessionId: issued.sessionId };
+}
+
+function humanDecision({ approved, actorId = "human", userId = "ops.lead.1", role } = {}) {
+  return {
+    approved,
+    actorId,
+    session: issueHumanSession(userId, role || (actorId === "operator" ? "operator" : "human")),
+  };
+}
+
 function mainDbSnapshot() {
+  if (!existsSync(MAIN_DB)) {
+    return { missing: true, path: MAIN_DB };
+  }
   const stat = statSync(MAIN_DB);
   return {
+    missing: false,
     size: stat.size,
     mtimeMs: stat.mtimeMs,
     hash: createHash("sha256").update(readFileSync(MAIN_DB)).digest("hex"),
@@ -42,6 +74,7 @@ function mainDbSnapshot() {
 
 afterEach(() => {
   esat.resetEsat();
+  closeSessionStore();
   if (previousEsat === undefined) delete process.env.ESAT_EVENT_DB_PATH;
   else process.env.ESAT_EVENT_DB_PATH = previousEsat;
   while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true });
@@ -188,7 +221,7 @@ describe("Pusat group D orchestrator integration", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    const rejected = orch.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
+    const rejected = orch.approvals.decide({ id: queued.approval.id, ...humanDecision({ approved: false }) });
     expect(rejected.ok).toBe(true);
     expect(orch.queue.get(queued.task.id).state).toBe("REJECTED");
     const ran = orch.tick({ limit: 1 });
@@ -219,7 +252,9 @@ describe("Pusat group D orchestrator integration", () => {
       needsApproval: true,
       input: { humanApproved: true },
     });
-    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    const nameOnly = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    expect(nameOnly.ok).toBe(false);
+    const approved = orch.approvals.decide({ id: queued.approval.id, ...humanDecision({ approved: true }) });
     expect(approved.ok).toBe(true);
     const ran = orch.tick({ limit: 1 });
     expect(buyStock().code).toBe("BLOCKED");
@@ -417,7 +452,7 @@ describe("Pusat group D durable memory and restart safety", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: queued.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
+    first.approvals.decide({ id: queued.approval.id, ...humanDecision({ approved: false }) });
     first.close();
     const second = createOrchestrator({ dbPath });
     const ran = second.tick({ limit: 2 });
@@ -513,7 +548,7 @@ describe("Pusat group D durable memory and restart safety", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator", humanActorId: "ops.lead.1" });
+    first.approvals.decide({ id: rejected.approval.id, ...humanDecision({ approved: false, actorId: "operator" }) });
     const failed = first.schedule({ title: "fail", assigneeId: "pusat", ownerId: "pusat", kind: "THINK" });
     first.queue.failClosed(failed.task.id, { reason: "TEST_FAILED" });
     const before = {
@@ -677,7 +712,7 @@ describe("Pusat group D recovery and durable memory policy", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
+    first.approvals.decide({ id: rejected.approval.id, ...humanDecision({ approved: false }) });
     first.close();
     const second = createOrchestrator({ dbPath });
     expect(second.queue.get(rejected.task.id).state).toBe("REJECTED");
@@ -881,7 +916,7 @@ describe("Pusat group D recovery chain and shared memory", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "human", humanActorId: "ops.lead.1" });
+    first.approvals.decide({ id: rejected.approval.id, ...humanDecision({ approved: false }) });
     first.close();
     const second = createOrchestrator({ dbPath });
     expect(second.queue.get(waiting.task.id).state).toBe("BLOCKED_APPROVAL");
@@ -1035,7 +1070,7 @@ describe("Pusat group D recovery chain and shared memory", () => {
       kind: "PRICE_CALCULATE",
       needsApproval: true,
     });
-    first.approvals.decide({ id: rejected.approval.id, approved: false, actorId: "operator", humanActorId: "ops.lead.1" });
+    first.approvals.decide({ id: rejected.approval.id, ...humanDecision({ approved: false, actorId: "operator" }) });
     first.close();
     expireRunning(dbPath, running.task.id);
     const second = createOrchestrator({ dbPath });

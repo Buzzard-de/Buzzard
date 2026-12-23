@@ -183,6 +183,17 @@ export default function AdminControlCenter() {
     setSearchResults(results);
   }
 
+  async function handleDecide(id: string, decision: "approve" | "reject") {
+    setError(null);
+    try {
+      await decideApproval(id, decision);
+      await reload();
+    } catch (e) {
+      const code = e instanceof Error ? e.message : "admin.requestFailed";
+      setError(`Yetkilendirme başarısız: ${code}`);
+    }
+  }
+
   async function handleCategoryStatus(categoryId: string, newStatus: string) {
     await updateCategoryVisibility(categoryId, newStatus);
     await reload();
@@ -356,8 +367,8 @@ export default function AdminControlCenter() {
                   <p>{a.aiRecommendation}</p>
                 </div>
                 <div className="cc-actions">
-                  <button type="button" className="shop-btn-primary" onClick={() => decideApproval(a.id, "approve").then(reload)}>Onayla</button>
-                  <button type="button" className="shop-btn-secondary" onClick={() => decideApproval(a.id, "reject").then(reload)}>Reddet</button>
+                  <button type="button" className="shop-btn-primary" onClick={() => handleDecide(a.id, "approve")}>Onayla</button>
+                  <button type="button" className="shop-btn-secondary" onClick={() => handleDecide(a.id, "reject")}>Reddet</button>
                 </div>
               </li>
             ))}

@@ -188,21 +188,102 @@ module.exports = {
       res.status(201).json({ success: true, approval });
     });
 
+    app.post("/api/admin/approvals/g08-session", (req, res) => {
+      if (!attachAdmin(req, res)) return;
+      if (!requirePerm(req, res, "ai.execute")) return;
+      try {
+        const { isAiIdentity } = require("../lib/identity/canonicalRegistry");
+        const sessionApproval = require("../lib/pusat/sessionApproval");
+        const userId = String(req.adminUser.email || "").trim();
+        const roleRaw = String(req.adminUser.role || "").trim().toLowerCase();
+        if (!userId) {
+          return res.status(401).json({
+            success: false,
+            errorKey: "NEEDS HUMAN APPROVAL",
+            live: false,
+          });
+        }
+        if (isAiIdentity(userId) || isAiIdentity(roleRaw) || roleRaw === "ai_agent") {
+          return res.status(403).json({
+            success: false,
+            errorKey: "AI_SELF_APPROVAL_DENIED",
+            live: false,
+          });
+        }
+        const role =
+          roleRaw === "super_admin" || roleRaw === "administrator"
+            ? "administrator"
+            : ["human", "operator", "admin"].includes(roleRaw)
+              ? roleRaw
+              : "admin";
+        const issued = sessionApproval.issueLocalDryRunSession({ userId, role });
+        if (!issued || issued.ok !== true || !issued.sessionId) {
+          return res.status(403).json({
+            success: false,
+            errorKey: (issued && issued.code) || "G08_SESSION_CONTRACT_REQUIRED",
+            live: false,
+          });
+        }
+        return res.json({
+          success: true,
+          sessionId: issued.sessionId,
+          live: false,
+          dryRun: true,
+        });
+      } catch (error) {
+        return res.status(401).json({
+          success: false,
+          errorKey: "G08_SESSION_CONTRACT_REQUIRED",
+          live: false,
+        });
+      }
+    });
+
     app.post("/api/admin/approvals/:id/decide", (req, res) => {
       if (!attachAdmin(req, res)) return;
       if (!requirePerm(req, res, "ai.execute")) return;
       const decision = req.body?.decision === "approve" ? "approve" : "reject";
-      const approval = controlCenter.decideApproval(req.params.id, decision, req.adminUser.email);
-      if (!approval) return res.status(404).json({ success: false, errorKey: "approval.notFound" });
-      logAuditFromRequest(req, {
-        action: `approval.${decision}`,
-        entityType: "approval",
-        entityId: req.params.id,
-      });
-      if (decision === "approve" && approval?.taskId) {
-        resumeAfterApproval(approval.taskId);
+      const body = req.body || {};
+      const session =
+        body.session !== undefined
+          ? body.session
+          : body.sessionId
+            ? { sessionId: body.sessionId }
+            : null;
+      try {
+        const approval = controlCenter.decideApproval(req.params.id, decision, req.adminUser.email, {
+          session,
+          actorType: body.actorType,
+          actorId: body.actorId,
+          humanActorId: body.humanActorId,
+          requestedBy: body.requestedBy,
+          skipSecurity: body.skipSecurity,
+          securitySkipped: body.securitySkipped,
+          bypassSecurity: body.bypassSecurity,
+        });
+        if (!approval) return res.status(404).json({ success: false, errorKey: "approval.notFound" });
+        logAuditFromRequest(req, {
+          action: `approval.${decision}`,
+          entityType: "approval",
+          entityId: req.params.id,
+        });
+        if (decision === "approve" && approval?.taskId) {
+          resumeAfterApproval(approval.taskId);
+        }
+        res.json({ success: true, approval, live: false });
+      } catch (error) {
+        const code = error && error.code ? error.code : "APPROVAL_DECIDE_FAILED";
+        const status =
+          code === "AI_SELF_APPROVAL_DENIED" || code === "SECURITY_CHECK_SKIPPED" || code === "PERMISSION_DENIED"
+            ? 403
+            : 401;
+        res.status(status).json({
+          success: false,
+          errorKey: code,
+          message: error.message,
+          live: false,
+        });
       }
-      res.json({ success: true, approval });
     });
 
     app.get("/api/admin/control-center/escalations", (req, res) => {

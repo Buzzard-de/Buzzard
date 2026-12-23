@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -14,7 +14,12 @@ const { dispatch } = require("../lib/buzzardNative/core/specialistDispatch.js");
 const { buyStock } = require("../lib/buzzardNative/core/specialists/stockEngine.js");
 const { check } = require("../lib/buzzardNative/core/permissionEngine.js");
 const { isSalesEnabled } = require("../lib/salesMode.js");
+const { issueLocalDryRunSession } = require("../lib/pusat/sessionApproval.js");
+const { resetSessionStore, closeSessionStore } = require("../lib/pusat/sessionStore.js");
 const esat = require("../lib/security/esatBey.js");
+
+process.env.BUZZARD_SALES_ENABLED = "0";
+process.env.STOCK_BUY = "BLOCKED";
 
 const MAIN_DB = path.resolve("server/data/buzzard.db");
 const dirs = [];
@@ -31,9 +36,28 @@ function openOrch(prefix) {
   return { dir, dbPath: path.join(dir, "orch.sqlite"), orch: createOrchestrator({ dbPath: path.join(dir, "orch.sqlite") }) };
 }
 
+function prepareSessionStore(prefix = "e-g08-") {
+  const dir = tempDir(prefix);
+  process.env.BUZZARD_G08_SESSION_STORE = path.join(dir, "g08-sessions.sqlite");
+  resetSessionStore(process.env.BUZZARD_G08_SESSION_STORE);
+  return dir;
+}
+
+function issueHumanSession(userId = "ops.lead.1") {
+  prepareSessionStore();
+  const issued = issueLocalDryRunSession({ userId, role: "human" });
+  expect(issued.ok).toBe(true);
+  expect(issued.live).toBe(false);
+  return { sessionId: issued.sessionId };
+}
+
 function mainDbSnapshot() {
+  if (!existsSync(MAIN_DB)) {
+    return { missing: true, path: MAIN_DB };
+  }
   const stat = statSync(MAIN_DB);
   return {
+    missing: false,
     size: stat.size,
     mtimeMs: stat.mtimeMs,
     hash: createHash("sha256").update(readFileSync(MAIN_DB)).digest("hex"),
@@ -42,6 +66,7 @@ function mainDbSnapshot() {
 
 afterEach(() => {
   esat.resetEsat();
+  closeSessionStore();
   if (previousEsat === undefined) delete process.env.ESAT_EVENT_DB_PATH;
   else process.env.ESAT_EVENT_DB_PATH = previousEsat;
   while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true });
@@ -260,7 +285,14 @@ describe("Pusat central integrations E1 E2 E3", () => {
       needsApproval: true,
       input: { humanApproved: true },
     });
-    const approved = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    const nameOnly = orch.approvals.decide({ id: queued.approval.id, approved: true, actorId: "human", humanActorId: "ops.lead.1" });
+    expect(nameOnly.ok).toBe(false);
+    const approved = orch.approvals.decide({
+      id: queued.approval.id,
+      approved: true,
+      actorId: "human",
+      session: issueHumanSession(),
+    });
     expect(approved.ok).toBe(true);
     const ran = orch.tick({ limit: 1 });
     expect(buyStock().code).toBe("BLOCKED");

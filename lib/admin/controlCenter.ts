@@ -9,6 +9,7 @@ import type {
 } from "./controlCenterTypes";
 
 const TOKEN_KEY = "buzzard_admin_token";
+const G08_SESSION_KEY = "buzzard_g08_session";
 
 function apiBase(): string {
   return (process.env.NEXT_PUBLIC_BUZZARD_API_URL || "").replace(/\/$/, "");
@@ -103,12 +104,34 @@ export async function fetchApprovals(status = "PENDING"): Promise<Approval[]> {
   return data.approvals;
 }
 
+async function ensureG08SessionId(): Promise<string> {
+  const existing = typeof window !== "undefined" ? sessionStorage.getItem(G08_SESSION_KEY) : null;
+  if (existing) return existing;
+  const data = await request<{ success: boolean; sessionId?: string; live?: boolean }>(
+    "/api/admin/approvals/g08-session",
+    {
+      method: "POST",
+      body: JSON.stringify({}),
+    }
+  );
+  const sessionId = String(data.sessionId || "").trim();
+  if (!sessionId) throw new Error("G08_SESSION_REQUIRED");
+  if (typeof window !== "undefined") sessionStorage.setItem(G08_SESSION_KEY, sessionId);
+  return sessionId;
+}
+
 export async function decideApproval(id: string, decision: "approve" | "reject"): Promise<Approval> {
-  const data = await request<{ success: boolean; approval: Approval }>(`/api/admin/approvals/${id}/decide`, {
-    method: "POST",
-    body: JSON.stringify({ decision }),
-  });
-  return data.approval;
+  const sessionId = await ensureG08SessionId();
+  try {
+    const data = await request<{ success: boolean; approval: Approval }>(`/api/admin/approvals/${id}/decide`, {
+      method: "POST",
+      body: JSON.stringify({ decision, session: { sessionId } }),
+    });
+    return data.approval;
+  } catch (error) {
+    if (typeof window !== "undefined") sessionStorage.removeItem(G08_SESSION_KEY);
+    throw error;
+  }
 }
 
 export async function fetchIntegrations(refresh = false): Promise<Integration[]> {

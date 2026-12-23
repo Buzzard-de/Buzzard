@@ -8,7 +8,6 @@ const path = require("path");
 const { createOrchestrator } = require("./orchestrator");
 const { createCommunicationBus } = require("./communication");
 const { assertTempDurablePath } = require("./isolation");
-const { verifyHumanApprover } = require("./approvalIdentity");
 const { pusatOk, pusatFail } = require("./result");
 const { isSalesEnabled } = require("../salesMode");
 
@@ -135,21 +134,47 @@ function createLocalCompletion({ dbPath } = {}) {
   }
 
   function decideApproval(input = {}) {
+    if (input.skipSecurity === true || input.securitySkipped === true || input.bypassSecurity === true) {
+      return pusatFail("SECURITY_CHECK_SKIPPED", "SECURITY_CHECK_SKIPPED", {
+        pending: true,
+        approvalId: input.id,
+      });
+    }
+    let verifySessionApprover;
+    try {
+      require("./sessionStore");
+      ({ verifySessionApprover } = require("./sessionApproval"));
+    } catch {
+      return pusatFail("SESSION_NOT_VERIFIED", "SESSION_GATE_UNAVAILABLE", {
+        pending: true,
+        approvalId: input.id,
+        reason: "SESSION_GATE_UNAVAILABLE",
+      });
+    }
+    if (typeof verifySessionApprover !== "function") {
+      return pusatFail("SESSION_NOT_VERIFIED", "SESSION_GATE_UNAVAILABLE", {
+        pending: true,
+        approvalId: input.id,
+        reason: "SESSION_GATE_UNAVAILABLE",
+      });
+    }
     let preview = null;
     try {
       preview = orch.approvals.list().find((entry) => entry.id === input.id) || null;
     } catch (error) {
       return pusatFail("APPROVAL_DB_BLOCKED", error && error.message ? error.message : "APPROVAL_UNAVAILABLE");
     }
-    const verified = verifyHumanApprover({
+    const verified = verifySessionApprover({
+      session: input.session,
       actorId: input.actorId,
       humanActorId: input.humanActorId,
       requestedBy: preview?.requested_by || input.requestedBy,
     });
     if (!verified.ok) {
-      return pusatFail(verified.code || "HUMAN_IDENTITY_REQUIRED", verified.code || "HUMAN_IDENTITY_REQUIRED", {
+      return pusatFail(verified.code || "SESSION_NOT_VERIFIED", verified.code || "SESSION_NOT_VERIFIED", {
         pending: true,
         approvalId: input.id,
+        reason: verified.reason || verified.code,
       });
     }
     const decided = orch.approvals.decide({
@@ -157,6 +182,10 @@ function createLocalCompletion({ dbPath } = {}) {
       approved: Boolean(input.approved),
       actorId: verified.actorId,
       humanActorId: verified.humanActorId,
+      session: { sessionId: verified.sessionId },
+      skipSecurity: input.skipSecurity,
+      securitySkipped: input.securitySkipped,
+      bypassSecurity: input.bypassSecurity,
     });
     if (!decided.ok) return wrap(decided, decided.code || "APPROVAL_DENIED");
     return pusatOk(decided, input.approved ? "APPROVED" : "REJECTED");

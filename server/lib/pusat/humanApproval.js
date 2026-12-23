@@ -151,19 +151,50 @@ function createApprovalCenter({ dbPath } = {}) {
     });
   }
 
-  function decide({ id, approved, actorId, humanActorId }) {
-    const { verifyHumanApprover } = require("./approvalIdentity");
+  function decide({
+    id,
+    approved,
+    actorId,
+    humanActorId,
+    session,
+    skipSecurity,
+    securitySkipped,
+    bypassSecurity,
+  } = {}) {
+    if (skipSecurity === true || securitySkipped === true || bypassSecurity === true) {
+      return { ok: false, code: "SECURITY_CHECK_SKIPPED" };
+    }
+    let verifySessionApprover;
+    try {
+      require("./sessionStore");
+      ({ verifySessionApprover } = require("./sessionApproval"));
+    } catch {
+      return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+    }
+    if (typeof verifySessionApprover !== "function") {
+      return { ok: false, code: "SESSION_NOT_VERIFIED", reason: "SESSION_GATE_UNAVAILABLE" };
+    }
+    if (isAiActor(actorId) || isAiActor(humanActorId)) {
+      return { ok: false, code: "AI_SELF_APPROVAL_DENIED" };
+    }
     const pendingItem = queue.getApproval(id);
-    const verified = verifyHumanApprover({
+    const verified = verifySessionApprover({
+      session,
       actorId,
       humanActorId,
       requestedBy: pendingItem?.requested_by,
     });
     if (!verified.ok) return verified;
-    if (isAiActor(verified.humanActorId)) {
+    if (isAiActor(verified.humanActorId) || isAiActor(verified.actorId)) {
       return { ok: false, code: "AI_SELF_APPROVAL_DENIED" };
     }
-    return queue.decideApproval({ id, approved, actorId, humanActorId });
+    return queue.decideApproval({
+      id,
+      approved,
+      actorId: verified.actorId,
+      humanActorId: verified.humanActorId,
+      session: { sessionId: verified.sessionId },
+    });
   }
 
   function pending() {

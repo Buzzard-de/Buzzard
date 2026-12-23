@@ -410,22 +410,75 @@ function listApprovals(status) {
   return db.prepare(sql).all(...params).map((row) => getApproval(row.id));
 }
 
+function denyApproval(code, message) {
+  const error = new Error(message || code);
+  error.code = code;
+  throw error;
+}
+
+function loadVerifySessionApprover() {
+  try {
+    const contract = require("./pusat/sessionApproval");
+    if (!contract || typeof contract.verifySessionApprover !== "function") {
+      denyApproval("G08_SESSION_CONTRACT_REQUIRED", "G08 session contract unavailable");
+    }
+    return contract.verifySessionApprover;
+  } catch (error) {
+    if (error && error.code === "G08_SESSION_CONTRACT_REQUIRED") throw error;
+    denyApproval("G08_SESSION_CONTRACT_REQUIRED", "G08 session contract unavailable");
+  }
+}
+
+function sessionFromApprovalOptions(options = {}) {
+  if (options.session !== undefined) return options.session;
+  if (options.sessionId || options.token || options.sid) {
+    return {
+      sessionId: options.sessionId,
+      token: options.token,
+      sid: options.sid,
+      userId: options.userId,
+    };
+  }
+  return undefined;
+}
+
 function decideApproval(id, decision, decidedBy, options = {}) {
   const actorType = options.actorType || "human";
-  if (isAiActor(actorType)) {
-    const error = new Error("AI cannot approve");
-    error.code = "AI_SELF_APPROVAL_DENIED";
-    throw error;
+  if (
+    isAiActor(actorType) ||
+    isAiActor(decidedBy) ||
+    isAiActor(options.actorId) ||
+    isAiActor(options.humanActorId)
+  ) {
+    denyApproval("AI_SELF_APPROVAL_DENIED", "AI cannot approve");
   }
-  if (!decidedBy) {
-    const error = new Error("Human approver required");
-    error.code = "HUMAN_APPROVER_REQUIRED";
-    throw error;
+  if (options.skipSecurity === true || options.securitySkipped === true || options.bypassSecurity === true) {
+    denyApproval("SECURITY_CHECK_SKIPPED", "Security check cannot be skipped");
   }
+
+  const verifySessionApprover = loadVerifySessionApprover();
+  const verified = verifySessionApprover({
+    session: sessionFromApprovalOptions(options),
+    actorId: options.actorId || actorType,
+    humanActorId: options.humanActorId,
+    requestedBy: options.requestedBy,
+  });
+  if (!verified || verified.ok !== true) {
+    denyApproval(
+      (verified && verified.code) || "NEEDS HUMAN APPROVAL",
+      (verified && (verified.label || verified.reason || verified.code)) || "G08 session required"
+    );
+  }
+
+  const sessionUser = String(verified.humanActorId || "").trim();
+  if (!sessionUser) {
+    denyApproval("HUMAN_APPROVER_REQUIRED", "G08 session user required");
+  }
+
   const status = decision === "approve" ? "APPROVED" : "REJECTED";
   db.prepare(`
     UPDATE core_approvals SET status = ?, decided_by = ?, decided_at = CURRENT_TIMESTAMP WHERE id = ?
-  `).run(status, decidedBy, id);
+  `).run(status, sessionUser, id);
 
   const approval = getApproval(id);
   if (approval?.taskId) {
@@ -438,13 +491,20 @@ function decideApproval(id, decision, decidedBy, options = {}) {
   recordSystemEvent({
     eventType: `approval.${decision}`,
     actorType: "admin",
-    actorId: decidedBy,
+    actorId: sessionUser,
     resourceType: "approval",
     resourceId: id,
     summary: `Approval ${status.toLowerCase()}`,
   });
 
-  return approval;
+  if (!approval) return approval;
+  return {
+    ...approval,
+    decidedBy: sessionUser,
+    sessionId: verified.sessionId,
+    live: false,
+    dryRun: true,
+  };
 }
 
 function createEscalation({ sourceType, sourceId, title, message, riskLevel, metadata }) {

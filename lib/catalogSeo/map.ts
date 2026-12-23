@@ -1,5 +1,6 @@
 import type { CatalogProduct } from "./types";
 import type { PublicProduct, StockStatus } from "@/lib/products/types";
+import { getMarketTaxRate } from "@/lib/market/tax";
 
 function stockStatus(stock: number): StockStatus {
   if (stock <= 0) return "out_of_stock";
@@ -32,7 +33,10 @@ export function mapCatalogProductToPublic(product: CatalogProduct): PublicProduc
     },
     variants: [],
     price: product.price_eur,
-    vatRate: 19,
+    vatRate: (() => {
+      const rate = getMarketTaxRate("DE");
+      return rate == null ? 0 : Math.round(rate * 1000) / 10;
+    })(),
     stock: product.stock,
     stockStatus: stockStatus(product.stock),
     shipping: {
@@ -47,7 +51,7 @@ export function mapCatalogProductToPublic(product: CatalogProduct): PublicProduc
       title: product.seo_title || product.name,
       description: product.seo_description || product.description || product.name,
     },
-    buyNowEnabled: true,
+    buyNowEnabled: false,
     url: `/produkt/${slug}/`,
   };
 }

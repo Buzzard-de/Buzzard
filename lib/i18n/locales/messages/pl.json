@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Darmowa dostawa od €79",
-    "returns": "Zwrot do 30 dni",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4.8/5",
     "catalogPreview": "Tryb katalogu — doradztwo i kontakt dostępne o każdej porze",
     "catalogCategories": "{count} kategorii · katalog online",
@@ -48,9 +48,9 @@
     "discoverNow": "Odkryj teraz",
     "view": "Zobacz",
     "popularProducts": "Popularne produkty",
-    "fastDelivery": "Szybka dostawa",
-    "freeShipping": "Darmowa dostawa",
-    "securePayment": "Bezpieczna płatność",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Pokaż wszystko →",
     "subcategories": "Podkategorie",
     "popularCategories": "Popularne kategorie",
@@ -120,9 +120,9 @@
     "reach": "WSPARCIE JEST DOSTĘPNE",
     "advice": "KONTAKT I DORADZTWO",
     "brands": "NAJLEPSZE MARKI",
-    "delivery": "SZYBKA DOSTAWA",
-    "shipping": "DARMOWA DOSTAWA",
-    "payment": "BEZPIECZNA PŁATNOŚĆ",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "OBSŁUGA KLIENTA",
     "email": "E-MAIL",
     "help": "POMOC I PYTANIA",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Sklep internetowy | Kupuj produkty",
-    "siteDescription": "Buzzard – Ponad 1 000 000 produktów: tekstylia, kosmetyki, środki czystości, artykuły szkolne i inne. Darmowa dostawa od €79.",
+    "siteDescription": "Buzzard – Ponad 1 000 000 produktów: tekstylia, kosmetyki, środki czystości, artykuły szkolne i inne. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Sklep internetowy",
-    "ogDescription": "Ponad 1 000 000 produktów. Darmowa dostawa od €79, doręczenie w 1–3 dni robocze."
+    "ogDescription": "Ponad 1 000 000 produktów. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produkty",
@@ -525,7 +525,7 @@
     "boughtTogether": "Często kupowane razem",
     "wishlistAdd": "♡ Lista życzeń",
     "wishlistIn": "♥ Na liście życzeń",
-    "trustCheckout": "Zwrot do 14 dni · Bezpieczna płatność",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Dostawa: {amount}",
     "metaMissing": "Nie znaleziono produktu",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Poświęć chwilę na wypełnienie formularza i spróbuj ponownie.",
     "errorApi": "Formularz kontaktowy jest chwilowo niedostępny. Napisz do nas bezpośrednio.",
     "errorServer": "Wysyłanie nie powiodło się. Spróbuj ponownie albo napisz do nas bezpośrednio.",
+    "errorInquiry": "Zapytanie o produkt jest niekompletne. Otwórz zapytanie ponownie z koszyka.",
     "altEmail": "Albo napisz do nas bezpośrednio:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Czy mogę już zamawiać?",
     "orderA": "Kasa online nie jest jeszcze włączona. Możesz oglądać produkty i kategorie, dodawać pozycje do koszyka i wysłać nam zapytanie. Ceny i kasa otworzą się przy starcie sprzedaży.",
     "priceQ": "Gdzie zobaczę ceny?",
-    "priceA": "Ceny sprzedaży pojawią się na stronie przy starcie sprzedaży. Do tego czasu odpowiadamy na pytania o cenę przez formularz albo telefon.",
-    "accountQ": "Czy konto i serwer działają?",
-    "accountA": "Tak. Nasz serwer jest online. Konto klienta, panel administracyjny i API są dostępne. Opinie o produktach i pełna kasa otworzą się po włączeniu sprzedaży.",
+    "priceA": "Ceny sprzedaży pojawią się na stronie przy starcie sprzedaży. Do tego czasu odpowiadamy na pytania o cenę przez formularz.",
+    "accountQ": "Co mogę zrobić w trybie katalogu?",
+    "accountA": "Buzzard działa obecnie w trybie katalogu. Możesz przeglądać produkty i kategorie oraz odkładać artykuły do zapytania o produkt. Zakup online i płatności nie są jeszcze udostępnione. Gdy wszystkie warunki zostaną spełnione, poinformujemy o rozpoczęciu sprzedaży.",
     "supportQ": "Jak skontaktować się z pomocą?",
     "supportForm": "Użyj formularza na tej stronie albo informacji prawnych.",
-    "supportReply": "Zwykle odpowiadamy w ciągu 1–2 dni roboczych.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kiedy ruszy sprzedaż online?",
     "startA": "Gdy asortyment, operator płatności i proces dostawy będą gotowe. Do tego czasu aktualizujemy stronę i biuletyn.",
     "more": "Więcej informacji",

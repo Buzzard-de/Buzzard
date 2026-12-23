@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, LOCALE_LABELS, SUPPORTED_LOCALES } from "@/lib/i18n/context";
+import { localizePath, stripLocalePrefix } from "@/lib/i18n/routing";
 import type { BuzzardLocale } from "@/lib/i18n/types";
 
 export default function LanguageSelector() {
   const { locale, setLocale, t } = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
@@ -15,7 +19,14 @@ export default function LanguageSelector() {
       <select
         value={locale}
         data-hydrated={hydrated ? "1" : "0"}
-        onChange={(e) => setLocale(e.target.value as BuzzardLocale, true)}
+        onChange={(e) => {
+          const next = e.target.value as BuzzardLocale;
+          setLocale(next, true);
+          const current = stripLocalePrefix(pathname || "/");
+          const search = typeof window !== "undefined" ? window.location.search : "";
+          const hash = typeof window !== "undefined" ? window.location.hash : "";
+          router.push(`${localizePath(current.path, next)}${search}${hash}`);
+        }}
         aria-label={t("language.label")}
       >
         {SUPPORTED_LOCALES.map((code) => (

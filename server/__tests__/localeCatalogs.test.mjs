@@ -24,12 +24,12 @@ function placeholders(value) {
   return [...String(value).matchAll(/\{[a-zA-Z0-9_]+\}/g)].map((match) => match[0]).sort().join(",");
 }
 
-describe("30 UI language catalogs", () => {
+describe("33 UI language catalogs", () => {
   const english = leafMap(catalogs.en);
 
-  it("covers exactly 30 languages and keeps Arabic as the only RTL locale", () => {
-    expect(SUPPORTED_LOCALES).toHaveLength(30);
-    expect(new Set(SUPPORTED_LOCALES).size).toBe(30);
+  it("covers exactly 33 languages and keeps Arabic as the only RTL locale", () => {
+    expect(SUPPORTED_LOCALES).toHaveLength(33);
+    expect(new Set(SUPPORTED_LOCALES).size).toBe(33);
     expect(RTL_LOCALES).toEqual(["ar"]);
     expect(Object.keys(catalogs).sort()).toEqual([...SUPPORTED_LOCALES].sort());
   });

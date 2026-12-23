@@ -20,11 +20,13 @@ test.describe("Part 10 — Customer journey (commerce dry-run)", () => {
   });
 
   test("product → cart → checkout → READINESS_TEST success", async ({ page }) => {
-    await page.goto("/produkt/bremsscheibe-vorderachse-280mm/", { waitUntil: "domcontentloaded" });
+    await page.goto("/produkt/bremsscheibe-vorderachse-280mm/", { waitUntil: "networkidle" });
     const add = page.getByRole("button", { name: /add to cart|in den warenkorb|sepete ekle/i });
     await expect(add).toBeVisible({ timeout: 20_000 });
     await add.click();
-    await expect(add).toContainText(/in cart|im warenkorb|sepette|✓/i, { timeout: 10_000 });
+    await expect
+      .poll(async () => page.evaluate(() => localStorage.getItem("buzzard_cart") || ""), { timeout: 10_000 })
+      .toContain("BUZ-AUTO-000002");
 
     await page.goto("/warenkorb/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("body")).toContainText(/Bremsscheibe|Brake Disc|BUZ-AUTO-000002/i, {

@@ -103,8 +103,8 @@ function interpolate(template, vars) {
 }
 
 const UI_LOCALES = new Set([
-  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "hr", "hu", "it",
-  "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
+  "de", "en", "tr", "ar", "bg", "bs", "cs", "da", "el", "es", "et", "fi", "fr", "ga", "hr", "hu", "it",
+  "lb", "lt", "lv", "mk", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sr", "sv", "uk",
 ]);
 const extraNotifications = require("./notification-locale-templates.json");
 

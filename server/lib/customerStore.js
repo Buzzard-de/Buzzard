@@ -127,10 +127,23 @@ function updatePasswordHash(customerId, newPassword) {
 function exportCustomerData(customerId) {
   const customer = findById(customerId);
   if (!customer) return null;
-  const { password_hash, ...safe } = customer;
+  const secretKey = /password|passwd|token|secret|hash|authorization|cookie|session/i;
+  const redact = (value) => {
+    if (Array.isArray(value)) return value.map((item) => redact(item));
+    if (!value || typeof value !== "object") return value;
+    const next = {};
+    for (const [key, nested] of Object.entries(value)) {
+      if (secretKey.test(key)) continue;
+      next[key] = redact(nested);
+    }
+    return next;
+  };
   return {
     exportedAt: new Date().toISOString(),
-    customer: safe,
+    customer: redact(customer),
+    secretsRedacted: true,
+    retentionPolicy: "UNKNOWN",
+    country: customer.country || "UNKNOWN",
   };
 }
 

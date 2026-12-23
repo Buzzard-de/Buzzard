@@ -16,10 +16,10 @@ const RESPONSES = {
     ar: "مرحبًا! أنا مساعد Buzzard الذكي. يمكنني المساعدة في المنتجات والطلبات والشحن والإرجاع.",
   },
   escalation: {
-    de: "Dazu kann ich leider keine sichere Antwort geben. Bitte kontaktieren Sie unseren Kundenservice unter service@buzzard24.de oder nutzen Sie das Kontaktformular.",
-    en: "I cannot safely answer that. Please contact our support team at service@buzzard24.de or use the contact form.",
-    tr: "Buna güvenli bir yanıt veremiyorum. Lütfen service@buzzard24.de adresinden destek ekibimizle iletişime geçin.",
-    ar: "لا يمكنني الإجابة بأمان على ذلك. يرجى التواصل مع الدعم على service@buzzard24.de.",
+    de: "Dazu kann ich leider keine sichere Antwort geben. Bitte kontaktieren Sie unseren Kundenservice unter info@buzzard24.de oder nutzen Sie das Kontaktformular.",
+    en: "I cannot safely answer that. Please contact our support team at info@buzzard24.de or use the contact form.",
+    tr: "Buna güvenli bir yanıt veremiyorum. Lütfen info@buzzard24.de adresinden destek ekibimizle iletişime geçin.",
+    ar: "لا يمكنني الإجابة بأمان على ذلك. يرجى التواصل مع الدعم على info@buzzard24.de.",
   },
   orderNotFound: {
     de: "Ich konnte keine Bestellung mit diesen Angaben finden. Bitte prüfen Sie Bestellnummer und E-Mail.",

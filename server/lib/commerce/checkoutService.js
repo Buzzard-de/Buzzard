@@ -166,6 +166,7 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
     country: shippingAddr.country || "DE",
     subtotal: stock.cart.discountedSubtotal ?? stock.cart.subtotal,
     itemCount: stock.cart.itemCount,
+    items: stock.cart.items,
   });
 
   const tax = taxProvider.calculateTax({
@@ -177,17 +178,32 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
     return { error: tax.code, status: 400 };
   }
 
+  const { evaluateOrderCheckpoint } = require("../compliance/complianceControl");
+  const sanctions = evaluateOrderCheckpoint({
+    country: shippingAddr.country,
+    customerId: checkout.customerId || ctx.customerId,
+    product: (stock.cart.items || []).map((item) => item.sku || item.productId).join(",") || "checkout",
+    endUser: checkout.customerId || ctx.customerId || "UNKNOWN",
+  });
+
+  const shippingBlocked = shipping.blocked === true || shipping.price == null;
   const totals = computeOrderTotals({
     items: stock.cart.items,
-    shipping: shipping.price,
+    shipping: shippingBlocked ? 0 : shipping.price,
     taxRate: tax.rate,
     discount: stock.cart.discount || 0,
-    currency: stock.cart.cart.currency,
+    currency: tax.currency || stock.cart.cart.currency,
     country: shippingAddr.country || "DE",
     vatRateVerified: tax.vatRateVerified === true,
     rateStatus: tax.rateStatus,
     taxChargeable: tax.chargeable === true,
   });
+  if (shippingBlocked) {
+    totals.shipping = null;
+    totals.total = null;
+    totals.payable = null;
+    totals.shippingBlocked = true;
+  }
 
   const risk = assessCheckoutRisk({
     items: stock.cart.items,
@@ -209,8 +225,19 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
   `).run(
     JSON.stringify(billing),
     JSON.stringify({ address: shippingAddr, method: shipping }),
-    JSON.stringify({ ...totals, shipping: shipping.price, tax: totals.chargeable ? tax.tax : null, risk }),
-    JSON.stringify({ validatedAt: new Date().toISOString() }),
+    JSON.stringify({
+      ...totals,
+      shipping: shippingBlocked ? null : shipping.price,
+      tax: totals.chargeable ? tax.tax : null,
+      risk,
+    }),
+    JSON.stringify({
+      validatedAt: new Date().toISOString(),
+      shippingBlocked,
+      sanctionsHold: true,
+      sanctionsClear: false,
+      sanctionsDecision: sanctions.decision,
+    }),
     checkoutId
   );
 
@@ -218,9 +245,22 @@ function validateCheckout(checkoutId, body = {}, ctx = {}) {
   return {
     checkoutId,
     state: CHECKOUT_STATE.READY,
-    totals: { ...totals, shipping: shipping.price, tax: tax.tax, couponCode: stock.cart.cart.couponCode },
+    totals: {
+      ...totals,
+      shipping: shippingBlocked ? null : shipping.price,
+      tax: tax.tax,
+      couponCode: stock.cart.cart.couponCode,
+    },
     shipping,
+    shippingBlocked,
     tax,
+    sanctions: {
+      decision: sanctions.decision,
+      clear: false,
+      hold: true,
+      liveLists: false,
+      checkSucceeded: false,
+    },
     risk,
     coupon: stock.cart.cart.couponCode
       ? { code: stock.cart.cart.couponCode, discount: stock.cart.discount }
@@ -238,6 +278,40 @@ function completeCheckout(checkoutId, body = {}, ctx = {}) {
     if (checkout.error) return checkout;
     if (checkout.state !== CHECKOUT_STATE.READY) {
       return { error: "checkout_not_ready", state: checkout.state, status: 409 };
+    }
+
+    const { evaluateOrderCheckpoint, assertCheckpointClear } = require("../compliance/complianceControl");
+    const sanctions = evaluateOrderCheckpoint({
+      country: checkout.shipping?.address?.country || checkout.metadata?.country,
+      customerId: checkout.customerId || ctx.customerId,
+      orderId: checkout.id,
+      product: "checkout-complete",
+      endUser: checkout.customerId || ctx.customerId || "UNKNOWN",
+    });
+    const sanctionsBlock = assertCheckpointClear(sanctions);
+    if (sanctionsBlock.blocked) {
+      transitionCheckout(checkoutId, CHECKOUT_STATE.BLOCKED);
+      return {
+        error: sanctionsBlock.code,
+        code: sanctionsBlock.code,
+        status: 403,
+        blocked: true,
+        sanctionsClear: false,
+        liveLists: false,
+        realOrderCreation: false,
+      };
+    }
+
+    if (checkout.metadata?.shippingBlocked || checkout.totals?.shippingBlocked || checkout.shipping?.method?.blocked) {
+      transitionCheckout(checkoutId, CHECKOUT_STATE.BLOCKED);
+      return {
+        error: "country_shipping_table_missing",
+        code: "country_shipping_table_missing",
+        status: 403,
+        blocked: true,
+        shipping: null,
+        deliveryPromise: false,
+      };
     }
 
     const orderBlock = assertCanCreateOrder({ orderType: checkout.orderType, req: ctx.req });

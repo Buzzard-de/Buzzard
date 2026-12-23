@@ -15,10 +15,25 @@ describe("demoProductGuard", () => {
     expect(isDemoOrTestProduct({ sku: "BUZ-AUTO-000001", title: "Premium Bremsscheibe Testprodukt" })).toBe(true);
   });
 
-  it("allows genuine automotive SKU", () => {
+  it("blocks catalog demo SKU BUZ-AUTO-000002 even without a Testprodukt title", () => {
     expect(isDemoOrTestProduct({ sku: "BUZ-AUTO-000002", title: "Bremsscheibe Vorderachse 280mm", brand: "ATE" })).toBe(
-      false
+      true
     );
+  });
+
+  it("blocks SUP-DEMO-001 supplier products", () => {
+    expect(
+      isDemoOrTestProduct({
+        sku: "REAL-LOOKING-001",
+        title: "Bremsscheibe",
+        brand: "ATE",
+        supplier_id: "SUP-DEMO-001",
+      })
+    ).toBe(true);
+  });
+
+  it("does not treat an unmarked supplier SKU as demo", () => {
+    expect(isDemoOrTestProduct({ sku: "NAP-CAK10690", title: "Katalysator", brand: "NAP" })).toBe(false);
   });
 });
 
@@ -58,8 +73,28 @@ describe("productCatalogMigration dry-run", () => {
 
   it("reports validation failures for invalid EAN checksums", () => {
     const migration = require("../lib/pim/productCatalogMigration.js");
-    const { summary } = migration.runDryRun({ sources: ["p1"] });
-    expect(summary.validationFailures).toBeGreaterThan(0);
+    const { summary, items } = migration.runDryRun({ sources: ["p1"] });
+    expect(items.every((item) => item.status === "SKIPPED_DEMO" || item.sku?.startsWith("BUZ-AUTO-"))).toBe(true);
+    expect(summary.imported || 0).toBe(0);
+
+    const pipeline = require("../lib/pim/productValidationPipeline.js");
+    const invalid = pipeline.runValidationPipeline(
+      {
+        supplier_sku: "P15-BAD-EAN",
+        name: "Bremsbelag Set Vorderachse",
+        ean_gtin: "4006633001234",
+        mpn: "P85073",
+        brand: "ATE",
+        supplier_category: "automotive/brakes",
+        buzzard_category: "cat-01",
+        supplier_price: { amount: 24.5, currency: "EUR" },
+        stock: 12,
+        images: ["https://cdn.test-supplier.example.de/p85073.jpg"],
+      },
+      { supplierCode: "REAL-WHOLESALER-001" }
+    );
+    expect(invalid.blockingReasons).toContain("GTIN_INVALID");
+    expect(invalid.sellable).toBe(false);
   });
 });
 

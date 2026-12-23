@@ -15,13 +15,25 @@ function mockProvider(
         return { success: false, provider: id, status: "failed", errorKey: "checkout.paymentFailed" };
       }
       return {
-        success: true,
+        success: false,
         provider: id,
-        status: "paid",
-        transactionId: `${id.toUpperCase()}-${request.orderNumber}`,
+        status: "failed",
+        errorKey: "checkout.paymentFailed",
       };
     },
   };
+}
+
+function blockedCollection(result: PaymentResult): PaymentResult {
+  if (result.status === "paid" || result.success === true) {
+    return {
+      success: false,
+      provider: result.provider,
+      status: "failed",
+      errorKey: "checkout.paymentFailed",
+    };
+  }
+  return result;
 }
 
 const providers: PaymentProvider[] = [
@@ -52,7 +64,15 @@ export async function processPayment(
       errorKey: "checkout.errorPayment",
     };
   }
-  return provider.process(request);
+  if (!request.currency || request.currency === "UNKNOWN") {
+    return {
+      success: false,
+      provider: providerId,
+      status: "failed",
+      errorKey: "checkout.paymentFailed",
+    };
+  }
+  return blockedCollection(await provider.process(request));
 }
 
 export type { PaymentProvider, PaymentProviderId, PaymentRequest, PaymentResult };

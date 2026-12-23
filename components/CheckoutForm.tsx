@@ -27,7 +27,7 @@ import type { PaymentProviderId } from "@/lib/payments/types";
 import { formatPrice } from "@/lib/products";
 import CatalogInquiryPanel from "@/components/shop/CatalogInquiryPanel";
 import CommerceDryRunBanner from "@/components/shop/CommerceDryRunBanner";
-import { getFreeShippingThreshold } from "@/lib/checkout/shipping";
+import { getFreeShippingThreshold, quoteShippingCostForLines } from "@/lib/checkout/shipping";
 import { isCheckoutEnabled, shouldUseCommerceCore } from "@/lib/shop/mode";
 import { useLocale } from "@/lib/i18n/context";
 import { trackMarketingEvent } from "@/lib/marketing/events";
@@ -78,10 +78,10 @@ export default function CheckoutForm() {
   const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [serverQuote, setServerQuote] = useState<{
     subtotal: number;
-    shipping: number;
+    shipping: number | null;
     discount: number;
-    vatAmount: number;
-    total: number;
+    vatAmount: number | null;
+    total: number | null;
   } | null>(null);
   const [apiShippingMethods, setApiShippingMethods] = useState<CustomerShippingMethod[]>([]);
   const useCustomerCheckoutApi = shouldUseCustomerCheckoutApi();
@@ -281,11 +281,20 @@ export default function CheckoutForm() {
         }))
       ),
       shippingMethodId,
-      couponCode || undefined
+      couponCode || undefined,
+      shippingAddress.country || countryCode
     );
-  }, [items, shippingMethodId, couponCode]);
+  }, [items, shippingMethodId, couponCode, shippingAddress.country, countryCode]);
 
   const paymentProviders = listPaymentProviders();
+  const checkoutCountry = shippingAddress.country || countryCode;
+  const checkoutLines = cartLinesToInput(
+    items.map((item) => ({
+      productId: item.productId,
+      variantIds: item.variantIds,
+      qty: item.qty,
+    }))
+  );
   const shippingOptions =
     useCustomerCheckoutApi && apiShippingMethods.length > 0
       ? apiShippingMethods.map((method) => ({
@@ -295,22 +304,33 @@ export default function CheckoutForm() {
           baseCost: method.price,
           freeFrom: method.free_from,
         }))
-      : SHIPPING_METHODS.map((method) => ({
-          id: method.id,
-          labelKey: method.labelKey,
-          descriptionKey: method.descriptionKey,
-          baseCost: method.baseCost,
-          freeFrom: getFreeShippingThreshold(countryCode),
-        }));
+      : SHIPPING_METHODS.map((method) => {
+          const quoted = quoteShippingCostForLines(
+            Math.max(0, subtotal - (discount || 0)),
+            method.id,
+            checkoutCountry,
+            checkoutLines
+          );
+          return {
+            id: method.id,
+            labelKey: method.labelKey,
+            descriptionKey: method.descriptionKey,
+            baseCost: quoted.blocked || quoted.amount == null ? null : quoted.amount,
+            freeFrom: getFreeShippingThreshold(checkoutCountry),
+          };
+        });
 
   useEffect(() => {
     if (step === "review") {
-      trackMarketingEvent("begin_checkout", { value: total, currency: "EUR" });
+      trackMarketingEvent("begin_checkout", {
+        value: total ?? 0,
+        currency: quote?.currency || "UNKNOWN",
+      });
     }
     if (step === "payment") {
       trackMarketingEvent("add_payment_info", { payment_provider: paymentProvider });
     }
-  }, [step, total, paymentProvider]);
+  }, [step, total, paymentProvider, quote?.currency]);
 
   if (!isCheckoutEnabled()) {
     return (
@@ -601,14 +621,16 @@ export default function CheckoutForm() {
                       </strong>
                       <small>
                         {useCustomerCheckoutApi && apiShippingMethods.length > 0
-                          ? `${formatPrice(method.baseCost)} · ${deliveryDays}`
+                          ? `${method.baseCost == null ? "UNKNOWN" : formatPrice(method.baseCost)} · ${deliveryDays}`
                           : `${t(method.descriptionKey)} · ${deliveryDays}`}
                       </small>
                     </span>
                     <em>
-                      {displaySubtotal - displayDiscount >= method.freeFrom
-                        ? t("cart.shippingFree")
-                        : formatPrice(method.baseCost)}
+                      {method.baseCost == null
+                        ? "UNKNOWN"
+                        : method.freeFrom != null && displaySubtotal - displayDiscount >= method.freeFrom
+                          ? t("cart.shippingFree")
+                          : formatPrice(method.baseCost)}
                     </em>
                   </label>
                 ))}
@@ -687,7 +709,7 @@ export default function CheckoutForm() {
               </label>
               {errorKey && <p className="shop-modal-error">{t(errorKey)}</p>}
               <button type="submit" className="shop-btn-primary" disabled={loading}>
-                {loading ? t("checkout.placing") : `${t("checkout.placeOrder")} – ${formatPrice(displayTotal)}`}
+                {loading ? t("checkout.placing") : `${t("checkout.placeOrder")} – ${displayTotal == null ? "UNKNOWN" : formatPrice(displayTotal)}`}
               </button>
             </form>
           )}
@@ -734,15 +756,21 @@ export default function CheckoutForm() {
           )}
           <div className="cart-summary-row">
             <span>{t("cart.shipping")}</span>
-            <span>{displayShipping === 0 ? t("cart.shippingFree") : formatPrice(displayShipping)}</span>
+            <span>
+              {displayShipping == null
+                ? "UNKNOWN"
+                : displayShipping === 0
+                  ? t("cart.shippingFree")
+                  : formatPrice(displayShipping)}
+            </span>
           </div>
           <div className="cart-summary-row">
             <span>{t("cart.vat")}</span>
-            <span>{formatPrice(displayVat)}</span>
+            <span>{displayVat == null ? "UNKNOWN" : formatPrice(displayVat)}</span>
           </div>
           <div className="cart-summary-row cart-summary-total">
             <span>{t("cart.total")}</span>
-            <span>{formatPrice(displayTotal)}</span>
+            <span>{displayTotal == null ? "UNKNOWN" : formatPrice(displayTotal)}</span>
           </div>
         </aside>
       </div>

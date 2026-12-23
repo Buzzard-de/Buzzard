@@ -11,6 +11,7 @@ import type {
   PublicProduct,
   StockStatus,
 } from "./types";
+import { isDemoOrTestCatalogProduct } from "./demoGuard";
 
 const { products: rawProducts } = productCatalog;
 
@@ -49,7 +50,7 @@ export function toPublicProduct(product: BuzzardProduct): PublicProduct {
     stockStatus: product.stock_status ?? deriveStockStatus(product.stock),
     shipping: product.shipping,
     seo: product.seo,
-    buyNowEnabled: product.buy_now_enabled ?? false,
+    buyNowEnabled: isDemoOrTestCatalogProduct(product) ? false : (product.buy_now_enabled ?? false),
     url: productHref(product),
   };
 }

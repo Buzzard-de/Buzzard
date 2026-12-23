@@ -9,8 +9,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { translate } from "./translations";
-import { detectLocale, persistLocale, hasManualLocaleOverride } from "./detect";
+import { persistLocale, hasManualLocaleOverride, localeFromPrefix } from "./detect";
+import { stripLocalePrefix } from "./routing";
 import { setRuntimeLocale } from "./runtime";
 import { formatDate, formatDateTime, formatNumber, formatPrice, formatPercent } from "./format";
 import { isRtlLocale, LOCALE_LABELS, SUPPORTED_LOCALES, type BuzzardLocale } from "./types";
@@ -40,30 +42,46 @@ async function syncAccountLanguage(locale: BuzzardLocale) {
   }
 }
 
+function localeFromPathname(pathname: string | null): BuzzardLocale {
+  const fromUrl = stripLocalePrefix(pathname || "/").locale;
+  if (fromUrl && localeFromPrefix(fromUrl)) return fromUrl;
+  return "de";
+}
+
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<BuzzardLocale>("de");
+  const pathname = usePathname();
+  const [locale, setLocaleState] = useState<BuzzardLocale>(() => localeFromPathname(pathname));
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setLocaleState(detectLocale());
+    const fromUrl = stripLocalePrefix(pathname || "/").locale;
+    if (fromUrl && localeFromPrefix(fromUrl)) {
+      setLocaleState(fromUrl);
+      persistLocale(fromUrl, true);
+    } else {
+      setLocaleState("de");
+    }
     setReady(true);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!ready || hasManualLocaleOverride()) return;
+    const fromUrl = stripLocalePrefix(pathname || "/").locale;
+    if (fromUrl) return;
     import("@/lib/account/client").then(({ fetchAccountMe, getAccountToken }) => {
       if (!getAccountToken()) return;
       fetchAccountMe()
         .then((me) => {
           if (hasManualLocaleOverride()) return;
+          if (stripLocalePrefix(pathname || "/").locale) return;
           const lang = me.preferences?.language as BuzzardLocale | undefined;
-          if (lang && SUPPORTED_LOCALES.includes(lang)) {
-            setLocaleState(lang);
+          if (lang && SUPPORTED_LOCALES.includes(lang) && lang !== "de") {
+            persistLocale(lang, true);
           }
         })
         .catch(() => {});
     });
-  }, [ready]);
+  }, [ready, pathname]);
 
   useEffect(() => {
     if (!ready) return;

@@ -16,6 +16,9 @@ export const COMPANY_COUNTRY = "Deutschland";
 /** USt-IdNr. — set NEXT_PUBLIC_COMPANY_VAT_ID when available. */
 export const COMPANY_VAT_ID = process.env.NEXT_PUBLIC_COMPANY_VAT_ID || "";
 
+/** Handelsregister / company registration number. Empty until a real record exists. */
+export const COMPANY_REGISTER_NUMBER = process.env.NEXT_PUBLIC_COMPANY_REGISTER_NUMBER || "";
+
 /** Verantwortlich für Inhalte gem. § 18 Abs. 2 MStV */
 export const COMPANY_CONTENT_OWNER =
   process.env.NEXT_PUBLIC_COMPANY_CONTENT_OWNER || COMPANY_LEGAL_NAME;
@@ -37,4 +40,20 @@ export function getCompanyAddressLines(): CompanyAddressLines {
 export function getCompanyAddressSingleLine(): string {
   const { street, cityLine, country } = getCompanyAddressLines();
   return [street, cityLine, country].filter(Boolean).join(", ");
+}
+
+export function getSellerIdentityStatus() {
+  const street = COMPANY_STREET.trim();
+  const vatId = COMPANY_VAT_ID.trim();
+  const registerNumber = COMPANY_REGISTER_NUMBER.trim();
+  return {
+    street: street || "UNKNOWN",
+    vatId: vatId || "UNKNOWN",
+    registerNumber: registerNumber || "UNKNOWN",
+    streetPublished: Boolean(street),
+    vatIdPublished: Boolean(vatId),
+    registerNumberPublished: Boolean(registerNumber),
+    complete: Boolean(street && vatId && registerNumber),
+    invented: false,
+  };
 }

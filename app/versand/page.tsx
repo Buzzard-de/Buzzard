@@ -34,8 +34,8 @@ export default function VersandPage() {
       <section>
         <h2>Geplante Lieferzeiten (bei Verkaufsstart)</h2>
         <p>
-          Angestrebte Lieferzeit: 1–3 Werktage innerhalb Deutschlands, abhängig von Verfügbarkeit und
-          Lieferadresse. Konkrete Angaben folgen mit dem Verkaufsstart.
+          Lieferzeit: UNKNOWN. Ohne echte Carrier-Anbindung wird keine Lieferzeit berechnet und keine
+          Zustellung zugesagt. Konkrete Angaben folgen erst mit einer belegten Versandquelle.
         </p>
       </section>
 

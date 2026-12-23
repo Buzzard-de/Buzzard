@@ -79,12 +79,14 @@ describe("research registry stays outside the live supplier registry", () => {
 
   it("keeps the catalog VAT default unchanged", () => {
     const source = readFileSync(path.resolve("server/lib/productValidator.js"), "utf8");
-    expect(source).toContain('const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;');
+    expect(source).toContain("const vatRate = input.vat_rate != null ? Number(input.vat_rate) : null;");
+    expect(source).not.toContain("const vatRate = input.vat_rate != null ? Number(input.vat_rate) : 19;");
   });
 
   it("keeps the catalog import VAT rewrite unchanged", () => {
     const source = readFileSync(path.resolve("server/lib/importPipeline.js"), "utf8");
-    expect(source).toContain("vat_rate: base.vat_rate || 19");
+    expect(source).toContain("vat_rate: base.vat_rate ?? null");
+    expect(source).not.toContain("vat_rate: base.vat_rate || 19");
   });
 
   it("keeps the three import pipelines and does not add a supplier writer", () => {

@@ -1,4 +1,8 @@
-import { calculateMarketShipping, freeShippingRemaining as marketFreeShippingRemaining, getFreeShippingThreshold } from "@/lib/market/shipping";
+import {
+  freeShippingRemaining as marketFreeShippingRemaining,
+  getFreeShippingThreshold,
+  quoteMarketShipping,
+} from "@/lib/market/shipping";
 import { calculateLinesWeightKg } from "@/lib/market/weight";
 import { defaultMarketCountryCode } from "@/lib/market/countries";
 import type { CheckoutCartLineInput } from "./types";
@@ -12,20 +16,81 @@ export const SHIPPING_METHODS: ShippingMethodOption[] = [
     id: "standard",
     labelKey: "checkout.shippingStandard",
     descriptionKey: "checkout.shippingStandardDesc",
-    baseCost: STANDARD_SHIPPING_COST,
-    etaDays: "2-4",
+    baseCost: null,
+    etaDays: "UNKNOWN",
   },
   {
     id: "express",
     labelKey: "checkout.shippingExpress",
     descriptionKey: "checkout.shippingExpressDesc",
-    baseCost: 12.99,
-    etaDays: "1-2",
+    baseCost: null,
+    etaDays: "UNKNOWN",
   },
 ];
 
 export function getShippingMethod(id: string): ShippingMethodOption | undefined {
   return SHIPPING_METHODS.find((m) => m.id === id);
+}
+
+export function quoteShippingCost(
+  subtotal: number,
+  methodId: string,
+  countryCode = defaultMarketCountryCode(),
+  weightKg = 2
+) {
+  const method = String(methodId || "standard").toLowerCase();
+  if (method === "express") {
+    return {
+      amount: null,
+      blocked: true,
+      reason: "express_tariff_unknown",
+      deliveryPromise: false,
+      liveCarrier: false,
+      currency: quoteMarketShipping(countryCode, weightKg, subtotal).currency,
+    };
+  }
+
+  const quote = quoteMarketShipping(countryCode, weightKg, subtotal);
+  if (quote.blocked || quote.amount == null) {
+    return {
+      amount: null,
+      blocked: true,
+      reason: quote.reason || "country_shipping_table_missing",
+      deliveryPromise: false,
+      liveCarrier: false,
+      currency: quote.currency,
+    };
+  }
+  if (subtotal <= 0) {
+    return {
+      amount: 0,
+      blocked: false,
+      reason: null,
+      deliveryPromise: false,
+      liveCarrier: false,
+      currency: quote.currency,
+    };
+  }
+
+  if (method === "standard") {
+    return {
+      amount: quote.amount,
+      blocked: false,
+      reason: null,
+      deliveryPromise: false,
+      liveCarrier: false,
+      currency: quote.currency,
+    };
+  }
+
+  return {
+    amount: null,
+    blocked: true,
+    reason: "shipping_method_unknown",
+    deliveryPromise: false,
+    liveCarrier: false,
+    currency: quote.currency,
+  };
 }
 
 export function calculateShippingCost(
@@ -34,17 +99,19 @@ export function calculateShippingCost(
   countryCode = defaultMarketCountryCode(),
   weightKg = 2
 ): number {
-  if (subtotal <= 0) return 0;
+  const quote = quoteShippingCost(subtotal, methodId, countryCode, weightKg);
+  if (quote.blocked || quote.amount == null) return Number.NaN;
+  return quote.amount;
+}
 
-  const standard = calculateMarketShipping(countryCode, weightKg, subtotal);
-  if (methodId === "standard") return standard;
-
-  const method = getShippingMethod(methodId) ?? SHIPPING_METHODS[0];
-  if (method.id === "express") {
-    return standard > 0 ? standard + (method.baseCost - SHIPPING_METHODS[0].baseCost) : method.baseCost;
-  }
-
-  return method.baseCost;
+export function quoteShippingCostForLines(
+  subtotal: number,
+  methodId: string,
+  countryCode = defaultMarketCountryCode(),
+  lines: CheckoutCartLineInput[] = []
+) {
+  const weightKg = lines.length ? calculateLinesWeightKg(lines) : 2;
+  return quoteShippingCost(subtotal, methodId, countryCode, weightKg);
 }
 
 export function calculateShippingCostForLines(

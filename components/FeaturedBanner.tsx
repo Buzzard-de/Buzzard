@@ -17,7 +17,7 @@ import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/context";
 import { getProductById, getProductsForCategory } from "@/lib/products";
 import PriceLabel from "@/components/shop/PriceLabel";
-import { showPrices } from "@/lib/shop/mode";
+import { isSalesEnabled, showPrices } from "@/lib/shop/mode";
 import type { BuzzardCategory } from "@/lib/categories/types";
 import { smartMenuSignalHref } from "@/lib/smartMenu/bridge";
 import { useSmartMenuSignals } from "@/lib/smartMenu/useSmartMenuSignals";
@@ -27,17 +27,25 @@ interface FeaturedBannerProps {
   activeSubId: string;
 }
 
-const trustItems = [
+const catalogTrustItems = [
+  { key: "service.wide", icon: "star" },
+  { key: "service.info", icon: "box" },
+  { key: "service.reach", icon: "phone" },
+  { key: "service.advice", icon: "shield" },
+] as const;
+
+const salesTrustItems = [
   { key: "megaMenu.topBrands", icon: "star" },
   { key: "megaMenu.fastDelivery", icon: "truck" },
   { key: "megaMenu.freeShipping", icon: "box" },
   { key: "megaMenu.securePayment", icon: "shield" },
-];
+] as const;
 
 export default function FeaturedBanner({ mainCategory, activeSubId }: FeaturedBannerProps) {
   const { add } = useCart();
   const { locale, t } = useLocale();
   const [addedId, setAddedId] = useState<string | null>(null);
+  const trustItems = isSalesEnabled() ? salesTrustItems : catalogTrustItems;
   const activeSub = activeSubId ? getCategoryById(activeSubId) : undefined;
   const level3 = activeSub ? getChildren(activeSub.id) : [];
   const signals = useSmartMenuSignals(activeSubId);

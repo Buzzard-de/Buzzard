@@ -30,19 +30,29 @@ function listLocales() {
 function getCountryConfig(countryCode) {
   const country = String(countryCode || "").toUpperCase();
   const locale = db.prepare("SELECT * FROM locales WHERE country_code = ? LIMIT 1").get(country);
+  const taxProvider = require("./commerce/taxProvider");
+  const snapshot = taxProvider.getTaxRate(country);
   const tax = db.prepare("SELECT rate FROM tax_rates WHERE country_code = ?").get(country);
   const shipping = db
     .prepare("SELECT * FROM shipping_rates WHERE country_code = ? ORDER BY price")
     .all(country);
+  const resolvedLocale = locale
+    ? { ...locale, currency: country === "BG" ? "EUR" : locale.currency }
+    : null;
   return {
     country,
-    locale: locale || null,
-    taxRate: tax?.rate ?? null,
+    locale: resolvedLocale,
+    taxRate: snapshot == null ? (tax?.rate ?? null) : snapshot / 100,
+    taxSource: snapshot == null ? "db_or_unknown" : "standard-vat.json",
+    chargeable: false,
+    vatRateVerified: false,
     shipping,
+    deliveryPromise: false,
   };
 }
 
 function resolveLocaleCurrency(localeCode) {
+  if (String(localeCode || "") === "bg-BG") return "EUR";
   return db.prepare("SELECT currency FROM locales WHERE code = ?").get(localeCode)?.currency || "EUR";
 }
 

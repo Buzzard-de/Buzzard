@@ -1,366 +1,1452 @@
 {
   "fr": {
-    "new_order": {"subject": "Confirmation de commande {{orderNumber}}", "body": "Merci pour votre commande {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Paiement confirmé {{orderNumber}}", "body": "Votre paiement pour {{orderNumber}} a été confirmé."},
-    "order_shipped": {"subject": "Expédition {{orderNumber}}", "body": "Votre commande {{orderNumber}} a été expédiée."},
-    "order_delivered": {"subject": "Livraison {{orderNumber}}", "body": "Votre commande {{orderNumber}} a été livrée."},
-    "abandoned_cart": {"subject": "Votre panier vous attend", "body": "Des articles sont dans votre panier. Voulez-vous continuer vos achats ?"},
-    "review_request": {"subject": "Comment s'est passée votre commande ?", "body": "Merci d'évaluer votre expérience pour la commande {{orderNumber}}."},
-    "return_request": {"subject": "Retour reçu {{orderNumber}}", "body": "Nous avons reçu votre demande de retour pour {{orderNumber}}."},
-    "refund": {"subject": "Remboursement {{orderNumber}}", "body": "Votre remboursement pour {{orderNumber}} a été traité."},
-    "new_customer": {"subject": "Bienvenue chez Buzzard", "body": "Merci pour votre inscription chez Buzzard."},
-    "low_stock": {"subject": "Stock faible", "body": "Le produit {{productId}} a un stock faible."},
-    "supplier_stock_update": {"subject": "Stock fournisseur mis à jour", "body": "Le stock du fournisseur {{supplierId}} a été mis à jour."},
-    "supplier_import_failure": {"subject": "Échec de l'import", "body": "L'import fournisseur pour {{supplierId}} a échoué."}
+    "new_order": {
+      "subject": "Confirmation de commande {{orderNumber}}",
+      "body": "Merci pour votre commande {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Paiement confirmé {{orderNumber}}",
+      "body": "Votre paiement pour {{orderNumber}} a été confirmé."
+    },
+    "order_shipped": {
+      "subject": "Expédition {{orderNumber}}",
+      "body": "Votre commande {{orderNumber}} a été expédiée."
+    },
+    "order_delivered": {
+      "subject": "Livraison {{orderNumber}}",
+      "body": "Votre commande {{orderNumber}} a été livrée."
+    },
+    "abandoned_cart": {
+      "subject": "Votre panier vous attend",
+      "body": "Des articles sont dans votre panier. Voulez-vous continuer vos achats ?"
+    },
+    "review_request": {
+      "subject": "Comment s'est passée votre commande ?",
+      "body": "Merci d'évaluer votre expérience pour la commande {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retour reçu {{orderNumber}}",
+      "body": "Nous avons reçu votre demande de retour pour {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Remboursement {{orderNumber}}",
+      "body": "Votre remboursement pour {{orderNumber}} a été traité."
+    },
+    "new_customer": {
+      "subject": "Bienvenue chez Buzzard",
+      "body": "Merci pour votre inscription chez Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stock faible",
+      "body": "Le produit {{productId}} a un stock faible."
+    },
+    "supplier_stock_update": {
+      "subject": "Stock fournisseur mis à jour",
+      "body": "Le stock du fournisseur {{supplierId}} a été mis à jour."
+    },
+    "supplier_import_failure": {
+      "subject": "Échec de l'import",
+      "body": "L'import fournisseur pour {{supplierId}} a échoué."
+    }
   },
   "it": {
-    "new_order": {"subject": "Conferma ordine {{orderNumber}}", "body": "Grazie per il tuo ordine {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Pagamento confermato {{orderNumber}}", "body": "Il pagamento per {{orderNumber}} è stato confermato."},
-    "order_shipped": {"subject": "Spedizione {{orderNumber}}", "body": "Il tuo ordine {{orderNumber}} è stato spedito."},
-    "order_delivered": {"subject": "Consegna {{orderNumber}}", "body": "Il tuo ordine {{orderNumber}} è stato consegnato."},
-    "abandoned_cart": {"subject": "Il tuo carrello ti aspetta", "body": "Ci sono articoli nel carrello. Vuoi continuare l'acquisto?"},
-    "review_request": {"subject": "Com'è andato il tuo ordine?", "body": "Valuta la tua esperienza con l'ordine {{orderNumber}}."},
-    "return_request": {"subject": "Reso ricevuto {{orderNumber}}", "body": "Abbiamo ricevuto la richiesta di reso per {{orderNumber}}."},
-    "refund": {"subject": "Rimborso {{orderNumber}}", "body": "Il rimborso per {{orderNumber}} è stato elaborato."},
-    "new_customer": {"subject": "Benvenuto in Buzzard", "body": "Grazie per la registrazione su Buzzard."},
-    "low_stock": {"subject": "Scorte basse", "body": "Il prodotto {{productId}} ha scorte basse."},
-    "supplier_stock_update": {"subject": "Scorte fornitore aggiornate", "body": "Le scorte del fornitore {{supplierId}} sono state aggiornate."},
-    "supplier_import_failure": {"subject": "Importazione non riuscita", "body": "L'importazione del fornitore {{supplierId}} non è riuscita."}
+    "new_order": {
+      "subject": "Conferma ordine {{orderNumber}}",
+      "body": "Grazie per il tuo ordine {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Pagamento confermato {{orderNumber}}",
+      "body": "Il pagamento per {{orderNumber}} è stato confermato."
+    },
+    "order_shipped": {
+      "subject": "Spedizione {{orderNumber}}",
+      "body": "Il tuo ordine {{orderNumber}} è stato spedito."
+    },
+    "order_delivered": {
+      "subject": "Consegna {{orderNumber}}",
+      "body": "Il tuo ordine {{orderNumber}} è stato consegnato."
+    },
+    "abandoned_cart": {
+      "subject": "Il tuo carrello ti aspetta",
+      "body": "Ci sono articoli nel carrello. Vuoi continuare l'acquisto?"
+    },
+    "review_request": {
+      "subject": "Com'è andato il tuo ordine?",
+      "body": "Valuta la tua esperienza con l'ordine {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Reso ricevuto {{orderNumber}}",
+      "body": "Abbiamo ricevuto la richiesta di reso per {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Rimborso {{orderNumber}}",
+      "body": "Il rimborso per {{orderNumber}} è stato elaborato."
+    },
+    "new_customer": {
+      "subject": "Benvenuto in Buzzard",
+      "body": "Grazie per la registrazione su Buzzard."
+    },
+    "low_stock": {
+      "subject": "Scorte basse",
+      "body": "Il prodotto {{productId}} ha scorte basse."
+    },
+    "supplier_stock_update": {
+      "subject": "Scorte fornitore aggiornate",
+      "body": "Le scorte del fornitore {{supplierId}} sono state aggiornate."
+    },
+    "supplier_import_failure": {
+      "subject": "Importazione non riuscita",
+      "body": "L'importazione del fornitore {{supplierId}} non è riuscita."
+    }
   },
   "es": {
-    "new_order": {"subject": "Confirmación del pedido {{orderNumber}}", "body": "Gracias por tu pedido {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Pago confirmado {{orderNumber}}", "body": "Tu pago de {{orderNumber}} ha sido confirmado."},
-    "order_shipped": {"subject": "Envío {{orderNumber}}", "body": "Tu pedido {{orderNumber}} ha sido enviado."},
-    "order_delivered": {"subject": "Entrega {{orderNumber}}", "body": "Tu pedido {{orderNumber}} ha sido entregado."},
-    "abandoned_cart": {"subject": "Tu carrito te espera", "body": "Tienes artículos en el carrito. ¿Quieres seguir comprando?"},
-    "review_request": {"subject": "¿Qué tal tu pedido?", "body": "Valora tu experiencia con el pedido {{orderNumber}}."},
-    "return_request": {"subject": "Devolución recibida {{orderNumber}}", "body": "Hemos recibido tu solicitud de devolución de {{orderNumber}}."},
-    "refund": {"subject": "Reembolso {{orderNumber}}", "body": "Tu reembolso de {{orderNumber}} ha sido procesado."},
-    "new_customer": {"subject": "Bienvenido a Buzzard", "body": "Gracias por registrarte en Buzzard."},
-    "low_stock": {"subject": "Stock bajo", "body": "El producto {{productId}} tiene poco stock."},
-    "supplier_stock_update": {"subject": "Stock del proveedor actualizado", "body": "El stock del proveedor {{supplierId}} se ha actualizado."},
-    "supplier_import_failure": {"subject": "Error de importación", "body": "La importación del proveedor {{supplierId}} ha fallado."}
+    "new_order": {
+      "subject": "Confirmación del pedido {{orderNumber}}",
+      "body": "Gracias por tu pedido {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Pago confirmado {{orderNumber}}",
+      "body": "Tu pago de {{orderNumber}} ha sido confirmado."
+    },
+    "order_shipped": {
+      "subject": "Envío {{orderNumber}}",
+      "body": "Tu pedido {{orderNumber}} ha sido enviado."
+    },
+    "order_delivered": {
+      "subject": "Entrega {{orderNumber}}",
+      "body": "Tu pedido {{orderNumber}} ha sido entregado."
+    },
+    "abandoned_cart": {
+      "subject": "Tu carrito te espera",
+      "body": "Tienes artículos en el carrito. ¿Quieres seguir comprando?"
+    },
+    "review_request": {
+      "subject": "¿Qué tal tu pedido?",
+      "body": "Valora tu experiencia con el pedido {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Devolución recibida {{orderNumber}}",
+      "body": "Hemos recibido tu solicitud de devolución de {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Reembolso {{orderNumber}}",
+      "body": "Tu reembolso de {{orderNumber}} ha sido procesado."
+    },
+    "new_customer": {
+      "subject": "Bienvenido a Buzzard",
+      "body": "Gracias por registrarte en Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stock bajo",
+      "body": "El producto {{productId}} tiene poco stock."
+    },
+    "supplier_stock_update": {
+      "subject": "Stock del proveedor actualizado",
+      "body": "El stock del proveedor {{supplierId}} se ha actualizado."
+    },
+    "supplier_import_failure": {
+      "subject": "Error de importación",
+      "body": "La importación del proveedor {{supplierId}} ha fallado."
+    }
   },
   "pt": {
-    "new_order": {"subject": "Confirmação da encomenda {{orderNumber}}", "body": "Obrigado pela sua encomenda {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Pagamento confirmado {{orderNumber}}", "body": "O seu pagamento de {{orderNumber}} foi confirmado."},
-    "order_shipped": {"subject": "Envio {{orderNumber}}", "body": "A sua encomenda {{orderNumber}} foi enviada."},
-    "order_delivered": {"subject": "Entrega {{orderNumber}}", "body": "A sua encomenda {{orderNumber}} foi entregue."},
-    "abandoned_cart": {"subject": "O seu carrinho está à espera", "body": "Tem artigos no carrinho. Quer continuar a compra?"},
-    "review_request": {"subject": "Como correu a sua encomenda?", "body": "Avalie a sua experiência com a encomenda {{orderNumber}}."},
-    "return_request": {"subject": "Devolução recebida {{orderNumber}}", "body": "Recebemos o pedido de devolução de {{orderNumber}}."},
-    "refund": {"subject": "Reembolso {{orderNumber}}", "body": "O reembolso de {{orderNumber}} foi processado."},
-    "new_customer": {"subject": "Bem-vindo à Buzzard", "body": "Obrigado pelo seu registo na Buzzard."},
-    "low_stock": {"subject": "Stock baixo", "body": "O produto {{productId}} tem stock baixo."},
-    "supplier_stock_update": {"subject": "Stock do fornecedor atualizado", "body": "O stock do fornecedor {{supplierId}} foi atualizado."},
-    "supplier_import_failure": {"subject": "Falha na importação", "body": "A importação do fornecedor {{supplierId}} falhou."}
+    "new_order": {
+      "subject": "Confirmação da encomenda {{orderNumber}}",
+      "body": "Obrigado pela sua encomenda {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Pagamento confirmado {{orderNumber}}",
+      "body": "O seu pagamento de {{orderNumber}} foi confirmado."
+    },
+    "order_shipped": {
+      "subject": "Envio {{orderNumber}}",
+      "body": "A sua encomenda {{orderNumber}} foi enviada."
+    },
+    "order_delivered": {
+      "subject": "Entrega {{orderNumber}}",
+      "body": "A sua encomenda {{orderNumber}} foi entregue."
+    },
+    "abandoned_cart": {
+      "subject": "O seu carrinho está à espera",
+      "body": "Tem artigos no carrinho. Quer continuar a compra?"
+    },
+    "review_request": {
+      "subject": "Como correu a sua encomenda?",
+      "body": "Avalie a sua experiência com a encomenda {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Devolução recebida {{orderNumber}}",
+      "body": "Recebemos o pedido de devolução de {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Reembolso {{orderNumber}}",
+      "body": "O reembolso de {{orderNumber}} foi processado."
+    },
+    "new_customer": {
+      "subject": "Bem-vindo à Buzzard",
+      "body": "Obrigado pelo seu registo na Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stock baixo",
+      "body": "O produto {{productId}} tem stock baixo."
+    },
+    "supplier_stock_update": {
+      "subject": "Stock do fornecedor atualizado",
+      "body": "O stock do fornecedor {{supplierId}} foi atualizado."
+    },
+    "supplier_import_failure": {
+      "subject": "Falha na importação",
+      "body": "A importação do fornecedor {{supplierId}} falhou."
+    }
   },
   "nl": {
-    "new_order": {"subject": "Orderbevestiging {{orderNumber}}", "body": "Bedankt voor uw bestelling {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Betaling bevestigd {{orderNumber}}", "body": "Uw betaling voor {{orderNumber}} is bevestigd."},
-    "order_shipped": {"subject": "Verzending {{orderNumber}}", "body": "Uw bestelling {{orderNumber}} is verzonden."},
-    "order_delivered": {"subject": "Bezorgd {{orderNumber}}", "body": "Uw bestelling {{orderNumber}} is bezorgd."},
-    "abandoned_cart": {"subject": "Uw winkelwagen wacht", "body": "Er staan artikelen in uw winkelwagen. Wilt u verder winkelen?"},
-    "review_request": {"subject": "Hoe was uw bestelling?", "body": "Beoordeel uw ervaring met bestelling {{orderNumber}}."},
-    "return_request": {"subject": "Retour ontvangen {{orderNumber}}", "body": "We hebben uw retourverzoek voor {{orderNumber}} ontvangen."},
-    "refund": {"subject": "Terugbetaling {{orderNumber}}", "body": "Uw terugbetaling voor {{orderNumber}} is verwerkt."},
-    "new_customer": {"subject": "Welkom bij Buzzard", "body": "Bedankt voor uw registratie bij Buzzard."},
-    "low_stock": {"subject": "Lage voorraad", "body": "Product {{productId}} heeft een lage voorraad."},
-    "supplier_stock_update": {"subject": "Leveranciersvoorraad bijgewerkt", "body": "De voorraad van leverancier {{supplierId}} is bijgewerkt."},
-    "supplier_import_failure": {"subject": "Import mislukt", "body": "De leveranciersimport voor {{supplierId}} is mislukt."}
+    "new_order": {
+      "subject": "Orderbevestiging {{orderNumber}}",
+      "body": "Bedankt voor uw bestelling {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Betaling bevestigd {{orderNumber}}",
+      "body": "Uw betaling voor {{orderNumber}} is bevestigd."
+    },
+    "order_shipped": {
+      "subject": "Verzending {{orderNumber}}",
+      "body": "Uw bestelling {{orderNumber}} is verzonden."
+    },
+    "order_delivered": {
+      "subject": "Bezorgd {{orderNumber}}",
+      "body": "Uw bestelling {{orderNumber}} is bezorgd."
+    },
+    "abandoned_cart": {
+      "subject": "Uw winkelwagen wacht",
+      "body": "Er staan artikelen in uw winkelwagen. Wilt u verder winkelen?"
+    },
+    "review_request": {
+      "subject": "Hoe was uw bestelling?",
+      "body": "Beoordeel uw ervaring met bestelling {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retour ontvangen {{orderNumber}}",
+      "body": "We hebben uw retourverzoek voor {{orderNumber}} ontvangen."
+    },
+    "refund": {
+      "subject": "Terugbetaling {{orderNumber}}",
+      "body": "Uw terugbetaling voor {{orderNumber}} is verwerkt."
+    },
+    "new_customer": {
+      "subject": "Welkom bij Buzzard",
+      "body": "Bedankt voor uw registratie bij Buzzard."
+    },
+    "low_stock": {
+      "subject": "Lage voorraad",
+      "body": "Product {{productId}} heeft een lage voorraad."
+    },
+    "supplier_stock_update": {
+      "subject": "Leveranciersvoorraad bijgewerkt",
+      "body": "De voorraad van leverancier {{supplierId}} is bijgewerkt."
+    },
+    "supplier_import_failure": {
+      "subject": "Import mislukt",
+      "body": "De leveranciersimport voor {{supplierId}} is mislukt."
+    }
   },
   "pl": {
-    "new_order": {"subject": "Potwierdzenie zamówienia {{orderNumber}}", "body": "Dziękujemy za zamówienie {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Płatność potwierdzona {{orderNumber}}", "body": "Płatność za {{orderNumber}} została potwierdzona."},
-    "order_shipped": {"subject": "Wysyłka {{orderNumber}}", "body": "Zamówienie {{orderNumber}} zostało wysłane."},
-    "order_delivered": {"subject": "Dostarczono {{orderNumber}}", "body": "Zamówienie {{orderNumber}} zostało dostarczone."},
-    "abandoned_cart": {"subject": "Koszyk czeka", "body": "W koszyku są produkty. Czy chcesz kontynuować zakupy?"},
-    "review_request": {"subject": "Jak minęło zamówienie?", "body": "Oceń swoje doświadczenie z zamówieniem {{orderNumber}}."},
-    "return_request": {"subject": "Zwrot przyjęty {{orderNumber}}", "body": "Otrzymaliśmy wniosek o zwrot dla {{orderNumber}}."},
-    "refund": {"subject": "Zwrot środków {{orderNumber}}", "body": "Zwrot za {{orderNumber}} został zrealizowany."},
-    "new_customer": {"subject": "Witamy w Buzzard", "body": "Dziękujemy za rejestrację w Buzzard."},
-    "low_stock": {"subject": "Niski stan magazynowy", "body": "Produkt {{productId}} ma niski stan."},
-    "supplier_stock_update": {"subject": "Stan dostawcy zaktualizowany", "body": "Stan dostawcy {{supplierId}} został zaktualizowany."},
-    "supplier_import_failure": {"subject": "Import nieudany", "body": "Import dostawcy {{supplierId}} nie powiódł się."}
+    "new_order": {
+      "subject": "Potwierdzenie zamówienia {{orderNumber}}",
+      "body": "Dziękujemy za zamówienie {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Płatność potwierdzona {{orderNumber}}",
+      "body": "Płatność za {{orderNumber}} została potwierdzona."
+    },
+    "order_shipped": {
+      "subject": "Wysyłka {{orderNumber}}",
+      "body": "Zamówienie {{orderNumber}} zostało wysłane."
+    },
+    "order_delivered": {
+      "subject": "Dostarczono {{orderNumber}}",
+      "body": "Zamówienie {{orderNumber}} zostało dostarczone."
+    },
+    "abandoned_cart": {
+      "subject": "Koszyk czeka",
+      "body": "W koszyku są produkty. Czy chcesz kontynuować zakupy?"
+    },
+    "review_request": {
+      "subject": "Jak minęło zamówienie?",
+      "body": "Oceń swoje doświadczenie z zamówieniem {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Zwrot przyjęty {{orderNumber}}",
+      "body": "Otrzymaliśmy wniosek o zwrot dla {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Zwrot środków {{orderNumber}}",
+      "body": "Zwrot za {{orderNumber}} został zrealizowany."
+    },
+    "new_customer": {
+      "subject": "Witamy w Buzzard",
+      "body": "Dziękujemy za rejestrację w Buzzard."
+    },
+    "low_stock": {
+      "subject": "Niski stan magazynowy",
+      "body": "Produkt {{productId}} ma niski stan."
+    },
+    "supplier_stock_update": {
+      "subject": "Stan dostawcy zaktualizowany",
+      "body": "Stan dostawcy {{supplierId}} został zaktualizowany."
+    },
+    "supplier_import_failure": {
+      "subject": "Import nieudany",
+      "body": "Import dostawcy {{supplierId}} nie powiódł się."
+    }
   },
   "cs": {
-    "new_order": {"subject": "Potvrzení objednávky {{orderNumber}}", "body": "Děkujeme za objednávku {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Platba potvrzena {{orderNumber}}", "body": "Platba za {{orderNumber}} byla potvrzena."},
-    "order_shipped": {"subject": "Odeslání {{orderNumber}}", "body": "Objednávka {{orderNumber}} byla odeslána."},
-    "order_delivered": {"subject": "Doručeno {{orderNumber}}", "body": "Objednávka {{orderNumber}} byla doručena."},
-    "abandoned_cart": {"subject": "Košík čeká", "body": "V košíku jsou položky. Chcete pokračovat v nákupu?"},
-    "review_request": {"subject": "Jaká byla vaše objednávka?", "body": "Ohodnoťte zkušenost s objednávkou {{orderNumber}}."},
-    "return_request": {"subject": "Vrácení přijato {{orderNumber}}", "body": "Obdrželi jsme žádost o vrácení {{orderNumber}}."},
-    "refund": {"subject": "Vrácení peněz {{orderNumber}}", "body": "Vrácení za {{orderNumber}} bylo zpracováno."},
-    "new_customer": {"subject": "Vítejte u Buzzard", "body": "Děkujeme za registraci u Buzzard."},
-    "low_stock": {"subject": "Nízký sklad", "body": "Produkt {{productId}} má nízký sklad."},
-    "supplier_stock_update": {"subject": "Sklad dodavatele aktualizován", "body": "Sklad dodavatele {{supplierId}} byl aktualizován."},
-    "supplier_import_failure": {"subject": "Import selhal", "body": "Import dodavatele {{supplierId}} selhal."}
+    "new_order": {
+      "subject": "Potvrzení objednávky {{orderNumber}}",
+      "body": "Děkujeme za objednávku {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Platba potvrzena {{orderNumber}}",
+      "body": "Platba za {{orderNumber}} byla potvrzena."
+    },
+    "order_shipped": {
+      "subject": "Odeslání {{orderNumber}}",
+      "body": "Objednávka {{orderNumber}} byla odeslána."
+    },
+    "order_delivered": {
+      "subject": "Doručeno {{orderNumber}}",
+      "body": "Objednávka {{orderNumber}} byla doručena."
+    },
+    "abandoned_cart": {
+      "subject": "Košík čeká",
+      "body": "V košíku jsou položky. Chcete pokračovat v nákupu?"
+    },
+    "review_request": {
+      "subject": "Jaká byla vaše objednávka?",
+      "body": "Ohodnoťte zkušenost s objednávkou {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Vrácení přijato {{orderNumber}}",
+      "body": "Obdrželi jsme žádost o vrácení {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Vrácení peněz {{orderNumber}}",
+      "body": "Vrácení za {{orderNumber}} bylo zpracováno."
+    },
+    "new_customer": {
+      "subject": "Vítejte u Buzzard",
+      "body": "Děkujeme za registraci u Buzzard."
+    },
+    "low_stock": {
+      "subject": "Nízký sklad",
+      "body": "Produkt {{productId}} má nízký sklad."
+    },
+    "supplier_stock_update": {
+      "subject": "Sklad dodavatele aktualizován",
+      "body": "Sklad dodavatele {{supplierId}} byl aktualizován."
+    },
+    "supplier_import_failure": {
+      "subject": "Import selhal",
+      "body": "Import dodavatele {{supplierId}} selhal."
+    }
   },
   "sk": {
-    "new_order": {"subject": "Potvrdenie objednávky {{orderNumber}}", "body": "Ďakujeme za objednávku {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Platba potvrdená {{orderNumber}}", "body": "Platba za {{orderNumber}} bola potvrdená."},
-    "order_shipped": {"subject": "Odoslanie {{orderNumber}}", "body": "Objednávka {{orderNumber}} bola odoslaná."},
-    "order_delivered": {"subject": "Doručené {{orderNumber}}", "body": "Objednávka {{orderNumber}} bola doručená."},
-    "abandoned_cart": {"subject": "Košík čaká", "body": "V košíku sú položky. Chcete pokračovať v nákupe?"},
-    "review_request": {"subject": "Aká bola vaša objednávka?", "body": "Ohodnoťte skúsenosť s objednávkou {{orderNumber}}."},
-    "return_request": {"subject": "Vrátenie prijaté {{orderNumber}}", "body": "Dostali sme žiadosť o vrátenie {{orderNumber}}."},
-    "refund": {"subject": "Vrátenie peňazí {{orderNumber}}", "body": "Vrátenie za {{orderNumber}} bolo spracované."},
-    "new_customer": {"subject": "Vitajte v Buzzard", "body": "Ďakujeme za registráciu v Buzzard."},
-    "low_stock": {"subject": "Nízky sklad", "body": "Produkt {{productId}} má nízky sklad."},
-    "supplier_stock_update": {"subject": "Sklad dodávateľa aktualizovaný", "body": "Sklad dodávateľa {{supplierId}} bol aktualizovaný."},
-    "supplier_import_failure": {"subject": "Import zlyhal", "body": "Import dodávateľa {{supplierId}} zlyhal."}
+    "new_order": {
+      "subject": "Potvrdenie objednávky {{orderNumber}}",
+      "body": "Ďakujeme za objednávku {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Platba potvrdená {{orderNumber}}",
+      "body": "Platba za {{orderNumber}} bola potvrdená."
+    },
+    "order_shipped": {
+      "subject": "Odoslanie {{orderNumber}}",
+      "body": "Objednávka {{orderNumber}} bola odoslaná."
+    },
+    "order_delivered": {
+      "subject": "Doručené {{orderNumber}}",
+      "body": "Objednávka {{orderNumber}} bola doručená."
+    },
+    "abandoned_cart": {
+      "subject": "Košík čaká",
+      "body": "V košíku sú položky. Chcete pokračovať v nákupe?"
+    },
+    "review_request": {
+      "subject": "Aká bola vaša objednávka?",
+      "body": "Ohodnoťte skúsenosť s objednávkou {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Vrátenie prijaté {{orderNumber}}",
+      "body": "Dostali sme žiadosť o vrátenie {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Vrátenie peňazí {{orderNumber}}",
+      "body": "Vrátenie za {{orderNumber}} bolo spracované."
+    },
+    "new_customer": {
+      "subject": "Vitajte v Buzzard",
+      "body": "Ďakujeme za registráciu v Buzzard."
+    },
+    "low_stock": {
+      "subject": "Nízky sklad",
+      "body": "Produkt {{productId}} má nízky sklad."
+    },
+    "supplier_stock_update": {
+      "subject": "Sklad dodávateľa aktualizovaný",
+      "body": "Sklad dodávateľa {{supplierId}} bol aktualizovaný."
+    },
+    "supplier_import_failure": {
+      "subject": "Import zlyhal",
+      "body": "Import dodávateľa {{supplierId}} zlyhal."
+    }
   },
   "hu": {
-    "new_order": {"subject": "Rendelés visszaigazolása {{orderNumber}}", "body": "Köszönjük a {{orderNumber}} számú rendelését."},
-    "payment_confirmed": {"subject": "Fizetés megerősítve {{orderNumber}}", "body": "A {{orderNumber}} fizetése megerősítve."},
-    "order_shipped": {"subject": "Feladás {{orderNumber}}", "body": "A {{orderNumber}} rendelés feladva."},
-    "order_delivered": {"subject": "Kézbesítve {{orderNumber}}", "body": "A {{orderNumber}} rendelés kézbesítve."},
-    "abandoned_cart": {"subject": "A kosara vár", "body": "Termékek vannak a kosarában. Folytatja a vásárlást?"},
-    "review_request": {"subject": "Milyen volt a rendelése?", "body": "Értékelje a {{orderNumber}} rendelés élményét."},
-    "return_request": {"subject": "Visszaküldés beérkezett {{orderNumber}}", "body": "Megkaptuk a {{orderNumber}} visszaküldési kérelmét."},
-    "refund": {"subject": "Visszatérítés {{orderNumber}}", "body": "A {{orderNumber}} visszatérítése feldolgozva."},
-    "new_customer": {"subject": "Üdvözli a Buzzard", "body": "Köszönjük, hogy regisztrált a Buzzardnál."},
-    "low_stock": {"subject": "Alacsony készlet", "body": "A {{productId}} termék készlete alacsony."},
-    "supplier_stock_update": {"subject": "Beszállítói készlet frissítve", "body": "A {{supplierId}} beszállító készlete frissült."},
-    "supplier_import_failure": {"subject": "Az import sikertelen", "body": "A {{supplierId}} beszállító importja sikertelen."}
+    "new_order": {
+      "subject": "Rendelés visszaigazolása {{orderNumber}}",
+      "body": "Köszönjük a {{orderNumber}} számú rendelését."
+    },
+    "payment_confirmed": {
+      "subject": "Fizetés megerősítve {{orderNumber}}",
+      "body": "A {{orderNumber}} fizetése megerősítve."
+    },
+    "order_shipped": {
+      "subject": "Feladás {{orderNumber}}",
+      "body": "A {{orderNumber}} rendelés feladva."
+    },
+    "order_delivered": {
+      "subject": "Kézbesítve {{orderNumber}}",
+      "body": "A {{orderNumber}} rendelés kézbesítve."
+    },
+    "abandoned_cart": {
+      "subject": "A kosara vár",
+      "body": "Termékek vannak a kosarában. Folytatja a vásárlást?"
+    },
+    "review_request": {
+      "subject": "Milyen volt a rendelése?",
+      "body": "Értékelje a {{orderNumber}} rendelés élményét."
+    },
+    "return_request": {
+      "subject": "Visszaküldés beérkezett {{orderNumber}}",
+      "body": "Megkaptuk a {{orderNumber}} visszaküldési kérelmét."
+    },
+    "refund": {
+      "subject": "Visszatérítés {{orderNumber}}",
+      "body": "A {{orderNumber}} visszatérítése feldolgozva."
+    },
+    "new_customer": {
+      "subject": "Üdvözli a Buzzard",
+      "body": "Köszönjük, hogy regisztrált a Buzzardnál."
+    },
+    "low_stock": {
+      "subject": "Alacsony készlet",
+      "body": "A {{productId}} termék készlete alacsony."
+    },
+    "supplier_stock_update": {
+      "subject": "Beszállítói készlet frissítve",
+      "body": "A {{supplierId}} beszállító készlete frissült."
+    },
+    "supplier_import_failure": {
+      "subject": "Az import sikertelen",
+      "body": "A {{supplierId}} beszállító importja sikertelen."
+    }
   },
   "ro": {
-    "new_order": {"subject": "Confirmarea comenzii {{orderNumber}}", "body": "Vă mulțumim pentru comanda {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Plată confirmată {{orderNumber}}", "body": "Plata pentru {{orderNumber}} a fost confirmată."},
-    "order_shipped": {"subject": "Expediere {{orderNumber}}", "body": "Comanda {{orderNumber}} a fost expediată."},
-    "order_delivered": {"subject": "Livrat {{orderNumber}}", "body": "Comanda {{orderNumber}} a fost livrată."},
-    "abandoned_cart": {"subject": "Coșul vă așteaptă", "body": "Aveți articole în coș. Doriți să continuați cumpărăturile?"},
-    "review_request": {"subject": "Cum a fost comanda?", "body": "Evaluați experiența pentru comanda {{orderNumber}}."},
-    "return_request": {"subject": "Retur primit {{orderNumber}}", "body": "Am primit cererea de retur pentru {{orderNumber}}."},
-    "refund": {"subject": "Rambursare {{orderNumber}}", "body": "Rambursarea pentru {{orderNumber}} a fost procesată."},
-    "new_customer": {"subject": "Bun venit la Buzzard", "body": "Vă mulțumim pentru înregistrarea la Buzzard."},
-    "low_stock": {"subject": "Stoc redus", "body": "Produsul {{productId}} are stoc redus."},
-    "supplier_stock_update": {"subject": "Stoc furnizor actualizat", "body": "Stocul furnizorului {{supplierId}} a fost actualizat."},
-    "supplier_import_failure": {"subject": "Import eșuat", "body": "Importul furnizorului {{supplierId}} a eșuat."}
+    "new_order": {
+      "subject": "Confirmarea comenzii {{orderNumber}}",
+      "body": "Vă mulțumim pentru comanda {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Plată confirmată {{orderNumber}}",
+      "body": "Plata pentru {{orderNumber}} a fost confirmată."
+    },
+    "order_shipped": {
+      "subject": "Expediere {{orderNumber}}",
+      "body": "Comanda {{orderNumber}} a fost expediată."
+    },
+    "order_delivered": {
+      "subject": "Livrat {{orderNumber}}",
+      "body": "Comanda {{orderNumber}} a fost livrată."
+    },
+    "abandoned_cart": {
+      "subject": "Coșul vă așteaptă",
+      "body": "Aveți articole în coș. Doriți să continuați cumpărăturile?"
+    },
+    "review_request": {
+      "subject": "Cum a fost comanda?",
+      "body": "Evaluați experiența pentru comanda {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retur primit {{orderNumber}}",
+      "body": "Am primit cererea de retur pentru {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Rambursare {{orderNumber}}",
+      "body": "Rambursarea pentru {{orderNumber}} a fost procesată."
+    },
+    "new_customer": {
+      "subject": "Bun venit la Buzzard",
+      "body": "Vă mulțumim pentru înregistrarea la Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stoc redus",
+      "body": "Produsul {{productId}} are stoc redus."
+    },
+    "supplier_stock_update": {
+      "subject": "Stoc furnizor actualizat",
+      "body": "Stocul furnizorului {{supplierId}} a fost actualizat."
+    },
+    "supplier_import_failure": {
+      "subject": "Import eșuat",
+      "body": "Importul furnizorului {{supplierId}} a eșuat."
+    }
   },
   "bg": {
-    "new_order": {"subject": "Потвърждение на поръчка {{orderNumber}}", "body": "Благодарим за поръчка {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Плащането е потвърдено {{orderNumber}}", "body": "Плащането за {{orderNumber}} е потвърдено."},
-    "order_shipped": {"subject": "Изпращане {{orderNumber}}", "body": "Поръчка {{orderNumber}} е изпратена."},
-    "order_delivered": {"subject": "Доставена {{orderNumber}}", "body": "Поръчка {{orderNumber}} е доставена."},
-    "abandoned_cart": {"subject": "Количката ви чака", "body": "В количката има артикули. Искате ли да продължите?"},
-    "review_request": {"subject": "Как мина поръчката?", "body": "Оценете опита си с поръчка {{orderNumber}}."},
-    "return_request": {"subject": "Връщане получено {{orderNumber}}", "body": "Получихме заявката за връщане на {{orderNumber}}."},
-    "refund": {"subject": "Възстановяване {{orderNumber}}", "body": "Възстановяването за {{orderNumber}} е обработено."},
-    "new_customer": {"subject": "Добре дошли в Buzzard", "body": "Благодарим за регистрацията в Buzzard."},
-    "low_stock": {"subject": "Ниска наличност", "body": "Продукт {{productId}} има ниска наличност."},
-    "supplier_stock_update": {"subject": "Наличността на доставчика е обновена", "body": "Наличността на доставчик {{supplierId}} е обновена."},
-    "supplier_import_failure": {"subject": "Неуспешен импорт", "body": "Импортът на доставчик {{supplierId}} е неуспешен."}
+    "new_order": {
+      "subject": "Потвърждение на поръчка {{orderNumber}}",
+      "body": "Благодарим за поръчка {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Плащането е потвърдено {{orderNumber}}",
+      "body": "Плащането за {{orderNumber}} е потвърдено."
+    },
+    "order_shipped": {
+      "subject": "Изпращане {{orderNumber}}",
+      "body": "Поръчка {{orderNumber}} е изпратена."
+    },
+    "order_delivered": {
+      "subject": "Доставена {{orderNumber}}",
+      "body": "Поръчка {{orderNumber}} е доставена."
+    },
+    "abandoned_cart": {
+      "subject": "Количката ви чака",
+      "body": "В количката има артикули. Искате ли да продължите?"
+    },
+    "review_request": {
+      "subject": "Как мина поръчката?",
+      "body": "Оценете опита си с поръчка {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Връщане получено {{orderNumber}}",
+      "body": "Получихме заявката за връщане на {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Възстановяване {{orderNumber}}",
+      "body": "Възстановяването за {{orderNumber}} е обработено."
+    },
+    "new_customer": {
+      "subject": "Добре дошли в Buzzard",
+      "body": "Благодарим за регистрацията в Buzzard."
+    },
+    "low_stock": {
+      "subject": "Ниска наличност",
+      "body": "Продукт {{productId}} има ниска наличност."
+    },
+    "supplier_stock_update": {
+      "subject": "Наличността на доставчика е обновена",
+      "body": "Наличността на доставчик {{supplierId}} е обновена."
+    },
+    "supplier_import_failure": {
+      "subject": "Неуспешен импорт",
+      "body": "Импортът на доставчик {{supplierId}} е неуспешен."
+    }
   },
   "sl": {
-    "new_order": {"subject": "Potrditev naročila {{orderNumber}}", "body": "Hvala za naročilo {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Plačilo potrjeno {{orderNumber}}", "body": "Plačilo za {{orderNumber}} je potrjeno."},
-    "order_shipped": {"subject": "Odposlano {{orderNumber}}", "body": "Naročilo {{orderNumber}} je bilo odposlano."},
-    "order_delivered": {"subject": "Dostavljeno {{orderNumber}}", "body": "Naročilo {{orderNumber}} je bilo dostavljeno."},
-    "abandoned_cart": {"subject": "Košarica čaka", "body": "V košarici so izdelki. Želite nadaljevati nakup?"},
-    "review_request": {"subject": "Kako je bilo naročilo?", "body": "Ocenite izkušnjo z naročilom {{orderNumber}}."},
-    "return_request": {"subject": "Vračilo prejeto {{orderNumber}}", "body": "Prejeli smo zahtevo za vračilo {{orderNumber}}."},
-    "refund": {"subject": "Vračilo denarja {{orderNumber}}", "body": "Vračilo za {{orderNumber}} je obdelano."},
-    "new_customer": {"subject": "Dobrodošli pri Buzzard", "body": "Hvala za registracijo pri Buzzard."},
-    "low_stock": {"subject": "Nizka zaloga", "body": "Izdelek {{productId}} ima nizko zalogo."},
-    "supplier_stock_update": {"subject": "Zaloga dobavitelja posodobljena", "body": "Zaloga dobavitelja {{supplierId}} je posodobljena."},
-    "supplier_import_failure": {"subject": "Uvoz ni uspel", "body": "Uvoz dobavitelja {{supplierId}} ni uspel."}
+    "new_order": {
+      "subject": "Potrditev naročila {{orderNumber}}",
+      "body": "Hvala za naročilo {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Plačilo potrjeno {{orderNumber}}",
+      "body": "Plačilo za {{orderNumber}} je potrjeno."
+    },
+    "order_shipped": {
+      "subject": "Odposlano {{orderNumber}}",
+      "body": "Naročilo {{orderNumber}} je bilo odposlano."
+    },
+    "order_delivered": {
+      "subject": "Dostavljeno {{orderNumber}}",
+      "body": "Naročilo {{orderNumber}} je bilo dostavljeno."
+    },
+    "abandoned_cart": {
+      "subject": "Košarica čaka",
+      "body": "V košarici so izdelki. Želite nadaljevati nakup?"
+    },
+    "review_request": {
+      "subject": "Kako je bilo naročilo?",
+      "body": "Ocenite izkušnjo z naročilom {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Vračilo prejeto {{orderNumber}}",
+      "body": "Prejeli smo zahtevo za vračilo {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Vračilo denarja {{orderNumber}}",
+      "body": "Vračilo za {{orderNumber}} je obdelano."
+    },
+    "new_customer": {
+      "subject": "Dobrodošli pri Buzzard",
+      "body": "Hvala za registracijo pri Buzzard."
+    },
+    "low_stock": {
+      "subject": "Nizka zaloga",
+      "body": "Izdelek {{productId}} ima nizko zalogo."
+    },
+    "supplier_stock_update": {
+      "subject": "Zaloga dobavitelja posodobljena",
+      "body": "Zaloga dobavitelja {{supplierId}} je posodobljena."
+    },
+    "supplier_import_failure": {
+      "subject": "Uvoz ni uspel",
+      "body": "Uvoz dobavitelja {{supplierId}} ni uspel."
+    }
   },
   "hr": {
-    "new_order": {"subject": "Potvrda narudžbe {{orderNumber}}", "body": "Hvala na narudžbi {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Uplata potvrđena {{orderNumber}}", "body": "Uplata za {{orderNumber}} je potvrđena."},
-    "order_shipped": {"subject": "Slanje {{orderNumber}}", "body": "Narudžba {{orderNumber}} je poslana."},
-    "order_delivered": {"subject": "Dostavljeno {{orderNumber}}", "body": "Narudžba {{orderNumber}} je dostavljena."},
-    "abandoned_cart": {"subject": "Košarica čeka", "body": "U košarici su artikli. Želite li nastaviti kupnju?"},
-    "review_request": {"subject": "Kakva je bila narudžba?", "body": "Ocijenite iskustvo s narudžbom {{orderNumber}}."},
-    "return_request": {"subject": "Povrat zaprimljen {{orderNumber}}", "body": "Zaprimili smo zahtjev za povrat {{orderNumber}}."},
-    "refund": {"subject": "Povrat novca {{orderNumber}}", "body": "Povrat za {{orderNumber}} je obrađen."},
-    "new_customer": {"subject": "Dobrodošli u Buzzard", "body": "Hvala na registraciji u Buzzard."},
-    "low_stock": {"subject": "Niska zaliha", "body": "Proizvod {{productId}} ima nisku zalihu."},
-    "supplier_stock_update": {"subject": "Zaliha dobavljača ažurirana", "body": "Zaliha dobavljača {{supplierId}} je ažurirana."},
-    "supplier_import_failure": {"subject": "Uvoz nije uspio", "body": "Uvoz dobavljača {{supplierId}} nije uspio."}
+    "new_order": {
+      "subject": "Potvrda narudžbe {{orderNumber}}",
+      "body": "Hvala na narudžbi {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Uplata potvrđena {{orderNumber}}",
+      "body": "Uplata za {{orderNumber}} je potvrđena."
+    },
+    "order_shipped": {
+      "subject": "Slanje {{orderNumber}}",
+      "body": "Narudžba {{orderNumber}} je poslana."
+    },
+    "order_delivered": {
+      "subject": "Dostavljeno {{orderNumber}}",
+      "body": "Narudžba {{orderNumber}} je dostavljena."
+    },
+    "abandoned_cart": {
+      "subject": "Košarica čeka",
+      "body": "U košarici su artikli. Želite li nastaviti kupnju?"
+    },
+    "review_request": {
+      "subject": "Kakva je bila narudžba?",
+      "body": "Ocijenite iskustvo s narudžbom {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Povrat zaprimljen {{orderNumber}}",
+      "body": "Zaprimili smo zahtjev za povrat {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Povrat novca {{orderNumber}}",
+      "body": "Povrat za {{orderNumber}} je obrađen."
+    },
+    "new_customer": {
+      "subject": "Dobrodošli u Buzzard",
+      "body": "Hvala na registraciji u Buzzard."
+    },
+    "low_stock": {
+      "subject": "Niska zaliha",
+      "body": "Proizvod {{productId}} ima nisku zalihu."
+    },
+    "supplier_stock_update": {
+      "subject": "Zaliha dobavljača ažurirana",
+      "body": "Zaliha dobavljača {{supplierId}} je ažurirana."
+    },
+    "supplier_import_failure": {
+      "subject": "Uvoz nije uspio",
+      "body": "Uvoz dobavljača {{supplierId}} nije uspio."
+    }
   },
   "bs": {
-    "new_order": {"subject": "Potvrda narudžbe {{orderNumber}}", "body": "Hvala na narudžbi {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Uplata potvrđena {{orderNumber}}", "body": "Uplata za {{orderNumber}} je potvrđena."},
-    "order_shipped": {"subject": "Slanje {{orderNumber}}", "body": "Narudžba {{orderNumber}} je poslata."},
-    "order_delivered": {"subject": "Isporučeno {{orderNumber}}", "body": "Narudžba {{orderNumber}} je isporučena."},
-    "abandoned_cart": {"subject": "Korpa čeka", "body": "U korpi su artikli. Želite li nastaviti kupovinu?"},
-    "review_request": {"subject": "Kakva je bila narudžba?", "body": "Ocijenite iskustvo s narudžbom {{orderNumber}}."},
-    "return_request": {"subject": "Povrat primljen {{orderNumber}}", "body": "Primili smo zahtjev za povrat {{orderNumber}}."},
-    "refund": {"subject": "Povrat novca {{orderNumber}}", "body": "Povrat za {{orderNumber}} je obrađen."},
-    "new_customer": {"subject": "Dobrodošli u Buzzard", "body": "Hvala na registraciji u Buzzard."},
-    "low_stock": {"subject": "Niska zaliha", "body": "Proizvod {{productId}} ima nisku zalihu."},
-    "supplier_stock_update": {"subject": "Zaliha dobavljača ažurirana", "body": "Zaliha dobavljača {{supplierId}} je ažurirana."},
-    "supplier_import_failure": {"subject": "Uvoz nije uspio", "body": "Uvoz dobavljača {{supplierId}} nije uspio."}
+    "new_order": {
+      "subject": "Potvrda narudžbe {{orderNumber}}",
+      "body": "Hvala na narudžbi {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Uplata potvrđena {{orderNumber}}",
+      "body": "Uplata za {{orderNumber}} je potvrđena."
+    },
+    "order_shipped": {
+      "subject": "Slanje {{orderNumber}}",
+      "body": "Narudžba {{orderNumber}} je poslata."
+    },
+    "order_delivered": {
+      "subject": "Isporučeno {{orderNumber}}",
+      "body": "Narudžba {{orderNumber}} je isporučena."
+    },
+    "abandoned_cart": {
+      "subject": "Korpa čeka",
+      "body": "U korpi su artikli. Želite li nastaviti kupovinu?"
+    },
+    "review_request": {
+      "subject": "Kakva je bila narudžba?",
+      "body": "Ocijenite iskustvo s narudžbom {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Povrat primljen {{orderNumber}}",
+      "body": "Primili smo zahtjev za povrat {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Povrat novca {{orderNumber}}",
+      "body": "Povrat za {{orderNumber}} je obrađen."
+    },
+    "new_customer": {
+      "subject": "Dobrodošli u Buzzard",
+      "body": "Hvala na registraciji u Buzzard."
+    },
+    "low_stock": {
+      "subject": "Niska zaliha",
+      "body": "Proizvod {{productId}} ima nisku zalihu."
+    },
+    "supplier_stock_update": {
+      "subject": "Zaliha dobavljača ažurirana",
+      "body": "Zaliha dobavljača {{supplierId}} je ažurirana."
+    },
+    "supplier_import_failure": {
+      "subject": "Uvoz nije uspio",
+      "body": "Uvoz dobavljača {{supplierId}} nije uspio."
+    }
   },
   "sr": {
-    "new_order": {"subject": "Potvrda porudžbine {{orderNumber}}", "body": "Hvala na porudžbini {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Uplata potvrđena {{orderNumber}}", "body": "Uplata za {{orderNumber}} je potvrđena."},
-    "order_shipped": {"subject": "Slanje {{orderNumber}}", "body": "Porudžbina {{orderNumber}} je poslata."},
-    "order_delivered": {"subject": "Isporučeno {{orderNumber}}", "body": "Porudžbina {{orderNumber}} je isporučena."},
-    "abandoned_cart": {"subject": "Korpa čeka", "body": "U korpi su artikli. Želite li da nastavite kupovinu?"},
-    "review_request": {"subject": "Kakva je bila porudžbina?", "body": "Ocenite iskustvo sa porudžbinom {{orderNumber}}."},
-    "return_request": {"subject": "Povraćaj primljen {{orderNumber}}", "body": "Primili smo zahtev za povraćaj {{orderNumber}}."},
-    "refund": {"subject": "Povraćaj novca {{orderNumber}}", "body": "Povraćaj za {{orderNumber}} je obrađen."},
-    "new_customer": {"subject": "Dobrodošli u Buzzard", "body": "Hvala na registraciji u Buzzard."},
-    "low_stock": {"subject": "Niska zaliha", "body": "Proizvod {{productId}} ima nisku zalihu."},
-    "supplier_stock_update": {"subject": "Zaliha dobavljača ažurirana", "body": "Zaliha dobavljača {{supplierId}} je ažurirana."},
-    "supplier_import_failure": {"subject": "Uvoz nije uspeo", "body": "Uvoz dobavljača {{supplierId}} nije uspeo."}
+    "new_order": {
+      "subject": "Potvrda porudžbine {{orderNumber}}",
+      "body": "Hvala na porudžbini {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Uplata potvrđena {{orderNumber}}",
+      "body": "Uplata za {{orderNumber}} je potvrđena."
+    },
+    "order_shipped": {
+      "subject": "Slanje {{orderNumber}}",
+      "body": "Porudžbina {{orderNumber}} je poslata."
+    },
+    "order_delivered": {
+      "subject": "Isporučeno {{orderNumber}}",
+      "body": "Porudžbina {{orderNumber}} je isporučena."
+    },
+    "abandoned_cart": {
+      "subject": "Korpa čeka",
+      "body": "U korpi su artikli. Želite li da nastavite kupovinu?"
+    },
+    "review_request": {
+      "subject": "Kakva je bila porudžbina?",
+      "body": "Ocenite iskustvo sa porudžbinom {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Povraćaj primljen {{orderNumber}}",
+      "body": "Primili smo zahtev za povraćaj {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Povraćaj novca {{orderNumber}}",
+      "body": "Povraćaj za {{orderNumber}} je obrađen."
+    },
+    "new_customer": {
+      "subject": "Dobrodošli u Buzzard",
+      "body": "Hvala na registraciji u Buzzard."
+    },
+    "low_stock": {
+      "subject": "Niska zaliha",
+      "body": "Proizvod {{productId}} ima nisku zalihu."
+    },
+    "supplier_stock_update": {
+      "subject": "Zaliha dobavljača ažurirana",
+      "body": "Zaliha dobavljača {{supplierId}} je ažurirana."
+    },
+    "supplier_import_failure": {
+      "subject": "Uvoz nije uspeo",
+      "body": "Uvoz dobavljača {{supplierId}} nije uspeo."
+    }
   },
   "mk": {
-    "new_order": {"subject": "Потврда на нарачка {{orderNumber}}", "body": "Ви благодариме за нарачката {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Уплатата е потврдена {{orderNumber}}", "body": "Уплатата за {{orderNumber}} е потврдена."},
-    "order_shipped": {"subject": "Испраќање {{orderNumber}}", "body": "Нарачката {{orderNumber}} е испратена."},
-    "order_delivered": {"subject": "Доставено {{orderNumber}}", "body": "Нарачката {{orderNumber}} е доставена."},
-    "abandoned_cart": {"subject": "Кошничката чека", "body": "Во кошничката има производи. Сакате ли да продолжите?"},
-    "review_request": {"subject": "Како беше нарачката?", "body": "Оценете го искуството со нарачка {{orderNumber}}."},
-    "return_request": {"subject": "Враќање примено {{orderNumber}}", "body": "Го примивме барањето за враќање на {{orderNumber}}."},
-    "refund": {"subject": "Поврат {{orderNumber}}", "body": "Повратот за {{orderNumber}} е обработен."},
-    "new_customer": {"subject": "Добредојдовте во Buzzard", "body": "Ви благодариме за регистрацијата во Buzzard."},
-    "low_stock": {"subject": "Ниска залиха", "body": "Производот {{productId}} има ниска залиха."},
-    "supplier_stock_update": {"subject": "Залихата на добавувачот е ажурирана", "body": "Залихата на добавувач {{supplierId}} е ажурирана."},
-    "supplier_import_failure": {"subject": "Увозот не успеа", "body": "Увозот на добавувач {{supplierId}} не успеа."}
+    "new_order": {
+      "subject": "Потврда на нарачка {{orderNumber}}",
+      "body": "Ви благодариме за нарачката {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Уплатата е потврдена {{orderNumber}}",
+      "body": "Уплатата за {{orderNumber}} е потврдена."
+    },
+    "order_shipped": {
+      "subject": "Испраќање {{orderNumber}}",
+      "body": "Нарачката {{orderNumber}} е испратена."
+    },
+    "order_delivered": {
+      "subject": "Доставено {{orderNumber}}",
+      "body": "Нарачката {{orderNumber}} е доставена."
+    },
+    "abandoned_cart": {
+      "subject": "Кошничката чека",
+      "body": "Во кошничката има производи. Сакате ли да продолжите?"
+    },
+    "review_request": {
+      "subject": "Како беше нарачката?",
+      "body": "Оценете го искуството со нарачка {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Враќање примено {{orderNumber}}",
+      "body": "Го примивме барањето за враќање на {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Поврат {{orderNumber}}",
+      "body": "Повратот за {{orderNumber}} е обработен."
+    },
+    "new_customer": {
+      "subject": "Добредојдовте во Buzzard",
+      "body": "Ви благодариме за регистрацијата во Buzzard."
+    },
+    "low_stock": {
+      "subject": "Ниска залиха",
+      "body": "Производот {{productId}} има ниска залиха."
+    },
+    "supplier_stock_update": {
+      "subject": "Залихата на добавувачот е ажурирана",
+      "body": "Залихата на добавувач {{supplierId}} е ажурирана."
+    },
+    "supplier_import_failure": {
+      "subject": "Увозот не успеа",
+      "body": "Увозот на добавувач {{supplierId}} не успеа."
+    }
   },
   "sq": {
-    "new_order": {"subject": "Konfirmim porosie {{orderNumber}}", "body": "Faleminderit për porosinë {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Pagesa u konfirmua {{orderNumber}}", "body": "Pagesa për {{orderNumber}} u konfirmua."},
-    "order_shipped": {"subject": "Dërgesë {{orderNumber}}", "body": "Porosia {{orderNumber}} u dërgua."},
-    "order_delivered": {"subject": "Dorëzuar {{orderNumber}}", "body": "Porosia {{orderNumber}} u dorëzua."},
-    "abandoned_cart": {"subject": "Shporta ju pret", "body": "Keni artikuj në shportë. Dëshironi të vazhdoni blerjen?"},
-    "review_request": {"subject": "Si ishte porosia?", "body": "Vlerësoni përvojën me porosinë {{orderNumber}}."},
-    "return_request": {"subject": "Kthim i marrë {{orderNumber}}", "body": "Morëm kërkesën e kthimit për {{orderNumber}}."},
-    "refund": {"subject": "Rimbursim {{orderNumber}}", "body": "Rimbursimi për {{orderNumber}} u përpunua."},
-    "new_customer": {"subject": "Mirë se vini në Buzzard", "body": "Faleminderit për regjistrimin në Buzzard."},
-    "low_stock": {"subject": "Stok i ulët", "body": "Produkti {{productId}} ka stok të ulët."},
-    "supplier_stock_update": {"subject": "Stoku i furnitorit u përditësua", "body": "Stoku i furnitorit {{supplierId}} u përditësua."},
-    "supplier_import_failure": {"subject": "Importi dështoi", "body": "Importi i furnitorit {{supplierId}} dështoi."}
+    "new_order": {
+      "subject": "Konfirmim porosie {{orderNumber}}",
+      "body": "Faleminderit për porosinë {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Pagesa u konfirmua {{orderNumber}}",
+      "body": "Pagesa për {{orderNumber}} u konfirmua."
+    },
+    "order_shipped": {
+      "subject": "Dërgesë {{orderNumber}}",
+      "body": "Porosia {{orderNumber}} u dërgua."
+    },
+    "order_delivered": {
+      "subject": "Dorëzuar {{orderNumber}}",
+      "body": "Porosia {{orderNumber}} u dorëzua."
+    },
+    "abandoned_cart": {
+      "subject": "Shporta ju pret",
+      "body": "Keni artikuj në shportë. Dëshironi të vazhdoni blerjen?"
+    },
+    "review_request": {
+      "subject": "Si ishte porosia?",
+      "body": "Vlerësoni përvojën me porosinë {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Kthim i marrë {{orderNumber}}",
+      "body": "Morëm kërkesën e kthimit për {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Rimbursim {{orderNumber}}",
+      "body": "Rimbursimi për {{orderNumber}} u përpunua."
+    },
+    "new_customer": {
+      "subject": "Mirë se vini në Buzzard",
+      "body": "Faleminderit për regjistrimin në Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stok i ulët",
+      "body": "Produkti {{productId}} ka stok të ulët."
+    },
+    "supplier_stock_update": {
+      "subject": "Stoku i furnitorit u përditësua",
+      "body": "Stoku i furnitorit {{supplierId}} u përditësua."
+    },
+    "supplier_import_failure": {
+      "subject": "Importi dështoi",
+      "body": "Importi i furnitorit {{supplierId}} dështoi."
+    }
   },
   "el": {
-    "new_order": {"subject": "Επιβεβαίωση παραγγελίας {{orderNumber}}", "body": "Ευχαριστούμε για την παραγγελία {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Η πληρωμή επιβεβαιώθηκε {{orderNumber}}", "body": "Η πληρωμή για {{orderNumber}} επιβεβαιώθηκε."},
-    "order_shipped": {"subject": "Αποστολή {{orderNumber}}", "body": "Η παραγγελία {{orderNumber}} απεστάλη."},
-    "order_delivered": {"subject": "Παραδόθηκε {{orderNumber}}", "body": "Η παραγγελία {{orderNumber}} παραδόθηκε."},
-    "abandoned_cart": {"subject": "Το καλάθι σας περιμένει", "body": "Υπάρχουν είδη στο καλάθι. Θέλετε να συνεχίσετε;"},
-    "review_request": {"subject": "Πώς ήταν η παραγγελία;", "body": "Αξιολογήστε την εμπειρία για την παραγγελία {{orderNumber}}."},
-    "return_request": {"subject": "Επιστροφή ελήφθη {{orderNumber}}", "body": "Λάβαμε το αίτημα επιστροφής για {{orderNumber}}."},
-    "refund": {"subject": "Επιστροφή χρημάτων {{orderNumber}}", "body": "Η επιστροφή για {{orderNumber}} ολοκληρώθηκε."},
-    "new_customer": {"subject": "Καλώς ήρθατε στη Buzzard", "body": "Ευχαριστούμε για την εγγραφή σας στη Buzzard."},
-    "low_stock": {"subject": "Χαμηλό απόθεμα", "body": "Το προϊόν {{productId}} έχει χαμηλό απόθεμα."},
-    "supplier_stock_update": {"subject": "Απόθεμα προμηθευτή ενημερώθηκε", "body": "Το απόθεμα του προμηθευτή {{supplierId}} ενημερώθηκε."},
-    "supplier_import_failure": {"subject": "Η εισαγωγή απέτυχε", "body": "Η εισαγωγή του προμηθευτή {{supplierId}} απέτυχε."}
+    "new_order": {
+      "subject": "Επιβεβαίωση παραγγελίας {{orderNumber}}",
+      "body": "Ευχαριστούμε για την παραγγελία {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Η πληρωμή επιβεβαιώθηκε {{orderNumber}}",
+      "body": "Η πληρωμή για {{orderNumber}} επιβεβαιώθηκε."
+    },
+    "order_shipped": {
+      "subject": "Αποστολή {{orderNumber}}",
+      "body": "Η παραγγελία {{orderNumber}} απεστάλη."
+    },
+    "order_delivered": {
+      "subject": "Παραδόθηκε {{orderNumber}}",
+      "body": "Η παραγγελία {{orderNumber}} παραδόθηκε."
+    },
+    "abandoned_cart": {
+      "subject": "Το καλάθι σας περιμένει",
+      "body": "Υπάρχουν είδη στο καλάθι. Θέλετε να συνεχίσετε;"
+    },
+    "review_request": {
+      "subject": "Πώς ήταν η παραγγελία;",
+      "body": "Αξιολογήστε την εμπειρία για την παραγγελία {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Επιστροφή ελήφθη {{orderNumber}}",
+      "body": "Λάβαμε το αίτημα επιστροφής για {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Επιστροφή χρημάτων {{orderNumber}}",
+      "body": "Η επιστροφή για {{orderNumber}} ολοκληρώθηκε."
+    },
+    "new_customer": {
+      "subject": "Καλώς ήρθατε στη Buzzard",
+      "body": "Ευχαριστούμε για την εγγραφή σας στη Buzzard."
+    },
+    "low_stock": {
+      "subject": "Χαμηλό απόθεμα",
+      "body": "Το προϊόν {{productId}} έχει χαμηλό απόθεμα."
+    },
+    "supplier_stock_update": {
+      "subject": "Απόθεμα προμηθευτή ενημερώθηκε",
+      "body": "Το απόθεμα του προμηθευτή {{supplierId}} ενημερώθηκε."
+    },
+    "supplier_import_failure": {
+      "subject": "Η εισαγωγή απέτυχε",
+      "body": "Η εισαγωγή του προμηθευτή {{supplierId}} απέτυχε."
+    }
   },
   "uk": {
-    "new_order": {"subject": "Підтвердження замовлення {{orderNumber}}", "body": "Дякуємо за замовлення {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Оплату підтверджено {{orderNumber}}", "body": "Оплату за {{orderNumber}} підтверджено."},
-    "order_shipped": {"subject": "Відправлення {{orderNumber}}", "body": "Замовлення {{orderNumber}} відправлено."},
-    "order_delivered": {"subject": "Доставлено {{orderNumber}}", "body": "Замовлення {{orderNumber}} доставлено."},
-    "abandoned_cart": {"subject": "Кошик чекає", "body": "У кошику є товари. Бажаєте продовжити покупку?"},
-    "review_request": {"subject": "Як пройшло замовлення?", "body": "Оцініть досвід із замовленням {{orderNumber}}."},
-    "return_request": {"subject": "Повернення отримано {{orderNumber}}", "body": "Ми отримали запит на повернення {{orderNumber}}."},
-    "refund": {"subject": "Повернення коштів {{orderNumber}}", "body": "Повернення за {{orderNumber}} оброблено."},
-    "new_customer": {"subject": "Ласкаво просимо до Buzzard", "body": "Дякуємо за реєстрацію в Buzzard."},
-    "low_stock": {"subject": "Низький залишок", "body": "Товар {{productId}} має низький залишок."},
-    "supplier_stock_update": {"subject": "Залишок постачальника оновлено", "body": "Залишок постачальника {{supplierId}} оновлено."},
-    "supplier_import_failure": {"subject": "Імпорт не вдався", "body": "Імпорт постачальника {{supplierId}} не вдався."}
+    "new_order": {
+      "subject": "Підтвердження замовлення {{orderNumber}}",
+      "body": "Дякуємо за замовлення {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Оплату підтверджено {{orderNumber}}",
+      "body": "Оплату за {{orderNumber}} підтверджено."
+    },
+    "order_shipped": {
+      "subject": "Відправлення {{orderNumber}}",
+      "body": "Замовлення {{orderNumber}} відправлено."
+    },
+    "order_delivered": {
+      "subject": "Доставлено {{orderNumber}}",
+      "body": "Замовлення {{orderNumber}} доставлено."
+    },
+    "abandoned_cart": {
+      "subject": "Кошик чекає",
+      "body": "У кошику є товари. Бажаєте продовжити покупку?"
+    },
+    "review_request": {
+      "subject": "Як пройшло замовлення?",
+      "body": "Оцініть досвід із замовленням {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Повернення отримано {{orderNumber}}",
+      "body": "Ми отримали запит на повернення {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Повернення коштів {{orderNumber}}",
+      "body": "Повернення за {{orderNumber}} оброблено."
+    },
+    "new_customer": {
+      "subject": "Ласкаво просимо до Buzzard",
+      "body": "Дякуємо за реєстрацію в Buzzard."
+    },
+    "low_stock": {
+      "subject": "Низький залишок",
+      "body": "Товар {{productId}} має низький залишок."
+    },
+    "supplier_stock_update": {
+      "subject": "Залишок постачальника оновлено",
+      "body": "Залишок постачальника {{supplierId}} оновлено."
+    },
+    "supplier_import_failure": {
+      "subject": "Імпорт не вдався",
+      "body": "Імпорт постачальника {{supplierId}} не вдався."
+    }
   },
   "lt": {
-    "new_order": {"subject": "Užsakymo patvirtinimas {{orderNumber}}", "body": "Ačiū už užsakymą {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Mokėjimas patvirtintas {{orderNumber}}", "body": "Mokėjimas už {{orderNumber}} patvirtintas."},
-    "order_shipped": {"subject": "Išsiųsta {{orderNumber}}", "body": "Užsakymas {{orderNumber}} išsiųstas."},
-    "order_delivered": {"subject": "Pristatyta {{orderNumber}}", "body": "Užsakymas {{orderNumber}} pristatytas."},
-    "abandoned_cart": {"subject": "Krepšelis laukia", "body": "Krepšelyje yra prekių. Norite tęsti apsipirkimą?"},
-    "review_request": {"subject": "Kaip sekėsi užsakymas?", "body": "Įvertinkite patirtį su užsakymu {{orderNumber}}."},
-    "return_request": {"subject": "Grąžinimas gautas {{orderNumber}}", "body": "Gavome grąžinimo prašymą dėl {{orderNumber}}."},
-    "refund": {"subject": "Pinigų grąžinimas {{orderNumber}}", "body": "Grąžinimas už {{orderNumber}} apdorotas."},
-    "new_customer": {"subject": "Sveiki atvykę į Buzzard", "body": "Ačiū, kad užsiregistravote Buzzard."},
-    "low_stock": {"subject": "Mažos atsargos", "body": "Prekės {{productId}} atsargos mažos."},
-    "supplier_stock_update": {"subject": "Tiekėjo atsargos atnaujintos", "body": "Tiekėjo {{supplierId}} atsargos atnaujintos."},
-    "supplier_import_failure": {"subject": "Importas nepavyko", "body": "Tiekėjo {{supplierId}} importas nepavyko."}
+    "new_order": {
+      "subject": "Užsakymo patvirtinimas {{orderNumber}}",
+      "body": "Ačiū už užsakymą {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Mokėjimas patvirtintas {{orderNumber}}",
+      "body": "Mokėjimas už {{orderNumber}} patvirtintas."
+    },
+    "order_shipped": {
+      "subject": "Išsiųsta {{orderNumber}}",
+      "body": "Užsakymas {{orderNumber}} išsiųstas."
+    },
+    "order_delivered": {
+      "subject": "Pristatyta {{orderNumber}}",
+      "body": "Užsakymas {{orderNumber}} pristatytas."
+    },
+    "abandoned_cart": {
+      "subject": "Krepšelis laukia",
+      "body": "Krepšelyje yra prekių. Norite tęsti apsipirkimą?"
+    },
+    "review_request": {
+      "subject": "Kaip sekėsi užsakymas?",
+      "body": "Įvertinkite patirtį su užsakymu {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Grąžinimas gautas {{orderNumber}}",
+      "body": "Gavome grąžinimo prašymą dėl {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Pinigų grąžinimas {{orderNumber}}",
+      "body": "Grąžinimas už {{orderNumber}} apdorotas."
+    },
+    "new_customer": {
+      "subject": "Sveiki atvykę į Buzzard",
+      "body": "Ačiū, kad užsiregistravote Buzzard."
+    },
+    "low_stock": {
+      "subject": "Mažos atsargos",
+      "body": "Prekės {{productId}} atsargos mažos."
+    },
+    "supplier_stock_update": {
+      "subject": "Tiekėjo atsargos atnaujintos",
+      "body": "Tiekėjo {{supplierId}} atsargos atnaujintos."
+    },
+    "supplier_import_failure": {
+      "subject": "Importas nepavyko",
+      "body": "Tiekėjo {{supplierId}} importas nepavyko."
+    }
   },
   "lv": {
-    "new_order": {"subject": "Pasūtījuma apstiprinājums {{orderNumber}}", "body": "Paldies par pasūtījumu {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Maksājums apstiprināts {{orderNumber}}", "body": "Maksājums par {{orderNumber}} ir apstiprināts."},
-    "order_shipped": {"subject": "Nosūtīts {{orderNumber}}", "body": "Pasūtījums {{orderNumber}} ir nosūtīts."},
-    "order_delivered": {"subject": "Piegādāts {{orderNumber}}", "body": "Pasūtījums {{orderNumber}} ir piegādāts."},
-    "abandoned_cart": {"subject": "Grozs gaida", "body": "Grozā ir preces. Vai vēlaties turpināt iepirkšanos?"},
-    "review_request": {"subject": "Kā bija pasūtījums?", "body": "Novērtējiet pieredzi ar pasūtījumu {{orderNumber}}."},
-    "return_request": {"subject": "Atgriešana saņemta {{orderNumber}}", "body": "Esam saņēmuši atgriešanas pieprasījumu {{orderNumber}}."},
-    "refund": {"subject": "Atmaksa {{orderNumber}}", "body": "Atmaksa par {{orderNumber}} ir apstrādāta."},
-    "new_customer": {"subject": "Laipni lūdzam Buzzard", "body": "Paldies par reģistrāciju Buzzard."},
-    "low_stock": {"subject": "Zems atlikums", "body": "Precei {{productId}} ir zems atlikums."},
-    "supplier_stock_update": {"subject": "Piegādātāja atlikums atjaunināts", "body": "Piegādātāja {{supplierId}} atlikums ir atjaunināts."},
-    "supplier_import_failure": {"subject": "Imports neizdevās", "body": "Piegādātāja {{supplierId}} imports neizdevās."}
+    "new_order": {
+      "subject": "Pasūtījuma apstiprinājums {{orderNumber}}",
+      "body": "Paldies par pasūtījumu {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Maksājums apstiprināts {{orderNumber}}",
+      "body": "Maksājums par {{orderNumber}} ir apstiprināts."
+    },
+    "order_shipped": {
+      "subject": "Nosūtīts {{orderNumber}}",
+      "body": "Pasūtījums {{orderNumber}} ir nosūtīts."
+    },
+    "order_delivered": {
+      "subject": "Piegādāts {{orderNumber}}",
+      "body": "Pasūtījums {{orderNumber}} ir piegādāts."
+    },
+    "abandoned_cart": {
+      "subject": "Grozs gaida",
+      "body": "Grozā ir preces. Vai vēlaties turpināt iepirkšanos?"
+    },
+    "review_request": {
+      "subject": "Kā bija pasūtījums?",
+      "body": "Novērtējiet pieredzi ar pasūtījumu {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Atgriešana saņemta {{orderNumber}}",
+      "body": "Esam saņēmuši atgriešanas pieprasījumu {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Atmaksa {{orderNumber}}",
+      "body": "Atmaksa par {{orderNumber}} ir apstrādāta."
+    },
+    "new_customer": {
+      "subject": "Laipni lūdzam Buzzard",
+      "body": "Paldies par reģistrāciju Buzzard."
+    },
+    "low_stock": {
+      "subject": "Zems atlikums",
+      "body": "Precei {{productId}} ir zems atlikums."
+    },
+    "supplier_stock_update": {
+      "subject": "Piegādātāja atlikums atjaunināts",
+      "body": "Piegādātāja {{supplierId}} atlikums ir atjaunināts."
+    },
+    "supplier_import_failure": {
+      "subject": "Imports neizdevās",
+      "body": "Piegādātāja {{supplierId}} imports neizdevās."
+    }
   },
   "et": {
-    "new_order": {"subject": "Tellimuse kinnitus {{orderNumber}}", "body": "Täname tellimuse {{orderNumber}} eest."},
-    "payment_confirmed": {"subject": "Makse kinnitatud {{orderNumber}}", "body": "Makse tellimuse {{orderNumber}} eest on kinnitatud."},
-    "order_shipped": {"subject": "Saadetud {{orderNumber}}", "body": "Tellimus {{orderNumber}} on saadetud."},
-    "order_delivered": {"subject": "Kohale toimetatud {{orderNumber}}", "body": "Tellimus {{orderNumber}} on kohale toimetatud."},
-    "abandoned_cart": {"subject": "Ostukorv ootab", "body": "Ostukorvis on tooteid. Kas soovite ostu jätkata?"},
-    "review_request": {"subject": "Kuidas tellimus läks?", "body": "Hinnake kogemust tellimusega {{orderNumber}}."},
-    "return_request": {"subject": "Tagastus vastu võetud {{orderNumber}}", "body": "Saime tagastustaotluse tellimusele {{orderNumber}}."},
-    "refund": {"subject": "Tagasimakse {{orderNumber}}", "body": "Tagasimakse tellimusele {{orderNumber}} on töödeldud."},
-    "new_customer": {"subject": "Tere tulemast Buzzardi", "body": "Täname registreerumise eest Buzzardis."},
-    "low_stock": {"subject": "Madal laoseis", "body": "Tootel {{productId}} on madal laoseis."},
-    "supplier_stock_update": {"subject": "Tarnija laoseis uuendatud", "body": "Tarnija {{supplierId}} laoseis on uuendatud."},
-    "supplier_import_failure": {"subject": "Import ebaõnnestus", "body": "Tarnija {{supplierId}} import ebaõnnestus."}
+    "new_order": {
+      "subject": "Tellimuse kinnitus {{orderNumber}}",
+      "body": "Täname tellimuse {{orderNumber}} eest."
+    },
+    "payment_confirmed": {
+      "subject": "Makse kinnitatud {{orderNumber}}",
+      "body": "Makse tellimuse {{orderNumber}} eest on kinnitatud."
+    },
+    "order_shipped": {
+      "subject": "Saadetud {{orderNumber}}",
+      "body": "Tellimus {{orderNumber}} on saadetud."
+    },
+    "order_delivered": {
+      "subject": "Kohale toimetatud {{orderNumber}}",
+      "body": "Tellimus {{orderNumber}} on kohale toimetatud."
+    },
+    "abandoned_cart": {
+      "subject": "Ostukorv ootab",
+      "body": "Ostukorvis on tooteid. Kas soovite ostu jätkata?"
+    },
+    "review_request": {
+      "subject": "Kuidas tellimus läks?",
+      "body": "Hinnake kogemust tellimusega {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Tagastus vastu võetud {{orderNumber}}",
+      "body": "Saime tagastustaotluse tellimusele {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Tagasimakse {{orderNumber}}",
+      "body": "Tagasimakse tellimusele {{orderNumber}} on töödeldud."
+    },
+    "new_customer": {
+      "subject": "Tere tulemast Buzzardi",
+      "body": "Täname registreerumise eest Buzzardis."
+    },
+    "low_stock": {
+      "subject": "Madal laoseis",
+      "body": "Tootel {{productId}} on madal laoseis."
+    },
+    "supplier_stock_update": {
+      "subject": "Tarnija laoseis uuendatud",
+      "body": "Tarnija {{supplierId}} laoseis on uuendatud."
+    },
+    "supplier_import_failure": {
+      "subject": "Import ebaõnnestus",
+      "body": "Tarnija {{supplierId}} import ebaõnnestus."
+    }
   },
   "fi": {
-    "new_order": {"subject": "Tilausvahvistus {{orderNumber}}", "body": "Kiitos tilauksestasi {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Maksu vahvistettu {{orderNumber}}", "body": "Maksu tilauksesta {{orderNumber}} on vahvistettu."},
-    "order_shipped": {"subject": "Lähetetty {{orderNumber}}", "body": "Tilaus {{orderNumber}} on lähetetty."},
-    "order_delivered": {"subject": "Toimitettu {{orderNumber}}", "body": "Tilaus {{orderNumber}} on toimitettu."},
-    "abandoned_cart": {"subject": "Ostoskorisi odottaa", "body": "Korissa on tuotteita. Haluatko jatkaa ostoksia?"},
-    "review_request": {"subject": "Miten tilaus sujui?", "body": "Arvioi kokemus tilauksesta {{orderNumber}}."},
-    "return_request": {"subject": "Palautus vastaanotettu {{orderNumber}}", "body": "Saimme palautuspyynnön tilaukselle {{orderNumber}}."},
-    "refund": {"subject": "Hyvitys {{orderNumber}}", "body": "Hyvitys tilaukselle {{orderNumber}} on käsitelty."},
-    "new_customer": {"subject": "Tervetuloa Buzzardiin", "body": "Kiitos rekisteröitymisestä Buzzardiin."},
-    "low_stock": {"subject": "Alhainen varasto", "body": "Tuotteen {{productId}} varasto on alhainen."},
-    "supplier_stock_update": {"subject": "Toimittajan varasto päivitetty", "body": "Toimittajan {{supplierId}} varasto on päivitetty."},
-    "supplier_import_failure": {"subject": "Tuonti epäonnistui", "body": "Toimittajan {{supplierId}} tuonti epäonnistui."}
+    "new_order": {
+      "subject": "Tilausvahvistus {{orderNumber}}",
+      "body": "Kiitos tilauksestasi {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Maksu vahvistettu {{orderNumber}}",
+      "body": "Maksu tilauksesta {{orderNumber}} on vahvistettu."
+    },
+    "order_shipped": {
+      "subject": "Lähetetty {{orderNumber}}",
+      "body": "Tilaus {{orderNumber}} on lähetetty."
+    },
+    "order_delivered": {
+      "subject": "Toimitettu {{orderNumber}}",
+      "body": "Tilaus {{orderNumber}} on toimitettu."
+    },
+    "abandoned_cart": {
+      "subject": "Ostoskorisi odottaa",
+      "body": "Korissa on tuotteita. Haluatko jatkaa ostoksia?"
+    },
+    "review_request": {
+      "subject": "Miten tilaus sujui?",
+      "body": "Arvioi kokemus tilauksesta {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Palautus vastaanotettu {{orderNumber}}",
+      "body": "Saimme palautuspyynnön tilaukselle {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Hyvitys {{orderNumber}}",
+      "body": "Hyvitys tilaukselle {{orderNumber}} on käsitelty."
+    },
+    "new_customer": {
+      "subject": "Tervetuloa Buzzardiin",
+      "body": "Kiitos rekisteröitymisestä Buzzardiin."
+    },
+    "low_stock": {
+      "subject": "Alhainen varasto",
+      "body": "Tuotteen {{productId}} varasto on alhainen."
+    },
+    "supplier_stock_update": {
+      "subject": "Toimittajan varasto päivitetty",
+      "body": "Toimittajan {{supplierId}} varasto on päivitetty."
+    },
+    "supplier_import_failure": {
+      "subject": "Tuonti epäonnistui",
+      "body": "Toimittajan {{supplierId}} tuonti epäonnistui."
+    }
   },
   "sv": {
-    "new_order": {"subject": "Orderbekräftelse {{orderNumber}}", "body": "Tack för din beställning {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Betalning bekräftad {{orderNumber}}", "body": "Betalningen för {{orderNumber}} är bekräftad."},
-    "order_shipped": {"subject": "Skickad {{orderNumber}}", "body": "Din beställning {{orderNumber}} har skickats."},
-    "order_delivered": {"subject": "Levererad {{orderNumber}}", "body": "Din beställning {{orderNumber}} har levererats."},
-    "abandoned_cart": {"subject": "Din varukorg väntar", "body": "Det finns varor i varukorgen. Vill du fortsätta handla?"},
-    "review_request": {"subject": "Hur var din beställning?", "body": "Betygsätt din upplevelse av order {{orderNumber}}."},
-    "return_request": {"subject": "Retur mottagen {{orderNumber}}", "body": "Vi har tagit emot din returförfrågan för {{orderNumber}}."},
-    "refund": {"subject": "Återbetalning {{orderNumber}}", "body": "Din återbetalning för {{orderNumber}} har behandlats."},
-    "new_customer": {"subject": "Välkommen till Buzzard", "body": "Tack för att du registrerade dig hos Buzzard."},
-    "low_stock": {"subject": "Lågt lager", "body": "Produkten {{productId}} har lågt lager."},
-    "supplier_stock_update": {"subject": "Leverantörslager uppdaterat", "body": "Lagret för leverantör {{supplierId}} har uppdaterats."},
-    "supplier_import_failure": {"subject": "Importen misslyckades", "body": "Leverantörsimporten för {{supplierId}} misslyckades."}
+    "new_order": {
+      "subject": "Orderbekräftelse {{orderNumber}}",
+      "body": "Tack för din beställning {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Betalning bekräftad {{orderNumber}}",
+      "body": "Betalningen för {{orderNumber}} är bekräftad."
+    },
+    "order_shipped": {
+      "subject": "Skickad {{orderNumber}}",
+      "body": "Din beställning {{orderNumber}} har skickats."
+    },
+    "order_delivered": {
+      "subject": "Levererad {{orderNumber}}",
+      "body": "Din beställning {{orderNumber}} har levererats."
+    },
+    "abandoned_cart": {
+      "subject": "Din varukorg väntar",
+      "body": "Det finns varor i varukorgen. Vill du fortsätta handla?"
+    },
+    "review_request": {
+      "subject": "Hur var din beställning?",
+      "body": "Betygsätt din upplevelse av order {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retur mottagen {{orderNumber}}",
+      "body": "Vi har tagit emot din returförfrågan för {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Återbetalning {{orderNumber}}",
+      "body": "Din återbetalning för {{orderNumber}} har behandlats."
+    },
+    "new_customer": {
+      "subject": "Välkommen till Buzzard",
+      "body": "Tack för att du registrerade dig hos Buzzard."
+    },
+    "low_stock": {
+      "subject": "Lågt lager",
+      "body": "Produkten {{productId}} har lågt lager."
+    },
+    "supplier_stock_update": {
+      "subject": "Leverantörslager uppdaterat",
+      "body": "Lagret för leverantör {{supplierId}} har uppdaterats."
+    },
+    "supplier_import_failure": {
+      "subject": "Importen misslyckades",
+      "body": "Leverantörsimporten för {{supplierId}} misslyckades."
+    }
   },
   "da": {
-    "new_order": {"subject": "Ordrebekræftelse {{orderNumber}}", "body": "Tak for din ordre {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Betaling bekræftet {{orderNumber}}", "body": "Betalingen for {{orderNumber}} er bekræftet."},
-    "order_shipped": {"subject": "Afsendt {{orderNumber}}", "body": "Din ordre {{orderNumber}} er afsendt."},
-    "order_delivered": {"subject": "Leveret {{orderNumber}}", "body": "Din ordre {{orderNumber}} er leveret."},
-    "abandoned_cart": {"subject": "Din kurv venter", "body": "Der er varer i kurven. Vil du fortsætte indkøbet?"},
-    "review_request": {"subject": "Hvordan var din ordre?", "body": "Bedøm din oplevelse med ordre {{orderNumber}}."},
-    "return_request": {"subject": "Returnering modtaget {{orderNumber}}", "body": "Vi har modtaget din returanmodning for {{orderNumber}}."},
-    "refund": {"subject": "Refundering {{orderNumber}}", "body": "Din refundering for {{orderNumber}} er behandlet."},
-    "new_customer": {"subject": "Velkommen til Buzzard", "body": "Tak for din registrering hos Buzzard."},
-    "low_stock": {"subject": "Lav lagerbeholdning", "body": "Produkt {{productId}} har lav lagerbeholdning."},
-    "supplier_stock_update": {"subject": "Leverandørlager opdateret", "body": "Lageret for leverandør {{supplierId}} er opdateret."},
-    "supplier_import_failure": {"subject": "Import mislykkedes", "body": "Leverandørimporten for {{supplierId}} mislykkedes."}
+    "new_order": {
+      "subject": "Ordrebekræftelse {{orderNumber}}",
+      "body": "Tak for din ordre {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Betaling bekræftet {{orderNumber}}",
+      "body": "Betalingen for {{orderNumber}} er bekræftet."
+    },
+    "order_shipped": {
+      "subject": "Afsendt {{orderNumber}}",
+      "body": "Din ordre {{orderNumber}} er afsendt."
+    },
+    "order_delivered": {
+      "subject": "Leveret {{orderNumber}}",
+      "body": "Din ordre {{orderNumber}} er leveret."
+    },
+    "abandoned_cart": {
+      "subject": "Din kurv venter",
+      "body": "Der er varer i kurven. Vil du fortsætte indkøbet?"
+    },
+    "review_request": {
+      "subject": "Hvordan var din ordre?",
+      "body": "Bedøm din oplevelse med ordre {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Returnering modtaget {{orderNumber}}",
+      "body": "Vi har modtaget din returanmodning for {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Refundering {{orderNumber}}",
+      "body": "Din refundering for {{orderNumber}} er behandlet."
+    },
+    "new_customer": {
+      "subject": "Velkommen til Buzzard",
+      "body": "Tak for din registrering hos Buzzard."
+    },
+    "low_stock": {
+      "subject": "Lav lagerbeholdning",
+      "body": "Produkt {{productId}} har lav lagerbeholdning."
+    },
+    "supplier_stock_update": {
+      "subject": "Leverandørlager opdateret",
+      "body": "Lageret for leverandør {{supplierId}} er opdateret."
+    },
+    "supplier_import_failure": {
+      "subject": "Import mislykkedes",
+      "body": "Leverandørimporten for {{supplierId}} mislykkedes."
+    }
   },
   "no": {
-    "new_order": {"subject": "Ordrebekreftelse {{orderNumber}}", "body": "Takk for bestillingen {{orderNumber}}."},
-    "payment_confirmed": {"subject": "Betaling bekreftet {{orderNumber}}", "body": "Betalingen for {{orderNumber}} er bekreftet."},
-    "order_shipped": {"subject": "Sendt {{orderNumber}}", "body": "Bestillingen {{orderNumber}} er sendt."},
-    "order_delivered": {"subject": "Levert {{orderNumber}}", "body": "Bestillingen {{orderNumber}} er levert."},
-    "abandoned_cart": {"subject": "Handlekurven venter", "body": "Det ligger varer i handlekurven. Vil du fortsette?"},
-    "review_request": {"subject": "Hvordan var bestillingen?", "body": "Vurder opplevelsen med ordre {{orderNumber}}."},
-    "return_request": {"subject": "Retur mottatt {{orderNumber}}", "body": "Vi har mottatt returforespørselen for {{orderNumber}}."},
-    "refund": {"subject": "Refusjon {{orderNumber}}", "body": "Refusjonen for {{orderNumber}} er behandlet."},
-    "new_customer": {"subject": "Velkommen til Buzzard", "body": "Takk for at du registrerte deg hos Buzzard."},
-    "low_stock": {"subject": "Lavt lager", "body": "Produkt {{productId}} har lavt lager."},
-    "supplier_stock_update": {"subject": "Leverandørlager oppdatert", "body": "Lageret til leverandør {{supplierId}} er oppdatert."},
-    "supplier_import_failure": {"subject": "Importen mislyktes", "body": "Leverandørimporten for {{supplierId}} mislyktes."}
+    "new_order": {
+      "subject": "Ordrebekreftelse {{orderNumber}}",
+      "body": "Takk for bestillingen {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Betaling bekreftet {{orderNumber}}",
+      "body": "Betalingen for {{orderNumber}} er bekreftet."
+    },
+    "order_shipped": {
+      "subject": "Sendt {{orderNumber}}",
+      "body": "Bestillingen {{orderNumber}} er sendt."
+    },
+    "order_delivered": {
+      "subject": "Levert {{orderNumber}}",
+      "body": "Bestillingen {{orderNumber}} er levert."
+    },
+    "abandoned_cart": {
+      "subject": "Handlekurven venter",
+      "body": "Det ligger varer i handlekurven. Vil du fortsette?"
+    },
+    "review_request": {
+      "subject": "Hvordan var bestillingen?",
+      "body": "Vurder opplevelsen med ordre {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retur mottatt {{orderNumber}}",
+      "body": "Vi har mottatt returforespørselen for {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Refusjon {{orderNumber}}",
+      "body": "Refusjonen for {{orderNumber}} er behandlet."
+    },
+    "new_customer": {
+      "subject": "Velkommen til Buzzard",
+      "body": "Takk for at du registrerte deg hos Buzzard."
+    },
+    "low_stock": {
+      "subject": "Lavt lager",
+      "body": "Produkt {{productId}} har lavt lager."
+    },
+    "supplier_stock_update": {
+      "subject": "Leverandørlager oppdatert",
+      "body": "Lageret til leverandør {{supplierId}} er oppdatert."
+    },
+    "supplier_import_failure": {
+      "subject": "Importen mislyktes",
+      "body": "Leverandørimporten for {{supplierId}} mislyktes."
+    }
+  },
+  "ga": {
+    "new_order": {
+      "subject": "Deimhniú ordaithe {{orderNumber}}",
+      "body": "Go raibh maith agat as d'ordú {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Íocaíocht deimhnithe {{orderNumber}}",
+      "body": "Deimhníodh d'íocaíocht do {{orderNumber}}."
+    },
+    "order_shipped": {
+      "subject": "Seoladh {{orderNumber}}",
+      "body": "Seoladh d'ordú {{orderNumber}}."
+    },
+    "order_delivered": {
+      "subject": "Seachadadh {{orderNumber}}",
+      "body": "Seachadadh d'ordú {{orderNumber}}."
+    },
+    "abandoned_cart": {
+      "subject": "Tá do chairt ag fanacht",
+      "body": "Tá míreanna i do chairt. Ar mhaith leat leanúint ar aghaidh?"
+    },
+    "review_request": {
+      "subject": "Conas a bhí d'ordú?",
+      "body": "Déan measúnú ar d'eispéireas leis an ordú {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Filleadh faighte {{orderNumber}}",
+      "body": "Fuaireamar an t-iarratas fillte do {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Aisíocaíocht {{orderNumber}}",
+      "body": "Próiseáladh an aisíocaíocht do {{orderNumber}}."
+    },
+    "new_customer": {
+      "subject": "Fáilte go Buzzard",
+      "body": "Go raibh maith agat as clárú le Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stoc íseal",
+      "body": "Tá stoc íseal ag an táirge {{productId}}."
+    },
+    "supplier_stock_update": {
+      "subject": "Stoc soláthraí nuashonraithe",
+      "body": "Nuashonraíodh stoc an tsoláthraí {{supplierId}}."
+    },
+    "supplier_import_failure": {
+      "subject": "Theip ar an iompórtáil",
+      "body": "Theip ar iompórtáil an tsoláthraí {{supplierId}}."
+    }
+  },
+  "mt": {
+    "new_order": {
+      "subject": "Konferma tal-ordni {{orderNumber}}",
+      "body": "Grazzi tal-ordni {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Ħlas ikkonfermat {{orderNumber}}",
+      "body": "Il-ħlas tiegħek għal {{orderNumber}} ġie kkonfermat."
+    },
+    "order_shipped": {
+      "subject": "Tbaħħir {{orderNumber}}",
+      "body": "L-ordni {{orderNumber}} intbagħtet."
+    },
+    "order_delivered": {
+      "subject": "Kunsinna {{orderNumber}}",
+      "body": "L-ordni {{orderNumber}} ġiet ikkunsinnata."
+    },
+    "abandoned_cart": {
+      "subject": "Il-basket tiegħek qed jistenna",
+      "body": "Hemm oġġetti fil-basket. Trid tkompli?"
+    },
+    "review_request": {
+      "subject": "Kif kienet l-ordni tiegħek?",
+      "body": "Ivvaluta l-esperjenza tiegħek mal-ordni {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Ritorn riċevut {{orderNumber}}",
+      "body": "Irċevejna t-talba ta' ritorn għal {{orderNumber}}."
+    },
+    "refund": {
+      "subject": "Rifużjoni {{orderNumber}}",
+      "body": "Ir-rifużjoni għal {{orderNumber}} ġiet ipproċessata."
+    },
+    "new_customer": {
+      "subject": "Merħba f'Buzzard",
+      "body": "Grazzi talli rreġistrajt ma' Buzzard."
+    },
+    "low_stock": {
+      "subject": "Stokk baxx",
+      "body": "Il-prodott {{productId}} għandu stokk baxx."
+    },
+    "supplier_stock_update": {
+      "subject": "Stokk tal-fornitur aġġornat",
+      "body": "L-istokk tal-fornitur {{supplierId}} ġie aġġornat."
+    },
+    "supplier_import_failure": {
+      "subject": "L-importazzjoni falliet",
+      "body": "L-importazzjoni tal-fornitur {{supplierId}} falliet."
+    }
+  },
+  "lb": {
+    "new_order": {
+      "subject": "Bestellungsbestätegung {{orderNumber}}",
+      "body": "Merci fir Är Bestellung {{orderNumber}}."
+    },
+    "payment_confirmed": {
+      "subject": "Bezuelung confirméiert {{orderNumber}}",
+      "body": "Är Bezuelung fir {{orderNumber}} gouf confirméiert."
+    },
+    "order_shipped": {
+      "subject": "Versand {{orderNumber}}",
+      "body": "Är Bestellung {{orderNumber}} gouf verschéckt."
+    },
+    "order_delivered": {
+      "subject": "Liwwerung {{orderNumber}}",
+      "body": "Är Bestellung {{orderNumber}} gouf geliwwert."
+    },
+    "abandoned_cart": {
+      "subject": "Äre Weenchen waart",
+      "body": "Et leien Artikelen am Weenchen. Wëllt Dir weidermaachen?"
+    },
+    "review_request": {
+      "subject": "Wéi war Är Bestellung?",
+      "body": "Bewäert w.e.g. Är Erfarung mat der Bestellung {{orderNumber}}."
+    },
+    "return_request": {
+      "subject": "Retour kritt {{orderNumber}}",
+      "body": "Mir hunn d'Retourufro fir {{orderNumber}} kritt."
+    },
+    "refund": {
+      "subject": "Remboursement {{orderNumber}}",
+      "body": "De Remboursement fir {{orderNumber}} gouf verschafft."
+    },
+    "new_customer": {
+      "subject": "Wëllkomm bei Buzzard",
+      "body": "Merci fir Är Umeldung bei Buzzard."
+    },
+    "low_stock": {
+      "subject": "Niddrege Stock",
+      "body": "De Produit {{productId}} huet en niddrege Stock."
+    },
+    "supplier_stock_update": {
+      "subject": "Fournisseurstock aktualiséiert",
+      "body": "De Stock vum Fournisseur {{supplierId}} gouf aktualiséiert."
+    },
+    "supplier_import_failure": {
+      "subject": "Import feelgeschloen",
+      "body": "Den Import vum Fournisseur {{supplierId}} ass feelgeschloen."
+    }
   }
 }

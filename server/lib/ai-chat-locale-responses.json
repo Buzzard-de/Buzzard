@@ -1,288 +1,466 @@
 {
   "fr": {
     "greeting": "Bonjour ! Je suis l'assistant IA de Buzzard. Je peux aider pour les produits, les commandes, la livraison et les retours.",
-    "escalation": "Je ne peux pas répondre à cela en toute sécurité. Contactez le support à service@buzzard24.de ou utilisez le formulaire de contact.",
+    "escalation": "Je ne peux pas répondre à cela en toute sécurité. Contactez le support à info@buzzard24.de ou utilisez le formulaire de contact.",
     "orderNotFound": "Je n'ai pas trouvé de commande avec ces informations. Vérifiez le numéro de commande et l'e-mail.",
     "returns": "Les retours sont possibles sous 30 jours. Commencez un retour depuis votre compte, dans Mes commandes.",
     "shipping": "La livraison standard prend en général 2 à 5 jours ouvrés. Livraison offerte dès 79 €. Suivez l'envoi dans votre compte.",
     "aiDisclaimer": "Je suis un assistant IA, pas un employé humain.",
     "orderPrompt": "Indiquez le numéro de commande et l'e-mail utilisé pour la commande.",
     "productIntro": "Produits correspondants de notre catalogue",
-    "status": {"paid": "Payée", "processing": "En traitement", "shipped": "Expédiée", "delivered": "Livrée"}
+    "status": {
+      "paid": "Payée",
+      "processing": "En traitement",
+      "shipped": "Expédiée",
+      "delivered": "Livrée"
+    }
   },
   "it": {
     "greeting": "Ciao! Sono l'assistente IA di Buzzard. Posso aiutare con prodotti, ordini, spedizioni e resi.",
-    "escalation": "Non posso rispondere in modo sicuro. Contatta l'assistenza a service@buzzard24.de o usa il modulo di contatto.",
+    "escalation": "Non posso rispondere in modo sicuro. Contatta l'assistenza a info@buzzard24.de o usa il modulo di contatto.",
     "orderNotFound": "Non ho trovato un ordine con questi dati. Controlla numero ordine ed e-mail.",
     "returns": "I resi sono possibili entro 30 giorni. Avvia un reso dal tuo account, in I miei ordini.",
     "shipping": "La spedizione standard richiede di solito 2–5 giorni lavorativi. Spedizione gratuita da 79 €. Segui la spedizione nel tuo account.",
     "aiDisclaimer": "Sono un assistente IA, non un dipendente umano.",
     "orderPrompt": "Indica il numero d'ordine e l'e-mail usata per l'ordine.",
     "productIntro": "Prodotti corrispondenti dal nostro catalogo",
-    "status": {"paid": "Pagato", "processing": "In lavorazione", "shipped": "Spedito", "delivered": "Consegnato"}
+    "status": {
+      "paid": "Pagato",
+      "processing": "In lavorazione",
+      "shipped": "Spedito",
+      "delivered": "Consegnato"
+    }
   },
   "es": {
     "greeting": "Hola. Soy el asistente de IA de Buzzard. Puedo ayudar con productos, pedidos, envíos y devoluciones.",
-    "escalation": "No puedo responder a eso con seguridad. Contacta con soporte en service@buzzard24.de o usa el formulario.",
+    "escalation": "No puedo responder a eso con seguridad. Contacta con soporte en info@buzzard24.de o usa el formulario.",
     "orderNotFound": "No encontré un pedido con esos datos. Comprueba el número de pedido y el correo.",
     "returns": "Las devoluciones son posibles en 30 días. Iníciala desde tu cuenta, en Mis pedidos.",
     "shipping": "El envío estándar suele tardar de 2 a 5 días laborables. Envío gratis desde 79 €. Sigue el envío en tu cuenta.",
     "aiDisclaimer": "Soy un asistente de IA, no un empleado humano.",
     "orderPrompt": "Indica el número de pedido y el correo usado en el pedido.",
     "productIntro": "Productos coincidentes de nuestro catálogo",
-    "status": {"paid": "Pagado", "processing": "En proceso", "shipped": "Enviado", "delivered": "Entregado"}
+    "status": {
+      "paid": "Pagado",
+      "processing": "En proceso",
+      "shipped": "Enviado",
+      "delivered": "Entregado"
+    }
   },
   "pt": {
     "greeting": "Olá. Sou o assistente de IA da Buzzard. Posso ajudar com produtos, encomendas, envios e devoluções.",
-    "escalation": "Não consigo responder a isso com segurança. Contacte o apoio em service@buzzard24.de ou use o formulário.",
+    "escalation": "Não consigo responder a isso com segurança. Contacte o apoio em info@buzzard24.de ou use o formulário.",
     "orderNotFound": "Não encontrei uma encomenda com esses dados. Verifique o número e o e-mail.",
     "returns": "As devoluções são possíveis em 30 dias. Inicie uma devolução na sua conta, em As minhas encomendas.",
     "shipping": "O envio normal demora em geral 2 a 5 dias úteis. Portes grátis a partir de 79 €. Acompanhe o envio na sua conta.",
     "aiDisclaimer": "Sou um assistente de IA, não um funcionário humano.",
     "orderPrompt": "Indique o número da encomenda e o e-mail usado na encomenda.",
     "productIntro": "Produtos correspondentes do nosso catálogo",
-    "status": {"paid": "Pago", "processing": "Em processamento", "shipped": "Enviado", "delivered": "Entregue"}
+    "status": {
+      "paid": "Pago",
+      "processing": "Em processamento",
+      "shipped": "Enviado",
+      "delivered": "Entregue"
+    }
   },
   "nl": {
     "greeting": "Hallo. Ik ben de Buzzard AI-assistent. Ik help met producten, bestellingen, verzending en retouren.",
-    "escalation": "Daar kan ik niet veilig op antwoorden. Neem contact op via service@buzzard24.de of het contactformulier.",
+    "escalation": "Daar kan ik niet veilig op antwoorden. Neem contact op via info@buzzard24.de of het contactformulier.",
     "orderNotFound": "Ik vond geen bestelling met deze gegevens. Controleer ordernummer en e-mail.",
     "returns": "Retourneren kan binnen 30 dagen. Start een retour in uw account onder Mijn bestellingen.",
     "shipping": "Standaardverzending duurt meestal 2–5 werkdagen. Gratis verzending vanaf €79. Volg de zending in uw account.",
     "aiDisclaimer": "Ik ben een AI-assistent, geen menselijke medewerker.",
     "orderPrompt": "Geef het ordernummer en het e-mailadres van de bestelling.",
     "productIntro": "Passende producten uit onze catalogus",
-    "status": {"paid": "Betaald", "processing": "In behandeling", "shipped": "Verzonden", "delivered": "Bezorgd"}
+    "status": {
+      "paid": "Betaald",
+      "processing": "In behandeling",
+      "shipped": "Verzonden",
+      "delivered": "Bezorgd"
+    }
   },
   "pl": {
     "greeting": "Dzień dobry. Jestem asystentem AI Buzzard. Pomogę w produktach, zamówieniach, wysyłce i zwrotach.",
-    "escalation": "Nie mogę bezpiecznie na to odpowiedzieć. Napisz na service@buzzard24.de lub użyj formularza.",
+    "escalation": "Nie mogę bezpiecznie na to odpowiedzieć. Napisz na info@buzzard24.de lub użyj formularza.",
     "orderNotFound": "Nie znalazłem zamówienia z tymi danymi. Sprawdź numer zamówienia i e-mail.",
     "returns": "Zwrot jest możliwy w ciągu 30 dni. Zacznij go na koncie w sekcji Moje zamówienia.",
     "shipping": "Wysyłka standardowa trwa zwykle 2–5 dni roboczych. Darmowa wysyłka od 79 €. Śledzenie jest na koncie.",
     "aiDisclaimer": "Jestem asystentem AI, nie pracownikiem.",
     "orderPrompt": "Podaj numer zamówienia i e-mail użyty przy zamówieniu.",
     "productIntro": "Pasujące produkty z naszego katalogu",
-    "status": {"paid": "Opłacone", "processing": "W realizacji", "shipped": "Wysłane", "delivered": "Dostarczone"}
+    "status": {
+      "paid": "Opłacone",
+      "processing": "W realizacji",
+      "shipped": "Wysłane",
+      "delivered": "Dostarczone"
+    }
   },
   "cs": {
     "greeting": "Dobrý den. Jsem AI asistent Buzzard. Pomohu s produkty, objednávkami, dopravou a vrácením.",
-    "escalation": "Na to nemohu bezpečně odpovědět. Napište na service@buzzard24.de nebo použijte formulář.",
+    "escalation": "Na to nemohu bezpečně odpovědět. Napište na info@buzzard24.de nebo použijte formulář.",
     "orderNotFound": "Objednávku s těmito údaji jsem nenašel. Zkontrolujte číslo objednávky a e-mail.",
     "returns": "Vrácení je možné do 30 dnů. Zahajte ho v účtu v části Moje objednávky.",
     "shipping": "Standardní doprava trvá obvykle 2–5 pracovních dnů. Doprava zdarma od 79 €. Sledování je v účtu.",
     "aiDisclaimer": "Jsem AI asistent, ne lidský zaměstnanec.",
     "orderPrompt": "Uveďte číslo objednávky a e-mail použitý u objednávky.",
     "productIntro": "Odpovídající produkty z našeho katalogu",
-    "status": {"paid": "Zaplaceno", "processing": "Zpracovává se", "shipped": "Odesláno", "delivered": "Doručeno"}
+    "status": {
+      "paid": "Zaplaceno",
+      "processing": "Zpracovává se",
+      "shipped": "Odesláno",
+      "delivered": "Doručeno"
+    }
   },
   "sk": {
     "greeting": "Dobrý deň. Som AI asistent Buzzard. Pomôžem s produktmi, objednávkami, dopravou a vrátením.",
-    "escalation": "Na to neviem bezpečne odpovedať. Napíšte na service@buzzard24.de alebo použite formulár.",
+    "escalation": "Na to neviem bezpečne odpovedať. Napíšte na info@buzzard24.de alebo použite formulár.",
     "orderNotFound": "Objednávku s týmito údajmi som nenašiel. Skontrolujte číslo objednávky a e-mail.",
     "returns": "Vrátenie je možné do 30 dní. Začnite ho v účte v časti Moje objednávky.",
     "shipping": "Štandardná doprava trvá zvyčajne 2–5 pracovných dní. Doprava zadarmo od 79 €. Sledovanie je v účte.",
     "aiDisclaimer": "Som AI asistent, nie ľudský zamestnanec.",
     "orderPrompt": "Uveďte číslo objednávky a e-mail použitý pri objednávke.",
     "productIntro": "Zodpovedajúce produkty z nášho katalógu",
-    "status": {"paid": "Zaplatené", "processing": "Spracúva sa", "shipped": "Odoslané", "delivered": "Doručené"}
+    "status": {
+      "paid": "Zaplatené",
+      "processing": "Spracúva sa",
+      "shipped": "Odoslané",
+      "delivered": "Doručené"
+    }
   },
   "hu": {
     "greeting": "Üdvözlöm. A Buzzard MI-asszisztense vagyok. Segítek termékekben, rendelésekben, szállításban és visszaküldésben.",
-    "escalation": "Erre nem tudok biztonságosan válaszolni. Írjon a service@buzzard24.de címre, vagy használja az űrlapot.",
+    "escalation": "Erre nem tudok biztonságosan válaszolni. Írjon a info@buzzard24.de címre, vagy használja az űrlapot.",
     "orderNotFound": "Ezekkel az adatokkal nem találtam rendelést. Ellenőrizze a rendelésszámot és az e-mailt.",
     "returns": "A visszaküldés 30 napon belül lehetséges. Indítsa el a fiókjában, a Rendeléseim alatt.",
     "shipping": "A normál szállítás általában 2–5 munkanap. Ingyenes szállítás 79 €-tól. A követés a fiókban van.",
     "aiDisclaimer": "MI-asszisztens vagyok, nem emberi munkatárs.",
     "orderPrompt": "Adja meg a rendelésszámot és a rendeléshez használt e-mailt.",
     "productIntro": "Illeszkedő termékek a katalógusunkból",
-    "status": {"paid": "Fizetve", "processing": "Feldolgozás alatt", "shipped": "Feladva", "delivered": "Kézbesítve"}
+    "status": {
+      "paid": "Fizetve",
+      "processing": "Feldolgozás alatt",
+      "shipped": "Feladva",
+      "delivered": "Kézbesítve"
+    }
   },
   "ro": {
     "greeting": "Bună. Sunt asistentul IA Buzzard. Pot ajuta cu produse, comenzi, livrare și retururi.",
-    "escalation": "Nu pot răspunde în siguranță la asta. Scrieți la service@buzzard24.de sau folosiți formularul.",
+    "escalation": "Nu pot răspunde în siguranță la asta. Scrieți la info@buzzard24.de sau folosiți formularul.",
     "orderNotFound": "Nu am găsit o comandă cu aceste date. Verificați numărul comenzii și e-mailul.",
     "returns": "Returul este posibil în 30 de zile. Începeți-l din cont, la Comenzile mele.",
     "shipping": "Livrarea standard durează de obicei 2–5 zile lucrătoare. Livrare gratuită de la 79 €. Urmărirea este în cont.",
     "aiDisclaimer": "Sunt un asistent IA, nu un angajat uman.",
     "orderPrompt": "Indicați numărul comenzii și e-mailul folosit la comandă.",
     "productIntro": "Produse potrivite din catalogul nostru",
-    "status": {"paid": "Plătită", "processing": "În prelucrare", "shipped": "Expediată", "delivered": "Livrată"}
+    "status": {
+      "paid": "Plătită",
+      "processing": "În prelucrare",
+      "shipped": "Expediată",
+      "delivered": "Livrată"
+    }
   },
   "bg": {
     "greeting": "Здравейте. Аз съм AI асистентът на Buzzard. Помагам с продукти, поръчки, доставка и връщане.",
-    "escalation": "Не мога да отговоря безопасно на това. Пишете на service@buzzard24.de или използвайте формуляра.",
+    "escalation": "Не мога да отговоря безопасно на това. Пишете на info@buzzard24.de или използвайте формуляра.",
     "orderNotFound": "Не намерих поръчка с тези данни. Проверете номера и имейла.",
     "returns": "Връщането е възможно в рамките на 30 дни. Започнете го от профила си в Моите поръчки.",
     "shipping": "Стандартната доставка обикновено е 2–5 работни дни. Безплатна доставка от 79 €. Проследяването е в профила.",
     "aiDisclaimer": "Аз съм AI асистент, не човешки служител.",
     "orderPrompt": "Посочете номера на поръчката и имейла, използван за нея.",
     "productIntro": "Подходящи продукти от нашия каталог",
-    "status": {"paid": "Платена", "processing": "В обработка", "shipped": "Изпратена", "delivered": "Доставена"}
+    "status": {
+      "paid": "Платена",
+      "processing": "В обработка",
+      "shipped": "Изпратена",
+      "delivered": "Доставена"
+    }
   },
   "sl": {
     "greeting": "Pozdravljeni. Sem AI pomočnik Buzzard. Pomagam pri izdelkih, naročilih, dostavi in vračilih.",
-    "escalation": "Na to ne morem varno odgovoriti. Pišite na service@buzzard24.de ali uporabite obrazec.",
+    "escalation": "Na to ne morem varno odgovoriti. Pišite na info@buzzard24.de ali uporabite obrazec.",
     "orderNotFound": "Naročila s temi podatki nisem našel. Preverite številko naročila in e-pošto.",
     "returns": "Vračilo je mogoče v 30 dneh. Začnite ga v računu pod Moja naročila.",
     "shipping": "Standardna dostava običajno traja 2–5 delovnih dni. Brezplačna dostava od 79 €. Sledenje je v računu.",
     "aiDisclaimer": "Sem AI pomočnik, ne človeški zaposleni.",
     "orderPrompt": "Navedite številko naročila in e-pošto, uporabljeno pri naročilu.",
     "productIntro": "Ujemajoči izdelki iz našega kataloga",
-    "status": {"paid": "Plačano", "processing": "V obdelavi", "shipped": "Odposlano", "delivered": "Dostavljeno"}
+    "status": {
+      "paid": "Plačano",
+      "processing": "V obdelavi",
+      "shipped": "Odposlano",
+      "delivered": "Dostavljeno"
+    }
   },
   "hr": {
     "greeting": "Pozdrav. Ja sam AI asistent Buzarda. Pomažem s proizvodima, narudžbama, dostavom i povratom.",
-    "escalation": "Na to ne mogu sigurno odgovoriti. Pišite na service@buzzard24.de ili upotrijebite obrazac.",
+    "escalation": "Na to ne mogu sigurno odgovoriti. Pišite na info@buzzard24.de ili upotrijebite obrazac.",
     "orderNotFound": "Nisam pronašao narudžbu s tim podacima. Provjerite broj narudžbe i e-poštu.",
     "returns": "Povrat je moguć u roku od 30 dana. Započnite ga na računu u Moje narudžbe.",
     "shipping": "Standardna dostava obično traje 2–5 radnih dana. Besplatna dostava od 79 €. Praćenje je na računu.",
     "aiDisclaimer": "Ja sam AI asistent, ne ljudski djelatnik.",
     "orderPrompt": "Navedite broj narudžbe i e-poštu korištenu za narudžbu.",
     "productIntro": "Odgovarajući proizvodi iz našeg kataloga",
-    "status": {"paid": "Plaćeno", "processing": "U obradi", "shipped": "Poslano", "delivered": "Dostavljeno"}
+    "status": {
+      "paid": "Plaćeno",
+      "processing": "U obradi",
+      "shipped": "Poslano",
+      "delivered": "Dostavljeno"
+    }
   },
   "bs": {
     "greeting": "Zdravo. Ja sam AI asistent Buzzarda. Pomažem oko proizvoda, narudžbi, dostave i povrata.",
-    "escalation": "Na to ne mogu sigurno odgovoriti. Pišite na service@buzzard24.de ili koristite obrazac.",
+    "escalation": "Na to ne mogu sigurno odgovoriti. Pišite na info@buzzard24.de ili koristite obrazac.",
     "orderNotFound": "Nisam našao narudžbu s tim podacima. Provjerite broj narudžbe i e-mail.",
     "returns": "Povrat je moguć u roku od 30 dana. Pokrenite ga na računu u Moje narudžbe.",
     "shipping": "Standardna dostava obično traje 2–5 radnih dana. Besplatna dostava od 79 €. Praćenje je na računu.",
     "aiDisclaimer": "Ja sam AI asistent, ne ljudski zaposlenik.",
     "orderPrompt": "Navedite broj narudžbe i e-mail korišten za narudžbu.",
     "productIntro": "Odgovarajući proizvodi iz našeg kataloga",
-    "status": {"paid": "Plaćeno", "processing": "U obradi", "shipped": "Poslano", "delivered": "Isporučeno"}
+    "status": {
+      "paid": "Plaćeno",
+      "processing": "U obradi",
+      "shipped": "Poslano",
+      "delivered": "Isporučeno"
+    }
   },
   "sr": {
     "greeting": "Zdravo. Ja sam AI asistent Buzzarda. Pomažem oko proizvoda, porudžbina, isporuke i povraćaja.",
-    "escalation": "Na to ne mogu bezbedno da odgovorim. Pišite na service@buzzard24.de ili koristite obrazac.",
+    "escalation": "Na to ne mogu bezbedno da odgovorim. Pišite na info@buzzard24.de ili koristite obrazac.",
     "orderNotFound": "Nisam našao porudžbinu sa tim podacima. Proverite broj porudžbine i imejl.",
     "returns": "Povraćaj je moguć u roku od 30 dana. Pokrenite ga na nalogu u Moje porudžbine.",
     "shipping": "Standardna isporuka obično traje 2–5 radnih dana. Besplatna isporuka od 79 €. Praćenje je na nalogu.",
     "aiDisclaimer": "Ja sam AI asistent, ne ljudski zaposleni.",
     "orderPrompt": "Navedite broj porudžbine i imejl korišćen za porudžbinu.",
     "productIntro": "Odgovarajući proizvodi iz našeg kataloga",
-    "status": {"paid": "Plaćeno", "processing": "U obradi", "shipped": "Poslato", "delivered": "Isporučeno"}
+    "status": {
+      "paid": "Plaćeno",
+      "processing": "U obradi",
+      "shipped": "Poslato",
+      "delivered": "Isporučeno"
+    }
   },
   "mk": {
     "greeting": "Здраво. Јас сум AI асистентот на Buzzard. Помагам со производи, нарачки, достава и враќање.",
-    "escalation": "На ова не можам безбедно да одговорам. Пишете на service@buzzard24.de или користете го формуларот.",
+    "escalation": "На ова не можам безбедно да одговорам. Пишете на info@buzzard24.de или користете го формуларот.",
     "orderNotFound": "Не најдов нарачка со овие податоци. Проверете го бројот и е-поштата.",
     "returns": "Враќањето е можно во рок од 30 дена. Започнете го од сметката во Мои нарачки.",
     "shipping": "Стандардната достава обично трае 2–5 работни дена. Бесплатна достава од 79 €. Следењето е на сметката.",
     "aiDisclaimer": "Јас сум AI асистент, не човечки вработен.",
     "orderPrompt": "Наведете го бројот на нарачката и е-поштата од нарачката.",
     "productIntro": "Соодветни производи од нашиот каталог",
-    "status": {"paid": "Платено", "processing": "Во обработка", "shipped": "Испратено", "delivered": "Доставено"}
+    "status": {
+      "paid": "Платено",
+      "processing": "Во обработка",
+      "shipped": "Испратено",
+      "delivered": "Доставено"
+    }
   },
   "sq": {
     "greeting": "Përshëndetje. Unë jam asistenti IA i Buzzard. Ndihmoj me produkte, porosi, dërgesa dhe kthime.",
-    "escalation": "Nuk mund t'i përgjigjem kësaj në mënyrë të sigurt. Shkruani te service@buzzard24.de ose përdorni formularin.",
+    "escalation": "Nuk mund t'i përgjigjem kësaj në mënyrë të sigurt. Shkruani te info@buzzard24.de ose përdorni formularin.",
     "orderNotFound": "Nuk gjeta një porosi me këto të dhëna. Kontrolloni numrin e porosisë dhe emailin.",
     "returns": "Kthimi është i mundur brenda 30 ditëve. Fillojeni nga llogaria, te Porositë e mia.",
     "shipping": "Dërgesa standarde zakonisht zgjat 2–5 ditë pune. Dërgesë falas nga 79 €. Gjurmimi është në llogari.",
     "aiDisclaimer": "Unë jam një asistent IA, jo punonjës njerëzor.",
     "orderPrompt": "Jepni numrin e porosisë dhe emailin e përdorur për porosinë.",
     "productIntro": "Produkte përputhëse nga katalogu ynë",
-    "status": {"paid": "E paguar", "processing": "Në përpunim", "shipped": "E dërguar", "delivered": "E dorëzuar"}
+    "status": {
+      "paid": "E paguar",
+      "processing": "Në përpunim",
+      "shipped": "E dërguar",
+      "delivered": "E dorëzuar"
+    }
   },
   "el": {
     "greeting": "Γεια σας. Είμαι ο βοηθός τεχνητής νοημοσύνης της Buzzard. Βοηθώ με προϊόντα, παραγγελίες, αποστολή και επιστροφές.",
-    "escalation": "Δεν μπορώ να απαντήσω σε αυτό με ασφάλεια. Γράψτε στο service@buzzard24.de ή χρησιμοποιήστε τη φόρμα.",
+    "escalation": "Δεν μπορώ να απαντήσω σε αυτό με ασφάλεια. Γράψτε στο info@buzzard24.de ή χρησιμοποιήστε τη φόρμα.",
     "orderNotFound": "Δεν βρήκα παραγγελία με αυτά τα στοιχεία. Ελέγξτε τον αριθμό και το email.",
     "returns": "Η επιστροφή είναι δυνατή εντός 30 ημερών. Ξεκινήστε την από τον λογαριασμό, στις Παραγγελίες μου.",
     "shipping": "Η τυπική αποστολή διαρκεί συνήθως 2–5 εργάσιμες. Δωρεάν αποστολή από 79 €. Η παρακολούθηση είναι στον λογαριασμό.",
     "aiDisclaimer": "Είμαι βοηθός τεχνητής νοημοσύνης, όχι ανθρώπινος υπάλληλος.",
     "orderPrompt": "Δώστε τον αριθμό παραγγελίας και το email της παραγγελίας.",
     "productIntro": "Αντίστοιχα προϊόντα από τον κατάλογό μας",
-    "status": {"paid": "Πληρωμένη", "processing": "Σε επεξεργασία", "shipped": "Απεστάλη", "delivered": "Παραδόθηκε"}
+    "status": {
+      "paid": "Πληρωμένη",
+      "processing": "Σε επεξεργασία",
+      "shipped": "Απεστάλη",
+      "delivered": "Παραδόθηκε"
+    }
   },
   "uk": {
     "greeting": "Вітаю. Я AI-асистент Buzzard. Допоможу з товарами, замовленнями, доставкою та поверненням.",
-    "escalation": "Я не можу безпечно відповісти на це. Напишіть на service@buzzard24.de або скористайтеся формою.",
+    "escalation": "Я не можу безпечно відповісти на це. Напишіть на info@buzzard24.de або скористайтеся формою.",
     "orderNotFound": "Я не знайшов замовлення з цими даними. Перевірте номер і електронну пошту.",
     "returns": "Повернення можливе протягом 30 днів. Почніть його в обліковому записі в розділі Мої замовлення.",
     "shipping": "Стандартна доставка зазвичай триває 2–5 робочих днів. Безкоштовна доставка від 79 €. Відстеження є в обліковому записі.",
     "aiDisclaimer": "Я AI-асистент, а не працівник.",
     "orderPrompt": "Вкажіть номер замовлення та електронну пошту, використану для замовлення.",
     "productIntro": "Відповідні товари з нашого каталогу",
-    "status": {"paid": "Оплачено", "processing": "В обробці", "shipped": "Відправлено", "delivered": "Доставлено"}
+    "status": {
+      "paid": "Оплачено",
+      "processing": "В обробці",
+      "shipped": "Відправлено",
+      "delivered": "Доставлено"
+    }
   },
   "lt": {
     "greeting": "Sveiki. Aš esu Buzzard DI asistentas. Padėsiu dėl prekių, užsakymų, pristatymo ir grąžinimo.",
-    "escalation": "Į tai negaliu saugiai atsakyti. Rašykite service@buzzard24.de arba naudokite formą.",
+    "escalation": "Į tai negaliu saugiai atsakyti. Rašykite info@buzzard24.de arba naudokite formą.",
     "orderNotFound": "Užsakymo su šiais duomenimis neradau. Patikrinkite numerį ir el. paštą.",
     "returns": "Grąžinimas galimas per 30 dienų. Pradėkite jį paskyroje, skiltyje Mano užsakymai.",
     "shipping": "Standartinis pristatymas paprastai trunka 2–5 darbo dienas. Nemokamas pristatymas nuo 79 €. Sekimas yra paskyroje.",
     "aiDisclaimer": "Esu DI asistentas, ne žmogus darbuotojas.",
     "orderPrompt": "Nurodykite užsakymo numerį ir užsakymui naudotą el. paštą.",
     "productIntro": "Atitinkamos prekės iš mūsų katalogo",
-    "status": {"paid": "Apmokėta", "processing": "Apdorojama", "shipped": "Išsiųsta", "delivered": "Pristatyta"}
+    "status": {
+      "paid": "Apmokėta",
+      "processing": "Apdorojama",
+      "shipped": "Išsiųsta",
+      "delivered": "Pristatyta"
+    }
   },
   "lv": {
     "greeting": "Sveiki. Esmu Buzzard MI asistents. Palīdzu ar precēm, pasūtījumiem, piegādi un atgriešanu.",
-    "escalation": "Uz to nevaru droši atbildēt. Rakstiet uz service@buzzard24.de vai izmantojiet veidlapu.",
+    "escalation": "Uz to nevaru droši atbildēt. Rakstiet uz info@buzzard24.de vai izmantojiet veidlapu.",
     "orderNotFound": "Pasūtījumu ar šiem datiem neatradu. Pārbaudiet numuru un e-pastu.",
     "returns": "Atgriešana ir iespējama 30 dienu laikā. Sāciet to kontā sadaļā Mani pasūtījumi.",
     "shipping": "Standarta piegāde parasti ilgst 2–5 darba dienas. Bezmaksas piegāde no 79 €. Izsekošana ir kontā.",
     "aiDisclaimer": "Esmu MI asistents, ne cilvēks darbinieks.",
     "orderPrompt": "Norādiet pasūtījuma numuru un pasūtījumā izmantoto e-pastu.",
     "productIntro": "Atbilstošas preces no mūsu kataloga",
-    "status": {"paid": "Apmaksāts", "processing": "Apstrādē", "shipped": "Nosūtīts", "delivered": "Piegādāts"}
+    "status": {
+      "paid": "Apmaksāts",
+      "processing": "Apstrādē",
+      "shipped": "Nosūtīts",
+      "delivered": "Piegādāts"
+    }
   },
   "et": {
     "greeting": "Tere. Olen Buzzardi tehisintellekti assistent. Aitan toodete, tellimuste, tarne ja tagastustega.",
-    "escalation": "Sellele ei saa ma turvaliselt vastata. Kirjutage aadressil service@buzzard24.de või kasutage vormi.",
+    "escalation": "Sellele ei saa ma turvaliselt vastata. Kirjutage aadressil info@buzzard24.de või kasutage vormi.",
     "orderNotFound": "Nende andmetega tellimust ei leidnud. Kontrollige numbrit ja e-posti.",
     "returns": "Tagastus on võimalik 30 päeva jooksul. Alustage seda kontol jaotises Minu tellimused.",
     "shipping": "Tavatarne võtab tavaliselt 2–5 tööpäeva. Tasuta tarne alates 79 €. Jälgimine on kontol.",
     "aiDisclaimer": "Olen tehisintellekti assistent, mitte inimtöötaja.",
     "orderPrompt": "Sisestage tellimuse number ja tellimusel kasutatud e-post.",
     "productIntro": "Sobivad tooted meie kataloogist",
-    "status": {"paid": "Tasutud", "processing": "Töötlemisel", "shipped": "Saadetud", "delivered": "Kohale toimetatud"}
+    "status": {
+      "paid": "Tasutud",
+      "processing": "Töötlemisel",
+      "shipped": "Saadetud",
+      "delivered": "Kohale toimetatud"
+    }
   },
   "fi": {
     "greeting": "Hei. Olen Buzzardin tekoälyavustaja. Autan tuotteissa, tilauksissa, toimituksessa ja palautuksissa.",
-    "escalation": "En voi vastata tähän turvallisesti. Kirjoita osoitteeseen service@buzzard24.de tai käytä lomaketta.",
+    "escalation": "En voi vastata tähän turvallisesti. Kirjoita osoitteeseen info@buzzard24.de tai käytä lomaketta.",
     "orderNotFound": "En löytänyt tilausta näillä tiedoilla. Tarkista tilausnumero ja sähköposti.",
     "returns": "Palautus on mahdollinen 30 päivän kuluessa. Aloita se tilillä kohdassa Omat tilaukset.",
     "shipping": "Vakiotoimitus kestää yleensä 2–5 arkipäivää. Ilmainen toimitus alkaen 79 €. Seuranta on tilillä.",
     "aiDisclaimer": "Olen tekoälyavustaja, en ihmistyöntekijä.",
     "orderPrompt": "Anna tilausnumero ja tilauksessa käytetty sähköposti.",
     "productIntro": "Vastaavat tuotteet katalogistamme",
-    "status": {"paid": "Maksettu", "processing": "Käsittelyssä", "shipped": "Lähetetty", "delivered": "Toimitettu"}
+    "status": {
+      "paid": "Maksettu",
+      "processing": "Käsittelyssä",
+      "shipped": "Lähetetty",
+      "delivered": "Toimitettu"
+    }
   },
   "sv": {
     "greeting": "Hej. Jag är Buzzards AI-assistent. Jag hjälper till med produkter, beställningar, leverans och returer.",
-    "escalation": "Det kan jag inte svara säkert på. Skriv till service@buzzard24.de eller använd formuläret.",
+    "escalation": "Det kan jag inte svara säkert på. Skriv till info@buzzard24.de eller använd formuläret.",
     "orderNotFound": "Jag hittade ingen beställning med de uppgifterna. Kontrollera ordernummer och e-post.",
     "returns": "Retur är möjlig inom 30 dagar. Starta den på kontot under Mina beställningar.",
     "shipping": "Standardleverans tar vanligtvis 2–5 arbetsdagar. Fri frakt från 79 €. Spårning finns på kontot.",
     "aiDisclaimer": "Jag är en AI-assistent, inte en mänsklig medarbetare.",
     "orderPrompt": "Ange ordernummer och e-postadressen som användes för beställningen.",
     "productIntro": "Matchande produkter från vår katalog",
-    "status": {"paid": "Betald", "processing": "Behandlas", "shipped": "Skickad", "delivered": "Levererad"}
+    "status": {
+      "paid": "Betald",
+      "processing": "Behandlas",
+      "shipped": "Skickad",
+      "delivered": "Levererad"
+    }
   },
   "da": {
     "greeting": "Hej. Jeg er Buzzards AI-assistent. Jeg hjælper med produkter, ordrer, levering og returnering.",
-    "escalation": "Det kan jeg ikke svare sikkert på. Skriv til service@buzzard24.de eller brug formularen.",
+    "escalation": "Det kan jeg ikke svare sikkert på. Skriv til info@buzzard24.de eller brug formularen.",
     "orderNotFound": "Jeg fandt ingen ordre med de oplysninger. Tjek ordrenummer og e-mail.",
     "returns": "Returnering er mulig inden for 30 dage. Start den på kontoen under Mine ordrer.",
     "shipping": "Standardlevering tager typisk 2–5 hverdage. Gratis levering fra 79 €. Sporing findes på kontoen.",
     "aiDisclaimer": "Jeg er en AI-assistent, ikke en menneskelig medarbejder.",
     "orderPrompt": "Angiv ordrenummer og den e-mail, der blev brugt til ordren.",
     "productIntro": "Matchende produkter fra vores katalog",
-    "status": {"paid": "Betalt", "processing": "Behandles", "shipped": "Afsendt", "delivered": "Leveret"}
+    "status": {
+      "paid": "Betalt",
+      "processing": "Behandles",
+      "shipped": "Afsendt",
+      "delivered": "Leveret"
+    }
   },
   "no": {
     "greeting": "Hei. Jeg er Buzzards KI-assistent. Jeg hjelper med produkter, bestillinger, levering og retur.",
-    "escalation": "Det kan jeg ikke svare trygt på. Skriv til service@buzzard24.de eller bruk skjemaet.",
+    "escalation": "Det kan jeg ikke svare trygt på. Skriv til info@buzzard24.de eller bruk skjemaet.",
     "orderNotFound": "Jeg fant ingen bestilling med de opplysningene. Sjekk ordrenummer og e-post.",
     "returns": "Retur er mulig innen 30 dager. Start den på kontoen under Mine bestillinger.",
     "shipping": "Standardlevering tar vanligvis 2–5 virkedager. Gratis levering fra 79 €. Sporing finnes på kontoen.",
     "aiDisclaimer": "Jeg er en KI-assistent, ikke en menneskelig ansatt.",
     "orderPrompt": "Oppgi ordrenummer og e-posten som ble brukt til bestillingen.",
     "productIntro": "Matchende produkter fra katalogen vår",
-    "status": {"paid": "Betalt", "processing": "Behandles", "shipped": "Sendt", "delivered": "Levert"}
+    "status": {
+      "paid": "Betalt",
+      "processing": "Behandles",
+      "shipped": "Sendt",
+      "delivered": "Levert"
+    }
+  },
+  "ga": {
+    "greeting": "Dia duit! Is mise cúntóir IS Buzzard. Is féidir liom cabhrú le táirgí, orduithe, seoladh agus fillteacha.",
+    "escalation": "Ní féidir liom freagra sábháilte a thabhairt air sin. Déan teagmháil le tacaíocht ag info@buzzard24.de nó úsáid an fhoirm teagmhála.",
+    "orderNotFound": "Ní bhfuair mé ordú leis na sonraí sin. Seiceáil uimhir an ordaithe agus an ríomhphost.",
+    "returns": "Tá an bunlíne AE 14 lá. Tá rialacha náisiúnta agus an fhuinneog fillte UNKNOWN. Ní ghlactar le filleadh fad is atá díolacháin agus bealach iompróra deimhnithe in easnamh.",
+    "shipping": "Fanann praghas seolta, modh agus am seachadta UNKNOWN go dtí go bhfuil tábla tíre foinsithe agus iompróir beo ann. Ní ghealltar seachadadh.",
+    "aiDisclaimer": "Is cúntóir IS mé, ní fostaí daonna.",
+    "orderPrompt": "Tabhair uimhir an ordaithe agus an ríomhphost a úsáideadh don ordú.",
+    "productIntro": "Táirgí comhoiriúnacha ónár gcatalóg",
+    "status": {
+      "paid": "Íoctha",
+      "processing": "Á phróiseáil",
+      "shipped": "Seolta",
+      "delivered": "Seachadta"
+    }
+  },
+  "mt": {
+    "greeting": "Bonġu! Jien l-assistent IA ta' Buzzard. Nista' ngħin dwar prodotti, ordnijiet, tbaħħir u ritorni.",
+    "escalation": "Ma nistax inwieġeb b'mod sikur. Ikkuntattja l-appoġġ fuq info@buzzard24.de jew uża l-formola ta' kuntatt.",
+    "orderNotFound": "Ma sibtx ordni b'dawk id-dettalji. Iċċekkja n-numru tal-ordni u l-email.",
+    "returns": "Il-bażi tal-UE tirreġistra 14-il jum. Ir-regoli nazzjonali u t-tieqa tar-ritorn huma UNKNOWN. L-ebda ritorn ma jiġi aċċettat sakemm il-bejgħ u trasportatur ikkonfermat jonqsu.",
+    "shipping": "Il-prezz tat-tbaħħir, il-metodu u ż-żmien tal-kunsinna jibqgħu UNKNOWN sakemm ikun hemm tabella tal-pajjiż u trasportatur ħaj. Ma jingħatax wegħda ta' kunsinna.",
+    "aiDisclaimer": "Jien assistent IA, mhux impjegat uman.",
+    "orderPrompt": "Agħti n-numru tal-ordni u l-email użat għall-ordni.",
+    "productIntro": "Prodotti li jaqblu mill-katalogu tagħna",
+    "status": {
+      "paid": "Imħallas",
+      "processing": "Qed jiġi pproċessat",
+      "shipped": "Mibgħut",
+      "delivered": "Ikkunsinnat"
+    }
+  },
+  "lb": {
+    "greeting": "Moien! Ech sinn den KI-Assistent vu Buzzard. Ech kann bei Produkter, Bestellungen, Versand a Retouren hëllefen.",
+    "escalation": "Doropshin kann ech keng sécher Äntwert ginn. Kontaktéiert den Support op info@buzzard24.de oder benotzt de Kontaktformulaire.",
+    "orderNotFound": "Ech hunn keng Bestellung mat dësen Donnéeë fonnt. Préift d'Bestellnummer an d'E-Mail.",
+    "returns": "D'EU-Basis nennt 14 Deeg. National Reegelen an d'Retourzäit sinn UNKNOWN. Et gëtt keng Retour ugeholl, soulaang Verkaf an e confirméierten Transporteur feelen.",
+    "shipping": "Versandpräis, Method an Liwwerzäit bleiwen UNKNOWN, bis eng Quelltabell an e liewegen Transporteur do sinn. Et gëtt keng Liwwerung versprach.",
+    "aiDisclaimer": "Ech sinn en KI-Assistent, kee mënschleche Mataarbechter.",
+    "orderPrompt": "Gitt d'Bestellnummer an d'E-Mail un, déi fir d'Bestellung benotzt gouf.",
+    "productIntro": "Passend Produkter aus eisem Katalog",
+    "status": {
+      "paid": "Bezuelt",
+      "processing": "A Beaarbechtung",
+      "shipped": "Verschéckt",
+      "delivered": "Geliwwert"
+    }
   }
 }

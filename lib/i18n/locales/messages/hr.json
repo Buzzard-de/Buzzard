@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Besplatna dostava od €79",
-    "returns": "Povrat u roku od 30 dana",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · ocjena 4,8/5",
     "catalogPreview": "Način kataloga — savjet i kontakt dostupni u svako doba",
     "catalogCategories": "{count} kategorija · mrežni katalog",
@@ -48,9 +48,9 @@
     "discoverNow": "Istražite odmah",
     "view": "Prikaži",
     "popularProducts": "Popularni proizvodi",
-    "fastDelivery": "Brza dostava",
-    "freeShipping": "Besplatna dostava",
-    "securePayment": "Sigurno plaćanje",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Prikaži sve →",
     "subcategories": "Potkategorije",
     "popularCategories": "Popularne kategorije",
@@ -120,9 +120,9 @@
     "reach": "PODRŠKA DOSTUPNA",
     "advice": "KONTAKT I SAVJET",
     "brands": "VRHUNSKE MARKE",
-    "delivery": "BRZA DOSTAVA",
-    "shipping": "BESPLATNA DOSTAVA",
-    "payment": "SIGURNO PLAĆANJE",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "SLUŽBA ZA KUPCE",
     "email": "E-POŠTA",
     "help": "POMOĆ I ČPP",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Internetska trgovina | Kupujte proizvode",
-    "siteDescription": "Buzzard – Više od 1000 tisuća proizvoda u tekstilu, kozmetici, sredstvima za čišćenje, školskom priboru i više. Besplatna dostava od €79.",
+    "siteDescription": "Buzzard – Više od 1000 tisuća proizvoda u tekstilu, kozmetici, sredstvima za čišćenje, školskom priboru i više. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Internetska trgovina",
-    "ogDescription": "Više od 1000 tisuća proizvoda. Besplatna dostava od €79, dostava za 1–3 radna dana."
+    "ogDescription": "Više od 1000 tisuća proizvoda. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Proizvodi",
@@ -525,7 +525,7 @@
     "boughtTogether": "Često se kupuje zajedno",
     "wishlistAdd": "♡ Lista želja",
     "wishlistIn": "♥ Na listi želja",
-    "trustCheckout": "Povrat u roku od 14 dana · Sigurno plaćanje",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Dostava: {amount}",
     "metaMissing": "Proizvod nije pronađen",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Uzmite trenutak da ispunite obrazac i pokušajte ponovno.",
     "errorApi": "Obrazac za kontakt privremeno nije dostupan. Pišite nam izravno e-poštom.",
     "errorServer": "Slanje nije uspjelo. Pokušajte ponovno ili nam pišite izravno e-poštom.",
+    "errorInquiry": "Upit za proizvod nije potpun. Ponovno otvorite upit iz košarice.",
     "altEmail": "Ili nam pišite izravno:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Mogu li već naručiti?",
     "orderA": "Mrežna naplata još nije aktivna. Možete pregledavati proizvode i kategorije, dodavati artikle u košaricu i poslati nam upit. Cijene i naplata otvaraju se pri pokretanju prodaje.",
     "priceQ": "Gdje vidim cijene?",
-    "priceA": "Prodajne cijene pojavljuju se na web-stranici pri pokretanju prodaje. Do tada na pitanja o cijeni odgovaramo putem obrasca za kontakt ili telefona.",
-    "accountQ": "Rade li račun i pozadinski sustav?",
-    "accountA": "Da. Naš pozadinski sustav je na mreži. Korisnički račun, administratorsko područje i API su dostupni. Recenzije proizvoda i puna naplata otvaraju se kad se prodaja aktivira.",
+    "priceA": "Prodajne cijene pojavljuju se na web-stranici pri pokretanju prodaje. Do tada na pitanja o cijeni odgovaramo putem obrasca za kontakt.",
+    "accountQ": "Što mogu raditi u načinu kataloga?",
+    "accountA": "Buzzard je trenutačno u načinu kataloga. Možete pregledavati proizvode i kategorije te označiti artikle za upit o proizvodu. Online kupnja i plaćanje još nisu omogućeni. Čim svi uvjeti budu ispunjeni, obavijestit ćemo vas o početku prodaje.",
     "supportQ": "Kako do podrške?",
     "supportForm": "Upotrijebite obrazac za kontakt na ovoj stranici ili pravnu napomenu.",
-    "supportReply": "Obično odgovaramo u roku od 1–2 radna dana.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kad počinje mrežna prodaja?",
     "startA": "Kad asortiman, pružatelj plaćanja i postupak dostave budu gotovi. Do tada ažuriramo web-stranicu i e-bilten.",
     "more": "Više informacija",

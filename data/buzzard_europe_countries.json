@@ -8,7 +8,7 @@
     "currency": "EUR",
     "locale": "de-DE",
     "taxModel": "VAT",
-    "deliveryDays": "2–3 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.19
   },
@@ -21,7 +21,7 @@
     "currency": "EUR",
     "locale": "de-AT",
     "taxModel": "VAT",
-    "deliveryDays": "2–4 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.2
   },
@@ -34,7 +34,7 @@
     "currency": "EUR",
     "locale": "fr-FR",
     "taxModel": "VAT",
-    "deliveryDays": "2–5 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.2
   },
@@ -47,7 +47,7 @@
     "currency": "EUR",
     "locale": "nl-NL",
     "taxModel": "VAT",
-    "deliveryDays": "2–4 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -56,11 +56,12 @@
     "name": "Belgien",
     "flag": "🇧🇪",
     "language": "nl",
+    "languages": ["nl", "fr", "de"],
     "languageName": "Nederlands",
     "currency": "EUR",
     "locale": "nl-BE",
     "taxModel": "VAT",
-    "deliveryDays": "2–5 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -73,7 +74,7 @@
     "currency": "PLN",
     "locale": "pl-PL",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.23
   },
@@ -86,7 +87,7 @@
     "currency": "CZK",
     "locale": "cs-CZ",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -99,7 +100,7 @@
     "currency": "HUF",
     "locale": "hu-HU",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.27
   },
@@ -112,9 +113,9 @@
     "currency": "RON",
     "locale": "ro-RO",
     "taxModel": "VAT",
-    "deliveryDays": "3–7 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
-    "taxRate": 0.19
+    "taxRate": 0.21
   },
   {
     "code": "BG",
@@ -122,10 +123,10 @@
     "flag": "🇧🇬",
     "language": "bg",
     "languageName": "Български",
-    "currency": "BGN",
+    "currency": "EUR",
     "locale": "bg-BG",
     "taxModel": "VAT",
-    "deliveryDays": "4–7 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.2
   },
@@ -138,7 +139,7 @@
     "currency": "EUR",
     "locale": "hr-HR",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.25
   },
@@ -151,7 +152,7 @@
     "currency": "EUR",
     "locale": "sl-SI",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.22
   },
@@ -164,9 +165,9 @@
     "currency": "EUR",
     "locale": "sk-SK",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
-    "taxRate": 0.2
+    "taxRate": 0.23
   },
   {
     "code": "GR",
@@ -177,7 +178,7 @@
     "currency": "EUR",
     "locale": "el-GR",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.24
   },
@@ -190,7 +191,7 @@
     "currency": "EUR",
     "locale": "it-IT",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.22
   },
@@ -203,7 +204,7 @@
     "currency": "EUR",
     "locale": "es-ES",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -216,7 +217,7 @@
     "currency": "EUR",
     "locale": "pt-PT",
     "taxModel": "VAT",
-    "deliveryDays": "4–7 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.23
   },
@@ -229,7 +230,7 @@
     "currency": "EUR",
     "locale": "en-IE",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.23
   },
@@ -242,7 +243,7 @@
     "currency": "DKK",
     "locale": "da-DK",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.25
   },
@@ -255,7 +256,7 @@
     "currency": "SEK",
     "locale": "sv-SE",
     "taxModel": "VAT",
-    "deliveryDays": "3–6 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.25
   },
@@ -264,11 +265,12 @@
     "name": "Finnland",
     "flag": "🇫🇮",
     "language": "fi",
+    "languages": ["fi", "sv"],
     "languageName": "Suomi",
     "currency": "EUR",
     "locale": "fi-FI",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.255
   },
@@ -281,9 +283,9 @@
     "currency": "EUR",
     "locale": "et-EE",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
-    "taxRate": 0.22
+    "taxRate": 0.24
   },
   {
     "code": "LV",
@@ -294,7 +296,7 @@
     "currency": "EUR",
     "locale": "lv-LV",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -307,7 +309,7 @@
     "currency": "EUR",
     "locale": "lt-LT",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.21
   },
@@ -316,11 +318,12 @@
     "name": "Luxemburg",
     "flag": "🇱🇺",
     "language": "fr",
+    "languages": ["lb", "fr", "de"],
     "languageName": "Français",
     "currency": "EUR",
     "locale": "fr-LU",
     "taxModel": "VAT",
-    "deliveryDays": "2–4 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.17
   },
@@ -333,7 +336,7 @@
     "currency": "EUR",
     "locale": "en-MT",
     "taxModel": "VAT",
-    "deliveryDays": "4–8 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.18
   },
@@ -342,11 +345,12 @@
     "name": "Zypern",
     "flag": "🇨🇾",
     "language": "el",
+    "languages": ["el", "tr"],
     "languageName": "Ελληνικά",
     "currency": "EUR",
     "locale": "el-CY",
     "taxModel": "VAT",
-    "deliveryDays": "5–9 Werktage",
+    "deliveryDays": "UNKNOWN",
     "rtl": false,
     "taxRate": 0.19
   },

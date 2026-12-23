@@ -1,6 +1,7 @@
 import type { CartLineItem } from "@/lib/cart/types";
 import type { CommerceAddress, CommerceCartItem } from "@/lib/commerce/types";
 import type { CheckoutAddress, CheckoutCustomer } from "@/lib/checkout/types";
+import { getMarketTaxRate } from "@/lib/market/tax";
 
 export function mapCommerceItemToCartLine(item: CommerceCartItem): CartLineItem {
   return {
@@ -13,7 +14,10 @@ export function mapCommerceItemToCartLine(item: CommerceCartItem): CartLineItem 
     variantIds: item.variantId ? [item.variantId] : [],
     variantLabel: item.variantId ? String(item.metadata?.variantLabel || item.variantId) : "",
     imageKey: typeof item.metadata?.imageKey === "string" ? item.metadata.imageKey : "default",
-    vatRate: 19,
+    vatRate: (() => {
+      const rate = getMarketTaxRate("DE");
+      return rate == null ? 0 : Math.round(rate * 1000) / 10;
+    })(),
   };
 }
 

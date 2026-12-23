@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Fri frakt från €79",
-    "returns": "30 dagars returrätt",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4,8/5",
     "catalogPreview": "Katalogläge — råd och kontakt när du vill",
     "catalogCategories": "{count} kategorier · webbkatalog",
@@ -48,9 +48,9 @@
     "discoverNow": "Utforska nu",
     "view": "Visa",
     "popularProducts": "Populära produkter",
-    "fastDelivery": "Snabb leverans",
-    "freeShipping": "Fri frakt",
-    "securePayment": "Säker betalning",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Visa alla →",
     "subcategories": "Underkategorier",
     "popularCategories": "Populära kategorier",
@@ -120,9 +120,9 @@
     "reach": "HJÄLP FINNS",
     "advice": "KONTAKT OCH RÅD",
     "brands": "FRÄMSTA VARUMÄRKEN",
-    "delivery": "SNABB LEVERANS",
-    "shipping": "FRI FRAKT",
-    "payment": "SÄKER BETALNING",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "KUNDSERVICE",
     "email": "E-POST",
     "help": "HJÄLP OCH VANLIGA FRÅGOR",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Webbutik | Köp produkter",
-    "siteDescription": "Buzzard – Över 1 000 000 produkter inom textil, kosmetik, städ, skolmaterial och mer. Fri frakt från €79.",
+    "siteDescription": "Buzzard – Över 1 000 000 produkter inom textil, kosmetik, städ, skolmaterial och mer. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Webbutik",
-    "ogDescription": "Över 1 000 000 produkter. Fri frakt från €79, leverans inom 1–3 arbetsdagar."
+    "ogDescription": "Över 1 000 000 produkter. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produkter",
@@ -525,7 +525,7 @@
     "boughtTogether": "Ofta köpta tillsammans",
     "wishlistAdd": "♡ Önskelista",
     "wishlistIn": "♥ På önskelistan",
-    "trustCheckout": "14 dagars retur · Säker betalning",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Frakt: {amount}",
     "metaMissing": "Produkten hittades inte",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Ta en stund på att fylla i formuläret och försök igen.",
     "errorApi": "Kontaktformuläret är tillfälligt otillgängligt. Mejla oss direkt.",
     "errorServer": "Sändningen misslyckades. Försök igen eller mejla oss direkt.",
+    "errorInquiry": "Produktförfrågan är ofullständig. Öppna förfrågan igen från varukorgen.",
     "altEmail": "Eller mejla oss direkt:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Kan jag beställa redan?",
     "orderA": "Webbkassan är inte aktiv ännu. Du kan se produkter och kategorier, lägga varor i varukorgen och skicka oss en förfrågan. Priser och kassa öppnar när handeln startar.",
     "priceQ": "Var ser jag priserna?",
-    "priceA": "Försäljningspriser visas på webbplatsen när handeln startar. Fram till dess svarar vi på prisfrågor via kontaktformulär eller telefon.",
-    "accountQ": "Fungerar kontot och serversystemet?",
-    "accountA": "Ja. Vårt serversystem är igång. Kundkontot, administratörsområdet och API:et går att nå. Produktomdömen och full kassa öppnar när försäljningen aktiveras.",
+    "priceA": "Försäljningspriser visas på webbplatsen när handeln startar. Fram till dess svarar vi på prisfrågor via kontaktformulär.",
+    "accountQ": "Vad kan jag göra i katalogläget?",
+    "accountA": "Buzzard är för närvarande i katalogläge. Du kan titta på produkter och kategorier och spara artiklar för en produktförfrågan. Onlineköp och betalning är ännu inte öppnade. När alla förutsättningar är uppfyllda informerar vi dig om försäljningsstarten.",
     "supportQ": "Hur når jag kundtjänst?",
     "supportForm": "Använd kontaktformuläret på den här sidan eller den juridiska informationen.",
-    "supportReply": "Vi svarar vanligtvis inom 1–2 arbetsdagar.",
+    "supportReply": "UNKNOWN",
     "startQ": "När startar webbförsäljningen?",
     "startA": "När sortimentet, betalleverantören och fraktprocessen är klara. Fram till dess uppdaterar vi webbplatsen och nyhetsbrevet.",
     "more": "Mer information",

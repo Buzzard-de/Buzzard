@@ -11,8 +11,12 @@ function getReturnRefundReadiness() {
     customerReturnRoute: "POST /api/returns-rma/returns",
     failClosedWhileSalesOff: true,
     realRefundExecution: false,
-    refundNote: "processRefund marks succeeded — payment bridge required at go-live",
+    refundNote: "processRefund is fail-closed while sales or live refund execution are off",
     realMoneyMovement: false,
+    fakeTrackingGenerated: false,
+    returnAddress: "UNKNOWN",
+    returnWindow: "UNKNOWN",
+    refundPath: "UNKNOWN",
     ...guard,
   };
 }

@@ -85,6 +85,9 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
       r.records.map((p) => ({
         sku: p.supplier_sku,
         stock: p.stock,
+        live: false,
+        dryRun: true,
+        source: "dry_run_sample",
         updatedAt: new Date().toISOString(),
       }))
     );
@@ -95,7 +98,10 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
       r.records.map((p) => ({
         sku: p.supplier_sku,
         amount: p.supplier_price?.amount,
-        currency: p.supplier_price?.currency || "EUR",
+        currency: p.supplier_price?.currency || "UNKNOWN",
+        live: false,
+        dryRun: true,
+        source: "dry_run_sample",
         updatedAt: new Date().toISOString(),
       }))
     );
@@ -117,7 +123,7 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
       category: raw.supplier_category || raw.category || null,
       price: raw.supplier_price?.amount ?? raw.price ?? null,
       currency: raw.supplier_price?.currency || raw.currency || "EUR",
-      stock: Number(raw.stock ?? 0),
+      stock: raw.stock == null || raw.stock === "" ? null : Number(raw.stock),
       images: raw.images || [],
       supplierId: this.id,
       raw,
@@ -127,12 +133,15 @@ class DryRunSupplierAdapter extends BaseSupplierAdapter {
   async healthCheck() {
     const config = this.validateConfiguration();
     return {
-      ok: true,
+      ok: false,
+      live: false,
       dryRun: true,
-      latencyMs: 0,
+      integrationSuccess: false,
+      latencyMs: null,
       credentialsConfigured: config.credentialsConfigured,
       networkBlocked: this.networkBlocked,
       adapterFormat: this.adapterFormat,
+      code: "supplier_live_health_unavailable",
     };
   }
 }

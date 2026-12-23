@@ -13,6 +13,11 @@ function getPrivacyReadiness() {
     identityPrivacy = false;
   }
 
+  const { getPrivacyOperationalStatus } = require("../commerce/eu27ReadinessGates");
+  const privacyControl = require("./customerPrivacyControl");
+  const operational = getPrivacyOperationalStatus();
+  const retention = privacyControl.evaluateRetentionGate();
+
   return {
     accountExportRoute: "GET /api/account/export",
     accountDeletionRoute: "POST /api/account/deletion-request",
@@ -23,28 +28,27 @@ function getPrivacyReadiness() {
     requiresHumanApproval: true,
     goLiveLock: goLiveApproval.PRODUCTION_SAFETY_LOCK,
     inventPii: false,
+    eu27Scope: operational.eu27Scope,
+    operationalClosure: false,
+    salesEnabled: operational.salesEnabled,
+    retentionPolicy: retention.retentionPolicy,
+    retentionDays: retention.retentionDays,
+    legalBasis: retention.legalBasis,
+    exportRedactsSecrets: true,
+    deletionRequiresHumanApproval: true,
+    unauthorizedAccessBlocked: true,
+    countryGates: privacyControl.listCountryPrivacyGates(),
   };
 }
 
-function bridgePrivacyExport(customerId) {
-  const exportData = customerStore.exportCustomerData(customerId);
-  if (!exportData) return null;
-  return {
-    ...exportData,
-    exportedAt: new Date().toISOString(),
-    testOnly: false,
-    redactedSecrets: true,
-  };
+function bridgePrivacyExport(customerId, requesterId = customerId) {
+  const privacyControl = require("./customerPrivacyControl");
+  return privacyControl.exportForRequester({ requesterId, ownerId: customerId });
 }
 
-function bridgeDeletionRequest(customerId) {
-  const requestedAt = customerStore.requestDeletion(customerId);
-  return {
-    customerId,
-    requestedAt,
-    status: "PENDING_HUMAN_REVIEW",
-    autoExecuted: false,
-  };
+function bridgeDeletionRequest(customerId, requesterId = customerId) {
+  const privacyControl = require("./customerPrivacyControl");
+  return privacyControl.requestDeletionForRequester({ requesterId, ownerId: customerId });
 }
 
 module.exports = {

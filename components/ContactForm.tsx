@@ -13,6 +13,11 @@ import { submitContact } from "@/lib/contact/client";
 import { isApiConfigured } from "@/lib/api/config";
 import { CONTACT_EMAIL } from "@/lib/site/contact";
 import { useLocale } from "@/lib/i18n/context";
+import {
+  inquiryDraftMatches,
+  inquiryMessageIsComplete,
+  readInquiryRequest,
+} from "@/lib/catalogInquiry";
 
 const RATE_LIMIT_KEY = "buzzard_contact_last";
 const MIN_SUBMIT_MS = 1500;
@@ -25,7 +30,9 @@ export default function ContactForm() {
   const [messageColor, setMessageColor] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formStartedAt] = useState(() => Date.now());
-  const [prefillMessage, setPrefillMessage] = useState("");
+  const [draft, setDraft] = useState("");
+  const [inquiryRequired, setInquiryRequired] = useState(false);
+  const [expectedInquiry, setExpectedInquiry] = useState("");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -34,11 +41,17 @@ export default function ContactForm() {
       setMessageColor("#c9a840");
       setMessage(t("contactForm.success"));
     }
-    const inquiryMessage = params.get("message");
-    if (inquiryMessage) {
-      setPrefillMessage(decodeURIComponent(inquiryMessage));
+    const inquiry = readInquiryRequest(window.location);
+    setInquiryRequired(inquiry.required);
+    setExpectedInquiry(inquiry.message);
+    if (inquiry.message) {
+      setDraft(inquiry.message);
     }
   }, [t]);
+
+  const inquiryReady =
+    !inquiryRequired ||
+    (inquiryMessageIsComplete(expectedInquiry) && inquiryDraftMatches(draft, expectedInquiry));
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,7 +76,13 @@ export default function ContactForm() {
 
     const name = clampText((form.elements.namedItem("name") as HTMLInputElement).value, LIMITS.name);
     const email = clampText((form.elements.namedItem("email") as HTMLInputElement).value, LIMITS.email);
-    const msg = clampText((form.elements.namedItem("message") as HTMLTextAreaElement).value, LIMITS.message);
+    const msg = clampText(draft, LIMITS.message);
+
+    if (inquiryRequired && !inquiryDraftMatches(msg, expectedInquiry)) {
+      setMessageColor("#e8a0a0");
+      setMessage(t("contactForm.errorInquiry"));
+      return;
+    }
 
     if (!name || !email || !msg) {
       setMessageColor("#e8a0a0");
@@ -105,6 +124,7 @@ export default function ContactForm() {
       router.replace(`${returnPath}?sent=1`);
       setMessageColor("#c9a840");
       setMessage(t("contactForm.success"));
+      setDraft("");
       form.reset();
     } catch {
       setMessageColor("#e8a0a0");
@@ -124,7 +144,7 @@ export default function ContactForm() {
           name="_website"
           tabIndex={-1}
           autoComplete="off"
-          style={{ position: "absolute", left: "-9999px" }}
+          className="contact-form-website"
           aria-hidden="true"
         />
         <label htmlFor="name">{t("contactForm.nameLabel")}</label>
@@ -157,10 +177,11 @@ export default function ContactForm() {
           placeholder={t("contactForm.messagePlaceholder")}
           required
           maxLength={LIMITS.message}
-          defaultValue={prefillMessage}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
           disabled={submitting}
         />
-        <button type="submit" className="contact-form-btn" disabled={submitting}>
+        <button type="submit" className="contact-form-btn" disabled={submitting || !inquiryReady}>
           {submitting ? t("contactForm.submitting") : t("contactForm.submit")}
         </button>
         <div

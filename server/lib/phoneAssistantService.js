@@ -79,18 +79,21 @@ function getVerifiedOrderStatus({ orderNumber, email, postalCode, locale = "de" 
   };
 }
 
+const { CONTACT_EMAIL } = require("./siteContact");
+
 function routeToHumanSupport(locale = "de") {
   const messages = {
-    de: "Ich verbinde Sie mit unserem Kundenservice. Bitte warten Sie oder rufen Sie während der Geschäftszeiten an.",
-    en: "Routing you to human support. Please hold or call during business hours.",
-    tr: "Sizi insan desteğine yönlendiriyorum. Lütfen bekleyin veya mesai saatlerinde arayın.",
-    ar: "سأحولك إلى الدعم البشري. يرجى الانتظار أو الاتصال خلال ساعات العمل.",
+    de: `Bitte nutzen Sie das Kontaktformular oder schreiben Sie an ${CONTACT_EMAIL}. Eine bestätigte Telefonannahme oder Geschäftszeit ist nicht hinterlegt.`,
+    en: `Please use the contact form or write to ${CONTACT_EMAIL}. A verified phone desk or business-hour record is not on file.`,
+    tr: `Lütfen iletişim formunu kullanın veya ${CONTACT_EMAIL} adresine yazın. Doğrulanmış bir telefon hattı veya mesai kaydı yoktur.`,
+    ar: `يرجى استخدام نموذج الاتصال أو الكتابة إلى ${CONTACT_EMAIL}. لا يوجد سجل مؤكد لاستقبال الهاتف أو ساعات العمل.`,
   };
   return {
     ok: true,
     routed: true,
     message: messages[locale] || messages.de,
-    contact: "service@buzzard24.de",
+    contact: CONTACT_EMAIL,
+    verifiedPhoneReachability: false,
   };
 }
 

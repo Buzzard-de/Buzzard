@@ -142,7 +142,7 @@ function createTicket(body = {}) {
         ticket_number, customer_id, subject, category, priority, status, channel,
         assigned_agent, sla_due_at, order_number
       )
-      VALUES(?,?,?,?,?,?,?,?,datetime('now','+'||?||' hours'),?)
+      VALUES(?,?,?,?,?,?,?,?,?,?)
     `)
     .run(
       ticketNumber(),
@@ -153,7 +153,7 @@ function createTicket(body = {}) {
       "open",
       body.channel || "web",
       body.assignedAgent || body.assigned_agent || "",
-      Number(body.slaHours || body.sla_hours || 24),
+      null,
       body.orderNumber || body.order_number || ""
     );
 

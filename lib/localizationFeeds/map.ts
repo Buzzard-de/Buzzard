@@ -1,6 +1,7 @@
 import type { BuzzardLocale } from "@/lib/i18n/types";
 import type { LocalizedCatalogProduct } from "./types";
 import type { PublicProduct, StockStatus } from "@/lib/products/types";
+import { getMarketTaxRate } from "@/lib/market/tax";
 
 const LOCALE_BY_COUNTRY: Record<string, string> = {
   DE: "de-DE",
@@ -39,12 +40,15 @@ const LOCALE_BY_UI: Record<BuzzardLocale, string> = {
   et: "et-EE",
   fi: "fi-FI",
   fr: "fr-FR",
+  ga: "ga-IE",
   hr: "hr-HR",
   hu: "hu-HU",
   it: "it-IT",
+  lb: "lb-LU",
   lt: "lt-LT",
   lv: "lv-LV",
   mk: "mk-MK",
+  mt: "mt-MT",
   nl: "nl-NL",
   no: "nb-NO",
   pl: "pl-PL",
@@ -96,7 +100,10 @@ export function mapLocalizedProductToPublic(product: LocalizedCatalogProduct): P
     },
     variants: [],
     price: product.price,
-    vatRate: 19,
+    vatRate: (() => {
+      const rate = getMarketTaxRate(product.country || "DE");
+      return rate == null ? 0 : Math.round(rate * 1000) / 10;
+    })(),
     stock: product.stock,
     stockStatus: stockStatus(product.stock),
     shipping: {
@@ -111,7 +118,7 @@ export function mapLocalizedProductToPublic(product: LocalizedCatalogProduct): P
       title: product.seo_title || product.name,
       description: product.seo_description || product.description || product.name,
     },
-    buyNowEnabled: true,
+    buyNowEnabled: false,
     url: `/produkt/${slug}/`,
   };
 }

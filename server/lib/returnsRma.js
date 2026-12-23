@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const { db } = require("./db");
+const supplierReturnTerms = require("./commerce/supplierReturnTerms");
 
 const TRANSITIONS = {
   requested: ["approved", "rejected", "cancelled"],
@@ -108,6 +109,18 @@ function updateReturnStatus(id, body = {}) {
   if (!row) return { error: "RMA not found", status: 404 };
 
   const next = body.status;
+  if (next === "approved") {
+    const terms = supplierReturnTerms.getSupplierReturnTerms();
+    if (terms.writtenSupplierConfirmation !== true) {
+      return {
+        error: "Supplier return confirmation is missing",
+        code: "supplier_return_confirmation_missing",
+        status: 403,
+        accepted: false,
+        supplierCreditCreated: false,
+      };
+    }
+  }
   if (!TRANSITIONS[row.status]?.includes(next)) {
     return { error: `Invalid transition ${row.status} -> ${next}`, status: 400 };
   }
@@ -140,10 +153,32 @@ function updateInspection(id, body = {}) {
 }
 
 function createReturnLabel(id, body = {}) {
+  const { isSalesEnabled } = require("./salesMode");
+  if (!isSalesEnabled()) {
+    return {
+      error: "Return labels are blocked while sales are disabled",
+      code: "sales_disabled",
+      status: 403,
+      trackingNumber: null,
+      liveCarrier: false,
+      created: false,
+    };
+  }
+
   const row = db.prepare("SELECT id FROM rma_returns WHERE id = ?").get(id);
   if (!row) return { error: "RMA not found", status: 404 };
 
-  const tracking = body.trackingNumber || body.tracking_number || `DEMO-${crypto.randomBytes(5).toString("hex").toUpperCase()}`;
+  const tracking = body.trackingNumber || body.tracking_number || null;
+  if (!tracking) {
+    return {
+      error: "Carrier tracking number required",
+      code: "tracking_required",
+      status: 400,
+      trackingNumber: null,
+      liveCarrier: false,
+      created: false,
+    };
+  }
   const result = db
     .prepare(`
       INSERT INTO rma_return_labels(return_id, carrier, service, label_url, tracking_number, status)
@@ -164,7 +199,46 @@ function createReturnLabel(id, body = {}) {
   return { label: db.prepare("SELECT * FROM rma_return_labels WHERE id = ?").get(result.lastInsertRowid), created: true };
 }
 
+function recordSupplierCredit(returnId, body = {}) {
+  const row = db.prepare("SELECT * FROM rma_returns WHERE id = ?").get(returnId);
+  if (!row) return { error: "RMA not found", status: 404 };
+  const blocked = supplierReturnTerms.createSupplierCredit();
+  db.prepare(`
+    INSERT INTO rma_supplier_credits(return_id, rma_number, supplier_id, status, amount, currency, written_confirmation)
+    VALUES(?,?,?,?,?,?,?)
+  `).run(
+    row.id,
+    row.rma_number,
+    body.supplierId || "UNKNOWN",
+    "blocked",
+    null,
+    body.currency || "UNKNOWN",
+    0
+  );
+  return {
+    ...blocked,
+    customerReturnId: row.id,
+    customerReturnStatus: row.status,
+    supplierCreditTrackedSeparately: true,
+  };
+}
+
+function listSupplierCredits(returnId) {
+  return db.prepare("SELECT * FROM rma_supplier_credits WHERE return_id = ? ORDER BY id DESC").all(returnId);
+}
+
 function processRefund(id, body = {}) {
+  const { isSalesEnabled } = require("./salesMode");
+  if (!isSalesEnabled() || process.env.BUZZARD_REFUND_LIVE !== "1") {
+    return {
+      error: "Refund execution is blocked",
+      code: "REFUND_NOT_LIVE",
+      status: 403,
+      realMoneyMovement: false,
+      refundExecuted: false,
+    };
+  }
+
   const row = db.prepare("SELECT * FROM rma_returns WHERE id = ?").get(id);
   if (!row) return { error: "RMA not found", status: 404 };
   if (!["approved_for_refund", "inspecting", "received"].includes(row.status)) {
@@ -315,4 +389,7 @@ module.exports = {
   listReturns,
   getRmaOverview,
   getReturnsRmaStatus,
+  recordSupplierCredit,
+  listSupplierCredits,
+  getSupplierReturnTerms: supplierReturnTerms.getSupplierReturnTerms,
 };

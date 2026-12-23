@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Nemokamas pristatymas nuo €79",
-    "returns": "Grąžinimas per 30 dienų",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4.8/5",
     "catalogPreview": "Katalogo režimas — konsultacijos ir kontaktas bet kuriuo metu",
     "catalogCategories": "{count} kategorijos · internetinis katalogas",
@@ -48,9 +48,9 @@
     "discoverNow": "Naršyti dabar",
     "view": "Žiūrėti",
     "popularProducts": "Populiarios prekės",
-    "fastDelivery": "Greitas pristatymas",
-    "freeShipping": "Nemokamas pristatymas",
-    "securePayment": "Saugus mokėjimas",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Rodyti viską →",
     "subcategories": "Subkategorijos",
     "popularCategories": "Populiarios kategorijos",
@@ -120,9 +120,9 @@
     "reach": "PAGALBA PRIEINAMA",
     "advice": "KONTAKTAS IR KONSULTACIJA",
     "brands": "POPULIARIAUSI PREKIŲ ŽENKLAI",
-    "delivery": "GREITAS PRISTATYMAS",
-    "shipping": "NEMOKAMAS PRISTATYMAS",
-    "payment": "SAUGUS MOKĖJIMAS",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "KLIENTŲ APTARNAVIMAS",
     "email": "EL. PAŠTAS",
     "help": "PAGALBA IR DUK",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Internetinė parduotuvė | Pirkite prekes",
-    "siteDescription": "Buzzard – Daugiau nei 1 000 000 prekių: tekstilė, kosmetika, valymas, mokyklinės prekės ir kita. Nemokamas pristatymas nuo €79.",
+    "siteDescription": "Buzzard – Daugiau nei 1 000 000 prekių: tekstilė, kosmetika, valymas, mokyklinės prekės ir kita. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Internetinė parduotuvė",
-    "ogDescription": "Daugiau nei 1 000 000 prekių. Nemokamas pristatymas nuo €79, pristatymas per 1–3 darbo dienas."
+    "ogDescription": "Daugiau nei 1 000 000 prekių. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Prekės",
@@ -525,7 +525,7 @@
     "boughtTogether": "Dažnai perkama kartu",
     "wishlistAdd": "♡ Pageidavimų sąrašas",
     "wishlistIn": "♥ Pageidavimų sąraše",
-    "trustCheckout": "Grąžinimas per 14 dienų · Saugus mokėjimas",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Pristatymas: {amount}",
     "metaMissing": "Prekė nerasta",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Skirkite akimirką formai užpildyti ir bandykite dar kartą.",
     "errorApi": "Kontaktų forma laikinai nepasiekiama. Parašykite mums tiesiogiai.",
     "errorServer": "Siuntimas nepavyko. Bandykite dar kartą arba parašykite mums tiesiogiai.",
+    "errorInquiry": "Produkto užklausa neišsami. Atidarykite užklausą dar kartą iš krepšelio.",
     "altEmail": "Arba parašykite mums tiesiogiai:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Ar jau galiu užsakyti?",
     "orderA": "Internetinis atsiskaitymas dar neaktyvus. Galite peržiūrėti prekes ir kategorijas, dėti prekes į krepšelį ir siųsti mums užklausą. Kainos ir atsiskaitymas atsidarys prasidėjus pardavimams.",
     "priceQ": "Kur matau kainas?",
-    "priceA": "Pardavimo kainos svetainėje atsiras prasidėjus pardavimams. Iki tol į kainų klausimus atsakome per kontaktų formą arba telefonu.",
-    "accountQ": "Ar veikia paskyra ir sistema?",
-    "accountA": "Taip. Mūsų sistema veikia. Kliento paskyra, administravimo sritis ir API pasiekiami. Prekių atsiliepimai ir visas atsiskaitymas atsidarys, kai bus įjungti pardavimai.",
+    "priceA": "Pardavimo kainos svetainėje atsiras prasidėjus pardavimams. Iki tol į kainų klausimus atsakome per kontaktų formą.",
+    "accountQ": "Ką galiu daryti katalogo režimu?",
+    "accountA": "„Buzzard“ šiuo metu veikia katalogo režimu. Galite peržiūrėti produktus ir kategorijas bei pažymėti prekes produkto užklausai. Pirkimas internetu ir mokėjimai dar neįjungti. Kai bus įvykdytos visos sąlygos, informuosime apie pardavimų pradžią.",
     "supportQ": "Kaip susisiekti su pagalba?",
     "supportForm": "Naudokite šio puslapio kontaktų formą arba teisinę informaciją.",
-    "supportReply": "Paprastai atsakome per 1–2 darbo dienas.",
+    "supportReply": "UNKNOWN",
     "startQ": "Kada prasideda pardavimas internetu?",
     "startA": "Kai bus baigtas asortimentas, mokėjimo teikėjas ir pristatymo procesas. Iki tol atnaujiname svetainę ir naujienlaiškį.",
     "more": "Daugiau informacijos",

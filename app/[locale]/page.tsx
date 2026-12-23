@@ -1,19 +1,20 @@
 import { notFound } from "next/navigation";
-import LocaleLanding from "@/components/LocaleLanding";
-import { SUPPORTED_LOCALES, type BuzzardLocale } from "@/lib/i18n/types";
+import HomePageContent from "@/components/HomePageContent";
+import { localeFromPrefix } from "@/lib/i18n/detect";
+import { localeRouteParams } from "@/lib/i18n/localeStaticParams";
 
 export function generateStaticParams() {
-  return SUPPORTED_LOCALES.map((locale) => ({ locale }));
+  return localeRouteParams();
 }
 
 export const dynamicParams = false;
 
-export default async function LocaleEntryPage({
+export default async function LocaleHomePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!SUPPORTED_LOCALES.includes(locale as BuzzardLocale)) notFound();
-  return <LocaleLanding locale={locale as BuzzardLocale} />;
+  if (!localeFromPrefix(locale)) notFound();
+  return <HomePageContent />;
 }

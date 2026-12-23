@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Livraison gratuite dès 79 €",
-    "returns": "Retours sous 30 jours",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4,8/5",
     "catalogPreview": "Mode catalogue — conseil et contact disponibles à tout moment",
     "catalogCategories": "{count} catégories · catalogue en ligne",
@@ -48,9 +48,9 @@
     "discoverNow": "Découvrir",
     "view": "Voir",
     "popularProducts": "Produits populaires",
-    "fastDelivery": "Livraison rapide",
-    "freeShipping": "Livraison gratuite",
-    "securePayment": "Paiement sécurisé",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Tout afficher →",
     "subcategories": "Sous-catégories",
     "popularCategories": "Catégories populaires",
@@ -120,9 +120,9 @@
     "reach": "ASSISTANCE DISPONIBLE",
     "advice": "CONTACT & CONSEIL",
     "brands": "GRANDES MARQUES",
-    "delivery": "LIVRAISON RAPIDE",
-    "shipping": "LIVRAISON GRATUITE",
-    "payment": "PAIEMENT SÉCURISÉ",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "SERVICE CLIENT",
     "email": "E-MAIL",
     "help": "AIDE & FAQ",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Boutique en ligne | Acheter des produits",
-    "siteDescription": "Buzzard – Plus de 1 000 000 de produits en textile, cosmétique, entretien, fournitures scolaires et plus encore. Livraison gratuite dès 79 €.",
+    "siteDescription": "Buzzard – Plus de 1 000 000 de produits en textile, cosmétique, entretien, fournitures scolaires et plus encore. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Boutique en ligne",
-    "ogDescription": "Plus de 1 000 000 de produits. Livraison gratuite dès 79 €, livraison en 1–3 jours ouvrés."
+    "ogDescription": "Plus de 1 000 000 de produits. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Produits",
@@ -525,7 +525,7 @@
     "boughtTogether": "Souvent achetés ensemble",
     "wishlistAdd": "♡ Liste de souhaits",
     "wishlistIn": "♥ Dans la liste de souhaits",
-    "trustCheckout": "Retours sous 14 jours · Paiement sécurisé",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Livraison : {amount}",
     "metaMissing": "Produit introuvable",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Prenez un instant pour remplir le formulaire, puis réessayez.",
     "errorApi": "Le formulaire de contact est temporairement indisponible. Veuillez nous écrire directement.",
     "errorServer": "L'envoi a échoué. Veuillez réessayer ou nous écrire directement.",
+    "errorInquiry": "La demande produit est incomplète. Rouvrez la demande depuis le panier.",
     "altEmail": "Ou écrivez-nous directement :"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Puis-je déjà commander ?",
     "orderA": "Le paiement en ligne n'est pas encore actif. Vous pouvez consulter les produits et les catégories, ajouter des articles au panier et nous envoyer une demande. Les prix et le paiement ouvriront au lancement des ventes.",
     "priceQ": "Où voir les prix ?",
-    "priceA": "Les prix de vente apparaîtront sur le site au lancement des ventes. D'ici là, nous répondons aux questions de prix par formulaire de contact ou par téléphone.",
-    "accountQ": "Le compte et le système fonctionnent-ils ?",
-    "accountA": "Oui. Notre système est en ligne. Le compte client, l'espace d'administration et l'API sont accessibles. Les avis produits et le paiement complet ouvriront lorsque les ventes seront activées.",
+    "priceA": "Les prix de vente apparaîtront sur le site au lancement des ventes. D'ici là, nous répondons aux questions de prix par formulaire de contact.",
+    "accountQ": "Que puis-je faire en mode catalogue ?",
+    "accountA": "Buzzard est actuellement en mode catalogue. Vous pouvez consulter les produits et les catégories et mettre des articles de côté pour une demande de produit. L'achat en ligne et le paiement ne sont pas encore ouverts. Dès que toutes les conditions seront réunies, nous vous informerons du lancement des ventes.",
     "supportQ": "Comment joindre l'assistance ?",
     "supportForm": "Utilisez le formulaire de contact de cette page ou les mentions légales.",
-    "supportReply": "Nous répondons en général sous 1–2 jours ouvrés.",
+    "supportReply": "UNKNOWN",
     "startQ": "Quand les ventes en ligne commencent-elles ?",
     "startA": "Lorsque la gamme, le prestataire de paiement et le processus de livraison seront prêts. D'ici là, nous mettons à jour le site et la newsletter.",
     "more": "Plus d'informations",

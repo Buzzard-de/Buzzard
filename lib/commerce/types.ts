@@ -50,10 +50,10 @@ export interface CommerceAddress {
 export interface CommerceCheckoutTotals {
   subtotal: number;
   discount?: number;
-  shipping: number;
+  shipping: number | null;
   tax: number;
   taxRate?: number;
-  total: number;
+  total: number | null;
   currency: string;
 }
 

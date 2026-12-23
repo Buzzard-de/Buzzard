@@ -60,9 +60,9 @@ export async function previewCommerceCheckoutTotals(input: {
   customer: CheckoutCustomer;
 }): Promise<{
   subtotal: number;
-  shipping: number;
-  tax: number;
-  total: number;
+  shipping: number | null;
+  tax: number | null;
+  total: number | null;
 } | null> {
   try {
     const billing = toCommerceAddress(input.billingAddress, input.customer);

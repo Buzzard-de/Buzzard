@@ -82,9 +82,9 @@ export const mainNavLinks: MainNavLink[] = [
 
 export const trustBadges = [
   { label: "TOP MARKEN", icon: "star" },
-  { label: "SCHNELLE LIEFERUNG", icon: "truck" },
-  { label: "KOSTENLOSER VERSAND", icon: "box" },
-  { label: "SICHERE ZAHLUNG", icon: "shield" },
+  { label: "LIEFERZEIT: UNKNOWN", icon: "truck" },
+  { label: "VERSAND: UNKNOWN", icon: "box" },
+  { label: "ZAHLUNG: UNKNOWN", icon: "shield" },
 ];
 
 export function getPopularProducts(): PopularProduct[] {

@@ -1,7 +1,7 @@
 {
   "topBar": {
-    "shipping": "Ingyenes szállítás €79-tól",
-    "returns": "30 napos visszaküldés",
+    "shipping": "UNKNOWN",
+    "returns": "14-day EU withdrawal; national UNKNOWN",
     "trust": "Trusted Shops · 4.8/5",
     "catalogPreview": "Katalógus mód — tanácsadás és kapcsolat bármikor elérhető",
     "catalogCategories": "{count} kategória · online katalógus",
@@ -48,9 +48,9 @@
     "discoverNow": "Felfedezés most",
     "view": "Megtekintés",
     "popularProducts": "Népszerű termékek",
-    "fastDelivery": "Gyors szállítás",
-    "freeShipping": "Ingyenes szállítás",
-    "securePayment": "Biztonságos fizetés",
+    "fastDelivery": "UNKNOWN",
+    "freeShipping": "UNKNOWN",
+    "securePayment": "UNKNOWN",
     "showAll": "Összes megjelenítése →",
     "subcategories": "Alkategóriák",
     "popularCategories": "Népszerű kategóriák",
@@ -120,9 +120,9 @@
     "reach": "ELÉRHETŐ TÁMOGATÁS",
     "advice": "KAPCSOLAT ÉS TANÁCSADÁS",
     "brands": "VEZETŐ MÁRKÁK",
-    "delivery": "GYORS SZÁLLÍTÁS",
-    "shipping": "INGYENES SZÁLLÍTÁS",
-    "payment": "BIZTONSÁGOS FIZETÉS",
+    "delivery": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "payment": "UNKNOWN",
     "customer": "ÜGYFÉLSZOLGÁLAT",
     "email": "E-MAIL",
     "help": "SÚGÓ ÉS GYIK",
@@ -503,9 +503,9 @@
   },
   "seo": {
     "siteTitle": "Buzzard – Webáruház | Termékek vásárlása",
-    "siteDescription": "Buzzard – Több mint 1,000,000 termék textil, kozmetikum, tisztítószer, tanszer és más kategóriákban. Ingyenes szállítás €79-tól.",
+    "siteDescription": "Buzzard – Több mint 1,000,000 termék textil, kozmetikum, tisztítószer, tanszer és más kategóriákban. Shipping, delivery, and payment: UNKNOWN.",
     "ogTitle": "Buzzard – Webáruház",
-    "ogDescription": "Több mint 1,000,000 termék. Ingyenes szállítás €79-tól, kézbesítés 1–3 munkanapon belül."
+    "ogDescription": "Több mint 1,000,000 termék. Shipping, delivery, and payment: UNKNOWN."
   },
   "product": {
     "products": "Termékek",
@@ -525,7 +525,7 @@
     "boughtTogether": "Gyakran együtt vásárolt termékek",
     "wishlistAdd": "♡ Kívánságlista",
     "wishlistIn": "♥ A kívánságlistán",
-    "trustCheckout": "14 napos visszaküldés · Biztonságos fizetés",
+    "trustCheckout": "14-day EU withdrawal; national UNKNOWN",
     "shippingCost": "Szállítás: {amount}",
     "metaMissing": "A termék nem található",
     "attr": {
@@ -587,6 +587,7 @@
     "errorTooFast": "Kérjük, szánjon egy pillanatot az űrlap kitöltésére, majd próbálja újra.",
     "errorApi": "A kapcsolatfelvételi űrlap átmenetileg nem érhető el. Írjon nekünk közvetlenül e-mailben.",
     "errorServer": "A küldés sikertelen. Próbálja újra, vagy írjon nekünk közvetlenül e-mailben.",
+    "errorInquiry": "A termékérdeklődés hiányos. Nyissa meg újra az érdeklődést a kosárból.",
     "altEmail": "Vagy írjon nekünk közvetlenül:"
   },
   "reviews": {
@@ -643,12 +644,12 @@
     "orderQ": "Rendelhetek már?",
     "orderA": "Az online pénztár még nem aktív. Megnézheti a termékeket és a kategóriákat, tételeket tehet a kosárba, és érdeklődést küldhet. Az árak és a pénztár az értékesítés indulásakor nyílnak meg.",
     "priceQ": "Hol látom az árakat?",
-    "priceA": "Az eladási árak az értékesítés indulásakor jelennek meg a weboldalon. Addig az árkérdésekre az űrlapon vagy telefonon válaszolunk.",
-    "accountQ": "Működik a fiók és a kiszolgáló?",
-    "accountA": "Igen. A kiszolgálónk elérhető. Az ügyfélfiók, az adminisztráció és az API elérhető. A termékvélemények és a teljes pénztár az értékesítés bekapcsolásakor nyílnak meg.",
+    "priceA": "Az eladási árak az értékesítés indulásakor jelennek meg a weboldalon. Addig az árkérdésekre az űrlapon válaszolunk.",
+    "accountQ": "Mit tehetek katalógus módban?",
+    "accountA": "A Buzzard jelenleg katalógus módban működik. Megtekintheti a termékeket és a kategóriákat, és előjegyezhet cikkeket termékérdeklődéshez. Az online vásárlás és a fizetés még nincs engedélyezve. Amint minden feltétel teljesül, tájékoztatjuk az értékesítés indulásáról.",
     "supportQ": "Hogyan érem el a támogatást?",
     "supportForm": "Használja az oldalon lévő kapcsolatfelvételi űrlapot vagy az impresszumot.",
-    "supportReply": "Általában 1–2 munkanapon belül válaszolunk.",
+    "supportReply": "UNKNOWN",
     "startQ": "Mikor indul az online értékesítés?",
     "startA": "Amikor a kínálat, a fizetési szolgáltató és a szállítási folyamat elkészül. Addig a weboldalt és a hírlevelet frissítjük.",
     "more": "További információ",

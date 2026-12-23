@@ -52,7 +52,7 @@ function runValidationPipeline(raw, options = {}) {
   const { applyCategoryToNormalized } = require("./categoryResolver");
   const normalizedWithCategory = applyCategoryToNormalized(normalized, { supplierCode });
 
-  if (isDemoOrTestProduct(normalizedWithCategory)) {
+  if (isDemoOrTestProduct(normalizedWithCategory) || isDemoOrTestProduct(raw)) {
     return {
       ok: false,
       blocked: true,
@@ -103,6 +103,8 @@ function runValidationPipeline(raw, options = {}) {
 
   const lifecycleStatus = deriveLifecycleStatus(quality, { duplicateBlocked: !duplicateCheck.ok });
   const blocked = lifecycleStatus === STAGING_LIFECYCLE.BLOCKED || lifecycleStatus === STAGING_LIFECYCLE.INVALID;
+  const { evaluateProductSaleGate } = require("../commerce/eu27ReadinessGates");
+  const saleGate = evaluateProductSaleGate({ ...raw, ...normalizedWithCategory, supplierCode });
 
   return {
     ok: !blocked && lifecycleStatus !== STAGING_LIFECYCLE.REJECTED,
@@ -114,12 +116,19 @@ function runValidationPipeline(raw, options = {}) {
     quality,
     fitment,
     duplicates: duplicateCheck,
+    sellable: false,
+    saleGate,
     stages: [
       { stage: "normalization", status: "PASS" },
       { stage: "provenance", status: provenance.sourceSupplierCode ? "PASS" : "FAIL" },
       { stage: "duplicate_detection", status: duplicateCheck.ok ? "PASS" : "FAIL", issues: duplicateCheck.issues },
       { stage: "validation", status: quality.ready ? "PASS" : quality.blockingReasons.length ? "FAIL" : "WARNING" },
       { stage: "quality_score", status: "PASS", score: quality.score },
+      {
+        stage: "compliance_gate",
+        status: saleGate.complianceEvidencePresent && saleGate.sanctionsChecked ? "PASS" : "FAIL",
+        reason: saleGate.complianceEvidencePresent && saleGate.sanctionsChecked ? null : "UNKNOWN",
+      },
     ],
   };
 }

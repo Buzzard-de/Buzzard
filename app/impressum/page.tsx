@@ -6,6 +6,7 @@ import { StatutoryHero, LegalBindingNotice } from "@/components/LegalPageShell";
 import {
   COMPANY_CONTENT_OWNER,
   COMPANY_LEGAL_NAME,
+  COMPANY_REGISTER_NUMBER,
   COMPANY_STREET,
   COMPANY_VAT_ID,
 } from "@/lib/site/company";
@@ -52,6 +53,17 @@ export default function ImpressumPage() {
           ) : (
             <p className="legal-catalog-notice">
               <small>Umsatzsteuer-Identifikationsnummer wird nach Vergabe hier veröffentlicht.</small>
+            </p>
+          )}
+          {COMPANY_REGISTER_NUMBER ? (
+            <p>
+              Handelsregister / Registernummer:
+              <br />
+              <strong>{COMPANY_REGISTER_NUMBER}</strong>
+            </p>
+          ) : (
+            <p className="legal-catalog-notice">
+              <small>Handelsregister / Registernummer wird nach Eintragung hier veröffentlicht.</small>
             </p>
           )}
         </section>

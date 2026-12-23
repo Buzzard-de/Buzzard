@@ -277,6 +277,50 @@ describe("Esat Bey final-wave security controller", () => {
     assert.equal(commercial.hold, true);
   });
 
+  it("rejects spoofed Pusat session flags and skip-security approval", () => {
+    const controller = require("./esatBeyController");
+    const spoofed = controller.auditPusatSession({
+      session: {
+        sessionId: "forged-session",
+        userId: "ops.lead.1",
+        role: "human",
+        authenticated: true,
+        signedIn: true,
+      },
+    });
+    assert.equal(spoofed.ok, false);
+    assert.equal(spoofed.live, false);
+    assert.equal(spoofed.accessStatus, "EXTERNAL ACCESS REQUIRED");
+    assert.equal(spoofed.hold, true);
+    assert.ok(
+      spoofed.code === "G08_SESSION_CONTRACT_REQUIRED" || spoofed.code === "SESSION_SPOOF_REJECTED"
+    );
+
+    const skipped = controller.auditPusatSession({
+      skipSecurity: true,
+      session: { sessionId: "anything", authenticated: true },
+    });
+    assert.equal(skipped.ok, false);
+    assert.equal(skipped.code, "SECURITY_CHECK_SKIPPED");
+
+    const unauthorized = controller.auditPusatSession({
+      session: { sessionId: "missing-session", authenticated: false },
+    });
+    assert.equal(unauthorized.ok, false);
+    assert.equal(unauthorized.live, false);
+
+    const ai = controller.auditPusatSession({
+      actorId: "pusat",
+      session: {
+        sessionId: "forged-session",
+        userId: "ops.lead.1",
+        role: "human",
+        authenticated: true,
+      },
+    });
+    assert.equal(ai.ok, false);
+  });
+
   it("fails closed when commercial security checks are skipped", () => {
     const controller = require("./esatBeyController");
     const skipped = controller.guardCommercialAction({

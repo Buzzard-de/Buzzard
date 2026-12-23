@@ -26,6 +26,7 @@ const {
   guardCommercialAction,
 } = require("./esatBeyGates");
 const { pusatSecurityHook } = require("./esatBeyPusatHook");
+const { auditPusatSession } = require("./esatBeyPusatSession");
 const { reportSecurityEvent, listSecurityEvents, resetSecurityEvents } = require("./esatBeyEvents");
 const { resetCompletion } = require("./esatBeyCompletion");
 
@@ -272,6 +273,10 @@ function pusatHook(input = {}) {
   return remember("PUSAT_HOOK", pusatSecurityHook(input));
 }
 
+function pusatSession(input = {}) {
+  return remember("PUSAT_SESSION", auditPusatSession(input));
+}
+
 function withPriorCheck(input = {}) {
   if (input.skipSecurity === true || input.securitySkipped === true || input.bypassSecurity === true) {
     return { ...input, securityChecked: false };
@@ -329,6 +334,7 @@ function runCheck(input = {}) {
   if (kind === "DATA" || kind === "DATA_PROTECTION") return dataProtection(input);
   if (kind === "HUMAN" || kind === "HUMAN_APPROVAL") return humanApproval(input);
   if (kind === "PUSAT") return pusatHook(input);
+  if (kind === "PUSAT_SESSION" || kind === "SESSION") return pusatSession(input);
   if (kind === "ORDER") return orderGate(input);
   if (kind === "PAYMENT") return paymentGate(input);
   if (kind === "COMMERCIAL") return commercialGuard(input);
@@ -362,6 +368,7 @@ function status() {
       "data_protection",
       "human_approval_security",
       "pusat_security_hook",
+      "pusat_session_audit",
       "order_security_gate",
       "payment_security_gate",
       "security_event_reporting",
@@ -430,6 +437,7 @@ module.exports = {
   protectData: dataProtection,
   requireHumanApproval: humanApproval,
   pusatSecurityHook: pusatHook,
+  auditPusatSession: pusatSession,
   orderSecurityGate: orderGate,
   paymentSecurityGate: paymentGate,
   guardCommercialAction: commercialGuard,
